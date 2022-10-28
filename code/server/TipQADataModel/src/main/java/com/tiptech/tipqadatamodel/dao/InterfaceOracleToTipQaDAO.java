@@ -1,4 +1,4 @@
-// LINT_TAG 77B892CF03AE1CBDD8EBDD49D63EAB83D084C085611F0B03D8C8571DC5CF2281
+// LINT_TAG E9D65A75ABCEFDECA24D89B2D2494DF0261CE318D650D0CA01169D3A80EB7EEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -1267,8 +1266,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
-                int totalProcessedBomUpper = 0;
-                int totalProcessedBomLower = 0;
                 try {
 
                     session = sessionFactoryORA.openSession();
@@ -1373,13 +1370,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             needToValidateWoBomList.add(queryResult);
                             continue;
                         }
-                        Pair<Boolean, Boolean> isProcessed = processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup);
-                        if (isProcessed.getLeft()) {
-                            totalProcessedBomUpper++;
-                        }
-                        if (isProcessed.getRight()) {
-                            totalProcessedBomLower++;
-                        }
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup, interfaceAgentLogDTO);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
 
@@ -1404,22 +1395,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             processAgentDTO.setCurrentDate(currentDate);
                             continue;
                         }
-                        Pair<Boolean, Boolean> isProcessed = processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup);
-                        if (isProcessed.getLeft()) {
-                            totalProcessedBomUpper++;
-                        }
-                        if (isProcessed.getRight()) {
-                            totalProcessedBomLower++;
-                        }
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup, interfaceAgentLogDTO);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
                 } finally {
-                    if (totalProcessedBomUpper > 0) {
-                        utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_UPPER.getValue(), totalProcessedBomUpper);
-                    }
-                    if (totalProcessedBomLower > 0) {
-                        utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_LOWER.getValue(), totalProcessedBomLower);
-                    }
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                     if (session != null) {
                         session.close();
@@ -1433,9 +1412,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private Pair<Boolean, Boolean>  processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, SnSetup snSetup) throws Exception{
-        Boolean isBomUpperProcessed = false;
-        Boolean isBomLowerProcessed = false;
+    private boolean  processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, SnSetup snSetup, 
+                                                      InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
+        boolean response = false;
         AgentInfoDTO agentInfo = processSubAgentDTO.getAgentInfo();
         List<AgentLogDTO> logs = processSubAgentDTO.getLogs();
         long logId = processSubAgentDTO.getLogId();
@@ -1458,7 +1437,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
                 && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
         if (shouldInsertUpper && !isAlreadyInserted) {
-            isBomUpperProcessed = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+            if (response) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_UPPER.getValue(), 1);
+            }
             lastStgUpperProcessed = stgBomUpper;
             processSubAgentDTO.setLastStgBomUpperProcessed(stgBomUpper);
         }
@@ -1469,12 +1451,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
         if (!shouldSkipLower) {
-            isBomLowerProcessed = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+            if (response) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_LOWER.getValue(), 1);
+            }
         }
         if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
             processSubAgentDTO.setCurrentDate(hostRecordDate);
         }
-        return new Pair(isBomUpperProcessed, isBomLowerProcessed);
+        return response;
     }
 
     private Map<String, Boolean> convertListToMap (List<String> list) {
