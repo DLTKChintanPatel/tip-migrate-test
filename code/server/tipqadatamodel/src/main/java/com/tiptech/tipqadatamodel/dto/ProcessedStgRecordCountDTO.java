@@ -29,4 +29,8 @@ public class ProcessedStgRecordCountDTO {
     public void setTotalProcessedRecord(int totalProcessedRecord) {
         this.totalProcessedRecord = totalProcessedRecord;
     }
+
+    public void addRecordCount(int count) {
+        this.totalProcessedRecord += count;
+    }
 }
