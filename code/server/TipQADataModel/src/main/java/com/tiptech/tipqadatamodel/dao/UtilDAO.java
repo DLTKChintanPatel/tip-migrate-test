@@ -1,4 +1,4 @@
-// LINT_TAG 28B39C323D97E2BFCFC7BE37664DDF626F1EEA325568DC2513B05415FECF63F8
+// LINT_TAG 23A16E25FFAA5DBBCE7C1D33F84B407ED00460482B2CF0094476B48861BF316E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.ProcessedStgRecordCountDTO;
@@ -435,7 +435,7 @@ public class UtilDAO extends BaseDAO {
         sql.append(" NOT IN( 'CLS', 'CMP') ");
     }
 
-    void addCountInStgProcessedRecord(List<ProcessedStgRecordCountDTO> processedRecordCountList, String agentName, int totalNewCount) {
+    public void addCountInStgProcessedRecord(List<ProcessedStgRecordCountDTO> processedRecordCountList, String agentName, int totalNewCount) {
         ProcessedStgRecordCountDTO processedStgRecordCount = processedRecordCountList.stream().filter(processedAgent -> agentName.equals( processedAgent.getAgentName()))
                 .findAny().orElse(null);
         if(isNull(processedStgRecordCount)) {
