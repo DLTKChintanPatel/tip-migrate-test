@@ -1,4 +1,4 @@
-// LINT_TAG A045A4EC475CDBCA94DF78957EB235DF36D0155C9EFAF6C20ADF4CC65692FA29
+// LINT_TAG 65286707D7E26F387517D13F556DDE8BDD503D12C6CEB0C744F034884EF122D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,6 +161,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -543,10 +544,10 @@ public class TCMInventoryMasterService {
         inventoryTransactionRequestDTO.setInventoryStatus(inventoryRecord.getInventoryStatus());
         inventoryTransactionRequestDTO.setBusinessUnit(inventoryRecord.getBusinessUnit());
         inventoryTransactionRequestDTO.setCreatingInventory(true);
-        if (isNull(userInfo)) {
-            inventoryTransactionRequestDTO.setLoginId("System");
-        } else {
+        try {
             inventoryTransactionRequestDTO.setLoginId(userInfo.getLoginId());
+        } catch (BeanCreationException e) {
+            inventoryTransactionRequestDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         }
         inventoryTransactionRequestDTO.setToolNum(inventoryRecord.getToolNum());
         inventoryTransactionRequestDTO.setStockRoomLocation(inventoryRecord.getStockRoomLocation());
@@ -595,12 +596,14 @@ public class TCMInventoryMasterService {
 
         Date now = utilDAO.getCurrentUTCDate();
         RiRecord riRecord = null;
+
+        if (StringUtils.isNotEmpty(inventory.getReceiverNumber())) {
+            riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
+        }
+
         if ( req.isIsNew() && inventory.getDateOfInventory() == null ) {
-            if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) ) {
-                riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
-                if (riRecord != null) {
-                    inventory.setDateOfInventory(riRecord.getDateRec());
-                }
+            if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) && !isNull(riRecord)) {
+                inventory.setDateOfInventory(riRecord.getDateRec());
             }
             if (inventory.getDateOfInventory() == null) {
                 inventory.setDateOfInventory(now);
@@ -656,13 +659,14 @@ public class TCMInventoryMasterService {
         inventory.setRevisedBy(currentLoggedInUser);
 
         tcmInventoryDAO.saveOrUpdateInventory(session, inventory, req.isIsNew());
-        response.setInventory(inventory);
-
+        // Populate Non-DB referential fields
         inventory.setItemMasterUom(partObj.getUnitOfMeasure());
         if (!isNull(riRecord)) {
             inventory.setRisn(riRecord.getRisn());
             inventory.setPurchasingUom(riRecord.getPurchasingUom());
         }
+
+        response.setInventory(inventory);
 
         return response;
     }
