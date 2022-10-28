@@ -1,4 +1,4 @@
-// LINT_TAG ECE5160E56EA824ADC10D5CA7B18A1C5CDC2B76C01C20904E8CB18694A3BD578
+// LINT_TAG 65286707D7E26F387517D13F556DDE8BDD503D12C6CEB0C744F034884EF122D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,6 +161,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -543,10 +544,10 @@ public class TCMInventoryMasterService {
         inventoryTransactionRequestDTO.setInventoryStatus(inventoryRecord.getInventoryStatus());
         inventoryTransactionRequestDTO.setBusinessUnit(inventoryRecord.getBusinessUnit());
         inventoryTransactionRequestDTO.setCreatingInventory(true);
-        if (isNull(userInfo)) {
-            inventoryTransactionRequestDTO.setLoginId("System");
-        } else {
+        try {
             inventoryTransactionRequestDTO.setLoginId(userInfo.getLoginId());
+        } catch (BeanCreationException e) {
+            inventoryTransactionRequestDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         }
         inventoryTransactionRequestDTO.setToolNum(inventoryRecord.getToolNum());
         inventoryTransactionRequestDTO.setStockRoomLocation(inventoryRecord.getStockRoomLocation());
