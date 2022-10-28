@@ -1316,6 +1316,10 @@ public class InterfaceToTipQaDataService {
             if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
             }
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
+            }
+            
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
@@ -1323,9 +1327,6 @@ public class InterfaceToTipQaDataService {
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
-            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
-            }
 
             boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) < 1;
             if(setInactive){
@@ -1409,7 +1410,7 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setLlMakeBuy(stgBomDAO.getMakeBuyValue(itemMasterForBom));
                 }
 
-                boolean explodeCurrentBom =  false;
+                boolean explodeCurrentBom;
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     explodeCurrentBom = shouldExplodeBom && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber());
                 } else {
