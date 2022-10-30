@@ -1267,6 +1267,7 @@ public class InterfaceToTipQaDataService {
         Map<String, SnBomLower> snBomLowerObjectMap = new HashMap<>();
         Map<String, Integer> snBomLowerCountMap = new HashMap<>();
         Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
+        Map<String, Boolean> explodeBomForDeltekMap = new HashMap<>();
         String errorMessage = null;
 
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
@@ -1318,8 +1319,11 @@ public class InterfaceToTipQaDataService {
             }
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                 shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
+                if (shouldExplodeBom) {
+                    explodeBomForDeltekMap.put(itemMasterForBom.getPartNumber(), true);
+                }
             }
-            
+
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
@@ -1498,6 +1502,11 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    if (explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
+                        shouldExplodeBom = true;
+                    }
+                }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()))) {
