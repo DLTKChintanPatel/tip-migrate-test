@@ -1,4 +1,4 @@
-// LINT_TAG 73E840EADE8AAD34C7B32C6C8D25EF37E71F060EBF383C14F77D4D2A00199BCD
+// LINT_TAG A7577825E41784543521F87D401F19274BE64893638BC8FF27E3F04B2F9A5617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1502,10 +1502,8 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                    if (explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
-                        shouldExplodeBom = true;
-                    }
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
+                    shouldExplodeBom = true;
                 }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
@@ -4028,7 +4026,7 @@ public class InterfaceToTipQaDataService {
                 if (filteredList.isEmpty()) {
                     String logMessage = String.format(
                             "Could not find component config ID %s in any open configurations for Work Order %s",
-                            String.valueOf(pickList.getLlComponentBomConfigId()),
+                            String.valueOf(isDeltekInterface ? pickList.getComponent() : pickList.getLlComponentBomConfigId()),
                             String.valueOf(pickList.getWorkOrder()));
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             logMessage, logs);
