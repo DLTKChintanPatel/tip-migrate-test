@@ -1,4 +1,4 @@
-// LINT_TAG A83E2D386C45C5757E841492447BD0697C8EABC0CC8878AFB00E7BF28D3D14F4
+// LINT_TAG 660CC4A268C2FEDFEF91A53259BCA7ECE2DF9D190BF89FF2B26CE955D3873017
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15653,7 +15653,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.showTcmItemsOnly = false;
         this.tiOnly = true;
         this.isOperationalizedBom = false; //Initializing this flag
+        this.recordIsViewOnly = this.recordIsViewOnly || !this.doesUserHaveSkill();
         this.gridCanEdit = !this.recordIsViewOnly;
+        this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.openingRecordTraceabilityModal = true;
