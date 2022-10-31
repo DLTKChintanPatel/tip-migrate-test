@@ -1,4 +1,4 @@
-// LINT_TAG 41E49FF5D8997B52481BE32EE59C06FEF8B34381C25AFDBADBED6EF7D00CDC98
+// LINT_TAG F273C225C021311972DF193BB87130F917FAAE306310E19B6CBEFD16640286DF
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -927,9 +927,11 @@ class InventoryMasterController extends ComponentController {
                         let transactionList = data.transactList;
                         result.associatedRecordQty = data.riRecord.lotQty;
                         transactionList.forEach(item => {
-                            if (!this.isNullOrEmpty(item.inventoryItemNumber)
-                                 && item.inventoryItemNumber != this.domain.currentSelectedIM.inventoryItemNumber) {
+                            if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
                                 result.associatedContainerQty += item.qtySn;
+                                if (item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber) {
+                                    this.domain.duplicateAssociatedContainerQty += item.qtySn;
+                                }
                             }
                         });
                     }
@@ -1268,7 +1270,8 @@ class InventoryMasterController extends ComponentController {
             + this.convertToProperDecimalValueForQty(newValue));
         this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
             + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
-            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty);
+            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty)
+            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty);
     }
 
     convertToProperDecimalValueForQty(value) {

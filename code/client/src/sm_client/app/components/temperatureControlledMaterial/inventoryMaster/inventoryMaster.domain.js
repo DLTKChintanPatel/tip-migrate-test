@@ -1,4 +1,4 @@
-// LINT_TAG 88F39378A2B081EC89DA65F207AFFC57F6EAD9FCA6BC9B82A0F574B4014FFA7B
+// LINT_TAG 67EA341A1BEE922C3E797EB244728E703398D3D75D407140D6CE2F10C1C4A5CF
 'use strict';
 
 const AP = new WeakMap();
@@ -54,8 +54,9 @@ class InventoryMasterDomain {
         this.associatedRecordQty = 0;
         this.gridListTotal = 0;
         this.associatedContainerQty = 0;
-        this.grandTotal = this.gridListTotal + this.associatedContainerQty
-            + (this.currentSelectedIM.initialContainerQty != null ? this.currentSelectedIM.initialContainerQty : 0);
+        this.duplicateAssociatedContainerQty = 0;
+        // grantTotal = gridListTotal + associatedContainerQty + initialContainerQty - duplicateAssociatedContainerQty
+        this.grandTotal = this.currentSelectedIM.initialContainerQty != null ? this.currentSelectedIM.initialContainerQty : 0;
     }
 
     clearRequalificationData() {
