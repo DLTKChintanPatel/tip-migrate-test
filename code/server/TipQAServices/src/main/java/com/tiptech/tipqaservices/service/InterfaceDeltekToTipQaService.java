@@ -1,4 +1,4 @@
-// LINT_TAG 70872F5970EE1B69E4525F48434163BBD412083051DF661C462BE73A25558F16
+// LINT_TAG D7B86BDAB448A57F1B319A15EA2C2D266D4BF012D8C3FC24B74F633E51B0ACC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1274,7 +1274,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             String tableName = "WO_PICK_LIST";
-            int numberOfRecordInsertedOnStgTbl = 0;
+            int numberOfPickListRecordInsertedOnStgTbl = 0;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
@@ -1322,10 +1322,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         if (!isNull(currentDate) && !isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        numberOfRecordInsertedOnStgTbl++;
+                        numberOfPickListRecordInsertedOnStgTbl++;
                     }
                 } finally {
-                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfRecordInsertedOnStgTbl);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfPickListRecordInsertedOnStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 }
             }
@@ -1430,20 +1430,29 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     }
 
-    private boolean processWorkOrderOperationSteps(SessionFactory sessionFactory, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,
-                                                   String viewName, long routeHeaderId, String workOrder, String hostOrganization) throws Exception {
+    private boolean processWorkOrderOperationSteps(SessionFactory sessionFactory, AgentInfoDTO agentInfo, String viewName,
+                                                   long routeHeaderId, String workOrder, String hostOrganization, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         List<Object[]> hostOperationSteps = interfaceDeltekToTipQaDAO.getHostOperationSteps(sessionFactory, viewName, workOrder, hostOrganization);
-        for(Object queryResult[] : hostOperationSteps) {
-            StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
-            stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
-            populateWoOperationStepsFromView(stgWorkOrderOperationSteps, queryResult);
-            stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getCurrentUTCDate());
-            stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
-            if (null != stgWorkOrderOperationSteps.getAltOperation()) {
-                stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
+        int numberOfRouteOpProcessed = 0;
+        try {
+            for (Object queryResult[] : hostOperationSteps) {
+                StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
+                stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
+                populateWoOperationStepsFromView(stgWorkOrderOperationSteps, queryResult);
+                stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
+                if (null != stgWorkOrderOperationSteps.getAltOperation()) {
+                    stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
+                }
+                response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
+                numberOfRouteOpProcessed++;
             }
-            response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
+        } finally {
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
+                    EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_ROUTING_OPERATION.getValue(), numberOfRouteOpProcessed);
         }
         return  response;
     }
@@ -1460,7 +1469,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             String tableName = "WO_ROUTING";
-            int numberOfRecordInsertedOnStgTbl = 0;
+            int numberOfRoutingRecInsertedIntoStgTbl = 0;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
@@ -1525,15 +1534,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             if (savedStgRouteHeader != null) {
                                 routeHeaderId = savedStgRouteHeader.getWorkOrderRouteHeaderId();
                             }
-                            processWorkOrderOperationSteps(sessionFactoryDeltek, agentInfo, logId, logs, operationStepViewName,routeHeaderId, workOrder, organizationId);
+                            processWorkOrderOperationSteps(sessionFactoryDeltek, agentInfo, operationStepViewName, routeHeaderId, workOrder, organizationId, interfaceAgentLogDTO);
                         }
                          if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        numberOfRecordInsertedOnStgTbl++;
+                        numberOfRoutingRecInsertedIntoStgTbl++;
                     }
                 } finally {
-                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_ROUTING.getValue(), numberOfRecordInsertedOnStgTbl);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_ROUTING.getValue(), numberOfRoutingRecInsertedIntoStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 }
             }

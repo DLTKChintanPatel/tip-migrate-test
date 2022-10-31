@@ -1,4 +1,4 @@
-// LINT_TAG BF57D7C8C09615246C72AD9B8A9EA676BF9515E609B440493F824ACCD5DC7BD1
+// LINT_TAG B75BEB45C0B22A00BA74C2C4C6C1D39732545ADCD579C25D6FED9E76C87AF52E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -616,7 +616,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private String generateSummaryLog(String agentName, int recordCount) {
-        return agentName + ": " + recordCount + " Records";
+        return agentName + ": Staged " + recordCount + " Records";
     }
 
     private void purgeInterfaceRecords(AgentInfoDTO agentInfo) throws Exception {
