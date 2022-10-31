@@ -1,4 +1,4 @@
-// LINT_TAG 389838B77EDB99740AEFB991A3F33495936D392BA0ED51E518B2D30BC555F098
+// LINT_TAG A7577825E41784543521F87D401F19274BE64893638BC8FF27E3F04B2F9A5617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1267,6 +1267,7 @@ public class InterfaceToTipQaDataService {
         Map<String, SnBomLower> snBomLowerObjectMap = new HashMap<>();
         Map<String, Integer> snBomLowerCountMap = new HashMap<>();
         Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
+        Map<String, Boolean> explodeBomForDeltekMap = new HashMap<>();
         String errorMessage = null;
 
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
@@ -1316,12 +1317,20 @@ public class InterfaceToTipQaDataService {
             if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
             }
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
+                if (shouldExplodeBom) {
+                    explodeBomForDeltekMap.put(itemMasterForBom.getPartNumber(), true);
+                }
+            }
+
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                     refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
+
 
             boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) < 1;
             if(setInactive){
@@ -1405,9 +1414,14 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setLlMakeBuy(stgBomDAO.getMakeBuyValue(itemMasterForBom));
                 }
 
-                boolean explodeCurrentBom = shouldExplodeBom &&
-                        (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
-                        "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                boolean explodeCurrentBom;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    explodeCurrentBom = shouldExplodeBom && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber());
+                } else {
+                    explodeCurrentBom = shouldExplodeBom &&
+                            (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
+                                    "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                }
                 if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
@@ -1488,6 +1502,9 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
+                    shouldExplodeBom = true;
+                }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()))) {
@@ -2989,7 +3006,15 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                     }
-            }
+                } else {
+                    stgWorkOrder.setrStatus("E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
+                            + stgWorkOrder.getWorkOrder() + ") Unable to update record due to " +
+                            "it no longer being active in the system.", stgWorkOrder);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
+                            interfaceAgentLogDTO.getAgentNotifications());
+                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+                }
             }
             response = true;
 
@@ -4001,7 +4026,7 @@ public class InterfaceToTipQaDataService {
                 if (filteredList.isEmpty()) {
                     String logMessage = String.format(
                             "Could not find component config ID %s in any open configurations for Work Order %s",
-                            String.valueOf(pickList.getLlComponentBomConfigId()),
+                            String.valueOf(isDeltekInterface ? pickList.getComponent() : pickList.getLlComponentBomConfigId()),
                             String.valueOf(pickList.getWorkOrder()));
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             logMessage, logs);

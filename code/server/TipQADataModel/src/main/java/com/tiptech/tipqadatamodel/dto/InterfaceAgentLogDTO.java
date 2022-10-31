@@ -1,4 +1,4 @@
-// LINT_TAG F1CA6A35201A84F20B53899B2F1530B43479354AF0EEE42F85914E64D1FA651F
+// LINT_TAG BF3379233508243DB0BB77F341B86776989F558C853F92569D8725934071A57F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
@@ -10,8 +10,11 @@ public class InterfaceAgentLogDTO {
     private List<AgentLogDTO> logs;
     List<InterfaceAgentNotificationDTO> agentNotifications;
 
+    List<ProcessedStgRecordCountDTO> processedStgRecordCountList;
+
     public InterfaceAgentLogDTO() {
         logs = new ArrayList<>();
+        processedStgRecordCountList = new ArrayList<>();
     }
 
     public InterfaceAgentLogDTO(AgentInfoDTO agentInfo, long logId) {
@@ -19,6 +22,7 @@ public class InterfaceAgentLogDTO {
         this.logId = logId;
         logs = new ArrayList<>();
         agentNotifications = new ArrayList<>();
+        processedStgRecordCountList = new ArrayList<>();
     }
 
     public InterfaceAgentLogDTO(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> notifications) {
@@ -26,6 +30,7 @@ public class InterfaceAgentLogDTO {
         this.logId = logId;
         logs = new ArrayList<>();
         agentNotifications = notifications;
+        processedStgRecordCountList = new ArrayList<>();
     }
 
     public AgentInfoDTO getAgentInfo() {
@@ -54,6 +59,14 @@ public class InterfaceAgentLogDTO {
 
     public List<InterfaceAgentNotificationDTO> getAgentNotifications() {
         return agentNotifications;
+    }
+
+    public List<ProcessedStgRecordCountDTO> getProcessedStgRecordCountList() {
+        return processedStgRecordCountList;
+    }
+
+    public void setProcessedStgRecordCountList(List<ProcessedStgRecordCountDTO> processedStgRecordCountList) {
+        this.processedStgRecordCountList = processedStgRecordCountList;
     }
 
     public void setAgentNotifications(List<InterfaceAgentNotificationDTO> agentNotifications) {
