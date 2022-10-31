@@ -1,4 +1,4 @@
-// LINT_TAG B0026CA7003FFB67F221824FBDFF9B8E478E17DC4D1EC2F57353237BE98EE8A6
+// LINT_TAG 3964D6045BFFDA711E545A2624B8488EA275A8E91C2D184C74A9EB53B0E57816
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4440,6 +4440,9 @@ public class NonconformanceDAO extends BaseDAO {
             sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( lnd.COST_OF_QUALITY ) as qtySum, de." + groupDesc + " as description \n"
                 + " FROM NONCONFORM nc \n");
             sb.append(" LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+            if(req.getGroupBy().equals("defectCode") || req.getGroupBy().equals("defectLocation") ){
+                sb.append(" LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+            }
             sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
@@ -4842,119 +4845,119 @@ public class NonconformanceDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(req.getNcPn())) {
             if(req.getNcPn().contains("%") || req.getNcPn().contains("_")) {
-               sb.append(" and nc.NC_PN Like " + req.getNcPn() + " \n"); 
+               sb.append(" and nc.NC_PN Like '" + req.getNcPn() + "' \n");
             } else {
                sb.append(" and nc.NC_PN = '" + req.getNcPn() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
             if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
-               sb.append(" and nc.NCNUMBER Like " + req.getNcNumber() + " \n"); 
+               sb.append(" and nc.NCNUMBER Like '" + req.getNcNumber() + "' \n");
             } else {
                sb.append(" and nc.NCNUMBER = '" + req.getNcNumber() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcCommodity())) {
             if(req.getNcCommodity().contains("%") || req.getNcCommodity().contains("_")) {
-               sb.append(" and nc.NC_COMMODITY Like " + req.getNcCommodity() + " \n"); 
+               sb.append(" and nc.NC_COMMODITY Like '" + req.getNcCommodity() + "' \n");
             } else {
                sb.append(" and nc.NC_COMMODITY = '" + req.getNcCommodity() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcLocation())) {
             if(req.getNcLocation().contains("%") || req.getNcLocation().contains("_")) {
-               sb.append(" and nc.NC_LOCATION Like " + req.getNcLocation() + " \n"); 
+               sb.append(" and nc.NC_LOCATION Like '" + req.getNcLocation() + "' \n");
             } else {
                sb.append(" and nc.NC_LOCATION = '" + req.getNcLocation() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getWhoModified())) {
             if(req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
-               sb.append(" and nc.WHO_MODIFIED Like " + req.getWhoModified() + " \n"); 
+               sb.append(" and nc.WHO_MODIFIED Like '" + req.getWhoModified() + "' \n");
             } else {
                sb.append(" and nc.WHO_MODIFIED = '" + req.getWhoModified() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcDeptResp())) {
             if(req.getNcDeptResp().contains("%") || req.getNcDeptResp().contains("_")) {
-               sb.append(" and nc.NC_DEPT_RESP Like " + req.getNcDeptResp() + " \n"); 
+               sb.append(" and nc.NC_DEPT_RESP Like '" + req.getNcDeptResp() + "' \n");
             } else {
                sb.append(" and nc.NC_DEPT_RESP = '" + req.getNcDeptResp() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcPo())) {
             if(req.getNcPo().contains("%") || req.getNcPo().contains("_")) {
-               sb.append(" and nc.NC_PO Like " + req.getNcPo() + " \n"); 
+               sb.append(" and nc.NC_PO Like '" + req.getNcPo() + "' \n");
             } else {
                sb.append(" and nc.NC_PO = '" + req.getNcPo() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcSupplier())) {
             if(req.getNcSupplier().contains("%") || req.getNcSupplier().contains("_")) {
-               sb.append(" and nc.NC_SUPPLIER Like " + req.getNcSupplier() + " \n"); 
+               sb.append(" and nc.NC_SUPPLIER Like '" + req.getNcSupplier() + "' \n");
             } else {
                sb.append(" and nc.NC_SUPPLIER = '" + req.getNcSupplier() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcFactoryCode())) {
             if(req.getNcFactoryCode().contains("%") || req.getNcFactoryCode().contains("_")) {
-               sb.append(" and nc.NC_FACTORY_CODE Like " + req.getNcFactoryCode() + " \n"); 
+               sb.append(" and nc.NC_FACTORY_CODE Like '" + req.getNcFactoryCode() + "' \n");
             } else {
                sb.append(" and nc.NC_FACTORY_CODE = '" + req.getNcFactoryCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             if(req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
-               sb.append(" and nc.CUSTOMER_NUMBER Like " + req.getCustomerNumber() + " \n"); 
+               sb.append(" and nc.CUSTOMER_NUMBER Like '" + req.getCustomerNumber() + "' \n");
             } else {
                sb.append(" and nc.CUSTOMER_NUMBER = '" + req.getCustomerNumber() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getOperationCode())) {
             if(req.getOperationCode().contains("%") || req.getOperationCode().contains("_")) {
-               sb.append(" and nc.OPERATION_CODE Like " + req.getOperationCode() + " \n"); 
+               sb.append(" and nc.OPERATION_CODE Like '" + req.getOperationCode() + "' \n");
             } else {
                sb.append(" and nc.OPERATION_CODE = '" + req.getOperationCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcContract())) {
             if(req.getNcContract().contains("%") || req.getNcContract().contains("_")) {
-               sb.append(" and nc.NC_CONTRACT Like " + req.getNcContract() + " \n"); 
+               sb.append(" and nc.NC_CONTRACT Like '" + req.getNcContract() + "' \n");
             } else {
                sb.append(" and nc.NC_CONTRACT = '" + req.getNcContract() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcProject())) {
             if(req.getNcProject().contains("%") || req.getNcProject().contains("_")) {
-               sb.append(" and nc.NC_PROJECT Like " + req.getNcProject() + " \n"); 
+               sb.append(" and nc.NC_PROJECT Like '" + req.getNcProject() + "' \n");
             } else {
                sb.append(" and nc.NC_PROJECT = '" + req.getNcProject() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcPriority())) {
             if(req.getNcPriority().contains("%") || req.getNcPriority().contains("_")) {
-               sb.append(" and nc.NC_PRIORITY Like " + req.getNcPriority() + " \n"); 
+               sb.append(" and nc.NC_PRIORITY Like '" + req.getNcPriority() + "' \n");
             } else {
                sb.append(" and nc.NC_PRIORITY = '" + req.getNcPriority() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getNcProgramcode())) {
             if(req.getNcProgramcode().contains("%") || req.getNcProgramcode().contains("_")) {
-               sb.append(" and nc.NC_PROGRAMCODE Like " + req.getNcProgramcode() + " \n"); 
+               sb.append(" and nc.NC_PROGRAMCODE Like '" + req.getNcProgramcode() + "' \n");
             } else {
                sb.append(" and nc.NC_PROGRAMCODE = '" + req.getNcProgramcode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
             if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
-               sb.append(" and nc.WORK_ORDER Like " + req.getWorkOrder() + " \n"); 
+               sb.append(" and nc.WORK_ORDER Like '" + req.getWorkOrder() + "' \n");
             } else {
                sb.append(" and nc.WORK_ORDER = '" + req.getWorkOrder() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getProcessCode())) {
             if(req.getProcessCode().contains("%") || req.getProcessCode().contains("_")) {
-               sb.append(" and nc.PROCESS_CODE Like " + req.getProcessCode() + " \n"); 
+               sb.append(" and nc.PROCESS_CODE Like '" + req.getProcessCode() + "' \n");
             } else {
                sb.append(" and nc.PROCESS_CODE = '" + req.getProcessCode() + "' \n");
             }
@@ -4966,49 +4969,49 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         if(!StringHelper.isNullorEmpty(req.getLineDefectCode())) {
             if(req.getLineDefectCode().contains("%") || req.getLineDefectCode().contains("_")) {
-               sb.append(" and ln.DEFECT_CODE Like " + req.getLineDefectCode() + " \n"); 
+               sb.append(" and ln.DEFECT_CODE Like '" + req.getLineDefectCode() + "' \n");
             } else {
                sb.append(" and ln.DEFECT_CODE = '" + req.getLineDefectCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineDefectLocation())) {
             if(req.getLineDefectLocation().contains("%") || req.getLineDefectLocation().contains("_")) {
-               sb.append(" and ln.DEFECT_LOCATION Like " + req.getLineDefectLocation() + " \n"); 
+               sb.append(" and ln.DEFECT_LOCATION Like '" + req.getLineDefectLocation() + "' \n");
             } else {
                sb.append(" and ln.DEFECT_LOCATION = '" + req.getLineDefectLocation() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineDispositionCode())) {
             if(req.getLineDispositionCode().contains("%") || req.getLineDispositionCode().contains("_")) {
-               sb.append(" and ln.DISPOSITION Like " + req.getLineDispositionCode() + " \n"); 
+               sb.append(" and ln.DISPOSITION Like '" + req.getLineDispositionCode() + "' \n");
             } else {
                sb.append(" and ln.DISPOSITION = '" + req.getLineDispositionCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineCauseCode())) {
             if(req.getLineCauseCode().contains("%") || req.getLineCauseCode().contains("_")) {
-               sb.append(" and ln.CAUSE_CODE Like " + req.getLineCauseCode() + " \n"); 
+               sb.append(" and ln.CAUSE_CODE Like '" + req.getLineCauseCode() + "' \n");
             } else {
                sb.append(" and ln.CAUSE_CODE = '" + req.getLineCauseCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineComplaintCode())) {
             if(req.getLineComplaintCode().contains("%") || req.getLineComplaintCode().contains("_")) {
-               sb.append(" and ln.COMPLAINT_CODE Like " + req.getLineComplaintCode() + " \n"); 
+               sb.append(" and ln.COMPLAINT_CODE Like '" + req.getLineComplaintCode() + "' \n");
             } else {
                sb.append(" and ln.COMPLAINT_CODE = '" + req.getLineComplaintCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineProcessCode())) {
             if(req.getLineProcessCode().contains("%") || req.getLineProcessCode().contains("_")) {
-               sb.append(" and ln.PROCESS_CODE Like " + req.getLineProcessCode() + " \n"); 
+               sb.append(" and ln.PROCESS_CODE Like '" + req.getLineProcessCode() + "' \n");
             } else {
                sb.append(" and ln.PROCESS_CODE = '" + req.getLineProcessCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineSubassy())) {
             if(req.getLineSubassy().contains("%") || req.getLineSubassy().contains("_")) {
-               sb.append(" and ln.DISP_PN Like " + req.getLineSubassy() + " \n"); 
+               sb.append(" and ln.DISP_PN Like '" + req.getLineSubassy() + "' \n");
             } else {
                sb.append(" and ln.DISP_PN = '" + req.getLineSubassy() + "' \n");
             }
@@ -5021,21 +5024,21 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         if(!StringHelper.isNullorEmpty(req.getLineDispositionCode())) {
             if(req.getLineDispositionCode().contains("%") || req.getLineDispositionCode().contains("_")) {
-               sb.append(" and lnd.DISPOSITION Like " + req.getLineDispositionCode() + " \n"); 
+               sb.append(" and lnd.DISPOSITION Like '" + req.getLineDispositionCode() + "' \n");
             } else {
                sb.append(" and lnd.DISPOSITION = '" + req.getLineDispositionCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineCauseCode())) {
             if(req.getLineCauseCode().contains("%") || req.getLineCauseCode().contains("_")) {
-               sb.append(" and lnd.CAUSE_CODE Like " + req.getLineCauseCode() + " \n"); 
+               sb.append(" and lnd.CAUSE_CODE Like '" + req.getLineCauseCode() + "' \n");
             } else {
                sb.append(" and lnd.CAUSE_CODE = '" + req.getLineCauseCode() + "' \n");
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLineSubassy())) {
             if(req.getLineSubassy().contains("%") || req.getLineSubassy().contains("_")) {
-               sb.append(" and lnd.DISP_PN Like " + req.getLineSubassy() + " \n"); 
+               sb.append(" and lnd.DISP_PN Like '" + req.getLineSubassy() + "' \n");
             } else {
                sb.append(" and lnd.DISP_PN = '" + req.getLineSubassy() + "' \n");
             }

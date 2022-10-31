@@ -1,4 +1,4 @@
-// LINT_TAG D35E068110C07407891209CAD7DD24935DBE472E40A964FD6B03000B67C5EC5E
+// LINT_TAG 41B552336B22655E82AEC50DA1CDE4B8A5CC3D8772887F18218E5E1CF72BA469
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2155,7 +2155,7 @@ public class NonconformanceReportService {
                 break;
             case "processCode":
                 map.put("joinNc", "nc.PROCESS_CODE");
-                map.put("groupTable", "G_PROCESS_CODE");
+                map.put("groupTable", "G_PROCESS_CODES");
                 map.put("joinGroup", "PROCESS_CODE");
                 map.put("groupDesc", "PROCESS_DESC");
                 map.put("columnHeader2", "Process Code");
