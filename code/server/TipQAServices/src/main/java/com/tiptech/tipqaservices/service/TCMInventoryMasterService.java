@@ -1,4 +1,4 @@
-// LINT_TAG 65286707D7E26F387517D13F556DDE8BDD503D12C6CEB0C744F034884EF122D2
+// LINT_TAG FE8A58BFDDBEB64E6E1D47B79850C932260B62A804CBBAECF89F549C802E60C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -532,7 +532,7 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    private void tcmCreateTransactionRecord(TcmInventory inventoryRecord, Session session) throws SQLException {
+    private void tcmCreateTransactionRecord(TcmInventory inventoryRecord, Session session) throws Exception {
         SaveTcmTransactionInRecordRequestDTO inventoryTransactionRequestDTO = new SaveTcmTransactionInRecordRequestDTO();
         List<IMInventoryTransactionRecordDTO> inventoryTransactionRecords = new ArrayList<>();
         IMInventoryTransactionRecordDTO imInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
