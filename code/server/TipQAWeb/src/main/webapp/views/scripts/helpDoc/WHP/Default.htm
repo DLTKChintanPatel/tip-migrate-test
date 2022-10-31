@@ -2,23 +2,29 @@
 <html class="left-layout" data-mc-runtime-file-type="Default;TriPane">
     <head>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta charset="utf-8" /><title></title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title></title>
         <link rel="Stylesheet" href="Skins/Default/Stylesheets/TextEffects.css" />
         <link rel="Stylesheet" href="Skins/Default/Stylesheets/Styles.css" />
-        <script type="text/javascript" src="Resources/Scripts/custom.modernizr.js">
+        <link rel="Stylesheet" href="Skins/Default/Stylesheets/normalize.css" />
+        <link rel="Stylesheet" href="Skins/Default/Stylesheets/foundation_custom.css" />
+        <link rel="Stylesheet" href="Skins/Default/Stylesheets/offcanvas.css" />
+        <link rel="Stylesheet" href="Skins/Default/Stylesheets/Web.css" />
+        <link rel="Stylesheet" href="Skins/Default/Stylesheets/Tablet.css" />
+        <link rel="Stylesheet" href="Skins/Default/Stylesheets/Mobile.css" />
+        <script type="text/javascript" src="Content/Resources/Scripts/custom.modernizr.js">
         </script>
-        <script type="text/javascript" src="Resources/Scripts/jquery.min.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/jquery.min.js">
         </script>
-        <script type="text/javascript" src="Resources/Scripts/foundation.min.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/foundation.min.js">
         </script>
-        <script type="text/javascript" src="Resources/Scripts/plugins.min.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/plugins.min.js">
         </script>
-        <script type="text/javascript" src="Resources/Scripts/require.min.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/require.min.js">
         </script>
-        <script type="text/javascript" src="Resources/Scripts/require.config.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/require.config.js">
         </script>
-        <script type="text/javascript" src="Resources/Scripts/MadCapAll.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/MadCapAll.js">
         </script>
     </head>
     <body class="off-canvas hide-extras">
@@ -48,12 +54,17 @@
                 </div>
             </div>
         </div>
-        <div id="navigationResizeBar">
+        <div id="navigationResizeBar" class="show-for-xlarge-up columns navbar-offset">
             <div id="show-hide-navigation" class="needs-pie" dir="ltr" data-mc-style="Navigation Panel Hide Arrow">
             </div>
         </div>
-        <div id="body" data-mc-style="Main Page">
-            <div id="navigation" role="complementary">
+        <div id="body" class="row collapse" data-mc-style="Main Page">
+            <div id="navigation" class="small-2 columns" role="complementary">
+                <form id="search-sidebar" class="search-bar-container needs-pie" data-mc-style="Search Bar">
+                    <input id="search-field-sidebar" type="search" placeholder="Search" data-mc-style="Search Input" />
+                    <input id="responsive-search-index" type="search" class="tabs-panel-search" placeholder="Search Index" />
+                    <input id="responsive-search-glossary" type="search" class="tabs-panel-search" placeholder="Search Glossary" />
+                </form>
                 <div id="home" class=" image-then-text tab-icon" data-mc-style="Home Button"><span id="home-icon" class="tabs-nav-icon"></span><span id="home-text" class="tabs-nav-text">Home</span>
                 </div>
                 <div class="tabs">
@@ -129,7 +140,7 @@
                     </div>
                 </div>
             </div>
-            <div id="contentBody" class="needs-pie" data-mc-style="Topic Container">
+            <div id="contentBody" class="small-10 expand-for-small-10 columns non-collapsable needs-pie" role="main" data-mc-style="Topic Container">
                 <div id="responsiveHeader" class="needs-pie" data-mc-style="Header"><a href="Default.htm"><h1 class="logo" data-mc-style="Logo"><img src="Skins/Default/Stylesheets/Images/transparent.gif" alt="Logo" /></h1></a>
                     <div id="slideRight" class="toggle-topbar menu-icon"><a id="sidebarButton" href="#"><span></span></a>
                     </div>
@@ -197,7 +208,7 @@
                 </div>
             </div>
         </div>
-        <script type="text/javascript" src="Resources/Scripts/jquery.offcanvas.js">
+        <script type="text/javascript" src="Content/Resources/Scripts/jquery.offcanvas.js">
         </script>
         <script>
         $(document).foundation();

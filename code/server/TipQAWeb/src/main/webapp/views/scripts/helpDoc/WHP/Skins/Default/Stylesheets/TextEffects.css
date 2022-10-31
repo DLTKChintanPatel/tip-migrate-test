@@ -262,7 +262,7 @@ a.MCToggler_Open.MCTogglerHotSpot
 	margin-left: -13px;
 	width: 0;
 	height: 0;
-	border-bottom-color: #dcdcdc;
+	border-bottom-color: #ffffff;
 }
 
 .MCTextPopupBodyBottom .MCTextPopupArrow
@@ -272,7 +272,7 @@ a.MCToggler_Open.MCTogglerHotSpot
 	border-bottom: none;
 	top: auto;
 	bottom: -13px;
-	border-top-color: #dcdcdc;
+	border-top-color: #ffffff;
 }
 
 /**/
@@ -359,12 +359,14 @@ a.MCToggler_Open.MCTogglerHotSpot
 	float: left;
 	margin: 0 4px;
 	width: 1px;
+	color: #e1e1e1;
 	background-color: #e1e1e1;
 	height: 24px;
 }
 
 .button
 {
+	line-height: 22px;
 	position: relative;
 	/* need this to workaround CSS3PIE known issue: http://css3pie.com/documentation/known-issues/#z-index */
 	margin: 0px 4px;
@@ -374,21 +376,13 @@ a.MCToggler_Open.MCTogglerHotSpot
 	-webkit-border-radius: 3px;
 	-moz-border-radius: 3px;
 	border-radius: 3px;
+	-webkit-box-shadow: 0px 1px 0px 0px #FFF;
+	-moz-box-shadow: 0px 1px 0px 0px #FFF;
+	box-shadow: 0px 1px 0px 0px #FFF;
 	-moz-box-sizing: content-box;
 	-webkit-box-sizing: content-box;
 	box-sizing: content-box;
 	padding: 0;
-	background: #ececec;
-	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
-	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
-	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
-	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
-	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
-	-pie-background: linear-gradient(#ffffff, #ececec);
-	box-shadow: 0px 1px 0px #ffffff;
-	-webkit-box-shadow: 0px 1px 0px #ffffff;
-	-moz-box-shadow: 0px 1px 0px #ffffff;
 	padding-left: 0px;
 	padding-right: 0px;
 	padding-top: 0px;
@@ -405,7 +399,14 @@ a.MCToggler_Open.MCTogglerHotSpot
 	background-position: center center;
 	width: 22px;
 	height: 22px;
-	line-height: 22px;
+	background: #ececec;
+	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
+	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
+	-pie-background: linear-gradient(#ffffff, #ececec);
 }
 
 .button[disabled],
@@ -424,16 +425,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/left-arrow.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/left-arrow.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Navigate previous;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f8 url('Images/left-arrow.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/left-arrow.png') no-repeat center center;
 }
 
 .button.next-topic-button
@@ -446,35 +448,23 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/right-arrow.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/right-arrow.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Navigate next;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f8 url('Images/right-arrow.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/right-arrow.png') no-repeat center center;
 }
 
 .button.current-topic-index-button
 {
+	text-shadow: 0 1px 0 #FFF;
 	padding: 0 12px;
-	background: #ececec;
-	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
-	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
-	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
-	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
-	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
-	-pie-background: linear-gradient(#ffffff, #ececec);
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
-	text-shadow: 0px 1px 0px #ffffff;
-	-webkit-text-shadow: 0px 1px 0px #ffffff;
-	-moz-text-shadow: 0px 1px 0px #ffffff;
 	color: #6c6c6c;
 	font-size: 11px;
 	font-weight: bold;
@@ -486,9 +476,21 @@ a.MCToggler_Open.MCTogglerHotSpot
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	text-shadow-visibility: visible;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	display: block;
 	width: auto;
-	format: '{n} of {total}';
+	background: #ececec;
+	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
+	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
+	-pie-background: linear-gradient(#ffffff, #ececec);
 }
 
 .button.current-topic-index-button.disabled
@@ -506,16 +508,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/paragraph.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/paragraph.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Expand all;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f8 url('Images/paragraph.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/paragraph.png') no-repeat center center;
 }
 
 .button.collapse-all-button
@@ -528,16 +531,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f7 url('Images/collapse.png') no-repeat center center;
-	-pie-background: #f7f7f7 url('Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Collapse all;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f7 url('Images/collapse.png') no-repeat center center;
+	-pie-background: #f7f7f7 url('Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center;
 }
 
 .button.print-button
@@ -550,16 +554,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/printer.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/printer.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Print;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f8 url('Images/printer.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/printer.png') no-repeat center center;
 }
 
 .button.remove-highlight-button
@@ -572,16 +577,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/highlightClearlight.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/highlightClearlight.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px;
-	tooltip: Remove Highlights;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f8 url('Images/highlightClearlight.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/highlightClearlight.png') no-repeat center center;
 }
 
 .loading
@@ -608,34 +614,32 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .button.topic-ratings-button
 {
-	background: transparent url('Images/blue-star.png') no-repeat center center;
-	-pie-background: transparent url('Skins/Default/Stylesheets/Images/blue-star.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+	box-shadow: none;
 	border-top: none;
 	border-right: none;
 	border-bottom: none;
 	border-left: none;
-	background-size: 16px 16px;
 	width: 16px;
-	tooltip: Click a star to rate this topic;
+	background: transparent url('Images/blue-star.png') no-repeat center center;
+	-pie-background: transparent url('Skins/Default/Stylesheets/Images/blue-star.png') no-repeat center center;
+	background-size: 16px 16px;
 }
 
 .button.topic-ratings-empty-button
 {
-	background: transparent url('Images/grey-star.png') no-repeat center center;
-	-pie-background: transparent url('Skins/Default/Stylesheets/Images/grey-star.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+	box-shadow: none;
 	border-top: none;
 	border-right: none;
 	border-bottom: none;
 	border-left: none;
-	background-size: 16px 16px;
 	width: 16px;
-	tooltip: Click a star to rate this topic;
+	background: transparent url('Images/grey-star.png') no-repeat center center;
+	-pie-background: transparent url('Skins/Default/Stylesheets/Images/grey-star.png') no-repeat center center;
+	background-size: 16px 16px;
 }
 
 .button.login-button
@@ -648,16 +652,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/key.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/key.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Login;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f8 url('Images/key.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/key.png') no-repeat center center;
 }
 
 .button.edit-user-profile-button
@@ -670,16 +675,17 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f7 url('Images/editProfile2.png') no-repeat center center;
-	-pie-background: #f7f7f7 url('Skins/Default/Stylesheets/Images/editProfile2.png') no-repeat center center;
-	box-shadow: 0px 0px 0px #ffffff;
-	-webkit-box-shadow: 0px 0px 0px #ffffff;
-	-moz-box-shadow: 0px 0px 0px #ffffff;
 	border-top: solid 0px #e1e1e1;
 	border-right: solid 0px #e1e1e1;
 	border-bottom: solid 0px #e1e1e1;
 	border-left: solid 0px #e1e1e1;
-	tooltip: Edit user profile;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	background: #f7f7f7 url('Images/editProfile2.png') no-repeat center center;
+	-pie-background: #f7f7f7 url('Skins/Default/Stylesheets/Images/editProfile2.png') no-repeat center center;
 }
 
 /**/
@@ -718,7 +724,6 @@ a.MCToggler_Open.MCTogglerHotSpot
 	color: #749ab6;
 	font-size: 2em;
 	font-weight: bold;
-	label: Comments;
 }
 
 .comments
@@ -764,10 +769,10 @@ html.feedback-anonymous-enabled .comments .username
 
 .comments .timestamp
 {
-	font-weight: normal;
-	color: #888888;
+	color: #888;
 	font-family: Georgia;
 	font-size: 11px;
+	font-weight: normal;
 	font-style: italic;
 }
 
@@ -890,62 +895,52 @@ span.SearchHighlight
 
 span.SearchHighlight1
 {
-	background-color: #ffff66;
-	color: #000000;
+	
 }
 
 span.SearchHighlight2
 {
-	background-color: #a0ffff;
-	color: #000000;
+	
 }
 
 span.SearchHighlight3
 {
-	background-color: #99ff99;
-	color: #000000;
+	
 }
 
 span.SearchHighlight4
 {
-	background-color: #ff9999;
-	color: #000000;
+	
 }
 
 span.SearchHighlight5
 {
-	background-color: #ff66ff;
-	color: #000000;
+	
 }
 
 span.SearchHighlight6
 {
-	background-color: #880000;
-	color: #ffffff;
+	
 }
 
 span.SearchHighlight7
 {
-	background-color: #00aa00;
-	color: #ffffff;
+	
 }
 
 span.SearchHighlight8
 {
-	background-color: #886800;
-	color: #ffffff;
+	
 }
 
 span.SearchHighlight9
 {
-	background-color: #004699;
-	color: #ffffff;
+	
 }
 
 span.SearchHighlight10
 {
-	background-color: #990099;
-	color: #ffffff;
+	
 }
 
 .highlightGlossary,
@@ -965,5 +960,79 @@ span.SearchHighlight10
 	background-repeat: no-repeat;
 	font-weight: bold;
 	font-style: normal;
+}
+
+span.SearchHighlight.SearchHighlight1
+{
+	color: #000000;
+	background-color: #ffff66;
+}
+
+span.SearchHighlight.SearchHighlight2
+{
+	color: #000000;
+	background-color: #a0ffff;
+}
+
+span.SearchHighlight.SearchHighlight3
+{
+	color: #000000;
+	background-color: #99ff99;
+}
+
+span.SearchHighlight.SearchHighlight4
+{
+	color: #000000;
+	background-color: #ff9999;
+}
+
+span.SearchHighlight.SearchHighlight5
+{
+	color: #000000;
+	background-color: #ff66ff;
+}
+
+span.SearchHighlight.SearchHighlight6
+{
+	color: #ffffff;
+	background-color: #880000;
+}
+
+span.SearchHighlight.SearchHighlight7
+{
+	color: #ffffff;
+	background-color: #00aa00;
+}
+
+span.SearchHighlight.SearchHighlight8
+{
+	color: #ffffff;
+	background-color: #886800;
+}
+
+span.SearchHighlight.SearchHighlight9
+{
+	color: #ffffff;
+	background-color: #004699;
+}
+
+span.SearchHighlight.SearchHighlight10
+{
+	color: #ffffff;
+	background-color: #990099;
+}
+
+.button.test-button
+{
+	background-repeat: no-repeat;
+	background-position: center center;
+	background: #ececec;
+	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
+	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
+	-pie-background: linear-gradient(#ffffff, #ececec);
 }
 
