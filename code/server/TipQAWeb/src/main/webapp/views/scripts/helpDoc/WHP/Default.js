@@ -446,11 +446,11 @@ var helpSystemName = "Default.htm";
                             cshString += "&firstPick=true";
                     }
 
-                    var win = window.open(cshString, "_self" ,"_MCWebHelpCSH", browserOptions + size);
-					
+                    var win = window.open(cshString, "_MCWebHelpCSH", browserOptions + size);
+
                     // Bug 32051: Windows 7 64-bit is returning null from the call to window.open().
-                    //if (win != null)
-                    //    win.focus();
+                    if (win != null)
+                        win.focus();
                 }
 
                 skinName = skinName || idInfo.Skin;
