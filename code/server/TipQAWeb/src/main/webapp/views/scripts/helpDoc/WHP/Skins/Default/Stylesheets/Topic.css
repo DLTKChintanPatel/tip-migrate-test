@@ -523,10 +523,10 @@ a.glossaryTerm
 .popupBody
 {
 	color: #000000;
-	background-color: #dcdcdc;
 	border: solid 1px #000000;
 	margin: 0px;
 	padding: 5px;
+	background-color: #ffffff;
 }
 
 .MCWebHelpFramesetLink a
