@@ -1,4 +1,4 @@
-// LINT_TAG B0D523160CFCDEA313D50A5DBC35A2F630FFE9E23E8FC8FE695B8B5DF13EC2DA
+// LINT_TAG 90DB86ED35BF3EEFE369D0F6753CF398CDA1D9CED9410EB0290EEAAA1C5419ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,7 @@ public class AgentLogDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select LOG_ID, SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT, ");
         sql.append("LOG_DATE, LOG_LEVEL, LOG_TRACE, LOG_ID_FOR_EACH_RUN ");
-		sql.append("from G_AGENT_LOG");
+		sql.append("from G_AGENT_LOG ");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" WITH(NOLOCK) ");
         }
