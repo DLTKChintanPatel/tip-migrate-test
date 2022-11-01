@@ -1,4 +1,4 @@
-// LINT_TAG 67EA341A1BEE922C3E797EB244728E703398D3D75D407140D6CE2F10C1C4A5CF
+// LINT_TAG 374871F0EF76270A6D596C8AAEFF6C563CD973F2BEFAF8BB44D413432DD53128
 'use strict';
 
 const AP = new WeakMap();
@@ -55,7 +55,7 @@ class InventoryMasterDomain {
         this.gridListTotal = 0;
         this.associatedContainerQty = 0;
         this.duplicateAssociatedContainerQty = 0;
-        // grantTotal = gridListTotal + associatedContainerQty + initialContainerQty - duplicateAssociatedContainerQty
+        // grandTotal = gridListTotal + associatedContainerQty + initialContainerQty - duplicateAssociatedContainerQty
         this.grandTotal = this.currentSelectedIM.initialContainerQty != null ? this.currentSelectedIM.initialContainerQty : 0;
     }
 
