@@ -1,4 +1,4 @@
-// LINT_TAG D2F119BA45BF199B0ADF339053A5512D55C68AA7D78C220200D6EE0406ED9731
+// LINT_TAG 8936F619E22771BD3DB3F7EDB247A5C5D6DB4B22A404220F49DDEA956C482D99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,7 +171,8 @@ public class RiTransactDAO extends BaseDAO {
                 + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
                 + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n");
         if(isNullorEmpty(inventoryItemNumber)) {
-            sb.append( " AND RI_TRANSACT.INVENTORY_ITEM_NUMBER IS NULL \n");
+            sb.append( " AND (RI_TRANSACT.INVENTORY_ITEM_NUMBER IS NULL \n");
+            sb.append( " OR RI_TRANSACT.INVENTORY_ITEM_NUMBER = '') \n");
         } else {
             sb.append( " AND RI_TRANSACT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
         }
