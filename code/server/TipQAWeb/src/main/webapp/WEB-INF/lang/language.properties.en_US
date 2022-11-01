@@ -11549,3 +11549,4 @@ YOU_HAVE_SELECTED_A_RECORD_WHERE_THE_OPERATION_STATUS_IS_ALREADY_STARTED = You h
 YOU_HAVE_SELECTED_A_RECORD_WHERE_THERE_IS_NO_OPEN_AVAILABLE_QUANTITY = You have selected a record where there is no open available quantity
 COSTPOINT_VIEWS_VERSION= Costpoint Views Version
 IN_BATCH = In Batch %1%
+SN_MET_ENDING_SN_THRESHOLD_MANUAL = Serial Number Assignment has met the Ending Serial Number threshold. No further Serial Numbers can be assigned until the Serial Number Control limits have been adjusted.
