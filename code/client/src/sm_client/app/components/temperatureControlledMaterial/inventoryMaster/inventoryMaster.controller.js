@@ -1,4 +1,4 @@
-// LINT_TAG F273C225C021311972DF193BB87130F917FAAE306310E19B6CBEFD16640286DF
+// LINT_TAG 47749F4F10BF48A96A0D81F5D625ECAD37368AE80693BA923C4E504EA693C7D3
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1224,9 +1224,14 @@ class InventoryMasterController extends ComponentController {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ?
                             this.convertToProperDecimalValueForQty(args.value)
-                            : null;
-                        this.updateCopyModalCalculation(args.previousValue, value);
-                        e.row.data.initialContainerQty = value;
+                            : 0;
+
+                        if (!this.isValidInitialRecordQuantity(value)) {
+                            e.cancel = true;
+                        } else {
+                            this.updateCopyModalCalculation(args.previousValue, value);
+                            e.row.data.initialContainerQty = value;
+                        }
                     };
                 }
             }
@@ -1265,17 +1270,27 @@ class InventoryMasterController extends ComponentController {
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
-        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal) - this.convertToProperDecimalValueForQty(previousValue);
         this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
-            + this.convertToProperDecimalValueForQty(newValue));
-        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
             + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
             + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty)
-            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty);
+            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty));
     }
 
     convertToProperDecimalValueForQty(value) {
         return this.convertToProperDecimalValue(value, DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY);
+    }
+
+    isValidInitialRecordQuantity(value) {
+        let minNumber = 1, maxNumber = 9999999999;
+        if (value < 0 || value > maxNumber) {
+            let warngMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString())
+                .replace('%2%', maxNumber.toString());
+            this.messageDialogBoxService.show(warngMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 }
 
