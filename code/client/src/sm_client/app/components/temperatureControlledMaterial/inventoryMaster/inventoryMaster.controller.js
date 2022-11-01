@@ -1,4 +1,4 @@
-// LINT_TAG F273C225C021311972DF193BB87130F917FAAE306310E19B6CBEFD16640286DF
+// LINT_TAG 76406A572A29321D2142954FCB1B8B1E7A23DEC2E4F264628E3B08B661CF4081
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1224,7 +1224,7 @@ class InventoryMasterController extends ComponentController {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ?
                             this.convertToProperDecimalValueForQty(args.value)
-                            : null;
+                            : 0;
                         this.updateCopyModalCalculation(args.previousValue, value);
                         e.row.data.initialContainerQty = value;
                     };
@@ -1265,13 +1265,12 @@ class InventoryMasterController extends ComponentController {
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
-        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal) - this.convertToProperDecimalValueForQty(previousValue);
         this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
-            + this.convertToProperDecimalValueForQty(newValue));
-        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
             + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
             + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty)
-            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty);
+            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty));
     }
 
     convertToProperDecimalValueForQty(value) {
