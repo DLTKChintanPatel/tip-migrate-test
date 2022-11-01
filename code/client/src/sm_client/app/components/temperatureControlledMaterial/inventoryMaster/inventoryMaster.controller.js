@@ -1,4 +1,4 @@
-// LINT_TAG 76406A572A29321D2142954FCB1B8B1E7A23DEC2E4F264628E3B08B661CF4081
+// LINT_TAG 47749F4F10BF48A96A0D81F5D625ECAD37368AE80693BA923C4E504EA693C7D3
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1225,8 +1225,13 @@ class InventoryMasterController extends ComponentController {
                         let value = args.value ?
                             this.convertToProperDecimalValueForQty(args.value)
                             : 0;
-                        this.updateCopyModalCalculation(args.previousValue, value);
-                        e.row.data.initialContainerQty = value;
+
+                        if (!this.isValidInitialRecordQuantity(value)) {
+                            e.cancel = true;
+                        } else {
+                            this.updateCopyModalCalculation(args.previousValue, value);
+                            e.row.data.initialContainerQty = value;
+                        }
                     };
                 }
             }
@@ -1275,6 +1280,17 @@ class InventoryMasterController extends ComponentController {
 
     convertToProperDecimalValueForQty(value) {
         return this.convertToProperDecimalValue(value, DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY);
+    }
+
+    isValidInitialRecordQuantity(value) {
+        let minNumber = 1, maxNumber = 9999999999;
+        if (value < 0 || value > maxNumber) {
+            let warngMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString())
+                .replace('%2%', maxNumber.toString());
+            this.messageDialogBoxService.show(warngMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 }
 
