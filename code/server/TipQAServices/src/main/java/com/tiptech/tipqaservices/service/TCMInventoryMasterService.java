@@ -1,4 +1,4 @@
-// LINT_TAG 6484FCC5AB2779BAAA32E4250094E71B93A073FDF96A7EF91835169538138435
+// LINT_TAG 4A7EEB6A6A4A5BA0CF7744994A83AA94BEA02BA54E3DD46918AA3D0B788587DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -696,7 +696,9 @@ public class TCMInventoryMasterService {
             req.setInventory(inventory);
 
             processedResponse = processSaveOrUpdateInventory(session,  req, null, partObj);
-            inventoryList.add(processedResponse.getInventory());
+            if (!isNull(processedResponse.getInventory())) {
+                inventoryList.add(processedResponse.getInventory());
+            }
 
             if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
                 performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew(), req.getUpdateQtySn());
@@ -754,14 +756,23 @@ public class TCMInventoryMasterService {
                     if (!firstInventoryNumber) {
                         List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
                         for(RiTransact trans : transList) {
+                            // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
+                            // Excluding quantity from the same inventory row that is to be updated with the new initial container quantity
+                            if (!isNullorEmpty(trans.getInventoryItemNumber())
+                                    && tcmInventory.getInventoryItemNumber().equals(trans.getInventoryItemNumber())) {
+                                continue;
+                            }
                             transQty = transQty.add(trans.getQtySn());
 
                         }
                     }
 
-                    List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
                     BigDecimal sumQty = transQty.add(tcmInventory.getInitialContainerQty());
-                    if ((riRecord.getLotQty().compareTo(sumQty) != 1) && (isNull(rTrans) || rTrans.isEmpty())) {
+                    boolean qtyLimitExceeded = riRecord.getLotQty().compareTo(sumQty) == -1;
+//                    Note: rTrans value should be equivalent to riTransList that's being populated in checkInventoryRIFromHost
+//                    List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
+//                    boolean lotCodeValidation = isNull(rTrans) || rTrans.isEmpty();
+                    if (qtyLimitExceeded ) {
                             response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                     }
                 }
