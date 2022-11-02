@@ -715,7 +715,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CHANGE_PRIORITY"
+                "helpdoc_key":             "PRIORITY"
             },
             {
                 "id":                      "whoModified",
