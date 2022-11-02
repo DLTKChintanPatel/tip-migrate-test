@@ -1,4 +1,4 @@
-// LINT_TAG 45A37F3BDBCA143A31275A89C5C6130D782201BA4D551CA8C384217F71544756
+// LINT_TAG 1962B809AE2189F0D5B9368EDF94C6D162763EE8F24A1294BD67E097653B308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -756,6 +756,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woBomUpperSql.append(viewName);
         woBomUpperSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
         woBomUpperSql = appendLastRun(woBomUpperSql);
+        addWareHouseFilter(agentOptions, woBomUpperSql);
+        addOrganizationIdFilter(agentOptions, woBomUpperSql, agentInfo);
         woBomUpperSql.append(" ) B ORDER BY B.UL_PART_NUMBER, B.UL_PART_REV, B.WORK_ORDER, B.BOM_CONFIG_ID ");
 
         Session session = null;
@@ -765,6 +767,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             String[] orgIds = getOrganizationIDFilters(agentOptions);
             SQLQuery query = session.createSQLQuery(woBomUpperSql.toString());
             query.setParameterList("orgIds", orgIds);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
 
             hostBomUppers = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
