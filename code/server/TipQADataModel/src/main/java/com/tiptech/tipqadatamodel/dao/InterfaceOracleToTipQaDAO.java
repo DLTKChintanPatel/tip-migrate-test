@@ -1,4 +1,4 @@
-// LINT_TAG BC145F91DDA7AA2E6D3673BCF8A0BDAC6F18DCA8C6DFB5EE06021D959E86526C
+// LINT_TAG 2EDC13DAB3BC1F565D9494F1D39970F0CD004CA9934A9AA35988D21B44ECEC9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2294,7 +2294,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentASLStatus", interfaceAgentLogDTO);
         } finally {
-            completeAgentLogForAgent("ASL Status", interfaceAgentLogDTO);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
         }
         return true;
     }
