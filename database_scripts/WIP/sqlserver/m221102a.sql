@@ -5,7 +5,7 @@
    date: 11/02/2022
    versions: 10.0.0.17
    issue: TWJ-8690
-   desc: Altering CORRECT column CA_DRAW_NUM length from 20 to 30.
+   desc: Altering CORRECT and CORRECT_HIST column CA_DRAW_NUM length from 20 to 30.
 */
 
 DECLARE @filename varchar(10)
@@ -29,6 +29,13 @@ Else
         if @ex > 0
 		begin
 	        ALTER TABLE CORRECT
+                ALTER COLUMN CA_DRAW_NUM nvarchar(30);
+		end;
+
+        set @ex = dbo.columnExists('CORRECT_HIST', 'CA_DRAW_NUM');
+        if @ex > 0
+		begin
+	        ALTER TABLE CORRECT_HIST
                 ALTER COLUMN CA_DRAW_NUM nvarchar(30);
 		end;
 

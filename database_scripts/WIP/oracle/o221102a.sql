@@ -5,7 +5,7 @@
    date: 11/02/2022
    versions: 10.0.0.17
    issue: TWJ-8690
-   desc:  Altering CORRECT column CA_DRAW_NUM length from 20 to 30.
+   desc:  Altering CORRECT and CORRECT_HIST column CA_DRAW_NUM length from 20 to 30.
 */
 
 DECLARE 
@@ -31,6 +31,13 @@ BEGIN
     BEGIN
        EXECUTE IMMEDIATE
           'ALTER TABLE CORRECT
+                MODIFY CA_DRAW_NUM VARCHAR2(30)';
+           EXCEPTION
+              WHEN column_not_exists THEN
+                NULL;
+        
+        EXECUTE IMMEDIATE
+          'ALTER TABLE CORRECT_HIST
                 MODIFY CA_DRAW_NUM VARCHAR2(30)';
            EXCEPTION
               WHEN column_not_exists THEN
