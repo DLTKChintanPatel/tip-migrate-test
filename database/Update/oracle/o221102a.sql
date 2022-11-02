@@ -11,8 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o221102a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -35,15 +35,16 @@ BEGIN
            EXCEPTION
               WHEN column_not_exists THEN
                 NULL;
-        
+    END;
+	
+    BEGIN
         EXECUTE IMMEDIATE
           'ALTER TABLE CORRECT_HIST
                 MODIFY CA_DRAW_NUM VARCHAR2(30)';
            EXCEPTION
               WHEN column_not_exists THEN
                 NULL;
-    END;
-	
+	END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
