@@ -1,4 +1,4 @@
-// LINT_TAG 4A7EEB6A6A4A5BA0CF7744994A83AA94BEA02BA54E3DD46918AA3D0B788587DE
+// LINT_TAG E352738216A0C5D4356D15D4F25C4B87C57E67184E639E5750FFA5340A21F3BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -750,29 +750,32 @@ public class TCMInventoryMasterService {
 
                     List<String> traceFromHost = getTraceFromHost(riRecord);
                     boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
-                    List<RiTransact> riTransList = new ArrayList<>();
-                    boolean firstInventoryNumber = checkInventoryRIFromHost(riTransList, fromHost, session, riRecord, tcmInventory, isNew);
+                    boolean hostLotCodeMismatch = false;
 
-                    if (!firstInventoryNumber) {
-                        List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
-                        for(RiTransact trans : transList) {
-                            // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
-                            // Excluding quantity from the same inventory row that is to be updated with the new initial container quantity
-                            if (!isNullorEmpty(trans.getInventoryItemNumber())
-                                    && tcmInventory.getInventoryItemNumber().equals(trans.getInventoryItemNumber())) {
-                                continue;
+                    List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
+                    if (transList.size() > 0) {
+                        RiTransact riTrans = transList.get(0);
+                        // For host Receiver with Lot Code traceable Transaction row, if attempted to associate an Inventory with a mismatched LOT Code
+                        if (isNew && fromHost && isNullorEmpty(riTrans.getInventoryItemNumber())) {
+                            if ((!isNullorEmpty(riTrans.getLotCode()) && !riTrans.getLotCode().equals(tcmInventory.getLotCode()))) {
+                                hostLotCodeMismatch = true;
                             }
-                            transQty = transQty.add(trans.getQtySn());
-
+                        } else {
+                            for(RiTransact trans : transList) {
+                                // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
+                                // Excluding quantity from the same inventory row that is to be updated with the new initial container quantity
+                                if (!isNullorEmpty(trans.getInventoryItemNumber())
+                                        && tcmInventory.getInventoryItemNumber().equals(trans.getInventoryItemNumber())) {
+                                    continue;
+                                }
+                                transQty = transQty.add(trans.getQtySn());
+                            }
                         }
                     }
 
                     BigDecimal sumQty = transQty.add(tcmInventory.getInitialContainerQty());
                     boolean qtyLimitExceeded = riRecord.getLotQty().compareTo(sumQty) == -1;
-//                    Note: rTrans value should be equivalent to riTransList that's being populated in checkInventoryRIFromHost
-//                    List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
-//                    boolean lotCodeValidation = isNull(rTrans) || rTrans.isEmpty();
-                    if (qtyLimitExceeded ) {
+                    if (qtyLimitExceeded || hostLotCodeMismatch) {
                             response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                     }
                 }
