@@ -1,4 +1,4 @@
-// LINT_TAG 2E570284DBA8D199B4C8C789F498C7A13329B7606DBA12C296A217F06350BEEC
+// LINT_TAG 33657FAA97ECE50595994698CBBE6EEDBCA93413EC5A48AF4446D79F0D5892A8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -929,8 +929,10 @@ class InventoryMasterController extends ComponentController {
                         transactionList.forEach(item => {
                             if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
                                 result.associatedContainerQty += item.qtySn;
+                                // Excluding double counting the quantity for current Inventory Number
+                                // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
                                 if (item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber) {
-                                    this.domain.duplicateAssociatedContainerQty += item.qtySn;
+                                    this.domain.duplicateAssociatedContainerQty = this.domain.currentSelectedIM.initialContainerQty;
                                 }
                             }
                         });
