@@ -1,4 +1,4 @@
-// LINT_TAG 68395D25C05BF79621B68E692E372A766FB58FC5471CAB6073250B0C16C0A818
+// LINT_TAG E41E06806FD597B15D898F427263B1F396177368426593262814635E82BDEAD1
 /**
  * Base controller class
  */
@@ -1881,7 +1881,7 @@ class ComponentController {
             if (nameObj.dataField === 'rStatus') {
                 obj.caption = "R Status";
             } else if (moduleName == "TCM" && nameObj.dataField == 'toolNum') {
-                obj.caption = this.lang.STORAGE_LOCATION;
+                obj.caption = this.getVariMessage("STORAGE_LOCATION_ASSET_NUMBER");
             }
             return obj;
         });
@@ -3170,7 +3170,7 @@ class ComponentController {
         }
         if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
             document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-            this.$state.go('app.shopfloorexecution.sfelist');
+            this.$state.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
             return;
         }
         if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
@@ -3358,6 +3358,45 @@ class ComponentController {
                 "display": this.vari[0].COMPLETE
             }
         ];
+    }
+
+    makeValidFloatingPointData (argValue, left, right) {
+        if (left && right && argValue) {
+            let originalData = argValue;
+            let negative = false;
+            if (originalData.startsWith('-')) {
+                negative = true;
+                originalData = originalData.slice(1);
+            }
+            let integerVal = "", partialVal = "";
+            let indexOfPoint = originalData.indexOf(".");
+            let list = originalData.split(".");
+            if (indexOfPoint != 0) {
+                integerVal = list[0].substr(0, Math.min(left, list[0].length));
+            }
+            if (indexOfPoint != -1 && (indexOfPoint + 1) != originalData.length) {
+                partialVal = list[1].substr(0, Math.min(right, list[1].length));
+            }
+            let finalData = (indexOfPoint != -1 && right > 0) ? integerVal + "." + partialVal : integerVal;
+            if (negative) {
+                finalData = "-" + finalData;
+            }
+            argValue = finalData;
+        }
+        return argValue;
+    }
+
+    convertToProperDecimalValue( value, precision) {
+        /**
+             Sometimes Decimal Sum produces invalid result in JavaScript.
+             For Example : .1 + .2 = .300000000000004.
+             To Avoid this type of problem this function will shape the Decimal value.
+         */
+        if (this.isNullOrEmptyZeroAsNotNull(value)) {
+            return 0;
+        }
+        value = Number(value);
+        return Number(value.toFixed(precision));
     }
 }
 

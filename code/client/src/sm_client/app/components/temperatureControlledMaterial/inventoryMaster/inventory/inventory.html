@@ -35,11 +35,11 @@
         <div class="col-xs-4">
             <div class="row">
                 <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
-                <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
+                <span class="required" ng-show="vm.assetNumberRequired()">*</span>
             </div>
             <div class="row">
                 <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" capitalize="true" maxlength="50"
-                       ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.showToolNumAsterisk()}" 
+                       ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.assetNumberRequired()}" 
                        type="text" ng-model="vm.record.toolNum" ng-blur="vm.findStorageLocationOnBlur(true)"
                        style="width:80%" name="toolNumInput" autocomplete="off" list="storageLocMRUList"
                        ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:2')">
@@ -583,9 +583,23 @@
                 <label>{{vm.vari[0].INITIAL_CONTAINER_QTY}}</label>
             </div>
             <div class="row">
-                <input id="initContainerQty" ng-change="vm.dataChanged()" class="form-control" type="number"
-                       ng-model="vm.record.initialContainerQty" validate-number min=0 max=9999999999
-                       style="width:80%" name="none" autocomplete="off">
+                <input id="initContainerQty" 
+                    ng-change="vm.dataChanged()"
+                    onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                    class="form-control" type="number"
+                    ng-model="vm.record.initialContainerQty" validate-number 
+                    style="width:80%" name="none" autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].PARENT_INVENTORY_ITEM_NUMBER}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control" ng-disabled="true" type="text"
+                        ng-model="vm.record.parentInventoryItemNumber" style="width:80%">
             </div>
         </div>
     </div>
@@ -670,7 +684,10 @@
                             <label >{{vm.vari[0].INITIAL_CONTAINER_QTY}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input id="initContainerQtyInModal" validate-number min=0 max=9999999999 type="number" class="form-control" ng-model="vm.initContainerQtyFromModal"  name="none" autocomplete="off"/>
+                            <input id="initContainerQtyInModal" validate-number  
+                            type="number" class="form-control" ng-model="vm.initContainerQtyFromModal"  
+                            onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                            name="none" autocomplete="off"/>
                         </div>
                     </div>                  
                     </br>

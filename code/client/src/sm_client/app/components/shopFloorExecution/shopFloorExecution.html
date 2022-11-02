@@ -2490,7 +2490,7 @@
                                 <label>{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input id="transactMaterialModalTransactionQuantity" type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
+                                <input id="transactMaterialModalTransactionQuantity" type="text" ng-disabled="vm.disableToalQtyToAllocate" validate-number class="form-control no-spin" step="any" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
                             </div>
                         </div>
                     </div>
@@ -2536,7 +2536,10 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" 
+                        ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.checkAndPrepInventoryItemDataOnBlur()" 
+                        ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" 
+                        ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">

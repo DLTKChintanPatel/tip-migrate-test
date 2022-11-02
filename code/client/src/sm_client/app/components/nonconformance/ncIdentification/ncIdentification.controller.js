@@ -1,4 +1,4 @@
-// LINT_TAG E65A2397EEE12F5707AB05F9B60DA024F47F4D06A0E4B50901BB6716748A4165
+// LINT_TAG 77C32BE93E1059E92BBCBA70B60999F43464A26A509593AB0D4C74D79A71A60A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,7 +35,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain) {
-        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
+        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain);
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
@@ -79,16 +79,6 @@ class NcIdentificationController extends NonconformanceController {
             this.goToApprovals = $stateParams.goToApprovals;
         }
 
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                if (this.isDisabledFromSFE()) {
-                    this.domain.userHasEditAccess = false;
-                }
-            }
-        } else {
-            this.domain.externalDomain = null;
-        }
         this.userData = this.dataService.getUser().getUserData();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.ncIdentificationService = ncIdentificationService;
@@ -2582,7 +2572,7 @@ class NcIdentificationController extends NonconformanceController {
         if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus && (!editWoRevValue || editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;

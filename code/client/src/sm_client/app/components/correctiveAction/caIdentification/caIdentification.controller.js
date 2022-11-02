@@ -1,4 +1,4 @@
-// LINT_TAG F9F49556CE65A1846C55205C0CA80420B44689853D632EFFF1A9E0805F99D434
+// LINT_TAG 5793C8966C4663269CE0A2D822A9ABC7F17DC0AC42EC43E32E9622A71DBE3817
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1008,7 +1008,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caDrawNum",
                 "ngChangeEventName":       "dataModified",
-                "maxlength":               20,
+                "maxlength":               30,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

@@ -1,4 +1,4 @@
-// LINT_TAG 36D541B5A189E5626B96932D2A811C8228943B6DBA2A1CB751EC331C6D6AB5D4
+// LINT_TAG D9D524B2A19346CD558B32813C6A274A4C7F8FC8DD83FEF63826963B669BEF81
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -33,6 +33,9 @@ class ShopFloorExecutionDomain {
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
         this.enums = new Enums();
+
+        this.snPwadmin = {};
+        this.tcmSetup = {};
 
         this.infoTI = {
             "queryType":      'SFE_TI',

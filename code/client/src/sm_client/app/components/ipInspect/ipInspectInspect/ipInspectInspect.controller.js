@@ -1,4 +1,4 @@
-// LINT_TAG 9020A93DE9C809A2B2B22BDD97E7575A5A13106D94D0FE568A381771485ACAC8
+// LINT_TAG 4BEFA5A0421AC38F5FFADF32BB4E970F5F97882B70AA66803686B6107C0339CB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -92,7 +92,7 @@ class IpInspectInspectController extends IpInspectController {
         $scope.$on( 'IP_RECORD_SAVE', function () {
             let rows = [];
             for (var i = 0; i < self.ipInspectInspectionGridData.length; i++) {
-                if (self.ipInspectInspectionGridData[i].pk == self.selectedCriteria.pk) {
+                if (self.ipInspectInspectionGridData[i].ipNumResultPk == self.selectedCriteria.ipNumResultPk) {
                     rows.push(self.ipInspectInspectionGridData[i]);
                 }
                 if (self.isInAutoAcceptMode) {
@@ -216,7 +216,7 @@ class IpInspectInspectController extends IpInspectController {
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                            if (this.ipInspectInspectionGridData[i].pk == this.selectedCriteria.pk) {
+                            if (this.ipInspectInspectionGridData[i].ipNumResultPk == this.selectedCriteria.ipNumResultPk) {
                                 rows.push(this.ipInspectInspectionGridData[i]);
                             }
                         }
@@ -1865,7 +1865,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
                 this.resetSaveChecks();
-                super.ipDataWasSaved();
+                //super.ipDataWasSaved();
             }
         } );
     }
@@ -2003,7 +2003,7 @@ class IpInspectInspectController extends IpInspectController {
                             this.domain.setFlagChange(false);
                             this.unlockIP( false );
                             this.resetSaveChecks();
-                            super.ipDataWasSaved();
+                            //super.ipDataWasSaved();
                             this.isInAutoAcceptMode = false;
                         }
                     }
