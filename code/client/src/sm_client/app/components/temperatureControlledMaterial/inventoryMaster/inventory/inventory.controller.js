@@ -1,4 +1,4 @@
-// LINT_TAG FF891D06312E8DCCCF25ED5CA5C36D06CAED4CCCCBC0875208BB87FE74700E38
+// LINT_TAG 8632BFF903B9B4A3D437A33CF98C150A4CC101D13F967935489E32320DC1E4BA
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -423,7 +423,14 @@ class inventoryController extends InventoryMasterController {
     saveData(validationSuppress, acceptedWarn) {
         const self = this;
 
-        if (this.isInitialQuantityFieldEmpty()) {
+        let initConainerQtyValidation = this.validateInitContainerQty(this.record.initialContainerQty);
+
+        if (initConainerQtyValidation.validation == false) {
+            this.messageDialogBoxService.show(initConainerQtyValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    angular.element("#initContainerQty").focus();
+                }, 100);
+            });
             return;
         }
 
@@ -1483,27 +1490,31 @@ class inventoryController extends InventoryMasterController {
         return this.isOnlyNullOrEmpty(this.record.poNumber) && this.isOnlyNullOrEmpty(this.record.poReleaseNum) && this.isOnlyNullOrEmpty(this.record.poLine);
     }
 
-    validateInitContainerQty() {
+    validateInitContainerQty(value) {
         let validateResult = {
             "validation":     true,
             "warningMessage": ""
         };
-        if (Number.isNaN(this.initContainerQtyFromModal) || this.isNullOrUndefined(this.initContainerQtyFromModal)) {
-            if (this.isNullOrUndefined(this.initContainerQtyFromModal)) {
+        let minNumber = 0, maxNumber = 10000000000;
+        if (Number.isNaN(value) || this.isNullOrUndefined(value)) {
+            if (this.isNullOrUndefined(value)) {
                 validateResult.warningMessage = this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK");
             } else {
                 validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_FORMAT");
             }
             validateResult.validation = false;
-        } else if (this.initContainerQtyFromModal < 0) {
-            validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN").replace('%1%', "0");
+        } else if (value <= minNumber) {
+            validateResult.warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MIN").replace('%1%', minNumber.toString());
+            validateResult.validation = false;
+        } else if (value >= maxNumber) {
+            validateResult.warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MAX").replace('%1%', maxNumber.toString());
             validateResult.validation = false;
         }
         return validateResult;
     }
 
     initContainerClickOk() {
-        let initConainerQtyValidation = this.validateInitContainerQty();
+        let initConainerQtyValidation = this.validateInitContainerQty(this.initContainerQtyFromModal);
 
         if (initConainerQtyValidation.validation == true) {
             angular.element('#initContainerQtyModal').modal('hide');
@@ -1521,16 +1532,6 @@ class inventoryController extends InventoryMasterController {
     initContainerClickCancel() {
         angular.element('#initContainerQtyModal').modal('hide');
         this.cancelChanges();
-    }
-
-    isInitialQuantityFieldEmpty() {
-        if ( this.isNullOrUndefined(this.record.initialContainerQty) ) {
-            this.messageDialogBoxService.show(this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                angular.element("#initContainerQty").trigger('focus');
-            });
-            return true;
-        }
-        return false;
     }
 
     getNextContainerVal() {
