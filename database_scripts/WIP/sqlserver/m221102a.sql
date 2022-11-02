@@ -26,7 +26,7 @@ Else
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
 		set @ex = dbo.columnExists('CORRECT', 'CA_DRAW_NUM');
-        if @ex < 1
+        if @ex > 0
 		begin
 	        ALTER TABLE CORRECT
                 ALTER COLUMN CA_DRAW_NUM nvarchar(30);

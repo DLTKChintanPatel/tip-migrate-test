@@ -31,9 +31,9 @@ BEGIN
     BEGIN
        EXECUTE IMMEDIATE
           'ALTER TABLE CORRECT
-                MODIFY COLUMN CA_DRAW_NUM VARCHAR2(30)';
+                MODIFY CA_DRAW_NUM VARCHAR2(30)';
            EXCEPTION
-              WHEN object_exists THEN
+              WHEN column_not_exists THEN
                 NULL;
     END;
 	
