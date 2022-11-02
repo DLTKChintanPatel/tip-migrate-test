@@ -1,4 +1,4 @@
-// LINT_TAG 8632BFF903B9B4A3D437A33CF98C150A4CC101D13F967935489E32320DC1E4BA
+// LINT_TAG 424637B618E85C338DF85653590A0A171ADDDB8FBA1135F3FD3A372CC121FF6A
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -568,6 +568,7 @@ class inventoryController extends InventoryMasterController {
                 self.domain.inventoryMasterListGridData.push(self.domain.currentSelectedIM);
             }
         }
+        self.domain.currentIMIndex = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
         self.clearFlags();
         self.domain.allInventoryStatusList.forEach(row => {
             if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
