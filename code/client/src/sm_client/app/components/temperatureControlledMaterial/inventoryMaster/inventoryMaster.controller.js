@@ -1,4 +1,4 @@
-// LINT_TAG 47749F4F10BF48A96A0D81F5D625ECAD37368AE80693BA923C4E504EA693C7D3
+// LINT_TAG 33657FAA97ECE50595994698CBBE6EEDBCA93413EC5A48AF4446D79F0D5892A8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -929,8 +929,10 @@ class InventoryMasterController extends ComponentController {
                         transactionList.forEach(item => {
                             if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
                                 result.associatedContainerQty += item.qtySn;
+                                // Excluding double counting the quantity for current Inventory Number
+                                // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
                                 if (item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber) {
-                                    this.domain.duplicateAssociatedContainerQty += item.qtySn;
+                                    this.domain.duplicateAssociatedContainerQty = this.domain.currentSelectedIM.initialContainerQty;
                                 }
                             }
                         });
@@ -1283,11 +1285,14 @@ class InventoryMasterController extends ComponentController {
     }
 
     isValidInitialRecordQuantity(value) {
-        let minNumber = 1, maxNumber = 9999999999;
-        if (value < 0 || value > maxNumber) {
-            let warngMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString())
-                .replace('%2%', maxNumber.toString());
-            this.messageDialogBoxService.show(warngMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        let warningMessage, minNumber = 0, maxNumber = 10000000000;
+        if ( value <= minNumber ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MIN").replace('%1%', minNumber.toString());
+        } else if ( value >= maxNumber ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MAX").replace('%1%', maxNumber.toString());
+        }
+        if (warningMessage) {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

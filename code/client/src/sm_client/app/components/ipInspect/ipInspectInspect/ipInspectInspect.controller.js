@@ -1,4 +1,4 @@
-// LINT_TAG 8D122AD926B5413D3C153FC825C7A9D29DBEBFC92727F938E63B37778C3D8D73
+// LINT_TAG 4BEFA5A0421AC38F5FFADF32BB4E970F5F97882B70AA66803686B6107C0339CB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -92,7 +92,7 @@ class IpInspectInspectController extends IpInspectController {
         $scope.$on( 'IP_RECORD_SAVE', function () {
             let rows = [];
             for (var i = 0; i < self.ipInspectInspectionGridData.length; i++) {
-                if (self.ipInspectInspectionGridData[i].pk == self.selectedCriteria.pk) {
+                if (self.ipInspectInspectionGridData[i].ipNumResultPk == self.selectedCriteria.ipNumResultPk) {
                     rows.push(self.ipInspectInspectionGridData[i]);
                 }
                 if (self.isInAutoAcceptMode) {
@@ -216,7 +216,7 @@ class IpInspectInspectController extends IpInspectController {
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                            if (this.ipInspectInspectionGridData[i].pk == this.selectedCriteria.pk) {
+                            if (this.ipInspectInspectionGridData[i].ipNumResultPk == this.selectedCriteria.ipNumResultPk) {
                                 rows.push(this.ipInspectInspectionGridData[i]);
                             }
                         }
