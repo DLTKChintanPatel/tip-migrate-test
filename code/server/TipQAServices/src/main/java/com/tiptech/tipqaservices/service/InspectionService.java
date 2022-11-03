@@ -3573,14 +3573,13 @@ public class InspectionService {
             }
 
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
-
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipRecord.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
             logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + req.getBusinessUnit() );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit() );
-            List<String> buList = new ArrayList<String>();
-            buList.add(ipRecord.getBusinessUnit());
-            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             if ( req.isIsCompleting() ) {
                 logger.log( Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " getIpCreateOutboundOnComplete=" + gBusinessUnit.getIpCreateOutboundOnComplete() );
                 if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnComplete() ) ) ) {
