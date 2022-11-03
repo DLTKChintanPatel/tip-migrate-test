@@ -1,4 +1,4 @@
-// LINT_TAG 7940827FFDECECEB16AE927E7E3ACD286CE297593CC1FDECF916BCA1583328FD
+// LINT_TAG 10309BB666F0F51F5999307638B5B0376074F2902A247732B53899B6B48D350C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1149,7 +1149,7 @@ public class ReportService {
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
             if (!StringHelper.isNullorEmpty(memoTextForReportDTO.getText())) {
-                specInstructEditorDTO.setText(memoTextForReportDTO.getText());
+                specInstructEditorDTO.setText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoTextForReportDTO.getText()));
             } else if (memoTextForReportDTO.getHtmlTable() != null) {
                 specInstructEditorDTO.setHtmlTable(memoTextForReportDTO.getHtmlTable());
             } else if (memoTextForReportDTO.getImage() != null) {

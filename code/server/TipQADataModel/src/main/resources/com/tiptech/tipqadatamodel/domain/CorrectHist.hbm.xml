@@ -109,7 +109,7 @@
       </column>
     </property>
     <property name="caDrawNum" type="string">
-      <column length="20" name="CA_DRAW_NUM">
+      <column length="30" name="CA_DRAW_NUM">
         <comment>Drawing Number: The drawing number of the part associated with the document.</comment>
       </column>
     </property>

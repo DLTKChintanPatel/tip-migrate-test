@@ -1,4 +1,4 @@
-// LINT_TAG FEF02EAE511E349C70FAEFFBCCB4CA7009FF6425329C4B1EEE4FBF4871D3EA17
+// LINT_TAG F419B7BD81AE970DAAB2882297DA2BA27E2A199C20FE61EDA70B18220EE11A77
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -167,7 +167,7 @@ public class InterfacePurgeRecordService {
                     purgeParentRecords(session, table, agentInfo, logId, logs);
                     tx.commit();
                 } catch (Exception e) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfacePurgeRecordService.purgeRecordsForAgent Exception while purging record from" + table , logs);
                     logger.error(e);
                     if (tx != null) {
@@ -180,7 +180,7 @@ public class InterfacePurgeRecordService {
                 }
             }
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfacePurgeRecordService.purgeRecordsForAgent Exception: " + e.getMessage());
             logger.error("InterfacePurgeRecordService.purgeRecordsForAgent Exception: ", e);
         } finally {
@@ -311,7 +311,7 @@ public class InterfacePurgeRecordService {
         int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, true,
                 !relatedTables.isEmpty(), purgeRecordDate);
         if(recordsPurged > 0) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Purging Successfully Processed Records From " + tableName
                             +(!isNull(purgeRecordDate)  ? " which are older than "+ purgeRecordDate : " ") , logs);
 
@@ -338,7 +338,7 @@ public class InterfacePurgeRecordService {
          int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, false,
                  !relatedTables.isEmpty(), null);
          if(recordsPurged > 0) {
-             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                      "Purging Records From " + tableName , logs);
          }
         for(String table : relatedTables) {

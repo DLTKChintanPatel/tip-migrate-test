@@ -1,4 +1,4 @@
-// LINT_TAG A98CE0500CA254E9244032AB5EE7A2A62116B8C20FE8ACEFBC5DDCA20F53DBD2
+// LINT_TAG AD8BA42A4CF945F5C7959C5DD648C6FE8621294FBF9AF412B46C61848CD16C1A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -37,7 +37,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     private static final String suffixWebserviceUrl = "/webservices/cpwwsgenericmodulews";
 
     private static final String concatenationKeyForTokenUserNameAndSysName = "__";
-    
+
     @Autowired
     Jaxb2Marshaller marshaller;
 
@@ -158,7 +158,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         request.setSystemName(deltekOptions.deltekSystem);
         request.setCompanyId(materialTransactionRecord.getHostOrganization());
         request.setDocument(processXMLStringForDocumentOfMaterialTransactionInsert(materialTransactionRecord, gHostTransDisp, currentDate));
-        agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, interfaceAgentLogDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Material Transaction Out Record \n" +
+        agentLog.addNextAgentLogSplittingLogTrace(agentInfo, interfaceAgentLogDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Material Transaction Out Record \n" +
                 request.getDocument() , interfaceAgentLogDTO.getLogs());
         CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
@@ -315,7 +315,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
         return xml;
     }
-    
+
     public CpwwsgenericmoduleServiceClientBaseResponseDTO insertOperationInspection(GHostTrans operationInsp, AgentInfoDTO agentInfo,
                                                                                     String interfaceTimeZoneId) throws SQLException {
         CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();

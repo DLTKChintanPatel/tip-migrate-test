@@ -1,4 +1,4 @@
-// LINT_TAG 661A4A48D99504C20EF8CAD069483A6829797BA37FB12911E496F50E8DEF2233
+// LINT_TAG 38466C1641D0CE7B81DCAC423F6AE8AC730EB274E11E2371B48CA71FAF2898E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,35 +38,35 @@ import java.util.Objects;
 @Repository(value = "StgRepairOrderDAO")
 @Transactional
 public class StgRepairOrderDAO {
-    
+
     final static Logger logger = LogManager.getLogger(StgRepairOrderDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
     @Autowired
     private DateUtils dateUtils;
-    
+
     public GRepairOrders getRepairOrder(String businessUnit, String repairNumber){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRepairOrders.class);
         cr.add(Restrictions.eq("repairNumber", repairNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GRepairOrders repairOrder = (GRepairOrders) cr.uniqueResult();   
+        GRepairOrders repairOrder = (GRepairOrders) cr.uniqueResult();
         if (Objects.isNull(repairOrder)) {
             repairOrder = new GRepairOrders();
             repairOrder.setRepairNumber(repairNumber);
             repairOrder.setBusinessUnit(businessUnit);
-            
+
             //defaults for new record
             repairOrder.setRStatus("A");
         }
         return repairOrder;
     }
-    
+
     public List<StgRepairOrder> getRepairOrders(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
@@ -77,7 +77,7 @@ public class StgRepairOrderDAO {
         List<StgRepairOrder> response = (List<StgRepairOrder>) cr.list();
         return response;
     }
-     
+
     private void validateRepairOrder(StgRepairOrder repairOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(repairOrder, logId, agentInfo, currentTime, logs);
@@ -87,7 +87,7 @@ public class StgRepairOrderDAO {
     public Boolean saveRepairOrder(StgRepairOrder repairOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
         try {
             validateRepairOrder(repairOrder, logId, agentInfo, logs);
@@ -103,16 +103,16 @@ public class StgRepairOrderDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved repairOrder: " + repairOrder.getRepairNumber(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + repairOrder, logs);
             }
             response = true;
-        } 
+        }
         catch (Exception e) {
             repairOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved repairOrder: " + repairOrder.getRepairNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -121,8 +121,8 @@ public class StgRepairOrderDAO {
         } finally {
             session.close();
         }
-        
+
         return response;
     }
-    
+
 }

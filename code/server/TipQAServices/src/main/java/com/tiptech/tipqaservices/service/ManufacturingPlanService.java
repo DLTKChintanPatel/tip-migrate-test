@@ -1,4 +1,4 @@
-// LINT_TAG E904A4BD3030A5E67A147893598E4A875A9848F4A07D8AE65372E2AC8529F8C5
+// LINT_TAG F2DC6B5EEC640802875C6C116263B47902E3075645D4494D3CA14AD05245EAB9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -514,6 +514,8 @@ public class ManufacturingPlanService {
                         if (!isNull(operationCode)) {
                             opstep.setCommonOperation(operationCode.getCommonOperation());
                             opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                            opstep.setOperationDesc(operationCode.getOperationDesc());
+                            opstep.setPreventIfPriorIncomplete(operationCode.getPreventIfPriorIncomplete());
                         }
                     }
                     if (isNull(opstep.getOperationHours())) {
@@ -3977,7 +3979,14 @@ public class ManufacturingPlanService {
         if(routeCode != null) {
             copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
-            List<GRouteOperationStepsDetailsDTO> routeOpStepData = getRouteOperationStepsDetailsForRoute(routeCode);
+            List<GRouteOperationStepsDetailsDTO> routeOpStepData = routeCodeDetails.getOperationSteps().stream().
+                    map((routeCodeDetail) -> {
+                        GRouteOperationStepsDetailsDTO opStepsDetail = new GRouteOperationStepsDetailsDTO();
+                        copyProperties(routeCodeDetail, opStepsDetail);
+                        return opStepsDetail;
+                    })
+                    .collect(Collectors.toList());
+
             if(request.getIsWasReport()) {
                 routeOpStepData = mergeOpStepWithPreviousPlanRevOpSteps(request, routeCode.getRouteCode(), routeOpStepData);
             }
