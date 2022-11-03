@@ -1,4 +1,4 @@
-// LINT_TAG D7B86BDAB448A57F1B319A15EA2C2D266D4BF012D8C3FC24B74F633E51B0ACC7
+// LINT_TAG 8394358A1A97B8C04F8414545215B368E887931B79440ADCDF96CE6DA6C58F13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,14 +233,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return super.processAgentOnce(request);
     }
 
-    private boolean isWorkOrderExist(String workOrder, String businessUnit) {
-        GWorkOrders gWorkOrders = stgWorkOrderDAO.getWorkOrder(businessUnit, workOrder);
-        if(isNull(gWorkOrders) || gWorkOrders.getGWorkOrdersPk() == 0) {
-            StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder, "A");
-            return !isNull(stgWorkOrder);
-        }
-        return true;
-    }
+//    private boolean isWorkOrderExist(String workOrder, String businessUnit) {
+//        GWorkOrders gWorkOrders = stgWorkOrderDAO.getWorkOrder(businessUnit, workOrder);
+//        if(isNull(gWorkOrders) || gWorkOrders.getGWorkOrdersPk() == 0) {
+//            StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder, "A");
+//            return !isNull(stgWorkOrder);
+//        }
+//        return true;
+//    }
 
     private StgWorkOrder getWorkOrderInSystem(String workOrder, String businessUnit) {
         StgWorkOrder workOrderInSystem = null;
@@ -1304,13 +1304,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         }
                         hostRecordDate = (Date) queryResult[15];
                         currentWorkOrder = (String) queryResult[0];
-
-                        boolean workOrderExists = isWorkOrderExist(currentWorkOrder, agentInfo.getBusinessUnit());
-                        if (!workOrderExists) {
-                            //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
-                            currentDate = null;
-                            continue;
-                        }
+//                        Commenting this check under TWJ-8667; Ref: TQ-2409
+//                        boolean workOrderExists = isWorkOrderExist(currentWorkOrder, agentInfo.getBusinessUnit());
+//                        if (!workOrderExists) {
+//                            //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+//                            currentDate = null;
+//                            continue;
+//                        }
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Work Order Picklist record: " + currentWorkOrder, logs);
                         StgWoPickList stgWoPickList = new StgWoPickList();

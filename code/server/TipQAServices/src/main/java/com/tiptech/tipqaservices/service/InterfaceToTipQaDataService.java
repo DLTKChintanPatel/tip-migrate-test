@@ -1,4 +1,4 @@
-// LINT_TAG A7577825E41784543521F87D401F19274BE64893638BC8FF27E3F04B2F9A5617
+// LINT_TAG 663192E129FD9F463397E494FFF95EA6BF5615F65C8A3829D0682BB2A48FCEF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3631,7 +3631,8 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentPickList", uniqueIdentifier, interfaceAgentLogDTO);
         }
-
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Completed Work Order Picklist", logs);
         if (agentRecordProcessCount > 0L) {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
