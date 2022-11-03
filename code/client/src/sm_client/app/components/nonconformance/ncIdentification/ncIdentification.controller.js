@@ -2572,7 +2572,11 @@ class NcIdentificationController extends NonconformanceController {
         if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus && (!editWoRevValue || editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            if (editWoRevValue) {
+                this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            } else {
+                this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus) || this.readOnlyBasedOnSupplier(element);
+            }
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
