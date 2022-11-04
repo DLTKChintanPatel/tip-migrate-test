@@ -1,4 +1,4 @@
-// LINT_TAG 8AD3E0B957F765BFFDE224FDFC45BBF327B03110DDD64A921F30A289C75D3A6
+// LINT_TAG B75BEB45C0B22A00BA74C2C4C6C1D39732545ADCD579C25D6FED9E76C87AF52E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,14 @@ import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessedStgRecordCountDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -586,11 +588,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
             }
-
-
-            String completionLog = AgentUtil.getCompletionLog (agentInfo);
-            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog,true);
-
+            addAgentCompletionLogAndSummaryLog(agentInfo, interfaceAgentLogDTO, logId);
         } catch (Exception e) {
             String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;
             String stackTraceMessage = "";
@@ -598,8 +596,27 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage(), stackTraceMessage);
             logger.error(e);
         }
-
         return response;
+    }
+
+    private void addAgentCompletionLogAndSummaryLog(AgentInfoDTO agentInfo, InterfaceAgentLogDTO agentLogDto, long logId) throws Exception {
+        String completionLog = AgentUtil.getCompletionLog (agentInfo);
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog, true);
+        List<AgentLogDTO> logs = new ArrayList<>();
+        for(ProcessedStgRecordCountDTO stgRecordCount: agentLogDto.getProcessedStgRecordCountList()) {
+            if(stgRecordCount.getTotalProcessedRecord() > 0) {
+                String summaryLogForAgent = generateSummaryLog(stgRecordCount.getAgentName(), stgRecordCount.getTotalProcessedRecord());
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, summaryLogForAgent, logs);
+            }
+        }
+        if(logs.size() > 0) {
+            agentLog.pushAgentLog(logs, true);
+        }
+        return;
+    }
+
+    private String generateSummaryLog(String agentName, int recordCount) {
+        return agentName + ": Staged " + recordCount + " Records";
     }
 
     private void purgeInterfaceRecords(AgentInfoDTO agentInfo) throws Exception {

@@ -510,6 +510,9 @@ public class SfeClockDAO extends BaseDAO {
         sql.append("AND SFE_CLOCK.CLOCK_SN=(SELECT MAX(sfe.CLOCK_SN) FROM SFE_CLOCK sfe WHERE\n" +
                 "sfe.BUSINESS_UNIT=:businessUnit AND \n" +
                 "sfe.WORK_ORDER = SFE_CLOCK.WORK_ORDER AND \n" +
+                "sfe.STEP_ORDER = SFE_CLOCK.STEP_ORDER AND \n" +
+                "sfe.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB AND \n" +
+                "sfe.OPERATION_CODE = SFE_CLOCK.OPERATION_CODE AND \n" +
                 "sfe.LOGINID = SFE_CLOCK.LOGINID\n" +
                 "GROUP BY WORK_ORDER)\n" +
                 "AND SFE_CLOCK.TRANSACT_TYPE= 'I' ");

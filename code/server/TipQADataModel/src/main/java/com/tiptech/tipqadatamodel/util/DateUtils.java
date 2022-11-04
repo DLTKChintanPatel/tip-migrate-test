@@ -1,4 +1,4 @@
-// LINT_TAG A9379D31A61D15BB74E0A412E0CD21F53EE61D1E30D0B5BC83C459C51448E556
+// LINT_TAG 509429F8E9925780CDFDEA2C5B718D089977E2B56E43AAA8B1470DDC417A1AD3
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -738,6 +738,10 @@ public class DateUtils {
         List<TimeZoneInfo> timeZoneInfoList = new ArrayList<>();
 
         for(String zoneId : timeZones) {
+            // Excluding deprecated Unix timezones (starting with SystemV)
+            if (zoneId.contains("SystemV")) {
+                continue;
+            }
             TimeZoneInfo timeZoneInfo = new TimeZoneInfo();
             ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.of(zoneId));
             ZoneOffset zoneOffset = zonedDateTime.getOffset();

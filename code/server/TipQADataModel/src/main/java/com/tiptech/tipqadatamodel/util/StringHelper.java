@@ -1,4 +1,4 @@
-// LINT_TAG BBEDE59158A62E214A5C3A16B29F5A4632EBDA76707DC4B58EB46B68EED1C49D
+// LINT_TAG F911C58A6246D0CA034F711B96F5F02D3201DFE76CD75BDB44611752C17F2738
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -398,12 +398,10 @@ public final class StringHelper {
                 .replace("<em ","<i ")
                 .replace("<em>","<i>")
                 .replace("</em>","</i>")
-                .replace("<div>","<br>")
+                .replaceAll("(<div>)+","<br>")
                 .replace("</div>","")
                 .replace("<p>","<br>")
-                .replace("</p>","")
-                //Adding to combat nested div tags on japser report
-                .replace("<br><br>","<br>");
+                .replace("</p>","");
     }
     
     public static String filterMemoTextForPdf(String memoHtml) {
