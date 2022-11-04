@@ -22,7 +22,7 @@
                         min="1900-01-01"
                         max="9999-12-31"
                         show-message-in-modal="true"
-                        ng-readonly="vm.disableInput()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation')"></tip-date-field>
+                        ng-readonly="vm.disableInput()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:049')"></tip-date-field>
                 </div>
             </div>
             <div class="row">
@@ -31,7 +31,7 @@
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.lastEscLoginid" maxlength="8" ng-change="vm.escalationUpdated()"
                             ng-disabled="vm.disableInput()" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESC_ID, 'Last_Escalation_ID')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESC_ID, 'Last_Escalation_ID', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:050')" >
                         <span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.disableInput()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationId()"><i
@@ -43,14 +43,14 @@
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" ng-disabled="vm.disableInput()" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:051')" >
                     </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.resultObject.whoModified" readonly name="none" />
+                        <input type="text" class="form-control" ng-model="vm.resultObject.whoModified" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:052')" readonly name="none" />
                     </div>
                 </div>
             </div>
@@ -58,7 +58,7 @@
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedCorrectHours(vm.resultObject.dateModified)" readonly name="none" />
+                        <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedCorrectHours(vm.resultObject.dateModified)" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:053')" readonly name="none" />
                     </div>
                 </div>
             </div>

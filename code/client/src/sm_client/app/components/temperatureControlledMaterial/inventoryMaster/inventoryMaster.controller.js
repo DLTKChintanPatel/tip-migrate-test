@@ -1,4 +1,4 @@
-// LINT_TAG A2761EC92A6ADE3B21542287C62064F4CA2737F8CB62B34F252BA39E996A539E
+// LINT_TAG 33657FAA97ECE50595994698CBBE6EEDBCA93413EC5A48AF4446D79F0D5892A8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -11,6 +11,8 @@ import GridController from '../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../grid/grid.controller';
+
+const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -64,6 +66,7 @@ class InventoryMasterController extends ComponentController {
         this.setAccess();
         this.getActiveStatuses();
         this.getPwAdmin();
+        this.prepareWarningMessageList();
 
         this.qrOpts = {
             "margin": 1,
@@ -71,6 +74,19 @@ class InventoryMasterController extends ComponentController {
 
         this.qrImage = angular.element("#inventorymaster-qrcode")[0];
         this.qrImage.src = "";
+    }
+
+    prepareWarningMessageList() {
+        this.yesNoModalMessageList = [
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
+        ];
+
+        this.receiveNumberWarnMessages = [
+            ...this.yesNoModalMessageList,
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
+        ];
     }
 
     disableChangeStatus() {
@@ -127,7 +143,13 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        this.selectedInventoryData = [];
+        if (!this.$state.current.name.includes('inventorymasterlist')) {
+            let currentInventoryMasterRecord = lodash.cloneDeep(this.domain.currentSelectedIM);
+            this.selectedInventoryData.push(currentInventoryMasterRecord);
+        } else {
+            this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        }
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList = [];
         for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
@@ -815,21 +837,43 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    deleteOrReactivateSelectedRecord() {
-        const self = this;
+    deleteOrReactivateSelectedRecord(skipReceiverValidation) {
         let params = {
-            "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
-            "businessUnit":   this.userData.businessUnit,
+            "tcmInventoryPk":         this.domain.currentSelectedIM.tcmInventoryPk,
+            "businessUnit":           this.userData.businessUnit,
+            "risn":                   this.domain.currentSelectedIM.risn,
+            "inventoryItemNumber":    this.domain.currentSelectedIM.inventoryItemNumber,
+            "skipReceiverValidation": skipReceiverValidation,
+            "rStatus":                this.domain.currentSelectedIM.rStatus,
         };
 
-        this.dataService.deleteOrReactivateInventory(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = self.vari[0][data.data.message];
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataService.deleteOrReactivateInventory(params).then(response => {
+            let data = response.data;
+            if (data.message) {
+                let warningMessage = "";
+                if (this.yesNoModalMessageList.includes(data.message)) {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+                        if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.deleteOrReactivateSelectedRecord(true);
+                        }
+                    });
+                } else {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
-                self.removeFromGrid();
+                this.removeFromGrid();
             }
         });
+    }
+
+    populateWarningMessageReplaceableValues(message) {
+        let warningMessage = this.getVariMessage(message);
+        if (this.receiveNumberWarnMessages.includes(message)) {
+            warningMessage = warningMessage.replace("%1%", this.domain.currentSelectedIM.receiverNumber);
+        }
+        return warningMessage;
     }
 
     removeFromGrid() {
@@ -885,6 +929,11 @@ class InventoryMasterController extends ComponentController {
                         transactionList.forEach(item => {
                             if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
                                 result.associatedContainerQty += item.qtySn;
+                                // Excluding double counting the quantity for current Inventory Number
+                                // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
+                                if (item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber) {
+                                    this.domain.duplicateAssociatedContainerQty = this.domain.currentSelectedIM.initialContainerQty;
+                                }
                             }
                         });
                     }
@@ -1175,9 +1224,16 @@ class InventoryMasterController extends ComponentController {
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'initialContainerQty') {
                     e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? this.getToFixedOrIntegerValue(args.value, 3) : null;
-                        this.updateCopyModalCalculation(args.previousValue, value);
-                        e.row.data.initialContainerQty = value;
+                        let value = args.value ?
+                            this.convertToProperDecimalValueForQty(args.value)
+                            : 0;
+
+                        if (!this.isValidInitialRecordQuantity(value)) {
+                            e.cancel = true;
+                        } else {
+                            this.updateCopyModalCalculation(args.previousValue, value);
+                            e.row.data.initialContainerQty = value;
+                        }
                     };
                 }
             }
@@ -1216,11 +1272,30 @@ class InventoryMasterController extends ComponentController {
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
-        this.domain.gridListTotal -= previousValue;
-        this.domain.gridListTotal += newValue;
-        this.domain.grandTotal = this.domain.gridListTotal
-            + this.domain.associatedContainerQty
-            + this.domain.currentSelectedIM.initialContainerQty;
+        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
+            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty)
+            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty));
+    }
+
+    convertToProperDecimalValueForQty(value) {
+        return this.convertToProperDecimalValue(value, DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY);
+    }
+
+    isValidInitialRecordQuantity(value) {
+        let warningMessage, minNumber = 0, maxNumber = 10000000000;
+        if ( value <= minNumber ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MIN").replace('%1%', minNumber.toString());
+        } else if ( value >= maxNumber ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MAX").replace('%1%', maxNumber.toString());
+        }
+        if (warningMessage) {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG C6B5B024211A5C911E624C1BDEA196F70F52FFF3414D440E88A457E3F4F1622A
+// LINT_TAG E41E06806FD597B15D898F427263B1F396177368426593262814635E82BDEAD1
 /**
  * Base controller class
  */
@@ -3170,7 +3170,7 @@ class ComponentController {
         }
         if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
             document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-            this.$state.go('app.shopfloorexecution.sfelist');
+            this.$state.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
             return;
         }
         if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
@@ -3384,6 +3384,19 @@ class ComponentController {
             argValue = finalData;
         }
         return argValue;
+    }
+
+    convertToProperDecimalValue( value, precision) {
+        /**
+             Sometimes Decimal Sum produces invalid result in JavaScript.
+             For Example : .1 + .2 = .300000000000004.
+             To Avoid this type of problem this function will shape the Decimal value.
+         */
+        if (this.isNullOrEmptyZeroAsNotNull(value)) {
+            return 0;
+        }
+        value = Number(value);
+        return Number(value.toFixed(precision));
     }
 }
 

@@ -7,14 +7,14 @@
                 </div>
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
                     <select multiple class="form-control" ng-model="vm.queryData.cmType" ng-options="option.type as option.fullDesc for option in vm.cmTypeList"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type')" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:045')" ></select>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CM_NUMBER}}">{{vm.vari[0].CM_NUMBER}}</label>
                     <input type="text" maxlength="12" class="form-control  has-feedback" ng-model="vm.queryData.cmNumber"  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CM_NUMBER, 'CM_Number')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].CM_NUMBER, 'CM_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:046')" />
                 </div>
             </div>
             <div class="row">
@@ -24,7 +24,7 @@
                         min="1900-01-01"
                         max="9999-12-31"
                         show-message-in-modal="true"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation')" ></tip-date-field>
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:047')" ></tip-date-field>
                 </div><br />
             </div><br/>
             <div class="row">
@@ -32,7 +32,7 @@
                     <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/>
                     <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
                     <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus"
-                    ng-focus="vm.helpModalListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection')">
+                    ng-focus="vm.helpModalListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:048')">
                     <option value="NEW">{{vm.vari[0].NEW}}</option>
                     <option value="WP">{{vm.vari[0].WP}}</option>
                     <option value="WA">{{vm.vari[0].WA}}</option>

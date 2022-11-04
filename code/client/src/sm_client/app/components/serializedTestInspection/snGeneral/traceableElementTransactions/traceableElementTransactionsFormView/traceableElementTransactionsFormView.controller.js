@@ -1,4 +1,4 @@
-// LINT_TAG 8D924F7B337C765E44407DCC0E5A41FFC7A04E9B171DE918746D4869AB0F4461
+// LINT_TAG E3CEB4503CAC559FC454DDF5D5FB1AEA8269B98CCFCA49CE550D66B707891B9E
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -365,10 +365,12 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'dataSource': 'vm.results'
+        };
+        gridConfig.editing = {
+            'allowUpdating': false,
+            'allowDeleting': false,
+            'allowAdding':   false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

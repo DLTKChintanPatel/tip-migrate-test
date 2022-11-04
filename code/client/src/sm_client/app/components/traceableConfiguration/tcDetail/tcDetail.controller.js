@@ -1,4 +1,4 @@
-// LINT_TAG 120AE6F4965137F3A1423B6B5CF0695D104EA1BB76FEE6A91383076C1FE74772
+// LINT_TAG 430CD77DC6513011A8D440777900E92A6C8F4986D1A4E70B967888E2A191D3B1
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4696,7 +4696,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.$timeout(() => {
                 dataGrid.selectRowsByIndexes([ this.tcLowerLevelList.length - 1 ]);
             }, 100);
-            this.haveChangesBeenMade = true;
+            this.domain.isRowUpdated = true;
             // this.hasAddData = true;
             this.lockIfUnlocked();
         });

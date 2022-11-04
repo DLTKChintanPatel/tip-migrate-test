@@ -1,4 +1,4 @@
-// LINT_TAG C0BA7BC27179C59A9B5C79F36D7A4EED64DFE9523D0684A7E57A8F08515033F1
+// LINT_TAG 102E940AD8FF3C44D5B2416512F583AAA463A3DB5B9E20309D5233C948D0ED2A
 'use strict';
 
 class Enums {
@@ -2219,6 +2219,12 @@ class Enums {
         //Tcm Host Inventory
         this.TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer";
         this.TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName";
+
+        //Group management completetion validation status
+        this.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED = "not started";
+        this.GROUP_MANGEMENT_VALIDATION_COMPLETED = "completed";
+        this.GROUP_MANAGEMENT_VALIDATION_FAILED = "failed";
+        this.GROUP_MANAGEMENT_DATA_SEGMENT_VALIDATION_FAILED = "failedWithDataSegment";
     }
 }
 

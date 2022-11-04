@@ -1,4 +1,4 @@
-// LINT_TAG 6A650B64C040037EDAF04FC3EBC131BC2F315F7446DC4D76DFB8F4B4FCA40572
+// LINT_TAG 77C32BE93E1059E92BBCBA70B60999F43464A26A509593AB0D4C74D79A71A60A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2572,7 +2572,11 @@ class NcIdentificationController extends NonconformanceController {
         if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            if (editWoRevValue) {
+                this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            } else {
+                this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus) || this.readOnlyBasedOnSupplier(element);
+            }
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
