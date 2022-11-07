@@ -1,4 +1,4 @@
-// LINT_TAG A9379D31A61D15BB74E0A412E0CD21F53EE61D1E30D0B5BC83C459C51448E556
+// LINT_TAG 42A49881CB85FB200467A1945979EC788CF4458F1075D5CEF70BB379E9BE3620
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -29,7 +29,6 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
@@ -823,6 +822,25 @@ public class DateUtils {
             date = convertToUTCTimezone(date, timeZoneId);
             mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
         }
+    }
+
+    public String getMonthYearFromDate(Date date, String pattern) throws  Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM";
+        }
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
+    }
+
+    public String getDateString(Date date, String pattern) throws Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM-dd";
+        }
+
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
     }
 }
 
