@@ -1,4 +1,4 @@
-// LINT_TAG E6D84F5918260A6EE3E90BC7D3DEFCEA797157C5C4D2AF0A8FDA266DA8BA8F36
+// LINT_TAG 6AB3681F5400F9D08EEA92D0C5682608C3F76B1B9369ADDBCE4743941F07EB25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1833,12 +1833,12 @@ class IpInspectController extends ComponentController {
 
                                     if ( this.domain.externalDomain ) {
                                         this.scope.$emit('IP_INSP_CREATED_UPDATE_OP_STATUS');
-                                        this.domain.externalDomain.refreshData = true;
+                                        //this.domain.externalDomain.refreshData = true;
                                     }
                                 });
                             }
                             //TODO
-                            this.ipDataWasSaved();
+                            //this.ipDataWasSaved();
                             //this.navigateToListTab();
                         }
                     } );

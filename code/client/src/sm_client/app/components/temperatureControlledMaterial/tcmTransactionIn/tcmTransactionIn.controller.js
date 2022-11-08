@@ -1,4 +1,4 @@
-// LINT_TAG 2DA1AA9C573B8D64FB3718C6061080F77E040491042AF27E6D0926B3BEFAC53A
+// LINT_TAG AC78A654A97DD93C9DECBA3B75CEDBA44AE0EDDECD53BAC128258330A9AB30A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -1061,12 +1061,21 @@ class TcmTransactionInController extends ComponentController {
         }, 0);
     }
 
+    setAssetNumberRelatedFields(row) {
+        if (!lodash.isEmpty(row)) {
+            this.currentRecord.toolNum = row.toolNum;
+            this.currentRecord.storageType = row.storageType;
+        } else {
+            this.currentRecord.toolNum = null;
+            this.currentRecord.storageType = null;
+        }
+        this.currentRecord.stockRoomLocation = null;
+        this.filterStockRoomLocationDropDownList(row);
+    }
+
     assetNumberFindFormGridClickOK(rows) {
         if (rows.length > 0) {
-            this.currentRecord.toolNum = rows[0].toolNum;
-            this.currentRecord.storageType = rows[0].storageType;
-            this.currentRecord.stockRoomLocation = null;
-            this.filterStockRoomLocationDropDownList(rows[0]);
+            this.setAssetNumberRelatedFields(rows[0]);
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
     }
@@ -1232,7 +1241,11 @@ class TcmTransactionInController extends ComponentController {
                     return;
                 }
                 let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
-                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+                if (valid) {
+                    this.setAssetNumberRelatedFields(data.data.gtMasterList[0]);
+                } else {
+                    this.setAssetNumberRelatedFields(null);
+                }
             });
         } else {
             this.gtLocationList = [];

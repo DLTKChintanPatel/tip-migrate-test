@@ -1,4 +1,4 @@
-// LINT_TAG 2BD30CBC53E7A4AE68F1F5696B757DAC4D620FB89DD1126A81E5ED53ED88200E
+// LINT_TAG 49432A9CDA4ECF8344E39B44D953AEEAC67814351E793D336B80A7E89A142C9C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,19 +52,6 @@ class InventoryItemNumberFindFormController extends ComponentController {
         this.inventoryItemNumberListGridData = [];
         this.findForm = {};
         this.isOKDisabled = true;
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getInventoryStatusByStatusType(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (lodash.size(this.inventoryStatusList) < 1) {
-                    var inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
-                    this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
-                }
-            });
     }
 
     setup ( forcedPartNumber, traceMethod ) {
@@ -351,6 +338,23 @@ class InventoryItemNumberFindFormController extends ComponentController {
     partNumberFindFormClickCancel () {
         this.hideSubModalForm('partNumberQuery');
     }
+
+    getInventoryStatusList(inventoryStatus) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "statusType":   inventoryStatus ? inventoryStatus : ""
+        };
+        this.dataService.getInventoryStatusByStatusType(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                    this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
+                }
+            });
+    }
 }
 
 export function openInventoryItemNumberFindForm ( pageScope, context, traceMethod, forcedPartNumber, inventoryStatus, selectionModeMultiple ) {
@@ -359,10 +363,7 @@ export function openInventoryItemNumberFindForm ( pageScope, context, traceMetho
     woff.lang = parentScope.vari[0];
     woff.setup( forcedPartNumber, traceMethod );
     woff.context = context;
-    if (inventoryStatus) {
-        woff.inventoryStatusList = [ inventoryStatus ];
-        woff.findForm.inventoryStatus = inventoryStatus;
-    }
+    woff.getInventoryStatusList(inventoryStatus);
     if (selectionModeMultiple == true) {
         multiSelect = true;
     } else {
