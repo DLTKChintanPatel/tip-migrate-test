@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 04/27/2022
+       date: 11/08/2022
    versions: 10.0.0.17
       issue: TWJ-7677
        desc: Adding menu item for Server Log Maintenance
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm220427a'
+select @filename = 'm221108a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
@@ -27,11 +27,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 	
-    SELECT @cnt = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1159;
+    SELECT @cnt = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1161;
     IF @cnt < 1
     BEGIN
         INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1159, 'AC', 71, 326, 'F', 'frmServerLogMaintenance', 'SERVER_LOG_MAINTENANCE');
+       	VALUES (1161, 'AC', 71, 326, 'F', 'frmServerLogMaintenance', 'SERVER_LOG_MAINTENANCE');
     End;
 
 	-- ----------------------------------------------------------------------
