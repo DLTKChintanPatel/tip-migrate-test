@@ -1407,6 +1407,9 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
+                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
+                        explodeBomForDeltekMap.remove(snBomLower.getLlPartNumber());
+                    }
                 }
 
                 applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
@@ -1422,7 +1425,7 @@ public class InterfaceToTipQaDataService {
                             (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
                 }
-                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
+                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType()) && !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
                 }
@@ -1502,8 +1505,13 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
-                    shouldExplodeBom = true;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    if (explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())
+                            && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
+                        shouldExplodeBom = true;
+                    } else {
+                        shouldExplodeBom = false;
+                    }
                 }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
