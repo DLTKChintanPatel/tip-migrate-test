@@ -1,4 +1,4 @@
-// LINT_TAG B01C89D07ED427AB643D3169683261DED4A5774D5C6F974CAAF115BB606D1BE2
+// LINT_TAG 9224FE2C48F8D133714270573C975446F89CAD5ADF68BB3A89C376592845424E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -229,6 +229,7 @@ import snReports from './snReports/snReports';
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
+import './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -453,6 +454,7 @@ export default angular.module('app.components', [
     viewConsumableTransactions.name,
     consumableTransaction.name,
     reorderPoint.name,
-    snReports.name
+    snReports.name,
+    'app.iplotcertificationletter'
 ])
     .controller('ComponentController', ComponentController);

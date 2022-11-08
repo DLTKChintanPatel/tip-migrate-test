@@ -1,4 +1,4 @@
-// LINT_TAG 60627A27894B86FCE5BE1B1D86DC4BB1C7E73EC8ECADA43E7045AAC3DCB6981A
+// LINT_TAG 9C8FF5097B09009544D25B317F400944FB99F9049141DA889D8C9E8937A29AB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11235,6 +11235,14 @@ class DataService {
 
     getHostInventoryList(params) {
         return this.doPut('tcm/getHostInventoryList', params);
+    }
+
+    getIpRecord(params) {
+        return this.doPut("ip/getIpRecord", params);
+    }
+
+    getIpLotCertificationLetterReport(params) {
+        return this.doPut("ip/getIpLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
