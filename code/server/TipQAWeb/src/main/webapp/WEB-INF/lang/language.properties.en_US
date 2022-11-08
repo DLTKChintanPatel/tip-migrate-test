@@ -11552,3 +11552,6 @@ IN_BATCH = In Batch %1%
 SN_MET_ENDING_SN_THRESHOLD_MANUAL = Serial Number Assignment has met the Ending Serial Number threshold. No further Serial Numbers can be assigned until the Serial Number Control limits have been adjusted.
 INITIAL_CONTAINER_QUANTITY_MIN =The Initial Container Quantity needs to be a numeric value greater than %1%
 INITIAL_CONTAINER_QUANTITY_MAX =The Initial Container Quantity needs to be a numeric value less than %1%
+ONLY_APPROVED_WO_IN_REPORT = Only Approved Work Orders Will Be Available in Report
+TRAVELLER_REPORT_NOT_AVAILABLE_FOR_SINGLE_WORK_ORDER = Work Order Approval Status equals %1% and Cannot be Reported at this time
+TRAVELLER_REPORT_NOT_AVAILABLE_FOR_MULTIPLE_WORK_ORDER = Work Order Approval Status equals %1% and Cannot be Reported at this time for the following Work Orders: %2%
