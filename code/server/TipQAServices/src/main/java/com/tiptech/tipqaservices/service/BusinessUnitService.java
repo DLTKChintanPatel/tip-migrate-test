@@ -179,8 +179,12 @@ public class BusinessUnitService {
     }
 
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
-        
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit, session);
+        GBusinessUnit gBusinessUnit;
+        if (session != null) {
+            gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit, session);
+        } else {
+            gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
+        }
         if(gBusinessUnit == null) {
             throw new IllegalArgumentException("The provided business unit : "+childBusinessUnit +" does not exist in the system and is invalid.");
         }

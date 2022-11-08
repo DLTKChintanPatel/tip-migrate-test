@@ -1,4 +1,4 @@
-// LINT_TAG 86EFEE91B36DDDD3B14D9176F4D458A6B147AFD72EFBB1620B6A94A5F27C212B
+// LINT_TAG 552CA1C60689483B5697AF9B985A93EE7D35A7C681BF1D89B52DB27644B231E8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -710,8 +710,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrderTransactionSn(String workOrder, Long transactionSn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrderTransactionSn(Session session, String workOrder, Long transactionSn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
@@ -1709,7 +1708,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public TcmInventoryHist getTCMInvetoryHistoryRecord(String inventoryItemNumber, String businessUnit){
+    public TcmInventoryHist getTCMInvetoryHistoryRecord(Session session, String inventoryItemNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_INVENTORY_HIST.TCM_INVENTORY_HIST_PK, ");
         sql.append("       TCM_INVENTORY_HIST.REVISION, ");
@@ -1721,8 +1720,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
         sql.append(" AND REVISION = ");
         sql.append(" ( SELECT MAX(REVISION) FROM TCM_INVENTORY_HIST WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber AND BUSINESS_UNIT = :businessUnit ) ");
-        
-        Session session = sessionFactory.getCurrentSession();
+
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("inventoryItemNumber", inventoryItemNumber);
@@ -1741,6 +1742,18 @@ public class TcmInventoryDAO extends BaseDAO{
         result.setInventoryItemNumber((String) element[i++]);
         
         return result;
+    }
+
+    @Transactional
+    public Boolean saveMaterialExpirSubOverrideObjects(Session session, List<MaterialExpirSupOverride> records){
+        if (session != null) {
+            for (MaterialExpirSupOverride object: records) {
+                session.save(object);
+            }
+            return true;
+        } else {
+            return saveMaterialExpirSubOverrideObjects(records);
+        }
     }
     
     @Transactional
@@ -1790,7 +1803,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<Long> getTransactionPkList(List<Long> transactionSnList, List<String> buList) {
+    public List<Long> getTransactionPkList(Session session, List<Long> transactionSnList, List<String> buList) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
         sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
@@ -1798,7 +1811,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" AND " + getInClause("TRANSACTION_SN", transactionSnList));
         sql.append(" AND BUSINESS_UNIT IN (:buList) ");
         
-        Session session = sessionFactory.getCurrentSession();
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);

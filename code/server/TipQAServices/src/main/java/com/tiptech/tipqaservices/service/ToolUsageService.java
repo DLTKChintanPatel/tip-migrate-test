@@ -192,7 +192,12 @@ public class ToolUsageService {
         gtMasterUsage.setDeptNumber(req.getDeptNumber());
         gtMasterUsage.setContract(req.getContract());
         gtMasterUsage.setProgramCode(req.getProgramCode());
-        toolDAO.saveGtMasterUsage(session, gtMasterUsage);        
+        if (session != null) {
+            toolDAO.saveGtMasterUsage(session, gtMasterUsage);
+        } else {
+            toolDAO.saveGtMasterUsage(gtMasterUsage);
+        }
+
     }
     
     private void updateGtMaster(GtMaster gtMaster, RecordToolUsageRequestDTO req, Session session) throws Exception {

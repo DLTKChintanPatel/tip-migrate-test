@@ -58,6 +58,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<String> passedCritList;
     private boolean ipCompletingFromLinkedNcClosing;
 
+    private boolean operationStepComplete;
+
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
         this.ipsn = ipsn;
         this.setCompleting(isCompleting);
@@ -430,5 +432,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setIpCompletingFromLinkedNcClosing(boolean ipCompletingFromLinkedNcClosing) {
         this.ipCompletingFromLinkedNcClosing = ipCompletingFromLinkedNcClosing;
+    }
+
+    public boolean isOperationStepComplete() {
+        return operationStepComplete;
+    }
+
+    public void setOperationStepComplete(boolean operationStepComplete) {
+        this.operationStepComplete = operationStepComplete;
     }
 }
