@@ -12,8 +12,11 @@
 
     <div class="white-bk">
         <div class="row">
+            <div class="col-md-4 col-sm-12" style="color: black;">
+                <label>{{ vm.vari[0].ONLY_APPROVED_WO_IN_REPORT }}</label>
+            </div>
             <div class="pull-right">
-                <div class="col-md-12">
+                <div class="col-md-8 col-sm-12">
                 <label>
                     <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.record.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
                 </label>

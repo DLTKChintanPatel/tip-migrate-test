@@ -1,4 +1,4 @@
-// LINT_TAG A6AD06E4C180774CA24F09D5702E1F5F8364A60B07D7D0689F794BF9FF20663A
+// LINT_TAG 33657FAA97ECE50595994698CBBE6EEDBCA93413EC5A48AF4446D79F0D5892A8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -11,6 +11,8 @@ import GridController from '../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../grid/grid.controller';
+
+const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -927,6 +929,11 @@ class InventoryMasterController extends ComponentController {
                         transactionList.forEach(item => {
                             if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
                                 result.associatedContainerQty += item.qtySn;
+                                // Excluding double counting the quantity for current Inventory Number
+                                // Lot Code, Container, Part Number combination is expected to be Unique in RI Transaction
+                                if (item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber) {
+                                    this.domain.duplicateAssociatedContainerQty = this.domain.currentSelectedIM.initialContainerQty;
+                                }
                             }
                         });
                     }
@@ -1217,9 +1224,16 @@ class InventoryMasterController extends ComponentController {
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'initialContainerQty') {
                     e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? this.getToFixedOrIntegerValue(args.value, 3) : null;
-                        this.updateCopyModalCalculation(args.previousValue, value);
-                        e.row.data.initialContainerQty = value;
+                        let value = args.value ?
+                            this.convertToProperDecimalValueForQty(args.value)
+                            : 0;
+
+                        if (!this.isValidInitialRecordQuantity(value)) {
+                            e.cancel = true;
+                        } else {
+                            this.updateCopyModalCalculation(args.previousValue, value);
+                            e.row.data.initialContainerQty = value;
+                        }
                     };
                 }
             }
@@ -1258,11 +1272,30 @@ class InventoryMasterController extends ComponentController {
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
-        this.domain.gridListTotal -= previousValue;
-        this.domain.gridListTotal += newValue;
-        this.domain.grandTotal = this.domain.gridListTotal
-            + this.domain.associatedContainerQty
-            + this.domain.currentSelectedIM.initialContainerQty;
+        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
+            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty)
+            - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty));
+    }
+
+    convertToProperDecimalValueForQty(value) {
+        return this.convertToProperDecimalValue(value, DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY);
+    }
+
+    isValidInitialRecordQuantity(value) {
+        let warningMessage, minNumber = 0, maxNumber = 10000000000;
+        if ( value <= minNumber ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MIN").replace('%1%', minNumber.toString());
+        } else if ( value >= maxNumber ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MAX").replace('%1%', maxNumber.toString());
+        }
+        if (warningMessage) {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 }
 

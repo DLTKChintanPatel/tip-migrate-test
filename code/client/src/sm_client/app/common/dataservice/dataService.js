@@ -1,4 +1,4 @@
-// LINT_TAG A911E581E30FB36DC44597730EF9BBFEC3A5E732917856A41FED9800B4852769
+// LINT_TAG 60627A27894B86FCE5BE1B1D86DC4BB1C7E73EC8ECADA43E7045AAC3DCB6981A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11076,6 +11076,22 @@ class DataService {
 
     getCurrentOperationInfo() {
         return this.currentOperationInfo;
+    }
+
+    getSfeOperationQuickGridData() {
+        return this.sfeOperationQuickGridData;
+    }
+
+    setSfeOperationQuickGridData(data) {
+        this.sfeOperationQuickGridData = data;
+    }
+
+    getOriginalOperationGridData() {
+        return this.originalOperationGridData;
+    }
+
+    setOriginalOperationGridData(data) {
+        this.originalOperationGridData = data;
     }
 
     updateWorkOrder(params) {
