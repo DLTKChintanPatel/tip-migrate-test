@@ -1,4 +1,4 @@
-// LINT_TAG 88F72029B0725B6707D69CD71C224E8F76283ED317A01A14BB19E79DD438A41E
+// LINT_TAG AFA434B445F88248BE602B73BEA2A3BDF789179EDCEE2446038DE5B8A6120E4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
@@ -26,7 +26,7 @@ public class ServerLogMaintenanceController {
     public ServerLogMaintenanceController() {
     }
 
-    @RequestMapping(value = "/ac/getServerLogs", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
     ServerLogResponseDTO viewServerLog(@RequestBody ServerLogRequestDTO request) {
         ServerLogResponseDTO response = null;
         try {
@@ -42,7 +42,7 @@ public class ServerLogMaintenanceController {
     }
 
 
-    @RequestMapping(value = "/ac/getServerLogsForEmail", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getServerLogsForEmail", method = RequestMethod.PUT)
     AttachmentResponseDTO getServerLogsForEmail(@RequestBody ServerLogRequestDTO request) {
         AttachmentResponseDTO response = null;
         try {
