@@ -1,4 +1,4 @@
-// LINT_TAG 60627A27894B86FCE5BE1B1D86DC4BB1C7E73EC8ECADA43E7045AAC3DCB6981A
+// LINT_TAG 7A943E089DC73C00C40196F350B68A24060547468F2B4FFF06E0E8F5AE35F36D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11136,6 +11136,14 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    getServerLogs(params) {
+        return this.doPut('getServerLogs', params);
+    }
+
+    getServerLogsForEmail(params) {
+        return this.doPut('getServerLogsForEmail',  params);
     }
 
     static factory($q, $http, restService) {
