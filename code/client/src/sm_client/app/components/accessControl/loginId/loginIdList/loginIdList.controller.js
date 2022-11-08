@@ -1,4 +1,4 @@
-// LINT_TAG 3417F6DF189C58F886BC72E4B9AC097ED006CD653819EC7E15C24294D67D0435
+// LINT_TAG 168863E059DA134530A7EB8373225813E331687EFC562DCDC1FD4E9DA90DCFCE
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -26,6 +26,7 @@ import {
 import {
     openWorkCenterFindForm
 } from "../../../common/workCenterFind/workCenterFind.controller";
+import lodash from 'lodash';
 class loginIdListController extends LoginIdController {
     constructor(loginIdService, loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('loginidlist', dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -290,7 +291,8 @@ class loginIdListController extends LoginIdController {
         this.massUpdateDepartmentNumber = null;
         this.massUpdateWhenViewingScreen = null;
         this.massUpdateWhenPrintingReport = null;
-        this.selectedLoginids = null;
+        /* this.selectedLoginids = [];
+        console.log("Length after clear: " + this.selectedLoginids.length); */
     }
 
     massUpdateClickOk() {
@@ -323,8 +325,8 @@ class loginIdListController extends LoginIdController {
                 for (let login of this.selectedLoginids) {
                     if (mapByLoginBU[login.loginid] && mapByLoginBU[login.loginid][login.businessUnit]) {
                         let updatedLogin = mapByLoginBU[login.loginid][login.businessUnit];
-                        updatedLogin.supervisor = this.massUpdateSupervisor;
-                        updatedLogin.departmentNum = this.massUpdateDepartmentNumber;
+                        updatedLogin.supervisor = lodash.isEmpty(this.massUpdateSupervisor) ? updatedLogin.supervisor : this.massUpdateSupervisor;
+                        updatedLogin.departmentNum = lodash.isEmpty(this.massUpdateDepartmentNumber) ? updatedLogin.departmentNum : this.massUpdateDepartmentNumber;
                     }
                 }
                 this.clearMassUpdate();
