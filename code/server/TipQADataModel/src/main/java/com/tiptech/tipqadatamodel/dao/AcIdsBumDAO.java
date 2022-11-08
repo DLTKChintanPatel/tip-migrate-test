@@ -1,8 +1,6 @@
-// LINT_TAG 6DDA330B38A615875D67D563BCB8E4AC19AAA5EBB906861376F96D863237D2F9
+// LINT_TAG B78DE77AC807BD2E73C386CDB8B3B55AE4D4994892A84B6B2D697B17A047C87B
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
-import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -26,10 +24,10 @@ public class AcIdsBumDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
-    
+
     @Transactional
     public AcIdsBum getAcIdsBumByLoginId(String loginId, String businessUnit, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         AcIdsBum acIdsBum = null;
@@ -40,11 +38,11 @@ public class AcIdsBumDAO extends BaseDAO {
             acIdsBum = querySingle(AcIdsBum.class, conditions);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsBumByLoginId: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             throw e;
-        } 
+        }
         return acIdsBum;
     }
 
@@ -64,7 +62,7 @@ public class AcIdsBumDAO extends BaseDAO {
             response = true;
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if(tx != null) {

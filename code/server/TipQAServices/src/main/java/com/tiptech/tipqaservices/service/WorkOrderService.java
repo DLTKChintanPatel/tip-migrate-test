@@ -1,4 +1,4 @@
-// LINT_TAG 7140C2AFBB62D3724047AB2172557BABFDE4B80F2DF30B34D23A457364B9E788
+// LINT_TAG A513A34F03907E01B873835D4778A0C793D1F89C9854D49239CF37D898F26609
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -84,8 +85,6 @@ import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -177,13 +176,17 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderTravellerValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -197,9 +200,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -212,6 +221,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -1401,7 +1411,100 @@ public class WorkOrderService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
-        response = this.fillWorkOrderTravelerReport(compiledReportFilePath, request);
+        if (request.getWorkOrderList() != null && !request.getWorkOrderList().isEmpty()) {
+            response = this.fillWorkOrderTravelerReportMultiple(request, compiledReportFilePath);
+        } else {
+            response = this.fillWorkOrderTravelerReport(compiledReportFilePath, request);
+        }
+        return response;
+    }
+
+    private String getCurrentLocalDateTimeStamp() throws SQLException {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+    
+    public ReportResponseDTO fillWorkOrderTravelerReportMultiple(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        String webAppContextPath = context.getRealPath("");
+        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
+                "workOrderTravelerReport";
+        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String strDate = getCurrentLocalDateTimeStamp();
+        String zipFileName = "WorkOrderTravelerReport";
+        String folderName = zipFileName + "_" + strDate;
+        String actualfolderPath = reportTempFolder + File.separator + folderName;
+        File file = new File(actualfolderPath);
+        List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+
+        if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            WorkOrderQueryRequestDTO reportRequest = new WorkOrderQueryRequestDTO();
+            BeanUtils.copyProperties(request, reportRequest, "workOrderList");
+            
+            for (String workOrder : request.getWorkOrderList()) {
+                AttachmentManager attachMgr = new AttachmentManager();
+                reportRequest.setWorkOrder(workOrder);
+                List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
+                ReportResponseDTO responsePdf = new ReportResponseDTO();
+                
+                String reportName = workOrder + " Traveler Report.pdf";
+                reportName = reportService.removeSpecialCharacters(reportName);
+                
+                reportService.exportToPdf(jasperPrint, responsePdf, reportName);
+                reports.add(Triple.of(workOrder, responsePdf, attachMgr));
+            }
+        }
+        for (Triple<String, ReportResponseDTO, AttachmentManager> triple : reports) {
+            ReportResponseDTO responsePdf = triple.getMiddle();
+            OutputStream pdfOutStream = new FileOutputStream(
+                    actualfolderPath + File.separator + responsePdf.getFilename());
+            if (responsePdf.getAttachment() != null) {
+                pdfOutStream.write(responsePdf.getAttachment());
+            }
+            pdfOutStream.close();
+            //
+            AttachmentManager attachMgr = triple.getRight();
+            if (attachMgr.size() > 0) {
+                String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                if (insideFolder.mkdir()) {
+                    for (int i = 0; i < attachMgr.size(); i++) {
+                        OutputStream attachOutStream = null;
+                        try {
+                            attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                    i));
+                            AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                            if (attach != null && attach.getAttachment() != null) {
+                                attachOutStream.write(attach.getAttachment());
+                            }
+                            attachOutStream.close();
+                        } catch (FileNotFoundException fnfe) {
+                            fnfe.printStackTrace(); //File does not exist
+                            if (attachOutStream != null) {
+                                attachOutStream.close();
+                            }
+                            attachOutStream = null;
+                        }
+                    }
+                } else {
+                    throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
+                }
+            }
+        }
+        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+        reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+        reportZip.close();
+        File zipFile = new File(actualfolderPath + ".zip");
+        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+        response.setAttachment(zipByteArr);
+        response.setFilename(zipFileName + ".zip");
+        if (file.exists()) {
+            FileUtils.forceDelete(file);
+        }
+        if (zipFile.exists()) {
+            FileUtils.forceDelete(zipFile);
+        }
+        
         return response;
     }
 
@@ -2022,7 +2125,7 @@ public class WorkOrderService {
                     // populated
                     String proj = response.getProject();
                     int sigNum = Integer.parseInt(response.getBuNumSigChar().toString());
-                    int endIndex = sigNum > proj.length() ? proj.length() : sigNum;
+                    int endIndex =sigNum > proj.length() ? proj.length() : sigNum;
                     String sigProject = proj.substring(0, endIndex);
                     if (isNull(workOrderDAO.ProjectLoginID(sigProject, userInfo.getLoginId(), businessUnitList))) {
                         // no loginID found
@@ -2049,6 +2152,44 @@ public class WorkOrderService {
             logger.info("Can not find any workOrder based on your inputs.");
             response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
         }
+        return response;
+    }
+    
+    public WorkOrderTravellerValidationResponseDTO checkForPrintableWorkOrders(WorkOrderQueryRequestDTO request) throws Exception {
+        WorkOrderTravellerValidationResponseDTO response = new WorkOrderTravellerValidationResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<WorkOrderQueryResult> workOrdersList = workOrderDAO.getWorkOrderQueryList(request, buList, null, false, 0);
+
+        if (workOrdersList != null && !workOrdersList.isEmpty()) {
+            List<String> approvedWorkOrderList = workOrdersList.stream()
+                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
+                    .map(WorkOrderQueryResult::getWorkOrder)
+                    .collect(Collectors.toList());
+            response.setApprovedWorkOrderList(approvedWorkOrderList);
+
+            List<WorkOrderQueryResult> unApprovedWorkOrders = workOrdersList.stream()
+                    .filter(item -> !"APPROVED".equals(item.getPlanApprovalStatus()))
+                    .collect(Collectors.toList());
+            
+            if (unApprovedWorkOrders != null && !unApprovedWorkOrders.isEmpty()) {
+                response.setPlanApprovalStatus(unApprovedWorkOrders.get(0).getPlanApprovalStatus());
+                
+                List<String> unApprovedWorkOrderList = unApprovedWorkOrders.stream()
+                                .map(WorkOrderQueryResult::getWorkOrder)
+                                .collect(Collectors.toList());
+                
+                if (workOrdersList.size() == 1) {
+                    response.setMessage("TRAVELLER_REPORT_NOT_AVAILABLE_FOR_SINGLE_WORK_ORDER");
+                } else {
+                    response.setMessage("TRAVELLER_REPORT_NOT_AVAILABLE_FOR_MULTIPLE_WORK_ORDER");
+                    String commaSeparatedList = String.join(",", unApprovedWorkOrderList);
+                    response.setCommaSeparatedUnApprovedWorkOrderList(commaSeparatedList);
+                }
+            }
+        } else {
+            response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
+        }
+        
         return response;
     }
 

@@ -866,7 +866,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setWhoModified((String) item[16]);
                 ca.setDateModified((Date) item[17]);
                 ca.setCaWhoResp((String) item[18]);
-                ca.setCaSupplier((String) item[19]);
+                if(item[19] instanceof Character) {
+                    ca.setCaSupplier(Character.toString((char) item[19]));
+                } else {
+                    ca.setCaSupplier((String) item[19]);
+                }
                 ca.setProcessDateCls((Date) item[20]);
                 ca.setCustomerNumber((String) item[21]);
                 ca.setCaQtyNc((BigDecimal) item[22]);

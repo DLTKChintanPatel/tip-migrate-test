@@ -1,4 +1,4 @@
-// LINT_TAG 7CCFFF1700D52F4178FAC8CD134AD3BF3841D29D604134148251D3C4993C3E25
+// LINT_TAG 80460E57ECCAA5F6FDECDFDBE15C403673124D913C2280B3DAFA90360269A74F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
@@ -48,7 +48,7 @@ public class StgSerialAssignDAO extends BaseDAO {
 
     public boolean saveOrUpdateStgSerialAssign(List<StgSerialAssign> stgSerialAssignList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean isSuccess = false;
-        
+
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -58,7 +58,7 @@ public class StgSerialAssignDAO extends BaseDAO {
                 validateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
                 if (stgSerialAssign.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                     session.saveOrUpdate(stgSerialAssign);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "Saved Record Detail: " + stgSerialAssign, logs);
                 }
             }
@@ -72,24 +72,24 @@ public class StgSerialAssignDAO extends BaseDAO {
         } finally {
             session.close();
         }
-        
+
         return isSuccess;
     }
-    
+
     public boolean saveOrUpdateStgSerialAssignAsLotCodeSubagent(StgSerialAssign stgSerialAssign, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean isSuccess = false;
         try {
             saveOrUpdateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Work Order as LotCode subagent : " + stgSerialAssign.getWorkOrder());
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail : " + stgSerialAssign);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Work Order as LotCode subagent : " + stgSerialAssign.getWorkOrder());
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail : " + stgSerialAssign);
             isSuccess = true;
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Work as LotCode subagent: " + stgSerialAssign.getWorkOrder()+ "; Exception: " + e.getMessage(), stackTrace);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Work as LotCode subagent: " + stgSerialAssign.getWorkOrder()+ "; Exception: " + e.getMessage(), stackTrace);
             throw e;
         }
-        
+
         return isSuccess;
     }
 }

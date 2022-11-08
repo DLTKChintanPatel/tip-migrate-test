@@ -500,63 +500,33 @@ public class SfeClockDAO extends BaseDAO {
 
     public List<SfeClockRetDTO> getSfeClockDataForCurrentLoggedInUser(String loginId, String businessUnit, String allTimeCharges) {
         List<SfeClockRetDTO> sfeClockData = new ArrayList<>();
-        List<QueryCondition> conditions = new ArrayList<>();
-        if("F".equals(allTimeCharges)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                "FROM SFE_CLOCK\n" +
+                "WHERE SFE_CLOCK.BUSINESS_UNIT=:businessUnit\n");
+        if ("F".equals(allTimeCharges)) {
+            sql.append(" AND SFE_CLOCK.LOGINID = :loginId \n");
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
-        List<SfeClock> allClockData = queryList(SfeClock.class, conditions);
-        HashMap<String, List<String>> filteredClockData = new HashMap<>();
-        for(SfeClock data : allClockData) {
-            if(filteredClockData.get(data.getLoginid()) == null) {
-                List<String> workOrderList = new ArrayList<>();
-                workOrderList.add(data.getWorkOrder());
-                filteredClockData.put(data.getLoginid(), workOrderList);
-            } else {
-                List<String> dataList = filteredClockData.get(data.getLoginid());
-                if(!dataList.contains(data.getWorkOrder())) {
-                    filteredClockData.get(data.getLoginid()).add(data.getWorkOrder());
-                }
-            }
+        sql.append("AND SFE_CLOCK.CLOCK_SN=(SELECT MAX(sfe.CLOCK_SN) FROM SFE_CLOCK sfe WHERE\n" +
+                "sfe.BUSINESS_UNIT=:businessUnit AND \n" +
+                "sfe.WORK_ORDER = SFE_CLOCK.WORK_ORDER AND \n" +
+                "sfe.STEP_ORDER = SFE_CLOCK.STEP_ORDER AND \n" +
+                "sfe.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB AND \n" +
+                "sfe.OPERATION_CODE = SFE_CLOCK.OPERATION_CODE AND \n" +
+                "sfe.LOGINID = SFE_CLOCK.LOGINID\n" +
+                "GROUP BY WORK_ORDER)\n" +
+                "AND SFE_CLOCK.TRANSACT_TYPE= 'I' ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        if ("F".equals(allTimeCharges)) {
+            query.setParameter("loginId", loginId);
         }
-
-        for(HashMap.Entry<String, List<String>> entry : filteredClockData.entrySet()) {
-            String curLoginId = entry.getKey();
-            List<String> workOrders = entry.getValue();
-            for(String workOrder : workOrders) {
-                StringBuilder sql = new StringBuilder();
-                sql.append("SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
-                        "FROM SFE_CLOCK\n" +
-                        "WHERE SFE_CLOCK.BUSINESS_UNIT=:businessUnit\n" +
-                        "AND SFE_CLOCK.LOGINID=:loginId\n" +
-                        "AND SFE_CLOCK.WORK_ORDER=:workOrder\n" +
-                        "AND SFE_CLOCK.CLOCK_SN=(SELECT MAX(sfe.CLOCK_SN) FROM SFE_CLOCK sfe WHERE\n" +
-                        "sfe.BUSINESS_UNIT=:businessUnit\n" +
-                        "AND sfe.LOGINID=:loginId\n" +
-                        "AND sfe.WORK_ORDER=:workOrder)\n" +
-                        "AND SFE_CLOCK.TRANSACT_TYPE= 'I'");
-
-//                if("F".equals(allTimeCharges)) {
-//                    sql.append("AND sfe.LOGINID=:loginId");
-//                }
-
-                Session session = sessionFactory.getCurrentSession();
-                NativeQuery query = session.createNativeQuery( sql.toString() );
-                query.setParameter("businessUnit", businessUnit);
-                query.setParameter("workOrder", workOrder);
-                query.setParameter("loginId", curLoginId);
-
-//                if("F".equals(allTimeCharges)){
-//                    query.setParameter("loginId", curLoginId);
-//                }
-
-                List<Object[]> resultList = query.getResultList();
-                for(Object[] element : resultList) {
-                    SfeClockRetDTO record = new SfeClockRetDTO(element);
-                    sfeClockData.add(record);
-                }
-            }
+        List<Object[]> resultList = query.getResultList();
+        for (Object[] element : resultList) {
+            SfeClockRetDTO record = new SfeClockRetDTO(element);
+            sfeClockData.add(record);
         }
         return sfeClockData;
     }

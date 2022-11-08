@@ -1,4 +1,4 @@
-// LINT_TAG DE46CD8A114D190F0E7FD35C12A95627412D9AF4A36C4D14A9A80DB5E7EC4731
+// LINT_TAG 9CA64BC1EE646FDAF704270BE91052C4D374AADB07F89DD2B6D086B46005D067
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -1175,7 +1175,7 @@ public class TestInspectService {
             memoReq.setrStatus("A");
             memoReq.setModuleType("SN");
             memoReq.setMtsn(record.getSpecInstMtsn());
-            MemoResponseDTO memResp = memoService.getMemoText(memoReq, memoReq.getBusinessUnit());
+            MemoResponseDTO memResp = memoService.getMemoText(memoReq, record.getBusinessUnit());
             if(!isNullorEmpty(memResp.getMemoHtml())) {
                 snSpecTextHtml = snSpecTextHtml.concat(memResp.getMemoHtml());
             }

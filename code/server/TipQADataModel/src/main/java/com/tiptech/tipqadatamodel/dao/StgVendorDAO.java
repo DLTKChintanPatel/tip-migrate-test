@@ -1,4 +1,4 @@
-// LINT_TAG 524A171E2B519574EC67AA519DDF7227760D19F1423ADBFB0C89A84DCD2C3FE9
+// LINT_TAG 648044D6E761EA5FA268147AFD4BAA3C846C71381F825263A137B0912826ED0B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -79,16 +79,16 @@ public class StgVendorDAO {
                     logger.info("After update:" + stgVendor.toString());
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Vendor: " + stgVendor.getVNumber(),logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgVendor,logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgVendor.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Vendor: " + stgVendor.getVNumber() + "; Exception: " + e.getMessage(), logs);
             logger.error(e);
             if (tx != null) {
@@ -159,17 +159,17 @@ public class StgVendorDAO {
                     session.update(stgVendorSites);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: "
                                 + stgVendorSites.getSiteCode(),logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgVendorSites,logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgVendorSites.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " +
                             stgVendorSites.getSiteCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
@@ -212,12 +212,12 @@ public class StgVendorDAO {
         cr.add(Restrictions.eq("hostSiteId",vendorSiteId));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("vendorSitesId"));
-       
+
 
         List<StgVendorSites> result = (List<StgVendorSites>)cr.list();
         if(result.size()== 0){
             return null;
-        }  
+        }
         return (StgVendorSites) result.get(0);
     }
 
@@ -243,7 +243,7 @@ public class StgVendorDAO {
         ClassValidationDTO validationDto = new ClassValidationDTO(stgVendorSites, logId, agentInfo, currentTime, logs);
         stgVendorSites.validateAllStringColumns(validationDto);
     }
-    
+
     public Boolean updateOrSaveObject(Object object) {
         Boolean isSuccess = false;
         Transaction tx = null;

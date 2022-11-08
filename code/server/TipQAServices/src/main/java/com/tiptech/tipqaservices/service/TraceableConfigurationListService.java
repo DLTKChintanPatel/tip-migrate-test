@@ -1,4 +1,4 @@
-// LINT_TAG 487667BCA6AE24478E83EB77D742AC071827646FC21D06205431E8AC4BBF0E69
+// LINT_TAG 6CBA31E68C2719C49A640F9397656302C4482DC1BE6E52E67B8BEA5323BA750
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -253,10 +253,10 @@ import static java.util.Objects.isNull;
 public class TraceableConfigurationListService {
 
     final static Logger logger = LogManager.getLogger(TraceableConfigurationListService.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -328,25 +328,25 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
+
     @Autowired
     private NotificationTemplateService notificationTemplateService;
-    
+
     @Autowired
     private ServletContext context;
 
     @Autowired
     private ReportService reportService;
-    
+
     @Autowired
     private CSVFileGenerateService csvFileGenerateService;
-    
+
     @Autowired
     private NonconformanceReportService nonconformanceReportService;
-    
+
     @Autowired
     private ReceivingInspectionCodeMaintenanceService receivingInspectionCodeMaintenanceService;
-    
+
     @Autowired
     private InspectionService inspectionService;
 
@@ -416,7 +416,7 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private ProjectAccess projectAccess;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -518,7 +518,7 @@ public class TraceableConfigurationListService {
         }
         return new BaseDTO();
     }
-    
+
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
         UpdateSnUpperLevelResponseDTO response = new UpdateSnUpperLevelResponseDTO();
@@ -660,7 +660,7 @@ public class TraceableConfigurationListService {
         if(snSetup != null) {
             respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
             respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
-            respDTO.setUseDevHistRecsOnly(snSetup.getUseDevHistRecsOnly());  //JPC 5/3/16 ID#32538  
+            respDTO.setUseDevHistRecsOnly(snSetup.getUseDevHistRecsOnly());  //JPC 5/3/16 ID#32538
             respDTO.setdeviceApprSkillLevel(snSetup.getDeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
             respDTO.setAllowDupLl(snSetup.getAllowDupLl());  //JPC 8/2/16 ID#32909
             respDTO.setEnableConfigUpdate(snSetup.getEnableConfigUpdate());
@@ -675,7 +675,7 @@ public class TraceableConfigurationListService {
         return respDTO;
     }
 
-    //TODO: convert this to use PropertyHelper.consolidateSecurityProperties 
+    //TODO: convert this to use PropertyHelper.consolidateSecurityProperties
     private void setSecurityFlags(TraceableConfigurationSetupRequestDTO reqDTO,
             TraceableConfigurationSetupResponseDTO respDTO) throws Exception {
         if(isNull(reqDTO)) {
@@ -860,7 +860,7 @@ public class TraceableConfigurationListService {
 
         return response;
     }
-    
+
     @Transactional
     public TcBOMLowerResponseDTO getTraceableBOMDrilldown(TcBOMDrilldownRequestDTO request) {
         TcBOMLowerResponseDTO response = new TcBOMLowerResponseDTO();
@@ -909,7 +909,7 @@ public class TraceableConfigurationListService {
         response.setSnBOMLowerList(bomLowerLevelList);
         return response;
     }
-    
+
     public boolean getBOMLowerMember(SnBomLower lower, List<SnBomLower> lowers) {
         String llPartNumber = !isNullorEmpty(lower.getLlPartNumber()) ? lower.getLlPartNumber() : "";
         String llPnRev = !isNullorEmpty(lower.getLlPnRev()) ? lower.getLlPnRev() : "";
@@ -924,7 +924,7 @@ public class TraceableConfigurationListService {
         }
         return false;
     }
-    
+
     public void getTraceableBOMLowerAtDepth(Session session, long ulsn, BigDecimal ulRev, String businessUnit, List<SnBomLower> bomLowerLevelList, long depth, SnSetupDTO snSetup) {
         List<SnBomLower> lowersOrig = itemDAO.getsnBomLowerList(session, businessUnit, ulsn, ulRev);
         List<SnBomLower> lowers = new ArrayList<>();
@@ -1118,7 +1118,7 @@ public class TraceableConfigurationListService {
             Date now = dateUtils.getCurrentUTCDate();
             newSnUpperLevel.setDateConfirmed(now);
             newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
-            newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
+            newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
 
             if(requestDTO.getLowerConfigurationList() != null) {
@@ -1187,7 +1187,7 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setLlsn(llsn);
                         newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                         newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
-                        newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row. 
+                        newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row.
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                         BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                         responseConfigList.add(responseConfig);
@@ -1222,7 +1222,7 @@ public class TraceableConfigurationListService {
                 }
                 response.setLowerConfigurationList(responseConfigList);
             } else {
-                response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());  //which is null. 
+                response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());  //which is null.
             }
             response.setSuccess("T");
             response.setUlRev(newSnUpperLevel.getUlRev());
@@ -1272,7 +1272,7 @@ public class TraceableConfigurationListService {
         Date now = dateUtils.getCurrentUTCDate();
         newSnUpperLevel.setDateConfirmed(now);
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
-        newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
+        newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.
         List<Long> newLlSnList = requestDTO.getLowerConfigurationList()
                 .stream()
                 .map(LowerConfigurationDTO::getLlsn)
@@ -1365,7 +1365,7 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setComponentId(componentId);
                     }
                     newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
-                    newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row. 
+                    newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row.
                     SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();
                     BeanUtils.copyProperties(lowerLevelExt, lowerConfigurationDTO);
                     lowerLevelExt.setSnLowerLevelPk(0);
@@ -1526,7 +1526,7 @@ public class TraceableConfigurationListService {
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, newSnLowerLevel.getLlPartNumber(), imMaterialAllocation.getInventoryItemNumber(), null);
         if(isNull(inventory)) {
             if(!isNull(agentInfo)) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Skipping the material allocation process to lower level record as no matching inventory record found", logs);
             }
             return;
@@ -1797,7 +1797,7 @@ public class TraceableConfigurationListService {
             boolean isRiOpen = false;
             if(StringUtils.isNotEmpty(lowerList1.getLlPartNumber()) || StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode())
                     || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode()) || StringUtils.isNotEmpty(lowerList1.getReceiverNumber())) {
-                //temp till further requirments 
+                //temp till further requirments
                 List<Long> ipList = new ArrayList<>();
                 List<IpRecMinimalInfoObj> ipRecList = new ArrayList<>();
                 List<Long> riList = new ArrayList<>();
@@ -1914,7 +1914,7 @@ public class TraceableConfigurationListService {
         boolean isRiOpen = false;
         boolean isTraceabilityAvailable = !isNullorEmpty(req.getUlPartNumber()) && (!isNullorEmpty(req.getUlSerialNumber()) || !isNullorEmpty(req.getUlLotCode()) || !isNullorEmpty(req.getUlHeatCode()) || !isNullorEmpty(req.getUlDateCode()));
         if(isTraceabilityAvailable) {
-            //temp till further requirements 
+            //temp till further requirements
             //List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setClassName("default");
             List<Nonconform> ncList = nonconformanceDAO.getNcList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
@@ -2024,7 +2024,7 @@ public class TraceableConfigurationListService {
             response += (partDesc + "</br>");
         }
 //        if(op != null){
-//            response += ("Operation Code: " + op + "</br>"); 
+//            response += ("Operation Code: " + op + "</br>");
 //        }
 
         if(ip > 0) {
@@ -2076,7 +2076,7 @@ public class TraceableConfigurationListService {
             }
         }
 //        if(wo != null){
-//            response += ("</br>" + "Work Order: " + wo + "</br>"); 
+//            response += ("</br>" + "Work Order: " + wo + "</br>");
 //        }
 
         if(!isNullorEmpty(ncnumber)) {
@@ -2088,7 +2088,7 @@ public class TraceableConfigurationListService {
         if(!isNullorEmpty(ncWhoResp)) {
             response += ("Assigned To: " + ncWhoResp + "</br>");
         }
-        
+
         return response;
     }
 
@@ -2186,7 +2186,7 @@ public class TraceableConfigurationListService {
                 List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder(), lowerList1.getReceiverNumber());
                 ri.addAll(riList);
             }
-            
+
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1, isNull(snSetup) ? "N/A" : snSetup.getSubstWorkOrder());
             if(upperLevel != null) {
                 TraceableIndenturedListRec temp = new TraceableIndenturedListRec();
@@ -2594,7 +2594,7 @@ public class TraceableConfigurationListService {
         }
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(upperRec.getBusinessUnit(), upperRec.getUlsn(), upperRec.getUlRev(), businessUnits, null);
         setAlterOperationFlag(lowerList, upperRec.getWorkOrder(), upperRec.getBusinessUnit());
-        //checking lower level upperlevel and if config is complete 
+        //checking lower level upperlevel and if config is complete
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
             if("Bulk".equals(lowerList1.getLlSupplyType())) {
                 continue;
@@ -2812,7 +2812,7 @@ public class TraceableConfigurationListService {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
-        
+
         for (SnBomLower temp : req.getLowerList()) {
             if (isNull(temp.getTraceByInventoryItemNumber())) {
                 temp.setTraceByInventoryItemNumber("F");
@@ -2926,7 +2926,7 @@ public class TraceableConfigurationListService {
                     response.setMessage("INVALID_PART_NUMBER");
                     return response;
                 }
-                //defered updateConfigFromBom 
+                //defered updateConfigFromBom
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
             }
 
@@ -2938,7 +2938,7 @@ public class TraceableConfigurationListService {
         }
         return response;
     }
-    
+
     public TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
         TcBOMRequestDTO tcBOMRequestDTO =  new TcBOMRequestDTO();
         BeanUtils.copyProperties(tcBOMRequestDTO, snBomUpper);
@@ -2954,7 +2954,7 @@ public class TraceableConfigurationListService {
                 item.setConfigurationRequired("T");
                 itemDAO.saveOrUpdateItemMaster(item, false);
             } else if(!isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
-                //return no action needed atm      
+                //return no action needed atm
             } else {
                 response.setMessage("UPDATE_ITEM_MASTER_CONFIG_REQUIRED");
                 isSuccessful = false;
@@ -3028,7 +3028,7 @@ public class TraceableConfigurationListService {
             if(!isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())) {
                 bomLowerList.get(i).setLlComponentRelease("F");
             }
-            
+
             SnBomLowerExt snBomLowerExt = new SnBomLowerExt();
             snBomLowerExt.setSnBomLowerPk(0);
             String traceByInventoryItemNumber = bomLowerList.get(i).getTraceByInventoryItemNumber();
@@ -3041,8 +3041,8 @@ public class TraceableConfigurationListService {
             snBomLowerExt.setCureSubStepOrder(bomLowerList.get(i).getCureSubStepOrder());
             snBomLowerExt.setSnBomLower(bomLowerList.get(i));
             bomLowerList.get(i).setSnBomLowerExt(snBomLowerExt);
-            
-           //set defaults 
+
+           //set defaults
             if(item == null){
                 bomLowerList.get(i).setTraceBySerialNumber("F");
                 bomLowerList.get(i).setTraceByLotCode("F");
@@ -3276,7 +3276,7 @@ public class TraceableConfigurationListService {
                 SnLowerLevel snLowerLevel = null;
                 SnLowerLevelExt snLowerLevelExt = null;
                 for(SnBomLower bomLower : bomLowerList) {
-                    if(checkDateRange && this.isInvalidComponenetDateRange(woRelDate, woConfigEffDate, snSetup.getWoConfigEffDate(), bomLower)) { // DDD 3/1/2019 : Was not able to test as did have correct data. 
+                    if(checkDateRange && this.isInvalidComponenetDateRange(woRelDate, woConfigEffDate, snSetup.getWoConfigEffDate(), bomLower)) { // DDD 3/1/2019 : Was not able to test as did have correct data.
                         continue;                                                                                                                                 //If this function "isInvalidComponenetDateRange" fails contact ddd
                     }
                     snLowerLevel = new SnLowerLevel();
@@ -3553,7 +3553,7 @@ public class TraceableConfigurationListService {
             snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), businessUnit, requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber());
             if (requestDTO.getUlsn() > 0) {
                 snUpperList = snUpperList.stream()
-                        .filter(record -> "A".equals(record.getRStatus()) && record.getUlsn() != requestDTO.getUlsn())     
+                        .filter(record -> "A".equals(record.getRStatus()) && record.getUlsn() != requestDTO.getUlsn())
                         .collect(Collectors.toList());
             }
             if(!isNull(snUpperList) && snUpperList.size() > 0) {
@@ -3652,20 +3652,20 @@ public class TraceableConfigurationListService {
         }
         return response;
     }
-    
+
     public ReportResponseDTO generateTraceableConfigurationReport(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request, List<Pair<TraceableIndenturedTreeView, String>> printableList) throws JRException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
 //        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "traceableConfigurationReport" + File.separator + "tracebleConfig.jasper";
-        if(request.getTraceableIndenturedTreeView() != null 
+        if(request.getTraceableIndenturedTreeView() != null
                 && request.getTraceableIndenturedTreeView().size() > 0
                 && request.getUpperLevelRecord() != null) {
             response = this.fillTraceableConfigurationReport(topLevelFolderPath, compiledReportFilePath, request, printableList);
         }
         return response;
     }
-    
+
     public ReportResponseDTO fillTraceableConfigurationReport(String topLevelFolderPath, String compiledReportFilePath, TraceableConfigurationReportRequestDTO request,
             List<Pair<TraceableIndenturedTreeView, String>> printableList) throws JRException, SQLException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
@@ -3713,7 +3713,7 @@ public class TraceableConfigurationListService {
         reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
         return reportResponse;
     }
-    
+
     public TraceableIndenturedTreeView findSpecificRecordByKeyIdFromTreeList(Long keyId, List<TraceableIndenturedTreeView> treeList) {
         TraceableIndenturedTreeView returnObject = null;
         if(keyId != null && treeList != null && !treeList.isEmpty()) {
@@ -3727,8 +3727,8 @@ public class TraceableConfigurationListService {
         }
         return returnObject;
     }
-    
-    
+
+
     public ReportResponseDTO traceableConfigurationCsvGenerate(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
             List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
@@ -3746,8 +3746,8 @@ public class TraceableConfigurationListService {
         }
         return reportResponse;
     }
-    
-    
+
+
     public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request) throws IOException {
         List<CSVField> headers = new ArrayList();
         //set csv based on snsetup
@@ -3875,7 +3875,7 @@ public class TraceableConfigurationListService {
         entries.put( "llWorkOrder", "LOWER_LEVEL_WORK_ORDER");
         return entries;
     }
-    
+
     public List<Map<String, String>> populateTraceableConfigurationCSVfields(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
                                                                              List<Pair <TraceableIndenturedTreeView, String>> printableList) {
         List<Map<String, String>> entries = new ArrayList();
@@ -4144,7 +4144,7 @@ public class TraceableConfigurationListService {
         }
         return entries;
     }
-    
+
     public ReportResponseDTO traceableConfigurationPrintFunction(TraceableConfigurationReportRequestDTO request) throws Exception, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -4206,7 +4206,7 @@ public class TraceableConfigurationListService {
             }
         }
     }
-    
+
     public Long findLevelForLowerRecord(TraceableIndenturedTreeView currentRecord, List<TraceableIndenturedTreeView> treeList) {
         Long level = new Long(0);
         Long currentParentId = currentRecord.getParentId();
@@ -4498,11 +4498,11 @@ public class TraceableConfigurationListService {
             logger.error(e.getMessage(), e);
         }
     }
-    
+
     private String getCurrentLocalDateTimeStamp() {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
-    
+
     private void writeCsv(String filePath, byte[] csvData) throws FileNotFoundException, IOException {
         OutputStream pdfOutStream = new FileOutputStream(filePath);
         pdfOutStream.write(csvData);

@@ -1,4 +1,4 @@
-// LINT_TAG A90D2F8819DDA1931AE4C32F1C68730CDA52BA1134601D1A7B5E05060B63AA80
+// LINT_TAG 2EDC13DAB3BC1F565D9494F1D39970F0CD004CA9934A9AA35988D21B44ECEC9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.SNAssignTransTypeList;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -38,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -123,7 +123,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgProjectDAO stgProjectDAO;
-    
+
     @Autowired
     private StgRepairOrderDAO stgRepairOrderDAO;
 
@@ -150,25 +150,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgPoLineDAO stgPoLineDAO;
-    
+
     @Autowired
     private StgRoutingDAO stgRoutingDAO;
-    
+
     @Autowired
     private StgOperationDAO stgOperationDAO;
-    
+
     @Autowired
     private StgWoPickListDAO stgWoPickListDAO;
-    
+
     @Autowired
     private StgWoCustomerDAO stgWoCustomerDAO;
-    
+
     @Autowired
     private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
-    
+
     @Autowired
     private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
-    
+
     @Autowired
     private GSerialAssignDAO serialAssignDAO;
 
@@ -187,7 +187,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private  StgPoDistributionsDAO stgPoDistributionsDAO;
-    
+
     @Autowired
     private StgSnTransactionsDAO stgSnTransactionsDAO;
 
@@ -206,6 +206,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private SerialDAO serialDAO;
 
+    @Autowired
+    UtilDAO utilDAO;
+
     @PostConstruct
     public void getEBSConnection() throws Exception {
         getEBSConnection(MRP_TYPE.ORACLE);
@@ -222,10 +225,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-
+        int totalBomUpperRecCount = 0;
+        int totalBomLowerRecCount = 0;
         try {
-           
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
+
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             Date lastRan = null;
@@ -257,13 +261,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
                         String viewName = !isMainViewPresent ? "TIPQA_MBOM_V" : "TIPQA_MBOM_RDES_V";
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing", logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing", logs);
                         return false;
                     }
 
                     if (!isDeletionViewPresent || (agentOptions.explodeBOM && !isRedesDeletionViewPresent)) {
                         String viewName = isDeletionViewPresent ? "TIPQA_MBOM_DV" : "TIPQA_MBOM_RDES_DV";
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,  "BOM Deletion View: " + viewName + " is missing", logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,  "BOM Deletion View: " + viewName + " is missing", logs);
                     }
 
                     StringBuilder sql = new StringBuilder(1024);
@@ -325,11 +329,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if(orgIdCodeMap.isEmpty()){
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    
+
                     query.setParameterList("orgIds", orgIdCodeMap.keySet());
                     query.setParameter("lastRan", lastRan);
 
@@ -352,7 +356,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
                         Boolean shouldInsertUpper = !("BILL".equals(typeRecord) && "A".equals(transType));
 
@@ -374,6 +378,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                                continue;
 //                            }
                             lastStgUpperProcessed = stgBomUpper;
+                            totalBomUpperRecCount++;
                         }
 
 
@@ -392,6 +397,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
 //                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
 //                            }
+                            totalBomLowerRecCount++;
                         }
 
                         if (hostRecordDate.after(currentDate)) {
@@ -406,11 +412,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 }
             }
-           
+
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentBom", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Bom", interfaceAgentLogDTO);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_UPPER.getValue(), totalBomUpperRecCount);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_LOWER.getValue(), totalBomLowerRecCount);
         }
         return response;
     }
@@ -444,10 +452,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if (agentOptions.commCode == null || agentOptions.commCode.isEmpty()) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Commodity filter 'Commodity Category Set' is empty", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Commodity filter 'Commodity Category Set' is empty", logs);
                 return false;
             }
 
@@ -469,7 +477,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Commodity agent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -483,7 +491,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         String commRefNum = (String) queryResult[3];
                         hostRecordDate = (Date) queryResult[0];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
 
                         StgCommCode stgCommodity = new StgCommCode();
                         stgCommodity.setTransType("A");
@@ -524,26 +532,26 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-        
+
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             String organizationID = agentOptions.organizationID;
             if (organizationID.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Item Master agent Error: 'Organization Code' is null ");
                 return false;
             }
-            
+
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
-            
+
 
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_ITEM_MASTER_V";
@@ -562,13 +570,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Item Master agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     boolean itemCostViewPresent = isViewPresent(sessionFactoryORA, itemCostViewName, agentInfo);
                     if(!itemCostViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                 "Item Master agent Warning: " + itemCostViewName + " not found");
                     }
                     getItamMasterSql(sql, agentOptions, mainViewName, itemCostViewPresent);
@@ -596,7 +604,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         String partNumber = (String) queryResult[4];
                         String warehouse = (String) queryResult[1];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber + "; Warehouse: " + warehouse, logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber + "; Warehouse: " + warehouse, logs);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
                         stgItemMaster.setHostOrganization((String) queryResult[1]);
@@ -619,8 +627,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgItemMaster.setCommRefNum( (String) queryResult[28]);
                         fieldNo++;
-                        
-                        
+
+
                         stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
                         stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
 
@@ -669,7 +677,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             stgItemMaster.setPrvntWoCloseDeviceConfig("F");
                             stgItemMaster.setPrvntWoCloseRoutedQty("F");
                         }
-                        
+
                         stgItemMaster.setTimeControlledItem("F");
                         stgItemMaster.setSoftwareRequired("F");
                         stgItemMaster.setHazmatControlled("F");
@@ -774,9 +782,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<String> processedWorkOrder = new ArrayList<>();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        int totalProcessedSn = 0;
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
 
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
@@ -786,7 +795,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             String[] orgCodes = orgCode.split(";");
             List<String> orgIds = getOrganizationIds(sessionFactoryORA, orgCodes);
             if (orgIds.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Work Order agent Error: 'Organization Code' is invalid ");
                 return false;
             }
@@ -845,19 +854,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //            StringBuilder contractSql = new StringBuilder(1024);
 //            contractSql.append("select CONTRACT from G_PROJECT ");
 //            contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
+            int stgWoRecordProcessed = 0;
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
                 try {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Work Order agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     boolean contractViewPresent = isViewPresent(sessionFactoryORA, contractViewName, agentInfo);
                     if (!contractViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Work Order agent Error: " + contractViewName + " not found");
                         return false;
                     }
@@ -950,18 +960,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
 
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
 
                         // Process WO as LotCode subagent
-                        processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder, logs);
+                        if (processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder, logs)) {
+                            totalProcessedSn++;
+                        }
                         processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
                         processedWorkOrder.add(stgWorkOrder.getWorkOrder());
 
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        stgWoRecordProcessed++;
                     }
                 } catch (Exception ex) {
                     logExceptionForAgent(ex, "nterfaceOracleToTipQaDAO.processAgentWorkOrder", interfaceAgentLogDTO);
@@ -972,12 +985,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (isNull(subAgentWorkOrder)) {
                         interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                     }
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WORK_ORDER.getValue(), stgWoRecordProcessed);
                 }
 
                 // WO Pick List
                 if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true && isNull(subAgentWorkOrder)) {
-                    processSubAgentWoPicklist(agentInfo, logId, logs);
+                    processSubAgentWoPicklist(agentInfo, logId, logs, interfaceAgentLogDTO);
                 }
 
                 //WO Customer
@@ -987,7 +1001,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 // WO Routing
                 if (agentOptions.activateWORouting != null && agentOptions.activateWORouting && isNull(subAgentWorkOrder)) {
-                    processAgentWorkOrderRouting(sessionFactoryORA, agentInfo, logId, agentOptions, logs);
+                    processAgentWorkOrderRouting(sessionFactoryORA, agentInfo, logId, agentOptions, logs, interfaceAgentLogDTO);
                 }
 
                 // WO Operations
@@ -1008,6 +1022,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentWorkOrder", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Work Order", interfaceAgentLogDTO);
+            if (totalProcessedSn > 0) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
+            }
         }
         return response;
     }
@@ -1065,9 +1082,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processAgentWorkOrderRouting(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo,
-                                                 long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception{
+                                                 long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         Boolean response = false;
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING", interfaceTimeZoneId);
@@ -1079,6 +1096,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Date hostRecordDate = null;
         Date currentDate = null;
 
+        int numberOfRoutingRecInsertedIntoStgTbl = 0;
+        int numberOfRoutingOpRecInsertedOnStgTbl = 0;
         String orgCode = agentOptions.organizationID;
         String[] orgCodes = orgCode.split(";");
         List<String> orgIds = getOrganizationIds(sessionFactoryORA, orgCodes);
@@ -1089,7 +1108,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session = sessionFactoryORA.openSession();
                 boolean routeViewPresent = isViewPresent(sessionFactoryORA, routeViewName, agentInfo);
                 if (!routeViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Work Order agent Error: " + routeViewName + " not found");
 
                     return false;
@@ -1101,7 +1120,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostWoRouting = getHostWorkOrderRoutings(session, routeViewName, lastRan, deletionViewName,
                         routingDeletionViewPresent, agentOptions, orgIds);
 
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Work Order agent host routings searched");
 
                 currentDate = lastRan;
@@ -1147,7 +1166,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         continue;
                     }
 
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Work Order: " + queryResult[5].toString() +
                                     ", Routing Information - Route Code: " + queryResult[4].toString() +
                                     ", Operation Code: " + queryResult[8].toString() +
@@ -1176,6 +1195,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         StgWorkOrderRouteHeader savedStgRouteHeader = stgWorkOrderRouteHeaderDAO.getStgRouteHeader(organizationId, workOrder, agentInfo.getBusinessUnit());
                         if (savedStgRouteHeader != null) {
                             routeHeaderId = savedStgRouteHeader.getWorkOrderRouteHeaderId();
+                            numberOfRoutingRecInsertedIntoStgTbl++;
                         }
                     }
 
@@ -1213,13 +1233,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
+                    numberOfRoutingOpRecInsertedOnStgTbl++;
                 }
             } finally {
                 if (session != null) {
                     session.close();
                 }
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
+                        EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_ROUTING.getValue(), numberOfRoutingRecInsertedIntoStgTbl);
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
+                        EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_ROUTING_OPERATION.getValue(), numberOfRoutingOpRecInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Routing", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Routing", logs);
             }
         }
         return response;
@@ -1235,7 +1260,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
 
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER_BOM", interfaceTimeZoneId);
 
@@ -1260,13 +1285,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
                         String viewName = !isMainViewPresent ? "TIPQA_WOBOM_V" : "TIPQA_WOBOM_RDES_V";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View: " + viewName + " is missing");
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View: " + viewName + " is missing");
                         return false;
                     }
 
                     if (!isDeletionViewPresent) {
                         String viewName = "TIPQA_WOBOM_DV";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");        
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");
                     }
 
                     StringBuilder sql = new StringBuilder(1024);
@@ -1315,9 +1340,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     List<Object []> needToValidateWoBomList = new ArrayList<>();
-                    
+
                     if(orgIdCodeMap.isEmpty()){
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
                         return false;
                     }
 
@@ -1350,7 +1375,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             needToValidateWoBomList.add(queryResult);
                             continue;
                         }
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup, interfaceAgentLogDTO);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
 
@@ -1370,12 +1395,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         String workOrder = (String) queryResult[5];
                         if (!validatedWorkOrderMap.containsKey(workOrder)) {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order, Work Order :" + workOrder, logs);
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order, Work Order :" + workOrder, logs);
                             currentDate = null;
                             processAgentDTO.setCurrentDate(currentDate);
                             continue;
                         }
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup, interfaceAgentLogDTO);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
                 } finally {
@@ -1383,7 +1408,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (session != null) {
                         session.close();
                     }
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
                 }
             }
         } catch (Exception e) {
@@ -1392,7 +1417,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, SnSetup snSetup) throws Exception{
+    private boolean  processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, SnSetup snSetup, 
+                                                      InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         boolean response = false;
         AgentInfoDTO agentInfo = processSubAgentDTO.getAgentInfo();
         List<AgentLogDTO> logs = processSubAgentDTO.getLogs();
@@ -1408,7 +1434,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
         Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
         Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
@@ -1417,6 +1443,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
         if (shouldInsertUpper && !isAlreadyInserted) {
             response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+            if (response) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_UPPER.getValue(), 1);
+            }
             lastStgUpperProcessed = stgBomUpper;
             processSubAgentDTO.setLastStgBomUpperProcessed(stgBomUpper);
         }
@@ -1428,6 +1457,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         if (!shouldSkipLower) {
             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+            if (response) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_LOWER.getValue(), 1);
+            }
         }
         if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
             processSubAgentDTO.setCurrentDate(hostRecordDate);
@@ -1445,13 +1477,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     public Boolean processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
+        int totalProcessedSn = 0;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         long logId = interfaceAgentLogDTO.getLogId();
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
         if (itemMaster == null) {
-            agentLog.addAgentLogDetails(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.addNextAgentLog(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartNumber %s from Work Order Part not found in the Item Master",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()), logs);
             return false;
@@ -1475,9 +1508,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 autoAssignActivate = true;
             }
         }
-        
+
         if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 0) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT \n"
                     + " LAST_UPDATE_DATE,\n"
@@ -1499,9 +1532,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "WOSnAssign subagent Error: " + mainViewName + " not found", logs);
-                    
+
                     return false;
                 }
                 NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1524,7 +1557,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 finalSnList.add(serialSn);
                             }
                         }
-                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs);
+                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs, interfaceAgentLogDTO);
                     } else if (autoAssignActivate == true) {
                         autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
                     }
@@ -1534,29 +1567,30 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         for (StgSerialAssign serialSn : oracleSnList) {
                             GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                             if (existingSn != null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                         String.format("This Part Number/Serial Number Combination has already been assigned to an existing Work Order (%s) in TIPQA.",
                                                 existingSn.getWorkOrder()), logs);
                             } else if (autoAssignActivate) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                         "TIPQA has been activated to Auto-Assign Serial Numbers. The Serial Number from Oracle will be ignored.", logs);
                                 autoAssignSerialToWorkOrderForSingleQty(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, finalSnList, interfaceAgentLogDTO);
                             } else {
                                 finalSnList.add(serialSn);
                             }
                         }
-                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs);
+                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs, interfaceAgentLogDTO);
                     } else if (autoAssignActivate == true) {
                         autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
                     }
                 }
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
             } catch (Exception e) {
                 logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign", interfaceAgentLogDTO);
             } finally {
                 if (session != null) {
                     session.close();
                 }
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
             }
         }
         return true;
@@ -1567,7 +1601,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
 
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
@@ -1609,11 +1643,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         buList.add(buObject.getBusinessUnit());
         buList.add(buObject.getParentBu());
         Session session = null;
+        int totalProcessedSn = 0;
         try {
             session = sessionFactoryORA.openSession();
             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
             if (!mainViewPresent) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + " not found");
                 return false;
             }
@@ -1689,9 +1724,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 List<StgSerialAssign> finalList = new ArrayList<>();
                 finalList.add(newSn);
-                saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList, logs);
+                saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList, logs, interfaceAgentLogDTO);
             }
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation", interfaceAgentLogDTO);
         } finally {
@@ -1699,30 +1734,36 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (session != null) {
                 session.close();
             }
+            if (totalProcessedSn > 0) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
+            }
         }
         return true;
     }
 
     public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject,
-                                           long logId, List<StgSerialAssign> finalList, List<AgentLogDTO> logs) throws Exception {
+                                           long logId, List<StgSerialAssign> finalList, List<AgentLogDTO> logs, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         List<StgSerialAssign> existingStgSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
         int totalSn = existingSerialList.size() + existingStgSerialList.size();
+        int totalProcessedSn = 0;
         for (StgSerialAssign sn : finalList) {
             if (totalSn >= orderQty) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                                 workOrder.getWorkOrder(), totalSn, orderQty), logs);
                 break;
             }
             totalSn++;
+            totalProcessedSn++;
             stgSerialAssignDAO.saveOrUpdateStgSerialAssign(sn, logId, agentInfo, logs);
         }
         if (itemMaster != null) {
             businessUnitDAO.saveOrUpdateObject(itemMaster);
         }
+        utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
         return true;
     }
 
@@ -1732,7 +1773,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GWorkOrderType workOrderType,
             GBusinessUnit buObject,
             SnSetup snSetup,
-            GItemMaster itemMaster, 
+            GItemMaster itemMaster,
             AgentInfoDTO agentInfo) throws SQLException {
         for (Object[] element : viewSnList) {
             StgSerialAssign newSn = new StgSerialAssign();
@@ -1764,16 +1805,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
 
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
 
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
-        
+
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
@@ -1819,17 +1860,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         if (!isNull(sessionFactoryORA)) {
             Session session = null;
+            int numberPickListRecordInsertedIntoStgTbl = 0;
             try {
 
                 session = sessionFactoryORA.openSession();
                 Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "WoPickList Subagent Error: " + mainViewName + " not found");
                     return false;
                 }
-                
+
                 SQLQuery query = session.createSQLQuery(woPicklistSql.toString());
 
                 if (!agentOptions.organizationID.isEmpty()) {
@@ -1837,7 +1879,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 query.setParameter("lastRan", lastRan);
                 currentDate = lastRan;
-                
+
                 String prevWorkOrder = null;
                 String currentWorkOrder = null;
 
@@ -1849,12 +1891,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     int index = 0;
                     hostRecordDate = (Date) queryResult[index++];
                     currentWorkOrder = (String) queryResult[2];
-                    
+
                     if ( !Objects.equals(prevWorkOrder, currentWorkOrder) ) {
                         // check for existense of the current work order
                         /*GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), currentWorkOrder);
                         Boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
-                        
+
                         if (!workOrderExists) {
                             // run work order agent with WorkOrder filter;
                             //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
@@ -1864,7 +1906,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         prevWorkOrder = currentWorkOrder;
                     }
 
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + queryResult[3].toString(), logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + queryResult[3].toString(), logs);
 
                     StgWoPickList stgWoPickList = new StgWoPickList();
 
@@ -1915,39 +1957,43 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
+                    numberPickListRecordInsertedIntoStgTbl++;
                 }
             } finally {
                 if (session != null) {
                     session.close();
                 }
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
+                        EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberPickListRecordInsertedIntoStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
             }
         }
-        
+
         return response;
     }
 
     public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<AgentLogDTO> logs) throws Exception {
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode");
+        Boolean response = false;
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode");
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        
+
         if ( itemMaster != null && "T".equals(buObject.getAutoCreateLotConfiguration()) &&
                 //"T".equals(buObject.getWorkOrderAsLotCode()) &&
                 "T".equals(snSetup.getActivateTraceItemConfig()) &&
-                "T".equals(itemMaster.getConfigurationRequired()) && 
+                "T".equals(itemMaster.getConfigurationRequired()) &&
                 "T".equals(itemMaster.getTraceByLotCode()) &&
                 "F".equals(itemMaster.getTraceBySerialNumber())) {
             StgSerialAssign stgSerialAssign = new StgSerialAssign();
-            
+
             stgSerialAssign.setPartNumber(workOrder.getPartNumber());
             stgSerialAssign.setWorkOrder(workOrder.getWorkOrder());
             stgSerialAssign.setHostOrganization(workOrder.getHostOrganization());
             stgSerialAssign.setComponent(workOrder.getPartNumber());
             stgSerialAssign.setPartRev(workOrder.getPartRevision());
-            stgSerialAssign.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode()); 
+            stgSerialAssign.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             stgSerialAssign.setrStatus("P");
             stgSerialAssign.setSerialnum(null);
             stgSerialAssign.setOpdatetime(dateUtils.getDateTime());
@@ -1961,14 +2007,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             } else {
                 stgSerialAssign.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             }
-            
+
             stgSerialAssign.setHostMrpType(agentInfo.getMrpType());
             stgSerialAssign.setHostLastImportDate(dateUtils.getCurrentUTCDate());
-            stgSerialAssignDAO.saveOrUpdateStgSerialAssignAsLotCodeSubagent(stgSerialAssign, logId, agentInfo, logs);
+            response = stgSerialAssignDAO.saveOrUpdateStgSerialAssignAsLotCodeSubagent(stgSerialAssign, logId, agentInfo, logs);
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode");
-        
-        return true;
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode");
+
+        return response;
     }
 
     public Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -1989,7 +2035,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
             isHostASLEnabled = "T".equals(
                     businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit()).
                             getHostOrganizationAslEnabled()
@@ -2022,7 +2068,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
             opUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
             if(orgIds.isEmpty() || (!isHostASLEnabled && opUnits.isEmpty())){
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: 'Organization Code' is invalid", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: 'Organization Code' is invalid", logs);
                 return false;
             }
 
@@ -2033,13 +2079,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
                     return false;
                 }
                 String categoryViewName = "TIPQA_CATEGORIES_V";
                 boolean categoryViewPresent = isViewPresent(sessionFactoryORA, categoryViewName, agentInfo);
                 if(!categoryViewPresent) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "ASL agent Error: View " + categoryViewName + " not found", logs);
 
                 }
@@ -2069,7 +2115,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     String.valueOf(aslQueryResult[13]),
                                     String.valueOf(aslQueryResult[11]));
 
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     "ASL record : "+ aslLogTrace, logs);
                             StringJoiner categorySql = new StringJoiner(" ");
                             BigDecimal owingOrganizationId = (BigDecimal) aslQueryResult[2];
@@ -2080,7 +2126,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                             if (!isNull(aslCategoryId) && categoryViewPresent) {
                                 if (agentOptions.commCode.isEmpty() ) {
-                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                             "Commodity filter 'Commodity Category Set' is empty", logs);
                                     continue;
                                 }
@@ -2097,8 +2143,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     commCode = (String) categoryQuery.uniqueResult();
                                 } catch (Exception e) {
                                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                                    agentLog.addAgentLogDetails(
-                                            agentInfo, 
+                                    agentLog.addNextAgentLog(
+                                            agentInfo,
                                             logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "Error in ASL :" + aslLogTrace,
@@ -2175,8 +2221,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
-        
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL_STATUS", logs);
+
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL_STATUS", logs);
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" SELECT STATUS_ID, \n" +
@@ -2199,7 +2245,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
                         return false;
                     }
                     NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2226,7 +2272,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             stgAslStatus.setHostModifiedAt(hostRecordDate);
                             stgAslStatus.setHostMrpType(agentInfo.getMrpType());
                             stgAslStatus.setHostOrganization(null);
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     String.format("ASL Status Record: (%s, %s)",
                                             stgAslStatus.getStatusCode(),
                                             stgAslStatus.getSupplierStatus()), logs);
@@ -2248,11 +2294,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentASLStatus", interfaceAgentLogDTO);
         } finally {
-            completeAgentLogForAgent("ASL Status", interfaceAgentLogDTO);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
         }
         return true;
     }
-    
+
     private boolean setVendorContact(StgVendorSites vendorSites, String contactName, String contactPhone, String contactEmail) {
         if (!isNull(vendorSites.getContact1())) {
             if (!isNull(vendorSites.getContact2())) {
@@ -2307,7 +2353,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
@@ -2319,7 +2365,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             if(isNull(agentOptions.organizationID)){
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Vendor agent Error: 'Agent Organization ID ' is null");
                 return false;
             }
@@ -2333,14 +2379,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String mainViewName="TIPQA_VENDOR_V";
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: " + mainViewName + " not found");
                         return false;
                     }
 
                     List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
                         return false;
                     }
@@ -2357,7 +2403,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String vName = (String) queryResult[5];
 
                         Date endDateActive = (Date) queryResult[7];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor record: " + vNumber,logs);
                         StgVendor stgVendor = new StgVendor();
                         stgVendor.setTransType("A");
@@ -2393,7 +2439,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
             logs.clear();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
             response = processSubAgentVendorSite(sessionFactoryORA, agentInfo, agentOptions, logId, logs, gBusinessUnit) && response;
             response = processSubAgentVendorSiteContact(sessionFactoryORA, agentInfo, agentOptions, logId, logs);
@@ -2457,7 +2503,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         lastRan = hostDateObj.getDateModified();
         Date hostRecordDate = null;
         Date currentDate = null;
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Sites");
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Sites");
 
         if (!isNull(sessionFactoryORA)) {
             Session session = null;
@@ -2466,13 +2512,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String mainViewName="TIPQA_VENDOR_SITES_V";
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: " + mainViewName + " not found");
                     return false;
                 }
                 List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                 if(operatingUnits.isEmpty()) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
                     return false;
                 }
@@ -2509,7 +2555,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
 
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor Site Record: " + vendorSiteId, logs);
                     Date currentDbDate = dateUtils.getCurrentUTCDate();
                     if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
@@ -2533,7 +2579,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.pushAgentLog(logs, true);
             }
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Sites");
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Sites");
         return response;
 
     }
@@ -2571,7 +2617,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Date hostRecordDate = null;
         Date currentDate = null;
 
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Site Contacts");
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Site Contacts");
 
         if(!isNull(sessionFactoryORA)) {
             Session session = null;
@@ -2580,12 +2626,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String mainViewName="TIPQA_VENDOR_CONTACTS_V";
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: " + mainViewName + " not found");
                     return false;
                 }
                 if(isNull(agentOptions.organizationID)){
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Agent Organization ID ' is null");
                     return false;
                 }
@@ -2614,10 +2660,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     boolean vendorContactUpdated = setVendorContact(vendorSites, contactName, contactPhone, contactEmail);
 
                     if (vendorContactUpdated) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor Site Contact Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName, logs);
                     } else {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Skipping Vendor Site Contact Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName, logs);
                     }
 
@@ -2637,7 +2683,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.pushAgentLog(logs, true);
             }
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Site Contacts");
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Site Contacts");
         return  response;
     }
 
@@ -2676,7 +2722,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
@@ -2689,7 +2735,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
 
             if(isNull(agentOptions.organizationID) || agentOptions.organizationID.isEmpty()){
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Project agent Error: 'Agent Organization ID ' is null");
                 return false;
             }
@@ -2703,7 +2749,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Project agent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -2716,7 +2762,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                              break;
                          }
                         hostRecordDate = (Date) queryResult[0];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + (String)queryResult[3] + "; Task: " + (String)queryResult[7], logs);
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
@@ -2752,7 +2798,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             }
-             
+
         }
         catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentProject", interfaceAgentLogDTO);
@@ -2796,7 +2842,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 //            if (agentOptions.custSitePhoneType.isEmpty()) {
 //                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer filter 'Customer Site Phone Type' is empty");
@@ -2833,7 +2879,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "Customer agent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -2841,7 +2887,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!agentOptions.organizationID.isEmpty()) {
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         if(operatingUnits.isEmpty()){
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Customer agent Error: 'Organization Code is invalid'");
                             return false;
                         }
@@ -2852,7 +2898,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
                         }
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[1], logs);
                         hostRecordDate = (Date) queryResult[6];
 
@@ -2932,7 +2978,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private Boolean processSubAgentCustomerSites(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, long logId,
                                                  List<AgentLogDTO> logs) throws SQLException {
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE", interfaceTimeZoneId);
@@ -2948,7 +2994,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Customer agent Error: " + mainViewName + " not found");
                     return false;
                 }
@@ -2960,7 +3006,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
 
                     hostRecordDate = (Date) queryResult[20];
 
@@ -2995,11 +3041,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             } catch (Exception e) {
                 String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
                 logger.error("InterfaceOracleToTipQaDAO.processAgentCustomer Exception[2964] ", e);
             } finally {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 if (session != null) {
                     session.close();
@@ -3043,7 +3089,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processSubAgentCustomerSiteContact(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException {
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract", logs);
         Date lastRan = null;
         Boolean response = false;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -3061,7 +3107,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Customer agent Error: " + mainViewName + " not found");
                     return false;
                 }
@@ -3090,7 +3136,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                     stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
 
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() +
                                     " Host Contract: " + stgCustomerSiteContacts.getHostContactId(), logs);
 
@@ -3107,11 +3153,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             } catch (Exception e) {
                 String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
                 logger.error("InterfaceOracleToTipQaDAO.processAgentCustomer Exception[3051] ", e);
             } finally {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contact", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contact", logs);
 
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 if (session != null) {
@@ -3257,7 +3303,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = new ArrayList<>();
         List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
         if (agentOptions.organizationID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause filter 'organizationID' is empty");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause filter 'organizationID' is empty");
             return false;
         }
 
@@ -3276,7 +3322,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Po Clause agent Error: " + mainViewName + " not found");
                     return false;
                 }
@@ -3291,7 +3337,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 }
                 if (organizationIds.isEmpty() && operatingUnits.isEmpty()) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "PO Clause agent Error: 'Organization Code' is invalid");
                     return false;
                 }
@@ -3309,7 +3355,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     StgClauseCode stgClauseCode = new StgClauseCode();
                     stgClauseCode.setClauseCode(queryResult[1].toString());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Clause Code record: " + stgClauseCode.getClauseCode(), logs);
 
                     stgClauseCode.setClauseDesc((String) queryResult[2]);
@@ -3381,7 +3427,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         return query.list();
     }
-    
+
     public Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -3397,7 +3443,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
 
             String mainViewName = "TIPQA_PO_LINE_ITEM_V";
 
@@ -3409,20 +3455,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Po Line agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     String poAttachmentViewName = "TIPQA_PO_ATTACHMENTS_V";
                     boolean poAttachmentViewPresent = isViewPresent(sessionFactoryORA, poAttachmentViewName, agentInfo);
                     if(!poAttachmentViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "PoLine agent Error: PO attachment view " + poAttachmentViewName + " not found");
                     }
 
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "PoLine agent Error: 'Organization Code' is invalid");
                         return false;
                     }
@@ -3437,7 +3483,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
 
                         String poNumber = (String) queryResult[3];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item record: " + poNumber, logs);
                         StgPoLineItem stgPoLineItem = new StgPoLineItem();
                         String poLineStatus = queryResult[18] == null ? null : queryResult[18].toString();
@@ -3446,7 +3492,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgPoLineItem.setrStatus("A");
                         stgPoLineItem.setTransType("V".equals(poLineStatus) ? "D" : "A");
-                        
+
                         if (!isNull(agentOptions.activateAttachments) && agentOptions.activateAttachments && poAttachmentViewPresent) {
                             StringBuilder sqlQuery = new StringBuilder(1204);
                             sqlQuery.append("select * from  ").append(poAttachmentViewName).append(" ");
@@ -3489,7 +3535,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             }
 
                             purchaseText.append("Purchase Order Line Notes:<br/>");
-                            
+
                             for (Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
@@ -3562,7 +3608,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushAgentLog(logs, true);
                 }
             }
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
 
             //po line item clause
             processSubAgentPoLineItemClause(sessionFactoryORA, agentOptions, agentInfo, logId);
@@ -3582,7 +3628,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         lastRan = hostDateObj.getDateModified();
         Date hostRecordDate = null;
         Date currentDate = null;
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started PoLineItemClause");
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started PoLineItemClause");
         List<AgentLogDTO> logs = new ArrayList<>();
         List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
         if (!isNull(sessionFactoryORA)) {
@@ -3603,7 +3649,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         attachmentSql += " union all " + getPoLineAttachmentSql("TIPQA_PO_ATTACHMENTS_DV", agentOptions);
                     }
                 } else {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "PoLine Agent Warning: " + deleteViewName + " not found");
                 }
 
@@ -3625,7 +3671,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 }
                 if (organizationIds.isEmpty() || operatingUnits.isEmpty()) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "PoLine agent Error: 'Organization Code' is invalid");
                     return;
                 }
@@ -3654,14 +3700,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
                     if (isNull(gClauseCode)) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "GClauseCode does not exist for : " + clauseCode, logs);
                         continue;
                     }
 
                     String clauseDes = concatObject(queryResults[23], queryResults[22]);
                     String transType = queryResults[1] == null ? null : queryResults[1].toString();
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Po Line Item Clause record: " + clauseCode, logs);
 
                     StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
@@ -3702,7 +3748,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.pushAgentLog(logs, true);
             }
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
     }
 
     public List<Object[]> getHostRoutings(Session session, String viewName, String deletionViewName,
@@ -3748,13 +3794,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            
+
             if (agentOptions.organizationID.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'Organization ID' is empty");
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'Organization ID' is empty");
                 return false;
             }
 
@@ -3776,19 +3822,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "Routing agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     Boolean deletionViewExists = isViewPresent(sessionFactoryORA, deletionViewName, agentInfo);
                     if(!deletionViewExists) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Routing agent Error: " + "TIPQA_ROUTING_DV" + " not found");
                     }
 
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if(orgIdCodeMap.isEmpty()){
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "Routing agent Error: 'Organization Code is invalid'");
                         return false;
                     }
@@ -3800,13 +3846,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
                         }
-                        
+
                         String operationCodeValue = (queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ";
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Routing record: " + operationCodeValue, logs);
 
                         hostRecordDate = (Date) queryResult[0];
-                        
+
                         StgRouting stgRouting = new StgRouting();
                         stgRouting.setTransType(queryResult[1].toString());
                         stgRouting.setrStatus("A");
@@ -3883,15 +3929,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         return query.list();
     }
-    
+
     public Boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         // OPERATION
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        int totalProcessedOperation = 0;
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
 
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
@@ -3915,7 +3962,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "Operations Subagent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -3929,7 +3976,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             break;
                         }
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[0];
 
@@ -3946,8 +3993,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setDepartmentCode((String) queryResult[4]);
                         stgOperation.setDepartmentId((queryResult[5] != null) ? ((BigDecimal) queryResult[5]).longValue() : 0L);  // default not given
                         stgOperation.setStandardOperationId((queryResult[6] != null) ? ((BigDecimal) queryResult[6]).longValue() : 0L);
-                        
+
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
+                        if (response) {
+                            totalProcessedOperation++;
+                        }
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -3962,7 +4012,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSubAgentOperation", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
+            if (totalProcessedOperation > 0) {
+                String agentName = EnumTypes.BACKGROUND_AGENT.OPERATION.getValue();
+                if (EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(interfaceAgentLogDTO.getAgentInfo().getAgentType())) {
+                    agentName = EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_OPERATION.getValue();
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), agentName, totalProcessedOperation);
+                }
+            }
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
 
         return response;
@@ -3975,7 +4032,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
 
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             Date lastRan = null;
@@ -3999,12 +4056,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
-               
+                int numberOfCustomerRecInsertedIntStgTbl = 0;
                 try {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Work Order Customer agent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -4023,7 +4080,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         hostRecordDate = (Date) queryResult[0];
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);
 
                         StgWoCustomer stgWoCustomer = new StgWoCustomer();
 
@@ -4042,13 +4099,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        numberOfCustomerRecInsertedIntStgTbl++;
                     }
                 } finally {
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
+                            EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_CUSTOMER.getValue(), numberOfCustomerRecInsertedIntStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                     if (session != null) {
                         session.close();
                     }
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
                 }
             }
         } catch (Exception ex) {
@@ -4104,7 +4164,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
@@ -4113,7 +4173,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
-            
+
             String mainViewName = "TIPQA_REPAIR_ORDER_V";
 
             //Date hostRecordDateSets = null;
@@ -4127,7 +4187,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order agent Error: " + mainViewName + " not found", logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order agent Error: " + mainViewName + " not found", logs);
                         return false;
                     }
 
@@ -4140,11 +4200,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             break;
                         }
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "repairOrder record: " + (String) queryResult[1], logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "repairOrder record: " + (String) queryResult[1], logs);
 
                         Date hostRecordDate = (Date) queryResult[0];
- 
-                        StgRepairOrder stgRepairOrder = new StgRepairOrder();                    
+
+                        StgRepairOrder stgRepairOrder = new StgRepairOrder();
                         stgRepairOrder.setRepairNumber((String)queryResult[1]);
                         stgRepairOrder.setWorkOrder((String)queryResult[4]);
                         stgRepairOrder.setPartNumber((String)queryResult[6]);
@@ -4158,13 +4218,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRepairOrder.setDateClosed((Date) queryResult[14]);
                         stgRepairOrder.setResolveByDate((Date) queryResult[15]);
                         stgRepairOrder.setPromiseDate((Date) queryResult[16]);
-                        
+
                         stgRepairOrder.setQuantity((queryResult[17] != null) ? ((BigDecimal)queryResult[17]) : null);
                         stgRepairOrder.setUnitOfMeasure((String)queryResult[18]);
                         stgRepairOrder.setQuantityRcvd((queryResult[19] != null) ? ((BigDecimal)queryResult[19]) : null);
                         stgRepairOrder.setQuantityShipped((queryResult[20] != null) ? ((BigDecimal)queryResult[20]) : null);
                         stgRepairOrder.setQuantityInWip((queryResult[21] != null) ? ((BigDecimal)queryResult[21]) : null);
-                        
+
                         stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgRepairOrder.setTransType("A");
                         stgRepairOrder.setrStatus("A");
@@ -4203,11 +4263,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             if (agentOptions.organizationID.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'organizationID' is empty");
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'organizationID' is empty");
                 return false;
             }
 
@@ -4219,7 +4279,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
 
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentReceiver", interfaceAgentLogDTO);
@@ -4229,7 +4289,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return  response;
     }
-	
+
 
     private List<Object[]> getHostLocationCodes(Session session, String viewName, Date lastRan) {
         StringBuilder sql = new StringBuilder(1024);
@@ -4278,13 +4338,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                                     OracleToQAOptions agentOptions, long logId) throws Exception {
         Boolean response = false;
         Date lastRan = null;
-        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
         String startDateString = agentInfo.getInterfaceOptions().oracleToQAOptions.startDate;
         Date startDate = null;
 
         List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
         if(orgIds.isEmpty()){
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Shipment Location Subagent Error: 'Organization Code' is invalid");
             return false;
         }
@@ -4306,13 +4366,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         if(!isNull(sessionFactoryORA)) {
             List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Shipment Location");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Shipment Location");
             Session session = null;
             try {
                 session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                        "Shipment Location Subagent Error: " + mainViewName + " not found");
                     return false;
                 }
@@ -4331,7 +4391,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String locationCode = (String) queryResult[2];
                     String locationDesc = (String) queryResult[3];
                     BigDecimal locationId = (BigDecimal) queryResult[4];
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Shipment Location Record: locationCode: " + locationCode + "; locationId" + locationId, logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Shipment Location Record: locationCode: " + locationCode + "; locationId" + locationId, logs);
 
                     stgLocationCodes.setLocationCode(locationCode);
                     stgLocationCodes.setLocationCodeDesc(locationDesc);
@@ -4359,7 +4419,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub agent Shipment Location");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub agent Shipment Location");
         }
         return  response;
     }
@@ -4388,7 +4448,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewName = "TIPQA_RECEIVER_V";
             subAgentName = "Receiver";
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent " + subAgentName);
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent " + subAgentName);
         String mainViewName = viewName;
         Date baseDate = dateUtils.getDateForMissingGHostTableDate();
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -4409,14 +4469,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                        "Receiver Subagent Error: " + mainViewName + " not found");
                     return false;
                 }
                 String categoryViewName = "TIPQA_CATEGORIES_V";
                 boolean categoryViewPresent = isViewPresent(sessionFactoryORA, categoryViewName, agentInfo);
                 if (!categoryViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Category view " + categoryViewName + " not found");
                     return false;
                 }
@@ -4424,7 +4484,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String projectViewName = "TIPQA_RI_PROJECT_V";
                 boolean projetViewPresent = isViewPresent(sessionFactoryORA, projectViewName, agentInfo);
                 if(!projetViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Project view " + projectViewName + " not found");
                     return false;
                 }
@@ -4440,14 +4500,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String rcvDistributionViewName = "TIPQA_RECEIVER_DIST_V";
                 boolean rcvDistributionViewPresent = isViewPresent(sessionFactoryORA, rcvDistributionViewName, agentInfo);
                 if(!rcvDistributionViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Receiver Distribution  view " + rcvDistributionViewName + " not found");
                     return false;
                 }
 
                 List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 if(orgIds.isEmpty()){
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                        "Receiver Subagent Error: 'Organization Code' is invalid");
                     return false;
                 }
@@ -4507,7 +4567,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(StringHelper.isNullorEmpty(wareHouse)) {
                         wareHouse = orgIdCodeMap.get(hostOrganizationID);
                         if (StringHelper.isNullorEmpty(wareHouse)) {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Sub Agent Receiver Record Warning : Warehouse not found for the Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Sub Agent Receiver Record Warning : Warehouse not found for the Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                         }
                     }
                     String orgCode = orgIdCodeMap.get(hostOrganizationID);
@@ -4517,7 +4577,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setReceiverNum(receiverNum);
                     stgReceiver.setHostOrganization(orgCode);
                     stgReceiver.setWarehouse(wareHouse);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String location = null;
                     String transactionType = (String) queryResult[11-salesOrderIndex];
                     if("RECEIVE".equals(transactionType)) {
@@ -4546,7 +4606,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if(isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) == -1) {
                         partNumber = agentOptions.substitutePartNumber;
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                 "Receiver came with NULL Part Number, replaced with "+ partNumber, logs);
                     }
                     stgReceiver.setPartNumber(partNumber);
@@ -4630,7 +4690,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent "+ subAgentName);
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent "+ subAgentName);
         return  response;
     }
 
@@ -4907,17 +4967,17 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         try {
             String mainViewName = viewName;
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Serial Number", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Serial Number", logs);
             List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
             if(orgIds.isEmpty()){
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Process SubAgent Serial Number filter 'Organization Code' is invalid", logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Process SubAgent Serial Number filter 'Organization Code' is invalid", logs);
                 return;
             }
-        
+
 
             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
             if (!mainViewPresent) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                    "SerialNum Subagent Error: " + mainViewName + " not found", logs);
                 return;
             }
@@ -4944,7 +5004,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     serialNum.setrStatus("A");
                     serialNum.setTransType("A");
                     serialNum.setBusinessUnit(agentInfo.getBusinessUnit());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum() + "; Serial Number: " + hostSerialInfo.getSerialNumber() , logs);
                     stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
                 }
@@ -4977,7 +5037,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session.close();
             }
         }
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number", logs);
         return;
     }
 
@@ -5011,7 +5071,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                                 long logId,  List<AgentLogDTO> logs, String viewName) throws Exception {
         Session session = null;
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution", logs);
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
@@ -5053,7 +5113,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 numberValue = ((Number) queryResult[11]);
                 stgPoDistribution.setTaskId(isNull(numberValue) ? 0L : numberValue.longValue());
 
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo, logs);
             }
         }catch (Exception e) {
@@ -5065,7 +5125,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 session.close();
             }
         }
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution", logs);
     }
 
     public Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -5078,10 +5138,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sn Transactions");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sn Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Sn Transaction Filter 'Sub Inventory' is empty");
                 return false;
             }
@@ -5135,7 +5195,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Inventory agent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -5144,7 +5204,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "SnTransaction agent Error: 'Organization ID' is null ");
                         return false;
                     }
@@ -5162,7 +5222,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Serial Number : %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[18]),
                                 String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
 
                         int index = 0;
                         hostRecordDate = (Date) queryResult[index++];
@@ -5222,12 +5282,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processSnTransaction Exception: " + e.getMessage(), logs, stackTrace);
             logger.error("InterfaceOracleToTipQaDAO.processSnTransaction Exception[4727] ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgSnTransactions");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgSnTransactions");
         }
         return  response;
     }
@@ -5238,11 +5298,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
         Boolean response = false;
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory Transactions");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             if (StringHelper.isNullorEmpty(agentOptions.subInventories)) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Available Subinventories in the agent options tab is blank or empty.");
                 return false;
             }
@@ -5294,13 +5354,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 try {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Inventory agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Inventory agent Error: 'Organization Id' cannot be null or blank ");
                         return false;
                     }
@@ -5363,7 +5423,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         queryColumnValue = (Number) queryResult[index++];
                         stgInventoryTransaction.setLastUpdateTransactionId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, stgInventoryTransaction.toString() , logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, stgInventoryTransaction.toString() , logs);
                         if (consolidatedInventoryTransaction == null) {
                             consolidatedInventoryTransaction = stgInventoryTransaction;
                             //continue;
@@ -5406,10 +5466,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Lot Transactions");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Lot Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Lot Transaction Filter 'Sub Inventory' is empty");
                 return false;
             }
@@ -5462,7 +5522,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 try {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Inventory agent Error: " + mainViewName + " not found");
                         return false;
                     }
@@ -5471,7 +5531,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "LotTransaction agent Error: 'Organization Id' is null ");
                         return false;
                     }
@@ -5487,7 +5547,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),
                                 String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
                         StgLotTransactions lotTransactions = stgLotTransactionsDAO.getLotTransactions(queryResult, agentInfo.getBusinessUnit());
                         Boolean newRecord = false;
                         int index = 0;
@@ -5550,13 +5610,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processLotTransaction Exception: " + e.getMessage(), logs, stackTrace);
             logger.error("InterfaceOracleToTipQaDAO.processLotTransaction Exception[4875] ", e);
 
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgLotTransactions");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgLotTransactions");
         }
         return  response;
     }
@@ -5585,12 +5645,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
 
             //quality Clause
             response = processSubAgentPoQualityClause(sessionFactoryORA, agentOptions, agentInfo, logId);
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
 
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoClause", interfaceAgentLogDTO);
@@ -5601,14 +5661,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  AgentUtil.getStackTraceMessage(ex);
         String errorMessage = functionName + " Exception: " + ex.getMessage();
-        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
         handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications(), false);
         logger.error(errorMessage, ex);
     }
 
     private void completeAgentLogForAgent(String agentName, InterfaceAgentLogDTO logDTO) throws Exception {
         agentLog.pushAgentLog(logDTO.getLogs(), true);
-        agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
+        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
     }
 
     private void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications, boolean ignoreRecordStatus) throws Exception {
@@ -5625,10 +5685,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                              InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AutoGeneratedSerialNumberResponseDTO autoGeneratedSerialNumberResponseDTO = new AutoGeneratedSerialNumberResponseDTO();
         serialDAO.autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs,
-                workOrderType, autoGeneratedSerialNumberResponseDTO);
+                workOrderType, autoGeneratedSerialNumberResponseDTO, interfaceAgentLogDTO);
         if (autoGeneratedSerialNumberResponseDTO.isNeededToSendWarningEmail()) {
             handleForAutoAssignSerialWarningNotification(workOrder, interfaceAgentLogDTO);
         }
+        return;
     }
 
     private void autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster,

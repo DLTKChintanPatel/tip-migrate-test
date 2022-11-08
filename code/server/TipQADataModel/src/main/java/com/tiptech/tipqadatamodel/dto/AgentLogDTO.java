@@ -1,4 +1,4 @@
-// LINT_TAG 9C9284F66816440F7286D2CD5D206FC29430DD6EBDDEF4A9E4BD98BFB33C4E39
+// LINT_TAG 4707DFE103F49E716E0FD3A276E29B79B3D4E0EEDD51E8A9B6732166D92AB62B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,7 @@ import java.util.Date;
  * @author mob
  */
 public class AgentLogDTO extends BaseDTO {
-    
+
     private long logId;
     private String serviceType;
     private String processType;
@@ -33,7 +33,7 @@ public class AgentLogDTO extends BaseDTO {
     private Date logDate;
     private int logLevel;
     private String logTrace;
-    private long agentLogDetailId;
+    private long logIdForEachRun;
     private String logTraceDetailed;
 
     public String getLogTraceDetailed() {
@@ -46,9 +46,9 @@ public class AgentLogDTO extends BaseDTO {
 
     public AgentLogDTO() {
     }
-    
+
     /* For Adding Detailed Message with Header*/
-    
+
     public AgentLogDTO(String serviceType, String processType, String agentType, String businessUnit, int logLevel, String logTrace,String logTraceDetailed) {
         this.serviceType = serviceType;
         this.processType = processType;
@@ -58,7 +58,7 @@ public class AgentLogDTO extends BaseDTO {
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
         this.logTraceDetailed = logTraceDetailed;
     }
-    
+
     /* Header and Detail */
     public AgentLogDTO(String serviceType, String processType, String agentType, String businessUnit, int logLevel, String logTrace) {
         this.serviceType = serviceType;
@@ -70,34 +70,34 @@ public class AgentLogDTO extends BaseDTO {
     }
 
     /* Only Detail */
-    public AgentLogDTO(long logId, int logLevel, String logTrace) {
-        this.logId = logId;
+    public AgentLogDTO(long logIdForEachRun, int logLevel, String logTrace) {
+        this.logIdForEachRun = logIdForEachRun;
         this.logLevel = logLevel;
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
     }
     /* Only Details with LogTraceDetailed */
-    public AgentLogDTO(long logId, int logLevel, String logTrace,String logTraceDetailed) {
-        this.logId = logId;
+    public AgentLogDTO(long logIdForEachRun, int logLevel, String logTrace,String logTraceDetailed) {
+        this.logIdForEachRun = logIdForEachRun;
         this.logLevel = logLevel;
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
         this.logTraceDetailed = logTraceDetailed;
     }
-    
-    public AgentLogDTO(long logId, int logLevel, String logTrace, Date logDate) {
-        this.logId = logId;
+
+    public AgentLogDTO(long logIdForEachRun, int logLevel, String logTrace, Date logDate) {
+        this.logIdForEachRun = logIdForEachRun;
         this.logLevel = logLevel;
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
         this.logDate = logDate;
     }
     // For LogTraceDetailed
-    public AgentLogDTO(long logId, int logLevel, String logTrace, Date logDate,String logTraceDetailed) {
-        this.logId = logId;
+    public AgentLogDTO(long logIdForEachRun, int logLevel, String logTrace, Date logDate,String logTraceDetailed) {
+        this.logIdForEachRun = logIdForEachRun;
         this.logLevel = logLevel;
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
         this.logDate = logDate;
         this.logTraceDetailed = logTraceDetailed;
     }
-    
+
     public AgentLogDTO(Object[] queryResult) throws SQLException, IOException {
         this.logId = ((BigDecimal)queryResult[0]).longValue();
         this.serviceType = (String)queryResult[1];
@@ -108,7 +108,16 @@ public class AgentLogDTO extends BaseDTO {
         this.logLevel = ((BigDecimal)queryResult[6]).intValue();
         String lTrace = (String)queryResult[7];
         this.logTrace = (!StringHelper.isNullorEmpty(lTrace) && (lTrace.length() > 255)) ? lTrace.substring(0, 254) : lTrace;
-        this.agentLogDetailId = (queryResult[8] == null ? 0: ((BigDecimal)queryResult[8]).longValue());
+        this.logIdForEachRun = (queryResult[8] == null ? 0: ((BigDecimal)queryResult[8]).longValue());
+    }
+
+    public void setAgentInfo(AgentInfoDTO agentInfo) {
+        if (agentInfo != null) {
+            this.serviceType = agentInfo.getMrpType();
+            this.processType = agentInfo.getInterfaceType();
+            this.agentType = agentInfo.getAgentType();
+            this.businessUnit = agentInfo.getBusinessUnit();
+        }
     }
 
     public long getLogId() {
@@ -175,17 +184,19 @@ public class AgentLogDTO extends BaseDTO {
         this.logTrace = logTrace;
     }
 
-    public long getAgentLogDetailId() {
-        return agentLogDetailId;
+    public long getLogIdForEachRun() {
+        return logIdForEachRun;
     }
 
-    public void setAgentLogDetailId(long agentLogDetailId) {
-        this.agentLogDetailId = agentLogDetailId;
+    public void setLogIdForEachRun(long logIdForEachRun) {
+        this.logIdForEachRun = logIdForEachRun;
     }
-   
+
     @Override
     public String toString() {
-        return "AgentLogDTO{" + "logId=" + logId + ", serviceType=" + serviceType + ", processType=" + processType + ", agentType=" + agentType + ", businessUnit=" + businessUnit + ", logDate=" + logDate + ", logLevel=" + logLevel + ", logTrace=" + logTrace + '}';
+        return "AgentLogDTO{" + "logId=" + logId + ", serviceType=" + serviceType + ", processType=" + processType + ", " +
+                "agentType=" + agentType + ", businessUnit=" + businessUnit + ", logDate=" + logDate + ", logLevel=" +
+                logLevel + ", logTrace=" + logTrace + ", logIdForEachRun=" + logIdForEachRun + '}';
     }
-    
+
 }

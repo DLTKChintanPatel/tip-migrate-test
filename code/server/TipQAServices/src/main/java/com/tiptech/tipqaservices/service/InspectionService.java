@@ -3318,6 +3318,12 @@ public class InspectionService {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
 
         IpRecord ipRecord = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
+
+        if ( ipRecord == null ) {
+            logger.debug( "saveInspectionRow, Did not find IP Record." );
+            throw new Exception("saveInspectionRow, Did not find IP Record.");
+        }
+
         IpRecord origIpRecord = ipRecord.clone();
 
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
@@ -3328,10 +3334,6 @@ public class InspectionService {
         boolean writeWoUpdates = false;
         boolean updateOnlyNcrQtyInOpStep = false;
 
-        if ( ipRecord == null ) {
-            logger.debug( "saveInspectionRow, Did not find IP Record." );
-            throw new Exception("saveInspectionRow, Did not find IP Record.");
-        }
         logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + req.isIsCompleting() + " IsSaving=" + req.isIsSaving() );
         if ( req.isIsCompleting() || req.isIsSaving() ) {
             logger.debug( "saveInspectionRow Updating IP Record. IP Revision =>" + ipRecord.getRevision() );
@@ -3549,22 +3551,35 @@ public class InspectionService {
                     response.setInspStatus(origIpRecord.getInspStatus());
                     return response;
 
+                } else {
+                    //check current operation status
+                    if (!isNullorEmpty(ipRecord.getWorkOrder())
+                            && !isNullorEmpty(ipRecord.getBusinessUnit())
+                            && !isNullorEmpty(ipRecord.getOperationCode())
+                            && ipRecord.getStepOrder() != null && ipRecord.getStepOrder() != 0
+                            && ipRecord.getStepOrderSub() != null && ipRecord.getStepOrderSub() != 0) {
+                        GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
+                                ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(),
+                                ipRecord.getBusinessUnit(), req.getMasterBusinessUnit());
+                        if(gWorkOrderOperationSteps != null && !isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus()) && "C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
+                            response.setOperationStepComplete(true);
+                        }
+                    }
+
                 }
             }
-
             if("C".equals(ipRecord.getInspStatus())) {
                 nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
             }
 
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
-
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipRecord.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
             logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + req.getBusinessUnit() );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit() );
-            List<String> buList = new ArrayList<String>();
-            buList.add(ipRecord.getBusinessUnit());
-            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             if ( req.isIsCompleting() ) {
                 logger.log( Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " getIpCreateOutboundOnComplete=" + gBusinessUnit.getIpCreateOutboundOnComplete() );
                 if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnComplete() ) ) ) {
@@ -3910,8 +3925,8 @@ public class InspectionService {
                         && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                     if(isCurrentRecordMrbAccepted) {
                         acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
-                        writeWoUpdates = true;
                     }
+                    writeWoUpdates = true;
                 }
             }
         } else {

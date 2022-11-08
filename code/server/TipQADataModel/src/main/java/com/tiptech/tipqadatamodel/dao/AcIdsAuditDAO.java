@@ -1,4 +1,4 @@
-// LINT_TAG A26EA70360C01FB226717612AFFA5C14C036FFB9E938B997926C5D1AB052AEA4
+// LINT_TAG D548CBC49FBA9420EB6BB7F54FF520B6827BFA7C97645B64B3FC81B6839520D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -22,7 +22,7 @@ public class AcIdsAuditDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -42,7 +42,7 @@ public class AcIdsAuditDAO {
             response = true;
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if(tx != null) {
@@ -51,7 +51,7 @@ public class AcIdsAuditDAO {
             throw e;
         } finally {
             session.close();
-        } 
+        }
         return response;
     }
 }

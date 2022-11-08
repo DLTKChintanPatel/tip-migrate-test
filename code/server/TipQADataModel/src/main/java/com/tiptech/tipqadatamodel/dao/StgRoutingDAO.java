@@ -1,4 +1,4 @@
-// LINT_TAG A12ADD6116DC32F51A1D197AEDD96309ED99094677CE04B2A1210607D52B2B04
+// LINT_TAG 24152253E02780DDC21915DF72B0BC573A8CAFCC460027544FB816D64EEDA34F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,7 +49,7 @@ public class StgRoutingDAO extends BaseDAO{
 
     @Autowired
     private DateUtils dateUtils;
-    
+
     public List<StgRouting> getRoutingList(String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
@@ -69,18 +69,18 @@ public class StgRoutingDAO extends BaseDAO{
         List<StgRouting> response = queryList(StgRouting.class, conditions, orderConditions);
         return response;
     }
-    
+
     public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber, String currentBu, String mrpRouteRev, String alternate, List<String> childParentBuList){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
 //                .setProjection(Projections.max("routeRev"));
-        
+
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", childParentBuList));
 //        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("routeCode", routeCode));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
-        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
         cr.add(Restrictions.eq("routeNumber", routeNumber));
         cr.add(Restrictions.eq("planNumber", 0L));
         cr.add(Restrictions.eq("planRevision", 0L));
@@ -89,7 +89,7 @@ public class StgRoutingDAO extends BaseDAO{
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
         }
-        
+
         if (!StringHelper.isNullorEmpty(alternate)) {
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
@@ -109,7 +109,7 @@ public class StgRoutingDAO extends BaseDAO{
                 }
             }
         }
-        
+
         if (Objects.isNull(routing)) {
              routing = initializeRouting(routeCode, routingSequenceId,routeNumber, currentBu);
         }
@@ -150,9 +150,9 @@ public class StgRoutingDAO extends BaseDAO{
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Routing: " + stgRouting.getRouteCode(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgRouting, logs);
 
             }
@@ -160,7 +160,7 @@ public class StgRoutingDAO extends BaseDAO{
         }
         catch (Exception e) {
             stgRouting.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Routing: " + stgRouting.getRouteCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -172,7 +172,7 @@ public class StgRoutingDAO extends BaseDAO{
         }
         return response;
     }
-    
+
     public List<GRouteOperationSteps> getRouteOperationStepsList (String routeCode, long routeNumber,
             Long stepOrder, long stepOrderSub, long hostItemId,  Long routingSequenceId, String businessUnit,
             String mrpRouteRev, String alternate, Long routeRev ) {
@@ -200,7 +200,7 @@ public class StgRoutingDAO extends BaseDAO{
         if(routeRev != null) {
             cr.add(Restrictions.eq("routeRev", routeRev));
         }
-//        cr.add(Restrictions.eq("routeRev", routeRev)); 
+//        cr.add(Restrictions.eq("routeRev", routeRev));
         List<GRouteOperationSteps> RouteStepList = cr.list();
 
         if (RouteStepList.size() == 0 ) {
@@ -221,7 +221,7 @@ public class StgRoutingDAO extends BaseDAO{
         }
         return RouteStepList;
     }
-    
+
     public void validateRouting(StgRouting stgRouting, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> list) throws IOException, SQLException {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgRouting, logId, agentInfo, currentTime, list);
@@ -250,5 +250,5 @@ public class StgRoutingDAO extends BaseDAO{
         return isSuccess;
     }
 
-    
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 71122B8D7AD9C8CD10EA8B0B46E1D51C4516EB5563629AC1CD3641FE7489F30C
+// LINT_TAG 54F7FC3505A78C170B9ACF8DE541BAFB3009C0A5CE4CD727AE7B18A844ADCE4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,17 +89,17 @@ public class StgAltItemDAO extends BaseDAO{
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Alternate Item: Part Number: " + altItem.getPartNumber() + "; Sequence: " + altItem.getAltPartSeqNo()
                                 + "; Mfg. PN: " + altItem.getMfgPartNumber() + "; Supplier PN: " + altItem.getSupplierPartNumber() , logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + altItem , logs);
             }
             response = true;
         }
         catch (Exception e) {
             altItem.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Alternate Item: Part Number: " + altItem.getPartNumber() + "; Sequence: " + altItem.getAltPartSeqNo()
                             + "; Mfg. PN: " + altItem.getMfgPartNumber() + "; Supplier PN: " + altItem.getSupplierPartNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
