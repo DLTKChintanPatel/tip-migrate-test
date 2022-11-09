@@ -1,4 +1,4 @@
-// LINT_TAG 44D18F11DC3AA0821FA368A472ED99D481600130E75F949EC3695D5070E9C0A8
+// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -378,10 +378,10 @@ class CmTypeController extends ComponentController {
             "commentsMtsn":              0,
             "businessUnit":              this.userData.businessUnit,
             "useEmailForCm":             true,
-            "notifiTempltReassigned":    'Default Reassignment Template',
-            "notifiTempltWarnUser":      'Default Warn User Template',
-            "notifiTempltEscalation":    'Default Escalation Template',
-            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "notifiTempltReassigned":    'Default CM Reassignment Template',
+            "notifiTempltWarnUser":      'Default CM Warn User Template',
+            "notifiTempltEscalation":    'Default CM Escalation Template',
+            "notifiTempltTaskCompleted": 'Default CM Task Plan Template',
         };
     }
 

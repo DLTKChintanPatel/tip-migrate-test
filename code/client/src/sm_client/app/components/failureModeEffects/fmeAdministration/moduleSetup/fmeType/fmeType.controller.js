@@ -1,4 +1,4 @@
-// LINT_TAG 8ACF639C2A2B563033ECFBDECC9783F7FCC9AC216DAD91C2F259FDE8B6747262
+// LINT_TAG D19E0091D4033ED17618F9A5FC844A593D548337B904D1B5E6194B0F9D7A9A6
 'use strict';
 
 import $log from 'hlog';
@@ -379,10 +379,10 @@ class FmeTypeController extends ComponentController {
             "resetEscIfReassign":        true,
             "limitReassignToAuthor":     false,
             "sendEmailReassigned":       true,
-            "notifiTempltReassigned":    'Default Reassignment Template',
-            "notifiTempltWarnUser":      'Default Warn User Template',
-            "notifiTempltEscalation":    'Default Escalation Template',
-            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "notifiTempltReassigned":    'Default FME Reassignment Template',
+            "notifiTempltWarnUser":      'Default FME Warn User Template',
+            "notifiTempltEscalation":    'Default FME Escalation Template',
+            "notifiTempltTaskCompleted": 'Default FME Task Plan Template',
             "escNotifyNew":              null,
             "escOverdueNew":             null,
             "escNotifyWp":               null,
