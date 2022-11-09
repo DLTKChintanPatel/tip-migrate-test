@@ -1,4 +1,4 @@
-// LINT_TAG 7E5627FEF143FAE85D66151185DA1CCF6EF71CCC31414E67FAF06E7C5F6E5BCA
+// LINT_TAG 281E7E2E0936D2FBFFCA20BCD46B78B0B71F29E037A1DD23D0C37A98202F98D9
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -683,15 +683,18 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     dateSkilledObtainedValidate(record) {
         if (record.dateSkillObtained) {
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
-                this.warningMessage = this.vari[0].SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL;
+                this.warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
+                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
                 angular.element("#tmSkillRelationWarningModal").modal("show");
                 return false;
             } else if (this.domain.tmPwadmin.alwSkillValidationOverride == "F" && record.gradeReq == 'T' && !record.testScore) {
-                this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRES_TETS_SCORE;
+                this.warningMessage = this.getVariMessage('SKILL_LEVEL_REQUIRES_TETS_SCORE');
+                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
                 angular.element("#tmSkillRelationWarningModal").modal("show");
                 return false;
             } else if (this.domain.tmPwadmin.alwSkillValidationOverride == "F" && record.certificateReq == 'T' && !record.documentAchieved) {
-                this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRES_CERTIFICATE;
+                this.warningMessage = this.getVariMessage('SKILL_LEVEL_REQUIRES_CERTIFICATE');
+                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
                 angular.element("#tmSkillRelationWarningModal").modal("show");
                 return false;
             }
