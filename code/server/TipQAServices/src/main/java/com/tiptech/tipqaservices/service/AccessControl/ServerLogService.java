@@ -1,4 +1,4 @@
-// LINT_TAG 71CB7568B744A8E2FD772F000E15FAD981B1F82B93E51E4092082645F445DDAF
+// LINT_TAG B3D84BA9EB26D104EA68FA4CD82BDF9C258CE2F16FDA0A2CD221FE224CDEDE8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,7 @@ public class ServerLogService {
                         String line = myReader.nextLine();
                         String[] splitLine = line.split(" ");
 
-                        if (!verifyIfNewLog(splitLine, request.getLoggingLevel())) {
+                        if (!verifyIfNewLog(splitLine, request.getLogLevel())) {
                             currentLog += lineSeparator + line;
                             continue;
                         }
@@ -100,7 +100,7 @@ public class ServerLogService {
                             finalLogMsg += currentLog + lineSeparator;
                         }
                         currentLog = line;
-                        shouldIncludePreviousLog = shouldIncludeLog(splitLine, request.getLoggingLevel(), startTime);
+                        shouldIncludePreviousLog = shouldIncludeLog(splitLine, request.getLogLevel(), startTime);
 
                         if (splitLine.length >= 2 && isNull(firstDateOfTheFolder)) {
                             firstDateOfTheFolder = dateUtils.getDateFromISOString(splitLine[0] + " " + splitLine[1]);
