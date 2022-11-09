@@ -1407,6 +1407,8 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
+                    // TWJ-8669 QARBON failure -Application was exploding records again When an update to an existing Work Order flows down the BOM. To fix this issue,removed from explodeBomForDeltekMap if record is not new.
+                    // After discussion with jmw and ajg we have decided not to explode again and created new ticket(TWJ-8721) to handle esge case when updating previously exploded BOM rows when Qty changes.
                     if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
                         explodeBomForDeltekMap.remove(snBomLower.getLlPartNumber());
                     }
