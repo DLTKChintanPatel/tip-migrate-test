@@ -1,4 +1,4 @@
-// LINT_TAG 660CC4A268C2FEDFEF91A53259BCA7ECE2DF9D190BF89FF2B26CE955D3873017
+// LINT_TAG B6C9635542A5DDBD85A6C4612B6CAB6EEAE9C2587C27163C1BBB3C6CA2E023D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19781,6 +19781,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.clear();
         this.domain.clearDomainForClearScreen();
         this.dataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
+        this.dataService.setSelectedWorkOrderData();
+        this.dataService.setCurrentOperationInfo();
         let goToState = 'app.shopfloorexecution.sfelist';
         if (this.$state.current.name == goToState) {
             this.$state.go(goToState, { 'reload': goToState });

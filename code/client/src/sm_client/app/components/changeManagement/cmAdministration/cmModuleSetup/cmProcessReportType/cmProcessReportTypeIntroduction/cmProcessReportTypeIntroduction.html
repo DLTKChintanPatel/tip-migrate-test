@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].SHOW_HEADER}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header')" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:060')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="headerMemoContainer" dx-html-editor="vm.getEditorConfigForHeader()"></div>
@@ -31,7 +31,7 @@
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showReportTitleValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title')" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:061')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -41,7 +41,7 @@
                     <div class="col-sm-9 text-left">
                         <input type="text" maxlength="60" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle"
                         ng-change="vm.dataModified()" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:062')" >
                     </div>
                 </div>
             </fieldset>
@@ -58,7 +58,7 @@
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showAttentionValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention')"></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:063')"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -68,7 +68,7 @@
                     <div class="col-sm-9 text-left">
                         <input type="text" maxlength="30" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.attention"
                         ng-change="vm.dataModified()" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:064')" >
                     </div>
                 </div>
             </fieldset>
@@ -83,7 +83,7 @@
                         <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showIntroMtsnValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro')" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:065')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="introMemoContainer" dx-html-editor="vm.getEditorConfigForIntro()"></div>

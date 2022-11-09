@@ -4509,4 +4509,5 @@
     <Map Name="CRONS_EXPLAINED" Link="TIPQAHelpVideos/AC/BusinessUnit/ Crons Explained.htm" ResolvedId="4519" />
     <Map Name="LICENSED_FOR_VIEW_ONLY_ACCESS" Link="TIPQADefinitions/maddefL/Licensed for View Only Access.htm" ResolvedId="4583" />
     <Map Name="ALLOW_USER_MANAGE_FREEFORM_DATASET" Link="TIPQADefinitions/maddefA/Allow User Manage Freeform Dataset.htm" ResolvedId="4584" />    
+	<Map Name="CHANGE_EFFECTIVITY" Link="TIPQADefinitions/maddefC/Change Effectivity.htm" ResolvedId="4585" />
 </CatapultAliasFile>
