@@ -1,4 +1,4 @@
-// LINT_TAG 81D643CF1FE89D98EEFEAD751393011B96E46CCD7A889BF9BA6A5E7638FD149F
+// LINT_TAG 3F6E3F40BCC8D0B1E1719F2B4A70C7E03F015DFF606E977574A2632CBAA8656
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -22,9 +22,14 @@ public class IpLotCertificationLetterReportDTO {
     private String country;
     private Date dateCompleted;
     private Boolean showDefaultCritLabel;
-    private List<InspectionCriteriaDTO> ipCriteriaList;
     private List<LinkedNcForLotCertLetterReportDTO> ipAssociatedNcList;
     private List<SerialDTO> ipTransactionList;
+    private List<InspectionCriteriaDTO> ipCriteriaList;
+    private List<InspectionCriteriaDTO> ipSpecificCriteriaList;
+    private List<InspectionCriteriaDTO> ipCommToCritList;
+    private List<InspectionCriteriaDTO> ipPgrpToCritList;
+    private List<InspectionCriteriaDTO> ipProcessToCritList;
+    private List<InspectionCriteriaDTO> ipOperationToCritList;
 
     public Date getDateInsp() {
         return dateInsp;
@@ -154,14 +159,6 @@ public class IpLotCertificationLetterReportDTO {
         this.showDefaultCritLabel = showDefaultCritLabel;
     }
 
-    public List<InspectionCriteriaDTO> getIpCriteriaList() {
-        return ipCriteriaList;
-    }
-
-    public void setIpCriteriaList(List<InspectionCriteriaDTO> ipCriteriaList) {
-        this.ipCriteriaList = ipCriteriaList;
-    }
-
     public List<LinkedNcForLotCertLetterReportDTO> getIpAssociatedNcList() {
         return ipAssociatedNcList;
     }
@@ -176,5 +173,53 @@ public class IpLotCertificationLetterReportDTO {
 
     public void setIpTransactionList(List<SerialDTO> ipTransactionList) {
         this.ipTransactionList = ipTransactionList;
+    }
+
+    public List<InspectionCriteriaDTO> getIpCriteriaList() {
+        return ipCriteriaList;
+    }
+
+    public void setIpCriteriaList(List<InspectionCriteriaDTO> ipCriteriaList) {
+        this.ipCriteriaList = ipCriteriaList;
+    }
+
+    public List<InspectionCriteriaDTO> getIpSpecificCriteriaList() {
+        return ipSpecificCriteriaList;
+    }
+
+    public void setIpSpecificCriteriaList(List<InspectionCriteriaDTO> ipSpecificCriteriaList) {
+        this.ipSpecificCriteriaList = ipSpecificCriteriaList;
+    }
+
+    public List<InspectionCriteriaDTO> getIpCommToCritList() {
+        return ipCommToCritList;
+    }
+
+    public void setIpCommToCritList(List<InspectionCriteriaDTO> ipCommToCritList) {
+        this.ipCommToCritList = ipCommToCritList;
+    }
+
+    public List<InspectionCriteriaDTO> getIpPgrpToCritList() {
+        return ipPgrpToCritList;
+    }
+
+    public void setIpPgrpToCritList(List<InspectionCriteriaDTO> ipPgrpToCritList) {
+        this.ipPgrpToCritList = ipPgrpToCritList;
+    }
+
+    public List<InspectionCriteriaDTO> getIpProcessToCritList() {
+        return ipProcessToCritList;
+    }
+
+    public void setIpProcessToCritList(List<InspectionCriteriaDTO> ipProcessToCritList) {
+        this.ipProcessToCritList = ipProcessToCritList;
+    }
+
+    public List<InspectionCriteriaDTO> getIpOperationToCritList() {
+        return ipOperationToCritList;
+    }
+
+    public void setIpOperationToCritList(List<InspectionCriteriaDTO> ipOperationToCritList) {
+        this.ipOperationToCritList = ipOperationToCritList;
     }
 }

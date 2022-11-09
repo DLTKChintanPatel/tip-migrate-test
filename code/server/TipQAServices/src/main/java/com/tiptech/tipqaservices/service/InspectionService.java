@@ -1,4 +1,4 @@
-// LINT_TAG D95A2399BAD5BFCAEC4A1D907609903E77C949EF25B4461824C1134B40071D21
+// LINT_TAG 53817311AC09D5318384AC54BAA4A26698C126235DE77BD960378E55145278E4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8298,7 +8298,7 @@ public class InspectionService {
             parameters.put("showGraphicHeader", true);
         }
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
-        reportService.exportToPdf(jasperPrint, response, "RI Lot Certification Letter Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, "IP Lot Certification Letter Report.pdf");
         return response;
     }
 
@@ -8320,10 +8320,20 @@ public class InspectionService {
                                                                    IpRecord ipRecord) throws Exception {
         IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO(
                 ipRecord.getIpRecordPk(), false, ipRecord.getBusinessUnit(), ipRecord.getIpsn());
-        List<InspectionCriteriaDTO> ipCriteriaList = getIPInspectDetail(request).getSpecificCriteriaDTOList();
-        populateAndSetMinMaxAvgMeasure(ipCriteriaList);
-        //ipCriteriaList.stream().filter(criteria )
-        ipLotCertificationLetter.setIpCriteriaList(ipCriteriaList);
+        List<InspectionCriteriaDTO> criteriaList = getIPInspectDetail(request).getSpecificCriteriaDTOList();
+        populateAndSetMinMaxAvgMeasure(criteriaList);
+        ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
+                "H".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpCommToCritList(criteriaList.stream().filter(criteria -> "C".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpPgrpToCritList(criteriaList.stream().filter(criteria -> "P".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpProcessToCritList(criteriaList.stream().filter(criteria -> "R".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpOperationToCritList(criteriaList.stream().filter(criteria -> "O".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria -> !"S".equals(criteria.getCritType()) && 
+                !"H".equals(criteria.getCritType()) && 
+                !"C".equals(criteria.getCritType()) && 
+                !"P".equals(criteria.getCritType()) &&
+                !"R".equals(criteria.getCritType()) && 
+                !"O".equals(criteria.getCritType())).toList());
     }
 
     private void fillAssociatedNcSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, IpRecord ipRecord) {

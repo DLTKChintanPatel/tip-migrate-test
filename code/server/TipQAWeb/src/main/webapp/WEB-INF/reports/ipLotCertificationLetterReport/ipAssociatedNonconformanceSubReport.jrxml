@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ipAssociatedNonconformanceSubReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="82149b4e-e329-4814-b1bf-893181a8e4ab">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ipAssociatedNonconformanceSubReport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="82149b4e-e329-4814-b1bf-893181a8e4ab">
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -13,98 +13,98 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="51" splitType="Stretch">
+		<band height="66" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement mode="Opaque" x="0" y="0" width="220" height="20" backcolor="#C6C6C6" uuid="0bfa5a67-2509-4ee8-b6be-06f8012eee9b">
+				<reportElement mode="Opaque" x="0" y="15" width="220" height="20" backcolor="#C6C6C6" uuid="0bfa5a67-2509-4ee8-b6be-06f8012eee9b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="14" isBold="true"/>
+					<font fontName="SansSerif" size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nonconformance Information"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="30" width="90" height="20" uuid="6db7c4d6-e2d7-4c76-9f00-61ececd234b9">
+				<reportElement x="0" y="45" width="90" height="20" uuid="6db7c4d6-e2d7-4c76-9f00-61ececd234b9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="0" y="50" width="90" height="1" uuid="5f2121a7-cb20-41bc-a9ba-b8ec455468c7">
+				<reportElement x="0" y="65" width="90" height="1" uuid="5f2121a7-cb20-41bc-a9ba-b8ec455468c7">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 			</line>
 			<textField>
-				<reportElement x="95" y="30" width="90" height="20" uuid="7ea54847-99d6-4b57-88bf-ca69ebd50ae5">
+				<reportElement x="95" y="45" width="90" height="20" uuid="7ea54847-99d6-4b57-88bf-ca69ebd50ae5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="95" y="50" width="90" height="1" uuid="400730dc-8e6c-42e0-aafa-cb6e35fde44c">
+				<reportElement x="95" y="65" width="90" height="1" uuid="400730dc-8e6c-42e0-aafa-cb6e35fde44c">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 			</line>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="190" y="23" width="90" height="27" uuid="ddc7dc28-d455-4c2c-a195-f04a3efde12c">
+				<reportElement x="190" y="38" width="90" height="27" uuid="ddc7dc28-d455-4c2c-a195-f04a3efde12c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Top">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Nonconforming Quantity"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="190" y="50" width="90" height="1" uuid="11a38cb5-73c1-4e96-b006-23e1c94b73be">
+				<reportElement x="190" y="65" width="90" height="1" uuid="11a38cb5-73c1-4e96-b006-23e1c94b73be">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 			</line>
 			<textField>
-				<reportElement x="285" y="30" width="90" height="20" uuid="dc5befeb-1db5-44cd-b7d4-f7a74616c9c4">
+				<reportElement x="285" y="45" width="90" height="20" uuid="dc5befeb-1db5-44cd-b7d4-f7a74616c9c4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="285" y="50" width="90" height="1" uuid="d48621ec-1dc3-472e-b516-2382c0e573a9">
+				<reportElement x="285" y="65" width="90" height="1" uuid="d48621ec-1dc3-472e-b516-2382c0e573a9">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 			</line>
 			<textField>
-				<reportElement x="380" y="30" width="170" height="20" uuid="40f774d0-aa95-4fcd-aaf3-e2d722e6b3d4">
+				<reportElement x="380" y="45" width="170" height="20" uuid="40f774d0-aa95-4fcd-aaf3-e2d722e6b3d4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Summary"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="380" y="50" width="170" height="1" uuid="371e4ef3-1510-4a5c-b9c3-c6630ce79ca3">
+				<reportElement x="380" y="65" width="170" height="1" uuid="371e4ef3-1510-4a5c-b9c3-c6630ce79ca3">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -112,7 +112,8 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="31" splitType="Stretch">
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
 				<reportElement x="0" y="0" width="90" height="20" uuid="80f2cd69-39c1-4a7a-b165-ca050e655559">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -120,7 +121,7 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>
@@ -131,7 +132,7 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
@@ -142,7 +143,7 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncQtyNc}]]></textFieldExpression>
 			</textField>
@@ -153,7 +154,7 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncDateCreat}]]></textFieldExpression>
 			</textField>
@@ -165,7 +166,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Serif" isBold="true"/>
+					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncSummary}]]></textFieldExpression>
 			</textField>

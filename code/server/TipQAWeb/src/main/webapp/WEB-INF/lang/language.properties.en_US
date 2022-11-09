@@ -11552,3 +11552,6 @@ IN_BATCH = In Batch %1%
 SN_MET_ENDING_SN_THRESHOLD_MANUAL = Serial Number Assignment has met the Ending Serial Number threshold. No further Serial Numbers can be assigned until the Serial Number Control limits have been adjusted.
 INITIAL_CONTAINER_QUANTITY_MIN =The Initial Container Quantity needs to be a numeric value greater than %1%
 INITIAL_CONTAINER_QUANTITY_MAX =The Initial Container Quantity needs to be a numeric value less than %1%
+SEQUENCE_NUMBER_CANNOT_BE_BLANK = The SEQUENCE Number cannot be blank
+SEQUENCE_NUMBER_NOT_FOUND = The SEQUENCE Number cannot be found
+SEQUENCE_NUMBER_NEEDS_INSPECTION_STATUS_OF_COMPLETED = The SEQUENCE Number entered needs to have an Inspection Status of Completed
