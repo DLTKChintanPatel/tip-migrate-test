@@ -67,7 +67,7 @@ Begin
             values ('TCM', @nextId, 27, 'TCM_INFO_GROUP', 'text');
     End;
 
-    SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'TCM' AND Q_FIELD_ID = @nextId + 1;
+    SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'TCM_VIEW_TRANS' AND Q_FIELD_ID = @nextId + 1;
     IF @cnt < 1
     BEGIN
             Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) 
@@ -90,14 +90,14 @@ Begin
         values('TCM', @nextId, 9, 'text', NULL, NULL);
     END;
 
-    SELECT @cnt = count(1) FROM Q_TYPE_QUICKFIELD WHERE Q_TYPE = 'TCM' AND Q_FIELD_ID = @nextId + 1;
+    SELECT @cnt = count(1) FROM Q_TYPE_QUICKFIELD WHERE Q_TYPE = 'TCM_VIEW_TRANS' AND Q_FIELD_ID = @nextId + 1;
     if @cnt < 1
     BEGIN
         Insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
         values('TCM_VIEW_TRANS', @nextId + 1, 10, 'text', NULL, NULL);
     END;
 
-    SELECT @cnt = count(1) FROM Q_TYPE_QUICKFIELD WHERE Q_TYPE = 'TCM' AND Q_FIELD_ID = @nextId + 2;
+    SELECT @cnt = count(1) FROM Q_TYPE_QUICKFIELD WHERE Q_TYPE = 'IM_VIEW_ALLOC' AND Q_FIELD_ID = @nextId + 2;
     if @cnt < 1
     BEGIN
         Insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)

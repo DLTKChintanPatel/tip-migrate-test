@@ -1,4 +1,4 @@
-// LINT_TAG 10309BB666F0F51F5999307638B5B0376074F2902A247732B53899B6B48D350C
+// LINT_TAG E8A8274D42325E58F46FFA33A482A3B415B94A2A70E3326EFE2866BF82500EDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -644,21 +644,36 @@ public class ReportService {
 
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                    if (response.getDmsn() != null && response.getDmsn() > 0) {
+                        this.populateAttachmentForDmLinkDoc(responseList, response);
+                    } else {
+                        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                        tempRequest.setAtSn(response.getAtSn());
+                        tempRequest.setAtRev(response.getAtRev());
+                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                        tempRequest.setBusinessUnit(response.getBusinessUnit());
 
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
-
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                        tempRequest.setModuleType(aRequest.getModuleType());
+                        tempRequest.setrStatus(aRequest.getrStatus());
+                        responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    }
                 }
 
             }
         }
         return responseList;
+    }
+
+    public void populateAttachmentForDmLinkDoc(List <AttachmentResponseDTO> responseList, AttachmentResponseDTO response) throws SQLException {
+        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
+        if (doc.getDmrsn() > 0) {
+            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+            if (rep != null && rep.getDocument() != null) {
+                response.setAttachment(rep.getDocument());
+                responseList.add(response);
+            }
+        }
     }
 
     /**

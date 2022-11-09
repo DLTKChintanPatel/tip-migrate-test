@@ -1,4 +1,4 @@
-// LINT_TAG 53817311AC09D5318384AC54BAA4A26698C126235DE77BD960378E55145278E4
+// LINT_TAG 216674C9AD9D177691FD694FE1E21A148E3BFEC557C8843B4D47FAB3C8E0108
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3581,14 +3581,13 @@ public class InspectionService {
             }
 
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
-
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipRecord.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
             logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + req.getBusinessUnit() );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit() );
-            List<String> buList = new ArrayList<String>();
-            buList.add(ipRecord.getBusinessUnit());
-            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             if ( req.isIsCompleting() ) {
                 logger.log( Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " getIpCreateOutboundOnComplete=" + gBusinessUnit.getIpCreateOutboundOnComplete() );
                 if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnComplete() ) ) ) {

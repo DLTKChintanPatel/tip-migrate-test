@@ -1,4 +1,4 @@
-// LINT_TAG A7577825E41784543521F87D401F19274BE64893638BC8FF27E3F04B2F9A5617
+// LINT_TAG 6FCEC7188D480CA27A98902E73A5DE0ECBEDCCB8BF84547752084D5CD00F040
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1407,6 +1407,9 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
+                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
+                        explodeBomForDeltekMap.remove(snBomLower.getLlPartNumber());
+                    }
                 }
 
                 applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
@@ -1422,7 +1425,7 @@ public class InterfaceToTipQaDataService {
                             (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
                 }
-                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
+                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType()) && !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
                 }
@@ -1502,8 +1505,13 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
-                    shouldExplodeBom = true;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    if (explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())
+                            && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
+                        shouldExplodeBom = true;
+                    } else {
+                        shouldExplodeBom = false;
+                    }
                 }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
@@ -3631,7 +3639,8 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentPickList", uniqueIdentifier, interfaceAgentLogDTO);
         }
-
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Completed Work Order Picklist", logs);
         if (agentRecordProcessCount > 0L) {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);

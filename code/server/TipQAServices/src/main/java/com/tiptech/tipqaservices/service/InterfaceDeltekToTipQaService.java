@@ -1,4 +1,4 @@
-// LINT_TAG D7B86BDAB448A57F1B319A15EA2C2D266D4BF012D8C3FC24B74F633E51B0ACC7
+// LINT_TAG D7749B253CA60971F60AC81CF5CF514BA1ABCAA0588249E219B4C81289307843
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -909,10 +909,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
                         if(shouldProcessRecord) {
                             String workOrder = bomUpper.getWorkOrder();
-                            /*boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
+                            boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
                             if (!isWorkOrderExist) {
+                                currentDate = null;
                                 continue;
-                            }*/
+                            }
                             StgWorkOrder workOrderObjectInSystem = getWorkOrderInSystem(workOrder, agentInfo.getBusinessUnit());
                             if (isNull(workOrderObjectInSystem)) {
                                 continue;
@@ -1304,7 +1305,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         }
                         hostRecordDate = (Date) queryResult[15];
                         currentWorkOrder = (String) queryResult[0];
-
                         boolean workOrderExists = isWorkOrderExist(currentWorkOrder, agentInfo.getBusinessUnit());
                         if (!workOrderExists) {
                             //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);

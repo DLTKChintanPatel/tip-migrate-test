@@ -1,4 +1,4 @@
-// LINT_TAG A21B1635D5C02FC4D05AC2881145998B85355EECF47E102521DFBE2F385B9114
+// LINT_TAG 6CC4E03EA1E5F33BA481BD7DA7CD70B1A98FB2F1D931158267E44859DE8D6D7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,6 +88,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
      // Work Order related variables for report 
     private String serialNmber;
     private String workCenter;
+    private List<String> workOrderList;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date jobDate;
@@ -727,5 +728,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setCurrentSNAssignment(String currentSNAssignment) {
         this.currentSNAssignment = currentSNAssignment;
+    }
+
+    public List<String> getWorkOrderList() {
+        return workOrderList;
+    }
+
+    public void setWorkOrderList(List<String> workOrderList) {
+        this.workOrderList = workOrderList;
     }
 }
