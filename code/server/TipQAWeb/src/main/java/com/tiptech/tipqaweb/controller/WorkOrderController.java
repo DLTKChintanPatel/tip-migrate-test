@@ -1,4 +1,4 @@
-// LINT_TAG 5F0E372A75C0AFB57560178142995F4245F6F64D1B6528B5D92BCBEE4C8986AD
+// LINT_TAG 7E30FDC258CC337BDD08E36F933C59AC0A9AE7B02D632BF2DBE3BFD2F988B5E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderTravellerValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.ShopFloorService;
@@ -580,15 +581,15 @@ public class WorkOrderController {
     }
     
     @RequestMapping(value = "/checkForPrintableWorkOrderTravelerReports", method = RequestMethod.PUT)
-    public ReportResponseDTO checkForPrintableWOTravelerReports(@RequestBody WorkOrderQueryRequestDTO request) {
-        ReportResponseDTO response = null;
+    public WorkOrderTravellerValidationResponseDTO checkForPrintableWOTravelerReports(@RequestBody WorkOrderQueryRequestDTO request) {
+        WorkOrderTravellerValidationResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = workOrderService.checkForPrintableTravellerReports(request);
+                response = workOrderService.checkForPrintableWorkOrders(request);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new ReportResponseDTO();
+            response = new WorkOrderTravellerValidationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
