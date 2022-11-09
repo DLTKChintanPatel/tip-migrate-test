@@ -1,4 +1,4 @@
-// LINT_TAG 2B52F73AD0EE91CA12B8408F399C62FE0FE0E11BC2C15F955923A2CF6FD1F98F
+// LINT_TAG DABD5A7B2EF3AE95814E48277B7D4A9D793D269FC3B0BABC1EFB14F789E7D49A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -482,14 +482,23 @@ class OperationCodeController extends ComponentController {
                     }
                 }
                 this.domain.currentSelectedOperationRecord = {};
-                if (this.domain.currentOperationCodeGridResults.length) {
+                if (this.domain.currentOperationCodeGridResults.length > 0) {
                     this.domain.currentRecordIndex = this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex - 1 : 0;
                     this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
                 }
-                if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                if (this.domain.currentOperationCodeGridResults.length == 0) {
+                    this.domain.clearDomain();
+                    if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery");
+                    } else {
+                        this.$state.go( "app.operationcode.operationcodequery" );
+                    }
                 } else {
-                    this.$state.go( "app.operationcode.operationcodelist" );
+                    if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                    } else {
+                        this.$state.go( "app.operationcode.operationcodelist" );
+                    }
                 }
             }
         } );
