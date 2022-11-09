@@ -1,4 +1,4 @@
-// LINT_TAG 7A14373E982264702A614382BE9CAA1F82BCAAFAADE71BC20BCF14F47A3E9064
+// LINT_TAG FBEFCAC29F92E30EB543B3097E8EE755FE562EB6E525F52F413CC21B4DAD3D5A
 'use strict';
 import $log from 'hlog';
 
@@ -28,7 +28,7 @@ class ServerLogMaintenanceController extends ComponentController {
 
         this.prepareDataSource();
         this.getAttachmentSettings();
-        this.serverLogGridConfig = this.getGridConfig(this);
+        this.serverLogGridConfig = this.getGridConfig();
 
         // this.setScreenReadOnly();
 
@@ -59,12 +59,12 @@ class ServerLogMaintenanceController extends ComponentController {
         this.attachementList = new Set();
         this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
         this.dataSource = this.dataSource.map(item => {
-            item.loglevel = this.getCachedModuleLogLevelValue(item.moduleKey);
+            item.logLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
             return item;
         });
     }
 
-    getGridConfig(self) {
+    getGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.serverLogMaintenanceService.getLogGridColumns(this.vari[0], this);
 
@@ -88,7 +88,7 @@ class ServerLogMaintenanceController extends ComponentController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if ( col.dataField === 'loglevel' ) {
+                if ( col.dataField === 'logLevel' ) {
                     col.lookup = {
                         "dataSource": [
                             { "key": 'DEBUG', "value": 'DEBUG' },
@@ -100,7 +100,7 @@ class ServerLogMaintenanceController extends ComponentController {
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options) => {
-                        container.append(options.data.loglevel);
+                        container.append(options.data.logLevel);
                     };
                 }
             });
@@ -109,11 +109,11 @@ class ServerLogMaintenanceController extends ComponentController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loglevel") {
-                e.editorOptions.onValueChanged = function (args) {
+            if (e.dataField == "logLevel") {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.setValue(args.value);
-                    self.setCachedModuleLogLevelValue(e.row.data.moduleKey, args.value);
+                    this.setCachedModuleLogLevelValue(e.row.data.moduleKey, args.value);
                 };
             }
         };
@@ -169,14 +169,14 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     refreshLogs() {
-        this.getServerLogs(this.logResponse.module, this.logResponse.loglevel);
+        this.getServerLogs(this.logResponse.module, this.logResponse.logLevel);
     }
 
-    getServerLogs(moduleName, loglevel) {
+    getServerLogs(moduleName, logLevel) {
         $log.info('getServerLogs ');
         let params = {
             "module":   moduleName,
-            "loglevel": loglevel,
+            "logLevel": logLevel,
         };
         this.serverLogMaintenanceService.getServerLogs(params).then((data)=>{
             if (data.message) {
@@ -185,7 +185,7 @@ class ServerLogMaintenanceController extends ComponentController {
                 this.logResponse = {
                     "logMsg":   data.logMsg,
                     "module":   moduleName,
-                    "loglevel": loglevel
+                    "logLevel": logLevel
                 };
                 angular.element('#viewLogModal').modal('show');
             }
@@ -237,7 +237,7 @@ class ServerLogMaintenanceController extends ComponentController {
         let moduleLogLevelList = selectedRows.map(item => {
             return {
                 "module":   item.module,
-                "loglevel": item.loglevel
+                "logLevel": item.logLevel
             };
         });
 
@@ -271,13 +271,13 @@ class ServerLogMaintenanceController extends ComponentController {
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', function (delta, oldDelta, source) {
+            quillInstance.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     self.contentEdited = true;
                     self.valueChanged();
                 }
             });
-            angular.element(`#templateEditorContainer .dx-quill-container`).on('focusin', function () {
+            angular.element(`#templateEditorContainer .dx-quill-container`).on('focusin', () => {
                 self.currentFocusElement = ELEMENT_TYPE.EDITOR;
             });
         };
