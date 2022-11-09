@@ -1,4 +1,4 @@
-// LINT_TAG 168863E059DA134530A7EB8373225813E331687EFC562DCDC1FD4E9DA90DCFCE
+// LINT_TAG DD2F9017FFDE7FF157B3FB78C4D75174A5DAB48B5D26302DB1AB9726CC0220A5
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -121,7 +121,7 @@ class loginIdListController extends LoginIdController {
                         this.domain.currentSelectedLoginIdRecord = self.loginIdRowData;
                         this.loadLoginIdDetails();
                     }
-                } else if ( !this.selectedLoginids && lastSelectedRow ) {
+                } else if ( !lodash.size(this.selectedLoginids) > 0 && lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
@@ -291,8 +291,11 @@ class loginIdListController extends LoginIdController {
         this.massUpdateDepartmentNumber = null;
         this.massUpdateWhenViewingScreen = null;
         this.massUpdateWhenPrintingReport = null;
-        /* this.selectedLoginids = [];
-        console.log("Length after clear: " + this.selectedLoginids.length); */
+        let dataGrid = getGridInstance(this.loginIdListGridContainer);
+        if (dataGrid) {
+            dataGrid.deselectRows(this.selectedLoginids);
+        }
+        this.selectedLoginids = [];
     }
 
     massUpdateClickOk() {
