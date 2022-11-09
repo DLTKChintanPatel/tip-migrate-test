@@ -1828,7 +1828,7 @@ public class DMDocumentService {
                     for(DmChildDocsResponseDTO child : childDocs) {
                         if(child.getOwnedByParent().equals("T")){
                             DmAppr childAppr = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
-                                    req.getDocRev(), businessUnits);
+                                    child.getChildDocRev(), businessUnits);
                             if(!isNull(childAppr) && isNullorEmpty(childAppr.getApprovalStatus())) {
                                 childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                                 childAppr.setApprovalStatus(req.getApprovalStatus());
