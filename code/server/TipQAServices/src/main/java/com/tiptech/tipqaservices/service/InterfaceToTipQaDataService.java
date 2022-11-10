@@ -1319,9 +1319,6 @@ public class InterfaceToTipQaDataService {
             }
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                 shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
-                if (shouldExplodeBom) {
-                    explodeBomForDeltekMap.put(itemMasterForBom.getPartNumber(), true);
-                }
             }
 
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
@@ -1352,6 +1349,10 @@ public class InterfaceToTipQaDataService {
 
             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
             String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
+
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && shouldExplodeBom) {
+                    explodeBomForDeltekMap.put(countingKey, true);
+            }
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
@@ -1407,8 +1408,10 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
-                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
-                        explodeBomForDeltekMap.remove(snBomLower.getLlPartNumber());
+                    // TWJ-8669 QARBON failure -Application was exploding records again When an update to an existing Work Order flows down the BOM. To fix this issue,removed from explodeBomForDeltekMap if record is not new.
+                    // After discussion with jmw and ajg we have decided not to explode again and created new ticket(TWJ-8721) to handle esge case when updating previously exploded BOM rows when Qty changes.
+                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(countingKey)) {
+                        explodeBomForDeltekMap.remove(countingKey);
                     }
                 }
 
@@ -1506,7 +1509,7 @@ public class InterfaceToTipQaDataService {
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                    if (explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())
+                    if (explodeBomForDeltekMap.containsKey(entry.getKey())
                             && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
                         shouldExplodeBom = true;
                     } else {
