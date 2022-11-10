@@ -1,4 +1,4 @@
-// LINT_TAG 216674C9AD9D177691FD694FE1E21A148E3BFEC557C8843B4D47FAB3C8E0108
+// LINT_TAG 2AAE16BFC0DC01408C33458EDDCB8DC11FEAC7FB22019F1DAC3C995F7AF1F8A3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8280,9 +8280,8 @@ public class InspectionService {
         ReportResponseDTO response = new ReportResponseDTO();
         IpLotCertificationLetterReportDTO ipLotCertificationLetter = new IpLotCertificationLetterReportDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getSequenceNumber());
-        IpSetup ipSetup = ipSetupDAO.getIpSetupObject(ipRecord.getBusinessUnit());
 
-        fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipSetup);
+        fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
         fillCriteriaSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
         fillAssociatedNcSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
         fillIpTransactionSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
@@ -8302,7 +8301,7 @@ public class InspectionService {
     }
 
     private void fillIdentificationAndResultSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,
-                                                                         IpRecord ipRecord, IpSetup ipSetup) {
+                                                                         IpRecord ipRecord) {
         copyProperties(ipRecord, ipLotCertificationLetter);
         if (!isNullorEmpty(ipRecord.getPartNumber())) {
             GItemMaster itemMaster = itemDAO.getItemMaster(ipRecord.getPartNumber(), ipRecord.getBusinessUnit());
@@ -8310,13 +8309,13 @@ public class InspectionService {
                 ipLotCertificationLetter.setPartDesc(itemMaster.getPartDesc());
             }
         }
-        if (!isNull(ipSetup) && "T".equals(ipSetup.getDfltKeyValue())) {
+        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+        if (!isNull(ipType) && "T".equals(ipType.getUseDefIfnoCrit())) {
             ipLotCertificationLetter.setShowDefaultCritLabel(true);
         }
     }
 
-    private void fillCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,
-                                                                   IpRecord ipRecord) throws Exception {
+    private void fillCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, IpRecord ipRecord) throws Exception {
         IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO(
                 ipRecord.getIpRecordPk(), false, ipRecord.getBusinessUnit(), ipRecord.getIpsn());
         List<InspectionCriteriaDTO> criteriaList = getIPInspectDetail(request).getSpecificCriteriaDTOList();
