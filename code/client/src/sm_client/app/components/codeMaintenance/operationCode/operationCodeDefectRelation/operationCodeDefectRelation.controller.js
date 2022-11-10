@@ -1,4 +1,4 @@
-// LINT_TAG B9FA56CB5187560FACE36FBDAA4AE5849EC026812001B79DC8A247253BD9B54A
+// LINT_TAG A69DF2BFB942AEF8B0E8A3B0974E44FE11C46DFFE120B6FC3DDA7C578F75DCBC
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -22,6 +22,7 @@ class OperationCodeDefectController extends OperationCodeController {
         //this.gridConfig = this.getGridConfig();
         this.domain.saveDataDisable = true;
         this.isDataModified = false;
+        this.domain.createNewDisable = false;
         this.initializeVariables();
         this.loadData();
         let self_ = this;

@@ -1,4 +1,4 @@
-// LINT_TAG E7C2B9BA879BF64B8C6A9ACE8F1518E97AB80440F8D631EAA99A314458CC52B6
+// LINT_TAG 18829A3F24880065444294F6A17E4201A29215FB7765BBEF6524FB99DDD5B3D5
 'use strict';
 
 import $log from 'hlog';
@@ -307,10 +307,10 @@ class ApqTypeController extends ComponentController {
             "resetEscIfReassign":        true,
             "limitReassignToAuthor":     false,
             "sendEmailReassigned":       true,
-            "notifiTempltReassigned":    'Default Reassignment Template',
-            "notifiTempltWarnUser":      'Default Warn User Template',
-            "notifiTempltEscalation":    'Default Escalation Template',
-            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "notifiTempltReassigned":    'Default APQ Reassignment Template',
+            "notifiTempltWarnUser":      'Default APQ Warn User Template',
+            "notifiTempltEscalation":    'Default APQ Escalation Template',
+            "notifiTempltTaskCompleted": 'Default APQ Task Plan Template',
             "escNotifyNew":              null,
             "escOverdueNew":             null,
             "escNotifyWp":               null,

@@ -1,4 +1,4 @@
-// LINT_TAG A01090EA2094F82165CE93A2852BF6EB2CAAFFEB8C437AE278D6D50EAC1DAF28
+// LINT_TAG C900A18848D25A8EE57A6F6D0F4237D1E249E1D26E8D001CD669004A3F2F9B22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,6 +31,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
+        this.domain.createNewDisable = false;
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -76,7 +77,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
