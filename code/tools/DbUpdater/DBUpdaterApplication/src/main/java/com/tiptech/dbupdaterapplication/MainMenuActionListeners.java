@@ -26,9 +26,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.StringJoiner;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
@@ -400,7 +402,8 @@ public class MainMenuActionListeners implements ActionListener {
                     tableMismatch.add(tableName);
                     return;
                 } else {
-
+                    ArrayList<String> foreignKeyOnlyInHbm= new ArrayList<>();
+                    ArrayList<String> foreignKeyOnlyInDb = new ArrayList<>();
                     for (DatabaseColumnProperties properties : columnsList) {
                         DatabaseColumnProperties sourceProperty = sourceColumnProperty.get(tableName + ":" + properties.getColumnName());
                         boolean alReadyErrorFound = false;
@@ -412,11 +415,17 @@ public class MainMenuActionListeners implements ActionListener {
                         else {
 
                             if(properties.isForeignKey()){
+                                if(!sourceProperty.isForeignKey()){
+                                    foreignKeyOnlyInHbm.add(properties.getColumnName());
+                                }
                                 sourceColumnProperty
                                         .remove(tableName
                                                 + ":"
                                                 + properties.getColumnName());
                                 continue;
+                            }
+                            if(sourceProperty.isForeignKey() && !properties.isForeignKey()){
+                                foreignKeyOnlyInDb.add(properties.getColumnName());
                             }
 
                             if (properties.getColumnSize() != sourceProperty.getColumnSize() &&
@@ -500,6 +509,18 @@ public class MainMenuActionListeners implements ActionListener {
                             sourceColumnProperty.remove(tableName + ":" + properties.getColumnName());
                         }
                     }
+                    if(!foreignKeyOnlyInHbm.isEmpty()) {
+                        misMatchList.add("\n  Foreign Keys Found Only In the hibernates, but not in the database");
+                        for (String foreignKey : foreignKeyOnlyInHbm) {
+                            misMatchList.add("\n\t" + foreignKey);
+                        }
+                    }
+                    if(!foreignKeyOnlyInDb.isEmpty()) {
+                        misMatchList.add("\n  Foreign Keys Found Only In the database, but not in the hibernates");
+                        for (String foreignKey : foreignKeyOnlyInDb) {
+                            misMatchList.add("\n\t" + foreignKey);
+                        }
+                    }
                     if(!sourceColumnProperty.isEmpty()) {
                         for(String key : sourceColumnProperty.keySet()) {
                             if (!IgnoreColumnsToCompareWithHibernate.columnList.contains(key.trim().toUpperCase())) {
@@ -580,13 +601,27 @@ public class MainMenuActionListeners implements ActionListener {
                 String tableName =  tableResults.getString(3);
                 MainMenu.progressBar.setString("Reading table properties " + tableName);
                 ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
+                ResultSet columnForeignKeys = metadata.getImportedKeys(catalogName, schemaName, tableName);
                 Map<String, DatabaseColumnProperties>  tableProperties = new HashMap<>();
+                Set<String> foreignKeySet = new HashSet<>();
+
+                while(columnForeignKeys.next()) {
+                    String columnName_fk = columnForeignKeys.getString("FKCOLUMN_NAME").toUpperCase();
+                    foreignKeySet.add(columnName_fk);
+                }
+
                 while (columnResultSet.next()) {
                     String columnName = columnResultSet.getString("COLUMN_NAME").toUpperCase();
                     String columnType = columnResultSet.getString("TYPE_NAME");
                     int columnSize = columnResultSet.getInt("COLUMN_SIZE");
                     int isNullable = columnResultSet.getInt("NULLABLE");
-                    tableProperties.put(tableName +":" +columnName, new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 ));
+                    DatabaseColumnProperties columnProperties = new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 );
+                    boolean isForeignKey = false;
+                    if (foreignKeySet.contains(columnName)) {
+                        isForeignKey = true;
+                    }
+                    columnProperties.setForeignKey(isForeignKey);
+                    tableProperties.put(tableName +":" +columnName, columnProperties);
                 }
                 databaseProperties.put(tableName, tableProperties);
                 columnResultSet.close();
@@ -606,6 +641,7 @@ public class MainMenuActionListeners implements ActionListener {
         try {
             String dataType = columnElement.getAttribute("type");
             Element c = (Element) columnElement.getElementsByTagName("column").item(0);
+            Element gen = (Element) columnElement.getElementsByTagName("generator").item(0);
             String columnName = c.getAttribute("name");
             String columnSize = null;
             if (dataType.toLowerCase().contains("integer") ||
@@ -625,7 +661,14 @@ public class MainMenuActionListeners implements ActionListener {
             if (columnSize.isEmpty()) {
                 columnSize = "0";
             }
-            return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
+            DatabaseColumnProperties columnProperties = new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
+            if(gen != null) {
+                String generator = gen.getAttribute("class");
+                if("foreign".equals(generator)) {
+                    columnProperties.setForeignKey(true);
+                }
+            }
+            return columnProperties;
         } catch (Exception e) {
             e.printStackTrace();
             Log.appendLog("Error occurred while fetching properties for a table from parsed hibernate file.\n", e);
