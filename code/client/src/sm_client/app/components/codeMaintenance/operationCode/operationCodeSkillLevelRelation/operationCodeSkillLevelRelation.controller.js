@@ -1,4 +1,4 @@
-// LINT_TAG 2920184B13DD9AF47996C68CE506F27F8417C2A424B965D5F033732EA4D9307A
+// LINT_TAG BDFFAFC3FDAA61BAC921A01F3C8D9FA3388047E764C7D2412614131A7A7E5B20
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -23,6 +23,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.domain.saveDataDisable = true;
         this.currentBuData = {};
         this.deleteDisbaleForSkillLevelBu = true;
+        this.domain.createNewDisable = false;
         //this.gridConfig = this.getGridConfig();
         this.initializeVariables();
         this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
