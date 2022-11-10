@@ -1,4 +1,4 @@
-// LINT_TAG 5A6D8464E58DF7DAF3CCFF9D6A28842FEAF69C1761BA932796A1483A83E85219
+// LINT_TAG B617618DE411BA114B536C21F8818A58D6DAB88912FCDE5817E0A51B8F2C7FA0
 'use strict';
 import ComponentController from '../../../components.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
@@ -21,24 +21,24 @@ class IpLotCertificationLetterController extends ComponentController {
         });
     }
 
-    isValidIpRecord() {
+    async isValidIpRecord() {
         if (this.isNullOrEmpty(this.sequenceNumber)) {
             this.showWarningAndFosucToSequenceNumberField("SEQUENCE_NUMBER_CANNOT_BE_BLANK");
-            return;
+            return false;
         }
         let params = {
             "sequenceNumber": this.sequenceNumber,
             "businessUnit":   this.userData.businessUnit
         };
-        this.ipLotCertificationLetterService.getIpRecord(params).then(data => {
-            if (!data.ipRecord) {
-                this.showWarningAndFosucToSequenceNumberField("SEQUENCE_NUMBER_NOT_FOUND");
-            } else if (data.ipRecord.inspStatus != "C") {
-                this.showWarningAndFosucToSequenceNumberField("SEQUENCE_NUMBER_NEEDS_INSPECTION_STATUS_OF_COMPLETED");
-            } else {
-                this.downloadReport();
-            }
-        });
+        let ipRecord = await this.ipLotCertificationLetterService.getIpRecord(params).then(data => data.ipRecord);
+        if (!ipRecord) {
+            this.showWarningAndFosucToSequenceNumberField("SEQUENCE_NUMBER_NOT_FOUND");
+            return false;
+        } else if (ipRecord.inspStatus != "C") {
+            this.showWarningAndFosucToSequenceNumberField("SEQUENCE_NUMBER_NEEDS_INSPECTION_STATUS_OF_COMPLETED");
+            return false;
+        }
+        return true;
     }
 
     showWarningAndFosucToSequenceNumberField(warningMessage) {
@@ -48,12 +48,15 @@ class IpLotCertificationLetterController extends ComponentController {
             .then(() => $("#sequenceNum").trigger("focus"));
     }
 
-    downloadReport() {
-        let params = {
-            "sequenceNumber": this.sequenceNumber,
-            "businessUnit":   this.userData.businessUnit
-        };
-        downloadFileFromServer("PUT", "ip/getIpLotCertificationLetterReport", params);
+    async downloadReport() {
+        let valid = await this.isValidIpRecord();
+        if (valid) {
+            let params = {
+                "sequenceNumber": this.sequenceNumber,
+                "businessUnit":   this.userData.businessUnit
+            };
+            downloadFileFromServer("PUT", "ip/getIpLotCertificationLetterReport", params);
+        }
     }
 }
 
