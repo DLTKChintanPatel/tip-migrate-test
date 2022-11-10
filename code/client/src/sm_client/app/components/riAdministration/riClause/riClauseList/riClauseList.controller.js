@@ -1,4 +1,4 @@
-// LINT_TAG C9F8B24BAABC331EF9D2784554BF3718F8CAD546F593CBD8C6DC15672411DABF
+// LINT_TAG B411E19B79D4F218D199BF94A5045A2593D9707D07018F2E631A6993908A6A8
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -20,7 +20,6 @@ class RiClauseListController extends RiClauseController {
 
         this.riClauseGridContainer = this.enums.RI_CLAUSE_LIST_GRID_CONTAINER;
         this.riClauseListGridGenericName = this.enums.RI_CLAUSE_LIST_GRID_GENERIC_NAME;
-        this.domain.firstLoad = true;
         let self = this;
         this.riClauseListData = [];
 
@@ -98,11 +97,13 @@ class RiClauseListController extends RiClauseController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.originalGridDataResults = items;
-                            if (self.domain.firstLoad) {
+                            const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                            if (newCurrentRecordIndex === -1) {
                                 self.domain.currentRecordIndex = 0;
                                 self.setRecord(self.domain.originalGridDataResults[self.domain.currentRecordIndex]);
                                 self.changeSelectedRow();
-                                self.domain.firstLoad = false;
+                            } else {
+                                self.domain.currentRecordIndex = newCurrentRecordIndex;
                             }
                         });
                 }
