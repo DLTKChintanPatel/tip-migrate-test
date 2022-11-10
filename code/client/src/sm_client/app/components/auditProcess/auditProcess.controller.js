@@ -1366,7 +1366,7 @@ class AuditProcessController extends ComponentController {
     canEditThisRecord(record) {
         let setup = this.domain.amPwadmin;
         let currentLoginId = this.userData.loginId;
-        return !(record && setup && currentLoginId && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.whoModified);
+        return !(record && setup && currentLoginId && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.assignedTo);
     }
 }
 
