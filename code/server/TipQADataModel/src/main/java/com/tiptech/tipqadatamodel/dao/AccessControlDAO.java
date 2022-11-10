@@ -1,4 +1,4 @@
-// LINT_TAG 8044E79EB7C85B7C8ED79A4AE8526B2DE2C0F797A29DD47CC8DE206FE62CB7A6
+// LINT_TAG 49FFADBCCA67410B5777AED9F586A002D451F233F9240CF76908428FBDB7788
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1091,7 +1091,7 @@ public class AccessControlDAO extends BaseDAO {
                     acIdsBum.setDeptNum(request.getDepartmentNumber());
                 }
                 if(request.getSupervisor() != null) {
-                acIdsBum.setSupervisor(request.getSupervisor());
+                    acIdsBum.setSupervisor(request.getSupervisor());
                 }
                 acIdsBum.setShowPartCost(request.getWhenViewingScreen());
                 acIdsBum.setPrintPartCost(request.getWhenPrintingReport());
