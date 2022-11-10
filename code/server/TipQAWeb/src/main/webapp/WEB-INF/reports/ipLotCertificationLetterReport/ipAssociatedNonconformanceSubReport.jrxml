@@ -114,7 +114,7 @@
 	<detail>
 		<band height="30" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="90" height="20" uuid="80f2cd69-39c1-4a7a-b165-ca050e655559">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -125,7 +125,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="95" y="0" width="90" height="20" uuid="34be1958-f45b-41ad-8b90-0ceb8255acb7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -136,7 +136,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="190" y="0" width="90" height="20" uuid="68f35915-b5d7-48d8-a6ab-d02979b1449b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -147,7 +147,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncQtyNc}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="285" y="0" width="90" height="20" uuid="7562a999-b47a-4862-9244-059e210e7d2f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -158,7 +158,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncDateCreat}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="380" y="0" width="170" height="20" uuid="6186d798-3e39-4a51-82b2-39dda314d6e4">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>

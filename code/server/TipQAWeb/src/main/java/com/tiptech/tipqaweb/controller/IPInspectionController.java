@@ -1,4 +1,4 @@
-// LINT_TAG CE84D4A1B8F7F2801332513DB06058A74C2458656948D5039E704CAA7CD9D17F
+// LINT_TAG C31C2FEA7E44940E3A6BE536D764106C12E217977F5E94FBFCB573FE2C442639
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -1518,12 +1518,12 @@ public class IPInspectionController {
     }
 
     @RequestMapping(value = "ip/getIpRecord", method = RequestMethod.PUT)
-    public IpRecordResponseDTO getIpRecord (@RequestBody IpRecordRequestDTO request){
+    public IpRecordResponseDTO getIpRecord (@RequestBody IpRecordRequestDTO request) {
         IpRecordResponseDTO response = null;
         try {
             response = inspectionService.getIpRecord(request);
         } catch (Exception ex) {
-            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            logger.error("Exception Occurred : " + ex.getMessage(), ex);
             response = new IpRecordResponseDTO();
             response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

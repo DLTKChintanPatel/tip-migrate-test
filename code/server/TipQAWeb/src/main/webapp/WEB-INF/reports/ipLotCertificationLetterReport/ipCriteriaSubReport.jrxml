@@ -87,7 +87,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Revision"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="61" width="85" height="15" uuid="0c818497-af1f-4a62-8048-7a5697ab5236">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -116,7 +116,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Pass Quantity"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="90" y="61" width="85" height="15" uuid="e45b4eaa-cecf-4837-bab8-267549468914">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -144,7 +144,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Fail Quantity"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="180" y="61" width="85" height="15" uuid="41fa7c21-095a-4326-a8ee-53511301cae6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -171,7 +171,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Minimum"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="280" y="61" width="85" height="15" uuid="3cca5e63-eb43-4c2c-9a3a-ee865dd68c5a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -202,7 +202,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Maximum"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="370" y="61" width="85" height="15" uuid="0ea8f9ba-da84-4458-9aba-fba36f1bda89">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -231,7 +231,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Average"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="460" y="61" width="85" height="15" uuid="de9f3583-a33f-4a73-970a-5117c8d675e6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
