@@ -1,4 +1,4 @@
-// LINT_TAG 2AAE16BFC0DC01408C33458EDDCB8DC11FEAC7FB22019F1DAC3C995F7AF1F8A3
+// LINT_TAG EA222755356C9C30384FF06EC5F1A5DF3E8489E00AB7E1153DFBCB978827B093
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8280,11 +8280,11 @@ public class InspectionService {
         ReportResponseDTO response = new ReportResponseDTO();
         IpLotCertificationLetterReportDTO ipLotCertificationLetter = new IpLotCertificationLetterReportDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getSequenceNumber());
+        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
 
-        fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
-        fillCriteriaSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
+        fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
+        fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
         fillAssociatedNcSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
-        fillIpTransactionSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
         
         timeZoneConvertService.convertTimeZoneForIpLotCertificationLetter(ipLotCertificationLetter);
         JRBeanCollectionDataSource lotCertificationLetterReportDataSource = new JRBeanCollectionDataSource(List.of(ipLotCertificationLetter), false);
@@ -8301,7 +8301,7 @@ public class InspectionService {
     }
 
     private void fillIdentificationAndResultSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,
-                                                                         IpRecord ipRecord) {
+                                                                         IpRecord ipRecord, IpType ipType) {
         copyProperties(ipRecord, ipLotCertificationLetter);
         if (!isNullorEmpty(ipRecord.getPartNumber())) {
             GItemMaster itemMaster = itemDAO.getItemMaster(ipRecord.getPartNumber(), ipRecord.getBusinessUnit());
@@ -8309,16 +8309,19 @@ public class InspectionService {
                 ipLotCertificationLetter.setPartDesc(itemMaster.getPartDesc());
             }
         }
-        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         if (!isNull(ipType) && "T".equals(ipType.getUseDefIfnoCrit())) {
             ipLotCertificationLetter.setShowDefaultCritLabel(true);
         }
     }
 
-    private void fillCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, IpRecord ipRecord) throws Exception {
-        IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO(
-                ipRecord.getIpRecordPk(), false, ipRecord.getBusinessUnit(), ipRecord.getIpsn());
-        List<InspectionCriteriaDTO> criteriaList = getIPInspectDetail(request).getSpecificCriteriaDTOList();
+    private void fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, 
+                                                                                 IpRecord ipRecord, IpType ipType) throws Exception {
+        IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
+        List<SerialDTO> serialDTOList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getWorkOrder());
+        ipLotCertificationLetter.setIpTransactionList(serialDTOList);
+        List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
+        List<InspectionCriteriaDTO> criteriaList = transformIpResults(
+                ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn());
         populateAndSetMinMaxAvgMeasure(criteriaList);
         ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
                 "H".equals(criteria.getCritType())).toList());
@@ -8326,10 +8329,11 @@ public class InspectionService {
         ipLotCertificationLetter.setIpPgrpToCritList(criteriaList.stream().filter(criteria -> "P".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpProcessToCritList(criteriaList.stream().filter(criteria -> "R".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpOperationToCritList(criteriaList.stream().filter(criteria -> "O".equals(criteria.getCritType())).toList());
-        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria -> !"S".equals(criteria.getCritType()) && 
+        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria -> 
+                !"S".equals(criteria.getCritType()) && 
                 !"H".equals(criteria.getCritType()) && 
                 !"C".equals(criteria.getCritType()) && 
-                !"P".equals(criteria.getCritType()) &&
+                !"P".equals(criteria.getCritType()) && 
                 !"R".equals(criteria.getCritType()) && 
                 !"O".equals(criteria.getCritType())).toList());
     }
@@ -8343,11 +8347,6 @@ public class InspectionService {
             linkedNcList.add(linkedNc);
         }
         ipLotCertificationLetter.setIpAssociatedNcList(linkedNcList);
-    }
-
-    private void fillIpTransactionSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, IpRecord ipRecord) {
-        List<SerialDTO> ipTransactionList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), null);
-        ipLotCertificationLetter.setIpTransactionList(ipTransactionList);
     }
 
     private void populateAndSetMinMaxAvgMeasure(List<InspectionCriteriaDTO> ipCriteriaListForReport) {
