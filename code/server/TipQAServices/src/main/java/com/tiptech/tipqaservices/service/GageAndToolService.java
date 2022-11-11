@@ -1,4 +1,4 @@
-// LINT_TAG 6E3F00A439DC0B009C9C7D5CF2FAC7373E407ECFD8D5E7434E193E231DA670FD
+// LINT_TAG 52D53E060FF92C2CBBEBFE8E46F0E28317415B0B53548AEED321814449731AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2513,8 +2513,6 @@ public class GageAndToolService {
 
         if (isNull(newDueDate)) {
             gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
-        } else {
-            gtMaster.setEscCalibDate(null);
         }
         gtMaster.setEscCalibLoginid(null);
         gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));

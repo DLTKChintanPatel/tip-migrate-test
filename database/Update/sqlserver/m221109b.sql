@@ -26,12 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 
 
-UPDATE g_noti_temp SET g_noti_temp.DESCRIPTION = STUFF(g_noti_temp.DESCRIPTION, 9, 0, g_noti_temp.MODULE_TYPE+' ') 
+UPDATE G_NOTI_TEMP SET G_NOTI_TEMP.DESCRIPTION = STUFF(G_NOTI_TEMP.DESCRIPTION, 9, 0, G_NOTI_TEMP.MODULE_TYPE+' ') 
 FROM (SELECT * FROM G_NOTIFICATION_TEMPLATE gnt2 WHERE  DESCRIPTION IN 
 ('Default Escalation Template', 'Default Warn User Template', 'Default Task Plan Template', 'Default Reassignment Template')
 and MODULE_TYPE IN ('RSK', 'FME', 'APQ', 'CM') AND (SELECT COUNT(*) 
 FROM G_NOTIFICATION_TEMPLATE gnt3 WHERE gnt3.DESCRIPTION  = STUFF(gnt2.DESCRIPTION, 9, 0, gnt2.MODULE_TYPE+' ') 
-and gnt2.BUSINESS_UNIT = gnt3.BUSINESS_UNIT  and gnt2.MODULE_TYPE = gnt3.MODULE_TYPE) = 0) g_noti_temp ;
+and gnt2.BUSINESS_UNIT = gnt3.BUSINESS_UNIT  and gnt2.MODULE_TYPE = gnt3.MODULE_TYPE) = 0) G_NOTI_TEMP ;
 
 
 	-- ----------------------------------------------------------------------
