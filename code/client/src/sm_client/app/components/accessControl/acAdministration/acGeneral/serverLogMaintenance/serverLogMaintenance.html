@@ -1,8 +1,10 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-12">
-            <button type="button" class="btn btn-default pull-right" ng-click="vm.openEmailSendingModal()"
-                        >{{vm.vari[0].EMAIL}}</button>
+            <button type="button" class="btn btn-default pull-right" 
+                ng-disabled="!vm.isModuleSelected()" 
+                ng-click="vm.openEmailSendingModal()"
+                >{{vm.vari[0].EMAIL}}</button>
         </div>
     </div>
     <div class="row">

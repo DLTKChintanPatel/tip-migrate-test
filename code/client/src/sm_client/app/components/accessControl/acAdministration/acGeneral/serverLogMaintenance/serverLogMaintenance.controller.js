@@ -1,4 +1,4 @@
-// LINT_TAG A91FF5BFC3D92D8482BF44E38B909B7D9C8A4FC19296B5AB5CF6CB10F5A941EE
+// LINT_TAG BC56491C7F2FCEEC7E20FD3FE487451F8A0F7FD3D58E9743A35BED17A7542B6D
 'use strict';
 import $log from 'hlog';
 
@@ -227,6 +227,11 @@ class ServerLogMaintenanceController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    isModuleSelected() {
+        let dataGrid = getGridInstance(this.serverLogGridContainer);
+        return dataGrid.getSelectedRowsData().length > 0;
     }
 
     openEmailSendingModal() {
