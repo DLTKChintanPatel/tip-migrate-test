@@ -25,6 +25,7 @@ import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -238,6 +239,28 @@ public class MainMenuActionListeners implements ActionListener {
         }
     }
 
+    private List<String> fetchIndexAndColumnName(String str) {
+        List<String> subStringList = new ArrayList<>();
+        List<String> ignoreWord = new ArrayList<>();
+        ignoreWord.addAll(Arrays.asList("CREATE", "INDEX", "UNIQUE", "ON", "ASC", "DESC"));
+        String temp = "";
+        for( int i = 0; i < str.length(); i++ ){
+            char ch = str.charAt(i);
+            if( (ch >= 65 && ch<=90 ) || ( ch >= 97 && ch <= 122) || (ch >= 48 && ch <= 57) ||ch == 95 ) {
+                temp += ch;
+            } else {
+                if(temp.length() > 0){
+                    if(!ignoreWord.contains(temp)) {
+                        subStringList.add(temp);
+                    }
+                    temp = "";
+                }
+            }
+
+        }
+        return subStringList;
+    }
+
     private void compareDatabase(DbUpdaterSwingWorker swingWorker) throws Exception {
         MainMenu.progressBar.setIndeterminate(true);
         MainMenu.progressBar.setVisible(true);
@@ -291,7 +314,11 @@ public class MainMenuActionListeners implements ActionListener {
         }
 
         Log.appendLog("Reading database properties.\n");
-        Map<String, Map<String, DatabaseColumnProperties> > sourceDatabase = getSourceDatabaseProperties ();
+        DatabaseTableProperties databaseTableProperties = getSourceDatabaseProperties ();
+        Map<String, Map<String, DatabaseColumnProperties> > sourceDatabase = databaseTableProperties.getColumnProperties();
+        Map<String, Set<String> > databaseIndexInfo = databaseTableProperties.getTableIndexProperties();
+        Map<String, Boolean> databaseIndexUniqueness = databaseTableProperties.getIsTableIndexUnique();
+        Map<String, Set<String> > databaseIndexList = databaseTableProperties.getIndexListOfTable();
         List<String> tableMismatch = new ArrayList<>();
 
 
@@ -319,8 +346,31 @@ public class MainMenuActionListeners implements ActionListener {
                 NodeList compositeIdList = classNode.getElementsByTagName("composite-id");
                 NodeList manyToOneList = classNode.getElementsByTagName("many-to-one");
                 NodeList versionList = classNode.getElementsByTagName("version");
-                int columnCount = 1;
+                NodeList objNode = doc.getElementsByTagName("database-object");
 
+
+                List<String> hbmIndexList = new ArrayList<>();
+                Map<String, Set<String> > hbmIndexInfo = new HashMap<>();
+                Map<String, Boolean> hbmIndexUnique = new HashMap<>();
+//                System.out.println("Table name --> " + tableName);
+                for( int i = 0; i < objNode.getLength(); i++ ) {
+                    Element element = (Element) objNode.item(i);
+                    String str = element.getElementsByTagName("create").item(0).getTextContent();
+                    if( ( str.contains("CREATE") && str.contains("INDEX") ) ) {
+                        List<String> subStringList = fetchIndexAndColumnName(str);
+                        Set<String> indexColumn = new HashSet<>();
+                        for (int idx = 2; idx < subStringList.size(); idx++) {
+                            indexColumn.add(subStringList.get(idx));
+                        }
+                        String indexName = subStringList.get(0);
+                        hbmIndexInfo.put(tableName + ":" + indexName, indexColumn);
+                        Boolean isIndexUnique = str.contains("UNIQUE");
+                        hbmIndexUnique.put(tableName + ":" + indexName, isIndexUnique);
+                        hbmIndexList.add(indexName);
+                    }
+                }
+
+                int columnCount = 1;
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
                     DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
@@ -521,6 +571,30 @@ public class MainMenuActionListeners implements ActionListener {
                             misMatchList.add("\n\t" + foreignKey);
                         }
                     }
+                    List<String> misMatchIndexList = new ArrayList<>();
+                    Set<String> databaseIndexListTable = databaseIndexList.get(tableName);
+                    for( String indexName : hbmIndexList ){
+                        Set<String> databaseTableIndexColumn = databaseIndexInfo.get(tableName + ":" + indexName);
+                        Set<String> hbmTableIndexColumn = hbmIndexInfo.get(tableName + ":" + indexName);
+                        Boolean databaseTableIndexUniqueness = databaseIndexUniqueness.get(tableName + ":" + indexName);
+                        Boolean hbmTableIndexUniqueness = hbmIndexUnique.get(tableName + ":" + indexName);
+                        System.out.println("Table Name-->" + tableName + " Index Name-->" + indexName);
+                        System.out.println("db column -->"+databaseTableIndexColumn + " db unique -->" +databaseTableIndexUniqueness);
+                        System.out.println("hbm column -->"+hbmTableIndexColumn + " hbm unique -->" +hbmTableIndexUniqueness);
+                        if(databaseTableIndexColumn == null || !databaseTableIndexColumn.equals(hbmTableIndexColumn) || databaseTableIndexUniqueness != hbmTableIndexUniqueness ) {
+                            misMatchIndexList.add(indexName);
+                        }
+                        databaseIndexListTable.remove(indexName);
+                    }
+                    for(String indexName : databaseIndexListTable) {
+                        misMatchIndexList.add(indexName);
+                    }
+                    if(!misMatchIndexList.isEmpty()) {
+                        misMatchList.add("\n  Index mismatch!! Mismatch indices listed below: ");
+                        for( String indexName : misMatchIndexList ) {
+                            misMatchList.add("\n\t" + indexName);
+                        }
+                    }
                     if(!sourceColumnProperty.isEmpty()) {
                         for(String key : sourceColumnProperty.keySet()) {
                             if (!IgnoreColumnsToCompareWithHibernate.columnList.contains(key.trim().toUpperCase())) {
@@ -576,10 +650,13 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
 
-    private Map<String, Map<String, DatabaseColumnProperties>> getSourceDatabaseProperties () {
+    private DatabaseTableProperties getSourceDatabaseProperties () {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         Map<String, Map<String,DatabaseColumnProperties>> databaseProperties = new HashMap<>();
-
+        DatabaseTableProperties databaseTableProperties = new DatabaseTableProperties();
+        Map<String, Boolean> tableIndexUnique = new HashMap<>();
+        Map<String, Set<String>> tableIndexInfo = new HashMap<>();
+        Map<String, Set<String> > indexListOfTable = new HashMap<>();
         try {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             DatabaseMetaData metadata = connection.getMetaData();
@@ -602,8 +679,37 @@ public class MainMenuActionListeners implements ActionListener {
                 MainMenu.progressBar.setString("Reading table properties " + tableName);
                 ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
                 ResultSet columnForeignKeys = metadata.getImportedKeys(catalogName, schemaName, tableName);
+                ResultSet indexInfo = metadata.getIndexInfo(catalogName, schemaName, tableName, false, true);
                 Map<String, DatabaseColumnProperties>  tableProperties = new HashMap<>();
                 Set<String> foreignKeySet = new HashSet<>();
+                Set<String> indexList = new HashSet<>();
+                String indexNameTemp = null;
+                Set<String> columnListForIndex = new HashSet<>();
+                Boolean isIndexUnique = false;
+
+                while (indexInfo.next()) {
+                    String indexName = indexInfo.getString("INDEX_NAME");
+                    String columnName = indexInfo.getString("COLUMN_NAME");
+                    Boolean unique = indexInfo.getBoolean("NON_UNIQUE");
+                    System.out.println("table name -->" + tableName + " index name --> " + indexName + " column name -->" + columnName+ " Uniqueness -- >" + unique);
+                    if(indexName != null ) {
+                        if(!indexName.equals(indexNameTemp) && indexNameTemp != null) {
+                            System.out.println("index name now--> " + indexName + " index name tmp --> " + indexNameTemp + " column List --> " + columnListForIndex);
+                            tableIndexInfo.put(tableName + ":" + indexNameTemp, columnListForIndex);
+                            tableIndexUnique.put(tableName + ":" + indexNameTemp, isIndexUnique);
+                            columnListForIndex = new HashSet<>();;
+                        }
+                        indexNameTemp = indexName;
+                        columnListForIndex.add(columnName);
+                        isIndexUnique = (unique == false);
+                        indexList.add(indexName);
+                    }
+                }
+                if(indexNameTemp != null ) {
+                    tableIndexInfo.put(tableName + ":" + indexNameTemp, columnListForIndex);
+                    tableIndexUnique.put(tableName + ":" + indexNameTemp, isIndexUnique);
+                }
+                indexListOfTable.put(tableName, indexList);
 
                 while(columnForeignKeys.next()) {
                     String columnName_fk = columnForeignKeys.getString("FKCOLUMN_NAME").toUpperCase();
@@ -615,12 +721,14 @@ public class MainMenuActionListeners implements ActionListener {
                     String columnType = columnResultSet.getString("TYPE_NAME");
                     int columnSize = columnResultSet.getInt("COLUMN_SIZE");
                     int isNullable = columnResultSet.getInt("NULLABLE");
+                    String columnDefult = columnResultSet.getString("COLUMN_DEF");
                     DatabaseColumnProperties columnProperties = new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 );
                     boolean isForeignKey = false;
                     if (foreignKeySet.contains(columnName)) {
                         isForeignKey = true;
                     }
                     columnProperties.setForeignKey(isForeignKey);
+                    columnProperties.setColumnDefault(columnDefult);
                     tableProperties.put(tableName +":" +columnName, columnProperties);
                 }
                 databaseProperties.put(tableName, tableProperties);
@@ -631,7 +739,11 @@ public class MainMenuActionListeners implements ActionListener {
             Log.appendLog("Error occurred while fetching database properties.\n", e);
             databaseProperties = null;
         }
-        return databaseProperties;
+        databaseTableProperties.setColumnProperties(databaseProperties);
+        databaseTableProperties.setTableIndexProperties(tableIndexInfo);
+        databaseTableProperties.setIsTableIndexUnique(tableIndexUnique);
+        databaseTableProperties.setIndexListOfTable(indexListOfTable);
+        return databaseTableProperties;
     }
 
 
