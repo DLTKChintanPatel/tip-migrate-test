@@ -1,4 +1,4 @@
-// LINT_TAG F2E8C55774D8CC5F1622A9853D197DEC34ED7CFDE9B1BE21AADF0915E643FFFC
+// LINT_TAG E9F61A216DC7C8F0D13C050210B606310558EC36C8D079D979829611DD28C57A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3125,6 +3125,13 @@ class AppController extends ComponentController {
                                     "url":        "app.firstpassyield",
                                     "parentName": "app.firstpassyield",
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstPassYieldRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstPassYieldRpt1092.accessType : "N"
+                                },
+                                {
+                                    "isVisible":  this.userCanViewPage('IPfrmIpLotCertificationLetterRpt1092') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                    "name":       lang.LOT_CERTIFICATION_LETTER,
+                                    "url":        "app.iplotcertificationletter",
+                                    "parentName": "app.iplotcertificationletter",
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpLotCertificationLetterRpt1092 ? this.userData.menuAccessMap.IPfrmIpLotCertificationLetterRpt1092.accessType : "N"
                                 }
                             ]
                         } ]

@@ -1,4 +1,4 @@
-// LINT_TAG 7A943E089DC73C00C40196F350B68A24060547468F2B4FFF06E0E8F5AE35F36D
+// LINT_TAG 9C8FF5097B09009544D25B317F400944FB99F9049141DA889D8C9E8937A29AB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11136,6 +11136,113 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    checkWhoRespInternal(params) {
+        return this.doPut('checkWhoRespInternal', params);
+    }
+
+    getExcludedLocationCodeList(params) {
+        return this.doPut('tcm/getExcludedLocationCodeList', params);
+    }
+
+    getParentAndChildBuList(params) {
+        return this.doPut('getParentAndChildBuList', params);
+    }
+
+    getServerIpInfo(params = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut('getServerIp', params);
+    }
+
+    refreshAgentServers() {
+        return this.doPut('interface/refreshAgentServers');
+    }
+
+    removeAgentServers(params) {
+        return this.doPut('interface/removeAgentServers', params);
+    }
+
+    getRiAssteRecordedHistList(params) {
+        return this.doPut('ri/assetsrecordedHistList', params);
+    }
+
+    saveToolUsageList(params) {
+        return this.doPut("ri/saveToolUsageList", params);
+    }
+
+    getRiMultiCriteriaReqToolList(params) {
+        return this.doPut("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    deleteMultipleToolUsage(params) {
+        return this.doPut("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipSaveToolList(params) {
+        return this.doPut('IPInspection/saveToolList', params, true);
+    }
+
+    ipDeleteToolList(params) {
+        return this.doPut('IPInspection/deleteToolList', params, true);
+    }
+
+    gtSaveToolList(params) {
+        return this.doPut('GTInspection/saveToolList', params, true);
+    }
+
+    gtDeleteToolList(params) {
+        return this.doPut('GTInspection/deleteToolList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params) {
+        return this.doPut('gt/assetsRecordedHistList', params, true);
+    }
+
+    getIpAssteRecordedHistList(params) {
+        return this.doPut('ip/assetsRecordedHistList', params, true);
+    }
+    getAgentsAdministrationInfo(params) {
+        return this.doPut('interface/getAgentsAdministrationInfo', params);
+    }
+
+    saveAgentsAdministrationInfo(params) {
+        return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getDefaultContactsWithNames(params) {
+        return this.doPut('sm/getDefaultContactsWithNames', params);
+    }
+
+    getApprovalGroupSupplierAccessList(params) {
+        return this.doPut('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params) {
+        return this.doPut('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    addOrDeleteApprGrSuppRel(params) {
+        return this.doPut('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params) {
+        return this.doPut('sf/getOpAndWoSpecificStepsListForGroupCreation', params);
+    }
+
+    validateOperationCodeForGroupCreation(params) {
+        return this.doPut('sf/validateOperationCodeForGroupCreation', params);
+    }
+
+    getHostInventoryList(params) {
+        return this.doPut('tcm/getHostInventoryList', params);
+    }
+
+    getIpRecord(params) {
+        return this.doPut("ip/getIpRecord", params);
+    }
+
+    getIpLotCertificationLetterReport(params) {
+        return this.doPut("ip/getIpLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     getServerLogs(params) {
