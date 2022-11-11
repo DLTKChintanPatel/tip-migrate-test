@@ -1,4 +1,4 @@
-// LINT_TAG C0A619895057BD1AA2F559AD46F8E499B3C66E95FD4345B570E4F0A26F02A14F
+// LINT_TAG DC7906D0C5D305D5E23EA5D34DF46F2F38B8DB2FC1470C58057236D4D3ACDE5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1251,7 +1251,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                     criteriaDAO.saveOrUpdate(critRelRecord);
                     RiClauseToCritExt clauseToCritExt = new RiClauseToCritExt();
                     copyProperties(critRelRecord, clauseToCritExt);
-                    clauseToCritExt.setDateRevised(utilDAO.getCurrentUTCDate());
+                    Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
+                    clauseToCritExt.setDateRevised(now);
                     clauseToCritExt.setRevisedBy(userInfo.getLoginId());
                     criteriaDAO.saveOrUpdate(clauseToCritExt);
                 }
@@ -1326,7 +1327,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                     criteriaDAO.saveOrUpdate(critRelRecord);
                     RiCommToCritExt ext = new RiCommToCritExt();
                     copyProperties(critRelRecord, ext);
-                    ext.setDateRevised(utilDAO.getCurrentUTCDate());
+                    Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
+                    ext.setDateRevised(now);
                     ext.setRevisedBy(userInfo.getLoginId());
                     criteriaDAO.saveOrUpdate(ext);
                 }
@@ -1401,7 +1403,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                     criteriaDAO.saveOrUpdate(critRelRecord);
                     RiPgrpToCritExt ext = new RiPgrpToCritExt();
                     copyProperties(critRelRecord, ext);
-                    ext.setDateRevised(utilDAO.getCurrentUTCDate());
+                    Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
+                    ext.setDateRevised(now);
                     ext.setRevisedBy(userInfo.getLoginId());
                     criteriaDAO.saveOrUpdate(ext);
                 }
@@ -2626,7 +2629,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     private void updateAndSaveRiCommonCriteria(CreateOrUpdateRICommonDTO request, RiCommCrit commonCriteria) throws Exception {
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         commonCriteria.setAccountability(request.getAccountabilityType());
         commonCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
         commonCriteria.setAql(request.getAqlLevel());
@@ -2811,7 +2814,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     private void updateAndSaveRiSpecificCriteria(CreateOrUpdateRISpecificDTO request, RiCriteria specificCriteria) throws Exception {
         RiCriteria riCriteriaOriginal = specificCriteria.clone();
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         specificCriteria.setAccountability(request.getAccountabilityType());
         specificCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
         specificCriteria.setAql(request.getAqlLevel());
