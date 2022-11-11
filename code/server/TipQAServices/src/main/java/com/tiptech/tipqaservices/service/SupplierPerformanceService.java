@@ -253,8 +253,6 @@ public class SupplierPerformanceService {
     public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request, boolean isFromInterface, AgentInfoDTO agentInfo) throws Exception {
 
         SupplierPerformanceResponseDTO spResponse = new SupplierPerformanceResponseDTO();
-        /* Note: We can send the rating result for only one vendor to the UI */
-        SpRatingResult spSupplierRatingResult = new SpRatingResult();
         List<SupplierRIDelivery> riDeliveries;
         List<SupplierRIQuality> riQualities;
         List<SupplierPODelivery> poDeliveries = null;
@@ -293,6 +291,8 @@ public class SupplierPerformanceService {
             logger.debug("SpSupplierSearch "+suppliers.size());
             for (SpSupplierSearch spSupplierSearch : suppliers) {
                 try {
+                    /* Note: We can send the rating result for only one vendor to the UI */
+                    SpRatingResult spSupplierRatingResult = new SpRatingResult();
                     GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
                     if(isNull(gVendor)) {
                         continue;
@@ -539,15 +539,17 @@ public class SupplierPerformanceService {
                     SrVendorRateQm priorSrVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm(priorBaseVendorRate, spSupplierSearch);
 
                     /* Prior month's RI Quality Rating */
-                    if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE) && "T".equals(srSetup.getIncludeDpmoCalc())) {
+                    if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
 //                        spRatingResult.setRiQuality(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
 //                                priorBaseVendorRate, priorSrVendorRateQm));
                         spRatingResult.getRiQuality().setResult(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
                                 priorBaseVendorRate, priorSrVendorRateQm).getResult());
-                        spRatingResult.getRiQuality().setDpmo(priorSrVendorRateQm.getDpmo());
-                        spRatingResult.getRiQuality().setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
-                        spRatingResult.getRiQuality().setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
-                        spRatingResult.getRiQuality().setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
+                        if (!isNull(priorSrVendorRateQm) && "T".equals(srSetup.getIncludeDpmoCalc())) {
+                            spRatingResult.getRiQuality().setDpmo(priorSrVendorRateQm.getDpmo());
+                            spRatingResult.getRiQuality().setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
+                            spRatingResult.getRiQuality().setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
+                            spRatingResult.getRiQuality().setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
+                        }
                     }
 
                     /* Prior month's PO Delivery Rating */
