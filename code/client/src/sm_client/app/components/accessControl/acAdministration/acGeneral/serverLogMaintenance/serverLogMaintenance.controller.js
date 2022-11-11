@@ -1,4 +1,4 @@
-// LINT_TAG FBEFCAC29F92E30EB543B3097E8EE755FE562EB6E525F52F413CC21B4DAD3D5A
+// LINT_TAG A91FF5BFC3D92D8482BF44E38B909B7D9C8A4FC19296B5AB5CF6CB10F5A941EE
 'use strict';
 import $log from 'hlog';
 
@@ -236,17 +236,18 @@ class ServerLogMaintenanceController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
         let moduleLogLevelList = selectedRows.map(item => {
             return {
-                "module":   item.module,
+                "module":   item.moduleKey,
                 "logLevel": item.logLevel
             };
         });
 
         let params = {
-            "moduleLogLevelList": moduleLogLevelList
+            "moduleLogLevelList": moduleLogLevelList,
+            "businessUnit":       this.userData.businessUnit
         };
 
         this.serverLogMaintenanceService.getServerLogsForEmail(params).then((data)=>{
-            if (data.message) {
+            if (data.message && !(data.messageType == "INFO" && data.message.includes("Success"))) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
@@ -302,6 +303,10 @@ class ServerLogMaintenanceController extends ComponentController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+    }
+
+    cancelEmailSending() {
+
     }
 }
 
