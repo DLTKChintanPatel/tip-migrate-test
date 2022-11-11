@@ -89,8 +89,8 @@
                             <input type="text" class="form-control"
                             ng-model="vm.currentSelectedTemplate.emailTo"
                             ng-change="vm.valueChanged()" name="emailTo" maxlength="100" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
-                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">Please Enter Valid Email</span>
-                            <span style="color:Red" ng-show="notificationTemplate.email.$error.required">Email Required</span>
+                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">{{vm.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING}}</span>
+                            <span style="color:Red" ng-show="notificationTemplate.email.$error.required">{{vm.vari[0].EMAIL_REQUIRED}}</span>
                         </div>
                     </div>
                     <div class="row" style="margin-top: 30px">
@@ -101,8 +101,8 @@
                             <input type="text" class="form-control"
                             ng-model="vm.currentSelectedTemplate.emailCc"
                             ng-change="vm.valueChanged()" name="emailCc" maxlength="100" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
-                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">Please Enter Valid Email</span>
-                            <!-- <span style="color:Red" ng-show="notificationTemplate.email.$error.required">Email Required</span> -->
+                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">{{vm.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING}}</span>
+                            <!-- <span style="color:Red" ng-show="notificationTemplate.email.$error.required">{{vm.vari[0].EMAIL_REQUIRED}}</span> -->
                         </div>
                     </div>
                     <div class="row" style="margin-top: 30px">
@@ -113,8 +113,8 @@
                             <input type="text" class="form-control"
                             ng-model="vm.currentSelectedTemplate.emailFrom"
                             ng-change="vm.valueChanged()" name="emailFrom" maxlength="100" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
-                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">Please Enter Valid Email</span>
-                            <!-- <span style="color:Red" ng-show="notificationTemplate.email.$error.required">Email Required</span> -->
+                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">{{vm.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING}}</span>
+                            <!-- <span style="color:Red" ng-show="notificationTemplate.email.$error.required">{{vm.vari[0].EMAIL_REQUIRED}}</span> -->
                         </div>
                     </div>
                     <div class="row">
