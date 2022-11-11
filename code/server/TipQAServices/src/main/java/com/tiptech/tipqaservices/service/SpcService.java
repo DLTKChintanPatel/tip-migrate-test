@@ -1,4 +1,4 @@
-// LINT_TAG BE0E3BC2FE2171294068400BDC4FBEFA8E3929C2CCB1D2620BCE9572AE81E83
+// LINT_TAG CA38E0F8CD31943D3476E3AAF39F7403B3607283D9209A13F57A2D89A11099DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -82,7 +83,7 @@ import static java.util.Objects.isNull;
  */
 @Service(value = "SpcService")
 public class SpcService {
-    
+
     @Autowired
     private UserInfo userInfo;
 
@@ -112,7 +113,7 @@ public class SpcService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
@@ -946,7 +947,7 @@ public class SpcService {
             }
         }
     }
-    
+
     private void testWeco9SuccInZoneC(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
         if (subgroups.size() < 9) {
             return;
@@ -977,7 +978,7 @@ public class SpcService {
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void setTestWeco9SuccInZoneCFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
         if (forRange) {
@@ -1301,7 +1302,7 @@ public class SpcService {
         long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }
-    
+
     public SpcSfeCommCritUpdateResponseDTO updateSaveSfeSpcComCriteria(Session session, SpcSfeCommCritUpdateRequestDTO req) {
         SpcSfeCommCritUpdateResponseDTO response = new SpcSfeCommCritUpdateResponseDTO();
 
@@ -1419,7 +1420,7 @@ public class SpcService {
         return response;
     }
 
-    public Long createRiSpcComCriteria(SpcCommCrit criterion, boolean isNew) {
+    public Long createRiSpcComCriteria(SpcCommCrit criterion, boolean isNew, Date transactionDate) {
         criterion.setModLinkFrom("RI");
         criterion.setWhoModified(userInfo.getLoginId());
         if (isNullorEmpty(criterion.getMeasurementReq())) {
@@ -1449,7 +1450,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getCurrentUTCDate());
+        criterion.setCritDate(isNull(transactionDate) ? utilDAO.getCurrentUTCDate() : transactionDate);
         long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }

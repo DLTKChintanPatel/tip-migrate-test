@@ -1,4 +1,4 @@
-// LINT_TAG 53C8CF3D2A56BDCC447AB0A7DCFC02A9FDE82B6896E4D85A7849E23BE680231D
+// LINT_TAG C0A619895057BD1AA2F559AD46F8E499B3C66E95FD4345B570E4F0A26F02A14F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -317,7 +317,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
-    
+
     @Autowired
     private DMDocumentService dmDocumentService;
 
@@ -352,7 +352,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 //        RiSetup riSetup = receivingDAO.getRiSetup( request.getBusinessUnit() ).getRiSetup();
         RiCommCrit requestData = request.getCritRecord();
         RiCommCrit riCriteria = null;
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         long riCriteriaPk = 0;
         long critSn = 0;
         RiCommCritHist maxRevCritHist = null;
@@ -483,7 +483,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     } else {
                         spcCriteria.setCritRev(1);
                     }
-                    riCriteria.setSpcCritSn(spcService.createRiSpcComCriteria(spcCriteria, isNew));
+                    riCriteria.setSpcCritSn(spcService.createRiSpcComCriteria(spcCriteria, isNew, request.getTransactionDate()));
                 } else if (!isNull(riCriteria.getSpcCritSn()) && riCriteria.getSpcCritSn() == -1) {
                     riCriteria.setSpcCritSn(null);
                 }
@@ -592,7 +592,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
         List<String> businessUnitList =  businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         RiCriteria requestData = request.getCritRecord();
         RiCriteria riCriteria = null;
         RiCriteria riCriteriaHist = null;
@@ -723,7 +723,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if(request.isIsCreating()){
                 riCriteria.setCritRev(1L);
             } else if(request.isIsUpdating() && !isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")){
-                riCriteria.setDateApproved(dateUtils.getCurrentUTCDate());
+                riCriteria.setDateApproved(now);
                 riCriteria.setCritStatus("A");
                 riCriteria.setIsApprovedByModified("F");
             }
@@ -755,7 +755,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
 
-            riCriteria.setCritDate(dateUtils.getCurrentUTCDate());
+            riCriteria.setCritDate(now);
             if(fromGenericIntf || request.isFromQIF()) {
                 riCriteria.setWhoModified("system");
             } else {
@@ -855,7 +855,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(request.isIsCreating() && !"T".equals(riSetup.getReqCritApproval())) {
             riCriteria.setCritStatus("A");
             riCriteria.setApprovedBy(request.getCritRecord().getWhoModified());
-            riCriteria.setDateApproved(dateUtils.getCurrentUTCDate());
+            riCriteria.setDateApproved(isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate());
         }
     }
 
@@ -2005,7 +2005,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             }
                         }
                         if (criteria.getInstAttachmentGrp() != 0) {
-                            criteria.setInstructionAttList(fillAttachments(request, 
+                            criteria.setInstructionAttList(fillAttachments(request,
                                     BigDecimal.valueOf(criteria.getInstAttachmentGrp()), "RI"));
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();

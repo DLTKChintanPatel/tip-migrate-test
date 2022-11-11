@@ -1,4 +1,4 @@
-// LINT_TAG CDE60A94AE034D1BF54BB65E335A9EAEC34F961A3261D08C281943BDCDD32EB
+// LINT_TAG 630A83FE92C24C8CB502200CB8EE4C9CF8C70827ECCECDC864F593F2413DD36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2893,15 +2893,19 @@ public class ShopFloorService {
         }
         dto.setGSerialAssign(gsaList);
 
-        boolean result = autoAssignCustSerialNumbers(dto);
+        boolean result = autoAssignCustSerialNumbers(dto, req.getTransactionDate());
 
         response.setSuccess(result);
 
         return response;
     }
 
-    @Transactional
     public boolean autoAssignCustSerialNumbers(SerialAssignRequestDTO req) throws Exception {
+        return autoAssignCustSerialNumbers(req, null);
+    }
+
+    @Transactional
+    public boolean autoAssignCustSerialNumbers(SerialAssignRequestDTO req, Date transactionDate) throws Exception {
         List<GSerialAssignDTO> slist = req.getSerialAssignments();
         int ssize = slist.size();
 
@@ -2978,7 +2982,7 @@ public class ShopFloorService {
                         GSerialAssign snasn = gSerialAssignDAO.getGSerialAssignRecord(session, dto.getSerialNum(), dto.getPartNumber(), dto.getBusinessUnit());
                         snasn.setCustSerialNumber(newsn.get(i));
                         snasn.setRevision((snasn.getRevision() + 1));
-                        Date now = utilDAO.getCurrentUTCDate();
+                        Date now = isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate;
                         snasn.setDateModified(now);
                         snasn.setWhoModified(userInfo.getLoginId());
                         gSerialAssignDAO.updateGSerialAssign(session, snasn);
@@ -5985,7 +5989,7 @@ public class ShopFloorService {
 
     public BaseDTO outboundRecordCreationNonTcm(OutboundRecordCreationNonTcmReqDTO request) throws SQLException, Exception {
         BaseDTO response = new BaseDTO();
-        Date today = dateUtils.getCurrentUTCDate();
+        Date today = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         List<OutboundRecordCreationNonTcmDTO> transactionMaterialList = request.getTransactionMaterialList();
         if(transactionMaterialList != null && !transactionMaterialList.isEmpty()) {
             for(OutboundRecordCreationNonTcmDTO material : transactionMaterialList) {
