@@ -1,4 +1,4 @@
-// LINT_TAG B3D84BA9EB26D104EA68FA4CD82BDF9C258CE2F16FDA0A2CD221FE224CDEDE8F
+// LINT_TAG CF23E4F297BA68F67AE3547CD6C2B466A415ABDE748AAB508F5533D2AB56D574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -203,7 +203,7 @@ public class ServerLogService {
             serverLogPath = serverLogPath + "-" + index;
         }
         return serverLogPath + File.separator + getLogFileName(module, false) + "-" + fileNameDateString
-                + "-" + index;
+                + (!isNull(index) ? "-" + index :"");
     }
 
     private List<String> getFilenames(ServerLogRequestDTO request, Date logDate) throws Exception {
@@ -297,9 +297,10 @@ public class ServerLogService {
             ServerLogResponseDTO singleModuleResponse = new ServerLogResponseDTO();
             copyProperties(request, singleModuleReq);
             singleModuleReq.setModule(moduleLogLevelDTO.getModule());
+            singleModuleReq.setLogLevel(moduleLogLevelDTO.getLogLevel());
             singleModuleResponse = getServerLogsForSingleModule(singleModuleReq);
             String serverLogPath = getTemporaryServerLogPath(getParentDirForServerLog(), moduleLogLevelDTO.getModule(),
-                    moduleLogLevelDTO.getLoglevel(), fileNameDateString, null);
+                    moduleLogLevelDTO.getLogLevel(), fileNameDateString, null);
 
             FileUtils.createFile(serverLogPath, null, "log");
             String fileName = serverLogPath + ".log";
@@ -322,6 +323,14 @@ public class ServerLogService {
         req.setFilename(file.getName());
         req.setAttachment(Files.readAllBytes(Paths.get(filePath)));
         req.setModuleType("AC");
+        req.setAtSn(0);
+        req.setAtRev(0);
+        req.setCritAttachPk(0);
+        req.setStoreDoc("F");
+        req.setStoreFile("F");
+        req.setDocViewed("F");
+        req.setReuseAttachGrp(false);
+        req.setProprietary("F");
         req.setUpdateKind(UpdateKind.Insert);
 
         return attachmentsService.updateAttachment(req);

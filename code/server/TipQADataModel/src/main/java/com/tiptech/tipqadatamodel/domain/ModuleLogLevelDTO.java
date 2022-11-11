@@ -1,10 +1,10 @@
-// LINT_TAG AE30435427CE669C665821ACCDEB3303881D688138346684C9E54762C1E1F559
+// LINT_TAG DD313C6E89621A5132BF67981A3F5E64643B7763C8AFDDCB9848527F1C7913E1
 package com.tiptech.tipqadatamodel.domain;
 
 public class ModuleLogLevelDTO {
 
     private String module;
-    private String loglevel;
+    private String logLevel;
 
     public String getModule() {
         return module;
@@ -14,11 +14,11 @@ public class ModuleLogLevelDTO {
         this.module = module;
     }
 
-    public String getLoglevel() {
-        return loglevel;
+    public String getLogLevel() {
+        return logLevel;
     }
 
-    public void setLoglevel(String loglevel) {
-        this.loglevel = loglevel;
+    public void setLogLevel(String logLevel) {
+        this.logLevel = logLevel;
     }
 }

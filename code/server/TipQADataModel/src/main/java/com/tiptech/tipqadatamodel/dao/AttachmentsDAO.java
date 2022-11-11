@@ -1,4 +1,4 @@
-// LINT_TAG FAAF623C0BD371517E833F802ECC939A39B4B6A731B32308F0B4A4FC66FCA36A
+// LINT_TAG B0A0554DEAD48471B6C1BD9C534FEA26335B29F8F5A41AFE3FEFCC3D209B9E4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1455,6 +1455,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             responseDTO.setAtSn(newAtSn);
             responseDTO.setAtRev(newAtRev);
+            responseDTO.setBusinessUnit(aRequest.getBusinessUnit());
         } else {
             responseDTO.setMessage("Failure: Insert " + critTableName);
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
