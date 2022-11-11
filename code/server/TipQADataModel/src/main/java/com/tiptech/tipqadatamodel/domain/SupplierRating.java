@@ -99,6 +99,8 @@ public class SupplierRating {
     private String poActivity;
     private String ncActivity;
 
+    private String legacyActivity;
+
     /* Other rating types */
     private String partNumber;
     private String commodity;
@@ -194,6 +196,7 @@ public class SupplierRating {
                 break;
         }
 
+        this.legacyActivity = (String)queryResult[63];
     }
     
     
@@ -701,5 +704,11 @@ public class SupplierRating {
         this.commodity = commodity;
     }
 
-    
+    public String getLegacyActivity() {
+        return legacyActivity;
+    }
+
+    public void setLegacyActivity(String legacyActivity) {
+        this.legacyActivity = legacyActivity;
+    }
 }

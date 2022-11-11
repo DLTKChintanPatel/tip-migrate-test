@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -580,6 +581,16 @@ public class SupplierPerformanceBlendService {
                     || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
                     || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
     }
+
+    private boolean isBlendSupplierMonthActive(SupplierRating blendSupplierRate) {
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getRiActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getPoActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getNcActivity());
+        return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
+    }
     
     private void calculateBlend(SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, List<SupplierRating> supplierBlendRecords
@@ -630,10 +641,11 @@ public class SupplierPerformanceBlendService {
                 for (int i = 0; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
                     vendorBlend = supplierBlendRecords.get(i);
                     
-                    if ("C".equals(calcByActiveOrCalendar) || isSupplierActive(spSupplierRatingResult)) {
+                    if ("C".equals(calcByActiveOrCalendar) || isBlendSupplierMonthActive(vendorBlend) ||
+                            (!StringHelper.isNullorEmpty(vendorBlend.getLegacyActivity()) && "R".equals(vendorBlend.getLegacyActivity()))) {
                         ratingMonthsFound++;
+                        setBlendRate(blendRate, vendorBlend);
                     }
-                    setBlendRate(blendRate, vendorBlend);
                 }
             } 
         }
