@@ -1,4 +1,4 @@
-// LINT_TAG E41E06806FD597B15D898F427263B1F396177368426593262814635E82BDEAD1
+// LINT_TAG E41441A31E3485E066B209624AF6F4FFBE41835AF88206707CFC19AF5BB323CD
 /**
  * Base controller class
  */
@@ -1933,10 +1933,6 @@ class ComponentController {
                     "strike",
                     "underline",
                     "separator",
-                    "alignLeft",
-                    "alignCenter",
-                    "alignRight",
-                    "alignJustify",
                     "separator",
                     {
                         "name":           "header",
@@ -1953,8 +1949,6 @@ class ComponentController {
                     "image",
                     "separator",
                     "clear",
-                    "codeBlock",
-                    "blockquote"
                 ]
             }
         };
@@ -3427,10 +3421,6 @@ export function getDefaultHtmlEditorConfig() {
                 "strike",
                 "underline",
                 "separator",
-                "alignLeft",
-                "alignCenter",
-                "alignRight",
-                "alignJustify",
                 "separator",
                 {
                     "name":           "header",
@@ -3446,9 +3436,7 @@ export function getDefaultHtmlEditorConfig() {
                 "link",
                 "image",
                 "separator",
-                "clear",
-                "codeBlock",
-                "blockquote"
+                "clear"
             ]
         }
     };
