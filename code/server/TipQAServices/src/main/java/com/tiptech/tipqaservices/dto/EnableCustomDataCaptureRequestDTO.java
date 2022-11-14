@@ -1,4 +1,4 @@
-// LINT_TAG F9314989C2915A0D05BEFCE3607E229DDDF9A5D94C415F908E3769F226BB7538
+// LINT_TAG DF91A73CDB2ACDF33BEC9A279170593323371A392E93A7A46AFEF92FFF707D4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,14 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 
 
-public class EnableCustomDataCaptureRequestDTO {
-    
+public class EnableCustomDataCaptureRequestDTO extends BaseRequestDTO {
+
     private long moduleFk;
     private long moduleRev;
     private String moduleName;
@@ -108,7 +109,7 @@ public class EnableCustomDataCaptureRequestDTO {
                     +"\nmoduleName : "+getModuleName()
                     +"\nbusinessUnit : "+getBusinessUnit();
             throw new IllegalArgumentException(message);
-        } 
+        }
         result = true;
         return result;
     }
@@ -143,5 +144,5 @@ public class EnableCustomDataCaptureRequestDTO {
                 .append("\n EnableCustomDataCaptureRequestDTO ENDS");
         return objStrBuilder.toString();
     }
-    
+
 }
