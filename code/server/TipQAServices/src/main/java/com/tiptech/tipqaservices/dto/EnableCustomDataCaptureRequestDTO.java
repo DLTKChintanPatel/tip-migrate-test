@@ -1,4 +1,4 @@
-// LINT_TAG C9A4B69DEE71B29FF3D74CEA4BEB207883DA210D8A70F4E027158E681630211F
+// LINT_TAG DF91A73CDB2ACDF33BEC9A279170593323371A392E93A7A46AFEF92FFF707D4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,7 +110,7 @@ public class EnableCustomDataCaptureRequestDTO extends BaseRequestDTO {
                     +"\nmoduleName : "+getModuleName()
                     +"\nbusinessUnit : "+getBusinessUnit();
             throw new IllegalArgumentException(message);
-        } 
+        }
         result = true;
         return result;
     }
@@ -145,5 +145,5 @@ public class EnableCustomDataCaptureRequestDTO extends BaseRequestDTO {
                 .append("\n EnableCustomDataCaptureRequestDTO ENDS");
         return objStrBuilder.toString();
     }
-    
+
 }

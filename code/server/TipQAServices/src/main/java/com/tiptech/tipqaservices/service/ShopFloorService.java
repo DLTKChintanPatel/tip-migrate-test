@@ -1,4 +1,4 @@
-// LINT_TAG 630A83FE92C24C8CB502200CB8EE4C9CF8C70827ECCECDC864F593F2413DD36
+// LINT_TAG 284FF0419E9CF6D2864D8BF5E7608AAC5E6949ECF2AA3982B4F83883CAA5EFA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1112,7 +1112,7 @@ public class ShopFloorService {
             SpecificInstructionQueryResponseDTO singleResponse = new SpecificInstructionQueryResponseDTO();
             try {
                 singleResponse = processSingleApiInstruction(apiInstruction, req.getBusinessUnit(),
-                        businessUnits, snSetup, req.getTransType(), timeZoneId);
+                        businessUnits, snSetup, req.getTransType(), timeZoneId, req.getTransactionDate());
             } catch (Throwable e) {
                 logger.error(e.getMessage(), e);
                 singleResponse.setMessage(e.getMessage());
@@ -1144,11 +1144,8 @@ public class ShopFloorService {
     }
 
     private SpecificInstructionQueryResponseDTO processSingleApiInstruction(SpecificInstructionApiRequestDTO apiInstruction,
-                                             String businessUnit,
-                                             List<String> businessUnitList,
-                                                SnSetupDTO snSetup,
-                                             String transType,
-                                                                            String timezone) throws Throwable {
+                                             String businessUnit, List<String> businessUnitList, SnSetupDTO snSetup,
+                                             String transType, String timezone, Date transactionDate) throws Throwable {
         SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
         response.setSpecificInstructionList(new ArrayList<>());
         boolean isDelete = "I".equals(transType);
@@ -1160,6 +1157,7 @@ public class ShopFloorService {
             for(SnSpecInstructions instruction: existingInstructions) {
                 DeleteSpecificInstructionRequestDTO req = new DeleteSpecificInstructionRequestDTO();
                 req.setSpecInstructions(instruction);
+                req.setTransactionDate(transactionDate);
                 String message = deleteSpecificInstructionData(req).getMessage();
                 if (!isNullorEmpty(message)) {
                     response.setMessage(message);
@@ -1191,7 +1189,7 @@ public class ShopFloorService {
                 req.setIsSpecificInstructionDetailUpdated(true);
                 req.setIsSpecificInstructionCommentUpdated(true);
                 req.setSpecificInstructionCommentText(apiInstruction.getSpecificInstructionText());
-                SaveSpecificInstructionResponseDTO instructionResponseDTO = saveOrUpdateSpecificInstruction(req);
+                SaveSpecificInstructionResponseDTO instructionResponseDTO = saveOrUpdateSpecificInstruction(req, transactionDate);
                 if(!isNullorEmpty(instructionResponseDTO.getMessage())) {
                     response.setMessage(instructionResponseDTO.getMessage());
                     break;
@@ -1260,7 +1258,12 @@ public class ShopFloorService {
         return attachmentGrp;
     }
 
-    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws InvalidParameterException, IOException, SQLException, Exception {
+    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws Exception {
+        return saveOrUpdateSpecificInstruction(request, null);
+    }
+
+    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request,
+                                                                              Date transactionDate) throws Exception {
         SaveSpecificInstructionResponseDTO response = new SaveSpecificInstructionResponseDTO();
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
@@ -1454,8 +1457,8 @@ public class ShopFloorService {
             if (request.isIsSpecificInstructionCommentUpdated()) {
                 specificInstructionToSave.setSpecInstMtsn(memoService.saveMemoHtml("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L, false));
             }
-
-            specificInstructionToSave.setDateModified(dateUtils.getCurrentUTCDate());
+            Date now = isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate;
+            specificInstructionToSave.setDateModified(now);
             String currentLoginId = utilService.getCurrentLoginId();
             if(isNullorEmpty(currentLoginId)) {
                 currentLoginId = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
@@ -1490,7 +1493,7 @@ public class ShopFloorService {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(),
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
                 if (!isNull(operationStep)) {
-                    operationStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
+                    operationStep.setDateModifiedStep(now);
                     operationStep.setWhoModifiedStep(currentLoginId);
                     workOrderDAO.saveGWorkOrderOperationSteps(operationStep, false);
                 }
@@ -1500,7 +1503,7 @@ public class ShopFloorService {
                 GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits, null);
                 gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
                 gManufacturingPlan.setWhoModified(currentLoginId);
-                gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
+                gManufacturingPlan.setDateModified(now);
                 manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
             }
             SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(),
@@ -5398,18 +5401,25 @@ public class ShopFloorService {
        saveReq.setIsSpecificInstructionDetailUpdated(true);
        saveReq.setIsFromManufacturingPlan(false);
        saveReq.setIsSpecificInstructionCommentUpdated(false);
-       SaveSpecificInstructionResponseDTO saveResponse = saveOrUpdateSpecificInstruction(saveReq);
+       SaveSpecificInstructionResponseDTO saveResponse = saveOrUpdateSpecificInstruction(saveReq, req.getTransactionDate());
        SnSpecInstructions specInstruction = saveResponse.getSnSpecificInstruction();
-       updateDataSegmentsOnModuleRecordUpdate(specInstruction.getSnSpecInstructionsPk(), specInstruction.getSpecInstRev(), "SNS", "specificInstructions", previousSpecInstPk, previousSpecInstRev);
+       updateDataSegmentsOnModuleRecordUpdate(specInstruction.getSnSpecInstructionsPk(), specInstruction.getSpecInstRev(),
+               "SNS", "specificInstructions", previousSpecInstPk, previousSpecInstRev, req.getTransactionDate());
        return response;
    }
 
-   public CustomElementActivationResponseDTO updateDataSegmentsOnModuleRecordUpdate(long moduleFk, long moduleRev, String moduleName, String screenName, long previousModuleFk, long previousModuleRev) throws Throwable {
-       CustomElementActivationResponseDTO response = customDataCaptureService.updateRecordsToElementsRelation(prepareRecordsToElementRelUpdateReq(moduleFk, moduleRev, moduleName, screenName, previousModuleFk, previousModuleRev));
+   public CustomElementActivationResponseDTO updateDataSegmentsOnModuleRecordUpdate(long moduleFk, long moduleRev,
+                                                                                    String moduleName, String screenName,
+                                                                                    long previousModuleFk,
+                                                                                    long previousModuleRev, Date transactionDate) throws Throwable {
+       CustomElementActivationResponseDTO response = customDataCaptureService.updateRecordsToElementsRelation(prepareRecordsToElementRelUpdateReq(moduleFk, moduleRev, moduleName, screenName, previousModuleFk, previousModuleRev, transactionDate));
        return response;
    }
 
-   public EnableCustomDataCaptureRequestDTO prepareRecordsToElementRelUpdateReq(long moduleFk, long moduleRev, String moduleName, String screenName, long previousModuleFk, long previousModuleRev) throws Exception {
+   public EnableCustomDataCaptureRequestDTO prepareRecordsToElementRelUpdateReq(long moduleFk, long moduleRev,
+                                                                                String moduleName, String screenName,
+                                                                                long previousModuleFk, long previousModuleRev,
+                                                                                Date transactionDate) throws Exception {
        CustomElementGetResponseDTO customElementResponse = getCustomElementsAssociatedToModuleRecord(previousModuleFk, previousModuleRev, moduleName, screenName);
        List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
        if(customElementResponse != null && customElementResponse.getElements().size() > 0) {
@@ -5424,6 +5434,7 @@ public class ShopFloorService {
        updateCustomDataReq.setLoginId(userInfo.getLoginId());
        updateCustomDataReq.setElementSpecData(elementSpecData);
        updateCustomDataReq.setBusinessUnit(userInfo.getBusinessUnit());
+       updateCustomDataReq.setTransactionDate(transactionDate);
        return updateCustomDataReq;
    }
 
