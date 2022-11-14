@@ -1,4 +1,4 @@
-// LINT_TAG C900A18848D25A8EE57A6F6D0F4237D1E249E1D26E8D001CD669004A3F2F9B22
+// LINT_TAG D372F032B3995B6B29BEA291D4515C2AA7EF933E33857BC810D900140086250A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,7 +77,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
@@ -85,6 +85,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }
+        } else {
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
         }
     }
 
@@ -320,7 +323,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.whoModified = null;
         this.customRecordRev = null;
         this.applyUserAccess();
-        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
+        this.domain.deleteDisable = this.domain.currentSelectedOperationRecord.planNumber ? true : !this.domain.isRecordEditableBasedOnOpMethod();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
@@ -1060,7 +1063,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     setScreenViewOnly () {
         this.screenIsViewOnly = true;
-        this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         super.setScreenViewOnly( [ this.customDataCaptureView ] );
     }
