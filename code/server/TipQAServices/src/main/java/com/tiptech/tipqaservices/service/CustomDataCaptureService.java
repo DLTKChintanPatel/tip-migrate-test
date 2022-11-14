@@ -1,4 +1,4 @@
-// LINT_TAG B94924C667978DE6EDC79E4EE1FC4101D9C664C8F8E87DDFA8F2240341F2FB5E
+// LINT_TAG 45FA5957D323466FA4A47FD199250C18E5BA4F07F48239E43600F502D89B1B4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -647,7 +647,7 @@ public class CustomDataCaptureService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
-            Date currentDate = utilDAO.getCurrentUTCDate();
+            Date currentDate = isNull(request.getTransactionDate()) ? utilDAO.getCurrentUTCDate() : request.getTransactionDate();
 
             GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
             LOGGER.debug("The last custom record is : "+ customRecord);
@@ -2115,8 +2115,11 @@ public class CustomDataCaptureService {
             }
         }
     }
-
     public boolean saveNcCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ncSn, String ncLetter, long ncLine, String screenName, String businessUnit) throws Exception {
+        return saveNcCustomElementData( elementDataList,  whoModified,  ncSn,  ncLetter,  ncLine,  screenName,  businessUnit, null);
+    }
+
+    public boolean saveNcCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ncSn, String ncLetter, long ncLine, String screenName, String businessUnit, Date transactionDate) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
             NcCustomData ncCustomDataOld = customElementDao.getAlreadyNcSavedDataForElement(elementData.getElementId(), ncSn, ncLetter, ncLine, screenName, businessUnit);
@@ -2167,7 +2170,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             ncCustomData.setWhoModified(whoModified);
-            ncCustomData.setDateModified(dateUtils.getCurrentUTCDate());
+            ncCustomData.setDateModified(isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate);
             success = customElementDao.saveOrUpdateCustomData(ncCustomData);
         }
         return success;

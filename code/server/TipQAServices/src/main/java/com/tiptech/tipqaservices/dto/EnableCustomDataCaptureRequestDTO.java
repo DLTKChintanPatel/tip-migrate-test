@@ -1,4 +1,4 @@
-// LINT_TAG F9314989C2915A0D05BEFCE3607E229DDDF9A5D94C415F908E3769F226BB7538
+// LINT_TAG C9A4B69DEE71B29FF3D74CEA4BEB207883DA210D8A70F4E027158E681630211F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,14 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import java.util.List;
 
 
-public class EnableCustomDataCaptureRequestDTO {
+public class EnableCustomDataCaptureRequestDTO extends BaseRequestDTO {
     
     private long moduleFk;
     private long moduleRev;

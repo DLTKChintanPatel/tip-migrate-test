@@ -1,4 +1,4 @@
-// LINT_TAG CA38E0F8CD31943D3476E3AAF39F7403B3607283D9209A13F57A2D89A11099DD
+// LINT_TAG B63E135AB7D143B57CD77301A025C929B6A71B1484A4AEE64FCF4F940C873035
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1226,8 +1226,10 @@ public class SpcService {
     public static BigDecimal bigSqrt(BigDecimal c) {
         return sqrtNewtonRaphson(c, BigDecimal.ONE, BigDecimal.ONE.divide(SQRT_PRE, mathContext));
     }
-
     public Long createIpSpcCriteria(SpcCriteria criterion, boolean isNew) {
+        return createIpSpcCriteria(criterion, isNew, null);
+    }
+    public Long createIpSpcCriteria(SpcCriteria criterion, boolean isNew,  Date transactionDate) {
         criterion.setModLinkFrom("IP");
         criterion.setWhoModified(userInfo.getLoginId());
         if (isNullorEmpty(criterion.getPartNumber())) {
@@ -1263,7 +1265,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getCurrentUTCDate());
+        criterion.setCritDate(isNull(transactionDate) ? utilDAO.getCurrentUTCDate() : transactionDate);
         long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
