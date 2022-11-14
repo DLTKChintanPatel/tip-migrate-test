@@ -9,11 +9,13 @@ public class DatabaseColumnProperties {
     boolean foreignKey;
     String columnDefault;
 
-    public DatabaseColumnProperties(String columnName, int columnSize, String colmunType, Boolean isNullable) {
+    public DatabaseColumnProperties(String columnName, int columnSize, String colmunType, Boolean isNullable, Boolean foreignKey, String columnDefault) {
         this.columnName = (columnName == null) ? null : columnName.toUpperCase().trim();
         this.columnSize = columnSize;
         this.colmunType = (colmunType == null) ? null : colmunType.trim();
         this.isNullable = isNullable;
+        this.foreignKey = foreignKey;
+        this.columnDefault = (columnDefault == null) ? null : columnDefault.trim();
     }
 
     public String getColumnName() {
