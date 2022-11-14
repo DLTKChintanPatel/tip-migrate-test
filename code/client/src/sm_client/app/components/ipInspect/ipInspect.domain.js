@@ -1,4 +1,4 @@
-// LINT_TAG 5E70DB66029088E75931FE996D1A0067F5619A1BD0EF414F721219D7924823CA
+// LINT_TAG 6CE4C2AB25BCFDE43C02848A923B65E987F501CC7A803C42B4F6891FA3AB7557
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,7 @@ class IpInspectDomain {
         this.ipType = null;
         this.inspectDetails = { "ipRec": {} };
         this.origDetails = {};
-        this.ipSelectRow = { };
+        this.ipSelectRow = {};
         this.ipInspectListGridData = [];
         this.flagChange = false;
         this.lockedSn = 0;
@@ -56,7 +56,7 @@ class IpInspectDomain {
         this.isStateFromCaUIConfig = false;
         this.inspectDetails = { "ipRec": {} };
         this.origDetails = {};
-        this.ipSelecRow = {};
+        this.ipSelectRow = {};
         this.clearMemoText();
         this.clearQueryCheckBoxData();
         this.processCodeByOperationStep = null;
