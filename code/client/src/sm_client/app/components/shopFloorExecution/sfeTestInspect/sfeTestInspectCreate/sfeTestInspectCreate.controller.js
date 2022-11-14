@@ -1399,17 +1399,23 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            runClockOff( this.userData.loginId, this.domain, this).then( result => {
-                if ( result.clockedOff ) {
-                    this.getFinalClockState();
+        this.getUserPreference().then(() => { 
+            if (this.ClockOffCompletingSFEOP) {
+                if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                    runClockOff( this.userData.loginId, this.domain, this).then( result => {
+                        if ( result.clockedOff ) {
+                            this.getFinalClockState();
+                        } else {
+                            this.navBack();
+                        }
+                    });
                 } else {
                     this.navBack();
                 }
-            });
-        } else {
-            this.navBack();
-        }
+            } else {
+                this.navBack();
+            }
+        });   
     }
 
     getFinalClockState() {
