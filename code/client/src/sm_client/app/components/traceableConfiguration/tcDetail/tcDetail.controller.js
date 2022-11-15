@@ -1,4 +1,4 @@
-// LINT_TAG 430CD77DC6513011A8D440777900E92A6C8F4986D1A4E70B967888E2A191D3B1
+// LINT_TAG 84D0912D9B1E7A2D0369028C3E74685AF292F4236AD9E57CA307462424507933
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1140,10 +1140,10 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.onCellClick = (e) => {
             if (self.haveChangesBeenMade == false && !e.component.hasEditData()) {
                 if (e.rowType != "header") {
-                    self.newRec = self.tcLowerLevelList.indexOf(e.data);
+                    self.newRec = self.lowerGridResults.indexOf(e.data);
                     if (e.column && e.column.type != "selection" && self.newRec >= 0) {
-                        e.component.selectRowsByIndexes(self.newRec, false);
-                        self.currentLowerRecord = self.tcLowerLevelList[self.newRec];
+                        e.component.selectRows([ e.key ], false);
+                        self.currentLowerRecord = e.data;
                     }
                     self.customEditField = e.data;
                     self.oldDataForCancel = angular.copy(e.data);
