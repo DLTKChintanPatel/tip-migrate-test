@@ -1,4 +1,4 @@
-// LINT_TAG 18D674E3833BDBA18FF3E702790126A8D398358744452899AA38C9FA62ED6F2F
+// LINT_TAG 3103B6C557A84A5BAADFAAB468754D531F3F5094D1B0C72EF4F6895426FEDC2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -466,6 +466,7 @@ public class WorkOrderService {
             int operationCnt = 0;
             int holdCnt = 0;
             int holdCloseCnt = 0;
+            int reworkCnt = 0;
             int reworkCloseCnt = 0;
             int closeCnt = 0;
 
