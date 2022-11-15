@@ -1,4 +1,4 @@
-// LINT_TAG 3103B6C557A84A5BAADFAAB468754D531F3F5094D1B0C72EF4F6895426FEDC2D
+// LINT_TAG E97A67E987357F061CA3F8878DC03F6D6A4F1342117C10A336B864AE0881256C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -466,7 +466,6 @@ public class WorkOrderService {
             int operationCnt = 0;
             int holdCnt = 0;
             int holdCloseCnt = 0;
-            int reworkCnt = 0;
             int reworkCloseCnt = 0;
             int closeCnt = 0;
 
@@ -1030,6 +1029,9 @@ public class WorkOrderService {
                         if(op.getQtyMfg() == null) {
                             op.setQtyMfg(BigDecimal.ZERO);
                         }
+                        if(!isNull(op.getOperationHours()) && op.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                            op.setTotalRunHours(workOrderNew.getOrderQty().multiply(op.getOperationHours()));
+                        }
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
@@ -1200,6 +1202,9 @@ public class WorkOrderService {
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
+                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
@@ -1224,6 +1229,9 @@ public class WorkOrderService {
                 }
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
