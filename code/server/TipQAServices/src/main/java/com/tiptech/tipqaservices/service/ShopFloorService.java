@@ -1,4 +1,4 @@
-// LINT_TAG 284FF0419E9CF6D2864D8BF5E7608AAC5E6949ECF2AA3982B4F83883CAA5EFA8
+// LINT_TAG 4D1E598E94CFAC532B6E291FE1818CFCA0E5D51F3E0358DAE119E25DF73F6E91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6392,84 +6392,7 @@ public class ShopFloorService {
             List<SfeBatchRecordsDTO> batchRecordDtos = new ArrayList();
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
             List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(session, req.getSnsn(), businessUnitList);
-            if (batchRecords == null || batchRecords.size() == 0) {
-                GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(session, req.getSnsn(), req.getBusinessUnit());
-                if (opSteps != null) {
-                    GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, opSteps.getWorkOrder(), opSteps.getBusinessUnit());
-
-                    // Check for custom elements
-                    CustomElementGetResponseDTO customElementDetails = new CustomElementGetResponseDTO();
-                    if (req.getModuleFk() != null && req.getModuleRev() != null) {
-                        CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(req.getModuleFk(), req.getModuleRev(), req.getModuleName(), null, 0L, req.getBusinessUnit());
-                        customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
-                    }
-
-                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
-                        //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
-                        List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
-                        if(req.getTimeLapseElemInfo() != null) {
-                            OpTimeLapseBatchRel toBeAddedOpTimeLapseBatchRel = getOpTimeLapseBatchRelInfoForTimeLapseBatchCreation(req.getTimeLapseElemInfo(), workOrder.getWorkOrder(), req.isWorkOrderSerializable(), req.getBusinessUnit());
-                            if(toBeAddedOpTimeLapseBatchRel != null) {
-                                opTimeLapseBatchRelList.add(toBeAddedOpTimeLapseBatchRel);
-                            }
-                        }
-                        SfeBatchRecords newBatchRecord = new SfeBatchRecords();
-                        newBatchRecord.setBatchNumber("001");
-                        newBatchRecord.setStatus("O");
-                        newBatchRecord.setBusinessUnit(req.getBusinessUnit()); //TODO: opstep bu
-                        newBatchRecord.setQuantity(new Long(1));
-                        newBatchRecord.setSnsn(req.getSnsn());
-                        newBatchRecord.setWhoModified(userInfo.getLoginId());
-                        newBatchRecord.setDateModified(dateUtils.getCurrentUTCDate());
-                        newBatchRecord.setRevision(1);
-                        SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
-                        List<SfeBatchToSerialNums> serialNums = new ArrayList();
-                        if (req.isWorkOrderSerializable()) {
-                            List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-                            if (gSerialAssignList != null && gSerialAssignList.size() > 0) {
-                                SfeBatchToSerialNums batchSerialNumRel = new SfeBatchToSerialNums();
-                                batchSerialNumRel.setSfeBatchRecordsPk(newBatchRecord.getSfeBatchRecordsPk());
-                                batchSerialNumRel.setgSerialAssignPk(gSerialAssignList.get(0).getGSerialAssignPk());
-                                batchSerialNumRel.setWhoModified(userInfo.getLoginId());
-                                batchSerialNumRel.setDateModified(dateUtils.getCurrentUTCDate());
-                                batchSerialNumRel.setrStatus("A");
-                                serialNums.add(batchSerialNumRel);
-                                dto.setSerialNumbersAssociatedToBatch(serialNums);
-                            }
-                        }
-                        if (req.getGroupNumber() != null) {
-                            SfeWorkOrderGroups groupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(session, req.getSnsn(), req.getGroupNumber(), req.getBusinessUnit(), req.getSerialNumForGroup());
-                            if (groupRecord != null) {
-                                groupRecord.setBatchNumber(newBatchRecord.getBatchNumber());
-                                groupRecord.setRevision(groupRecord.getRevision() + 1);
-                                groupRecord.setDateModified(dateUtils.getCurrentUTCDate());
-                                groupRecord.setWhoModified(userInfo.getLoginId());
-                                groupRecord.setGroupQuantity(newBatchRecord.getQuantity());
-                                SfeBatchRecordsDTO batchRecordDto = new SfeBatchRecordsDTO();
-                                List<SfeBatchRecordsDTO> batchRecordsDTOS = new ArrayList<>();
-                                batchRecordDto.setBatchReocord(newBatchRecord);
-                                batchRecordDto.setSerialNumbersAssociatedToBatch(serialNums);
-                                batchRecordDto.setIsNewBatch(true);
-                                List<SfeWorkOrderGroups> groupList = new ArrayList<>();
-                                groupList.add(groupRecord);
-                                batchRecordsDTOS.add(batchRecordDto);
-                                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(session, groupList, false, batchRecordsDTOS
-                                        , opTimeLapseBatchRelList != null && opTimeLapseBatchRelList.size() > 0 ? opTimeLapseBatchRelList : null);
-                                dto.setBatchReocord(newBatchRecord);
-                                dto.setIsNewBatch(true);
-                                batchRecordDtos.add(dto);
-                                response.setUpdatedGroup(groupRecord);
-                            }
-                        } else {
-                            shopFloorDAO.updateOrSaveSfeBatchRecords(session, newBatchRecord, true, serialNums
-                                    , opTimeLapseBatchRelList != null && opTimeLapseBatchRelList.size() > 0 ? opTimeLapseBatchRelList.get(0) : null);
-                            dto.setBatchReocord(newBatchRecord);
-                            dto.setIsNewBatch(true);
-                            batchRecordDtos.add(dto);
-                        }
-                    }
-                }
-            } else {
+            if (batchRecords != null && batchRecords.size() > 0) {
                 for (SfeBatchRecords batchRecord : batchRecords) {
                     SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
                     if (req.isWorkOrderSerializable()) {
