@@ -1,4 +1,4 @@
-// LINT_TAG 6FCEC7188D480CA27A98902E73A5DE0ECBEDCCB8BF84547752084D5CD00F040
+// LINT_TAG F3EF0B3FBD774C64BB690896D7423B68D94EFCEB84BC3008EDAE6FD9637A3452
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2915,6 +2915,7 @@ public class InterfaceToTipQaDataService {
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
             List<String> workOrderUpdateList = new ArrayList<>();
+            List<String> qtyUpdatedWoList = new ArrayList<>();
             if(stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
@@ -2930,6 +2931,9 @@ public class InterfaceToTipQaDataService {
                 boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+                if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
+                    qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
+                }
                 if (!newRecord) {
                     workOrderUpdateList.add(workOrder.getWorkOrder());
                 }
@@ -3029,6 +3033,9 @@ public class InterfaceToTipQaDataService {
             }
             response = true;
 
+            if(!qtyUpdatedWoList.isEmpty()) {
+                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(qtyUpdatedWoList, businessUnit);
+            }
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
@@ -3365,6 +3372,9 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                if(!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrder.getOrderQty()));
+                }
 
                 if (isMfgPlanWOUpdating) {
                     updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
