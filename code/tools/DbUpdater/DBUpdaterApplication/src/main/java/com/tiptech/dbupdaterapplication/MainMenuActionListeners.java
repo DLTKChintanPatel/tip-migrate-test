@@ -743,8 +743,10 @@ public class MainMenuActionListeners implements ActionListener {
                     String columnDefault = columnResultSet.getString("COLUMN_DEF");
                     String defaultValueTemp = "";
                     if(columnDefault != null) {
-                        for( int i = 1; i < columnDefault.length()-1; i++ ) { // Why from 1- (columnDefault.length()-1) ? We are getting column default value surrounded by parentheses.
-                                defaultValueTemp += columnDefault.charAt(i); //So we are removing parentheses.
+                        for( int i = 0; i < columnDefault.length(); i++ ) { // We are getting column default value surrounded by parentheses.
+                            if(columnDefault.charAt(i) != '(' && columnDefault.charAt(i) != ')'){ //So we are removing parentheses.
+                                defaultValueTemp += columnDefault.charAt(i);
+                            }
                         }
                         System.out.println("Table -->" + tableName + " column name --> " + columnName + " default --> " + defaultValueTemp);
                     }
