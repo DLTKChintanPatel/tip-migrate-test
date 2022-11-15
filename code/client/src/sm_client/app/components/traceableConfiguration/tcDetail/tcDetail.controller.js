@@ -1,4 +1,4 @@
-// LINT_TAG 430CD77DC6513011A8D440777900E92A6C8F4986D1A4E70B967888E2A191D3B1
+// LINT_TAG B20DC5F98D11CECAD8D575F7919747BB4A0FB8623BCD8EE830608D6B2FA7AF63
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1142,7 +1142,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (e.rowType != "header") {
                     self.newRec = self.tcLowerLevelList.indexOf(e.data);
                     if (e.column && e.column.type != "selection" && self.newRec >= 0) {
-                        e.component.selectRowsByIndexes(self.newRec, false);
+                        e.component.selectRows([ e.key ], false);
                         self.currentLowerRecord = self.tcLowerLevelList[self.newRec];
                     }
                     self.customEditField = e.data;
