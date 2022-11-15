@@ -1,4 +1,4 @@
-// LINT_TAG 508CCD51DA04C2AB4DF10AE5E47158E365A6997FC76FE655512B9B8B48AEC20B
+// LINT_TAG 9A1FDA5A5EB3F1413AFD29AEE87A75E3E0E45903B645C6799E4990BE0B3EA7
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1746,6 +1746,7 @@ class IpInspectResultController extends IpInspectController {
                                 this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                             } else {
                                 this.$scope.$emit('REFRESH_CURRENT_DATA');
+                                this.domain.clear();
                             }
                         } 
                     });

@@ -1,4 +1,4 @@
-// LINT_TAG A5BC16276A9674871200A21884767FFFBEB0596A41D339C56F75783DBD13A548
+// LINT_TAG A627222B995B4A0EB405A3E5B0E16817A5092FCBD0001D0FB4412AAD960D81E3
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -255,7 +255,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
             this.populateInstPkToCustomElement(this.customDataCaptureInstView, this.instructionData.instructionData[this.currentIndex]);
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
-            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk);
+            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk : null);
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
 
             // Set ModuleFk and ModuleRev

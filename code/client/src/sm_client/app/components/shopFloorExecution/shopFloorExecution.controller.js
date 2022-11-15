@@ -1,4 +1,4 @@
-// LINT_TAG 55F36F3D843A523B943882AF68E544F9BBB57AB39FF8876485362544C68D4ED1
+// LINT_TAG 88DBC03EBF2A89EE4AC07DE3E03EBB9BFB8D671F23B0977637CFEC64595C482E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17878,6 +17878,9 @@ class ShopFloorExecutionController extends ComponentController {
                                         groupNames.push(record.groupName);
                                         groupsToShow.push(record);
                                     } else {
+                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap[record.groupNo])) {
+                                            this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        }
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                     }
                                 });
@@ -21571,7 +21574,7 @@ class ShopFloorExecutionController extends ComponentController {
     groupBatchCreateDisable() {
         let groupManagementInfo = this.domain.selectedGroupManagementWoTabListingRow;
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return sfeViewOnly || this.domain.isBatchRecordEdited || groupManagementInfo.workOrderQty === this.domain.totalBatchQty
+        return sfeViewOnly || this.domain.isBatchRecordEdited || lodash.get(groupManagementInfo, "workOrderQty", null) === this.domain.totalBatchQty
         || (this.domain.selectedGroupManagementWoTabListingRow && this.domain.selectedGroupManagementWoTabListingRow.batchNumber)
         || (!this.objectIsEmpty(groupManagementInfo) && this.isNullOrEmpty(groupManagementInfo.startLoginId));
     }
