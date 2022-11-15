@@ -1,11 +1,12 @@
-// LINT_TAG 614E861A6BF57BB921C52E35D32AA3206411A6946EE3F0960C5A61AF125EB77C
+// LINT_TAG 1D166DFFF1D3A0673D389378AC3E41833C39A6B119E15A4643BEF2B5726A2FB6
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 import java.math.BigDecimal;
 import java.util.List;
 
-public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseDTO {
+public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseRequestDTO {
 
     private String businessUnit;
     private String loginId;
