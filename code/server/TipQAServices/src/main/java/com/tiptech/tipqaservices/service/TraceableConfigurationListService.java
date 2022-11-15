@@ -1,4 +1,4 @@
-// LINT_TAG 6CBA31E68C2719C49A640F9397656302C4482DC1BE6E52E67B8BEA5323BA750
+// LINT_TAG C426362CEC3D99F739EA69EC577DF1B9202B20C0E9D0190AC476972106E2594
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1269,7 +1269,7 @@ public class TraceableConfigurationListService {
 
         newSnUpperLevel.setUlRev(UlRev);
         newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(requestDTO.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : requestDTO.getTransactionDate();
         newSnUpperLevel.setDateConfirmed(now);
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
         newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.
@@ -1357,7 +1357,7 @@ public class TraceableConfigurationListService {
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
                     newSnLowerLevel.setLlsn(llsn);
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());
-                    newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                    newSnLowerLevel.setDateModified(now);
 //                    if(newSnLowerLevel.getComponentId() == 0 || !requestDTO.isFromTransactMaterial()) {
                     if(newSnLowerLevel.getComponentId() == 0) {
                         long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
@@ -1397,7 +1397,7 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                     }
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
-                    newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                    newSnLowerLevel.setDateModified(now);
                     SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();
                     if(newSnLowerLevel.getSnLowerLevelExt() != null) {
                         BeanUtils.copyProperties(lowerLevelExt, newSnLowerLevel.getSnLowerLevelExt());
@@ -1450,7 +1450,7 @@ public class TraceableConfigurationListService {
                         customData.setLlsn(newSnLowerLevel.getLlsn());
                         customData.setUlsn(newSnLowerLevel.getLlUlsn());
                         customData.setWhoModified(requestDTO.getLoginId());
-                        customData.setDateModified(dateUtils.getCurrentUTCDate());
+                        customData.setDateModified(now);
                         customData.setBusinessUnit(requestDTO.getBusinessUnit());
                         customElementDAO.saveOrUpdate(customData);
                     }
@@ -4982,7 +4982,7 @@ public class TraceableConfigurationListService {
 
     public BaseDTO transactOrReturnMaterial(TransactOrReturnMaterialRequestDTO requestDTO) throws Throwable {
         BaseDTO response = new BaseDTO();
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(requestDTO.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : requestDTO.getTransactionDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         UpdateLotTransactionRecordRequestDTO updateLotReq = new UpdateLotTransactionRecordRequestDTO();
 
@@ -5142,6 +5142,7 @@ public class TraceableConfigurationListService {
                     lowerConfigurationDTOList.add(lowerConfigurationDTO);
                 }
                 tcSaveRequestDTO.setLowerConfigurationList(lowerConfigurationDTOList);
+                tcSaveRequestDTO.setTransactionDate(now);
 
                 TraceableConfigurationUpdateLowerLevelResponseDTO rcSaveResponse = traceableConfigurationListService.updateLowerLevel(tcSaveRequestDTO);
                 if(!isNullorEmpty(rcSaveResponse.getMessage())) {
@@ -5188,6 +5189,7 @@ public class TraceableConfigurationListService {
                     outboundCreateReq.setTransactionQuantity(requestDTO.getLowerLevelIssuedQuantity());
                     outboundCreateReq.setTransactionType(allocationStatusObj.getTransactionType());
                     outboundCreateReq.setTransactionTypeId(allocationStatusObj.getHostTransactionTypeId());
+                    outboundCreateReq.setTransactionDate(requestDTO.getTransactionDate());
                     shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
                     //----------------G_HOST_TRANS update ends---------------//
                 }
