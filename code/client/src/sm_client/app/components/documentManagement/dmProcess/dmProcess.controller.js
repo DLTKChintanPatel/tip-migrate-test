@@ -1084,6 +1084,39 @@ class dmProcessController extends ComponentController {
                         this.domain.selectedListRow = currentGridResult[index];
                     }
 
+                    // updating dmList child data
+                    if (this.domain.dmData.dmRecord.parentDocument === "T") { 
+                        if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
+                            let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
+                            let params = {
+                                'childDocSns' : childDocSns,
+                                "businessUnit": this.userData.businessUnit,
+                            }
+                            this.dataService.documentLoadProcessedChildDocuments(params).then((data) => {
+                                if (data.data.message) {
+                                    this.warningMessage = data.message;
+                                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    if(data.data.childDocs) {
+                                        let childDocs = data.data.childDocs;
+                                        for (var i = 0; i < childDocs.length; i++) {
+                                            let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            if (index >= 0 ) {
+                                                this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], childDocs[i]);
+                                            }
+
+                                            let currentGridResults = this.domain.getCurrentGridResults();
+                                            index = currentGridResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            if (index >= 0) {
+                                                currentGridResults[index] = lodash.merge(currentGridResult[index], childDocs[i]);
+                                            }
+                                        }
+                                    }
+                                }
+                            })
+                        }
+                    }
+
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                         this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
