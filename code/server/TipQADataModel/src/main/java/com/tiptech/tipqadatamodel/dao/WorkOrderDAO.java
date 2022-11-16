@@ -1,4 +1,4 @@
-// LINT_TAG C2A0A54065739F3DA65B2BDDD1C9DCD565AF5B541162B92760A9399124C6478D
+// LINT_TAG DE8DF8B8D5F1E422CA9A1F5B28E848EA51342CEEDC4D73EF27D62A28F986B117
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2890,6 +2890,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = GWOPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
         sb.append("WHERE GWOPS.WORK_ORDER = :workOrder \n");
         sb.append("AND GWOPS.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("AND GWOPS.R_STATUS = 'A' \n");
         sb.append("AND GWOPS.STEP_SN IN ( SELECT MAX (STEP_SN) \n ");
         sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("    WHERE     WORK_ORDER = :workOrder \n ");
