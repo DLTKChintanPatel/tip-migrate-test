@@ -106,6 +106,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
+import com.tiptech.tipqadatamodel.dto.DmLoadProcessedChildDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmLoadProcessedChildDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmPageHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
@@ -1953,7 +1955,13 @@ public class DMDocumentService {
     public boolean isParallelEmailAllowed(DmType dmTypeObj) {
         return "T".equals(dmTypeObj.getActivateParallelEmails()) && dmTypeObj.getDmTypeExt() != null && "T".equals(dmTypeObj.getDmTypeExt().getUseEmailForDm());
     }
-      
+
+    public DmLoadProcessedChildDocumentsResponseDTO documentLoadProcessedChildDocuments(DmLoadProcessedChildDocumentsRequestDTO req) {
+        DmLoadProcessedChildDocumentsResponseDTO response = new DmLoadProcessedChildDocumentsResponseDTO();
+        List<DmDocument> childDocs = dmDocumentDAO.documentLoadProcessedChildDocuments(req.getChildDocSns(), req.getBusinessUnit());
+        response.setChildDocs(childDocs);
+        return response;
+    }
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
