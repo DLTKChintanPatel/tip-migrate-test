@@ -611,8 +611,11 @@ public class MainMenuActionListeners implements ActionListener {
                     if(!misMatchIndexList.isEmpty()) {
                         misMatchList.add("\n  Index mismatch!! Mismatch indices listed below: ");
                         for( String indexName : misMatchIndexList ) {
-                            misMatchList.add("\n\t" + indexName);
+                            misMatchList.add("\t" + indexName);
                         }
+                    }
+                    if(primaryKeyMisMatch) {
+                        misMatchList.add("\n  Mismatch found in Primary Key!!");
                     }
                 }
                 
@@ -743,8 +746,8 @@ public class MainMenuActionListeners implements ActionListener {
                     String columnDefault = columnResultSet.getString("COLUMN_DEF");
                     String defaultValueTemp = "";
                     if(columnDefault != null) {
-                        for( int i = 0; i < columnDefault.length(); i++ ) { // We are getting column default value surrounded by parentheses.
-                            if(columnDefault.charAt(i) != '(' && columnDefault.charAt(i) != ')'){ //So we are removing parentheses.
+                        for( int i = 0; i < columnDefault.length(); i++ ) { // We are getting column default value surrounded by parentheses.So we are removing parentheses.
+                            if(columnDefault.charAt(i) != '(' && columnDefault.charAt(i) != ')'){
                                 defaultValueTemp += columnDefault.charAt(i);
                             }
                         }
@@ -763,6 +766,9 @@ public class MainMenuActionListeners implements ActionListener {
 
                 databaseProperties.put(tableName, tableProperties);
                 columnResultSet.close();
+                tableForeignKeys.close();
+                indexInfo.close();
+                tablePrimaryKeys.close();
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -786,9 +792,6 @@ public class MainMenuActionListeners implements ActionListener {
             Element gen = (Element) columnElement.getElementsByTagName("generator").item(0);
             String columnName = c.getAttribute("name");
             String defaultValue = c.getAttribute("default");
-            if(defaultValue.length() > 0) {
-//                System.out.println("column name -->" + columnName + " default --> " + defaultValue );
-            }
             String columnSize = null;
             Boolean isForeign = false;
             if (dataType.toLowerCase().contains("integer") ||
