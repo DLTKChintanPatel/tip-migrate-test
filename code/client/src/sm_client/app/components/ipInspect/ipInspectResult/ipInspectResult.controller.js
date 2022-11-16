@@ -1744,7 +1744,6 @@ class IpInspectResultController extends IpInspectController {
                                 this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                             } else {
                                 this.$scope.$emit('REFRESH_CURRENT_DATA');
-                                this.domain.clear();
                             }
                         } 
                     });
