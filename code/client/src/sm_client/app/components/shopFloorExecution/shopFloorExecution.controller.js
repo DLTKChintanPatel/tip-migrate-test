@@ -1,4 +1,4 @@
-// LINT_TAG 22D395E8128F5911ED0951EC6E5B6F5FAFEACB24AC8FF0710C7253DD0BE93BBA
+// LINT_TAG 2FBA0090D98385B5D0C11A16FC6BDFF298D4BD68F132B3EB212E15ADFF5BCE48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5712,7 +5712,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getUserPreference().then(() => {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
-                                if (this.clockOnActive && data.data.isStepComplete == true && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                                if (this.clockOnActive && data.data.isStepComplete == true) {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
