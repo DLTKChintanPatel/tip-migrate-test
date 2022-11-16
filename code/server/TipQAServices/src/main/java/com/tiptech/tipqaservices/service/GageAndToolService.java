@@ -307,13 +307,13 @@ public class GageAndToolService {
 
     @Autowired
     private SupplierDAO supplierDAO;
-    
+
     @Autowired
     private ToolDAO toolDAO;
 
     @Autowired
     private GtStockRoomDAO stockRoomDao;
-    
+
     @Autowired
     private NextDateInRange nextDateInRange;
 
@@ -1253,7 +1253,7 @@ public class GageAndToolService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
-            Date now = dateUtils.getCurrentUTCDate();
+            Date now = isNull(req.getTransactionDate()) ? dateUtils.getCurrentUTCDate() :  req.getTransactionDate();
             if(req.isIsNew()) {
                 GtMaster newGtMaster = new GtMaster();
                 copyProperties(req, newGtMaster);
@@ -1357,7 +1357,7 @@ public class GageAndToolService {
         return response;
     }
 
-    
+
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
             long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), Long.valueOf(0));
@@ -1766,7 +1766,7 @@ public class GageAndToolService {
                 fails.put("customer", validation.getText());
             }
         }
-        
+
         if (warningAccepted.contains("owningContract") == false) {
             validation = ValidationType.fromString(gtType.getContractValidate());
             resultPair = validationService.validateContract(commonData.getContract(), businessUnit, businessUnitList, validation);

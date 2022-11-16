@@ -1,4 +1,4 @@
-// LINT_TAG BD54611F151EFF64F3B9476D1D643FD40B2B30E7E98B3CA867001D3EC30687B6
+// LINT_TAG 86E23375A2AD926C6B56845139FD83D0C1A9C27E9911D0A116425FFCF8D6C817
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,14 +8,15 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
+public class SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO  {
     private RiCommCrit critRecord;
     private String businessUnit;
     private boolean isCreating;
@@ -90,8 +91,8 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
     public void setUseHistory(Boolean useHistory) {
         this.useHistory = useHistory;
     }
-    
-    
+
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getCritRecord() == null ) {
@@ -110,7 +111,7 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
     public void setRequiredToolsList(List<RiCritRequiredTools> requiredToolsList) {
         this.requiredToolsList = requiredToolsList;
     }
-    
+
      public void setCustomElement(CustomElementCreateRequestDTO customElement) {
         this.customElement = customElement;
     }

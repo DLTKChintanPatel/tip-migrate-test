@@ -1,4 +1,4 @@
-// LINT_TAG E29007D35FC12ABDF43EF9C220E7DC856644053F2F1E42B67690AEBFFB82455D
+// LINT_TAG B00CD5C5195AF929A24C23D59461E14BDFECB6E2784AD3E51FEE6268AF53F4FC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1828,11 +1828,15 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, false);
     }
 
+    public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber, boolean withNoRouteCode, Long stepOrder, Long stepOrderSub, boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder) {
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, ignoreWorkOrder, null);
+    }
+
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision,
                                                                                   List<String> businessUnitList, String operationCode,
                                                                                   String partNumber, boolean withNoRouteCode,
                                                                                   Long stepOrder, Long stepOrderSub,
-                                                                                  boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder) {
+                                                                                  boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder, String workOrder) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -1849,8 +1853,16 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.R_STATUS = 'A'");
 
-        if(!ignoreWorkOrder){
-            sql.append("        AND A.WORK_ORDER = 'N/A'");
+        if(!ignoreWorkOrder) {
+            String workOrderInClause = "( 'N/A' ";
+            if(workOrder != null) {
+                workOrderInClause = workOrderInClause + ", :workOrder)";
+            } else {
+                workOrderInClause = workOrderInClause + ")";
+            }
+            sql.append("        AND A.WORK_ORDER IN " + workOrderInClause);
+        } else if(workOrder != null) {
+            sql.append("        AND A.WORK_ORDER IN ( :workOrder ) ");
         }
 
         if(partNumber != null) {
@@ -1881,6 +1893,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        if(workOrder != null) {
+            query.setParameter("workOrder", workOrder);
+        }
         query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);

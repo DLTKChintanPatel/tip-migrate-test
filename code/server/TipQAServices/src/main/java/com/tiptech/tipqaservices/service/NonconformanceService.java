@@ -1,4 +1,4 @@
-// LINT_TAG CC9D9D96AAE54E453295050053C616A190DB3B0138FA357053080ADCEB21C02F
+// LINT_TAG CC6EDB4D4026656834366A23CB0F6985ECC017ACC6C53F3BEA75CACE5904FECF
 
 package com.tiptech.tipqaservices.service;
 
@@ -2533,6 +2533,7 @@ public class NonconformanceService {
 
     public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO req, boolean isFromInterface) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         Nonconform request = req.getNonconformance();
+        Date currentDate = isNull(req.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : req.getTransactionDate();
 //        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
         if(!isNullorEmpty(request.getNcType())){
             Nonconform ncRecord = null;
@@ -2588,7 +2589,7 @@ public class NonconformanceService {
                     }
                     //Set next escalation date
                     if(ncType.getEscNotifyNew() != null){
-                        ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
+                        ncRecord.setNextEscDate(nextDateInRange.calculateNextDate( currentDate, ncType.getEscNotifyNew(), req.getBusinessUnit()));
                         ncRecord.setLastEscLoginid("");
                     } else {
                         ncRecord.setNextEscDate(null);
@@ -2623,13 +2624,13 @@ public class NonconformanceService {
                     if (request.getNcDateCreat() != null) {
                         ncRecord.setNcDateCreat(request.getNcDateCreat());
                     } else {
-                        Date now = dateUtils.getCurrentUTCDate();
+                        Date now = currentDate;
                         String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
                         now = dateUtils.convertToBuTimeZone(now, buTimeZoneInfo);
                         ncRecord.setNcDateCreat(DateUtils.truncate(now));
                     }
                     if(ncType.getEscNotifyNew() != null){
-                        ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
+                        ncRecord.setNextEscDate(nextDateInRange.calculateNextDate( currentDate, ncType.getEscNotifyNew(), req.getBusinessUnit()));
                         ncRecord.setLastEscLoginid("");
                     } else {
                         ncRecord.setNextEscDate(null);
@@ -2648,7 +2649,7 @@ public class NonconformanceService {
                     createNcFromAnyModule(req,ncRecord);
 
                     if(req.isHasFlowOverData()) {
-                        this.saveFlowOverCustomElementData(req.getCustomElementsData(), ncType, ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ncRecord.getWhoModified(), req.getFromModuleName());
+                        this.saveFlowOverCustomElementData(req.getCustomElementsData(), ncType, ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ncRecord.getWhoModified(), req.getFromModuleName(), req.getTransactionDate());
                     }
 
                     //Save childNcsn in ncLine/ncLineD items on creation of child NC
@@ -2683,7 +2684,7 @@ public class NonconformanceService {
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, ((!req.isFromInterface() && userInfo != null && userInfo.getLoginId() != null) ? userInfo.getLoginId() : req.getLoginId()),
-                            ((!req.isFromInterface() && userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()));
+                            ((!req.isFromInterface() && userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()), req.getTransactionDate());
 
                 } else if(req.isIsNcUpdating()) {
                     if(req.isIsPaCommentsUpdating()){
@@ -2726,7 +2727,7 @@ public class NonconformanceService {
                             }else{
                                 //Set next escalation date
                                 if(ncType.getEscNotifyNew() != null){
-                                    ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
+                                    ncRecord.setNextEscDate(nextDateInRange.calculateNextDate( currentDate, ncType.getEscNotifyNew(), req.getBusinessUnit()));
                                     ncRecord.setLastEscLoginid("");
                                 } else {
                                     ncRecord.setNextEscDate(null);
@@ -2743,7 +2744,7 @@ public class NonconformanceService {
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
                         agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
-                            null, req.isFromInterface() ? req.getLoginId() : userInfo.getLoginId(), ncRecord.getBusinessUnit());
+                            null, req.isFromInterface() ? req.getLoginId() : userInfo.getLoginId(), ncRecord.getBusinessUnit(), req.getTransactionDate());
                     }
 
                 }
@@ -2773,7 +2774,7 @@ public class NonconformanceService {
                 if (
                         (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) &&
                                 !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
-                    Date currentDBDate = dateUtils.getCurrentUTCDate();
+                    Date currentDBDate = currentDate;
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         ncRecord.getWorkOrder(),
                         ncRecord.getBusinessUnit(),
@@ -2815,6 +2816,10 @@ public class NonconformanceService {
     }
 
     private void saveFlowOverCustomElementData(List<NcCustomElementDataDTO> customElementData, NcTypeExtDTO ncType, long ncsn, String businessUnit, String whoModified, String moduleName) throws Exception {
+         saveFlowOverCustomElementData( customElementData,  ncType,  ncsn,  businessUnit,  whoModified,  moduleName, null);
+    }
+
+    private void saveFlowOverCustomElementData(List<NcCustomElementDataDTO> customElementData, NcTypeExtDTO ncType, long ncsn, String businessUnit, String whoModified, String moduleName, Date transactionDate) throws Exception {
         // save custom elements
         CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
         customElementRequest.setModuleFk(ncType.getNcTypePk());
@@ -2840,7 +2845,7 @@ public class NonconformanceService {
                     }
                 }
             }
-            customDataCaptureService.saveNcCustomElementData(saveCustomElementsData, whoModified, ncsn, null, 0, "ncIdentification", businessUnit);
+            customDataCaptureService.saveNcCustomElementData(saveCustomElementsData, whoModified, ncsn, null, 0, "ncIdentification", businessUnit, transactionDate);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F2DC6B5EEC640802875C6C116263B47902E3075645D4494D3CA14AD05245EAB9
+// LINT_TAG CCE8FC0538CDA6BC42C5BF7AE5A4FAB31902E4C204193F44E0911371C4326D92
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4572,7 +4572,7 @@ public class ManufacturingPlanService {
                     }
                 }
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn, true);
             } else{
                 long gRouteOperationStepsPk = 0;
                 for(GRouteOperationSteps addstep : addsteps){
@@ -4590,7 +4590,7 @@ public class ManufacturingPlanService {
                     }
                 }
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn, false);
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {

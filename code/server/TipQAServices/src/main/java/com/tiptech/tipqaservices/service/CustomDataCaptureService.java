@@ -1,4 +1,4 @@
-// LINT_TAG B94924C667978DE6EDC79E4EE1FC4101D9C664C8F8E87DDFA8F2240341F2FB5E
+// LINT_TAG 45FA5957D323466FA4A47FD199250C18E5BA4F07F48239E43600F502D89B1B4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,51 +185,51 @@ import static java.util.Objects.isNull;
 @Service(value = "CustomDataCaptureService")
 @Scope("singleton")
 public class CustomDataCaptureService {
-    
+
     final static Logger LOGGER = LogManager.getLogger(CustomDataCaptureService.class);
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
-    
+
     @Autowired
     private CustomElementDAO customElementDao;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private MemoService memoService;
 
     @Autowired
     private NotificationService notificationService;
-    
+
     @Autowired
     private OperationDAO operationDAO;
-    
+
     @Autowired
     private QueryDAO queryDAO;
-    
+
     @Autowired
     private QueryService queryService;
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private UtilDAO utilDAO;
-    
+
     @Autowired
     private SpcService spcService;
-    
+
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
@@ -262,9 +262,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
-    
+
     public class AttributeClass {
-        
+
         private int duration;
 
         public int getDuration() {
@@ -273,9 +273,9 @@ public class CustomDataCaptureService {
 
         public void setDuration(int duration) {
             this.duration = duration;
-        }        
+        }
     }
-    
+
     public class FormattingCondition {
         private List<Format> formattingConditions;
 
@@ -287,7 +287,7 @@ public class CustomDataCaptureService {
             this.formattingConditions = formattingConditions;
         }
     }
-    
+
     public class Format {
         private String color;
         private String operator;
@@ -324,17 +324,17 @@ public class CustomDataCaptureService {
 
         public void setSendNotification(boolean sendNotification) {
             this.sendNotification = sendNotification;
-        }        
-    }    
-    
-    
+        }
+    }
+
+
     public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         response.setCustomRecordDetail(customRecord);
         return response;
     }
-    
+
     private String buildFieldName(GUiElements elem, String module, String screen) {
         StringBuilder result = new StringBuilder(257);
         String table;
@@ -409,7 +409,7 @@ public class CustomDataCaptureService {
         result.append(screen);
         return result.toString();
     }
-    
+
     private List<ChoicePairDTO> getOptionList(GUiElements elem) throws Exception {
         List<ChoicePairDTO> res = new ArrayList<>();
         Clob catt = elem.getAttributes();
@@ -433,7 +433,7 @@ public class CustomDataCaptureService {
         }
         return res;
     }
-    
+
     private QOpGroup getQOpGroup(Session session, GUiElements elem) throws Throwable {
         String name;
         boolean isCustom = false;
@@ -469,10 +469,10 @@ public class CustomDataCaptureService {
             List<ChoicePairDTO> options = getOptionList(elem);
             opGroup = queryService.addOpGroup(session, name, options, isMultiChoice, isAllowBlankSearch);
         }
-        
+
         return opGroup;
     }
-    
+
     private QTypeFields getTypeField(Session session, String qType, QField field, QOpGroup opGroup) throws Exception {
         QTypeFields typeField = queryDAO.getTypeField(session, qType, field.getId());
         LOGGER.debug("The typeField retrieved is : "+ typeField);
@@ -491,7 +491,7 @@ public class CustomDataCaptureService {
         }
         return typeField;
     }
-    
+
     private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev) throws Throwable {
         GUiElements elem;
         if(maxRev != null) {
@@ -499,9 +499,9 @@ public class CustomDataCaptureService {
         } else {
             elem = customElementDao.getUiElementByElementId(elementID);
         }
-        
+
         LOGGER.debug("The element retrieved for the session is : "+ elem);
-        
+
         String fieldName = buildFieldName(elem, module, screenName);
         LOGGER.debug("The field name built is : "+ fieldName);
         if(fieldName == null) {
@@ -523,7 +523,7 @@ public class CustomDataCaptureService {
             LOGGER.debug("The QField to be saved is : "+ field);
             queryDAO.saveField(session, field, true);
         }
-        
+
         QOpGroup opGroup = getQOpGroup(session, elem);
         session.flush();
         // check choice items
@@ -536,7 +536,7 @@ public class CustomDataCaptureService {
                 break;
             }
         }
-        // add any missing choices 
+        // add any missing choices
         if(StringUtils.isNotEmpty(opId)) {
             List<QChoice> cList = queryDAO.getOperationChoices(session, opId);
             LOGGER.debug("The list of operation choices retrieved is : "+ cList.toString());
@@ -549,7 +549,7 @@ public class CustomDataCaptureService {
             short order = 0;
             if(!cList.isEmpty()) {
                 order = cList.get(cList.size() - 1).getqOrder();
-            } 
+            }
             for(ChoicePairDTO dto : options) {
                 if(choiceVals.contains(dto.getValue().trim())) {
                     continue;
@@ -564,7 +564,7 @@ public class CustomDataCaptureService {
                 queryDAO.saveChoice(newChoice, true, session);
             }
         }
-        
+
         String qType;
         if("T".equals(elem.getAppliesToOperation()) && "SN".equals(module)) {
             qType = "SFE_WO";
@@ -572,17 +572,17 @@ public class CustomDataCaptureService {
             qType = "SFE_TI";
             getTypeField(session, qType, field, opGroup);
         }
-        
+
         if("T".equals(elem.getAppliesToNC()) && "NC".equals(module)) {
             qType = "NC";
             getTypeField(session, qType, field, opGroup);
         }
-        
+
          if("T".equals(elem.getAppliesToCA()) && "CA".equals(module)) {
             qType = "CA";
             getTypeField(session, qType, field, opGroup);
         }
-         
+
         if("T".equals(elem.getAppliesToCH()) && "CH".equals(module)) {
             qType = "CH";
             getTypeField(session, qType, field, opGroup);
@@ -637,10 +637,10 @@ public class CustomDataCaptureService {
             getTypeField(session, qType, field, opGroup);
         }
     }
-    
+
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
-        
+
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -651,7 +651,7 @@ public class CustomDataCaptureService {
 
             GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
             LOGGER.debug("The last custom record is : "+ customRecord);
-            
+
             GUiCustomRecords originalCustomRecord = new GUiCustomRecords();
 
             boolean canHaveElementInOtherScreen = false;
@@ -675,7 +675,7 @@ public class CustomDataCaptureService {
                 BeanUtils.copyProperties(customRecord, originalCustomRecord);
                 newRev = (customRecord.getRevision() + 1);
             }
-            
+
             //Do not updateRelation existing record. Always create new record with updated revision
             String[] propertiesToIgnore = {"GUiCustomRecordsPk", "revision"};
             PropertyHelper.copyProperties(originalCustomRecord, customRecordToSave, propertiesToIgnore);
@@ -697,7 +697,7 @@ public class CustomDataCaptureService {
                 //Get all elements regardless of screen name
                 CustomElementGetResponseDTO customElementsForForOtherScreen = this.getElementsByCustomRecord(session, customElementRequest);
                 LOGGER.debug("The custom elements for other screen is : "+ customElementsForForOtherScreen);
-                //Remove those which are cureenly in opened screen where user is adding/removing elements 
+                //Remove those which are cureenly in opened screen where user is adding/removing elements
                 for(Iterator<CustomElementDTO> iterator = customElementsForForOtherScreen.getElements().iterator(); iterator.hasNext();) {
                     CustomElementDTO oldElement = iterator.next();
                     if(!StringHelper.isNullorEmpty(oldElement.getScreenName()) && oldElement.getScreenName().equals(request.getScreenName())) {
@@ -716,7 +716,7 @@ public class CustomDataCaptureService {
                 //This array is use to determine whether we need to save revision in GUiRecordsToElemets table or not.
                 String[] modulesToSaveRevision = {"SN", "SNS", "IPS", "IPC", "RIS", "RIC"};
                 response.setCustomRecordDetail(customRecordToSave);
-            
+
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                     long elmentId = specData.getElementId();
@@ -725,7 +725,7 @@ public class CustomDataCaptureService {
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
-                    
+
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
                         this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev);
@@ -781,10 +781,10 @@ public class CustomDataCaptureService {
                 session.close();
             }
         }
-        
+
         return response;
     }
-    
+
     public CustomElementGetResponseDTO getElementsByCustomRecord(CustomElementGetRequestDTO request) throws SQLException {
         return getElementsByCustomRecord(null, request);
     }
@@ -802,7 +802,7 @@ public class CustomDataCaptureService {
         response.setResponseDTOList(responseDTOS);
         return response;
     }
-    
+
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
@@ -828,7 +828,7 @@ public class CustomDataCaptureService {
         if(recordsToElementsRel != null && recordsToElementsRel.size() > 0) {
             for(GUiRecordsToElements relationRecord : recordsToElementsRel) {
                 if(relationRecord.getgUiElementsRevision() != null){
-                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(session, relationRecord.getGUiElementsPk(), 
+                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(session, relationRecord.getGUiElementsPk(),
                             relationRecord.getgUiElementsRevision());
                     uiElementsWithRevisions.add(uiElement);
                 } else {
@@ -842,7 +842,7 @@ public class CustomDataCaptureService {
                 }
             }
         }
-        
+
         Set<Long> allElementIds = (recordsToElementsRel != null && recordsToElementsRel.size() > 0) ?
                 recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toSet())
                 : Collections.<Long>emptySet();
@@ -921,7 +921,7 @@ public class CustomDataCaptureService {
         response.setCustomRecordDetail(latestCustomRecord);
         return response;
     }
-    
+
     public CustomElementCreateResponseDTO copyElementsToNewRecord(List<CustomElementDTO> oldElements, long moduleFk, long moduleRev, String moduleName, String loginId, String enableCustomDataCapture) throws SQLException{
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
         GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(moduleFk, moduleRev, moduleName);
@@ -950,26 +950,26 @@ public class CustomDataCaptureService {
         //Else is not possible since we are creating new operation code
         return response;
     }
-    
+
     @Transactional
     public void saveElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException {
         Session session = sessionFactory.getCurrentSession();
         saveElement(session, request, response);
     }
-    
+
     public void saveElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException {
         if(request.getGUiElementsPk() == 0){//Create
             List <String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, 
-                    request.getLabel(), 
+                    session,
+                    request.getLabel(),
                     null,
                     businessUnits,
-                    null, 
-                    null, 
-                    null, 
-                    null, 
-                    null, 
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
                     null,
                     null,
                     null,
@@ -987,7 +987,7 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null);
-            
+
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_ACTIVE_INACTIVE_DATA_SEGMENT_ALREADY_EXIST");
             } else {
@@ -997,7 +997,7 @@ public class CustomDataCaptureService {
             this.updateElement(session, request, response);
         }
     }
-    
+
     @Transactional
     public SfeSpcDataEntryUpdateResponseDTO updateSaveSfeSpcDataEntry(SfeSpcDataEntryUpdateRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -1036,9 +1036,9 @@ public class CustomDataCaptureService {
         customElementCreateReq.setNonUpdateRevision(true);
         if(customElementCreateReq.getGUiElementsPk() == 0) {
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, customElementCreateReq.getLabel(), customElementCreateReq.getElementType(), 
-                    customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
-                    customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
+                    session, customElementCreateReq.getLabel(), customElementCreateReq.getElementType(),
+                    customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(),
+                    customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(),
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
                      customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getAppliesToCM(), customElementCreateReq.getAppliesToSN(), customElementCreateReq.getAppliesToFleetManagement(), customElementCreateReq.getDataCaptureLevel(), false, null, null, null);
             if(customElements.size() > 0) {
@@ -1051,7 +1051,7 @@ public class CustomDataCaptureService {
         BeanUtils.copyProperties(customElementCreateResponse, response);
         return response;
     }
-    
+
     //For ShopData
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsData(CustomElementGetSaveDataRequestDTO request) throws SQLException{
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
@@ -1078,7 +1078,7 @@ public class CustomDataCaptureService {
         return response;
     }
 
-    
+
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
@@ -1111,7 +1111,7 @@ public class CustomDataCaptureService {
         }
         return snAssetCustomData;
     }
-    
+
     //For NC
     public NcCustomDataGetResponseDTO getNcCustomElementsData(NcCustomDataGetRequestDTO request) throws SQLException{
         NcCustomDataGetResponseDTO response = new NcCustomDataGetResponseDTO();
@@ -1132,7 +1132,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public ChCustomDataGetResponseDTO getChCustomElementsData(ChCustomDataGetRequestDTO request) throws SQLException{
         ChCustomDataGetResponseDTO response = new ChCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -1142,7 +1142,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public AmCustomDataGetResponseDTO getAmCustomElementsData(AmCustomDataGetRequestDTO request) throws SQLException{
         AmCustomDataGetResponseDTO response = new AmCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -1152,7 +1152,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public DmCustomDataGetResponseDTO getDmCustomElementsData(DmCustomDataGetRequestDTO request) throws SQLException{
         DmCustomDataGetResponseDTO response = new DmCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -1162,7 +1162,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public GtCustomDataGetResponseDTO getGtCustomElementsData(GtCustomDataGetRequestDTO request) throws SQLException{
         GtCustomDataGetResponseDTO response = new GtCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -1172,7 +1172,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public IpCustomDataGetResponseDTO getIpCustomElementsData(IpCustomDataGetRequestDTO request) throws SQLException{
         IpCustomDataGetResponseDTO response = new IpCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -1182,7 +1182,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public RiCustomDataGetResponseDTO getRiCustomElementsData(RiCustomDataGetRequestDTO request) throws SQLException{
         RiCustomDataGetResponseDTO response = new RiCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -1302,7 +1302,7 @@ public class CustomDataCaptureService {
         if(req.getGroupRecord() != null) {
             updateGroupRecordsOnCustomElementUpdate(Arrays.asList(req.getGroupRecord()), whoModified, now, false);
         }
-        
+
 //      TODO: If we prevent to update data segment without batch then need to bring it into upper if block
         boolean needToSaveCustomElementData = req.isCustomDataEdited()
                 && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty();
@@ -1465,7 +1465,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveChCustomData(ChCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1475,7 +1475,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveAmCustomData(AmCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1485,7 +1485,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveDmCustomData(DmCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1495,7 +1495,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveGtCustomData(GtCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1505,7 +1505,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveIpCustomData(IpCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1515,7 +1515,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveRiCustomData(RiCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1525,12 +1525,12 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-        
+
     @Transactional
     public void createNewElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException {
         createNewElement(sessionFactory.getCurrentSession(), request, response);
     }
-    
+
     public void createNewElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException {
         GUiElements uiElement = new GUiElements();
         this.initializeCustomElement(uiElement, request);
@@ -1540,7 +1540,7 @@ public class CustomDataCaptureService {
         if("timeLapseEvent".equals(uiElement.getElementType())) {
             updateAttributeForTimeLapseEvent(uiElement);
         }
-        
+
         CustomElementDTO elementDto = new CustomElementDTO();
         String[] propertiesToIgnore = {"attributes"};
         PropertyHelper.copyProperties(uiElement, elementDto, propertiesToIgnore);
@@ -1552,14 +1552,14 @@ public class CustomDataCaptureService {
         response.setElement(elementDto);
         response.setSuccess(success);
     }
-    
+
     @Transactional
     public void updateElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
         updateElement(sessionFactory.getCurrentSession(), request, response);
     }
-    
+
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
-        GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk()); 
+        GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         GUiElements uiElement = null;
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
@@ -1589,9 +1589,9 @@ public class CustomDataCaptureService {
         response.setElement(elementDto);
         response.setSuccess(success);
     }
-    
+
     private void initializeCustomElement(GUiElements uiElement, CustomElementCreateRequestDTO request) throws SQLException {
-        uiElement.setLabel(request.getLabel()); 
+        uiElement.setLabel(request.getLabel());
         uiElement.setElementType(request.getElementType());
         uiElement.setRStatus("A");
         uiElement.setRevision(1);
@@ -1627,7 +1627,7 @@ public class CustomDataCaptureService {
         uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
         uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
     }
-    
+
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
         switch(crit.getColumnValue()) {
             case "segmentType":
@@ -1717,10 +1717,10 @@ public class CustomDataCaptureService {
         }
         return false;
     }
-    
+
     private boolean processFormatGroup(JsonNode node, ObjectMapper mapper, List<SnCustomElementDataDTO> elementDataList,  String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) throws Exception {
         JsonNode conditionNode = node.get("conditions");
-        
+
         if ( conditionNode != null && conditionNode.isArray() && conditionNode.size() > 0 ) {
 
             JsonNode newRelationNode = node.get("relation");
@@ -1731,7 +1731,7 @@ public class CustomDataCaptureService {
             } else {
                 relation = newRelationNode.asText();
             }
-            
+
             Iterator iter = conditionNode.iterator();
             List<QueryCriteria> accum = new ArrayList<>();
             if ( "AND".equals(relation) ) {
@@ -1783,20 +1783,20 @@ public class CustomDataCaptureService {
         }
         return false;
     }
-    
+
     private boolean formatApplies(ConditionalFormat format, List<SnCustomElementDataDTO> elementDataList,  String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) throws Exception {
         // do conditions
         // no notifications, nothing to do
         if ( !"T".equals(format.getSendEmail()) && !"T".equals(format.getSendSms()) ) {
             return false;
         }
-        
+
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode node = objectMapper.readTree(format.getConditions());
         return processFormatGroup(node, objectMapper, elementDataList, workOrder, workCenter, operationCode, stepOrder, operationStatus, partNumber,  timeCrit);
-        
+
     }
-    
+
     public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
         boolean success = true;
         //Check for locked revisions of element
@@ -1810,7 +1810,7 @@ public class CustomDataCaptureService {
             customElementRequest.setModuleFk(operationPk);
             customElementRequest.setModuleRev(operationRev);
             customElementRequest.setModuleName("SN");
-            CustomElementGetResponseDTO customElements = this.getElementsByCustomRecord(customElementRequest); 
+            CustomElementGetResponseDTO customElements = this.getElementsByCustomRecord(customElementRequest);
             if(!customElements.getElements().isEmpty()) {
                 for(int i=0; i<customElements.getElements().size(); i++){
                     GUiElementsRevisions elementRev = new GUiElementsRevisions("SN", moduleSn, customElements.getElements().get(i).getElementId(), customElements.getElements().get(i).getGUiElementsPk(), customElements.getElements().get(i).getRevision(), businessUnit);
@@ -1818,7 +1818,7 @@ public class CustomDataCaptureService {
                 }
             }
         }
-                
+
         moduleType = (StringUtils.isEmpty(moduleType) ? "SN" : moduleType);
         List<ConditionalFormat> formatConditions = conditionalFormatDAO.getEnabledList(whoModified, moduleType);
         Iterator iter = formatConditions.iterator();
@@ -1833,7 +1833,7 @@ public class CustomDataCaptureService {
                 continue;
             }
         }
-        
+
         String template = "The condition '$condDesc$' has been met for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$\nStep Order: $stepOrder$";
         Map<String, Long> lastUsedPieceSequence = new HashMap<>();
 
@@ -1851,7 +1851,7 @@ public class CustomDataCaptureService {
                 snCustomData.setrStatus("A");
                 snCustomData.setRevision(snCustomData.getRevision() + 1);
             } else {
-                snCustomData.setRevision(1);     
+                snCustomData.setRevision(1);
                 snCustomData.setElementId(elementData.getElementId());
                 snCustomData.setSnsn(moduleSn);
                 snCustomData.setSerialNum(elementData.getSerialNum());
@@ -1892,27 +1892,27 @@ public class CustomDataCaptureService {
                 snCustomData.setScreenName(screenName);
             }
             success = customElementDao.saveOrUpdateCustomData(snCustomData);
-            
+
             GUiElements gUiElement = customElementDao.getUiElementByElementId(elementData.getElementId());
-            if(gUiElement != null && gUiElement.getElementType().equals("timeControlled") && 
+            if(gUiElement != null && gUiElement.getElementType().equals("timeControlled") &&
                     !formatConditions.isEmpty() ) {
-                
+
                 AttributeClass attributeClass = new Gson().fromJson(gUiElement.getAttributes().getSubString(1, (int)gUiElement.getAttributes().length()), AttributeClass.class);
                 Date enteredDate = snCustomData.getStartTime();
                 int duration = attributeClass.getDuration();
                 Calendar cal = Calendar.getInstance();
-                            
+
                 boolean isDeletedExisting = false;
                 format:
                 for(ConditionalFormat format : formatConditions) {
                     // does format apply to this row?
                     List<QueryCriteria> colmap = new ArrayList<>();
                     boolean doesApply = formatApplies(format, elementDataList, workOrder, workCenter, operationCode, stepOrder, operationStatus, partNumber, colmap);
-                        
+
                     if ( !doesApply ) {
                         continue format;
                     }
-                    
+
                     for ( QueryCriteria crit : colmap ) {
                         cal.setTime(enteredDate);
                         int critval = (int)crit.getCriteriaValue().get(0);
@@ -1953,12 +1953,12 @@ public class CustomDataCaptureService {
 
                         GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForEmail = new GNotificationCreateUpdateRequestDTO();
                         GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForText = new GNotificationCreateUpdateRequestDTO();
-                        
+
                         gNotificationCreateUpdateRequestDTOForEmail.setRecipientTo(format.getRecipients());
                         gNotificationCreateUpdateRequestDTOForEmail.setNotificationType("E");
                         gNotificationCreateUpdateRequestDTOForEmail.setModuleSn(moduleSn);
                         gNotificationCreateUpdateRequestDTOForEmail.setBusinessUnit(gUiElement.getBusinessUnit());
-                        gNotificationCreateUpdateRequestDTOForEmail.setModuleName(moduleType); 
+                        gNotificationCreateUpdateRequestDTOForEmail.setModuleName(moduleType);
 
                         if(snCustomData.getStartTime() != null && snCustomData.getEndTime() == null) {
                             StringTemplate notificationTemplate = new StringTemplate(template);
@@ -1966,7 +1966,7 @@ public class CustomDataCaptureService {
                             notificationTemplate.setAttribute("operationCode", operationCode);
                             notificationTemplate.setAttribute("stepOrder", stepOrder);
                             notificationTemplate.setAttribute("condDesc", format.getFormatName());
-                            
+
                             gNotificationCreateUpdateRequestDTOForEmail.setMessageText(notificationTemplate.toString());
                             gNotificationCreateUpdateRequestDTOForEmail.setEnteredDatetime(enteredDate);
                             // need to write proper condition
@@ -1982,7 +1982,7 @@ public class CustomDataCaptureService {
                             }
                             gNotificationCreateUpdateRequestDTOForEmail.setRStatus("A");
                             gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
-                            
+
                             BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
                             gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
                             if ("T".equals(format.getSendEmail())) {
@@ -2032,20 +2032,20 @@ public class CustomDataCaptureService {
         }
         return success;
     }
-    
+
     public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
-                    
-                    SnCustomData snCustomDataOld = session != null ?  
-                            customElementDao.getAlreadySnSavedDataForElement(session, elementData.getElementId(), 
-                            elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
+
+                    SnCustomData snCustomDataOld = session != null ?
+                            customElementDao.getAlreadySnSavedDataForElement(session, elementData.getElementId(),
+                            elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(),
                             elementData.getBatchNumber(), elementData.getPieceSequence())
                             : customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(),
                             elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(),
                             elementData.getBatchNumber(), elementData.getPieceSequence());
-                    
+
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
@@ -2062,10 +2062,10 @@ public class CustomDataCaptureService {
                         }
 
                         //Create transaction record for custom data calculation element
-                        SnCustDataCalcHist customData = session != null ? 
+                        SnCustDataCalcHist customData = session != null ?
                                 customElementDao.getSnCustDataCalcHist(session, elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber())
                                 : customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber());
-                        
+
                         if(customData != null && customData.getCustomDataCalc() != null) {
                             try {
                                 String jsonString = customData.getCustomDataCalc().getSubString(1, (int) customData.getCustomDataCalc().length());
@@ -2074,7 +2074,7 @@ public class CustomDataCaptureService {
                                 PropertyHelper.copyProperties(customData, newSnCustDataCalcRecord, propertiesToIgnore);
                                 newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
                                 newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentUTCDate());
-                                newSnCustDataCalcRecord.setRevision(1); 
+                                newSnCustDataCalcRecord.setRevision(1);
                                 newSnCustDataCalcRecord.setSnsn(0);
                                 newSnCustDataCalcRecord.setSnTransHistSnsn(snTransHistSn);
                                 newSnCustDataCalcRecord.setSerialNum(serialnum);
@@ -2115,8 +2115,11 @@ public class CustomDataCaptureService {
             }
         }
     }
-
     public boolean saveNcCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ncSn, String ncLetter, long ncLine, String screenName, String businessUnit) throws Exception {
+        return saveNcCustomElementData( elementDataList,  whoModified,  ncSn,  ncLetter,  ncLine,  screenName,  businessUnit, null);
+    }
+
+    public boolean saveNcCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ncSn, String ncLetter, long ncLine, String screenName, String businessUnit, Date transactionDate) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
             NcCustomData ncCustomDataOld = customElementDao.getAlreadyNcSavedDataForElement(elementData.getElementId(), ncSn, ncLetter, ncLine, screenName, businessUnit);
@@ -2129,7 +2132,7 @@ public class CustomDataCaptureService {
                 && ((ncCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (ncCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((ncCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (ncCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((ncCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (ncCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((ncCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null) && (ncCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2138,7 +2141,7 @@ public class CustomDataCaptureService {
                 ncCustomData.setNcCustomDataPk(0);
                 ncCustomData.setRevision(ncCustomData.getRevision() + 1);
             } else {
-                ncCustomData.setRevision(1);     
+                ncCustomData.setRevision(1);
                 ncCustomData.setElementId(elementData.getElementId());
                 ncCustomData.setGUiElementsFk(elementData.getGUiElementsFk());
                 if(elementData.isCarryForwardData()) {
@@ -2165,14 +2168,14 @@ public class CustomDataCaptureService {
             ncCustomData.setElapsedTime(elementData.getElapsedTime());
             ncCustomData.setDocRevision(elementData.getDocRevision());
             //End-----------actual data attributes
-            
+
             ncCustomData.setWhoModified(whoModified);
-            ncCustomData.setDateModified(dateUtils.getCurrentUTCDate());
+            ncCustomData.setDateModified(isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate);
             success = customElementDao.saveOrUpdateCustomData(ncCustomData);
         }
         return success;
     }
-    
+
     public boolean saveChCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long chSn, String chLetter, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
@@ -2186,7 +2189,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2195,7 +2198,7 @@ public class CustomDataCaptureService {
                 customData.setChCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setScreenName(screenName);
@@ -2216,14 +2219,14 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
     }
-    
+
     public boolean saveAmCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long amSn, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
@@ -2237,7 +2240,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2246,7 +2249,7 @@ public class CustomDataCaptureService {
                 customData.setAmCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setScreenName(screenName);
@@ -2266,14 +2269,14 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
     }
-    
+
     public boolean saveDmCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long dmSn, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
@@ -2287,7 +2290,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2296,7 +2299,7 @@ public class CustomDataCaptureService {
                 customData.setDmCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
@@ -2315,14 +2318,14 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
     }
-    
+
     public boolean saveGtCustomElementData(List<GtCustomElementDataDTO> elementDataList, String whoModified, String toolNum, String businessUnit, String screenName) throws Exception {
         boolean success = true;
         List<GtCustomData> customDataList = new ArrayList<>();
@@ -2337,7 +2340,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2346,7 +2349,7 @@ public class CustomDataCaptureService {
                 customData.setGtCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
@@ -2366,7 +2369,7 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             customDataList.add(customData);
@@ -2374,7 +2377,7 @@ public class CustomDataCaptureService {
         success = customElementDao.saveOrUpdateObjects(customDataList);
         return success;
     }
-           
+
     public boolean saveIpCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ipsn, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
@@ -2388,7 +2391,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2397,7 +2400,7 @@ public class CustomDataCaptureService {
                 customData.setIpCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
@@ -2416,14 +2419,14 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
     }
-    
+
     public boolean saveRiCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long risn, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
@@ -2437,7 +2440,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2446,7 +2449,7 @@ public class CustomDataCaptureService {
                 customData.setRiCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
@@ -2467,14 +2470,14 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
     }
-    
+
     public void initNewCustomRecord(GUiCustomRecords customRecord, String moduleName, long moduleFk, long moduleRev) {
         customRecord.setRevision(1);
         customRecord.setRStatus("A");
@@ -2496,7 +2499,7 @@ public class CustomDataCaptureService {
         }
         List<GUiElements> customElements = customElementDao.findCustomElements(
                 session, request.getLabel(), request.getElementType(), businessUnits,
-                request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
+                request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
 		request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
@@ -2516,7 +2519,7 @@ public class CustomDataCaptureService {
         response.setCustomElements(customElementsDto);
         return response;
     }
-    
+
     public CustomElementResponseDTO getElementByPk(CustomElementGetByPkDTO request) throws SQLException {
         CustomElementResponseDTO response = new CustomElementResponseDTO();
         GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
@@ -2531,7 +2534,7 @@ public class CustomDataCaptureService {
         response.setCustomElement(customElement);
         return response;
     }
-    
+
     @Transactional
     public CustomElementCreateResponseDTO createOrUpdateCustomElement(CustomElementCreateRequestDTO request) throws SQLException, IOException{
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
@@ -2566,7 +2569,7 @@ public class CustomDataCaptureService {
 
         return null;
     }
-    
+
     public CustomElementDeleteReactivateResponseDTO deleteCustomElement(CustomElementDeleteReactivateRequestDTO request) throws Exception{
         CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
         GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
@@ -2629,7 +2632,7 @@ public class CustomDataCaptureService {
         return success;
     }
 
-    
+
     public DataSegmentAuditTrailDTO getSegmentAuditTrail(CustomElementAuditTrailRequestDTO request) throws SQLException {
         DataSegmentAuditTrailDTO response = new DataSegmentAuditTrailDTO();
         List<GUiElements> customElements = customElementDao.getSegmentAuditTrail(request.getElementId());
@@ -2648,7 +2651,7 @@ public class CustomDataCaptureService {
         response.setCustomElements(customElementsDto);
         return response;
     }
-    
+
     public CaCustomDataGetResponseDTO getCaCustomElementsData(CaCustomDataGetRequestDTO request) throws SQLException{
         CaCustomDataGetResponseDTO response = new CaCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
@@ -2658,7 +2661,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public CustomElementSaveResponseDTO saveCaCustomData(CaCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -2668,7 +2671,7 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-    
+
     public boolean saveCaCustomElementData(List<CaCustomElementDataDTO> elementDataList, String whoModified, long caSn, String caLetter, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(CaCustomElementDataDTO elementData : elementDataList){
@@ -2682,7 +2685,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
+                && (!elementData.isIsMemoTextChanged())
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
@@ -2691,7 +2694,7 @@ public class CustomDataCaptureService {
                 customData.setCaCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
-                customData.setRevision(1);     
+                customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 if(elementData.isCarryForwardData()) {
@@ -2716,14 +2719,14 @@ public class CustomDataCaptureService {
             customData.setEndTime(elementData.getEndTime());
             customData.setElapsedTime(elementData.getElapsedTime());
             //End-----------actual data attributes
-            
+
             customData.setWhoModified(whoModified);
             customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
     }
-    
+
     public GetCustomElementsResponseDTO getCustomElementsByPkList(GetCustomElementRequestDTO request) throws SQLException{
         GetCustomElementsResponseDTO response = new GetCustomElementsResponseDTO();
         List<GUiElements> elements = customElementDao.getAllElementsByPk(request.getCustomElementPkList());
@@ -2742,7 +2745,7 @@ public class CustomDataCaptureService {
         response.setElements(customElementsDto);
         return response;
     }
-    
+
     public CreateOperationTimeLapseResponseDTO saveOrUpdateOperationTimeLapseData(CreateOperationTimeLapseRequestDTO req) throws SQLException, Exception{
         CreateOperationTimeLapseResponseDTO response = new CreateOperationTimeLapseResponseDTO();
         List<OperationTimeLapseData> operationTimeLapseDataList = req.getTimeLapseEventData();
@@ -2751,10 +2754,10 @@ public class CustomDataCaptureService {
                 , operationTimeLapseDataList.get(0).getModulePk());
         if(tempOperationTimeLapseDataList != null) {
             response.setTimeLapseEventData(tempOperationTimeLapseDataList);
-        }   
+        }
         return response;
     }
-            
+
     public CreateOperationTimeLapseResponseDTO getOperationTimeLapse(GetOperationTimeLapseRequestDTO req) throws SQLException, Exception{
         CreateOperationTimeLapseResponseDTO response = new CreateOperationTimeLapseResponseDTO();
         List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getOperationTimeLapseList(req.getgOperationPk(),req.getgUiElementPk(), req.getModulePk());
@@ -2802,10 +2805,10 @@ public class CustomDataCaptureService {
             }
         }
     }
-    
+
     public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(GetCustomDataCalcRunTimeDataForSnRequestDTO req) throws SQLException {
         GetCustomDataCalcRunTimeDataForSnResponseDTO response = new GetCustomDataCalcRunTimeDataForSnResponseDTO();
-        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getElementId(), req.getBusinessUnit(), 
+        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getElementId(), req.getBusinessUnit(),
                 req.getSnTransHistSnsn(), req.getBatchNumber());
         if(customData != null) {
             SnCustDataCalcHistDTO responseDto = new SnCustDataCalcHistDTO();
@@ -2822,7 +2825,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     public SaveCustomDataCalcRunTimeForSnResponseDTO saveCustomDataCalcRunTimeDataForSn(SaveCustomDataCalcRunTimeForSnRequestDTO req) throws SQLException {
         SaveCustomDataCalcRunTimeForSnResponseDTO response = new SaveCustomDataCalcRunTimeForSnResponseDTO();
         SnCustDataCalcHistDTO dto = req.getSnCustDataCalc();
@@ -2847,7 +2850,7 @@ public class CustomDataCaptureService {
         }
         return response;
     }
-    
+
     private void updateAttributeForTimeLapseEvent(GUiElements element) throws SQLException, IOException {
         Clob clob = element.getAttributes();
         String jsonString = clob.getSubString(1, (int) clob.length());
@@ -2861,10 +2864,10 @@ public class CustomDataCaptureService {
             customElementDao.saveOrUpdateGUiElement(element, attributes);
         }
     }
-    
+
     public void copyOperationTimeLapseEventData(List<GOperation> oldOperationList, List<GOperation> newOperationList) throws SQLException {
         List<OperationTimeLapseData> timeLapseDataToSave = new ArrayList<>();
-        for(int i=0 ;i<oldOperationList.size();i++) { 
+        for(int i=0 ;i<oldOperationList.size();i++) {
             GOperation oldOperationRecord = oldOperationList.get(i);
             GOperation newOperationRecord = newOperationList.get(i);
             if(oldOperationRecord != null && newOperationRecord != null) {
@@ -2878,7 +2881,7 @@ public class CustomDataCaptureService {
                         .collect(Collectors.toList());
                 if(timeLapseElements.size() > 0) {
                     for(CustomElementDTO element : timeLapseElements) {
-                        List<OperationTimeLapseData> timeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(), 
+                        List<OperationTimeLapseData> timeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(),
                                 element.getGUiElementsPk(), oldOperationRecord.getRevision());
                         for (int j = 0; j < timeLapseData.size(); j++) {
                             OperationTimeLapseData item = timeLapseData.get(j);
@@ -2896,13 +2899,13 @@ public class CustomDataCaptureService {
                                 item.setOperationCodeCollectionPk(newOperationRecord.getGOperationPk());
                             }
                         }
-                        
+
                         timeLapseDataToSave.addAll(timeLapseData);
                     }
                 }
             }
         }
-        
+
         customElementDao.saveOrUpdateObjects(timeLapseDataToSave);
     }
 
