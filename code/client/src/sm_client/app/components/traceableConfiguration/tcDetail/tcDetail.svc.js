@@ -1,4 +1,4 @@
-// LINT_TAG FF135545BF0F59783E864B245AB5B7E4E6BC8414874AE8602EAA68FF7A6B7757
+// LINT_TAG 839B83327EB4B4FF5D11ABF2BF6C70D312A0FBB83E10606A31106EE188E10834
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2564,7 +2564,7 @@ class tcDetailService {
                 }
                 if ( cont ) {
                     let rows = [];
-                    thisScope.mapSource._store._array.forEach( function ( element ) {
+                    thisScope.tcLowerLevelList.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
                             let row = angular.copy(element);
                             row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
@@ -2589,9 +2589,8 @@ class tcDetailService {
                             let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
                             let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
-                            let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
-                            let failedRow = thisScope.tcLowerLevelList[rowIndex];
-                            thisScope.failedRow = thisScope.tcLowerLevelList[rowIndex];
+                            let failedRow = thisScope.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
+                            thisScope.failedRow = failedRow;
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
                             thisScope.isApplyClicked = false;
                         } else {
