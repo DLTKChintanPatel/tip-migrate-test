@@ -1,4 +1,4 @@
-// LINT_TAG B7AEB7C92EAA8ED9BD049C40838CEDB21F59178997E632DAD066FCFDDC4F1301
+// LINT_TAG 4493C623AA535AFDBE1A6647CE766F3F104C2C29734B6F1EE08EDFD096DE68EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -192,7 +192,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
         this.inventoryCheckCalledInternally = false;
-
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
@@ -15639,6 +15638,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 angular.element('#sfeWarningMess').modal('show');
+                if (message === "TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO"
+                    || message === "TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO") {
+                    this.recordTraceability();
+                }
             } else {
                 this.recordTraceability();
             }
@@ -21863,6 +21866,54 @@ class ShopFloorExecutionController extends ComponentController {
             || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
         this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
         return isOperationNotesReadOnly;
+    }
+    openWoBomModal() {
+        this.domain.woBOMGridContainer = this.enums.SFE_TRACEABILITY_BOM_GRID_CONTAINER;
+        this.domain.woBOMGridGenericName = this.enums.SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME;
+        this.domain.woBOMGridConfig = this.listBomGridConfig();
+        this.domain.woBOMGridData = [];
+        this.getWoBOM();
+        angular.element('#sfeWoBOMGrid').modal('show');
+    }
+
+    getWoBOM() {
+        let self = this;
+        if (lodash.get(self.domain.selectedWorkOrderData, "workOrder", null)) {
+            let request = {
+                "workOrder":    self.domain.selectedWorkOrderData.workOrder,
+                "businessUnit": self.userData.businessUnit,
+                "partNumber":   lodash.get(self.domain.selectedWorkOrderData, "partNumber", null)
+            };
+
+            self.shopFloorExecutionService.getWoBOM(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        self.domain.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        angular.element('#sfeWoBOMGrid').modal('hide');
+                    } else {
+                        self.domain.woBOMGridData = data.snBomLower;
+                    }
+                });
+        }
+    }
+
+    listBomGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.shopFloorExecutionService.getBomGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 500;
+
+        gridConfig.bindingOptions = {
+            'dataSource': 'vm.results',
+        };
+
+        return gridConfig;
     }
 }
 
