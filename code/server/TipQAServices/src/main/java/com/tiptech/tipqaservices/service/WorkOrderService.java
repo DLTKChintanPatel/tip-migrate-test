@@ -1,4 +1,4 @@
-// LINT_TAG E97A67E987357F061CA3F8878DC03F6D6A4F1342117C10A336B864AE0881256C
+// LINT_TAG 98B3C06178F48F6611EE9A194E1B94AF6B959933F73C6A4BEA70A0635560B524
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -468,7 +468,7 @@ public class WorkOrderService {
             int holdCloseCnt = 0;
             int reworkCloseCnt = 0;
             int closeCnt = 0;
-
+            int reworkCnt = 0;
             nextNc:
             for(Nonconform nc : ncList) {
                 // get NC_TYPE
@@ -518,7 +518,7 @@ public class WorkOrderService {
                                 && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                            reworkCnt++;
+                            reworkCnt = reworkCnt + 1;
                         }
                         continue nextNc;
                     }
