@@ -2892,6 +2892,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = GWOPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
         sb.append("WHERE GWOPS.WORK_ORDER = :workOrder \n");
         sb.append("AND GWOPS.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("AND GWOPS.R_STATUS = 'A' \n");
         sb.append("AND GWOPS.STEP_SN IN ( SELECT MAX (STEP_SN) \n ");
         sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("    WHERE     WORK_ORDER = :workOrder \n ");

@@ -1630,6 +1630,16 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getDmDocument(session, businessUnit, dmsn);
     }
+
+    public List<DmDocument> documentLoadProcessedChildDocuments(List<Long> childSns, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(DmDocument.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("dmsn", childSns));
+        List<DmDocument> childDocs = cr.list();
+        return childDocs;
+
+    }
     
     public DmDocument getDmDocument(Session session, String businessUnit, long dmsn ) {
         Criteria ca = session.createCriteria(DmDocument.class);
