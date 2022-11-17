@@ -2,20 +2,18 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 11/16/2022
+       date: 11/17/2022
    versions: 10.0.0.17
       issue: TWJ-8212
-       desc: Add Total Run Hours column into G_WORK_ORDER_OPERATION_STEPS
+       desc: Populate Total Run Hours column of G_WORK_ORDER_OPERATION_STEPS for older data.
 */
 
 DECLARE 
 	filename varchar(10);
 	res NUMBER;
-	column_exists EXCEPTION;
-	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o221116a';
+	filename := 'o221117b';
 	res := update_BEGIN_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN
@@ -33,9 +31,11 @@ BEGIN
 
 		
 		BEGIN
-			EXECUTE IMMEDIATE 'ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD TOTAL_RUN_HOURS NUMBER(36,4) NULL';
-			EXCEPTION
-				WHEN column_exists THEN NULL;
+			EXECUTE IMMEDIATE 
+				'UPDATE (SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_WORK_ORDERS.* FROM G_WORK_ORDER_OPERATION_STEPS JOIN G_WORK_ORDERS 
+				ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND 
+				G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS > 0) 
+				SET TOTAL_RUN_HOURS = (ORDER_QTY * OPERATION_HOURS)';
 		END;
 
 		-- ----------------------------------------------------------------------

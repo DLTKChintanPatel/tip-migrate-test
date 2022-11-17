@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis Solutions
-       date: 11/16/2022
+       date: 11/17/2022
    versions: 10.0.0.17
       issue: TWJ-8212
        desc: Populate Total Run Hours column of G_WORK_ORDER_OPERATION_STEPS for older data.
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm221116b'
+select @filename = 'm221117b'
 DECLARE @res int
 
 DECLARE @cnt int
