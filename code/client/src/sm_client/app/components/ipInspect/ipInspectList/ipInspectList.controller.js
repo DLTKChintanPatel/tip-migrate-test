@@ -343,8 +343,8 @@ class IpInspectListController extends IpInspectController {
                             "store":    self.domain.ipInspectListGridData,
                             "paginate": false
                         } );
+                        self.domain.ipSelectRow = null;
                         if ( self.domain.ipInspectListGridData.length > 0 ) {
-                            self.domain.ipSelectRow = null;
                             self.domain.currentIpRecordIndex = 0;
                             self.firstLoad = true;
                         }
