@@ -1,4 +1,4 @@
-// LINT_TAG 5576C6305733C51752C2490436268C65D23A0E11EF493B1EFF6D40C55F42DAA7
+// LINT_TAG 81004A131403BC4589E004C1AA79A3EF85650E81984217961C5550AB62C17B79
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -20,7 +20,7 @@ class ncVoidFormController extends ncVoidController {
 
     initialize() {
         $log.info("initialize domain", this.domain);
-        if ( this.domain ) {
+        if ( this.domain &&  this.domain.currentVoidRecord && this.domain.currentVoidRecord.businessUnit) {
             this.query = angular.copy(this.domain.currentVoidRecord);
             this.getNcType(this.query).then((ncType)=>{
                 this.isVoidAllowed = this.isVoidAllowedForNcTypeRev(this.query, ncType);
