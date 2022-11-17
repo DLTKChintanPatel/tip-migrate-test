@@ -7,7 +7,7 @@
                 </div>
                 <div class="col-sm-8">
                     <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.cmRptType" ng-disabled="!vm.domain.newRecord"
-                    ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type')" >
+                    ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:054')" >
                 </div>
             </div>
             <div class="row equal-margin">
@@ -17,7 +17,7 @@
                 <div class="col-sm-8">
                     <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.cmRptTypeOrder"
                     ng-change="vm.dataModified()" max="9999999999" min="-9999999999" onkeypress="if(this.value.length == 10) return false;"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:055')" >
                 </div>
             </div>
             <div class="row equal-margin">
@@ -26,7 +26,7 @@
                 </div>
                 <div class="col-sm-8">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:056')" >
                 </div>
             </div>
         </div>
@@ -42,7 +42,7 @@
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader"
                         ng-change="vm.dataModified()" max="7" min="0"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:057')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_BODY}}</label>
@@ -50,7 +50,7 @@
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesBody"
                         ng-change="vm.dataModified()" max="7" min="0"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:058')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_FOOTER}}</label>
@@ -58,7 +58,7 @@
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter"
                         ng-change="vm.dataModified()" max="7" min="0"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:059')" >
                     </div>
                 </div>
             </fieldset>

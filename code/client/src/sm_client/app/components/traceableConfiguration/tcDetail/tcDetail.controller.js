@@ -1,4 +1,4 @@
-// LINT_TAG 430CD77DC6513011A8D440777900E92A6C8F4986D1A4E70B967888E2A191D3B1
+// LINT_TAG 6308B836315E5F440ABA958975DD420336F05724A23CAABB5455346C361A755B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1140,10 +1140,10 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.onCellClick = (e) => {
             if (self.haveChangesBeenMade == false && !e.component.hasEditData()) {
                 if (e.rowType != "header") {
-                    self.newRec = self.tcLowerLevelList.indexOf(e.data);
+                    self.newRec = self.lowerGridResults.indexOf(e.data);
                     if (e.column && e.column.type != "selection" && self.newRec >= 0) {
-                        e.component.selectRowsByIndexes(self.newRec, false);
-                        self.currentLowerRecord = self.tcLowerLevelList[self.newRec];
+                        e.component.selectRows([ e.key ], false);
+                        self.currentLowerRecord = e.data;
                     }
                     self.customEditField = e.data;
                     self.oldDataForCancel = angular.copy(e.data);
@@ -2296,6 +2296,7 @@ class TcDetailController extends TraceableConfigurationController {
                                             this.continueWithoutSaving = true;
                                             // sfeTcDetailFrom.$pristine = true;
                                             this.snUpperLevel = data.data.snUpperLevel;
+                                            this.updateGridIndex(this.snUpperLevel);
                                             this.domain.upperLevelComments = data.data.upperLevelComments;
                                             this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
                                             this.domain.tcSelectedRow.deviceApproved = data.data.snUpperLevel.deviceApproved;
@@ -2320,6 +2321,14 @@ class TcDetailController extends TraceableConfigurationController {
                 });
             }
         });
+    }
+    
+    updateGridIndex(upperLevelRc) {
+        let index = -1;
+        index = this.domain.tcList.findIndex(item => item.ulsn == upperLevelRc.ulsn  && item.businessUnit == upperLevelRc.businessUnit);
+        if (index != -1) {
+            this.domain.tcList[index] = upperLevelRc;
+        }
     }
 
     clickCancel ( sfeTcDetailFrom ) {
@@ -3773,11 +3782,19 @@ class TcDetailController extends TraceableConfigurationController {
                     this.dataService.updateDrillDownOperations(params).then(data => {
                         if (data.data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.reloadTcDetail();
                         }
                     });
+                } else {
+                    this.reloadTcDetail();
                 }
             });
         }
+    }
+
+    reloadTcDetail() {
+        this.$state.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
     }
 
     validateModifyKeyData() {

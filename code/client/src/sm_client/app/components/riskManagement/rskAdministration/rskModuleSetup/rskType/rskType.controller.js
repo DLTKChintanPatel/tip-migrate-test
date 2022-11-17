@@ -1,4 +1,4 @@
-// LINT_TAG 9B3BFCC760149B8480230DB9FF047E11C5211552B5D1D892EAA219A86382CD07
+// LINT_TAG 7DF36945260511532008E5DF31B18F016263D7697E7132A8BD7994FC8AB8A758
 'use strict';
 
 import $log from 'hlog';
@@ -335,10 +335,10 @@ class RskTypeController extends ComponentController {
             "resetEscIfReassign":          true,
             "limitReassignToAuthor":       false,
             "sendTaskEmailApproved":       true,
-            "notifiTempltReassigned":      'Default Reassignment Template',
-            "notifiTempltWarnUser":        'Default Warn User Template',
-            "notifiTempltEscalation":      'Default Escalation Template',
-            "notifiTempltTaskCompleted":   'Default Task Plan Template',
+            "notifiTempltReassigned":      'Default RSK Reassignment Template',
+            "notifiTempltWarnUser":        'Default RSK Warn User Template',
+            "notifiTempltEscalation":      'Default RSK Escalation Template',
+            "notifiTempltTaskCompleted":   'Default RSK Task Plan Template',
             "escNotifyNew":                null,
             "escOverdueNew":               null,
             "escNotifyWp":                 null,

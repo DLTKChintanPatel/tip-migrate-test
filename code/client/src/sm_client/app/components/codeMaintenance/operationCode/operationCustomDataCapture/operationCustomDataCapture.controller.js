@@ -1,4 +1,4 @@
-// LINT_TAG A01090EA2094F82165CE93A2852BF6EB2CAAFFEB8C437AE278D6D50EAC1DAF28
+// LINT_TAG D372F032B3995B6B29BEA291D4515C2AA7EF933E33857BC810D900140086250A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,6 +31,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
+        this.domain.createNewDisable = false;
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -84,6 +85,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }
+        } else {
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
         }
     }
 
@@ -319,7 +323,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.whoModified = null;
         this.customRecordRev = null;
         this.applyUserAccess();
-        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
+        this.domain.deleteDisable = this.domain.currentSelectedOperationRecord.planNumber ? true : !this.domain.isRecordEditableBasedOnOpMethod();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
@@ -1059,7 +1063,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     setScreenViewOnly () {
         this.screenIsViewOnly = true;
-        this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         super.setScreenViewOnly( [ this.customDataCaptureView ] );
     }

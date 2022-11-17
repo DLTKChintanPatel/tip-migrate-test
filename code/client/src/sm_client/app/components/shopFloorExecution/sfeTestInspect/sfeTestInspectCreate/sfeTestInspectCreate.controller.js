@@ -1,4 +1,4 @@
-// LINT_TAG 9BE6B727B30C02410DC7565A886F4FCB17DB2E56C85A24E8F73BEBE40B156636
+// LINT_TAG C4353034E78A69C3313D41B96AA7C196FFF7D973D63CC938BE40AAE536E5F1D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1399,17 +1399,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            runClockOff( this.userData.loginId, this.domain, this).then( result => {
-                if ( result.clockedOff ) {
-                    this.getFinalClockState();
-                } else {
-                    this.navBack();
-                }
-            });
-        } else {
-            this.navBack();
-        }
+        this.getUserPreference().then(() => { 
+            if (this.ClockOffCompletingSFEOP) {
+                runClockOff( this.userData.loginId, this.domain, this).then( result => {
+                    if ( result.clockedOff ) {
+                        this.getFinalClockState();
+                    } else {
+                        this.navBack();
+                    }
+                });
+            } else {
+                this.navBack();
+            }
+        });   
     }
 
     getFinalClockState() {

@@ -1,4 +1,4 @@
-// LINT_TAG 508CCD51DA04C2AB4DF10AE5E47158E365A6997FC76FE655512B9B8B48AEC20B
+// LINT_TAG 6506AB3C28504EB3E175E48EC9349A58866C78E38EC98A107ECFC322CFD16FB9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1729,22 +1729,24 @@ class IpInspectResultController extends IpInspectController {
                     woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
-                    if (this.domain.locus == "SFE") {
-                        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-                            this.domain.externalDomain.offClockOffWarn = true;
-                            runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                                this.domain.externalDomain.offClockOffWarn = false;
-                                if ( result.clockedOff ) {
-                                    this.getFinalClockState();
-                                }
-                            });
-                        }
-                        if (data.operationStepComplete != true) {
-                            this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                        } else {
-                            this.$scope.$emit('REFRESH_CURRENT_DATA');
-                        }
-                    }
+                    this.getUserPreference().then(() => { 
+                        if (this.domain.locus == "SFE") {
+                            if (this.ClockOffCompletingSFEOP) {
+                                this.domain.externalDomain.offClockOffWarn = true;
+                                runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                    this.domain.externalDomain.offClockOffWarn = false;
+                                    if ( result.clockedOff ) {
+                                        this.getFinalClockState();
+                                    }
+                                });
+                            }
+                            if (data.operationStepComplete != true) {
+                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                            } else {
+                                this.$scope.$emit('REFRESH_CURRENT_DATA');
+                            }
+                        } 
+                    });
                 });
                 //need to add in flag for operation not being complete
                 if (this.domain.locus != "SFE" || data.operationStepComplete != true) {
@@ -3343,10 +3345,12 @@ class IpInspectResultController extends IpInspectController {
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
                 this.defaultOperationCode = userPrefdata.defaultOperationCode;
                 this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+                this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
             } else {
                 this.enableDefaultOperationCodeForNewTC = false;
                 this.defaultOperationCode = '';
                 this.promptWhenSNAssignTCCreateIsInited = false;
+                this.ClockOffCompletingSFEOP = false;
             }
         } );
     }

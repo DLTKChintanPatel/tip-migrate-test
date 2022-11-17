@@ -1,4 +1,4 @@
-// LINT_TAG 660CC4A268C2FEDFEF91A53259BCA7ECE2DF9D190BF89FF2B26CE955D3873017
+// LINT_TAG 4493C623AA535AFDBE1A6647CE766F3F104C2C29734B6F1EE08EDFD096DE68EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -192,7 +192,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
         this.inventoryCheckCalledInternally = false;
-
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
@@ -921,8 +920,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("qeQueryBegin");
 
         if (this.domain.customElementsUpdated || this.domain.isBatchRecordEdited) {
-            let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showSaveCancelChangesWarningMessage();
             return;
         }
         this.setQuickQueryEntry(true);
@@ -1897,6 +1895,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
+        self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
@@ -1994,6 +1993,8 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData));
                     self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData)
                         || selectedRow.isStepReversedFromComplete == "T");
+                    self.domain.currentOperationInfo.isOperationNotesReadOnly = selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I"
+                        || self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData);
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
                         self1.scope.$broadcast('OPERATION_CHANGED');
                         self.domain.opChngEventBroadcastedFromOpSelChange = true;
@@ -2005,6 +2006,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                     self.domain.currentOperationInfo.isOperationEditable = false;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     self.domain.userHasSkill = false;
                     self.disableSubMenu(self, true);
                     if (!self.$state.current.name.includes('sfelist')) {
@@ -2043,6 +2045,7 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.timeout(() => {
                                             self.domain.currentOperationInfo.isOperationEditable = true;
                                             self.domain.currentOperationInfo.isOperationReadOnly = false;
+                                            self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                                             self.domain.currentOperationInfo.hasBeenOverridden = true;
                                             self.domain.currentOperationInfo.overrideComments = overrideComments;
                                             self.domain.currentOperationInfo.overrideAttachmentGrp = this.skillLevelOverrideListData[0].overrideAttachmentGrp;
@@ -2445,6 +2448,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             self.domain.currentOperationInfo.isOperationEditable = true;
                             self.domain.currentOperationInfo.isOperationReadOnly = false;
+                            self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                             self.domain.currentOperationInfo.hasBeenOverridden = true;
                             self.domain.currentOperationInfo.overrideComments = self.overrideComments;
                             self.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
@@ -2881,11 +2885,13 @@ class ShopFloorExecutionController extends ComponentController {
                     if (hasOpenNcList) {
                         this.domain.currentOperationInfo.isOperationEditable = true;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
+                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     }
                 } else {
                     if (hasOpenNcList) {
                         this.domain.currentOperationInfo.isOperationEditable = false;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
+                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     }
                 }
             });
@@ -2944,6 +2950,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData(groupManagementInfo) {
+        if (this.domain.customElementsUpdated) {
+            this.showSaveCancelChangesWarningMessage();
+            return;
+        }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
             runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
@@ -3023,7 +3033,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     updateShopDataViewOnlyFlag(viewOnly = false) {
-        this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps
+        this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
@@ -4245,6 +4255,11 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
+            if (!this.domain.customElementsUpdated) {
+                this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
+                    this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
+                });
+            }
         };
 
         gridConfig.onRowClick = (e) => {
@@ -4252,8 +4267,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.domain.customElementsUpdated) {
                     e.cancel = true;
                     e.component.selectRowsByIndexes(this.domain.opResIndex);
-                    let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-                    this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showSaveCancelChangesWarningMessage();
                 } else if (e.rowType == 'data') {
                     $log.info('onRowClick', e);
                     let selectedRow = e.data;
@@ -4301,6 +4315,11 @@ class ShopFloorExecutionController extends ComponentController {
             getToolBarConfig(e, self, self.domain.sfeOperationQuickGridContainer, self.domain.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    createDefferForSingleQuantity() {
+        this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo = this.$q.defer();
+        return this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo.promise;
     }
 
     getOperationQuickGridColumns(lang) {
@@ -4525,6 +4544,13 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment":    'center',
                 "dataField":    'operator',
                 "caption":      lang.OPERATOR_ASSIGNED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRunHours',
+                "caption":      lang.TOTAL_RUN_HOURS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
@@ -5700,7 +5726,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getUserPreference().then(() => {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
-                                if (this.clockOnActive && data.data.isStepComplete == true && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                                if (this.clockOnActive && data.data.isStepComplete == true) {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
@@ -8336,6 +8362,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     unsavedChangesInDataCollectionTab() {
+        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+        if (this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
+            return false;
+        }
         let customDataEdited = false;
         for (let key in this.editCustomDataRow) {
             if (this.editCustomDataRow[key]) {
@@ -12535,6 +12565,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     dataCollectionClicked(event) {
+        this.triggerAutomaticBatchCreationForSingleQtyWO(this.customDataCaptureView, false);
         if (this.selectedTab == '') {
             var element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
             var showMaterialExpirationPrompt = element && element.requireInventoryItems == 'T' ? true : false;
@@ -14534,6 +14565,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.recordIsViewOnly = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep)
             && !groupManagementInfo) || sfeViewOnly || !this.doesUserHaveSkill();
 
+        this.domain.isBatchRecordEdited = !this.recordIsViewOnly;
+        this.domain.customElementsUpdated = !this.recordIsViewOnly;
+
         // if(!this.objectIsEmpty(groupManagementInfo)) {
         //     groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
         //     groupManagementInfo.status = "O";
@@ -14802,6 +14836,9 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.fetchTimeLapseGridInfoAndUpdateView(this.domain.timeLapseGridFetchInfo, this.domain.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
                             }
                         }
+                        if (this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo) {
+                            this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo.resolve(this.customDataCaptureInstView);
+                        }
                     }
                     let index = this.waitingBatchInfo.findIndex(([ item, promise2 ]) => item == groupManagementInfo);
                     this.waitingBatchInfo.splice(index, 1);
@@ -15051,7 +15088,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
             runClockOn( this.userData.loginId, this.domain, this).then( result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
@@ -15077,7 +15114,9 @@ class ShopFloorExecutionController extends ComponentController {
             return;
         }
         if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
-            if (this.domain.workOrderSerializable) {
+            if (orderQty === 1) {
+                this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction, false);
+            } else if (this.domain.workOrderSerializable) {
                 this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction, true);
             } else {
                 this.openWorkingQuantityModal(orderQty).then((data) => {
@@ -15541,6 +15580,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.checkShopDataInEditState()) {
             this.enableShopData(this, false);
             this.domain.currentOperationInfo.isOperationReadOnly = true;
+            this.domain.currentOperationInfo.isOperationNotesReadOnly = true;
             this.scope.$broadcast('OPERATION_CHANGED');
         }
     }
@@ -15598,6 +15638,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 angular.element('#sfeWarningMess').modal('show');
+                if (message === "TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO"
+                    || message === "TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO") {
+                    this.recordTraceability();
+                }
             } else {
                 this.recordTraceability();
             }
@@ -17516,8 +17560,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupManagementOkClick() {
         if (!this.disableSaveDataCollection() || this.domain.allowGroupManagementWoGridCellEdit) {
-            let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showSaveCancelChangesWarningMessage();
         } else {
             angular.element('#sfeGroupManagement').modal('hide');
             this.clearGroupManagementInfo();
@@ -17839,6 +17882,9 @@ class ShopFloorExecutionController extends ComponentController {
                                         groupNames.push(record.groupName);
                                         groupsToShow.push(record);
                                     } else {
+                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap[record.groupNo])) {
+                                            this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        }
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                     }
                                 });
@@ -19560,7 +19606,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableReverseFunction() {
-        return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
+        return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
             this.objectIsEmpty(this.domain.selectedWorkOrderData) || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) ||
             this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation() || !this.doesUserHaveSkill();
     }
@@ -19781,6 +19827,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.clear();
         this.domain.clearDomainForClearScreen();
         this.dataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
+        this.dataService.setSelectedWorkOrderData();
+        this.dataService.setCurrentOperationInfo();
         let goToState = 'app.shopfloorexecution.sfelist';
         if (this.$state.current.name == goToState) {
             this.$state.go(goToState, { 'reload': goToState });
@@ -21546,7 +21594,7 @@ class ShopFloorExecutionController extends ComponentController {
     groupBatchCreateDisable() {
         let groupManagementInfo = this.domain.selectedGroupManagementWoTabListingRow;
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return sfeViewOnly || this.domain.isBatchRecordEdited || groupManagementInfo.workOrderQty === this.domain.totalBatchQty
+        return sfeViewOnly || this.domain.isBatchRecordEdited || lodash.get(groupManagementInfo, "workOrderQty", null) === this.domain.totalBatchQty
         || (this.domain.selectedGroupManagementWoTabListingRow && this.domain.selectedGroupManagementWoTabListingRow.batchNumber)
         || (!this.objectIsEmpty(groupManagementInfo) && this.isNullOrEmpty(groupManagementInfo.startLoginId));
     }
@@ -21797,6 +21845,75 @@ class ShopFloorExecutionController extends ComponentController {
     setSfeOperationQuickGridData(data) {
         this.domain.sfeOperationQuickGridData = data ? data : [];
         this.dataService.setSfeOperationQuickGridData(this.domain.sfeOperationQuickGridData);
+    }
+
+    triggerAutomaticBatchCreationForSingleQtyWO(customDataCapture, isFromSfeInstruction) {
+        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+        let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
+        if (lodash.size(customDataCapture) > 0 && lodash.size(this.domain.batchList) === 0 && orderQty === 1) {
+            this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+        }
+    }
+
+    showSaveCancelChangesWarningMessage() {
+        let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    isOperationNotesReadOnly() {
+        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+        let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
+            || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
+        this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        return isOperationNotesReadOnly;
+    }
+    openWoBomModal() {
+        this.domain.woBOMGridContainer = this.enums.SFE_TRACEABILITY_BOM_GRID_CONTAINER;
+        this.domain.woBOMGridGenericName = this.enums.SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME;
+        this.domain.woBOMGridConfig = this.listBomGridConfig();
+        this.domain.woBOMGridData = [];
+        this.getWoBOM();
+        angular.element('#sfeWoBOMGrid').modal('show');
+    }
+
+    getWoBOM() {
+        let self = this;
+        if (lodash.get(self.domain.selectedWorkOrderData, "workOrder", null)) {
+            let request = {
+                "workOrder":    self.domain.selectedWorkOrderData.workOrder,
+                "businessUnit": self.userData.businessUnit,
+                "partNumber":   lodash.get(self.domain.selectedWorkOrderData, "partNumber", null)
+            };
+
+            self.shopFloorExecutionService.getWoBOM(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        self.domain.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        angular.element('#sfeWoBOMGrid').modal('hide');
+                    } else {
+                        self.domain.woBOMGridData = data.snBomLower;
+                    }
+                });
+        }
+    }
+
+    listBomGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.shopFloorExecutionService.getBomGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 500;
+
+        gridConfig.bindingOptions = {
+            'dataSource': 'vm.results',
+        };
+
+        return gridConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E41E06806FD597B15D898F427263B1F396177368426593262814635E82BDEAD1
+// LINT_TAG 1A4026BB5DDF6F6C1094DD82F0BAEE4A18ADFD987039DB58A57D946D62A14938
 /**
  * Base controller class
  */
@@ -1914,6 +1914,26 @@ class ComponentController {
                 "allowedTargets": [ 'images' ],
                 "enabled":        true
             },
+            "onFocusIn": (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+
+                instance.getModule("keyboard").bindings.tab = [ {
+                    "key":     'tab',
+                    "handler": function(range) {
+                        quillInstane.insertText(range.index, "\xA0\xA0\xA0\xA0", "user");
+                        quillInstane.setSelection(range.index + 4, 0);
+                    }
+                } ];
+
+                instance.getModule("keyboard").bindings.space = [ {
+                    "key":     'space',
+                    "handler": function(range) {
+                        quillInstane.insertText(range.index, "\xA0", "user");
+                        quillInstane.setSelection(range.index + 1, 0);
+                    }
+                } ];
+            },
             "toolbar": {
                 "multiline": false,
                 "items":     [
@@ -1933,10 +1953,6 @@ class ComponentController {
                     "strike",
                     "underline",
                     "separator",
-                    "alignLeft",
-                    "alignCenter",
-                    "alignRight",
-                    "alignJustify",
                     "separator",
                     {
                         "name":           "header",
@@ -1953,8 +1969,6 @@ class ComponentController {
                     "image",
                     "separator",
                     "clear",
-                    "codeBlock",
-                    "blockquote"
                 ]
             }
         };
@@ -3408,6 +3422,26 @@ export function getDefaultHtmlEditorConfig() {
             "allowedTargets": [ 'images' ],
             "enabled":        true
         },
+        "onFocusIn": (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+
+            instance.getModule("keyboard").bindings.tab = [ {
+                "key":     'tab',
+                "handler": function(range) {
+                    quillInstane.insertText(range.index, "\xA0\xA0\xA0\xA0", "user");
+                    quillInstane.setSelection(range.index + 4, 0);
+                }
+            } ];
+
+            instance.getModule("keyboard").bindings.space = [ {
+                "key":     'space',
+                "handler": function(range) {
+                    quillInstane.insertText(range.index, "\xA0", "user");
+                    quillInstane.setSelection(range.index + 1, 0);
+                }
+            } ];
+        },
         "toolbar": {
             "multiline": false,
             "items":     [
@@ -3427,10 +3461,6 @@ export function getDefaultHtmlEditorConfig() {
                 "strike",
                 "underline",
                 "separator",
-                "alignLeft",
-                "alignCenter",
-                "alignRight",
-                "alignJustify",
                 "separator",
                 {
                     "name":           "header",
@@ -3446,9 +3476,7 @@ export function getDefaultHtmlEditorConfig() {
                 "link",
                 "image",
                 "separator",
-                "clear",
-                "codeBlock",
-                "blockquote"
+                "clear"
             ]
         }
     };
