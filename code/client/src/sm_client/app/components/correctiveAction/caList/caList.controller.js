@@ -1,4 +1,4 @@
-// LINT_TAG 3C7E76473519D46FEE72B4A16C46E9A4477C75652E13677189103140132E8A5
+// LINT_TAG CA8C44BF6CA9006C51D962D8C7A2A2A6A5E84B7357C5DAE6E6BBBDBB4BA4769D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -77,16 +77,15 @@ class CaListController extends CorrectiveActionController {
         } );
 
         if ( this.vari ) {
-        //    $log.info("this.vari", this.vari );
-            this.domain.pwadminLoaded.then(() => {
-                this.caListGridConfig = this.getListGridConfig( this.vari );
-            });
+            //this.domain.pwadminLoaded.then(() => {
+            this.caListGridConfig = this.getListGridConfig( this.vari );
+            //});
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                this.domain.pwadminLoaded.then(() => {
-                    this.caListGridConfig = this.getListGridConfig( this.vari );
-                });
+                // this.domain.pwadminLoaded.then(() => {
+                this.caListGridConfig = this.getListGridConfig( this.vari );
+                // });
             } );
         }
 
