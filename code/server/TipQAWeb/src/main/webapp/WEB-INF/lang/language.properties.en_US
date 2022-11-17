@@ -11558,3 +11558,4 @@ SKILL_LEVEL_REQUIRES_TETS_SCORE = Skill Level (%1%) requires that a Test Score i
 SEQUENCE_NUMBER_CANNOT_BE_BLANK = The Sequence Number cannot be blank
 SEQUENCE_NUMBER_NOT_FOUND = The Sequence Number cannot be found
 SEQUENCE_NUMBER_NEEDS_INSPECTION_STATUS_OF_COMPLETED = The Sequence Number entered needs to have an Inspection Status of Completed
+TOTAL_RUN_HOURS = Total Run Hours

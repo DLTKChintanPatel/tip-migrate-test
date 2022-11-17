@@ -1,4 +1,4 @@
-// LINT_TAG F4413A66356A6E7B9CEF95563A053E856EE0C446957721A20993192FF807BEA7
+// LINT_TAG 8993219CD04D5EE9F2E428F91D40E9E00FD9E46A6221779AD3047DF3325AEDAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,8 @@ public class WoOpStepResultDTO {
     private String operator;
     private Long GOperationHistPk;
 
+    private BigDecimal totalRunHours;
+
     public WoOpStepResultDTO () {
         super();
     }
@@ -136,6 +138,7 @@ public class WoOpStepResultDTO {
         this.GOperationHistPk = element[47] == null ? null : ((BigDecimal) element[47]).longValue();
         //not seeing this set anywhere
         this.operator = (String) element[48];
+        this.totalRunHours = (BigDecimal) element[49];
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -544,6 +547,14 @@ public class WoOpStepResultDTO {
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public BigDecimal getTotalRunHours() {
+        return totalRunHours;
+    }
+
+    public void setTotalRunHours(BigDecimal totalRunHours) {
+        this.totalRunHours = totalRunHours;
     }
 
     @Override
