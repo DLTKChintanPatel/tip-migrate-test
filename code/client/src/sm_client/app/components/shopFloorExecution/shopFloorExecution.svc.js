@@ -1,4 +1,4 @@
-// LINT_TAG 13239B979F069C6490A8D5781E83A01B58CF239D0B8DC075A6422A6A3C3409EF
+// LINT_TAG 88E6D044BADA3894440CD969194E0D36C6A4DD3DE81ABB9342C23D976A883A5D
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -387,6 +387,13 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operator',
                 "caption":      lang.OPERATOR_ASSIGNED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRunHours',
+                "caption":      lang.TOTAL_RUN_HOURS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
