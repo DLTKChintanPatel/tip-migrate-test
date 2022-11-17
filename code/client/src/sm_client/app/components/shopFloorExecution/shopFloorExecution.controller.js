@@ -1,4 +1,4 @@
-// LINT_TAG 32D17FE9A8B5520F435867054F24280E8B72118D1D292F5434CC32A437A9959E
+// LINT_TAG B7AEB7C92EAA8ED9BD049C40838CEDB21F59178997E632DAD066FCFDDC4F1301
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1896,6 +1896,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
+        self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
@@ -1993,6 +1994,8 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData));
                     self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData)
                         || selectedRow.isStepReversedFromComplete == "T");
+                    self.domain.currentOperationInfo.isOperationNotesReadOnly = selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I"
+                        || self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData);
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
                         self1.scope.$broadcast('OPERATION_CHANGED');
                         self.domain.opChngEventBroadcastedFromOpSelChange = true;
@@ -2004,6 +2007,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                     self.domain.currentOperationInfo.isOperationEditable = false;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     self.domain.userHasSkill = false;
                     self.disableSubMenu(self, true);
                     if (!self.$state.current.name.includes('sfelist')) {
@@ -2042,6 +2046,7 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.timeout(() => {
                                             self.domain.currentOperationInfo.isOperationEditable = true;
                                             self.domain.currentOperationInfo.isOperationReadOnly = false;
+                                            self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                                             self.domain.currentOperationInfo.hasBeenOverridden = true;
                                             self.domain.currentOperationInfo.overrideComments = overrideComments;
                                             self.domain.currentOperationInfo.overrideAttachmentGrp = this.skillLevelOverrideListData[0].overrideAttachmentGrp;
@@ -2444,6 +2449,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             self.domain.currentOperationInfo.isOperationEditable = true;
                             self.domain.currentOperationInfo.isOperationReadOnly = false;
+                            self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                             self.domain.currentOperationInfo.hasBeenOverridden = true;
                             self.domain.currentOperationInfo.overrideComments = self.overrideComments;
                             self.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
@@ -2880,11 +2886,13 @@ class ShopFloorExecutionController extends ComponentController {
                     if (hasOpenNcList) {
                         this.domain.currentOperationInfo.isOperationEditable = true;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
+                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     }
                 } else {
                     if (hasOpenNcList) {
                         this.domain.currentOperationInfo.isOperationEditable = false;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
+                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
                     }
                 }
             });
@@ -15573,6 +15581,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.checkShopDataInEditState()) {
             this.enableShopData(this, false);
             this.domain.currentOperationInfo.isOperationReadOnly = true;
+            this.domain.currentOperationInfo.isOperationNotesReadOnly = true;
             this.scope.$broadcast('OPERATION_CHANGED');
         }
     }
@@ -21846,6 +21855,14 @@ class ShopFloorExecutionController extends ComponentController {
     showSaveCancelChangesWarningMessage() {
         let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
         this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    isOperationNotesReadOnly() {
+        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+        let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
+            || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
+        this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        return isOperationNotesReadOnly;
     }
 }
 
