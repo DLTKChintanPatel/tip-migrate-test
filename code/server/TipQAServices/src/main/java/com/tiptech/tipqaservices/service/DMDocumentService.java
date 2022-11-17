@@ -1,4 +1,4 @@
-// LINT_TAG A7207067E004E2670CF5A9C2DA566945DF3A45A86B8B5B10BA4A59EE4A19D503
+// LINT_TAG 9786CD257C0D72780A86A76187DC2D35C5F83B5EEE23027294E5B3D1CDAFB9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3571,7 +3571,7 @@ public class DMDocumentService {
                 dmPageHeaderData.setDepartmentNumber(null);
             }
             if ("T".equals(dmProcessReport.getShowRevision())) {
-                dmPageHeaderData.setDocumentRevision(dmDocument.getRevision());
+                dmPageHeaderData.setDocumentRevision(dmDocument.getDocumentRevision());
             } else {
                 dmPageHeaderData.setDocumentRevision(null);
             }
