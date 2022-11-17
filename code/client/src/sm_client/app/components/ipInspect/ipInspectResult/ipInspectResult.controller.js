@@ -1,4 +1,4 @@
-// LINT_TAG 9A1FDA5A5EB3F1413AFD29AEE87A75E3E0E45903B645C6799E4990BE0B3EA7
+// LINT_TAG 6506AB3C28504EB3E175E48EC9349A58866C78E38EC98A107ECFC322CFD16FB9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1732,21 +1732,18 @@ class IpInspectResultController extends IpInspectController {
                     this.getUserPreference().then(() => { 
                         if (this.domain.locus == "SFE") {
                             if (this.ClockOffCompletingSFEOP) {
-                                if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-                                    this.domain.externalDomain.offClockOffWarn = true;
-                                    runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                                        this.domain.externalDomain.offClockOffWarn = false;
-                                        if ( result.clockedOff ) {
-                                            this.getFinalClockState();
-                                        }
-                                    });
-                                }
+                                this.domain.externalDomain.offClockOffWarn = true;
+                                runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                    this.domain.externalDomain.offClockOffWarn = false;
+                                    if ( result.clockedOff ) {
+                                        this.getFinalClockState();
+                                    }
+                                });
                             }
                             if (data.operationStepComplete != true) {
                                 this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                             } else {
                                 this.$scope.$emit('REFRESH_CURRENT_DATA');
-                                this.domain.clear();
                             }
                         } 
                     });

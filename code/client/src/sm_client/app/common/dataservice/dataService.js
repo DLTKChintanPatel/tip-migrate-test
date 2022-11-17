@@ -7294,6 +7294,10 @@ class DataService {
         return this.doPut("dm/getDmChildDocumentList", params);
     }
 
+    documentLoadProcessedChildDocuments(params) {
+        return this.doPut("dm/documentLoadProcessedChildDocuments", params);
+    }
+
     documentProcessToNextStatus(params) {
         return this.doPut("dm/documentProcessToNextStatus", params);
     }

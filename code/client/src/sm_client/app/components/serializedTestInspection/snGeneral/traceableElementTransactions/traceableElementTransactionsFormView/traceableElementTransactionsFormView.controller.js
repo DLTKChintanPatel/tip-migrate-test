@@ -1,4 +1,4 @@
-// LINT_TAG E3CEB4503CAC559FC454DDF5D5FB1AEA8269B98CCFCA49CE550D66B707891B9E
+// LINT_TAG CAF4F3D970D726E9EE91EF6783B171A5E9ACEB49550EE4116F2B2658C1379613
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -1489,7 +1489,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         this.warningMessage = data.data.message;
                         angular.element("#traceElementTransFormViewWarningModal").modal("show");
                     } else {
-                        angular.element("#shopDataModal").modal("show");
+                        angular.element("#assetUsageModal").modal("show");
                         if (data.data.sfeToolUsage) {
                             this.shopToolsGridData = data.data.sfeToolUsage;
                             // this.domain.setSnSetup(data.data.snSetup);
@@ -1500,7 +1500,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     }
                 });
         } else {
-            angular.element("#shopDataModal").modal("show");
+            angular.element("#assetUsageModal").modal("show");
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
@@ -1668,7 +1668,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     warningMessOkClick() {
         if (this.isToolsValidationFail) {
-            angular.element("#shopDataModal").modal("show");
+            angular.element("#assetUsageModal").modal("show");
         }
         this.warningMessOkEvent();
         this.warningMessOkEvent = this.defaultWarningOkEvent;
