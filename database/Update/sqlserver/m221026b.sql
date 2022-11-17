@@ -27,13 +27,13 @@ Begin
 	-- ----------------------------------------------------------------------	
   
   SET @ex = dbo.tableExists('G_AGENT_LOG');
-  IF @ex > 1
+  IF @ex > 0
   BEGIN
     SET @ex = dbo.tableExists('G_AGENT_LOG_HEADER');
-    IF @ex > 1
+    IF @ex > 0
     BEGIN
       SET @ex = dbo.tableExists('G_AGENT_LOG_DETAIL');
-      IF @ex > 1
+      IF @ex > 0
       BEGIN
         BEGIN   
             INSERT INTO G_AGENT_LOG (
