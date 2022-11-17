@@ -1,4 +1,4 @@
-// LINT_TAG F3EF0B3FBD774C64BB690896D7423B68D94EFCEB84BC3008EDAE6FD9637A3452
+// LINT_TAG A13CB683536E95A595ACA81ED59B5FFBA0569E37F12CD712E8AC69D950D71818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3374,6 +3374,8 @@ public class InterfaceToTipQaDataService {
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
                 if(!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
                     gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrder.getOrderQty()));
+                } else {
+                    gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
                 }
 
                 if (isMfgPlanWOUpdating) {

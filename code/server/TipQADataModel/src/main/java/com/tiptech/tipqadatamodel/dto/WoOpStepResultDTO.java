@@ -1,4 +1,4 @@
-// LINT_TAG BE26D34D965E6AE43E9EBD5D1A486F8A820571321B7727908128BC106107D64E
+// LINT_TAG 8993219CD04D5EE9F2E428F91D40E9E00FD9E46A6221779AD3047DF3325AEDAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,7 @@ public class WoOpStepResultDTO {
         this.GOperationHistPk = element[47] == null ? null : ((BigDecimal) element[47]).longValue();
         //not seeing this set anywhere
         this.operator = (String) element[48];
-        this.totalRunHours = (BigDecimal) element[50];
+        this.totalRunHours = (BigDecimal) element[49];
     }
 
     public long getGWorkOrderOperStepsPk() {
