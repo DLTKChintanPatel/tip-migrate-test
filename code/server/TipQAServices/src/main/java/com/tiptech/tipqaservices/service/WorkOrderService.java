@@ -1,4 +1,4 @@
-// LINT_TAG 3103B6C557A84A5BAADFAAB468754D531F3F5094D1B0C72EF4F6895426FEDC2D
+// LINT_TAG 958F91D281C4D9ECFC0C1FE74C99F40519C9A7AA5ED930204693E779EAD12840
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -466,10 +466,9 @@ public class WorkOrderService {
             int operationCnt = 0;
             int holdCnt = 0;
             int holdCloseCnt = 0;
-            int reworkCnt = 0;
             int reworkCloseCnt = 0;
             int closeCnt = 0;
-
+            int reworkCnt = 0;
             nextNc:
             for(Nonconform nc : ncList) {
                 // get NC_TYPE
@@ -519,7 +518,7 @@ public class WorkOrderService {
                                 && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                            reworkCnt++;
+                            reworkCnt = reworkCnt + 1;
                         }
                         continue nextNc;
                     }
@@ -1030,6 +1029,11 @@ public class WorkOrderService {
                         if(op.getQtyMfg() == null) {
                             op.setQtyMfg(BigDecimal.ZERO);
                         }
+                        if(!isNull(op.getOperationHours()) && op.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                            op.setTotalRunHours(workOrderNew.getOrderQty().multiply(op.getOperationHours()));
+                        } else {
+                            op.setTotalRunHours(BigDecimal.ZERO);
+                        }
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
@@ -1200,6 +1204,11 @@ public class WorkOrderService {
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
+                } else {
+                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
+                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
@@ -1224,6 +1233,11 @@ public class WorkOrderService {
                 }
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
+                } else {
+                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
