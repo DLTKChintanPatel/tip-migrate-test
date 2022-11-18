@@ -1,4 +1,4 @@
-// LINT_TAG 1CA95C73E5982D39D6B92833978CACC7A64BF69F2712BEEDCC26CCB40E1A29CF
+// LINT_TAG 661EBB54FC21F57757C1C7FED2AE79F389204AE107488269EFDFCD7B61763F39
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4556,11 +4556,7 @@ class NcIdentificationController extends NonconformanceController {
 
     lookUpPO() {
         this.isPoValid = true;
-        console.log('ngblur');
-
-        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating)) {
-            return;
-        }
+        console.log('poFindFormOkClick');
 
         if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
