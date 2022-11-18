@@ -1,4 +1,4 @@
-// LINT_TAG 4F0CADA8D64DF91DCC8B602428CAF29598041D361EDA5D3FE0825C6B2A82811
+// LINT_TAG 95FDAB01C85ECE04AD1FEF8B5905BE997DFFD0BAFEAD597BF4950FE8262C0736
 'use strict';
 import $log from 'hlog';
 import CmProcessReportTypeController from '../cmProcessReportType.controller';
@@ -16,6 +16,16 @@ class CmProcessReportTypeIntroductionController extends CmProcessReportTypeContr
         this.scope.$on('CM_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
             this.loadCmProcessReportIntroductionMemoText();
         });
+
+        this.introTextEdit = () => {
+            this.domain.currentSelectedRecord.introTextUpdated = true;
+            this.dataModified();
+        };
+
+        this.pageHeaderTextEdit = () => {
+            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadCmProcessReportIntroductionMemoText() {
@@ -79,7 +89,7 @@ class CmProcessReportTypeIntroductionController extends CmProcessReportTypeContr
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageHeaderText',
-            "ngChangeEvent": this.pageHeaderTextEdit(),
+            "ngChangeEvent": this.pageHeaderTextEdit,
         };
         this.zoomElement = this.pageHeaderElement;
         angular.element( "#zoomMemo" ).modal( "show" );
@@ -92,22 +102,12 @@ class CmProcessReportTypeIntroductionController extends CmProcessReportTypeContr
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introText',
-            "ngChangeEvent": this.introTextEdit(),
+            "ngChangeEvent": this.introTextEdit,
         };
 
         this.zoomElement = this.pageIntroElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    introTextEdit() {
-        this.domain.currentSelectedRecord.introTextUpdated = true;
-        this.dataModified();
-    }
-
-    pageHeaderTextEdit() {
-        this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
-        this.dataModified();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2E36CA72F236E5F508329374194F213F7E3263EECFADF83A52AB7EBF76BD8BA7
+// LINT_TAG 47095505660B131064593C7482DCCB7E7D02CC2F94C4FD8CA39FE7AC61739C50
 'use strict';
 import $log from 'hlog';
 import FmeProcessReportTypeController from '../fmeProcessReportType.controller';
@@ -16,6 +16,16 @@ class FmeProcessReportTypeBodyAndClosingController extends FmeProcessReportTypeC
         this.scope.$on('FME_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
             this.loadFmeProcessReportIntroductionMemoText();
         });
+
+        this.closeTextEdit = () => {
+            this.domain.currentSelectedRecord.closeTextUpdated = true;
+            this.dataModified();
+        };
+
+        this.pageFooterTextEdit = () => {
+            this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadFmeProcessReportIntroductionMemoText() {
@@ -79,7 +89,7 @@ class FmeProcessReportTypeBodyAndClosingController extends FmeProcessReportTypeC
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit(),
+            "ngChangeEvent": this.closeTextEdit,
         };
 
         this.zoomElement = this.closeTextElement;
@@ -93,22 +103,12 @@ class FmeProcessReportTypeBodyAndClosingController extends FmeProcessReportTypeC
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit(),
+            "ngChangeEvent": this.pageFooterTextEdit,
         };
 
         this.zoomElement = this.pageFooterElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    closeTextEdit() {
-        this.domain.currentSelectedRecord.closeTextUpdated = true;
-        this.dataModified();
-    }
-
-    pageFooterTextEdit() {
-        this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-        this.dataModified();
     }
 }
 

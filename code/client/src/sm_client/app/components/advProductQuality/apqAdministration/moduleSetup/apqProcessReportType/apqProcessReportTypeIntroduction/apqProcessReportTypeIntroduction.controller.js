@@ -1,4 +1,4 @@
-// LINT_TAG 7E76FDF10BC578F68B2FF9DD78211FC3CADC056E50FBE2F8CE343F20E91BE946
+// LINT_TAG 84CC361C48F66014C26D8036B454CA0CFAF9BE8840D89CB3560286DA196553FC
 'use strict';
 import $log from 'hlog';
 import ApqProcessReportTypeController from '../apqProcessReportType.controller';
@@ -17,6 +17,16 @@ class ApqProcessReportTypeIntroductionController extends ApqProcessReportTypeCon
             this.loadApqProcessReportIntroductionMemoText();
             this.setIsReadOnlyValue();
         });
+
+        this.introTextEdit = () => {
+            this.domain.currentSelectedRecord.introTextUpdated = true;
+            this.dataModified();
+        };
+
+        this.pageHeaderTextEdit = () => {
+            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadApqProcessReportIntroductionMemoText() {
@@ -80,7 +90,7 @@ class ApqProcessReportTypeIntroductionController extends ApqProcessReportTypeCon
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageHeaderText',
-            "ngChangeEvent": this.pageHeaderTextEdit(),
+            "ngChangeEvent": this.pageHeaderTextEdit,
         };
         this.zoomElement = this.pageHeaderElement;
         angular.element( "#zoomMemo" ).modal( "show" );
@@ -93,22 +103,12 @@ class ApqProcessReportTypeIntroductionController extends ApqProcessReportTypeCon
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introText',
-            "ngChangeEvent": this.introTextEdit(),
+            "ngChangeEvent": this.introTextEdit,
         };
 
         this.zoomElement = this.pageIntroElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    introTextEdit() {
-        this.domain.currentSelectedRecord.introTextUpdated = true;
-        this.dataModified();
-    }
-
-    pageHeaderTextEdit() {
-        this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
-        this.dataModified();
     }
 }
 
