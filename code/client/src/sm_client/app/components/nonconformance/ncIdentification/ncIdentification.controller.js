@@ -1,4 +1,4 @@
-// LINT_TAG D0ACDC035965631348D590DE0D86DC5D58B553AFE4562D6E554F85BBDE914C3E
+// LINT_TAG 1CA95C73E5982D39D6B92833978CACC7A64BF69F2712BEEDCC26CCB40E1A29CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4541,8 +4541,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     lookUpPODetails() {
+        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating)) {
+            return;
+        }
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
-            this.loadPOAndAssociatedDetails();
+            this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
             this.loadPartNumberDetails(this.ncRecord.ncPn);
         } else {
             this.ncRecord.ncSupplier = "";
@@ -4559,8 +4562,8 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
-            this.loadPOAndAssociatedDetails();
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
+            this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
         }
     }
 
@@ -4577,7 +4580,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.unitOfMeasure = "";
     }
 
-    loadPOAndAssociatedDetails() {
+    loadPOAndAssociatedDetails(shouldDisplayValidation) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -4588,7 +4591,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncIdentificationService.validatePO(params)
             .then(data => {
                 let message = data.message;
-                if (message) {
+                if (message && shouldDisplayValidation) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                         angular.element('#warningMessNcIdent').modal('show');
