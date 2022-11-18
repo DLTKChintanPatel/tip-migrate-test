@@ -1,4 +1,4 @@
-// LINT_TAG 19505596CB5D0AF8BCAB3C2FF333A34EA9599C7DCCE964AB308C09EBC906ABD
+// LINT_TAG E01F386969434F0B7E508C8517B5AF8E79C992C3401B1484EFB8316B82FA6C7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2116,6 +2116,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "key":      "id"
             } );
             self.snUpperLevel = data.snUpperLevel;
+            self.assignUILayoutDataSources(self.upperLevelView);
 
             self.domain.partList = [];
             self.domain.partList.push({
@@ -2322,7 +2323,7 @@ class TcDetailController extends TraceableConfigurationController {
             }
         });
     }
-    
+
     updateGridIndex(upperLevelRc) {
         let index = -1;
         index = this.domain.tcList.findIndex(item => item.ulsn == upperLevelRc.ulsn  && item.businessUnit == upperLevelRc.businessUnit);
