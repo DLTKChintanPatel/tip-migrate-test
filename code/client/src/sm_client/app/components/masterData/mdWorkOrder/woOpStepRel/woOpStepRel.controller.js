@@ -1,4 +1,4 @@
-// LINT_TAG 5FA5A9687BA6A6E77BADCD3C5ED105580167BB197245319F073DEBD53DE13D3
+// LINT_TAG 693169B94B84C608E1ACC08ED2B82297E9EE2744C2A53E1B1A987FE3DB03ADF0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -833,7 +833,7 @@ class WOOpStepRelController extends MasterDataController {
                         if (!self.opRecordedEdited) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
-                        e.row.data.operationHours = args.value.toUpperCase();
+                        e.row.data.operationHours = args.value;
                         self.domain.recordEdited = true;
                         self.opRecordedEdited = true;
                     };

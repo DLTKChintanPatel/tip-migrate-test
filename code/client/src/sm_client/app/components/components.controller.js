@@ -1,4 +1,4 @@
-// LINT_TAG E41441A31E3485E066B209624AF6F4FFBE41835AF88206707CFC19AF5BB323CD
+// LINT_TAG 1A4026BB5DDF6F6C1094DD82F0BAEE4A18ADFD987039DB58A57D946D62A14938
 /**
  * Base controller class
  */
@@ -1914,6 +1914,26 @@ class ComponentController {
                 "allowedTargets": [ 'images' ],
                 "enabled":        true
             },
+            "onFocusIn": (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+
+                instance.getModule("keyboard").bindings.tab = [ {
+                    "key":     'tab',
+                    "handler": function(range) {
+                        quillInstane.insertText(range.index, "\xA0\xA0\xA0\xA0", "user");
+                        quillInstane.setSelection(range.index + 4, 0);
+                    }
+                } ];
+
+                instance.getModule("keyboard").bindings.space = [ {
+                    "key":     'space',
+                    "handler": function(range) {
+                        quillInstane.insertText(range.index, "\xA0", "user");
+                        quillInstane.setSelection(range.index + 1, 0);
+                    }
+                } ];
+            },
             "toolbar": {
                 "multiline": false,
                 "items":     [
@@ -3401,6 +3421,26 @@ export function getDefaultHtmlEditorConfig() {
         "mediaResizing": {
             "allowedTargets": [ 'images' ],
             "enabled":        true
+        },
+        "onFocusIn": (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+
+            instance.getModule("keyboard").bindings.tab = [ {
+                "key":     'tab',
+                "handler": function(range) {
+                    quillInstane.insertText(range.index, "\xA0\xA0\xA0\xA0", "user");
+                    quillInstane.setSelection(range.index + 4, 0);
+                }
+            } ];
+
+            instance.getModule("keyboard").bindings.space = [ {
+                "key":     'space',
+                "handler": function(range) {
+                    quillInstane.insertText(range.index, "\xA0", "user");
+                    quillInstane.setSelection(range.index + 1, 0);
+                }
+            } ];
         },
         "toolbar": {
             "multiline": false,

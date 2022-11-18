@@ -1,4 +1,4 @@
-// LINT_TAG D9D00696A7DE3CA242158A80F3A2FFF3757CFCE4794389ED27D15C33CE106F90
+// LINT_TAG BE8481181D3CFF0735A57D932CD11570484F66A9BCCF2048E0A2FEF401FFB875
 'use strict';
 
 class woOpStepRelService {
@@ -301,6 +301,13 @@ class woOpStepRelService {
                 "allowEditing": false,
                 "dataType":     'number'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRunHours',
+                "caption":      lang.TOTAL_RUN_HOURS,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            }
         ];
         return columns;
     }
