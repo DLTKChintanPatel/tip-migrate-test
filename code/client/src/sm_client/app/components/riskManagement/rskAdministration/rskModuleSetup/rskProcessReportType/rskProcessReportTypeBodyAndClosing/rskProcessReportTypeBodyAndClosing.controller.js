@@ -1,4 +1,4 @@
-// LINT_TAG 1A61C281AA518E764151E370ECFDDA1FBD761FB600943164A3252A5A68F4F87D
+// LINT_TAG 2B53F2EB683D4635B0604950C6C8C144AB418D5358EC1A8C6A976B1E5A87A169
 'use strict';
 import $log from 'hlog';
 import RskProcessReportTypeController from '../rskProcessReportType.controller';
@@ -16,6 +16,16 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
         this.scope.$on('RSK_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
             this.loadRskProcessReportIntroductionMemoText();
         });
+
+        this.closeTextEdit = () => {
+            this.domain.currentSelectedRecord.closeTextUpdated = true;
+            this.dataModified();
+        };
+
+        this.pageFooterTextEdit = () => {
+            this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadRskProcessReportIntroductionMemoText() {
@@ -79,7 +89,7 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
             "isReadOnly":    !this.allowEditField(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit(),
+            "ngChangeEvent": this.closeTextEdit,
         };
 
         this.zoomElement = this.closeTextElement;
@@ -93,22 +103,12 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
             "isReadOnly":    !this.allowEditField(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit(),
+            "ngChangeEvent": this.pageFooterTextEdit,
         };
 
         this.zoomElement = this.pageFooterElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    closeTextEdit() {
-        this.domain.currentSelectedRecord.closeTextUpdated = true;
-        this.dataModified();
-    }
-
-    pageFooterTextEdit() {
-        this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-        this.dataModified();
     }
 }
 

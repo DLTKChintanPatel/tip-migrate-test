@@ -1,4 +1,4 @@
-// LINT_TAG 8FAE78B79AE7E2D4301F78BD28E9924A331B0507537B084585A2788707D078A4
+// LINT_TAG 7F48EA8DC7A80DEBFF95252571AF7FF3A9709F64C62A0B7B1534160D3CA82146
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -723,7 +723,7 @@ class SmReportSetupController extends SupplierMasterController {
         var self = this;
         if (this.validateRequiredField()) {
             //this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            if (this.smRecord.vqualEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
+            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@,]{2,}[,\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
                 self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
                 angular.element('#warningMess').modal('show');
                 return;
