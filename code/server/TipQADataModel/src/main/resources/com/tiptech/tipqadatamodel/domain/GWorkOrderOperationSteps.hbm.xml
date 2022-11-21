@@ -195,6 +195,11 @@
         <comment>Indicates whether an operation step is reversed from status completed to started at least once</comment>
       </column>
     </property>
+    <property name="totalRunHours" type="big_decimal">
+      <column name="TOTAL_RUN_HOURS" precision="36" scale="4">
+        <comment>The total standard time that it takes to perform routing operation for each quantity of Work Order.(OPERATION_HOUR * ORDER_QTY) </comment>
+      </column>
+    </property>
 
   </class>
 

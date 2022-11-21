@@ -1,4 +1,4 @@
-// LINT_TAG E2D308081E2AD95ED612B5E0B314B326771213C4581290541225A2766A726B00
+// LINT_TAG 7A69B147B6BE348899A2D052E5242A70AFD076E6745210C263E66E5498C86201
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author aef
  */
-public class IpProcessToCommonCriteriaRequestDTO{
+public class IpProcessToCommonCriteriaRequestDTO extends BaseRequestDTO{
     private String processCode;
     private String criteriaCode;
     private Long critCodeOrder; //nullable

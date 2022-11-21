@@ -1,4 +1,4 @@
-// LINT_TAG EA222755356C9C30384FF06EC5F1A5DF3E8489E00AB7E1153DFBCB978827B093
+// LINT_TAG 67444C70BA5289B0CE73FEC0A38F37CF58E6BC2360D773E977CA486141B80485
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5284,7 +5284,7 @@ public class InspectionService {
         IpCriteria requestData = request.getCritRecord();
         IpCriteria ipCriteria = null;
         long ipCriteriaPk = 0;
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
         critRequest.setCritCode(requestData.getCritCode());
         critRequest.setOperationCode(requestData.getOperationCode());
@@ -5446,7 +5446,7 @@ public class InspectionService {
                     } else {
                         spcCriteria.setCritRev(1);
                     }
-                    ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, isNew));
+                    ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, isNew, request.getTransactionDate()));
                 } else if (!isNull(ipCriteria.getSpcCritSn()) && ipCriteria.getSpcCritSn() == -1) {
                     ipCriteria.setSpcCritSn(null);
                 }
@@ -5614,7 +5614,7 @@ public class InspectionService {
 
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
         List<String> businessUnitList =  businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         IpCommCritWithText requestData = request.getCritRecord();
         if(requestData.getInstMtsn() == null){
             requestData.setInstMtsn(0L);
