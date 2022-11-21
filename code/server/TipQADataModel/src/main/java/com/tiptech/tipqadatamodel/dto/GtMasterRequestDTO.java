@@ -1,4 +1,4 @@
-// LINT_TAG 9E7F3E525EE442B588B3CFB7EC6C8312FA867127A28FD58FAA5AAFECAB5058D0
+// LINT_TAG 88AE07291ED7B521499A3CFC8A30CB3AB0487A3862206D16F36B793FA6577BB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,7 @@ import java.util.Date;
  *
  * @author SriHarsha
  */
-public class GtMasterRequestDTO extends BaseDTO {
+public class GtMasterRequestDTO extends BaseRequestDTO {
 
     private String toolNum;
     private String stockRoom;

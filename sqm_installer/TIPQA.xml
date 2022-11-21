@@ -2976,6 +2976,10 @@ The installer found Java at = ${javaw_executable}</text>
                     <condition>exists</condition>
                     <service>TIPWEBAppServer</service>
                 </windowsServiceTest>
+                <windowsServiceTest>
+                    <condition>is_running</condition>
+                    <service>TIPWEBAppServer</service>
+                </windowsServiceTest>
             </ruleList>
         </stopWindowsService>
         <deleteWindowsService>
@@ -3257,6 +3261,56 @@ No will abort this installation process.</text>
                         </isFalse>
                     </ruleList>
                 </showQuestion>
+                <stopWindowsService>
+                    <delay>15000</delay>
+                    <displayName>TIPWEBAppServer</displayName>
+                    <serviceName>TIPWEBAppServer</serviceName>
+                    <ruleList>
+                        <isTrue>
+                            <value>${uninstallPreviousVersion}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                        <windowsServiceTest>
+                            <condition>exists</condition>
+                            <service>TIPWEBAppServer</service>
+                        </windowsServiceTest>
+                        <windowsServiceTest>
+                            <condition>is_running</condition>
+                            <service>TIPWEBAppServer</service>
+                        </windowsServiceTest>
+                    </ruleList>
+                </stopWindowsService>
+                <deleteWindowsService>
+                    <customErrorMessage>TIPQA Service is still shutting down. Please verify service is stopped before continuing.</customErrorMessage>
+                    <displayName>TIPWEBAppServer</displayName>
+                    <serviceName>TIPWEBAppServer</serviceName>
+                    <ruleList>
+                        <isTrue>
+                            <value>${uninstallPreviousVersion}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                        <windowsServiceTest>
+                            <condition>exists</condition>
+                            <service>TIPWEBAppServer</service>
+                        </windowsServiceTest>
+                    </ruleList>
+                </deleteWindowsService>
                 <runProgram>
                     <program>${pre_installdir}\uninstall.exe</program>
                     <programArguments>--mode unattended</programArguments>

@@ -1,4 +1,4 @@
-// LINT_TAG 6C903A7D374AACCE16AE63F1032C3BCB88475C0753CA6AAAEAED37A166CD8B13
+// LINT_TAG 67444C70BA5289B0CE73FEC0A38F37CF58E6BC2360D773E977CA486141B80485
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -86,8 +86,8 @@ import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AcceptedMrbAndWriteWoDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -111,6 +111,7 @@ import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpLotCertificationLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationValidationDTO;
@@ -118,6 +119,8 @@ import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
@@ -128,11 +131,13 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
@@ -230,7 +235,6 @@ import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
@@ -266,9 +270,12 @@ import org.springframework.transaction.annotation.Transactional;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
@@ -291,6 +298,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -3541,7 +3549,7 @@ public class InspectionService {
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
                 boolean isFromSFE = true;
-                if ( req.isIsCompleting() && !StringHelper.isNullorEmpty(wocvMsg) && isFromSFE) {
+                if ( req.isIsCompleting() && !isNullorEmpty(wocvMsg) && isFromSFE) {
                     origIpRecord.setRevision(ipRecord.getRevision() + 1L);
                     origIpRecord.setDateCompleted( null );
                     origIpRecord.setInspStatus( "S" );
@@ -5276,7 +5284,7 @@ public class InspectionService {
         IpCriteria requestData = request.getCritRecord();
         IpCriteria ipCriteria = null;
         long ipCriteriaPk = 0;
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
         critRequest.setCritCode(requestData.getCritCode());
         critRequest.setOperationCode(requestData.getOperationCode());
@@ -5438,7 +5446,7 @@ public class InspectionService {
                     } else {
                         spcCriteria.setCritRev(1);
                     }
-                    ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, isNew));
+                    ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, isNew, request.getTransactionDate()));
                 } else if (!isNull(ipCriteria.getSpcCritSn()) && ipCriteria.getSpcCritSn() == -1) {
                     ipCriteria.setSpcCritSn(null);
                 }
@@ -5606,7 +5614,7 @@ public class InspectionService {
 
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
         List<String> businessUnitList =  businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         IpCommCritWithText requestData = request.getCritRecord();
         if(requestData.getInstMtsn() == null){
             requestData.setInstMtsn(0L);
@@ -8250,6 +8258,125 @@ public class InspectionService {
             return false;
         } else {
             return true;
+        }
+    }
+
+    public IpRecordResponseDTO getIpRecord(IpRecordRequestDTO request) {
+        IpRecordResponseDTO response = new IpRecordResponseDTO();
+        response.setIpRecord(inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getSequenceNumber()));
+        return response;
+    }
+
+    public ReportResponseDTO getIpLotCertificationLetterReport(IpRecordRequestDTO request) throws Throwable {
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "ipLotCertificationLetterReport" + File.separator + "ipLotCertificationLetter.jasper";
+        ReportResponseDTO response = fillIpLotCertificationLetterReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillIpLotCertificationLetterReport(String compiledReportFilePath, IpRecordRequestDTO request) throws Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        IpLotCertificationLetterReportDTO ipLotCertificationLetter = new IpLotCertificationLetterReportDTO();
+        IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getSequenceNumber());
+        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+
+        fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
+        fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
+        fillAssociatedNcSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
+        
+        timeZoneConvertService.convertTimeZoneForIpLotCertificationLetter(ipLotCertificationLetter);
+        JRBeanCollectionDataSource lotCertificationLetterReportDataSource = new JRBeanCollectionDataSource(List.of(ipLotCertificationLetter), false);
+        Map<String, Object> parameters = new HashMap<>();
+        byte[] companyLogoByteArray = userInfo.getReportHeaderImage();
+        if (companyLogoByteArray != null) {
+            BufferedImage image = ImageIO.read(new ByteArrayInputStream(companyLogoByteArray));
+            parameters.put("companyLogo", image);
+            parameters.put("showGraphicHeader", true);
+        }
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
+        reportService.exportToPdf(jasperPrint, response, "IP Lot Certification Letter Report.pdf");
+        return response;
+    }
+
+    private void fillIdentificationAndResultSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,
+                                                                         IpRecord ipRecord, IpType ipType) {
+        copyProperties(ipRecord, ipLotCertificationLetter);
+        if (!isNullorEmpty(ipRecord.getPartNumber())) {
+            GItemMaster itemMaster = itemDAO.getItemMaster(ipRecord.getPartNumber(), ipRecord.getBusinessUnit());
+            if (!isNull(itemMaster)) {
+                ipLotCertificationLetter.setPartDesc(itemMaster.getPartDesc());
+            }
+        }
+        if (!isNull(ipType) && "T".equals(ipType.getUseDefIfnoCrit())) {
+            ipLotCertificationLetter.setShowDefaultCritLabel(true);
+        }
+    }
+
+    private void fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, 
+                                                                                 IpRecord ipRecord, IpType ipType) throws Exception {
+        IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
+        List<SerialDTO> serialDTOList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getWorkOrder());
+        ipLotCertificationLetter.setIpTransactionList(serialDTOList);
+        List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
+        List<InspectionCriteriaDTO> criteriaList = transformIpResults(
+                ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn());
+        populateAndSetMinMaxAvgMeasure(criteriaList);
+        ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
+                "H".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpCommToCritList(criteriaList.stream().filter(criteria -> "C".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpPgrpToCritList(criteriaList.stream().filter(criteria -> "P".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpProcessToCritList(criteriaList.stream().filter(criteria -> "R".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpOperationToCritList(criteriaList.stream().filter(criteria -> "O".equals(criteria.getCritType())).toList());
+        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria -> 
+                !"S".equals(criteria.getCritType()) && 
+                !"H".equals(criteria.getCritType()) && 
+                !"C".equals(criteria.getCritType()) && 
+                !"P".equals(criteria.getCritType()) && 
+                !"R".equals(criteria.getCritType()) && 
+                !"O".equals(criteria.getCritType())).toList());
+    }
+
+    private void fillAssociatedNcSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, IpRecord ipRecord) {
+        List <LinkedNcForLotCertLetterReportDTO> linkedNcList = new ArrayList<>();
+        List<Nonconform> nonconformList = nonconformanceDAO.getLinkedNcRecordList(ipRecord.getBusinessUnit(), "IP", ipRecord.getIpsn());
+        for (Nonconform ncRecord : nonconformList) {
+            LinkedNcForLotCertLetterReportDTO linkedNc = new LinkedNcForLotCertLetterReportDTO();
+            copyProperties(ncRecord, linkedNc);
+            linkedNcList.add(linkedNc);
+        }
+        ipLotCertificationLetter.setIpAssociatedNcList(linkedNcList);
+    }
+
+    private void populateAndSetMinMaxAvgMeasure(List<InspectionCriteriaDTO> ipCriteriaListForReport) {
+        for (InspectionCriteriaDTO criteriaForReport : ipCriteriaListForReport) {
+            List<InspectionCriteriaDTO> matchedCriteriaList = ipCriteriaListForReport.stream()
+                    .filter(item -> item.getCritCode().equals(criteriaForReport.getCritCode())
+                            && item.getCritSN().equals(criteriaForReport.getCritSN())
+                            && item.getMeasure() != null).toList();
+
+            BigDecimal minMeasure = matchedCriteriaList.stream()
+                    .map(InspectionCriteriaDTO::getMeasure)
+                    .min(Comparator.naturalOrder())
+                    .orElse(BigDecimal.ZERO);
+
+            BigDecimal maxMeasure = matchedCriteriaList.stream()
+                    .map(InspectionCriteriaDTO::getMeasure)
+                    .max(Comparator.naturalOrder())
+                    .orElse(BigDecimal.ZERO);
+
+            BigDecimal totalMeasure = matchedCriteriaList.stream()
+                    .map(InspectionCriteriaDTO::getMeasure)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            BigDecimal avgMeasure = BigDecimal.ZERO;
+            if (!matchedCriteriaList.isEmpty()) {
+                avgMeasure = totalMeasure.divide(BigDecimal.valueOf(matchedCriteriaList.size()), 2, RoundingMode.HALF_UP);
+            }
+
+            criteriaForReport.setMinMeasure(minMeasure);
+            criteriaForReport.setMaxMeasure(maxMeasure);
+            criteriaForReport.setAvgMeasure(avgMeasure);
         }
     }
 }

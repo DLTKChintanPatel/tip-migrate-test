@@ -1,4 +1,4 @@
-// LINT_TAG E9FF634443997D04DA11C115B8642488BE38B7593F66417F83C458B5BC560802
+// LINT_TAG 1880560F9E851EC38091E39E1E20257BEC98284EED9280E8150207F8B0A521EF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -113,6 +113,11 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String findingCode;
 
     private String accountability;
+    
+    //field for Lot Certification Letters Report
+    private BigDecimal minMeasure;
+    private BigDecimal maxMeasure;
+    private BigDecimal avgMeasure;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -859,6 +864,30 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setAccountability(String accountability) {
         this.accountability = accountability;
+    }
+
+    public BigDecimal getMinMeasure() {
+        return minMeasure;
+    }
+
+    public void setMinMeasure(BigDecimal minMeasure) {
+        this.minMeasure = minMeasure;
+    }
+
+    public BigDecimal getMaxMeasure() {
+        return maxMeasure;
+    }
+
+    public void setMaxMeasure(BigDecimal maxMeasure) {
+        this.maxMeasure = maxMeasure;
+    }
+
+    public BigDecimal getAvgMeasure() {
+        return avgMeasure;
+    }
+
+    public void setAvgMeasure(BigDecimal avgMeasure) {
+        this.avgMeasure = avgMeasure;
     }
 
     @Override

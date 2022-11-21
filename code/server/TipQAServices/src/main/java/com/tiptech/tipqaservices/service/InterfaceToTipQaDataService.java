@@ -1,4 +1,4 @@
-// LINT_TAG 663192E129FD9F463397E494FFF95EA6BF5615F65C8A3829D0682BB2A48FCEF9
+// LINT_TAG A13CB683536E95A595ACA81ED59B5FFBA0569E37F12CD712E8AC69D950D71818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1319,9 +1319,6 @@ public class InterfaceToTipQaDataService {
             }
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                 shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
-                if (shouldExplodeBom) {
-                    explodeBomForDeltekMap.put(itemMasterForBom.getPartNumber(), true);
-                }
             }
 
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
@@ -1352,6 +1349,10 @@ public class InterfaceToTipQaDataService {
 
             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
             String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
+
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && shouldExplodeBom) {
+                    explodeBomForDeltekMap.put(countingKey, true);
+            }
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
@@ -1407,6 +1408,11 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
+                    // TWJ-8669 QARBON failure -Application was exploding records again When an update to an existing Work Order flows down the BOM. To fix this issue,removed from explodeBomForDeltekMap if record is not new.
+                    // After discussion with jmw and ajg we have decided not to explode again and created new ticket(TWJ-8721) to handle esge case when updating previously exploded BOM rows when Qty changes.
+                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(countingKey)) {
+                        explodeBomForDeltekMap.remove(countingKey);
+                    }
                 }
 
                 applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
@@ -1422,7 +1428,7 @@ public class InterfaceToTipQaDataService {
                             (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
                 }
-                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
+                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType()) && !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
                 }
@@ -1502,8 +1508,13 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
-                    shouldExplodeBom = true;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    if (explodeBomForDeltekMap.containsKey(entry.getKey())
+                            && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
+                        shouldExplodeBom = true;
+                    } else {
+                        shouldExplodeBom = false;
+                    }
                 }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
@@ -2904,6 +2915,7 @@ public class InterfaceToTipQaDataService {
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
             List<String> workOrderUpdateList = new ArrayList<>();
+            List<String> qtyUpdatedWoList = new ArrayList<>();
             if(stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
@@ -2919,6 +2931,9 @@ public class InterfaceToTipQaDataService {
                 boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+                if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
+                    qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
+                }
                 if (!newRecord) {
                     workOrderUpdateList.add(workOrder.getWorkOrder());
                 }
@@ -3018,6 +3033,9 @@ public class InterfaceToTipQaDataService {
             }
             response = true;
 
+            if(!qtyUpdatedWoList.isEmpty()) {
+                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(qtyUpdatedWoList, businessUnit);
+            }
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
@@ -3354,6 +3372,11 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                if(!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrder.getOrderQty()));
+                } else {
+                    gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
+                }
 
                 if (isMfgPlanWOUpdating) {
                     updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
