@@ -1,4 +1,4 @@
-// LINT_TAG 6308B836315E5F440ABA958975DD420336F05724A23CAABB5455346C361A755B
+// LINT_TAG 19505596CB5D0AF8BCAB3C2FF333A34EA9599C7DCCE964AB308C09EBC906ABD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3475,6 +3475,7 @@ class TcDetailController extends TraceableConfigurationController {
             selectedRowData.validateSerialNumber = false;
         }
         this.failedRow = null;
+        this.latestSnUpperLevel = null;
         this.validateRowChanges();
     }
 

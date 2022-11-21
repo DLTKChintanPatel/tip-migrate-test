@@ -1,4 +1,4 @@
-// LINT_TAG A27E415AA1C44A893209580A5BD9F5D8F59C58A62E00BB7754A60C531E3985DD
+// LINT_TAG BE5549833716F787CE6652B6EB64DCC15CB1E78E00F5ACB06AA55A089A5BFA76
 'use strict';
 import $log from 'hlog';
 import FmeProcessReportTypeController from '../fmeProcessReportType.controller';
@@ -15,6 +15,16 @@ class FmeProcessReportTypeIntroductionController extends FmeProcessReportTypeCon
         this.scope.$on('FME_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
             this.loadFmeProcessReportIntroductionMemoText();
         });
+
+        this.introTextEdit = () => {
+            this.domain.currentSelectedRecord.introTextUpdated = true;
+            this.dataModified();
+        };
+
+        this.pageHeaderTextEdit = () => {
+            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadFmeProcessReportIntroductionMemoText() {
@@ -78,7 +88,7 @@ class FmeProcessReportTypeIntroductionController extends FmeProcessReportTypeCon
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageHeaderText',
-            "ngChangeEvent": this.pageHeaderTextEdit(),
+            "ngChangeEvent": this.pageHeaderTextEdit,
         };
         this.zoomElement = this.pageHeaderElement;
         angular.element( "#zoomMemo" ).modal( "show" );
@@ -91,22 +101,12 @@ class FmeProcessReportTypeIntroductionController extends FmeProcessReportTypeCon
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introText',
-            "ngChangeEvent": this.introTextEdit(),
+            "ngChangeEvent": this.introTextEdit,
         };
 
         this.zoomElement = this.pageIntroElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    introTextEdit() {
-        this.domain.currentSelectedRecord.introTextUpdated = true;
-        this.dataModified();
-    }
-
-    pageHeaderTextEdit() {
-        this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
-        this.dataModified();
     }
 }
 
