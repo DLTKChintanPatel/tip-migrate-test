@@ -1,4 +1,4 @@
-// LINT_TAG 6506AB3C28504EB3E175E48EC9349A58866C78E38EC98A107ECFC322CFD16FB9
+// LINT_TAG B986AE8D8D25BB7E4A8FE7DA0E83CDF519624FF718385ACDCF3E5D46E155FB50
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -874,7 +874,7 @@ class IpInspectResultController extends IpInspectController {
         // create duplicate record
         // find record
         let exist = this.domain.inspectDetails.serialList.find ( function ( item ) {
-            return item.ipTransactSn = key;
+            return item.ipTransactSn == key;
         } );
         // copy
         let newTrans = angular.copy( exist );
