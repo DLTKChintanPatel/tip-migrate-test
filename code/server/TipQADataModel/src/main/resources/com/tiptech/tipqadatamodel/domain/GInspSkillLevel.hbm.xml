@@ -209,6 +209,11 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <property name="allowSupervisorOverride" type="string">
+      <column length="1" name="ALLOW_SUPERVISOR_OVERRIDE" not-null="true" default="T">
+        <comment>Allow the skill level override</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

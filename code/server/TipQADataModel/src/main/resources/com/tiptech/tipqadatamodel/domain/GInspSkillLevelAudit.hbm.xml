@@ -211,6 +211,11 @@
     <property name="GInspSkillLevelPk" type="java.lang.Long">
       <column name="G_INSP_SKILL_LEVEL_PK" precision="10" scale="0"/>
     </property>
+    <property name="allowSupervisorOverride" type="string">
+      <column length="1" name="ALLOW_SUPERVISOR_OVERRIDE" not-null="true" default="T">
+        <comment>Allow the skill level override </comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
