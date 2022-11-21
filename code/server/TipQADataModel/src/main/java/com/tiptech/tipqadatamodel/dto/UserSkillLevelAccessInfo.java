@@ -1,3 +1,4 @@
+// LINT_TAG E51D2AA5462C88E9BD08EB83AAA344F1DB331EC9608CD42889F0F25D597CB7C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +26,7 @@ public class UserSkillLevelAccessInfo {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateExpired;
+    private  String allowSupervisorOverride;
 
     public UserSkillLevelAccessInfo(Object[] element, Date today) {
         this.skillLevel = (String)element[0];
@@ -33,6 +35,7 @@ public class UserSkillLevelAccessInfo {
         this.hasSkillExpired = hasSkillExpired(element, today);
         this.dateExpired = (this.hasSkillExpired.equals("Yes")? (Date)element[3] : null);
         this.skillCurrent = (isNull((Date)element[2])) ? "No" : ((this.hasSkillExpired.equals("Yes")? "No" : "Yes"));
+        this.allowSupervisorOverride = (String)element[5];
     }
     
     
@@ -103,6 +106,12 @@ public class UserSkillLevelAccessInfo {
     public void setDateExpired(Date dateExpired) {
         this.dateExpired = dateExpired;
     }
-    
-    
+
+    public String getAllowSupervisorOverride() {
+        return allowSupervisorOverride;
+    }
+
+    public void setAllowSupervisorOverride(String allowSupervisorOverride) {
+        this.allowSupervisorOverride = allowSupervisorOverride;
+    }
 }
