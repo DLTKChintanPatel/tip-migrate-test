@@ -1,4 +1,4 @@
-// LINT_TAG 8F2468F44B9DC08722431FEE6F12C1746C9D4C2E0C58BF401ABFD2B042230718
+// LINT_TAG F03543C0FBA994A795E7F551F8A94617A35432B2992F80E76B133C53B5BE366D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -65,6 +65,7 @@ public class GInspSkillLevel  extends DomainBase {
      private String commentText;
      private String isTrainingTextRevised;
      private String trainingText;
+     private String allowSupervisorOverride;
      
 
     public GInspSkillLevel() {
@@ -110,8 +111,9 @@ public class GInspSkillLevel  extends DomainBase {
         this.skillClass = (String)element[36];
         this.RStatus = (String)element[37];
         this.GInspSkillLevelPk = element[38] != null? ((Number)element[38]).longValue() : null;
-        if(element.length == 40){
-            this.prereqSkill = (String)element[39];
+        this.allowSupervisorOverride = (String) element[39];
+        if(element.length == 41){
+            this.prereqSkill = (String)element[40];
         }
         this.isAttachmentRevised = "F";
         this.isCommentTextRevised = "F";
@@ -505,9 +507,13 @@ public class GInspSkillLevel  extends DomainBase {
         this.trainingText = trainingText;
     }
 
+    public String getAllowSupervisorOverride() {
+        return allowSupervisorOverride;
+    }
 
-
-
+    public void setAllowSupervisorOverride(String allowSupervisorOverride) {
+        this.allowSupervisorOverride = allowSupervisorOverride;
+    }
 }
 
 

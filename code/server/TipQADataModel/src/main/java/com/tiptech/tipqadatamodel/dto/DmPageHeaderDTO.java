@@ -1,4 +1,4 @@
-// LINT_TAG 7BEF09C0EA171CF7811D2F5B7B7726D2DF606057970C430C71BC7AEE49663D11
+// LINT_TAG 39C12AF0328C174492B9167AE270B6F2FB19B63BA85EF0A27DD9EA7EF6B4A313
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -20,7 +20,7 @@ public class DmPageHeaderDTO {
     private Date dateCheckedIn;
     private Date dateCheckedOut;
     private String checkedInBy;
-    private Long documentRevision;
+    private String documentRevision;
     private Date dateLastReleased;
     private String project;
     private String dmRevision;
@@ -182,11 +182,11 @@ public class DmPageHeaderDTO {
         this.dmsn = dmsn;
     }
 
-    public Long getDocumentRevision() {
+    public String getDocumentRevision() {
         return documentRevision;
     }
 
-    public void setDocumentRevision(Long documentRevision) {
+    public void setDocumentRevision(String documentRevision) {
         this.documentRevision = documentRevision;
     }
 
