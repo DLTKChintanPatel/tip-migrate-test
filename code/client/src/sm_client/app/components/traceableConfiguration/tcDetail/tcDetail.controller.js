@@ -1,4 +1,4 @@
-// LINT_TAG 19505596CB5D0AF8BCAB3C2FF333A34EA9599C7DCCE964AB308C09EBC906ABD
+// LINT_TAG 7E350AA9BF1B34EA290282DC0524C7E849972A961AA37472910318CFE9CED773
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2322,7 +2322,7 @@ class TcDetailController extends TraceableConfigurationController {
             }
         });
     }
-    
+
     updateGridIndex(upperLevelRc) {
         let index = -1;
         index = this.domain.tcList.findIndex(item => item.ulsn == upperLevelRc.ulsn  && item.businessUnit == upperLevelRc.businessUnit);
@@ -3476,7 +3476,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
         this.failedRow = null;
         this.latestSnUpperLevel = null;
-        this.validateRowChanges();
+        this.validateRowChanges().then(() => this.saveGridChanges());
     }
 
     clickNo () {
