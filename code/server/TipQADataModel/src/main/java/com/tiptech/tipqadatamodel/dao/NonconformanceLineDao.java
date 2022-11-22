@@ -1,7 +1,8 @@
-// LINT_TAG EEAE562EA795D9E4A431FB5D2C99BBAA7E3188CE62CD3E2F06CAE799B5B258BA
+// LINT_TAG 20BD0A353F721C8213944FAC69A5BF2C064452D94A3CFBF4AD660CB1E1858E67
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
 import com.tiptech.tipqadatamodel.domain.NclineD;
@@ -607,5 +608,19 @@ public class NonconformanceLineDao extends BaseDAO {
         cr.add(Restrictions.eq("childDocNcsn", ncsn));
         List <NclineD> list = cr.list();
         return list;
+    }
+
+    public List<Ncline> getOrderedNCLineDiscrepancy(long ncsn, String businessUnit) {
+        if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
+            throw new IllegalArgumentException(
+                    "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Ncline.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder( Order.asc("ncLetterOrd"));
+
+        return cr.list();
     }
 }

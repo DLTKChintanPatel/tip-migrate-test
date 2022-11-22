@@ -11561,3 +11561,4 @@ TOTAL_RUN_HOURS = Total Run Hours
 COMPONENT_DESCRIPTION=Component Description
 RESPONSIBLE_USER = Responsible User
 RESPONSIBLE_USER_REQUIRED = Please enter a valid Login ID before continuing
+RESPONSIBLE_USER_INVALID = The Login ID entered is not valid. Do you wish to continue?
