@@ -2912,6 +2912,10 @@ public class TCMInventoryMasterService {
                 transactionRecord.setInventoryStatus(transactionRecordOut.getInventoryStatus());
             }
         }
+        // TWJ-8744 Issue with old configurations with bad data getting reopened
+        if(isNullorEmpty(transactionRecord.getInventoryItemNumber())) {
+            transactionRecord.setInventoryItemNumber(inventory.getInventoryItemNumber());
+        }
 
         transactionRecord.setRevisedBy(userInfo.getLoginId());
         transactionRecord.setDateRevised(curDate);
