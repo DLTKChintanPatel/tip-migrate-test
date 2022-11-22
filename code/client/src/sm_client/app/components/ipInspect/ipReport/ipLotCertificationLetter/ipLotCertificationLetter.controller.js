@@ -1,4 +1,4 @@
-// LINT_TAG B617618DE411BA114B536C21F8818A58D6DAB88912FCDE5817E0A51B8F2C7FA0
+// LINT_TAG 287FFC83B7D337C0718534905971D0961A21D0A9A5A4CFE57AA282CAD9E03BEA
 'use strict';
 import ComponentController from '../../../components.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
@@ -18,6 +18,19 @@ class IpLotCertificationLetterController extends ComponentController {
 
         $scope.$on("UPDATE_LANG", () => {
             self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', () => {
+            self.removeOrAddListeners(false);
+            let doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
         });
     }
 
