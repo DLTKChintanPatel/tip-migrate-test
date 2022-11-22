@@ -240,25 +240,17 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
     private List<String> fetchIndexAndColumnName(String indexText) {
-        List<String> subStringList = new ArrayList<>();
+        List<String> indexTableColumnName = new ArrayList<>();
         List<String> ignoreWord = new ArrayList<>();
+        List<String> wordsFromIndexText = Arrays.asList(indexText.split("[ ,\"\')(;\n]+"));
         ignoreWord.addAll(Arrays.asList("CREATE", "INDEX", "UNIQUE", "ON", "ASC", "DESC"));
-        String temp = "";
-        for(int i = 0; i < indexText.length(); i++ ){
-            char ch = indexText.charAt(i);
-            if( (ch >= 65 && ch<=90 ) || ( ch >= 97 && ch <= 122) || (ch >= 48 && ch <= 57) ||ch == 95 ) {
-                temp += ch;
-            } else {
-                if(temp.length() > 0){
-                    if(!ignoreWord.contains(temp)) {
-                        subStringList.add(temp);
-                    }
-                    temp = "";
-                }
-            }
 
+        for( String word : wordsFromIndexText ) {
+            if(word.length() > 1 && !ignoreWord.contains(word)) { //Why word.length() > 1? Any special character other than split character can be used. It'll fetch as a word.
+                indexTableColumnName.add(word);
+            }
         }
-        return subStringList;
+        return indexTableColumnName;
     }
 
     private void compareDatabase(DbUpdaterSwingWorker swingWorker) throws Exception {
@@ -352,7 +344,6 @@ public class MainMenuActionListeners implements ActionListener {
                 List<String> hbmIndexList = new ArrayList<>();
                 Map<String, Set<String> > hbmIndexInfo = new HashMap<>();
                 Map<String, Boolean> hbmIndexUnique = new HashMap<>();
-                System.out.println("Table name --> " + tableName);
                 int columnCount = 1;
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
@@ -432,12 +423,13 @@ public class MainMenuActionListeners implements ActionListener {
                     Element element = (Element) indexObject.item(i);
                     String indexText = element.getElementsByTagName("create").item(0).getTextContent();
                     if( ( indexText.contains("CREATE") && indexText.contains("INDEX") ) ) {
-                        List<String> subStringList = fetchIndexAndColumnName(indexText);
+                        List<String> indexTableColumnName = fetchIndexAndColumnName(indexText);
                         Set<String> indexColumn = new HashSet<>();
-                        for (int idx = 2; idx < subStringList.size(); idx++) {
-                            indexColumn.add(subStringList.get(idx));
+                        //idx = 0 --> index name, idx = 1 --> table name.
+                        for (int idx = 2; idx < indexTableColumnName.size(); idx++) {
+                            indexColumn.add(indexTableColumnName.get(idx));
                         }
-                        String indexName = subStringList.get(0);
+                        String indexName = indexTableColumnName.get(0);
                         hbmIndexInfo.put(tableName + ":" + indexName, indexColumn);
                         Boolean isIndexUnique = indexText.contains("UNIQUE");
                         hbmIndexUnique.put(tableName + ":" + indexName, isIndexUnique);
@@ -451,9 +443,10 @@ public class MainMenuActionListeners implements ActionListener {
                     tableMismatch.add(tableName);
                     return;
                 } else {
-                    ArrayList<String> foreignKeyOnlyInHbm= new ArrayList<>();
-                    ArrayList<String> foreignKeyOnlyInDb = new ArrayList<>();
-                    Boolean primaryKeyMisMatch = false;
+                    List<String> foreignKeyOnlyInHbm = new ArrayList<>();
+                    List<String> foreignKeyOnlyInDb = new ArrayList<>();
+                    List<String> primaryKeyOnlyInDb = new ArrayList<>();
+                    List<String> primaryKeyOnlyInHbm = new ArrayList<>();
                     for (DatabaseColumnProperties properties : columnsList) {
                         DatabaseColumnProperties sourceProperty = sourceColumnProperty.get(tableName + ":" + properties.getColumnName());
                         boolean alReadyErrorFound = false;
@@ -463,25 +456,22 @@ public class MainMenuActionListeners implements ActionListener {
                             columnCount++;
                         }
                         else {
-
+                            if(properties.isIdColumn() && !sourceProperty.isIdColumn()) {
+                                primaryKeyOnlyInHbm.add(properties.getColumnName());
+                            } else if(sourceProperty.isIdColumn() && !properties.isIdColumn()) {
+                                primaryKeyOnlyInDb.add(properties.getColumnName());
+                            }
                             if(properties.isForeignKey()){
                                 if(!sourceProperty.isForeignKey()){
                                     foreignKeyOnlyInHbm.add(properties.getColumnName());
-                                }
-                                if(sourceProperty.isIdColumn() != properties.isIdColumn() ) {
-                                    primaryKeyMisMatch = true;
                                 }
                                 sourceColumnProperty
                                         .remove(tableName
                                                 + ":"
                                                 + properties.getColumnName());
                                 continue;
-                            }
-                            if(sourceProperty.isForeignKey() && !properties.isForeignKey()){
+                            } else if(sourceProperty.isForeignKey()){
                                 foreignKeyOnlyInDb.add(properties.getColumnName());
-                            }
-                            if(sourceProperty.isIdColumn() != properties.isIdColumn() ) {
-                                primaryKeyMisMatch = true;
                             }
 
                             if (properties.getColumnSize() != sourceProperty.getColumnSize() &&
@@ -559,7 +549,9 @@ public class MainMenuActionListeners implements ActionListener {
                                 }
                                 misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType(), databaseType));
                             }
-                            if(!properties.getColmunType().toLowerCase().contains("timestamp") && !properties.getColmunType().toLowerCase().contains("date") && !properties.getColumnDefault().equals(sourceProperty.getColumnDefault())) {
+                            if( !( properties.getColmunType().toLowerCase().contains("timestamp")
+                                    || properties.getColmunType().toLowerCase().contains("date")
+                                    || properties.getColumnDefault().equals(sourceProperty.getColumnDefault()) ) ) {
                                 if(!alReadyErrorFound) {
                                     misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
                                 }
@@ -575,7 +567,15 @@ public class MainMenuActionListeners implements ActionListener {
                     if(!sourceColumnProperty.isEmpty()) {
                         for(String key : sourceColumnProperty.keySet()) {
                             if (!IgnoreColumnsToCompareWithHibernate.columnList.contains(key.trim().toUpperCase())) {
-                                misMatchList.add(columnCount + ") Column Name: " + key.split(":")[1]);
+                                DatabaseColumnProperties sourceProperty = sourceColumnProperty.get(key);
+                                String columnName = sourceProperty.getColumnName();
+                                if(sourceProperty.isIdColumn()) {
+                                    primaryKeyOnlyInDb.add(columnName);
+                                }
+                                if(sourceProperty.isForeignKey()){
+                                    foreignKeyOnlyInDb.add(columnName);
+                                }
+                                misMatchList.add(columnCount + ") Column Name: " + columnName);
                                 misMatchList.add( "\t\tOnly Exist In Source Database");
                                 columnCount++;
                             }
@@ -591,6 +591,18 @@ public class MainMenuActionListeners implements ActionListener {
                         misMatchList.add("\n  Foreign Keys Found Only In the database, but not in the hibernates");
                         for (String foreignKey : foreignKeyOnlyInDb) {
                             misMatchList.add("\n\t" + foreignKey);
+                        }
+                    }
+                    if(!primaryKeyOnlyInHbm.isEmpty()) {
+                        misMatchList.add("\n  Primary Key Columns Found Only In the hibernates, but not in the database");
+                        for (String primaryKey : primaryKeyOnlyInHbm) {
+                            misMatchList.add("\n\t" + primaryKey);
+                        }
+                    }
+                    if(!primaryKeyOnlyInDb.isEmpty()) {
+                        misMatchList.add("\n  Primary Key Columns Found Only In the database, but not in the hibernates");
+                        for (String primaryKey : primaryKeyOnlyInDb) {
+                            misMatchList.add("\n\t" + primaryKey);
                         }
                     }
                     List<String> misMatchIndexList = new ArrayList<>();
@@ -613,9 +625,6 @@ public class MainMenuActionListeners implements ActionListener {
                         for( String indexName : misMatchIndexList ) {
                             misMatchList.add("\t" + indexName);
                         }
-                    }
-                    if(primaryKeyMisMatch) {
-                        misMatchList.add("\n  Mismatch found in Primary Key!!");
                     }
                 }
                 
@@ -698,32 +707,20 @@ public class MainMenuActionListeners implements ActionListener {
                 Set<String> foreignKeySet = new HashSet<>();
                 Set<String> indexList = new HashSet<>();
                 Set<String> primaryKeyList = new HashSet<>();
-                String indexNameTemp = null;
-                Set<String> columnListForIndex = new HashSet<>();
-                Boolean isIndexUnique = false;
-
                 while (indexInfo.next()) {
                     String indexName = indexInfo.getString("INDEX_NAME");
                     String columnName = indexInfo.getString("COLUMN_NAME");
-                    Boolean unique = indexInfo.getBoolean("NON_UNIQUE");
-//                    System.out.println("table name -->" + tableName + " index name --> " + indexName + " column name -->" + columnName+ " Uniqueness -- >" + unique);
-                    if(indexName != null ) {
-                        if(!indexName.equals(indexNameTemp) && indexNameTemp != null) {
-//                            System.out.println("index name now--> " + indexName + " index name tmp --> " + indexNameTemp + " column List --> " + columnListForIndex);
-                            tableIndexInfo.put(tableName + ":" + indexNameTemp, columnListForIndex);
-                            tableIndexUnique.put(tableName + ":" + indexNameTemp, isIndexUnique);
-                            columnListForIndex = new HashSet<>();;
+                    Boolean notUnique = indexInfo.getBoolean("NON_UNIQUE");
+                    if(indexName != null) {
+                        Set<String> tempListOfIndex = tableIndexInfo.get(tableName + ":" + indexName);
+                        if (tempListOfIndex == null) {
+                            tempListOfIndex = new HashSet<>();
                         }
-                        indexNameTemp = indexName;
-                        columnListForIndex.add(columnName);
-                        isIndexUnique = (unique == false);
+                        tempListOfIndex.add(columnName);
+                        tableIndexInfo.put(tableName + ":" + indexName, tempListOfIndex);
+                        tableIndexUnique.put(tableName + ":" + indexName, (notUnique == false));
                         indexList.add(indexName);
                     }
-                }
-
-                if(indexNameTemp != null ) {
-                    tableIndexInfo.put(tableName + ":" + indexNameTemp, columnListForIndex);
-                    tableIndexUnique.put(tableName + ":" + indexNameTemp, isIndexUnique);
                 }
                 indexListOfTable.put(tableName, indexList);
 
@@ -734,7 +731,6 @@ public class MainMenuActionListeners implements ActionListener {
 
                 while (tablePrimaryKeys.next()) {
                     String columnName = tablePrimaryKeys.getString("COLUMN_NAME");
-                    System.out.println("Table name -- >" + tableName + " column name --> " + columnName);
                     primaryKeyList.add(columnName);
                 }
 
@@ -746,21 +742,11 @@ public class MainMenuActionListeners implements ActionListener {
                     String columnDefault = columnResultSet.getString("COLUMN_DEF");
                     String defaultValueTemp = "";
                     if(columnDefault != null) {
-                        for( int i = 0; i < columnDefault.length(); i++ ) { // We are getting column default value surrounded by parentheses.So we are removing parentheses.
-                            if(columnDefault.charAt(i) != '(' && columnDefault.charAt(i) != ')'){
-                                defaultValueTemp += columnDefault.charAt(i);
-                            }
-                        }
-                        System.out.println("Table -->" + tableName + " column name --> " + columnName + " default --> " + defaultValueTemp);
+                        defaultValueTemp = columnDefault.replace("(","").replace(")", "");
                     }
-                    boolean isForeignKey = false;
-                    if (foreignKeySet.contains(columnName)) {
-                        isForeignKey = true;
-                    }
+                    boolean isForeignKey = foreignKeySet.contains(columnName);
                     DatabaseColumnProperties columnProperties = new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1, isForeignKey, defaultValueTemp );
-                    if(primaryKeyList.contains(columnName)) {
-                        columnProperties.setIdColumn(true);
-                    }
+                    columnProperties.setIdColumn(primaryKeyList.contains(columnName));
                     tableProperties.put(tableName +":" +columnName, columnProperties);
                 }
 
@@ -793,7 +779,6 @@ public class MainMenuActionListeners implements ActionListener {
             String columnName = c.getAttribute("name");
             String defaultValue = c.getAttribute("default");
             String columnSize = null;
-            Boolean isForeign = false;
             if (dataType.toLowerCase().contains("integer") ||
                 dataType.toLowerCase().contains("int") ||
                 dataType.toLowerCase().contains("byte") ||
@@ -811,13 +796,8 @@ public class MainMenuActionListeners implements ActionListener {
             if (columnSize.isEmpty()) {
                 columnSize = "0";
             }
-            if(gen != null) {
-                String generator = gen.getAttribute("class");
-                if("foreign".equals(generator)) {
-                    isForeign = true;
-                }
-            }
-            return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable, isForeign, defaultValue);
+            boolean isForeignKey = ( gen != null && "foreign".equals(gen.getAttribute("class")) );
+            return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable, isForeignKey, defaultValue);
         } catch (Exception e) {
             e.printStackTrace();
             Log.appendLog("Error occurred while fetching properties for a table from parsed hibernate file.\n", e);
@@ -833,7 +813,6 @@ public class MainMenuActionListeners implements ActionListener {
                 String defaultValue = columnElement.getAttribute("default");
                 Element gen = (Element) columnElement.getElementsByTagName("generator").item(0);
                 String columnSize = null;
-                Boolean isForeign = false;
                 if (dataType.toLowerCase().contains("integer") ||
                     dataType.toLowerCase().contains("int") ||  
                     dataType.toLowerCase().contains("byte") ||     
@@ -851,13 +830,8 @@ public class MainMenuActionListeners implements ActionListener {
                 if (columnSize.isEmpty()) {
                     columnSize = "0";
                 }
-                if(gen != null) {
-                    String generator = gen.getAttribute("class");
-                    if("foreign".equals(generator)) {
-                        isForeign = true;
-                    }
-                }
-                return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable, isForeign, defaultValue);
+                boolean isForeignKey = ( gen != null && "foreign".equals(gen.getAttribute("class")) );
+                return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable, isForeignKey, defaultValue);
             } else {
                 return null;
             }
