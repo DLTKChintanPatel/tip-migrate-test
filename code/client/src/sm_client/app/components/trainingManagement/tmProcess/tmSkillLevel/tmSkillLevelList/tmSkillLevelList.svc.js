@@ -1,4 +1,4 @@
-// LINT_TAG B4219F330B2901FF8543C6191158469EFF8F25F21045A39D1F37BAED0F0FECE3
+// LINT_TAG FE4A0452640B3F1B8748EA63B4FBC46A197FC99FABE31378BDA3A8C5816142E6
 'use strict';
 
 class tmSkillLevelListService {
@@ -182,7 +182,7 @@ class tmSkillLevelListService {
                 "dataField":          'allowSupervisorOverride',
                 "caption":            lang.ALLOW_SUPERVISOR_OVERRIDE,
                 "dataType":           "boolean",
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": ( data ) => {
                     let cellvalue = ( data.allowSupervisorOverride == 'T' || data.allowSupervisorOverride == true ) ? true : false;
                     return cellvalue;
                 },

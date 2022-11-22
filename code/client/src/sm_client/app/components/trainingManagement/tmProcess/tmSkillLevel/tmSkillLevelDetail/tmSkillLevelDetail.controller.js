@@ -1,4 +1,4 @@
-// LINT_TAG 9BF8DB01FDEB3F62F2EA0C3A4966E9414F31B775D70CD0C460112DE850041E5C
+// LINT_TAG 256DF43C0EB5165FBB849E7E4EAF48E14F18D9AE2284CFAE33B20AC9DDBE563A
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -16,9 +16,6 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
         this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
-        if ( this.domain.selectedListRow != null) {
-            this.domain.selectedListRow.allowSupervisorOverride = "T";
-        }
 
         this.firstReceiptHistoryListGridContainer = this.enums.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER;
         this.firstReceiptHistoryListGenericName = this.enums.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME;
