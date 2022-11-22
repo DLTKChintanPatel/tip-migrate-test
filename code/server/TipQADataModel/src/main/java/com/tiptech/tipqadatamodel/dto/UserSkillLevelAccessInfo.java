@@ -1,4 +1,4 @@
-// LINT_TAG E51D2AA5462C88E9BD08EB83AAA344F1DB331EC9608CD42889F0F25D597CB7C2
+// LINT_TAG FCDED187116BDFA363A63EEE9346AF405150B5DDCB178EED4CF88478E1524A38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,9 @@ public class UserSkillLevelAccessInfo {
         this.hasSkillExpired = hasSkillExpired(element, today);
         this.dateExpired = (this.hasSkillExpired.equals("Yes")? (Date)element[3] : null);
         this.skillCurrent = (isNull((Date)element[2])) ? "No" : ((this.hasSkillExpired.equals("Yes")? "No" : "Yes"));
-        this.allowSupervisorOverride = (String)element[5];
+        if( element.length > 5 ) {
+            this.allowSupervisorOverride = (String)element[5];
+        }
     }
     
     

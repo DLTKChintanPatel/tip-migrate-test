@@ -211,7 +211,7 @@
     </property>
     <property name="allowSupervisorOverride" type="string">
       <column length="1" name="ALLOW_SUPERVISOR_OVERRIDE" not-null="true" default="T">
-        <comment>Allow the skill level override</comment>
+        <comment>Allow user to override skill level</comment>
       </column>
     </property>
   </class>
