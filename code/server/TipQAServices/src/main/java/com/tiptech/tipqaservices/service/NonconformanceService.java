@@ -1541,7 +1541,13 @@ public class NonconformanceService {
         nonconformance.setPartExtendedCost(cost);
 
         nonconformance.setNcLotControlled(booleanToSimpleString(aRequest.isLotControlled()));
+        if(aRequest.getNcPo() != null && StringUtils.isNotEmpty(aRequest.getNcPo())){
+            nonconformance.setNcPo(aRequest.getNcPo());
+        }
 
+        if(aRequest.getReleaseNum() != null){
+            nonconformance.setReleaseNum(aRequest.getReleaseNum());
+        }
         //lgh: make sure nullable fields have default values, since we aren't passing these up from the client yet. Maybe do this before BeanUtils.copyPoperties?
         nonconformance.setNcRev("A");
         nonconformance.setEditSerials("T");
