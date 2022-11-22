@@ -2116,6 +2116,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "key":      "id"
             } );
             self.snUpperLevel = data.snUpperLevel;
+            self.assignUILayoutDataSources(self.upperLevelView);
 
             self.domain.partList = [];
             self.domain.partList.push({
