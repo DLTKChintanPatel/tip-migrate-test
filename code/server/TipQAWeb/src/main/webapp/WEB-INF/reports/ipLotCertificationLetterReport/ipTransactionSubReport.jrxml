@@ -29,7 +29,7 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement mode="Opaque" x="127" y="10" width="300" height="20" backcolor="#C6C6C6" uuid="4f954e54-4d72-49f1-b0c9-b7a07f26f03b">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -40,7 +40,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Serial Number"]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement x="205" y="55" width="70" height="20" uuid="73f54b81-46a4-459f-85a3-c92e0a38277b">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -52,7 +52,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Revised By"]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement x="280" y="55" width="85" height="20" uuid="3871e592-d115-4985-861b-506414a9d4c5">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -63,7 +63,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{whoResp}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement x="205" y="75" width="70" height="20" uuid="fb2501d7-24b3-47ab-92e5-82ed4b46ae4f">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -74,7 +74,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement x="280" y="75" width="95" height="20" uuid="47f4f354-82f0-420e-9b61-f66c2dee24d7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -86,7 +86,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{childNcsnStatus}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement x="10" y="35" width="95" height="20" uuid="b0be3130-a518-454f-ba3b-88983bd737c8">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -98,7 +98,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Serial Number"]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement x="110" y="35" width="90" height="20" uuid="0a5abb74-ba60-4199-9c98-1358fcf0e6cb">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -109,7 +109,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{serialNum}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement x="10" y="55" width="95" height="20" uuid="e6c74d90-4507-4ab2-a68f-3e4133a7201c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -121,7 +121,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Disposition Code"]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement x="110" y="55" width="90" height="20" uuid="57a52291-30b0-4367-94a4-55080434d449">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -132,7 +132,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mrpStatus}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement x="10" y="75" width="95" height="20" uuid="ad5d0d1b-e9dd-45a6-ac91-6d635d961c1c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -144,7 +144,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement x="110" y="75" width="90" height="20" uuid="30e07427-66e1-437d-9e29-983f6c1ecf10">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -156,7 +156,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{childNcNumber}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="ScaleFont">
 					<reportElement x="370" y="55" width="90" height="20" uuid="10f76ba3-cdb1-46da-a85d-e693d264919f">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -166,7 +166,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Date Transacted"]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement x="465" y="55" width="90" height="20" uuid="6d210999-6d6b-4a30-ab2c-7ee943751251">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>

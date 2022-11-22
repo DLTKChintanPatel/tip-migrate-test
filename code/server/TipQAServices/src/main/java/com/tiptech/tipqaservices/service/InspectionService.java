@@ -1,4 +1,4 @@
-// LINT_TAG 67444C70BA5289B0CE73FEC0A38F37CF58E6BC2360D773E977CA486141B80485
+// LINT_TAG CECC77D101581D04735360D4B3CDB24ADABC43F0B69088A2F8335FDAF977A6C6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8280,6 +8280,18 @@ public class InspectionService {
         ReportResponseDTO response = new ReportResponseDTO();
         IpLotCertificationLetterReportDTO ipLotCertificationLetter = new IpLotCertificationLetterReportDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getSequenceNumber());
+        if (ipRecord.getLotQty() != null) {
+            ipRecord.setLotQty(ipRecord.getLotQty().setScale(4, RoundingMode.HALF_UP));
+        }
+        if (ipRecord.getQtyAccepted() != null) {
+            ipRecord.setQtyAccepted(ipRecord.getQtyAccepted().setScale(4, RoundingMode.HALF_UP));
+        }
+        if (ipRecord.getQtyMrb() != null) {
+            ipRecord.setQtyMrb(ipRecord.getQtyMrb().setScale(4, RoundingMode.HALF_UP));
+        }
+        if (ipRecord.getQtyScrap() != null) {
+            ipRecord.setQtyScrap(ipRecord.getQtyScrap().setScale(4, RoundingMode.HALF_UP));
+        }
         IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
 
         fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
@@ -8322,6 +8334,17 @@ public class InspectionService {
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
         List<InspectionCriteriaDTO> criteriaList = transformIpResults(
                 ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn());
+        criteriaList.forEach(criteria -> {
+            if (criteria.getPassQty() != null) {
+                criteria.setPassQty(criteria.getPassQty().setScale(4, RoundingMode.HALF_UP));
+            }
+            if (criteria.getFailQty() != null) {
+                criteria.setFailQty(criteria.getFailQty().setScale(4, RoundingMode.HALF_UP));
+            }
+            if (criteria.getMeasure() != null) {
+                criteria.setMeasure(criteria.getMeasure().setScale(4, RoundingMode.HALF_UP));
+            }
+        });
         populateAndSetMinMaxAvgMeasure(criteriaList);
         ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
                 "H".equals(criteria.getCritType())).toList());
@@ -8343,6 +8366,9 @@ public class InspectionService {
         List<Nonconform> nonconformList = nonconformanceDAO.getLinkedNcRecordList(ipRecord.getBusinessUnit(), "IP", ipRecord.getIpsn());
         for (Nonconform ncRecord : nonconformList) {
             LinkedNcForLotCertLetterReportDTO linkedNc = new LinkedNcForLotCertLetterReportDTO();
+            if (ncRecord.getNcQtyNc() != null) {
+                ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().setScale(4, RoundingMode.HALF_UP));
+            }
             copyProperties(ncRecord, linkedNc);
             linkedNcList.add(linkedNc);
         }
