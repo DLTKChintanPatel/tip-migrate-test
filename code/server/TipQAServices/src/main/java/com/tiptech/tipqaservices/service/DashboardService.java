@@ -1,4 +1,4 @@
-// LINT_TAG 72EB2F5FB9A149F3A31FFA3919839FB26183A5DC57B5CB8A56BAFEDD9B3B08BE
+// LINT_TAG F5D2409518EA7CAB7A8A3A8BC27170B08910F1ADB4A6D802A981FAF93C9E9FB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -857,6 +857,21 @@ public class DashboardService {
         return dto;
     }
 
+    private DashboardApprGrpCountDTO getDashboardApprGrpCountDTOForActionItem(String bu, String approvalGroup, List<DashboardApprGrpCountDTO> resList) {
+        DashboardApprGrpCountDTO dashboardApprGrpCountDTO = null;
+        if (!resList.isEmpty()) {
+            dashboardApprGrpCountDTO = resList.stream().filter(dto ->
+                    bu.equals(dto.getBusinessUnit()) && approvalGroup.equals(dto.getApprovalGroup())).findAny().orElse(null);
+        }
+        if (dashboardApprGrpCountDTO == null) {
+            dashboardApprGrpCountDTO = new DashboardApprGrpCountDTO();
+            dashboardApprGrpCountDTO.setBusinessUnit(bu);
+            dashboardApprGrpCountDTO.setApprovalGroup(approvalGroup);
+            resList.add(dashboardApprGrpCountDTO);
+        }
+        return dashboardApprGrpCountDTO;
+    }
+
     private DashboardApprGrpCountDTO getDashboardApprGrpDTOList(String bu, String apprGroup, List<DashboardApprGrpCountDTO> resList) {
         DashboardApprGrpCountDTO dto = null;
         for (DashboardApprGrpCountDTO item : resList) {
@@ -1339,6 +1354,17 @@ public class DashboardService {
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
                             dto.setSfeWitnessCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, combinedApprovalGroup.stream().toList());
+                if(!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String assignTo : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dashboardApprGrpCountDTO = getDashboardApprGrpCountDTOForActionItem(bu, assignTo, result);
+                            dashboardApprGrpCountDTO.setSfeActionItemCount(userMap.get(assignTo));
                         }
                     }
                 }
