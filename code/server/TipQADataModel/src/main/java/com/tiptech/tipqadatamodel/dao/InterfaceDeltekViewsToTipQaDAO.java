@@ -708,6 +708,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
+        addOrganizationIdFilter(agentOptions, woRoutingSql, agentInfo);
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
@@ -722,6 +723,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameterList("orgIds", orgIds);
             }
             setWareHouseFilterParameter(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
             hostRoutings = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {
