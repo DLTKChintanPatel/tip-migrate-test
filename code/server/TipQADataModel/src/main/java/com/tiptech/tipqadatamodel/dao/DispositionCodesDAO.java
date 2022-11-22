@@ -1,4 +1,4 @@
-// LINT_TAG A8ECEB5F2463979220A3243F47B3AD67E9B262CAEA16C5085B0CCD67CD0792B
+// LINT_TAG 35597EC726778D49CDEC81C3F1B3538257E79BED8657667E3E3F0E29757E0ACF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,7 +149,7 @@ public class DispositionCodesDAO extends BaseDAO {
 
         //If ForceDefectCodeBySecgroup is F then use GSecToDisCdRel only if it's not empty
         //If ForceDefectCodeBySecgroup is T then force use of GSecToDisCdRel. It doesn't matter if it empty or not
-        if ((!dispCodesBasedOnSecurity.isEmpty() && "F".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) || "T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
+        if ("T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
             List<GDispCodes> defectCodeForNcFinal = new ArrayList<>();
             for(GDispCodes tempGDispCodes: defectCodeForNc){
                 if(dispCodesBasedOnSecurity.contains(tempGDispCodes.getDisCode())){

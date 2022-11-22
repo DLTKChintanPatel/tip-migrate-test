@@ -1,4 +1,4 @@
-// LINT_TAG F644AFDE082CD21F9F328A886960CA1A3C461E0C23AB331DECED7F216DA2AEF0
+// LINT_TAG C4888AE3925C4D55B0C596458FB9A884C1F93D89A3B50291A97044E84482738B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,7 +142,10 @@ public class GInspSkillLevelDAO extends BaseDAO{
         return response;
     }
     
-    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus, int limit ) {
+    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel,
+                                                            String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt,
+                                                            String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm,
+                                                            String appliesToNc, String rStatus, int limit, String allowSupervisorOverride ) {
         StringBuilder sb = new StringBuilder( 1024 );
         sb.append("SELECT SL.SKILL_LEVEL, ");
         sb.append("SL.SKILL_DESC, ");
@@ -182,10 +185,12 @@ public class GInspSkillLevelDAO extends BaseDAO{
         sb.append("SL.APPLIES_TO_CA, ");
         sb.append("SL.SKILL_CLASS, ");
         sb.append("SL.R_STATUS, ");
-        sb.append("SL.G_INSP_SKILL_LEVEL_PK ");
+        sb.append("SL.G_INSP_SKILL_LEVEL_PK, ");
+        sb.append("SL.ALLOW_SUPERVISOR_OVERRIDE ");
         if(!isNullorEmpty(preSkillLevel)){
                 sb.append(" , PS.PREREQ_SKILL \n");
         }
+
         sb.append("  FROM G_INSP_SKILL_LEVEL SL \n" );
         if(!isNullorEmpty(preSkillLevel)){
             sb.append( " INNER JOIN TM_SKILL_TO_PREREQ_SKILL PS \n" +
@@ -234,6 +239,9 @@ public class GInspSkillLevelDAO extends BaseDAO{
         if(!isNullorEmpty(appliesToNc)){
             sb.append(" AND (SL.APPLIES_TO_NC = :appliesToNc) \n" );
         }
+        if(!isNullorEmpty(allowSupervisorOverride)){
+            sb.append(" AND (SL.ALLOW_SUPERVISOR_OVERRIDE = :allowSupervisorOverride) \n" );
+        }
         sb.append(" AND (SL.R_STATUS = :rStatus) \n");
         sb.append(" AND (SL.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "ORDER BY SL.SKILL_LEVEL ASC" );
@@ -275,6 +283,10 @@ public class GInspSkillLevelDAO extends BaseDAO{
         if(!isNullorEmpty(appliesToNc)){
             query.setParameter( "appliesToNc", appliesToNc );
         }
+        if(!isNullorEmpty(allowSupervisorOverride)){
+            query.setParameter( "allowSupervisorOverride", allowSupervisorOverride );
+        }
+
         if (limit > 0) {
             query.setMaxResults(limit);
         }
