@@ -1,4 +1,4 @@
-// LINT_TAG 5EBFBDE7423E983AE44A483E4D3991F2FD15DDFF13DA5360B9C4596C35E268EA
+// LINT_TAG D91C8DBAEB75BF4E3186C8E63E06C39A965CA2E59C13200200CE7B60DA2B83AC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -60,6 +60,8 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private String operator;
     private Long GOperationHistPk;
     private String isStepReversedFromComplete;
+
+    private BigDecimal totalRunHours;
 
     public Long getGOperationHistPk() {
         return GOperationHistPk;
@@ -611,5 +613,13 @@ public class GWorkOrderOperationSteps extends DomainBase {
     public String getIsStepReversedFromComplete() { return isStepReversedFromComplete;}
 
     public void setIsStepReversedFromComplete(String isStepReversedFromComplete) { this.isStepReversedFromComplete = isStepReversedFromComplete;}
+
+    public BigDecimal getTotalRunHours() {
+        return totalRunHours;
+    }
+
+    public void setTotalRunHours(BigDecimal totalRunHours) {
+        this.totalRunHours = totalRunHours;
+    }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E904A4BD3030A5E67A147893598E4A875A9848F4A07D8AE65372E2AC8529F8C5
+// LINT_TAG CCE8FC0538CDA6BC42C5BF7AE5A4FAB31902E4C204193F44E0911371C4326D92
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -514,6 +514,8 @@ public class ManufacturingPlanService {
                         if (!isNull(operationCode)) {
                             opstep.setCommonOperation(operationCode.getCommonOperation());
                             opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                            opstep.setOperationDesc(operationCode.getOperationDesc());
+                            opstep.setPreventIfPriorIncomplete(operationCode.getPreventIfPriorIncomplete());
                         }
                     }
                     if (isNull(opstep.getOperationHours())) {
@@ -3977,7 +3979,14 @@ public class ManufacturingPlanService {
         if(routeCode != null) {
             copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
-            List<GRouteOperationStepsDetailsDTO> routeOpStepData = getRouteOperationStepsDetailsForRoute(routeCode);
+            List<GRouteOperationStepsDetailsDTO> routeOpStepData = routeCodeDetails.getOperationSteps().stream().
+                    map((routeCodeDetail) -> {
+                        GRouteOperationStepsDetailsDTO opStepsDetail = new GRouteOperationStepsDetailsDTO();
+                        copyProperties(routeCodeDetail, opStepsDetail);
+                        return opStepsDetail;
+                    })
+                    .collect(Collectors.toList());
+
             if(request.getIsWasReport()) {
                 routeOpStepData = mergeOpStepWithPreviousPlanRevOpSteps(request, routeCode.getRouteCode(), routeOpStepData);
             }
@@ -4563,7 +4572,7 @@ public class ManufacturingPlanService {
                     }
                 }
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn, true);
             } else{
                 long gRouteOperationStepsPk = 0;
                 for(GRouteOperationSteps addstep : addsteps){
@@ -4581,7 +4590,7 @@ public class ManufacturingPlanService {
                     }
                 }
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn, false);
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {

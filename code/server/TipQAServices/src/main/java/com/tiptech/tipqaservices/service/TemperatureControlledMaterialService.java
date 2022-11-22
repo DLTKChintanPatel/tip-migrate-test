@@ -1,4 +1,4 @@
-// LINT_TAG 86A703FF31779C80D2B10FE3167E8D63C019A08C1CBFAE920965AEF7E9DF961E
+// LINT_TAG 59A17B738684984393B393733362075C5E9AEE3F4A10452541AACDEBBCA79924
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -251,7 +251,7 @@ public class TemperatureControlledMaterialService {
                 tcmInventoryStatusRecord = tcmInventoryStatusList.get(0);
             }
             boolean valid = true;
-            
+
             // ignore validation for bad Material Allocation data.
             if (!"WorkOrder".equals(req.getTransactionType()) || ( "WorkOrder".equals(req.getTransactionType()) && (record.getTransactionSn() != null && record.getTransactionSn() != 0))) {
 
@@ -323,7 +323,7 @@ public class TemperatureControlledMaterialService {
                     continue;
                 } else {
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, inventoryRecord.getRemainingRoomMinutes(), inventoryRecord.getRoomLifeWarningMinutes(), 
+                            null, null, inventoryRecord.getRemainingRoomMinutes(), inventoryRecord.getRoomLifeWarningMinutes(),
                             record, "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN"));
                     valid = false;
                 }
@@ -423,6 +423,7 @@ public class TemperatureControlledMaterialService {
         List<Long> transactionSnList = new ArrayList<>();
         List<MaterialExpirSupOverride> materialExpirSupOverrides = req.getMaterialExpirSupOverrides();
         List<String> invalidInventoryItems = new ArrayList<>();
+        Date now = isNull(req.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : req.getTransactionDate();
         for (IMInventoryTransactionRecordDTO record : records) {
 
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
@@ -430,7 +431,7 @@ public class TemperatureControlledMaterialService {
             long transactionSnValue = 0;
             long transactionSnPreviousValue = ((record.getTransactionSn() != null) ? record.getTransactionSn() :
                     ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L));
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn((isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn(null, (isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
             TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
 
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
@@ -439,7 +440,7 @@ public class TemperatureControlledMaterialService {
                 if (inventoryRecord != null) {
                     if ("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
                         inventoryRecord.setContainerOpened("T");
-                        inventoryRecord.setDateContainerOpened(dateUtils.getCurrentUTCDate());
+                        inventoryRecord.setDateContainerOpened(now);
                         if(isNull(inventoryRecord.getShelfLifeExpirationDate()) ) {
                             String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(), inventoryRecord.getPoNumber(), inventoryRecord.getPoReleaseNum(), inventoryRecord.getBusinessUnit());
 
@@ -460,7 +461,7 @@ public class TemperatureControlledMaterialService {
                     TcmTransaction transactionRecord = new TcmTransaction();
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
-                    inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
+                    inventoryRecord.setDateRevised(now);
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes", "workOrder");
                     if(transactionInRecord != null) {
@@ -468,10 +469,10 @@ public class TemperatureControlledMaterialService {
                     }
                     transactionRecord.setInventoryStatus(req.getInventoryStatus());
                     transactionRecord.setRevisedBy(req.getLoginId());
-                    transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
+                    transactionRecord.setDateRevised(now);
 
                     Calendar roomTemperatureExpirationDate = Calendar.getInstance();
-                    roomTemperatureExpirationDate.setTime(dateUtils.getCurrentUTCDate());
+                    roomTemperatureExpirationDate.setTime(now);
 
                     if (inventoryRecord.getRemainingRoomMinutes() != null) {
                         Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes();
@@ -490,7 +491,7 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
                     transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
-                    transactionRecord.setOutDate(dateUtils.getCurrentUTCDate());
+                    transactionRecord.setOutDate(now);
                     transactionRecord.setLocationCode(req.getLocationCode());
                     transactionRecord.setRStatus("A");
                     transactionRecord.setLifeLimitExpDate(inventoryRecord.getLifeLimitExpDate());
@@ -523,7 +524,7 @@ public class TemperatureControlledMaterialService {
                     temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
-                    TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
+                    TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(null, inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
                     if (materialExpirSupOverrides != null) {
                         MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getInventoryItemNumber().equals(inventoryHistRecord.getInventoryItemNumber())
                                 && item.getModLinkPk() == null
@@ -532,7 +533,7 @@ public class TemperatureControlledMaterialService {
                                 .orElse(null);
                         if (expirSupOverride != null) {
                             if (!isNullorEmpty(expirSupOverride.getComments())) {
-                                long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                                long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                                 expirSupOverride.setOverrideMtsn(mtsn);
                             }
                             expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
@@ -552,7 +553,7 @@ public class TemperatureControlledMaterialService {
                 }
 
                 if (transactionInRecord != null) {
-                    Date outDate = dateUtils.getCurrentUTCDate();
+                    Date outDate = now;
                     Date inDate = transactionInRecord.getInDate();
                     long diffInMillies = 0;
                     if (outDate != null && inDate != null) {
@@ -654,7 +655,7 @@ public class TemperatureControlledMaterialService {
 
                 if (invStatus == null) {
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record, 
+                            null, null, null, null, record,
                             "THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID"));
                     continue;
                 }
@@ -705,8 +706,8 @@ public class TemperatureControlledMaterialService {
             if (record.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes() != null
                     && record.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
                 valid = false;
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true, 
-                        record.getRemainingCoolerMinutes(), record.getCoolerLifeWarningMinutes(), null, null, 
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
+                        record.getRemainingCoolerMinutes(), record.getCoolerLifeWarningMinutes(), null, null,
                         record, "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN"));
             }
             Calendar currentDate = Calendar.getInstance();
@@ -769,10 +770,10 @@ public class TemperatureControlledMaterialService {
         response.setInvalidInventoryList(invalidInventoryList);
         return response;
     }
-    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws SQLException {
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws Exception {
         return saveTcmTransactionInRecord(req, canOverride, null);
     }
-    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws SQLException {
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws Exception {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
 
@@ -803,10 +804,14 @@ public class TemperatureControlledMaterialService {
             ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(req.getBusinessUnit()), req.getBusinessUnit());
             req.setStockRoomLocation(imSetup.getStockRoomLocation());
         }
+        Date now = isNull(req.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : req.getTransactionDate();
         for (IMInventoryTransactionRecordDTO record : records) {
-
-
-            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
+            TcmInventory inventoryRecord;
+            if (session != null) {
+                inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(session, buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
+            } else {
+                inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord( buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
+            }
             long transactionSnUpdatedValue = 0;
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
 
@@ -814,7 +819,7 @@ public class TemperatureControlledMaterialService {
                 if(inventoryRecord !=null) {
                     BeanUtils.copyProperties(inventoryRecord, inventoryRecordCpy);
                 }
-                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(session, req.getInventoryStatus(), buList);
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
                 // null check was added when api was added but caused issue with spit qty not saving
@@ -829,19 +834,19 @@ public class TemperatureControlledMaterialService {
                     if(!isNullorEmpty(req.getStockRoomLocation())) {
                         inventoryRecord.setStockRoomLocation(req.getStockRoomLocation());
                     }
-                    inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
+                    inventoryRecord.setDateRevised(now);
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
 
                     if (canOverride && record.getShelfLifeWipExpDate() != null) {
                         inventoryRecord.setShelfLifeWipExpirationDate(record.getShelfLifeWipExpDate());
                     } else {
-                        updateShelfLifeWipExpirationDate(inventoryRecord, dateUtils.getCurrentUTCDate());
+                        updateShelfLifeWipExpirationDate(inventoryRecord, now);
                     }
 
                     TcmTransaction transactionOutRecord = new TcmTransaction();
                     BeanUtils.copyProperties(inventoryRecord, transactionOutRecord, "transactionSn", "workOrder");
                     if(req.isFromAPI()) {
-                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
+                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(session,
                                 ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L), buList);
                         if(transactionOutRecord == null) {
                             continue;
@@ -859,7 +864,7 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
                     transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
-                    transactionRecord.setInDate(dateUtils.getCurrentUTCDate());
+                    transactionRecord.setInDate(now);
                     transactionRecord.setOutDate(transactionOutRecord.getOutDate());
                     transactionRecord.setToolNum(req.getToolNum());
                     transactionRecord.setRStatus("A");
@@ -910,7 +915,7 @@ public class TemperatureControlledMaterialService {
                         transactionRecord.setLocationCode("");
                         inventoryRecord.setLocationCode("");
                     }
-                    
+
                     List<Object> saveObjectList = new ArrayList<>();
 
                     if ("WorkOrder".equals(req.getTransactionType())) {
@@ -937,7 +942,7 @@ public class TemperatureControlledMaterialService {
 
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
-                    TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
+                    TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(session, inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
                     if (materialExpirSupOverrides != null) {
                         MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getInventoryItemNumber().equals(inventoryHistRecord.getInventoryItemNumber())
                                 && item.getModLinkPk() == null
@@ -946,7 +951,7 @@ public class TemperatureControlledMaterialService {
                                 .orElse(null);
                         if (expirSupOverride != null) {
                             if (!isNullorEmpty(expirSupOverride.getComments())) {
-                                long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                                long mtsn = memoService.saveMemo(session, "G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                                 expirSupOverride.setOverrideMtsn(mtsn);
                             }
                             expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
@@ -959,7 +964,7 @@ public class TemperatureControlledMaterialService {
                 }
             }
 
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn(session, (record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
             if (!isNullorEmpty(req.getTransactionType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
 
@@ -974,7 +979,7 @@ public class TemperatureControlledMaterialService {
                                 && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
 
                             Calendar cal = Calendar.getInstance();
-                            Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
+                            Date updatedCoolerExpirationDate = now;
                             cal.setTime(updatedCoolerExpirationDate);
                             cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
                             Date result = cal.getTime();
@@ -986,19 +991,22 @@ public class TemperatureControlledMaterialService {
                         }
                     }
                 }
-                tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
+                tcmInventoryDAO.saveOrUpdateObjects(session, materialAllocationRecords);
             }
         }
         if (materialExpirSupOverrides != null) {
-            tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
+            tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(session, materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         }
         TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO(transactionSnList);
         if (!isNull(req.getTransactionOutDTO())) {
+            if (isNull(req.getTransactionOutDTO().getTransactionDate())) {
+                req.getTransactionOutDTO().setTransactionDate(now);
+            }
             TcmTransactionSnListResponseDTO transactionOutResponse = saveTcmTransactionOutRecord(req.getTransactionOutDTO());
             response.setTransactionOutSnList(transactionOutResponse.getTransactionSnList());
         }
         if (transactionSnList.size() > 0) {
-            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList, buList));
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(session, transactionSnList, buList));
         }
         response.setInvalidInventoryItems(invalidIntentoryItems);
         return response;

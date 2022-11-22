@@ -1,4 +1,4 @@
-// LINT_TAG C0B2ABA8E66018DE8A97DC5B1236E7145A3E5ED5F184316E746CBADD9B27BE23
+// LINT_TAG 2973D2CC584D23405B52C8E6CB49887BAB5A7A43750FFF30E1CFFCB94CF8D007
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -512,7 +512,6 @@ public class ComplaintHandlingService {
             chRecord.setChStatus("NEW");
             chRecord.setChSerials(booleanToSimpleString(request.isIsSerialized()));
             chRecord.setChDateCreat(now);
-            chRecord.setChDateAware(now);
             chRecord.setChSerials(request.getSerialMaster().isEmpty()? "F" : "T");
 
             //Set next escalation date

@@ -1,4 +1,4 @@
-// LINT_TAG 7140C2AFBB62D3724047AB2172557BABFDE4B80F2DF30B34D23A457364B9E788
+// LINT_TAG 958F91D281C4D9ECFC0C1FE74C99F40519C9A7AA5ED930204693E779EAD12840
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -84,8 +85,6 @@ import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -177,13 +176,17 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderTravellerValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -197,9 +200,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -212,6 +221,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -275,31 +285,31 @@ public class WorkOrderService {
 
     @Autowired
     TransactionDAO transactionDAO;
-    
+
     @Autowired
     private SerialService serialService;
-    
+
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
-    
+
     @Autowired
     private SFEToolUsageDAO sfeToolUsageDAO;
-    
+
     @Autowired
     private OperationDAO operationDAO;
-    
+
     @Autowired
     private GWorkOrderOperationStepsDAO woOperationStepsDAO;
-    
+
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
-    
+
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private ValidationService validationService;
-    
+
     @Autowired
     private SfePriorityDAO sfePriorityDAO;
 
@@ -356,7 +366,7 @@ public class WorkOrderService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
 
@@ -456,10 +466,9 @@ public class WorkOrderService {
             int operationCnt = 0;
             int holdCnt = 0;
             int holdCloseCnt = 0;
-            int reworkCnt = 0;
             int reworkCloseCnt = 0;
             int closeCnt = 0;
-
+            int reworkCnt = 0;
             nextNc:
             for(Nonconform nc : ncList) {
                 // get NC_TYPE
@@ -509,7 +518,7 @@ public class WorkOrderService {
                                 && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                            reworkCnt++;
+                            reworkCnt = reworkCnt + 1;
                         }
                         continue nextNc;
                     }
@@ -578,7 +587,7 @@ public class WorkOrderService {
                 }
             }
         });
-        
+
         response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsagePerWo(request.getWorkOrder(), request.getBusinessUnit()));
         response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolListPerWo(request.getWorkOrder(), businessUnitList));
 
@@ -613,7 +622,7 @@ public class WorkOrderService {
                 }
             }
         }
-        
+
         List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
 
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
@@ -699,7 +708,7 @@ public class WorkOrderService {
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
     }
-    
+
     public SaveWorkOrderResponseDTO updateWorkOrder(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit());
@@ -717,7 +726,7 @@ public class WorkOrderService {
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
-        if(workOrderNew.getRouteNumber() < 1) { 
+        if(workOrderNew.getRouteNumber() < 1) {
             response.setMessage("PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING");
             return response;
         }
@@ -842,7 +851,7 @@ public class WorkOrderService {
         }
         return result;
     }
-    
+
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(BaseRequestDTO req) {
         GetSfeWorkOrderPriorityListResponseDTO response  = new GetSfeWorkOrderPriorityListResponseDTO();
         response.setSfeWorkOrderPriorityList(
@@ -887,14 +896,14 @@ public class WorkOrderService {
                 workOrderNew.setRStatus("A");
                 workOrderNew.setRouteType("S");
                 workOrderNew.setRouteRev(Long.valueOf(1));
-                
+
                 if (gItemMasterExt != null && !isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
                     List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
-                            request.getWorkOrderRecord().getPartNumber(), 
-                            request.getWorkOrderRecord().getPartRevision(), 
-                            request.getWorkOrderRecord().getAlternate(), 
-                            request.getWorkOrderRecord().getMrpRouteRev(), 
-                            request.getWorkOrderRecord().getRouteNumber(), 
+                            request.getWorkOrderRecord().getPartNumber(),
+                            request.getWorkOrderRecord().getPartRevision(),
+                            request.getWorkOrderRecord().getAlternate(),
+                            request.getWorkOrderRecord().getMrpRouteRev(),
+                            request.getWorkOrderRecord().getRouteNumber(),
                             businessUnits);
                     if (woManufacturingList.isEmpty()) {
                         response.setWorkOrderManufacturingPlan(new WorkOrderManufacturingDTO("AN_APPROVED_MANUFACTURING_PLAN_REQUIRED_BY_THE_PART_NUMBER_CANNOT_BE_FOUND"));
@@ -930,9 +939,9 @@ public class WorkOrderService {
                             } else if ( "T".equals(planWithMaxRevision.getPriorPlanOnHold()) ) {
                                 response.setWorkOrderManufacturingPlan(new WorkOrderManufacturingDTO("THE_MANUFACTURING_PLAN_ASSOCIATED_TO_THIS_PART_NUMBER_IS_UNDER_REVISION_AND_NO_ROUTING_CAN_BE_APPLIED"));
                             }
-                        } 
+                        }
                     }
-                }                
+                }
                 else if( request.isSkipSpecificRouting() == false && (!isNull(gItemMaster) && !isNull(gItemMaster.getRouteCodeSn())) ) {
                     RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
                     routeListDTO.setRouteCode(gItemMaster.getRouteCodeSn());
@@ -1019,6 +1028,11 @@ public class WorkOrderService {
                         }
                         if(op.getQtyMfg() == null) {
                             op.setQtyMfg(BigDecimal.ZERO);
+                        }
+                        if(!isNull(op.getOperationHours()) && op.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                            op.setTotalRunHours(workOrderNew.getOrderQty().multiply(op.getOperationHours()));
+                        } else {
+                            op.setTotalRunHours(BigDecimal.ZERO);
                         }
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
@@ -1129,13 +1143,13 @@ public class WorkOrderService {
 
         return response;
     }
-    
+
     public void IntegrateRoutingWithWo(GWorkOrders workOrderNew, Long planNumber, Long planRevision, String alternate, boolean mfgPlanSpecific) throws SQLException {
         RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
-        
+
         routeListDTO.setPlanNumber(planNumber);
         routeListDTO.setPlanRevision(planRevision);
-        
+
         routeListDTO.setBusinessUnit(workOrderNew.getBusinessUnit());
         routeListDTO.setrStatus("A");
         RoutingListResponseDTO routeListResponseDTO = routingCodeService.getRoutingList(routeListDTO);
@@ -1153,7 +1167,7 @@ public class WorkOrderService {
     }
 
     public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific, String loginId) throws SQLException{
-        //Remove old Records 
+        //Remove old Records
         List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
 
@@ -1177,7 +1191,7 @@ public class WorkOrderService {
                 } else {
                     gWorkOrderOperationSteps.setOperationStatus("A");
                 }
-                
+
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
                 }
@@ -1189,6 +1203,11 @@ public class WorkOrderService {
                 }
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
+                } else {
+                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
@@ -1214,6 +1233,11 @@ public class WorkOrderService {
                 }
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
+                } else {
+                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
@@ -1401,7 +1425,100 @@ public class WorkOrderService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
-        response = this.fillWorkOrderTravelerReport(compiledReportFilePath, request);
+        if (request.getWorkOrderList() != null && !request.getWorkOrderList().isEmpty()) {
+            response = this.fillWorkOrderTravelerReportMultiple(request, compiledReportFilePath);
+        } else {
+            response = this.fillWorkOrderTravelerReport(compiledReportFilePath, request);
+        }
+        return response;
+    }
+
+    private String getCurrentLocalDateTimeStamp() throws SQLException {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+
+    public ReportResponseDTO fillWorkOrderTravelerReportMultiple(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        String webAppContextPath = context.getRealPath("");
+        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
+                "workOrderTravelerReport";
+        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String strDate = getCurrentLocalDateTimeStamp();
+        String zipFileName = "WorkOrderTravelerReport";
+        String folderName = zipFileName + "_" + strDate;
+        String actualfolderPath = reportTempFolder + File.separator + folderName;
+        File file = new File(actualfolderPath);
+        List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+
+        if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            WorkOrderQueryRequestDTO reportRequest = new WorkOrderQueryRequestDTO();
+            BeanUtils.copyProperties(request, reportRequest, "workOrderList");
+
+            for (String workOrder : request.getWorkOrderList()) {
+                AttachmentManager attachMgr = new AttachmentManager();
+                reportRequest.setWorkOrder(workOrder);
+                List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
+                ReportResponseDTO responsePdf = new ReportResponseDTO();
+
+                String reportName = workOrder + " Traveler Report.pdf";
+                reportName = reportService.removeSpecialCharacters(reportName);
+
+                reportService.exportToPdf(jasperPrint, responsePdf, reportName);
+                reports.add(Triple.of(workOrder, responsePdf, attachMgr));
+            }
+        }
+        for (Triple<String, ReportResponseDTO, AttachmentManager> triple : reports) {
+            ReportResponseDTO responsePdf = triple.getMiddle();
+            OutputStream pdfOutStream = new FileOutputStream(
+                    actualfolderPath + File.separator + responsePdf.getFilename());
+            if (responsePdf.getAttachment() != null) {
+                pdfOutStream.write(responsePdf.getAttachment());
+            }
+            pdfOutStream.close();
+            //
+            AttachmentManager attachMgr = triple.getRight();
+            if (attachMgr.size() > 0) {
+                String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                if (insideFolder.mkdir()) {
+                    for (int i = 0; i < attachMgr.size(); i++) {
+                        OutputStream attachOutStream = null;
+                        try {
+                            attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                    i));
+                            AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                            if (attach != null && attach.getAttachment() != null) {
+                                attachOutStream.write(attach.getAttachment());
+                            }
+                            attachOutStream.close();
+                        } catch (FileNotFoundException fnfe) {
+                            fnfe.printStackTrace(); //File does not exist
+                            if (attachOutStream != null) {
+                                attachOutStream.close();
+                            }
+                            attachOutStream = null;
+                        }
+                    }
+                } else {
+                    throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
+                }
+            }
+        }
+        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+        reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+        reportZip.close();
+        File zipFile = new File(actualfolderPath + ".zip");
+        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+        response.setAttachment(zipByteArr);
+        response.setFilename(zipFileName + ".zip");
+        if (file.exists()) {
+            FileUtils.forceDelete(file);
+        }
+        if (zipFile.exists()) {
+            FileUtils.forceDelete(zipFile);
+        }
+
         return response;
     }
 
@@ -1690,7 +1807,7 @@ public class WorkOrderService {
         reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
         return response;
     }
-    
+
     public ActiveWorkOrderResponseDTO getActiveWorkOrder(ActiveWorkOrderRequestDTO request) {
         ActiveWorkOrderResponseDTO response = new ActiveWorkOrderResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
@@ -1775,7 +1892,7 @@ public class WorkOrderService {
             }
         }
 
-        // Check for open NCs 
+        // Check for open NCs
         if(prvntWoCloseOpenNc) {
             BigDecimal openNcCount = inspectionDAO.getNonConformCount(req.getOrderNum(), req.getBusinessUnit());
             if(isNull(openNcCount)) {
@@ -1830,8 +1947,8 @@ public class WorkOrderService {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
             if(configCount.longValue() == 0) {
-                // no incomplete configurations were found for the work order, so now lets check the individual Serial Numbers assigned to the work 
-                // order and the Part Number from the work order that are not marked complete and have not been scrapped.   
+                // no incomplete configurations were found for the work order, so now lets check the individual Serial Numbers assigned to the work
+                // order and the Part Number from the work order that are not marked complete and have not been scrapped.
                 configCount = itemDAO.getSnUpperLevelConfigScrapCount(req.getOrderNum(), req.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "F", "");
             }
             if(isNull(configCount)) {
@@ -1861,13 +1978,13 @@ public class WorkOrderService {
             }
         }
 
-        // Check for Routed Operations do not have full Order Quantity completed           
+        // Check for Routed Operations do not have full Order Quantity completed
 
         if(prvntWoCloseRoutedQty && (routeRev > 0) && !isBeforeCompletingStepOrder) {
             logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
-                
+
 //                if (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "A".equals(gWorkOrderOperationSteps.getOperationStatus())) {
 //                    continue;
 //                }
@@ -1901,15 +2018,15 @@ public class WorkOrderService {
                     response.setCanClose("N");
                     response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;
-                } 
+                }
                 if("N".equals(tempLaunchtType) || "P".equals(tempLaunchtType)) {
-                    BigDecimal scrapQty = gWorkOrderOperationSteps.getQtyScrap() == null 
+                    BigDecimal scrapQty = gWorkOrderOperationSteps.getQtyScrap() == null
                             ? new BigDecimal(0L)
                             : gWorkOrderOperationSteps.getQtyScrap();
-                    BigDecimal mfgQty = gWorkOrderOperationSteps.getQtyMfg() == null 
+                    BigDecimal mfgQty = gWorkOrderOperationSteps.getQtyMfg() == null
                             ? new BigDecimal(0L)
                             :gWorkOrderOperationSteps.getQtyMfg();
-                    BigDecimal workOrderQty = gWorkOrders.getOrderQty() == null 
+                    BigDecimal workOrderQty = gWorkOrders.getOrderQty() == null
                             ? new BigDecimal(0L)
                             :gWorkOrders.getOrderQty();
                     if(mfgQty.compareTo(workOrderQty.subtract(scrapQty)) < 0) {
@@ -1954,16 +2071,16 @@ public class WorkOrderService {
     }
 
     public WorkOrderOperationResponseDTO getWorkOrderOperationStepsRecord(GetGWorkOrderOperationStepsListRequestDTO request) throws Exception  {
-        
+
         return woOperationStepsDAO.getWorkOrderOperationStepsRecord(
-                request.getWorkOrder(), 
-                request.getOperationCode(), 
-                request.getStepOrder(), 
-                request.getStepOrderSub(), 
+                request.getWorkOrder(),
+                request.getOperationCode(),
+                request.getStepOrder(),
+                request.getStepOrderSub(),
                 request.getBusinessUnit());
-        
+
     }
-    
+
     public GSerialAssignRecordsForWosResponse getGSerialAssignRecordsForWos(GSerialAssignRecordsForWosRequest req) {
         GSerialAssignRecordsForWosResponse response = new GSerialAssignRecordsForWosResponse();
         List<String> woList = new ArrayList<>();
@@ -1985,7 +2102,7 @@ public class WorkOrderService {
         }
         return response;
     }
-    
+
     public WorkOrderApprovalValidationResponseDTO getWorkOrderApprovalValidation(WorkOrderApprovalValidationRequestDTO request) {
         WorkOrderApprovalValidationResponseDTO response = new WorkOrderApprovalValidationResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
@@ -1998,9 +2115,9 @@ public class WorkOrderService {
             response.setMessage("NO_VALIDATION_REQUIRED");
             return response;
         }
-        
+
         response.setMessage(null); // default message
-        
+
         if ( !isNull(request.getLoginId()) ) {
             if (isNull(workOrderDAO.ProjectLoginID(request.getProject(), request.getLoginId(), businessUnitList))) {
                 // no loginID found
@@ -2022,7 +2139,7 @@ public class WorkOrderService {
                     // populated
                     String proj = response.getProject();
                     int sigNum = Integer.parseInt(response.getBuNumSigChar().toString());
-                    int endIndex = sigNum > proj.length() ? proj.length() : sigNum;
+                    int endIndex =sigNum > proj.length() ? proj.length() : sigNum;
                     String sigProject = proj.substring(0, endIndex);
                     if (isNull(workOrderDAO.ProjectLoginID(sigProject, userInfo.getLoginId(), businessUnitList))) {
                         // no loginID found
@@ -2034,12 +2151,12 @@ public class WorkOrderService {
                         // no loginID found
                         response.setMessage("THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB");
                     }
-                }       
+                }
             }
         }
         return response;
     }
-    
+
     public ReportResponseDTO checkForPrintableTravellerReports(WorkOrderQueryRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -2049,6 +2166,44 @@ public class WorkOrderService {
             logger.info("Can not find any workOrder based on your inputs.");
             response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
         }
+        return response;
+    }
+
+    public WorkOrderTravellerValidationResponseDTO checkForPrintableWorkOrders(WorkOrderQueryRequestDTO request) throws Exception {
+        WorkOrderTravellerValidationResponseDTO response = new WorkOrderTravellerValidationResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<WorkOrderQueryResult> workOrdersList = workOrderDAO.getWorkOrderQueryList(request, buList, null, false, 0);
+
+        if (workOrdersList != null && !workOrdersList.isEmpty()) {
+            List<String> approvedWorkOrderList = workOrdersList.stream()
+                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
+                    .map(WorkOrderQueryResult::getWorkOrder)
+                    .collect(Collectors.toList());
+            response.setApprovedWorkOrderList(approvedWorkOrderList);
+
+            List<WorkOrderQueryResult> unApprovedWorkOrders = workOrdersList.stream()
+                    .filter(item -> !"APPROVED".equals(item.getPlanApprovalStatus()))
+                    .collect(Collectors.toList());
+
+            if (unApprovedWorkOrders != null && !unApprovedWorkOrders.isEmpty()) {
+                response.setPlanApprovalStatus(unApprovedWorkOrders.get(0).getPlanApprovalStatus());
+
+                List<String> unApprovedWorkOrderList = unApprovedWorkOrders.stream()
+                                .map(WorkOrderQueryResult::getWorkOrder)
+                                .collect(Collectors.toList());
+
+                if (workOrdersList.size() == 1) {
+                    response.setMessage("TRAVELLER_REPORT_NOT_AVAILABLE_FOR_SINGLE_WORK_ORDER");
+                } else {
+                    response.setMessage("TRAVELLER_REPORT_NOT_AVAILABLE_FOR_MULTIPLE_WORK_ORDER");
+                    String commaSeparatedList = String.join(",", unApprovedWorkOrderList);
+                    response.setCommaSeparatedUnApprovedWorkOrderList(commaSeparatedList);
+                }
+            }
+        } else {
+            response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
+        }
+
         return response;
     }
 
@@ -2389,7 +2544,7 @@ public class WorkOrderService {
             if(oldWoStep != null) {
                 getInstructionsToBeDeleted(oldWoStep, newInstructionSnAndBu, workOrderNew, instructionToDelete);
             }
-            instructionList = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, dataSegmentsOfPlanZeroInsts, 0L, 0L, previousSpecInstPkToUpdatedSpecInstSn);
+            instructionList = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, dataSegmentsOfPlanZeroInsts, 0L, 0L, previousSpecInstPkToUpdatedSpecInstSn, false);
 
             if(instructionList != null && !instructionList.isEmpty()){
                 operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
@@ -3019,7 +3174,8 @@ public class WorkOrderService {
                                                                 String routeCode,
                                                                 Long routeNumber,
                                                                 long stepOrder,
-                                                                long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
+                                                                long stepOrderSub, Map<Long,
+                                                                Long> prevSpecInstPkToUpdatedSpecInstSn, boolean fromWorkOrder) throws Exception {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
@@ -3065,7 +3221,10 @@ public class WorkOrderService {
                 step.getPlanNumber() == 0L || usePlanNumberOfOperation,
                 stepOrder,
                 stepOrderSub,
-                step.getPlanNumber() == 0L|| usePlanNumberOfOperation);
+                step.getPlanNumber() == 0L || usePlanNumberOfOperation,
+                false,
+                (fromWorkOrder ? step.getWorkOrder() : null));
+
         if ((instructions == null || instructions.isEmpty()) && stepIsAlreadyRelatedToTheToWorkOrder) {
             return false;
         }
@@ -3167,14 +3326,15 @@ public class WorkOrderService {
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
             Long stepOrder,
             Long subStepOrder,
-            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn) throws Exception {
+            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn,
+            boolean fromWorkOrder) throws Exception {
         List <SnSpecInstructions> instructions = new ArrayList<>();
         boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
 
         if(operation != null){
             GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(woOpStepResult, step);
-            boolean clonePlanZeroInstruction = cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, stepOrder, subStepOrder, previousSpecInstPkToUpdateSpecInstSn);
+            boolean clonePlanZeroInstruction = cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, stepOrder, subStepOrder, previousSpecInstPkToUpdateSpecInstSn, fromWorkOrder);
 
             if(clonePlanZeroInstruction && (operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),

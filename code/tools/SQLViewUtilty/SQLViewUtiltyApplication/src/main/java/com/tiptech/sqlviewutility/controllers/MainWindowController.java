@@ -54,6 +54,7 @@ public class MainWindowController {
     Label indexOwnerLabel;
     Label indexTableSpaceLabel;
     Label viewSelectionMethodLabel;
+    Label costpointViewsVersionLabel;
     ComboBox databaseTypeComboBox;
     ComboBox interfaceTypeComboBox;
     ComboBox mrpVersionComboBox;
@@ -267,6 +268,15 @@ public class MainWindowController {
         viewSelectionMethodGroupBox.setSpacing(10);
         viewSelectionMethodGroupBox.setStyle("-fx-border-color: -fx-base;");
 
+        costpointViewsVersionLabel = new Label();
+        costpointViewsVersionLabel.setAlignment(Pos.CENTER_LEFT);
+        costpointViewsVersionLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        costpointViewsVersionLabel.setLayoutX(50 * scaleValue);
+        costpointViewsVersionLabel.setLayoutY(430 * scaleValue);
+        costpointViewsVersionLabel.setMinWidth(290);
+        costpointViewsVersionLabel.setPrefSize(165 * scaleValue, 35 * scaleValue);
+        costpointViewsVersionLabel.setVisible(false);
+        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.1");
         exportSqlButton = new Button();
         exportSqlButton.setAlignment(Pos.CENTER);
         exportSqlButton.setText("Export SQL");
@@ -274,13 +284,13 @@ public class MainWindowController {
         exportSqlButton.setPrefSize(100.0 * scaleValue, 40.0 * scaleValue);
         exportSqlButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
         exportSqlButton.setOnAction(event -> exportSqlClicked(primaryStage));
-        AnchorPane.setTopAnchor(exportSqlButton, 430.0 * scaleValue);
+        AnchorPane.setTopAnchor(exportSqlButton, 470.0 * scaleValue);
         AnchorPane.setLeftAnchor(exportSqlButton, 290.0 * scaleValue);
         AnchorPane.setRightAnchor(exportSqlButton, 290.0 * scaleValue);
 
         logAnchorPane = new AnchorPane();
         logAnchorPane.setStyle("-fx-border-color: #D3D3D3;");
-        AnchorPane.setTopAnchor(logAnchorPane, 485 * scaleValue);
+        AnchorPane.setTopAnchor(logAnchorPane, 525 * scaleValue);
         AnchorPane.setRightAnchor(logAnchorPane, 50.0 * scaleValue);
         AnchorPane.setLeftAnchor(logAnchorPane, 50.0 * scaleValue);
         AnchorPane.setBottomAnchor(logAnchorPane, 65.0 * scaleValue);
@@ -296,7 +306,7 @@ public class MainWindowController {
         logAnchorPane.getChildren().addAll(logTextArea);
 
         progressBar = new ProgressBar(0);
-        AnchorPane.setTopAnchor(progressBar, 950 * scaleValue);
+        AnchorPane.setTopAnchor(progressBar, 990 * scaleValue);
         AnchorPane.setRightAnchor(progressBar, 50.0 * scaleValue);
         AnchorPane.setLeftAnchor(progressBar, 50.0 * scaleValue);
         AnchorPane.setBottomAnchor(progressBar, 15.0 * scaleValue);
@@ -305,7 +315,7 @@ public class MainWindowController {
         barPercent.setText("0%");
         barPercent.setStyle("-fx-text-inner-color: black; -fx-font-weight: bold;");
         barPercent.setTextAlignment(TextAlignment.CENTER);
-        AnchorPane.setTopAnchor(barPercent, 955 * scaleValue);
+        AnchorPane.setTopAnchor(barPercent, 995 * scaleValue);
         AnchorPane.setRightAnchor(barPercent, 300.0 * scaleValue);
         AnchorPane.setLeftAnchor(barPercent, 385.0 * scaleValue);
         AnchorPane.setBottomAnchor(barPercent, 15.0 * scaleValue);
@@ -334,7 +344,8 @@ public class MainWindowController {
                 progressBar,
                 barPercent,
                 viewSelectionMethodGroupBox,
-                viewSelectionMethodLabel
+                viewSelectionMethodLabel,
+                costpointViewsVersionLabel
         );
     }
 
@@ -365,6 +376,11 @@ public class MainWindowController {
         populateMrpVersion(interfaceType);
         mrpVersionComboBox.valueProperty().set(null);
         validateInputFields();
+        if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
+            costpointViewsVersionLabel.setVisible(true);
+        } else {
+            costpointViewsVersionLabel.setVisible(false);
+        }
     }
 
     public void mrpVersionChanged() {

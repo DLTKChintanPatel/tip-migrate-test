@@ -11,6 +11,8 @@
 DECLARE 
 	filename varchar(10);
 	res NUMBER;
+	table_not_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
 	filename := 'o221026b';
@@ -49,8 +51,11 @@ BEGIN
       G_AGENT_LOG_HEADER.AGENT_TYPE,
       G_AGENT_LOG_HEADER.BUSINESS_UNIT 
       FROM G_AGENT_LOG_HEADER 
-      LEFT JOIN G_AGENT_LOG_DETAIL  
+      INNER JOIN G_AGENT_LOG_DETAIL  
       ON G_AGENT_LOG_HEADER.LOG_ID = G_AGENT_LOG_DETAIL.LOG_ID'; 
+      EXCEPTION
+				WHEN table_not_exists THEN
+					NULL;
     END;
 
 		-- ----------------------------------------------------------------------

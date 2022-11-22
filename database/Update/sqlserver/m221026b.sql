@@ -25,30 +25,41 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	
-    BEGIN   
-        INSERT INTO G_AGENT_LOG (
-                     LOG_DATE,
-                     LOG_LEVEL,
-                     LOG_TRACE,
-                     LOG_ID_FOR_EACH_RUN,
-                     SERVICE_TYPE,
-                     PROCESS_TYPE,
-                     AGENT_TYPE,
-                     BUSINESS_UNIT )
-      SELECT G_AGENT_LOG_DETAIL.LOG_DATE , 
-      G_AGENT_LOG_DETAIL.LOG_LEVEL,
-      G_AGENT_LOG_DETAIL.LOG_TRACE, 
-      G_AGENT_LOG_DETAIL.LOG_ID,
-      G_AGENT_LOG_HEADER.SERVICE_TYPE, 
-      G_AGENT_LOG_HEADER.PROCESS_TYPE, 
-      G_AGENT_LOG_HEADER.AGENT_TYPE,
-      G_AGENT_LOG_HEADER.BUSINESS_UNIT 
-      FROM G_AGENT_LOG_HEADER 
-      LEFT JOIN G_AGENT_LOG_DETAIL  
-      ON G_AGENT_LOG_HEADER.LOG_ID = G_AGENT_LOG_DETAIL.LOG_ID 
+  
+  SET @ex = dbo.tableExists('G_AGENT_LOG');
+  IF @ex > 0
+  BEGIN
+    SET @ex = dbo.tableExists('G_AGENT_LOG_HEADER');
+    IF @ex > 0
+    BEGIN
+      SET @ex = dbo.tableExists('G_AGENT_LOG_DETAIL');
+      IF @ex > 0
+      BEGIN
+        BEGIN   
+            INSERT INTO G_AGENT_LOG (
+                        LOG_DATE,
+                        LOG_LEVEL,
+                        LOG_TRACE,
+                        LOG_ID_FOR_EACH_RUN,
+                        SERVICE_TYPE,
+                        PROCESS_TYPE,
+                        AGENT_TYPE,
+                        BUSINESS_UNIT )
+          SELECT G_AGENT_LOG_DETAIL.LOG_DATE , 
+          G_AGENT_LOG_DETAIL.LOG_LEVEL,
+          G_AGENT_LOG_DETAIL.LOG_TRACE, 
+          G_AGENT_LOG_DETAIL.LOG_ID,
+          G_AGENT_LOG_HEADER.SERVICE_TYPE, 
+          G_AGENT_LOG_HEADER.PROCESS_TYPE, 
+          G_AGENT_LOG_HEADER.AGENT_TYPE,
+          G_AGENT_LOG_HEADER.BUSINESS_UNIT 
+          FROM G_AGENT_LOG_HEADER 
+          INNER JOIN G_AGENT_LOG_DETAIL  
+          ON G_AGENT_LOG_HEADER.LOG_ID = G_AGENT_LOG_DETAIL.LOG_ID 
+        END
+      END
     END
-		
+	END	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

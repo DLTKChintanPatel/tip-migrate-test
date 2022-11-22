@@ -39,15 +39,18 @@ Begin
 			
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
+                select @maxId = COALESCE(max(LOG_ID_FOR_EACH_RUN), 0) FROM G_AGENT_LOG;
                 select @cnt = count(1) FROM Z_NEXT_ID WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'G_AGENT_LOG' AND FIELD_NAME = 'LOG_ID_FOR_EACH_RUN';
                 if @cnt < 1 
-                BEGIN
-                    select @maxId = max(LOG_ID_FOR_EACH_RUN) FROM G_AGENT_LOG;
-                    INSERT INTO Z_NEXT_ID
-                    (TABLE_NAME, FIELD_NAME, NEXT_ID, BUSINESS_UNIT)
-                    VALUES('G_AGENT_LOG', 'LOG_ID_FOR_EACH_RUN', @maxId, @businessUnit);
-                End;
-            
+                  BEGIN
+                      INSERT INTO Z_NEXT_ID
+                      (TABLE_NAME, FIELD_NAME, NEXT_ID, BUSINESS_UNIT)
+                      VALUES('G_AGENT_LOG', 'LOG_ID_FOR_EACH_RUN', @maxId, @businessUnit);
+                  End;
+                ELSE 
+                  BEGIN
+                    UPDATE Z_NEXT_ID Set NEXT_ID = @maxId WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'G_AGENT_LOG' AND FIELD_NAME = 'LOG_ID_FOR_EACH_RUN'; 
+                  END
                 FETCH NEXT FROM @buCursor 
                     INTO @businessUnit
 			END

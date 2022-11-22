@@ -1,4 +1,4 @@
-// LINT_TAG D1111C969B9252E1EECC095A5816281D6BD9D89B37D6A5AAFA266DD1029B43EC
+// LINT_TAG E8A8274D42325E58F46FFA33A482A3B415B94A2A70E3326EFE2866BF82500EDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -644,21 +644,36 @@ public class ReportService {
 
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                    if (response.getDmsn() != null && response.getDmsn() > 0) {
+                        this.populateAttachmentForDmLinkDoc(responseList, response);
+                    } else {
+                        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                        tempRequest.setAtSn(response.getAtSn());
+                        tempRequest.setAtRev(response.getAtRev());
+                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                        tempRequest.setBusinessUnit(response.getBusinessUnit());
 
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
-
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                        tempRequest.setModuleType(aRequest.getModuleType());
+                        tempRequest.setrStatus(aRequest.getrStatus());
+                        responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    }
                 }
 
             }
         }
         return responseList;
+    }
+
+    public void populateAttachmentForDmLinkDoc(List <AttachmentResponseDTO> responseList, AttachmentResponseDTO response) throws SQLException {
+        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
+        if (doc.getDmrsn() > 0) {
+            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+            if (rep != null && rep.getDocument() != null) {
+                response.setAttachment(rep.getDocument());
+                responseList.add(response);
+            }
+        }
     }
 
     /**
@@ -1134,7 +1149,7 @@ public class ReportService {
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
             if (!StringHelper.isNullorEmpty(memoTextForReportDTO.getText())) {
-                specInstructEditorDTO.setText(memoTextForReportDTO.getText());
+                specInstructEditorDTO.setText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoTextForReportDTO.getText()));
             } else if (memoTextForReportDTO.getHtmlTable() != null) {
                 specInstructEditorDTO.setHtmlTable(memoTextForReportDTO.getHtmlTable());
             } else if (memoTextForReportDTO.getImage() != null) {
@@ -1242,25 +1257,28 @@ public class ReportService {
                String assetType = attributesJson.get("assetInputType") != null ? attributesJson.get("assetInputType").textValue() : null;
                JsonNode recordAssetGroupList = attributesJson.get("recordAssetGroupsGrid");
                 List<LabelValuePairDTO> labelValuePairDTOList = new ArrayList<>();
+                Set<String> groupNames = new HashSet<>();
                 if (recordAssetGroupList != null) {
-                   for (int i = 0; i < recordAssetGroupList.size(); i++) {
-                       LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO();
-                       String label = "";
-                       if ("assetNumber".equals(assetType)) {
-                           label = PropertyUtil.getString("RECORD_ASSET_NUMBER_WHEN_USED");
-                       } else if ("assetFamily".equals(assetType)) {
-                           label = PropertyUtil.getString("RECORD_ASSET_FAMILY_WHEN_USED");
-                       }
-                       String groupName = recordAssetGroupList.get(i).get("groupName") != null ? recordAssetGroupList.get(i).get("groupName").textValue() : "";
-                       long groupNo = recordAssetGroupList.get(i).get("groupNo") != null ? recordAssetGroupList.get(i).get("groupNo").longValue() : 0L;
-                       label = label.replace("%1%", groupName);
-                       labelValuePairDTO.setFieldLabel(label);
-                       if (!isNull(assetCustomData) && !assetCustomData.isEmpty()) {
-                           SnAssetCustomData assetRecord = assetCustomData.stream().filter(rec -> rec.getGroupNo() == groupNo).findAny().orElse(null);
-                           labelValuePairDTO.setFieldValue(isNull(assetRecord) ? "" : assetRecord.getAssetValue());
-                       }
-                       labelValuePairDTOList.add(labelValuePairDTO);
-                   }
+                    for (int i = 0; i < recordAssetGroupList.size(); i++) {
+                        long groupNo = recordAssetGroupList.get(i).get("groupNo") != null ? recordAssetGroupList.get(i).get("groupNo").longValue() : 0L;
+                        SnAssetCustomData assetRecord = null;
+                        if (!isNull(assetCustomData) && !assetCustomData.isEmpty()) {
+                            assetRecord = assetCustomData.stream().filter(rec -> rec.getGroupNo() == groupNo).findAny().orElse(null);
+                        }
+                        String groupName = recordAssetGroupList.get(i).get("groupName") != null ? recordAssetGroupList.get(i).get("groupName").textValue() : "";
+                        if (!isNull(assetRecord)) {
+                            if (groupNames.contains(groupName)) {
+                                labelValuePairDTOList.removeIf(obj -> obj.getFieldLabel().contains(groupName));
+                            }
+                            groupNames.add(groupName);
+                            LabelValuePairDTO labelValuePairDTO = prepareLabelValuePairDTO(assetType,recordAssetGroupList.get(i),assetRecord);
+                            labelValuePairDTOList.add(labelValuePairDTO);
+                        } else if (!groupNames.contains(groupName)) {
+                            groupNames.add(groupName);
+                            LabelValuePairDTO labelValuePairDTO = prepareLabelValuePairDTO(assetType,recordAssetGroupList.get(i),null);
+                            labelValuePairDTOList.add(labelValuePairDTO);
+                        }
+                    }
                }
                dataSegmentTypeReportDTO.setFieldLabelAndValueList(labelValuePairDTOList);
             }
@@ -1630,5 +1648,20 @@ public class ReportService {
     private List<GanttChartDataDTO> prepareTasksForNoScheduleBar(List<GanttChartDataDTO> taskData) {
         taskData.forEach(task -> task.handleNullValeusInTaskData());
         return taskData;
+    }
+
+    public LabelValuePairDTO prepareLabelValuePairDTO (String assetType, JsonNode recordAssetGroup, SnAssetCustomData assetRecord) {
+        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO();
+        String label = "";
+        if ("assetNumber".equals(assetType)) {
+            label = PropertyUtil.getString("RECORD_ASSET_NUMBER_WHEN_USED");
+        } else if ("assetFamily".equals(assetType)) {
+            label = PropertyUtil.getString("RECORD_ASSET_FAMILY_WHEN_USED");
+        }
+        String groupName = recordAssetGroup.get("groupName") != null ? recordAssetGroup.get("groupName").textValue() : "";
+        label = label.replace("%1%", groupName);
+        labelValuePairDTO.setFieldLabel(label);
+        labelValuePairDTO.setFieldValue(isNull(assetRecord) ? "" : assetRecord.getAssetValue());
+        return labelValuePairDTO;
     }
 }

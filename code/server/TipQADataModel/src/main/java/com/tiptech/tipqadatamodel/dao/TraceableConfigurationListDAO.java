@@ -1,4 +1,4 @@
-// LINT_TAG AAD845F6888C57EC2A5969CF6F24E41F238E0D7683AF65629FF5A09DF0543F7C
+// LINT_TAG 1EC93FACFBFE60204563C6452B87398C69510E53E13C3034E38257AB6E0C2935
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1154,6 +1154,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        sql.append(" ORDER BY SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV DESC \n");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -1195,7 +1196,11 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         List<Object[]> queryResponse = query.list();
         SnUpperLevelDTO response = null;
         if(queryResponse != null && !queryResponse.isEmpty()){
-            response = new SnUpperLevelDTO(queryResponse.get(0));
+            long firstULSN = ((BigDecimal) queryResponse.get(0)[0]).longValue();
+            long lastULSN = ((BigDecimal) queryResponse.get(queryResponse.size()-1)[0]).longValue();
+            if(firstULSN == lastULSN) {
+                response = new SnUpperLevelDTO(queryResponse.get(0));
+            }
         }
 
         return response;

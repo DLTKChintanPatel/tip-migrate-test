@@ -1,4 +1,4 @@
-// LINT_TAG F119AEA0834B3C4FC33BF06075E13D176413EF0DE362DEB7A6C7D32D96B8575B
+// LINT_TAG 38BB0EC56573AA263B3481537C2AC81CE26AD1320C7F175F3072B7E3CD36725C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,15 +44,24 @@ public class AgingService {
 
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
                               String deptResp, String revision, String agingMemo, String actionBy, String businessUnit) throws Exception {
-        saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, Long.valueOf(0));
+        saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, Long.valueOf(0), null);
+    }
+
+    public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
+                              String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
+        saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, attachmentGrp, null);
+    }
+
+    public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
+                              String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Date transactionDate) throws Exception {
+        saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, Long.valueOf(0), transactionDate);
     }
     
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
-                                String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
+                                String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp, Date transactionDate) throws Exception {
         
-        Date actionDate = dateUtils.getCurrentUTCDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate; //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
         Date prevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
-        
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
         }

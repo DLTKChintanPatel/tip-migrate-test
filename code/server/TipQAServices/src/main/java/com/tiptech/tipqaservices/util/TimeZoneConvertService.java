@@ -45,10 +45,12 @@ import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
+import com.tiptech.tipqadatamodel.dto.IpLotCertificationLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
@@ -619,5 +621,24 @@ public class TimeZoneConvertService {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"dateModified", "startDateTime", "stopDateTime"};
         dateUtils.convertToBuTimeZoneForObject(sfeWorkOrderGroups, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForIpLotCertificationLetter(IpLotCertificationLetterReportDTO reportDTO) throws Exception{
+        String buTimeZone = getBusinessUnitTimeZoneID();
+        dateUtils.convertToBuTimeZone(reportDTO.getDateCompleted(), buTimeZone);
+        dateUtils.convertToBuTimeZone(reportDTO.getDateInsp(), buTimeZone);
+
+        List<LinkedNcForLotCertLetterReportDTO> ipAssociatedNcList = reportDTO.getIpAssociatedNcList();
+        if(ipAssociatedNcList != null) {
+            for(LinkedNcForLotCertLetterReportDTO ncReportDto : ipAssociatedNcList) {
+                ncReportDto.setNcDateCreat(dateUtils.convertToBuTimeZone(ncReportDto.getNcDateCreat(), buTimeZone));
+            }
+        }
+        List<SerialDTO> ipTransactionList = reportDTO.getIpTransactionList();
+        if(ipTransactionList != null) {
+            for(SerialDTO ipTransactDTO : ipTransactionList) {
+                ipTransactDTO.setDateTransact(dateUtils.convertToBuTimeZone(ipTransactDTO.getDateTransact(), buTimeZone));
+            }
+        }
     }
 }

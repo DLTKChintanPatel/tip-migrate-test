@@ -1,4 +1,4 @@
-// LINT_TAG 2856EC3BE27795F43B3D61C109175CA6F984C3B93FA8E874CF0C8D6C361CC970
+// LINT_TAG A13CB683536E95A595ACA81ED59B5FFBA0569E37F12CD712E8AC69D950D71818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1242,10 +1242,14 @@ public class InterfaceToTipQaDataService {
             if(!isWOSubAgent) {
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType);
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  agentRecordProcessCount + " Records have been processed by the " + agentRecordType);
+                if (agentRecordProcessCount > 0L) {
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  agentRecordProcessCount + " Records have been processed by the " + agentRecordType);
+                }
             } else {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType, logs);
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
+                if (agentRecordProcessCount > 0L) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
+                }
             }
         }
         return response;
@@ -1263,6 +1267,7 @@ public class InterfaceToTipQaDataService {
         Map<String, SnBomLower> snBomLowerObjectMap = new HashMap<>();
         Map<String, Integer> snBomLowerCountMap = new HashMap<>();
         Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
+        Map<String, Boolean> explodeBomForDeltekMap = new HashMap<>();
         String errorMessage = null;
 
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
@@ -1312,12 +1317,17 @@ public class InterfaceToTipQaDataService {
             if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
             }
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
+            }
+
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                     refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
+
 
             boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) < 1;
             if(setInactive){
@@ -1339,6 +1349,10 @@ public class InterfaceToTipQaDataService {
 
             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
             String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
+
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && shouldExplodeBom) {
+                    explodeBomForDeltekMap.put(countingKey, true);
+            }
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
@@ -1394,6 +1408,11 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
+                    // TWJ-8669 QARBON failure -Application was exploding records again When an update to an existing Work Order flows down the BOM. To fix this issue,removed from explodeBomForDeltekMap if record is not new.
+                    // After discussion with jmw and ajg we have decided not to explode again and created new ticket(TWJ-8721) to handle esge case when updating previously exploded BOM rows when Qty changes.
+                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(countingKey)) {
+                        explodeBomForDeltekMap.remove(countingKey);
+                    }
                 }
 
                 applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
@@ -1401,10 +1420,15 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setLlMakeBuy(stgBomDAO.getMakeBuyValue(itemMasterForBom));
                 }
 
-                boolean explodeCurrentBom = shouldExplodeBom &&
-                        (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
-                        "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
-                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
+                boolean explodeCurrentBom;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    explodeCurrentBom = shouldExplodeBom && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber());
+                } else {
+                    explodeCurrentBom = shouldExplodeBom &&
+                            (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
+                                    "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                }
+                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType()) && !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
                 }
@@ -1484,6 +1508,14 @@ public class InterfaceToTipQaDataService {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    if (explodeBomForDeltekMap.containsKey(entry.getKey())
+                            && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
+                        shouldExplodeBom = true;
+                    } else {
+                        shouldExplodeBom = false;
+                    }
+                }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
                     (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()))) {
@@ -2883,6 +2915,7 @@ public class InterfaceToTipQaDataService {
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
             List<String> workOrderUpdateList = new ArrayList<>();
+            List<String> qtyUpdatedWoList = new ArrayList<>();
             if(stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
@@ -2898,6 +2931,9 @@ public class InterfaceToTipQaDataService {
                 boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+                if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
+                    qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
+                }
                 if (!newRecord) {
                     workOrderUpdateList.add(workOrder.getWorkOrder());
                 }
@@ -2985,10 +3021,21 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                     }
-            }
+                } else {
+                    stgWorkOrder.setrStatus("E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
+                            + stgWorkOrder.getWorkOrder() + ") Unable to update record due to " +
+                            "it no longer being active in the system.", stgWorkOrder);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
+                            interfaceAgentLogDTO.getAgentNotifications());
+                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+                }
             }
             response = true;
 
+            if(!qtyUpdatedWoList.isEmpty()) {
+                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(qtyUpdatedWoList, businessUnit);
+            }
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
@@ -3027,8 +3074,9 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "0 Records have been processed by the Work Order SN Agent");
+                // Commented out this log as per discussion that we need to remove excessive logging
+//                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                        "0 Records have been processed by the Work Order SN Agent");
             }
 
             // WO Pick List
@@ -3181,8 +3229,10 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Orders Routing", logs);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Orders Routing Agent", logs);
+            if (agentRecordProcessCount > 0L) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the Work Orders Routing Agent", logs);
+            }
         }
 
         return response;
@@ -3322,6 +3372,11 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                if(!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                    gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrder.getOrderQty()));
+                } else {
+                    gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
+                }
 
                 if (isMfgPlanWOUpdating) {
                     updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
@@ -3599,8 +3654,12 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentPickList", uniqueIdentifier, interfaceAgentLogDTO);
         }
-        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Completed Work Order Picklist", logs);
+        if (agentRecordProcessCount > 0L) {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
+        }
         return response;
     }
 
@@ -3991,7 +4050,7 @@ public class InterfaceToTipQaDataService {
                 if (filteredList.isEmpty()) {
                     String logMessage = String.format(
                             "Could not find component config ID %s in any open configurations for Work Order %s",
-                            String.valueOf(pickList.getLlComponentBomConfigId()),
+                            String.valueOf(isDeltekInterface ? pickList.getComponent() : pickList.getLlComponentBomConfigId()),
                             String.valueOf(pickList.getWorkOrder()));
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             logMessage, logs);
@@ -4616,8 +4675,10 @@ public class InterfaceToTipQaDataService {
             logExceptionForAgent(e, "processSubAgentWoProcessSn", null, interfaceAgentLogDTO);
             return false;
         }
-        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the Work Order SN Agent");
+        if (agentRecordProcessCount > 0L) {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Order SN Agent");
+        }
         return response;
     }
 
@@ -6125,8 +6186,10 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Operation " + agentString, logs);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the" + parentAgentString + "Operation Agent", logs);
+            if (agentRecordProcessCount > 0L) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the" + parentAgentString + "Operation Agent", logs);
+            }
         }
         return response;
     }
@@ -6217,8 +6280,10 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Order Customer", logs);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Order Customer Agent", logs);
+            if (agentRecordProcessCount > 0L) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the Work Order Customer Agent", logs);
+            }
         }
     }
 
@@ -10878,7 +10943,10 @@ stgSpecificCriteria.getSiteCode() : null,
     public void completeAgentLogForAgent(String agentName, Integer agentRecordProcessCount, InterfaceAgentLogDTO logDTO) throws Exception {
         agentLog.pushAgentLog(logDTO.getLogs(), true);
         agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
-        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
+
+        if (agentRecordProcessCount > 0L) {
+            agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
+        }
     }
 
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {

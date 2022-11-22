@@ -1,4 +1,4 @@
-// LINT_TAG A47E1B5B82BCC1AC75FA9D5F51603BB6475BA0E8B7B15FEA051610F6AD91EE35
+// LINT_TAG E98982E50773054A9F2775713D04BA73C99C7DE3151FDCA7160FD3745AD925A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,14 +7,15 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class SaveIpCriteriaRequestDTO extends BaseDTO {
+public class SaveIpCriteriaRequestDTO extends BaseRequestDTO {
 
     private IpCriteria critRecord;
     private String businessUnit;
