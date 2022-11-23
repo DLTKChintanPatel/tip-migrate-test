@@ -1,4 +1,4 @@
-// LINT_TAG C4353034E78A69C3313D41B96AA7C196FFF7D973D63CC938BE40AAE536E5F1D
+// LINT_TAG 4308562052E43757822C8854E258C2BD6F037CBF84FEB3160AE73FE9CB79260C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -946,6 +946,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev":   this.dataObject.gWorkOrders.partRevision,
             // "customElementsData": this.getCustomElementDataToSave(),
+            "operator":            this.dataObject.loginId
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
@@ -1399,7 +1400,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        this.getUserPreference().then(() => { 
+        this.getUserPreference().then(() => {
             if (this.ClockOffCompletingSFEOP) {
                 runClockOff( this.userData.loginId, this.domain, this).then( result => {
                     if ( result.clockedOff ) {
@@ -1411,7 +1412,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             } else {
                 this.navBack();
             }
-        });   
+        });
     }
 
     getFinalClockState() {

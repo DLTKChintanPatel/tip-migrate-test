@@ -1,4 +1,4 @@
-// LINT_TAG 530686521F9BF6C670F3E756188127585167931EB48AABB2844088D58D7089E4
+// LINT_TAG A60ED68BCA3E683086C80EFE850817196112D153195452F9BC839279B46263DB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -502,11 +502,11 @@ class IpInspectInspectController extends IpInspectController {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             if (e.row.data.measurementType == 'V' && (self.ipType.alwPfEdAftMeas == 'P' || self.ipType.alwPfEdAftMeas == 'M')) {
                                 this.isUpDownOrEnterKeyPressed = true;
-                                this.showWarningForPassFail(e, this.convertToProperDecimalValue(args.event.target.value, 4), this, e.dataField );
+                                this.showWarningForPassFail(e, self.convertToProperDecimalValue(args.event.target.value, 4), this, e.dataField );
                                 args.event.preventDefault();
                                 args.event.stopPropagation();
                             } else {
-                                e.row.data[e.dataField] = this.convertToProperDecimalValue(args.event.target.value, 4);
+                                e.row.data[e.dataField] = self.convertToProperDecimalValue(args.event.target.value, 4);
                                 self.dataModified();
                                 for (let c = 0; c < self.ipInspectInspectionGridData.length; c++) {
                                     if (self.ipInspectInspectionGridData[c].pk == e.row.data.pk) {
@@ -606,19 +606,19 @@ class IpInspectInspectController extends IpInspectController {
                         if ( e.dataField == "passQty" ) {
                             if (e.row.data.measurementType == "V") {
                                 if (!self.isUpDownOrEnterKeyPressed) {
-                                    self.showWarningForPassFail(e, this.convertToProperDecimalValue(args.event.target.value, 4), self, "passQty");
+                                    self.showWarningForPassFail(e, self.convertToProperDecimalValue(args.event.target.value, 4), self, "passQty");
                                 }
                             } else {
-                                self.updateValue(e, this.convertToProperDecimalValue(args.event.target.value, 4), self, "passQty");
+                                self.updateValue(e, self.convertToProperDecimalValue(args.event.target.value, 4), self, "passQty");
                             }
                         }
                         if ( e.dataField == "failQty" ) {
                             if (e.row.data.measurementType == "V") {
                                 if (!self.isUpDownOrEnterKeyPressed) {
-                                    self.showWarningForPassFail(e, this.convertToProperDecimalValue(args.event.target.value, 4), self, "failQty");
+                                    self.showWarningForPassFail(e, self.convertToProperDecimalValue(args.event.target.value, 4), self, "failQty");
                                 }
                             } else {
-                                self.updateValue(e, this.convertToProperDecimalValue(args.event.target.value, 4), self, "failQty");
+                                self.updateValue(e, self.convertToProperDecimalValue(args.event.target.value, 4), self, "failQty");
                             }
                         }
                         if ( e.dataField == "operationStatus" ) {
