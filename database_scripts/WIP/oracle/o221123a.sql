@@ -2,10 +2,10 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 11/16/2022
+       date: 11/23/2022
    versions: 10.0.0.17
       issue: TWJ-8509
-       desc: Add RESPONSIBLE_USER column to NCLINE, NCLINE_HIST, NCLINE_C, NCLINE_C_HIST, NCLINE_CLS, NCLINE_CLS_HIST, NCLINE_D and NCLINE_D_HIST.
+       desc: Add RESPONSIBLE_USER column to NCLINE, NCLINE_HIST, NC_TYPE_EXT and NC_TYPE_EXT_HIST.
 */
 
 DECLARE 
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o221121a';
+	filename := 'o221123a';
 	res := update_begin_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN

@@ -1,4 +1,4 @@
-// LINT_TAG 54BE94C790150D6831C955DF81EB2B3EC3C096898C3ED530FCB71B6CA6E66AC0
+// LINT_TAG C40F72D2AD67DE015D3A34F68BB13276B1CC85968F9B930CEFC1B7C3DE2FD8BB
 
 package com.tiptech.tipqaservices.service;
 
@@ -4451,19 +4451,12 @@ public class NonconformanceService {
             }
         }
 
-        BaseDTO validateResponsibleUser = new BaseDTO();
-        if ("NEW".equals(nonconformObj.getNcStatus()) || "SPR".equals(nonconformObj.getNcStatus())) {
-            if (req.getUserAcceptedAllWarnings() == false) {
-                validateResponsibleUser = getNcValidateResponsibleUser(
-                        nonconformObj.getNcsn(),
-                        nonconformObj.getBusinessUnit(),
-                        ncTypeHistObj.getValidateResponsibleUser());
-            }
-            if(!isNullorEmpty(validateResponsibleUser.getMessage())){
-                response.setMessage(validateResponsibleUser.getMessage());
-                return response;
-            }
+        BaseDTO validateResponsibleUserDTO = validateResponsibleUser(req, nonconformObj, ncTypeHistObj);
+        if(!isNullorEmpty(validateResponsibleUserDTO.getMessage())){
+            response.setMessage(validateResponsibleUserDTO.getMessage());
+            return response;
         }
+        
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
@@ -8378,6 +8371,17 @@ public class NonconformanceService {
         }
         return response;
     }
+    
+    public BaseDTO validateResponsibleUser(NcProcessToNextStatusRequestDTO req, Nonconform nonconform, NcTypeHistDTO ncType) {
+        BaseDTO validateResponsibleUser = new BaseDTO();
+        if (("NEW".equals(nonconform.getNcStatus()) || "SPR".equals(nonconform.getNcStatus())) && req.getUserAcceptedAllWarnings() == false) {
+            validateResponsibleUser = getNcValidateResponsibleUser(
+                    nonconform.getNcsn(),
+                    nonconform.getBusinessUnit(),
+                    ncType.getValidateResponsibleUser());
+        }
+        return validateResponsibleUser;
+    }
 
     public BaseDTO getNcValidateResponsibleUser(long ncsn, String businessUnit, String validateRespnsibleUser) {
         BaseDTO response = new BaseDTO();
@@ -8389,12 +8393,12 @@ public class NonconformanceService {
                 loginId = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(line.getResponsibleUser(), businessUnit);
             }
 
-            if (line.getResponsibleUser() == null || loginId == null) {
-                if ("V".equals(validateRespnsibleUser) || "L".equals(validateRespnsibleUser)) {
-                    response.setMessage("RESPONSIBLE_USER_REQUIRED");
-                } else if ("N".equals(validateRespnsibleUser)) {
-                    response.setMessage("RESPONSIBLE_USER_INVALID");
-                }
+            if ("N".equals(validateRespnsibleUser) && line.getResponsibleUser() != null && loginId == null) {
+                response.setMessage("RESPONSIBLE_USER_REQUIRED");
+            } else if ("V".equals(validateRespnsibleUser) && (line.getResponsibleUser() == null || loginId == null)) {
+                response.setMessage("RESPONSIBLE_USER_REQUIRED");
+            } else if ("L".equals(validateRespnsibleUser) && (line.getResponsibleUser() == null || loginId == null)) {
+                response.setMessage("RESPONSIBLE_USER_INVALID");
             }
             
             if(response.getMessage() != null && response.getMessage().length() > 0) {

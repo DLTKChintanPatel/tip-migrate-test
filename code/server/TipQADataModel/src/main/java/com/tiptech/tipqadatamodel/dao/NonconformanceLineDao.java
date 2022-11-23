@@ -1,4 +1,4 @@
-// LINT_TAG 20BD0A353F721C8213944FAC69A5BF2C064452D94A3CFBF4AD660CB1E1858E67
+// LINT_TAG B44764C3B30CDC4CA809C89B25A09F530A324DD7F2A2BDE66DEA96E809B88F39
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -611,16 +611,11 @@ public class NonconformanceLineDao extends BaseDAO {
     }
 
     public List<Ncline> getOrderedNCLineDiscrepancy(long ncsn, String businessUnit) {
-        if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
-            throw new IllegalArgumentException(
-                    "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
-        }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Ncline.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder( Order.asc("ncLetterOrd"));
-
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ncLetterOrd"));
+        return queryList(Ncline.class, conditions, orderConditions);
     }
 }
