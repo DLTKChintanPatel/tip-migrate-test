@@ -1,4 +1,4 @@
-// LINT_TAG FE5A2B84BDA35D24E777BA5598654F72B1696B275FDB8B080B7D7E03E8554B55
+// LINT_TAG A9B66F1ED01D84228F24DB9AA8F663562F0084C274222DCAE4D44C36C1EB67C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,6 +9,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
@@ -541,7 +542,22 @@ class ncDiscrepancyController extends NonconformanceController {
 
     defaultUiFields () {
         this.NCDrawerView = [
-
+            {
+                "id":                      "responsibleUser",
+                "elementType":             "lowercasesearchableinput",
+                "displayLabelID":          "RESPONSIBLE_USER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "ncLineItem",
+                "bindValue":               "responsibleUser",
+                "ngClickEventName":        "openResponsibleUserFindForm",
+                "ngChangeEventName":       "dataModified",
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "RESPONSIBLE_USER"
+            }
         ];
         this.popupView = [];
         this.generalView = [
@@ -1287,6 +1303,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
+            this.setElementState("responsibleUser", this.isFromNcUIConfig ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
             $('#ncDesc').attr('contenteditable', !this.lookUpUIElementById["ncDesc"].isReadOnly);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
@@ -1404,9 +1421,25 @@ class ncDiscrepancyController extends NonconformanceController {
         self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked ? "T" : "F";
         self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
         self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired ? "T" : "F";
+        self.ncType.validateResponsibleUser = self.lookUpUIElementById.responsibleUser.validationType;
         self.nctypesetupdomain.createNewDisable = true;
         self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
+
+        self.disableValidationIconForResponsibleUserInDrawer(self);
+    }
+
+    disableValidationIconForResponsibleUserInDrawer(self) {
+        if (self.isFromNcUIConfig) {
+            let responsibleUserElement = self.NCDrawerView.filter(element => element.id == "responsibleUser");
+            if (responsibleUserElement.length > 0) {
+                self.lookUpUIElementById.responsibleUser.isValidationIconDisabled = true;
+                self.ncType.validateResponsibleUser = "O";
+                self.setElementState("responsibleUser", "T", self.ncType.validateResponsibleUser, self.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
+            } else {
+                self.lookUpUIElementById.responsibleUser.isValidationIconDisabled = false;
+            }
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1681,6 +1714,11 @@ class ncDiscrepancyController extends NonconformanceController {
                 return;
             }
             if ( this.isRequired( "referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED ) ) {
+                this.checkModifyNcline();
+                deferred.reject( "nclines validation failed" );
+                return;
+            }
+            if ( this.isRequired( "responsibleUser", this.ncLineItem.responsibleUser, this.vari[0].RESPONSIBLE_USER_REQUIRED ) ) {
                 this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
@@ -2433,7 +2471,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        this.messageDialogBoxService.show(this.warningMessage.this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.acceptedWarning = true;
                                 this.processToNextStatus(isAutoClose);
@@ -2441,6 +2479,27 @@ class ncDiscrepancyController extends NonconformanceController {
                         });
                     } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message && data.message == "RESPONSIBLE_USER_REQUIRED") {
+                        let warningMessage = this.vari[0].RESPONSIBLE_USER_REQUIRED;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                setTimeout(() => {
+                                    $('#responsibleUser').focus();
+                                }, 500);
+                            }
+                        });
+                    } else if (data.message && data.message == "RESPONSIBLE_USER_INVALID") {
+                        let warningMessage = this.vari[0].RESPONSIBLE_USER_INVALID;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.acceptedWarning = true;
+                                this.processToNextStatus(isAutoClose);
+                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                setTimeout(() => {
+                                    $('#responsibleUser').focus();
+                                }, 500);
+                            }
+                        });
                     } else {
                         let warningMessage = self.vari[0][data.message];
                         if ( !warningMessage ) {
@@ -2678,7 +2737,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "preDispCodeDescription":     '',
                 "processCodeDescription":     '',
                 "ncDesc":                     '',
-                "ncInvestigation":            ''
+                "ncInvestigation":            '',
+                "responsibleUser":            null
             };
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
             this.ncLineItem.ncDesc = angular.copy(this.ncRecord.ncSummary);
@@ -3972,6 +4032,23 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
         }
+    }
+
+    openResponsibleUserFindForm() {
+        this.domain.findFormLoaded.responsibleUser = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (this.domain.findFormLoaded.responsibleUser) {
+            this.ncLineItem.responsibleUser = rows[0].loginId;
+            this.domain.findFormLoaded.responsibleUser = false;
+        }
+        this.dataModified();
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
