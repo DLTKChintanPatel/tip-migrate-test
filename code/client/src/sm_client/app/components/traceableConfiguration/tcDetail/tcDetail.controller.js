@@ -1,4 +1,4 @@
-// LINT_TAG 7E350AA9BF1B34EA290282DC0524C7E849972A961AA37472910318CFE9CED773
+// LINT_TAG 6686C63A6CB88EA62B04B582D0048479C6DF5CA31D8B25A5C5E6D4EFFEBF2B54
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3477,44 +3477,11 @@ class TcDetailController extends TraceableConfigurationController {
         }
         this.failedRow = null;
         this.latestSnUpperLevel = null;
-        this.validateRowChanges().then(() => this.saveGridChanges());
-    }
-
-    clickNo () {
-        let selectedRowData = this.failedRow ? this.failedRow : this.getSelectedRow();
-
-        if ( this.warningMessageYesNo.includes( this.vari[0].HEAT_CODE ) ) {
-            selectedRowData.heatCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].DATE_CODE ) ) {
-            selectedRowData.dateCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].TRACE_CODE ) ) {
-            selectedRowData.traceCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].LOT_CODE ) ) {
-            this.handleLotCodeChange(selectedRowData, '');
-            selectedRowData.lotCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].WORK_ORDER ) ) {
-            selectedRowData.workOrder = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
-            this.handleLlSerialNumberChange(selectedRowData, '');
-            selectedRowData.llSerialNumber = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
-            selectedRowData.llPartNumber = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
-            selectedRowData.receiverNumber = "";
-            this.clearTraceability(selectedRowData, true);
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
-            selectedRowData.llSerialNumber = "";
-        }
-
-        selectedRowData.isModified = true;
+        this.validateRowChanges().then((result) => {
+            if (result && this.hasEditData()) {
+                this.saveGridChanges();
+            }
+        });
     }
 
     updateLowerLevelCommentsText () {
