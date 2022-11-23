@@ -35,6 +35,14 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ALLOW_SUPERVISOR_OVERRIDE}}" >{{vm.vari[0].ALLOW_SUPERVISOR_OVERRIDE}}</label>
+                </div>
+                <div class="col-md-5 col-sm-6">
+                    <div id = "allowSupervisorOverride" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.allowSupervisorOverride"></div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
                 <div class="col-md-offset-2 col-md-6 col-sm-6">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
