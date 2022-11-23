@@ -1,4 +1,4 @@
-// LINT_TAG 4493C623AA535AFDBE1A6647CE766F3F104C2C29734B6F1EE08EDFD096DE68EE
+// LINT_TAG CFCE272F090251BBAB9D5C373A99205073BA4D0307EF75655EA17DC5FE6B1EED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -137,7 +137,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration5);
 
         this.domain.sfeOperationsgridCanEdit = false;
-
+        this.allowSupervisorOverride = true;
         this.initializeSfeHeaderInfo();
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
@@ -2185,6 +2185,13 @@ class ShopFloorExecutionController extends ComponentController {
         }
         thisScope.skillLevelInfoGridData = [];
         this.opValidateSkillFor = validFor;
+        this.allowSupervisorOverride = true;
+        for (let skillLevelAccessInfo = 0; skillLevelAccessInfo < data.userRequiredSkillLevelAccessInfo.length ; skillLevelAccessInfo++) {
+            if (data.userRequiredSkillLevelAccessInfo[skillLevelAccessInfo].allowSupervisorOverride == 'F') {
+                this.allowSupervisorOverride = false;
+                break;
+            }
+        }
         if (data.userRequiredSkillLevelAccessInfo) {
             thisScope.skillLevelInfoGridData = data.userRequiredSkillLevelAccessInfo;
         }

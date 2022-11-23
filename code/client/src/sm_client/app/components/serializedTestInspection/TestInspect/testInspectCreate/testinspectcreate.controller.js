@@ -1,4 +1,4 @@
-// LINT_TAG 15D242683112FC57562BC218C4F27188E8F7BC69F7BE1675469DF7E54D413EB6
+// LINT_TAG AD49669BA4D7D6B8A141D3AE4012C7983DAE971310F19F8493D2B1C9B0CA8E4
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -536,6 +536,7 @@ class TetsInspectionCreateController extends TestInspectController {
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev":   this.dataObject.itemMasterPartRev,
             // "customElementsData": this.getCustomElementDataToSave(),
+            "operator":            this.dataObject.loginId
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
