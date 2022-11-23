@@ -1,4 +1,4 @@
-// LINT_TAG B5616FE0B1E42C58D7D52AA60C911637415AB0286CBAB9E26EBFBFA149782235
+// LINT_TAG DEC3DD27AD463822A1543873732AA8188B3607533B708F54938366988F787AD1
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -169,6 +169,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
 
     refreshLoggedInUsersList() {
         this.loadData();
+        this.loadModuleLicenseUsageData();
     }
 
     changeSelectedRow () {
