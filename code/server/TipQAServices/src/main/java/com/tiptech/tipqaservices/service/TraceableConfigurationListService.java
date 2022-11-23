@@ -1,4 +1,4 @@
-// LINT_TAG C426362CEC3D99F739EA69EC577DF1B9202B20C0E9D0190AC476972106E2594
+// LINT_TAG C95467092B7E1BA4B1613994A45A02FAB8026B2B7881A632262C96F4DE06D1BF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3256,8 +3256,9 @@ public class TraceableConfigurationListService {
 
         success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
         if(success) {
-            //Create SnLowerLevel if BOMLower exist
-            if(bomLowerList.size() > 0) {
+            //Create SnLowerLevel if BOMLower exist -- unless reactivating, if reactivating we are setting upper to active without touching lower level
+            // which should already be in place.
+            if(bomLowerList.size() > 0 && requestDTO.isReactivating() == false) {
                 boolean checkDateRange = false;
                 Date woRelDate = null;
                 Date woConfigEffDate = null;
