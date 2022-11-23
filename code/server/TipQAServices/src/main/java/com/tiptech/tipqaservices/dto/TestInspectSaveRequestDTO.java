@@ -1,3 +1,4 @@
+// LINT_TAG 19863F786C2DE70E79F2044685072AEBC23C201ABAB6FEE9460FE4878F5B71F2
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -25,6 +26,7 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
     private String snPopupType;
     private Long customPopupRevision;
     private List<CustomElementDataDTO> customElementsData;
+    private String operator;
 
     public String getLoginId() {
         return loginId;
@@ -168,6 +170,14 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
 
     public void setCustomElementsData(List<CustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
+    }
+
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 
     public boolean validate() throws Exception {

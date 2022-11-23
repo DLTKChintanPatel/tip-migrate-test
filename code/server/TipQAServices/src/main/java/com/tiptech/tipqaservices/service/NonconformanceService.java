@@ -1,4 +1,4 @@
-// LINT_TAG C40F72D2AD67DE015D3A34F68BB13276B1CC85968F9B930CEFC1B7C3DE2FD8BB
+// LINT_TAG 72ADDB006FBCE9DC87F3D84446CF8088DCAA9532738CE9530CFE41C111BFECF3
 
 package com.tiptech.tipqaservices.service;
 
@@ -1590,7 +1590,13 @@ public class NonconformanceService {
         nonconformance.setPartExtendedCost(cost);
 
         nonconformance.setNcLotControlled(booleanToSimpleString(aRequest.isLotControlled()));
+        if(aRequest.getNcPo() != null && StringUtils.isNotEmpty(aRequest.getNcPo())){
+            nonconformance.setNcPo(aRequest.getNcPo());
+        }
 
+        if(aRequest.getReleaseNum() != null){
+            nonconformance.setReleaseNum(aRequest.getReleaseNum());
+        }
         //lgh: make sure nullable fields have default values, since we aren't passing these up from the client yet. Maybe do this before BeanUtils.copyPoperties?
         nonconformance.setNcRev("A");
         nonconformance.setEditSerials("T");
