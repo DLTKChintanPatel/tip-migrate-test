@@ -1,4 +1,4 @@
-// LINT_TAG 2593C64C304FCB5D380FB5464220864329A3CE5646B8A6A661B6D0A34B996DAB
+// LINT_TAG 6606E1E76DCA067A8EF36CB809018AA838BCC6C8E00A63869132E730859B2D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -13,12 +13,12 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "LoggedInUsersDAO")
 public class LoggedInUsersDAO extends BaseDAO {
@@ -195,25 +195,25 @@ public class LoggedInUsersDAO extends BaseDAO {
         return response;
     }
 
-    public Object[] getLicenseUsageCurrent(Date date) {
+    public Object[] getLicenseUsageCurrent(Date date, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date),0) \n");
             sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
-//            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
 //            sql.append(" to_char(DATE_HOUR, 'yyyy-mm-dd') \n");
             sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= :date \n");
-//            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         }
 
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-//        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
@@ -221,25 +221,25 @@ public class LoggedInUsersDAO extends BaseDAO {
         return queryResponse;
     }
 
-    public Object[] getLicenseUsageWeek(Date date) {
+    public Object[] getLicenseUsageWeek(Date date, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date)-7,0) \n");
             sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
-//            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
 //            sql.append(" to_char(DATE_HOUR, 'yyyy-mm-dd') \n");
             sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= :date -7 \n");
-//            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         }
 
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-//        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
@@ -247,25 +247,25 @@ public class LoggedInUsersDAO extends BaseDAO {
         return queryResponse;
     }
 
-    public Object[] getLicenseUsageMonth(Date date) {
+    public Object[] getLicenseUsageMonth(Date date, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date)-30,0) \n");
             sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
-//            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
 //            sql.append(" to_char(DATE_HOUR, 'yyyy-mm-dd') \n");
             sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= :date -30 \n");
-//            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         }
 
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-//        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
