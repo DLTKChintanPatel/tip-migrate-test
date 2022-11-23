@@ -1,4 +1,4 @@
-// LINT_TAG 38481A77150EFFAB1A7CC14842E2D64B3ACB58AAB143D3F785CDCCAEDE0F3EAD
+// LINT_TAG 835F39B9ABF97AE9B8B5061E37333C4E58EA380DFD30293B40D5DCC75BF40131
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -294,6 +294,13 @@ public class NonconformanceListService {
         dto.setDbField("NCLINE.REFERENCE_DESIGNATOR");
         dto.setSelectAs("NEW_REFERENCE_DESIGNATOR");
         dto.setDisplayKey("SLD_NEW_REFDESIG");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.RESPONSIBLE_USER");
+        dto.setSelectAs("RESPONSIBLE_USER");
+        dto.setDisplayKey("RESPONSIBLE_USER");
         selects.add(i, dto);
 
         //NCLINE_D
