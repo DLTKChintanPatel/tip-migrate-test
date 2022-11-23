@@ -1,4 +1,4 @@
-// LINT_TAG 221E8597EB006C453C2A9285F6423612615A52497172F3E24868642E951F8A0F
+// LINT_TAG 423C114E4BE52B862FCA33213582C66CF54D546AE8DD8AD3C499BD80452D2C35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,7 +219,7 @@ public class TrainingManagementService {
             maxplus = max + 1;
         }
 
-        List<GInspSkillLevel> skillLevelList =  inspSkillLevelDAO.getSkillLevelQueryResult(buList, req.getPreSkillLevel(), req.getSkillLevel(), req.getSkillDesc(), req.getAppliesToAm(), req.getAppliesToCa(), req.getAppliesToGt(), req.getAppliesToIp(), req.getAppliesToRi(), req.getAppliesToSn(), req.getAppliesToTm(), req.getAppliesToNc(), req.getrStatus(), maxplus);
+        List<GInspSkillLevel> skillLevelList =  inspSkillLevelDAO.getSkillLevelQueryResult(buList, req.getPreSkillLevel(), req.getSkillLevel(), req.getSkillDesc(), req.getAppliesToAm(), req.getAppliesToCa(), req.getAppliesToGt(), req.getAppliesToIp(), req.getAppliesToRi(), req.getAppliesToSn(), req.getAppliesToTm(), req.getAppliesToNc(), req.getrStatus(), maxplus, req.getAllowSupervisorOverride());
         if (skillLevelList != null && max > 0 && skillLevelList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

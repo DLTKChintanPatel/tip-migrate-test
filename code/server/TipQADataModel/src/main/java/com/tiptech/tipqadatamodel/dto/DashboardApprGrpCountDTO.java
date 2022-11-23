@@ -1,4 +1,4 @@
-// LINT_TAG 6A3D4B2CEB7890F0F10E905A85AB6EFF1F68CE8826B1EFF1E218AC90281B7E61
+// LINT_TAG 315FB2D8EB2D4BAF11658741DB962690E5C8F05348828C885EE24AF57D2F90D3
 package com.tiptech.tipqadatamodel.dto;
 
 public class DashboardApprGrpCountDTO {
@@ -37,6 +37,7 @@ public class DashboardApprGrpCountDTO {
     private int workOrderCount;
     private String approvalGroup;
     private String groupName;
+    private int sfeActionItemCount;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -320,6 +321,14 @@ public class DashboardApprGrpCountDTO {
 
     public DashboardApprGrpCountDTO() {
         super();
+    }
+
+    public int getSfeActionItemCount() {
+        return sfeActionItemCount;
+    }
+
+    public void setSfeActionItemCount(int sfeActionItemCount) {
+        this.sfeActionItemCount = sfeActionItemCount;
     }
 
     @Override

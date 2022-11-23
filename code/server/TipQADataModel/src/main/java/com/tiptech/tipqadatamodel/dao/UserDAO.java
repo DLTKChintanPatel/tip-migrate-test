@@ -1,4 +1,4 @@
-// LINT_TAG 925E1B6AC3BCE80D61835E5175AEA9B44BE7D89143D7114584253A5ABED3D2C7
+// LINT_TAG 6E9ACDDAB01818E77604C84D5D6CB39E9A17E9531CA395CAA2C24F206676AAA9
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -388,7 +388,8 @@ public class UserDAO extends BaseDAO {
                         "  G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
                         "  G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,\n" +
                         "  G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES,\n" +
-                        "  G_SKILLS_TO_EMP.DATE_EXTENDED\n" +
+                        "  G_SKILLS_TO_EMP.DATE_EXTENDED,\n" +
+                        "  G_INSP_SKILL_LEVEL.ALLOW_SUPERVISOR_OVERRIDE\n" +
             "FROM G_OPERATION_TO_SKILL\n" +
             "LEFT JOIN G_SKILLS_TO_EMP\n" +
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL\n" +
