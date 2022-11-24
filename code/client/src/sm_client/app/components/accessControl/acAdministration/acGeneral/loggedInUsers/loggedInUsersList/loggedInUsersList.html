@@ -62,7 +62,7 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USER_COUNT_INFORMATION}}">{{vm.vari[0].USER_COUNT_INFORMATION}}</legend>
                     <div>
-                        <div id="buShowCheckBox" dx-check-box='{ onValueChanged: refresh}' ng-change="vm.refresh()" ng-model="vm.domain.showAllBu"
+                        <div id="buShowCheckBox" dx-check-box='{ onValueChanged: refresh}' ng-change="vm.loadData()" ng-model="vm.domain.showAllBu"
                         ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ALL_BUSINESS_UNITS, 'User_Count_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:11')" ></div>
                         <label>{{vm.vari[0].SHOW_ALL_BUSINESS_UNITS}}</label>
                     </div>

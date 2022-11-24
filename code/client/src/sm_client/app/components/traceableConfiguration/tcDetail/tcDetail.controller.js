@@ -1,4 +1,4 @@
-// LINT_TAG 7E350AA9BF1B34EA290282DC0524C7E849972A961AA37472910318CFE9CED773
+// LINT_TAG 92DFFD3A3D0A335FEE014FEB90AFE206719BF50A4BE45DF4089C69F59155C401
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2118,13 +2118,14 @@ class TcDetailController extends TraceableConfigurationController {
             self.snUpperLevel = data.snUpperLevel;
             self.assignUILayoutDataSources(self.upperLevelView);
 
-            self.domain.partList = [];
-            self.domain.partList.push({
-                "partNo":   self.snUpperLevel.ulPartNumber,
-                "ulsn":     self.snUpperLevel.ulsn,
-                "ulRev":    self.snUpperLevel.ulRev,
-                "partDesc": self.snUpperLevel.partDescription
-            });
+            if (!lodash.size(self.domain.partList)) {
+                self.domain.partList.push({
+                    "partNo":   self.snUpperLevel.ulPartNumber,
+                    "ulsn":     self.snUpperLevel.ulsn,
+                    "ulRev":    self.snUpperLevel.ulRev,
+                    "partDesc": self.snUpperLevel.partDescription
+                });
+            }
             self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
             self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete && this.snUpperLevel.rstatus != 'D';
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
