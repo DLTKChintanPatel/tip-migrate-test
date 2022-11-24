@@ -1,4 +1,4 @@
-// LINT_TAG 281E7E2E0936D2FBFFCA20BCD46B78B0B71F29E037A1DD23D0C37A98202F98D9
+// LINT_TAG CECFF7FB96EFAEB07A5C64ADE06E9402D3E5F68B94A9BD36AFB08F8983356513
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -356,13 +356,9 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 e.component.selectRowsByIndexes(this.selectedRelationIndex);
             }
         };
+
         gridConfig.onEditingStart = (e) => {
-            if (self.domain.dataChanged) {
-                let index = e.component.getRowIndexByKey(e.data);
-                if (index !== this.selectedRelationIndex)  {
-                    e.cancel = true;
-                }
-            } else {
+            if (!self.domain.dataChanged) {
                 self.selectedSkillRowData = e.data;
             }
         };
