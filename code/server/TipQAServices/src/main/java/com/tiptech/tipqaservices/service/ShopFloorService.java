@@ -1,4 +1,4 @@
-// LINT_TAG A664DE49E9C5991217149866B9C1D29091F3A39B9A8187C1C2EBF6159406405A
+// LINT_TAG A6A0E520F254295D140DF53E175D4AB9842581305424AA9B818E03829467EEA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4578,13 +4578,13 @@ public class ShopFloorService {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
         specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
-        List<SnTransHist> transHist = session != null ?
-                shopFloorDAO.getSnIdentHist(session, specInstReqest, null )
-                : shopFloorDAO.getSnIdentHist(specInstReqest, null);
-        List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = session != null
                 ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
                 : businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
+        List<SnTransHist> transHist = session != null ?
+                shopFloorDAO.getSnIdentHist(session, specInstReqest, buList )
+                : shopFloorDAO.getSnIdentHist(specInstReqest, buList );
+        List<SnSpecInstructions> instructions = new ArrayList<>();
         GWorkOrders gWorkOrders = session != null ?
                 workOrderDAO.getGWorkOrder(session, request.getWorkOrderOperationStep().getWorkOrder(), buList)
                 : workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
