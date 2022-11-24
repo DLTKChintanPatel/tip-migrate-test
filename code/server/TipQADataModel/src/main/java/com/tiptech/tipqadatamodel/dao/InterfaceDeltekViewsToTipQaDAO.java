@@ -1,4 +1,4 @@
-// LINT_TAG 1962B809AE2189F0D5B9368EDF94C6D162763EE8F24A1294BD67E097653B308
+// LINT_TAG 78B056B91E1B142D03A7F4D1F2D767B5C29BADB0D2F718AA785037693EBEA3DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,6 +708,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
+        addOrganizationIdFilter(agentOptions, woRoutingSql, agentInfo);
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
@@ -722,6 +723,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameterList("orgIds", orgIds);
             }
             setWareHouseFilterParameter(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
             hostRoutings = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {
