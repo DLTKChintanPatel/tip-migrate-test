@@ -1,4 +1,4 @@
-// LINT_TAG 3872AD3520D9D74A16C38A898E1306F1B724899EBCFF216BD09CAE8987208280
+// LINT_TAG C45C665FBA6912A0514D676863899EB23858272A404F5326483C5D47D2BD90C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1370,7 +1370,11 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req, List<String> buList ) {
         Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        if (!isNullorEmpty(req.getPartNumber())) {
+            cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        } else {
+            cr.add(Restrictions.isNull("partNumber"));
+        }
         cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
         cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
         cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
