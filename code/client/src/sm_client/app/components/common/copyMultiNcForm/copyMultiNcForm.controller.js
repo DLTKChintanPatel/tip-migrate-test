@@ -766,6 +766,7 @@ class CopyMultiNcFormController {
         this.newNc.ncProgramcode = row.ncProgramcode;
         this.newNc.processCode = row.processCode;
         this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
+        this.newNc.releaseNum = row.releaseNum;
     }
 
     copyNC() {
