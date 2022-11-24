@@ -1,4 +1,4 @@
-// LINT_TAG 92DFFD3A3D0A335FEE014FEB90AFE206719BF50A4BE45DF4089C69F59155C401
+// LINT_TAG 9501F8025E32013A85F74BA5969F33BE0B9E3064EAA1DB8F3EBB65870061DC1E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -43,6 +43,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerLevelReceiverNumEditingStart = false;
         this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
+        this.isDeniedLowerLevelChanges = false;
         this.domain.isRowUpdated = false;
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
@@ -2983,6 +2984,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.latestSnUpperLevel = null;
             this.haveChangesBeenMade = true;
             this.confirmRowButtonClicked = false;
+            this.isDeniedLowerLevelChanges = false;
         });
     }
 
@@ -3478,11 +3480,16 @@ class TcDetailController extends TraceableConfigurationController {
         }
         this.failedRow = null;
         this.latestSnUpperLevel = null;
-        this.validateRowChanges().then((result) => {
-            if (result && this.hasEditData()) {
+        this.validateRowChanges().then(() => {
+            this.isDeniedLowerLevelChanges = false;
+            if (this.hasEditData()) {
                 this.saveGridChanges();
             }
         });
+    }
+
+    clickNo() {
+        this.isDeniedLowerLevelChanges = true;
     }
 
     updateLowerLevelCommentsText () {
@@ -3552,7 +3559,12 @@ class TcDetailController extends TraceableConfigurationController {
         });
     }
 
-    saveGridChanges() {
+    async saveGridChanges() {
+        let isSaveable = await this.isSaveable();
+        if (!isSaveable) {
+            return;
+        }
+        this.isDeniedLowerLevelChanges = false;
         return saveAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             return getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
                 this.isApplyClicked = true;
@@ -3576,6 +3588,13 @@ class TcDetailController extends TraceableConfigurationController {
                 });
             });
         });
+    }
+
+    isSaveable () {
+        if (!this.isDeniedLowerLevelChanges) {
+            return true;
+        }
+        return this.tcDetailService.validateChanges(false, this);
     }
 
     validateStepOrderSub () {
