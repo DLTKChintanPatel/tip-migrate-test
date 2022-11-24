@@ -1,4 +1,4 @@
-// LINT_TAG 4D1E598E94CFAC532B6E291FE1818CFCA0E5D51F3E0358DAE119E25DF73F6E91
+// LINT_TAG A664DE49E9C5991217149866B9C1D29091F3A39B9A8187C1C2EBF6159406405A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1642,8 +1642,8 @@ public class ShopFloorService {
         }
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = session != null ?
-                shopFloorDAO.getSnIdentHist(session, req )
-                : shopFloorDAO.getSnIdentHist(req ) ;
+                shopFloorDAO.getSnIdentHist(session, req, buList )
+                : shopFloorDAO.getSnIdentHist(req, buList ) ;
         List<SnSpecInstructions> instructions = new ArrayList<>();
         if ( transHist.size() > 0 && !req.isIgnoreTransHistRelation()) {
             // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
@@ -4579,8 +4579,8 @@ public class ShopFloorService {
         //Get SnTransHist records
         specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
         List<SnTransHist> transHist = session != null ?
-                shopFloorDAO.getSnIdentHist(session, specInstReqest )
-                : shopFloorDAO.getSnIdentHist(specInstReqest);
+                shopFloorDAO.getSnIdentHist(session, specInstReqest, null )
+                : shopFloorDAO.getSnIdentHist(specInstReqest, null);
         List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = session != null
                 ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
