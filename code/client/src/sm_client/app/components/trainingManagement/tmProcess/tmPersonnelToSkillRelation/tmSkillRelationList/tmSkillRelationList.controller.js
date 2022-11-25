@@ -1,4 +1,4 @@
-// LINT_TAG DE94A3D50B14819D7874D0E9AEEC801E36F34A13C4B9101B6525623EF88328C8
+// LINT_TAG A5F14ECC3F257312946A04403FEC4F3B7D218D56D97682DDE2046D1B4AC17D06
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -155,13 +155,6 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.vari[0], this.isTmSkillRelationByPersonnelViewOnly() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { "mode": 'single' };
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.paging = {
-            "enabled": false
-        };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
@@ -452,7 +445,9 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
-                dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+                dataGrid.selectRows(row, false ).then(() => {
+                    this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
+                });
                 this.dataChanged();
             }, 0);
         });
@@ -491,8 +486,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     openSkillLevelFindFormModal(index) {
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
-            let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
-            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            this.gridDataKey = undefined;
+            if (this.selectedRelationIndex >= 0 && this.selectedRelationIndex < this.tmSkillRelationListGridData.length) {
+                this.gridDataKey = this.tmSkillRelationListGridData[this.selectedRelationIndex];
+            }
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
                 this.timeout(() => {
                     angular.element("#skillLevelQuery").modal("show");
