@@ -1,4 +1,4 @@
-// LINT_TAG 65758C41C903005BEB05C910446F374AC422C00663ACF24BE6620C1ACFDF32FC
+// LINT_TAG 23E5790D469ABE7CC591ADB27F7C4B769B7AF11A0C0B9E6664FCDECA41B60311
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2243,7 +2243,7 @@ class tcDetailService {
                             // e.newData.traceByLotCode = data.traceByLotCode;
                             // e.newData.traceByHeatCode = data.traceByHeatCode;
                             e.newData.partDesc = data.partDesc;
-                            thisScope.isDeniedLowerLevelChanges = false;
+                            thisScope.isFailedLowerLevelValidation = false;
                             d.resolve();
                         } else {
                             let errors = JSON.parse( data.invalidFieldMessage );
