@@ -126,6 +126,11 @@
                 <comment>A flag to determine when to allow editing of Owner field without reversing.</comment>
             </column>
         </property>
+        <property name="validateResponsibleUser" type="string">
+            <column length="1" name="VALIDATE_RESPONSIBLE_USER" not-null="true" default="'O'">
+                <comment>To validate Responsible User with values.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

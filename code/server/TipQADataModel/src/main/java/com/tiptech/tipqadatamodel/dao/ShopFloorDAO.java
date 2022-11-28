@@ -1,4 +1,4 @@
-// LINT_TAG E4939160360D4E8DC2D422A215CADD6A2F8EEEF050F231C0DE30DB3CFD9B2072
+// LINT_TAG C45C665FBA6912A0514D676863899EB23858272A404F5326483C5D47D2BD90C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1363,18 +1363,26 @@ public class ShopFloorDAO extends BaseDAO {
         return true;
     }
 
-    public List<SnTransHist> getSnIdentHist ( SFEInstructionDataRequestDTO req ) {
+    public List<SnTransHist> getSnIdentHist ( SFEInstructionDataRequestDTO req, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
-        return getSnIdentHist(session, req);
+        return getSnIdentHist(session, req, buList);
     }
 
-    public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req ) {
+    public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req, List<String> buList ) {
         Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        if (!isNullorEmpty(req.getPartNumber())) {
+            cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        } else {
+            cr.add(Restrictions.isNull("partNumber"));
+        }
         cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
         cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
         cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
-        cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );
+        if (isNull(buList)) {
+            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        } else {
+            cr.add(Restrictions.in("businessUnit", buList));
+        }
         cr.add( Restrictions.eq( "RStatus", "A" ) );
 
         List<SnTransHist> response = cr.list();
@@ -1464,7 +1472,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n");
         sql.append(" ON (    SIEXT.SPEC_INST_SN = SREL.SPEC_INST_SN \n");
         sql.append(" AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
-        sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n");
+        sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT) \n");
         sql.append(" WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
         
         if (isNull(planNumber)) {

@@ -1,4 +1,4 @@
-// LINT_TAG 59A17B738684984393B393733362075C5E9AEE3F4A10452541AACDEBBCA79924
+// LINT_TAG 8DC85ADC10793C5B21A8C03A956169B22C3BE1DDD11DD2918B4DDAB8887DAD6C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.ViewAllocationsChildResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
@@ -159,6 +161,9 @@ public class TemperatureControlledMaterialService {
     private TCMWORelationsService woRelationService;
 
     @Autowired QueryService queryService;
+    
+    @Autowired
+    UtilDAO utilDAO;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -1054,8 +1059,29 @@ public class TemperatureControlledMaterialService {
         }
 
         if (req.getSplitNumber() > 0) {
-            long alreadyUsedAlphabet = tcmInventoryDAO.getLatestAlphabetForInventorySplit(req.getInventory().getBusinessUnit()
-                                                                                        ,req.getInventory().getInventoryItemNumber());
+            List<TcmInventory> inventoryList = tcmInventoryDAO.getSplittedInventoryList(req.getInventory().getBusinessUnit(), 
+                    req.getInventory().getInventoryItemNumber());
+            
+            long alreadyUsedAlphabet;
+            String alreadyUsedContainer;
+            if(ListUtils.isListNullOrEmpty(inventoryList)) {
+                alreadyUsedAlphabet = 0L;
+                alreadyUsedContainer = inventoryRecord.getContainer();
+            } else {
+                List<String> containerList = inventoryList.stream().map(inventory -> inventory.getContainer()).collect(Collectors.toList());
+                
+                containerList.sort((str1, str2) -> {
+                    if(str1.length() != str2.length()){
+                        return str1.length() - str2.length();
+                    }
+
+                    return str1.compareTo(str2);
+                });
+                
+                String currentContainer = containerList.get(containerList.size()-1);
+                alreadyUsedAlphabet = currentContainer.charAt(currentContainer.length() - 1) - 'A' + 1L;
+                alreadyUsedContainer = currentContainer.substring(0, currentContainer.length()-1);
+            }
             for (long i = 1; i <= req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
@@ -1063,7 +1089,7 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setTcmInventoryPk(0L);
                 newInventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
-                newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i + alreadyUsedAlphabet));
+                newInventoryRecord.setContainer(alreadyUsedContainer + getContainerAppendAlphaFromNumber(i + alreadyUsedAlphabet));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
                 newInventoryRecord.setParentInventoryItemNumber(inventoryRecord.getInventoryItemNumber());
 
