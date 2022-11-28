@@ -1,4 +1,4 @@
-// LINT_TAG CECC77D101581D04735360D4B3CDB24ADABC43F0B69088A2F8335FDAF977A6C6
+// LINT_TAG CBB0E738B9C75E3F5E2C1F7E88918E5E133580BF6AA10B7742FA1B752D3E648B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8331,6 +8331,13 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
         List<SerialDTO> serialDTOList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getWorkOrder());
         ipLotCertificationLetter.setIpTransactionList(serialDTOList);
+        serialDTOList.forEach(transaction -> {
+            if (transaction.getQuantity() != null) {
+               transaction.setQuantity(transaction.getQuantity().setScale(4, RoundingMode.HALF_UP)); 
+            }
+        });
+        List<SerialDTO> lotControlledTransactionList = serialDTOList.stream().filter(transaction -> !isNullorEmpty(transaction.getLotCode())).toList();
+        ipLotCertificationLetter.setIpLotControlledTransactionList(lotControlledTransactionList);
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
         List<InspectionCriteriaDTO> criteriaList = transformIpResults(
                 ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn());

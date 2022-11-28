@@ -30,6 +30,7 @@
 	<field name="ipPgrpToCritList" class="java.util.List"/>
 	<field name="ipProcessToCritList" class="java.util.List"/>
 	<field name="ipOperationToCritList" class="java.util.List"/>
+	<field name="ipLotControlledTransactionList" class="java.util.List"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -185,7 +186,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					</reportElement>
-					<textElement textAlignment="Left" verticalAlignment="Middle" markup="styled">
+					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{partDesc}]]></textFieldExpression>
@@ -713,6 +714,17 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ipTransactionList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ipTransactionSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25">
+			<subreport>
+				<reportElement x="0" y="0" width="555" height="25" uuid="3f70dce7-438c-4c5c-b883-35f18479cd2b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ipLotControlledTransactionList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ipLotControlledTransactionSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

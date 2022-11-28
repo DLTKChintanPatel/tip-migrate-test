@@ -174,7 +174,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="SansSerif"/>
+						<font fontName="SansSerif" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{dateTransact}]]></textFieldExpression>
 				</textField>

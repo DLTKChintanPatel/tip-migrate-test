@@ -1,4 +1,4 @@
-// LINT_TAG 3F6E3F40BCC8D0B1E1719F2B4A70C7E03F015DFF606E977574A2632CBAA8656
+// LINT_TAG DBF672AA5DBEF8F2C947EC9C9E3C59E43FFD54AAD1473F49152F200CFA43D489
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -30,6 +30,7 @@ public class IpLotCertificationLetterReportDTO {
     private List<InspectionCriteriaDTO> ipPgrpToCritList;
     private List<InspectionCriteriaDTO> ipProcessToCritList;
     private List<InspectionCriteriaDTO> ipOperationToCritList;
+    private List<SerialDTO> ipLotControlledTransactionList;
 
     public Date getDateInsp() {
         return dateInsp;
@@ -221,5 +222,13 @@ public class IpLotCertificationLetterReportDTO {
 
     public void setIpOperationToCritList(List<InspectionCriteriaDTO> ipOperationToCritList) {
         this.ipOperationToCritList = ipOperationToCritList;
+    }
+
+    public List<SerialDTO> getIpLotControlledTransactionList() {
+        return ipLotControlledTransactionList;
+    }
+
+    public void setIpLotControlledTransactionList(List<SerialDTO> ipLotControlledTransactionList) {
+        this.ipLotControlledTransactionList = ipLotControlledTransactionList;
     }
 }
