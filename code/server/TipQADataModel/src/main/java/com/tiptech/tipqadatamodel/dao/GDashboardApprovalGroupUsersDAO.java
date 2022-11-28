@@ -1,11 +1,13 @@
-// LINT_TAG 204C6EDCE86C77B9E278DD7A68642C0CB005B78CDB4B5B9DC55DA28AB4FAA5F8
+// LINT_TAG 55490A4ACCD1DDB292DE3B377EB6031B8463E9603363C87856EF6CF2A0145A55
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1205,5 +1207,14 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         List<Object[]> queryResult = query.list();
         result = objListToMap(queryResult);
         return result;
+    }
+
+    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByWorkOrder(String workOrder, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions);
+        return gWorkOrderCallBoardList;
     }
 }

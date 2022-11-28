@@ -1,4 +1,4 @@
-// LINT_TAG E5ACCCF2AD7700F20C4FB9914807353D1B039AC90A9BCEE5A8D3B273A7DFCC5A
+// LINT_TAG 1D5DF3CCB841DE8A9A313CBAB9737E64E335950D43C77BD191468950E056D706
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2014,5 +2014,17 @@ public class DashboardService {
                 break;
         }
         return spcHandlingTabAndColName;
+    }
+
+    public void updateCallBoardCount(String workOrder, String approvalGroup, String businessUnit) {
+        List<GWorkOrderCallBoard> callBoardRecordsToUpdate = gDashboardApprovalGroupUsersDAO.
+                getActiveCallBoardRecordsByWorkOrder(workOrder, businessUnit);
+        if (!ListUtils.isListNullOrEmpty(callBoardRecordsToUpdate)) {
+            callBoardRecordsToUpdate.forEach(record -> record.setrStatus("I"));
+        }
+        GWorkOrderCallBoard newRecord = new GWorkOrderCallBoard(workOrder, approvalGroup, utilDao.getCurrentUTCDate(),
+                businessUnit);
+        callBoardRecordsToUpdate.add(newRecord);
+        gDashboardApprovalGroupUsersDAO.saveOrUpdateObjects(callBoardRecordsToUpdate);
     }
 }

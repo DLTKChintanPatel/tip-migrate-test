@@ -33,7 +33,7 @@ Begin
             WORK_ORDER nvarchar(50) NOT NULL,
             BUSINESS_UNIT nvarchar(3) NOT NULL,
             APPROVAL_GROUP nvarchar(8) NOT NULL,
-			DATE_APPROVED datetime NOT NULL,
+			DATE_ADDED datetime NOT NULL,
             R_STATUS nvarchar(1) NOT NULL,
             CONSTRAINT G_WORK_ORDER_CALL_BOARD_PK PRIMARY KEY (G_WORK_ORDER_CALL_BOARD_PK)
 		);

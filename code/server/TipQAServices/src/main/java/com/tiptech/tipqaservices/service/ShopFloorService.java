@@ -1,4 +1,4 @@
-// LINT_TAG A6A0E520F254295D140DF53E175D4AB9842581305424AA9B818E03829467EEA8
+// LINT_TAG FE045E7CD9692E9F5AE5A7338C6633829238F2B41BB0C417492F7857D79260BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -446,6 +446,9 @@ public class ShopFloorService {
 
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private DashboardService dashboardService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -2351,6 +2354,9 @@ public class ShopFloorService {
         if (!shouldSendEmail) {
             return emailSend;
         }
+
+        dashboardService.updateCallBoardCount(opStep.getWorkOrder(), operation.getInspectApprovalGrp(),
+                opStep.getBusinessUnit());
 
         if (isNull(workOrder)) {
             workOrder = session != null ? woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit(), session)

@@ -1,4 +1,4 @@
-// LINT_TAG 5B83B3E15231A0F07FF40B73D2F5906608FB476D002B277E4C0B3874D5856381
+// LINT_TAG B56CEEBA7B12F4BA3DC7E5C6DB106E1CC393EA18C554A089DB7BB178DA96D106
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,6 +17,17 @@ public class GWorkOrderCallBoard extends DomainBase {
      private Date dateAdded;
      private String businessUnit;
      private String rStatus;
+
+    public GWorkOrderCallBoard() {
+    }
+
+    public GWorkOrderCallBoard(String workOrder, String approvalGroup, Date dateAdded, String businessUnit) {
+        this.workOrder = workOrder;
+        this.approvalGroup = approvalGroup;
+        this.businessUnit = businessUnit;
+        this.dateAdded = dateAdded;
+        this.rStatus = "A";
+    }
 
     public long getgWorkOrderCallBoardPk() {
         return gWorkOrderCallBoardPk;
