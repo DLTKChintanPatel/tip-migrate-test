@@ -1683,7 +1683,7 @@ public class WorkOrderService {
 
 //            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
 //                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getBusinessUnit(),
+            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit(),
                     dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

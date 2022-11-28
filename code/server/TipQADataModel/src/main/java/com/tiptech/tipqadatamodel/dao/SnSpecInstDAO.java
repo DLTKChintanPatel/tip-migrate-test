@@ -72,7 +72,7 @@ public class SnSpecInstDAO extends BaseDAO {
         return qlist;
     }
 
-    public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
+    public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(String workOrder, String partNumber, String businessUnit,
                                                                  String operationCode, long stepOrder,
                                                                  long stepOrderSub, long changeEventNum, String substWO) {
         StringBuilder sql = new StringBuilder(2048);
@@ -83,6 +83,7 @@ public class SnSpecInstDAO extends BaseDAO {
                         " AND sn1.STEP_ORDER = :stepOrder \n" +
                         " AND sn1.STEP_ORDER_SUB = :stepOrderSub \n" +
                         " AND sn1.OPERATION_CODE = :operationCode \n" +
+                        " AND sn1.PART_NUMBER = :partNumber \n" +
                         " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM <= :changeEventNum) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -98,6 +99,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.setParameter("operationCode", operationCode);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("partNumber", partNumber);
         query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
 
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
