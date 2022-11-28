@@ -1,4 +1,4 @@
-// LINT_TAG 22565624F44D8AC8F545C9DEEFF7DEEE72897E74623BF0CFA28EAB4FDF59C712
+// LINT_TAG A41378E66FB540EBD710B3CC3093F775A0FD6A3D1BD5480C984ECB98C4380484
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 
@@ -79,7 +80,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "         AND G_WORK_ORDERS.R_STATUS = 'A'\n" +
                     "         AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT)\n" +
-                    "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS = 'W'\n" +
+                    "         AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W', 'A'))\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV\n" +
@@ -141,10 +142,23 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         query.setParameter("operationCode", operationCode);
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResult = query.list();
-        for(Object[] element: queryResult){
+        HashMap<Long, RouteCodeTemplateResponseDTO> mp = new HashMap<>();
+
+        for(Object[] element: queryResult) {
             RouteCodeTemplateResponseDTO record = new RouteCodeTemplateResponseDTO(element);
-            response.add(record);
+            if(record.getPlanNumber() > 0) {
+                long plan = record.getPlanNumber();
+                if(mp.containsKey(plan) == false ) {
+                    mp.put(plan, record);
+                } else if(mp.get(plan).getPlanRevision() < record.getPlanRevision()) {
+                    mp.put(plan,record);
+                }
+            } else {
+                response.add(record);
+            }
         }
+        response.addAll(mp.values());
+
         return response;
     }
 
