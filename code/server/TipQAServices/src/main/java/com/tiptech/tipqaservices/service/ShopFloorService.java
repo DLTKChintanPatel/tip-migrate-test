@@ -1,4 +1,4 @@
-// LINT_TAG FE045E7CD9692E9F5AE5A7338C6633829238F2B41BB0C417492F7857D79260BF
+// LINT_TAG 36691997DCD7918371A5785E7AC577A2F6773D32D342069769D316E6BDD1AB0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2343,6 +2343,10 @@ public class ShopFloorService {
             templateDescription = !isNullorEmpty(operation.getActionItemEmailTemplt()) ?
                     operation.getActionItemEmailTemplt() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getInspectApprovalGrp();
+            if (shouldSendEmail) {
+                dashboardService.updateCallBoardCount(opStep.getWorkOrder(), operation.getInspectApprovalGrp(),
+                        opStep.getBusinessUnit());
+            }
         } else {
             shouldSendEmail = !isNullorEmpty(operation.getApprovalGroup())
                     && !"N".equals(operation.getReqSfeWitness());
@@ -2354,9 +2358,6 @@ public class ShopFloorService {
         if (!shouldSendEmail) {
             return emailSend;
         }
-
-        dashboardService.updateCallBoardCount(opStep.getWorkOrder(), operation.getInspectApprovalGrp(),
-                opStep.getBusinessUnit());
 
         if (isNull(workOrder)) {
             workOrder = session != null ? woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit(), session)
