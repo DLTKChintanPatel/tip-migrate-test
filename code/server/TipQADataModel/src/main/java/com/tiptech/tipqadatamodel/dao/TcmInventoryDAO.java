@@ -1,4 +1,4 @@
-// LINT_TAG 552CA1C60689483B5697AF9B985A93EE7D35A7C681BF1D89B52DB27644B231E8
+// LINT_TAG 3C529BC39481AC9EB663FEC89291441D0D5EE5FE7911E7C3516488EA2A97266D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -30,7 +30,6 @@ import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
@@ -1402,19 +1401,16 @@ public class TcmInventoryDAO extends BaseDAO{
         return queryResult;
     }
     @Transactional
-    public long getLatestAlphabetForInventorySplit(String businessUnit, String inventoryItemNumber) {
+    public List<TcmInventory> getSplittedInventoryList(String businessUnit, String inventoryItemNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "[A-Z]"));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "[A-Z]%"));
 
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));
         List<TcmInventory> inventoryList =  queryList(TcmInventory.class, conditions, orderConditions);
-        if(ListUtils.isListNullOrEmpty(inventoryList)) {
-            return 0L;
-        }
-        String currentInventoryNumber = inventoryList.get(0).getInventoryItemNumber();
-        return currentInventoryNumber.charAt(currentInventoryNumber.length() - 1) - 'A' + 1L;
+        
+        return inventoryList;
     }
     @Transactional
     public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormList(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
