@@ -1,4 +1,4 @@
-// LINT_TAG 281E7E2E0936D2FBFFCA20BCD46B78B0B71F29E037A1DD23D0C37A98202F98D9
+// LINT_TAG DE94A3D50B14819D7874D0E9AEEC801E36F34A13C4B9101B6525623EF88328C8
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, gridCellDoubleClick, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, gridGetRowIndexByKey } from '../../../../grid/grid.controller';
 import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     constructor(tmSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
@@ -356,13 +357,9 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 e.component.selectRowsByIndexes(this.selectedRelationIndex);
             }
         };
+
         gridConfig.onEditingStart = (e) => {
-            if (self.domain.dataChanged) {
-                let index = e.component.getRowIndexByKey(e.data);
-                if (index !== this.selectedRelationIndex)  {
-                    e.cancel = true;
-                }
-            } else {
+            if (!self.domain.dataChanged) {
                 self.selectedSkillRowData = e.data;
             }
         };
@@ -471,8 +468,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                     let self = this;
                     angular.forEach( rowKeys, ( row ) => {
                         $log.info( 'clickDelete row', row );
-                        let rIndex = gridGetRowIndexByKey( self.tmSkillRelationListGridContainer, row );
-                        self.tmSkillRelationListGridData.splice(rIndex, 1 );
+                        self.tmSkillRelationListGridData = self.tmSkillRelationListGridData.filter(tmSkillRelationGridItem => !lodash.isEqual(tmSkillRelationGridItem, row));
                     } );
                     this.commentAttachmentSetting.attachmentGrp = 0;
                     this.refreshMapSource();

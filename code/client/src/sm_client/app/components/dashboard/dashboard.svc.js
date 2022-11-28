@@ -1,4 +1,4 @@
-// LINT_TAG 12BBE073ECD98D9FDF47031CEAED23FF5918CFEE7E18B3489BBB4A09A776B9D9
+// LINT_TAG 5F8ED8D34738D4B1D6851BB914E2E49B68CF055502630A450BF8F00921E7EDBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2430,7 +2430,35 @@ class DashboardService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'sfeActionItemCount',
+                "caption":      lang.SFE_ACTION_ITEM,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeActionItemCount);
+                    if (options.data.sfeActionItemCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "loginId":                           options.data.loginid,
+                                    "approvalGroup":                     options.data.approvalGroup,
+                                    "isActionItemQueryForApprovalGroup": true,
+                                    "isActionItemQuery":                 true,
+                                    "isFromDashboard":                   true,
+                                    "QEChoice":                          "NO_COND"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+
         ];
         return columns;
     }

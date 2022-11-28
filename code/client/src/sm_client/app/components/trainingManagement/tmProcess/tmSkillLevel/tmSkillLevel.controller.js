@@ -1,4 +1,4 @@
-// LINT_TAG 29504906766A5FBB0983681241D8B6F071C0158831B2C21F0C4A4CBB534D93CE
+// LINT_TAG 9812FF1C70C513EFC66E938FFDEF83FE5BF7C2A2D34B37E917A2F76CE3CA3E3
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -341,6 +341,7 @@ class TmSkillLevelController extends ComponentController {
         this.domain.selectedListRow.skillLevel = "";
         this.domain.selectedListRow.commentText = "";
         this.domain.selectedListRow.trainingText = "";
+        this.domain.selectedListRow.allowSupervisorOverride = "T";
 
         this.$state.go( "app.trainingmanagement.tmskilllevel.tmskillleveldetail", {},  { "reload": 'app.trainingmanagement.tmskilllevel.tmskillleveldetail' } );
     }

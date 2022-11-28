@@ -1,4 +1,4 @@
-// LINT_TAG F1828DEE9A46FB338173F935F856920A0ED4BF06B1F546611BAD10C9FEBD28AD
+// LINT_TAG B45F6DEA3B44A28ABC1AA665C83C31BB28926D234F749B424ACF7410EE3E2F54
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,11 +29,12 @@ var parentScope = {};
 var cmnf;
 
 class CopyMultiNcFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         $log.info("CopyMultiNcFormController constructor");
         this.name = 'copyMultiNcForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -574,6 +575,7 @@ class CopyMultiNcFormController {
         params.validateOnly = false;
         params.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
         params.ncline = [];
+        params.releaseNum = row.releaseNum;
         for (let i = 0; i < lineArr.length; i++) {
             let line = angular.copy(lineArr[i]);
             line.ncsn = 0;
@@ -764,6 +766,7 @@ class CopyMultiNcFormController {
         this.newNc.ncProgramcode = row.ncProgramcode;
         this.newNc.processCode = row.processCode;
         this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
+        this.newNc.releaseNum = row.releaseNum;
     }
 
     copyNC() {
@@ -1140,7 +1143,9 @@ class CopyMultiNcFormController {
 
     lookupReceiver() {
         $log.info("lookupReceiver");
-        openReceiverFindForm(this);
+        this.timeout(() => {
+            openReceiverFindForm( this );
+        }, 0);
         angular.element('#receiverQuery').modal('show');
     }
     receiverFindFormGridClickOK(row) {
@@ -1162,6 +1167,7 @@ class CopyMultiNcFormController {
         if (this.newNc.ncPo != rows[0].poNumber || this.newNc.ncLn != rows[0].poLine) {
             this.newNc.ncPo = rows[0].poNumber;
             this.newNc.ncLn = rows[0].poLine;
+            this.newNc.releaseNum = rows[0].releaseNum;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');

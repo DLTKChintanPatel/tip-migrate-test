@@ -1,4 +1,4 @@
-// LINT_TAG 9C8FF5097B09009544D25B317F400944FB99F9049141DA889D8C9E8937A29AB0
+// LINT_TAG 9127C09393D06214448FD84C6753A8B3E38B3CBDB6E8C01014858DAE2B8901A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11247,6 +11247,10 @@ class DataService {
 
     getIpLotCertificationLetterReport(params) {
         return this.doPut("ip/getIpLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getModuleLicenseUsageData() {
+        return this.doPut("getModuleLicenseUsageData");
     }
 
     getServerLogs(params) {
