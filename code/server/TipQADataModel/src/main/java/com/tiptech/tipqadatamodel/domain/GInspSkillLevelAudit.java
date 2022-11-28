@@ -1,4 +1,4 @@
-// LINT_TAG 9895775B97D97940EFCE84EE43FC28A49956F1E4E8CF15B59B3C4DD76093A64E
+// LINT_TAG 44A48CB2EB0BC3DBCECB3D71A4A1F86309C7C02D77A63C43C9D4FF3DCB891030
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,7 @@ public class GInspSkillLevelAudit  extends DomainBase {
      private String skillClass;
      private String RStatus;
      private Long GInspSkillLevelPk;
+    private String allowSupervisorOverride;
 
     public GInspSkillLevelAudit() {
     }
@@ -406,9 +407,13 @@ public class GInspSkillLevelAudit  extends DomainBase {
         this.GInspSkillLevelPk = GInspSkillLevelPk;
     }
 
+    public String getAllowSupervisorOverride() {
+        return allowSupervisorOverride;
+    }
 
-
-
+    public void setAllowSupervisorOverride(String allowSupervisorOverride) {
+        this.allowSupervisorOverride = allowSupervisorOverride;
+    }
 }
 
 

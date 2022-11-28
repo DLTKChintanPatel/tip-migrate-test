@@ -1,4 +1,4 @@
-// LINT_TAG CC6EDB4D4026656834366A23CB0F6985ECC017ACC6C53F3BEA75CACE5904FECF
+// LINT_TAG 72ADDB006FBCE9DC87F3D84446CF8088DCAA9532738CE9530CFE41C111BFECF3
 
 package com.tiptech.tipqaservices.service;
 
@@ -129,7 +129,56 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldSerialsDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PhysicalQtyAndPhysicalQtyLeftDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
+import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -1541,7 +1590,13 @@ public class NonconformanceService {
         nonconformance.setPartExtendedCost(cost);
 
         nonconformance.setNcLotControlled(booleanToSimpleString(aRequest.isLotControlled()));
+        if(aRequest.getNcPo() != null && StringUtils.isNotEmpty(aRequest.getNcPo())){
+            nonconformance.setNcPo(aRequest.getNcPo());
+        }
 
+        if(aRequest.getReleaseNum() != null){
+            nonconformance.setReleaseNum(aRequest.getReleaseNum());
+        }
         //lgh: make sure nullable fields have default values, since we aren't passing these up from the client yet. Maybe do this before BeanUtils.copyPoperties?
         nonconformance.setNcRev("A");
         nonconformance.setEditSerials("T");
@@ -4404,7 +4459,12 @@ public class NonconformanceService {
 //            throw new Exception("TEST forced from NC Process. ");
         }
 
-//        NonconformanceStatus tempStatus = originalStatus;
+        BaseDTO validateResponsibleUserDTO = validateResponsibleUser(req, nonconformObj, ncTypeHistObj);
+        if(!isNullorEmpty(validateResponsibleUserDTO.getMessage())){
+            response.setMessage(validateResponsibleUserDTO.getMessage());
+            return response;
+        }
+        
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
@@ -8313,6 +8373,42 @@ public class NonconformanceService {
                         break;
                 }
             }
+            if(response.getMessage() != null && response.getMessage().length() > 0) {
+                break;
+            }
+        }
+        return response;
+    }
+    
+    public BaseDTO validateResponsibleUser(NcProcessToNextStatusRequestDTO req, Nonconform nonconform, NcTypeHistDTO ncType) {
+        BaseDTO validateResponsibleUser = new BaseDTO();
+        if (("NEW".equals(nonconform.getNcStatus()) || "SPR".equals(nonconform.getNcStatus())) && req.getUserAcceptedAllWarnings() == false) {
+            validateResponsibleUser = getNcValidateResponsibleUser(
+                    nonconform.getNcsn(),
+                    nonconform.getBusinessUnit(),
+                    ncType.getValidateResponsibleUser());
+        }
+        return validateResponsibleUser;
+    }
+
+    public BaseDTO getNcValidateResponsibleUser(long ncsn, String businessUnit, String validateRespnsibleUser) {
+        BaseDTO response = new BaseDTO();
+        
+        List<Ncline> ncLines = nonconformanceLineDAO.getOrderedNCLineDiscrepancy(ncsn, businessUnit);
+        AcIdsBum loginId = new AcIdsBum();
+        for(Ncline line : ncLines) {
+            if (line.getResponsibleUser() != null) {
+                loginId = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(line.getResponsibleUser(), businessUnit);
+            }
+
+            if ("N".equals(validateRespnsibleUser) && line.getResponsibleUser() != null && loginId == null) {
+                response.setMessage("RESPONSIBLE_USER_REQUIRED");
+            } else if ("V".equals(validateRespnsibleUser) && (line.getResponsibleUser() == null || loginId == null)) {
+                response.setMessage("RESPONSIBLE_USER_REQUIRED");
+            } else if ("L".equals(validateRespnsibleUser) && (line.getResponsibleUser() == null || loginId == null)) {
+                response.setMessage("RESPONSIBLE_USER_INVALID");
+            }
+            
             if(response.getMessage() != null && response.getMessage().length() > 0) {
                 break;
             }

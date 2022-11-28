@@ -1,4 +1,4 @@
-// LINT_TAG 290ED8F18E156C0A7DA2076D38054FDD4BB12FF6FF2E3F769D167F6985661BAF
+// LINT_TAG C45C665FBA6912A0514D676863899EB23858272A404F5326483C5D47D2BD90C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,6 +159,7 @@ public class ShopFloorDAO extends BaseDAO {
         String approvalGroup = req.getApprovalGroup();
         boolean isActionItemQuery = req.getIsActionItemQuery();
         boolean isWitnessQuery = req.getIsWitnessQuery();
+        boolean isActionItemQueryForApprovalGroup = req.getIsActionItemQueryForApprovalGroup();
         String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -175,7 +176,7 @@ public class ShopFloorDAO extends BaseDAO {
         addCommonQueryConditionsAndJoins(sb, rStatus, customer, projectsql);
 
         if (isActionItemQuery) {
-            addSfeWorkOrderDashboardConditionsForActionItem(sb);
+            addSfeWorkOrderDashboardConditionsForActionItem(sb,isActionItemQueryForApprovalGroup);
         } else if (isWitnessQuery) {
             addSfeWorkOrderDashboardConditionsForWitness(sb);
         } else {
@@ -189,7 +190,11 @@ public class ShopFloorDAO extends BaseDAO {
         setCommonWorkOrderQueryParameters(query, loginId, businessUnitList, customer, rStatus, limit, projectsql);
 
         if (isActionItemQuery) {
-            query.setParameter( "loginId", loginId );
+            if (isActionItemQueryForApprovalGroup) {
+                query.setParameter( "approvalGroup", req.getApprovalGroup());
+            } else {
+                query.setParameter( "loginId", loginId );
+            }
         } else {
             query.setParameter("approvalGroup", approvalGroup);
             query.setParameter("businessUnit", businessUnitList.get(0));
@@ -410,11 +415,15 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" AND ai.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
     }
 
-    private void addSfeWorkOrderDashboardConditionsForActionItem(StringBuilder sb) {
+    private void addSfeWorkOrderDashboardConditionsForActionItem(StringBuilder sb, boolean isActionItemQueryForApprovalGroup) {
          sb.append("AND ai.ACTION_ITEM_NUMBER is NOT NULL \n");
          sb.append("AND ai.STATUS <> 'CLS'\n");
          sb.append("AND ai.R_STATUS = 'A' \n");
-         sb.append("AND ai.ASSIGNED_TO = :loginId \n");
+         if (isActionItemQueryForApprovalGroup) {
+             sb.append("AND ai.ASSIGNED_TO = :approvalGroup \n");
+         } else {
+             sb.append("AND ai.ASSIGNED_TO = :loginId \n");
+         }
     }
 
     private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sql) {
@@ -1354,18 +1363,26 @@ public class ShopFloorDAO extends BaseDAO {
         return true;
     }
 
-    public List<SnTransHist> getSnIdentHist ( SFEInstructionDataRequestDTO req ) {
+    public List<SnTransHist> getSnIdentHist ( SFEInstructionDataRequestDTO req, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
-        return getSnIdentHist(session, req);
+        return getSnIdentHist(session, req, buList);
     }
 
-    public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req ) {
+    public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req, List<String> buList ) {
         Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        if (!isNullorEmpty(req.getPartNumber())) {
+            cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        } else {
+            cr.add(Restrictions.isNull("partNumber"));
+        }
         cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
         cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
         cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
-        cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );
+        if (isNull(buList)) {
+            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        } else {
+            cr.add(Restrictions.in("businessUnit", buList));
+        }
         cr.add( Restrictions.eq( "RStatus", "A" ) );
 
         List<SnTransHist> response = cr.list();
@@ -1455,7 +1472,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n");
         sql.append(" ON (    SIEXT.SPEC_INST_SN = SREL.SPEC_INST_SN \n");
         sql.append(" AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
-        sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n");
+        sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT) \n");
         sql.append(" WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
         
         if (isNull(planNumber)) {
