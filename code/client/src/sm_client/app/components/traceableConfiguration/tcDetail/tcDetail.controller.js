@@ -1,4 +1,4 @@
-// LINT_TAG 19505596CB5D0AF8BCAB3C2FF333A34EA9599C7DCCE964AB308C09EBC906ABD
+// LINT_TAG 8F84C96056A18414620C4C747D09392AF63EC9AEC0D8955117ED608F21C89F3C
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -43,6 +43,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerLevelReceiverNumEditingStart = false;
         this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
+        this.isFailedLowerLevelValidation = false;
         this.domain.isRowUpdated = false;
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
@@ -2116,14 +2117,16 @@ class TcDetailController extends TraceableConfigurationController {
                 "key":      "id"
             } );
             self.snUpperLevel = data.snUpperLevel;
+            self.assignUILayoutDataSources(self.upperLevelView);
 
-            self.domain.partList = [];
-            self.domain.partList.push({
-                "partNo":   self.snUpperLevel.ulPartNumber,
-                "ulsn":     self.snUpperLevel.ulsn,
-                "ulRev":    self.snUpperLevel.ulRev,
-                "partDesc": self.snUpperLevel.partDescription
-            });
+            if (!lodash.size(self.domain.partList)) {
+                self.domain.partList.push({
+                    "partNo":   self.snUpperLevel.ulPartNumber,
+                    "ulsn":     self.snUpperLevel.ulsn,
+                    "ulRev":    self.snUpperLevel.ulRev,
+                    "partDesc": self.snUpperLevel.partDescription
+                });
+            }
             self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
             self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete && this.snUpperLevel.rstatus != 'D';
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
@@ -2322,7 +2325,7 @@ class TcDetailController extends TraceableConfigurationController {
             }
         });
     }
-    
+
     updateGridIndex(upperLevelRc) {
         let index = -1;
         index = this.domain.tcList.findIndex(item => item.ulsn == upperLevelRc.ulsn  && item.businessUnit == upperLevelRc.businessUnit);
@@ -2981,6 +2984,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.latestSnUpperLevel = null;
             this.haveChangesBeenMade = true;
             this.confirmRowButtonClicked = false;
+            this.isFailedLowerLevelValidation = false;
         });
     }
 
@@ -3476,44 +3480,16 @@ class TcDetailController extends TraceableConfigurationController {
         }
         this.failedRow = null;
         this.latestSnUpperLevel = null;
-        this.validateRowChanges();
+        this.validateRowChanges().then(() => {
+            this.isFailedLowerLevelValidation = false;
+            if (this.hasEditData()) {
+                this.saveGridChanges();
+            }
+        });
     }
 
-    clickNo () {
-        let selectedRowData = this.failedRow ? this.failedRow : this.getSelectedRow();
-
-        if ( this.warningMessageYesNo.includes( this.vari[0].HEAT_CODE ) ) {
-            selectedRowData.heatCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].DATE_CODE ) ) {
-            selectedRowData.dateCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].TRACE_CODE ) ) {
-            selectedRowData.traceCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].LOT_CODE ) ) {
-            this.handleLotCodeChange(selectedRowData, '');
-            selectedRowData.lotCode = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].WORK_ORDER ) ) {
-            selectedRowData.workOrder = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
-            this.handleLlSerialNumberChange(selectedRowData, '');
-            selectedRowData.llSerialNumber = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
-            selectedRowData.llPartNumber = "";
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
-            selectedRowData.receiverNumber = "";
-            this.clearTraceability(selectedRowData, true);
-        }
-        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
-            selectedRowData.llSerialNumber = "";
-        }
-
-        selectedRowData.isModified = true;
+    clickNo() {
+        this.isFailedLowerLevelValidation = true;
     }
 
     updateLowerLevelCommentsText () {
@@ -3583,7 +3559,12 @@ class TcDetailController extends TraceableConfigurationController {
         });
     }
 
-    saveGridChanges() {
+    async saveGridChanges() {
+        let isSaveable = await this.isSaveable();
+        if (!isSaveable) {
+            return;
+        }
+        this.isFailedLowerLevelValidation = false;
         return saveAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             return getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
                 this.isApplyClicked = true;
@@ -3607,6 +3588,13 @@ class TcDetailController extends TraceableConfigurationController {
                 });
             });
         });
+    }
+
+    isSaveable () {
+        if (!this.isFailedLowerLevelValidation) {
+            return true;
+        }
+        return this.tcDetailService.validateChanges(false, this);
     }
 
     validateStepOrderSub () {

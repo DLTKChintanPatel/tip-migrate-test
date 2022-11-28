@@ -1,4 +1,4 @@
-// LINT_TAG F39946FC2583D88552393A48946428BFEB54EA34B6E8CC8AA232764A658C408A
+// LINT_TAG FE4A0452640B3F1B8748EA63B4FBC46A197FC99FABE31378BDA3A8C5816142E6
 'use strict';
 
 class tmSkillLevelListService {
@@ -176,6 +176,16 @@ class tmSkillLevelListService {
                 "dataField": 'skillClass',
                 "dataType":  'string',
                 "caption":   lang.SKILL_CLASSIFICATION
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'allowSupervisorOverride',
+                "caption":            lang.ALLOW_SUPERVISOR_OVERRIDE,
+                "dataType":           "boolean",
+                "calculateCellValue": ( data ) => {
+                    let cellvalue = ( data.allowSupervisorOverride == 'T' || data.allowSupervisorOverride == true ) ? true : false;
+                    return cellvalue;
+                },
             }
         ];
         return columns;
