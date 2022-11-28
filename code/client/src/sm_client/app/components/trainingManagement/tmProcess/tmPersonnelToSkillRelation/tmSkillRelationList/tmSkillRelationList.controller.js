@@ -1,4 +1,4 @@
-// LINT_TAG A5F14ECC3F257312946A04403FEC4F3B7D218D56D97682DDE2046D1B4AC17D06
+// LINT_TAG 842C1CA431750F2E76123A00124522937794434EAB842305CCBC2A85554D708A
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -445,9 +445,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
-                dataGrid.selectRows(row, false ).then(() => {
-                    this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
-                });
+                dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
                 this.dataChanged();
             }, 0);
         });
