@@ -1,4 +1,4 @@
-// LINT_TAG 8A2638182701D45D80BB52155DF833D0AA11086841C289404BD7319FD30E659C
+// LINT_TAG AA71661A91162BDFECCA40F6889CA3FE59F2A3A505E3995EA5F8BDD601B9DC00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5376,6 +5376,10 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
             });
         }
+    }
+
+    cancelChangeState() {
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
     }
 
     cleanup(eventType, event) {
