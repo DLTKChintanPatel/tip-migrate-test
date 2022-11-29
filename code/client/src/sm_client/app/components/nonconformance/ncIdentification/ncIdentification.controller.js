@@ -1,4 +1,4 @@
-// LINT_TAG 661EBB54FC21F57757C1C7FED2AE79F389204AE107488269EFDFCD7B61763F39
+// LINT_TAG 2652B85125F2EFD790096C3F475670B558F9FB54932BF215E6788A60F50AD62D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2059,6 +2059,9 @@ class NcIdentificationController extends NonconformanceController {
     processNextFromSerialModel() {
         if (this.traceBySerialGridData.length != 0) {
             this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+                this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+            }
         } else {
             this.isTraceBySerial = false;
         }
