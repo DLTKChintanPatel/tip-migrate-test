@@ -1,4 +1,4 @@
-// LINT_TAG A627222B995B4A0EB405A3E5B0E16817A5092FCBD0001D0FB4412AAD960D81E3
+// LINT_TAG CF72B9202378876B18D60801350981F1B2282E0E2E36CA9517F176391B0A1EA6
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -111,6 +111,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.activate();
         this.initializeCustomInstDataMeasurementVariables();
+        let gOperationPk = lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", null);
+        if (gOperationPk === null && !this.domain.customElementsUpdated) {
+            this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
+                this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
+            });
+        }
     }
 
     activate () {

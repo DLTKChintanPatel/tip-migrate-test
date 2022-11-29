@@ -1,4 +1,4 @@
-// LINT_TAG 661EBB54FC21F57757C1C7FED2AE79F389204AE107488269EFDFCD7B61763F39
+// LINT_TAG 8A2638182701D45D80BB52155DF833D0AA11086841C289404BD7319FD30E659C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2059,6 +2059,9 @@ class NcIdentificationController extends NonconformanceController {
     processNextFromSerialModel() {
         if (this.traceBySerialGridData.length != 0) {
             this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+                this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+            }
         } else {
             this.isTraceBySerial = false;
         }
@@ -5495,7 +5498,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.productSubgroup = rec.productSubgroup;
             this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
-            this.ncRecord.ncDrawNum = rec.drawingNumber;
+            this.ncRecord.ncDrawNum = this.ncRecord.modLinkFrom === "IP" && this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
