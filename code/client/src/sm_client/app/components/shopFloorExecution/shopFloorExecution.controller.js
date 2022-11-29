@@ -1,4 +1,4 @@
-// LINT_TAG 52210DC2193ABD6FF8D664E91D075C78B694FA22F51C49039E0ABB70FC7308ED
+// LINT_TAG B9B94CED50EB66259AED6B44E25ABBBDF76041A7B0794FC38DD2F179661C5790
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21852,7 +21852,9 @@ class ShopFloorExecutionController extends ComponentController {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (lodash.size(customDataCapture) > 0 && lodash.size(this.domain.batchList) === 0 && orderQty === 1) {
-            this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+            if (!this.priorStepIncomplete()) {
+                this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+            }
         }
     }
 
