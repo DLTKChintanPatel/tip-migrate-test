@@ -1,4 +1,4 @@
-// LINT_TAG D25EDA9EFA3268587084D3B1F2773ECE293C3902848CC8E4E625E700897848CB
+// LINT_TAG C8D0E45AE4891024E0291636384898ECF2727F1032765251EF7D15D2409D2904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -321,7 +321,27 @@ public final class FileUtils {
                 fos.write(buffer, 0, len);
             }
             fos.close();
+        } catch (Exception ex) {
+            System.out.println(destDir.getName() + ".log");
+            logger.error(ex);
         }
+    }
+
+    public static byte[] getGzipBuffer(String source) throws IOException {
+        byte[] buffer;
+        Path sourcePath = Paths.get(source);
+
+        try (GZIPInputStream gis = new GZIPInputStream(
+                new FileInputStream(sourcePath.toFile()))) {
+
+            buffer = gis.readAllBytes();
+        } catch (Exception ex) {
+            buffer = new byte[10];
+            System.out.println(sourcePath.getFileName());
+            logger.error(ex);
+        }
+
+        return buffer;
     }
 
     private static void validateGzipFilePath(File destinationDir, String fileName) throws IOException {

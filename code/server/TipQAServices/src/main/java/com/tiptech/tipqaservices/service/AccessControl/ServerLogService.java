@@ -6,17 +6,28 @@
  */
 package com.tiptech.tipqaservices.service.AccessControl;
 
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO;
 import com.tiptech.tipqadatamodel.domain.ModuleLogLevelDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.EmailWithAttachmentSendDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import com.tiptech.tipqaservices.enums.ServerLogEnums;
 import com.tiptech.tipqaservices.service.AttachmentsService;
+import com.tiptech.tipqaservices.service.EmailSendingService;
+import com.tiptech.tipqaservices.service.NotificationService;
+import com.tiptech.tipqaservices.service.NotificationTemplateService;
+import com.tiptech.tipqaservices.service.ThreadExecutorService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.Appender;
@@ -35,9 +46,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -56,6 +71,24 @@ public class ServerLogService {
     @Autowired
     private AttachmentsService attachmentsService;
 
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private InterfaceReportsDAO interfaceReportsDAO;
+
+    @Autowired
+    private ThreadExecutorService executorService;
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    EmailMsgWebDAO emailMsgWebDAO;
+
     final static Logger logger = LogManager.getLogger(ServerLogService.class);
     
     public ServerLogResponseDTO getServerLogForView(ServerLogRequestDTO request) throws Exception{
@@ -71,62 +104,48 @@ public class ServerLogService {
 
         ServerLogResponseDTO response = new ServerLogResponseDTO();
         String finalLogMsg = "";
-        boolean shouldContinueScan = true;
         Date startTime = getStartTimeForFetchingLogs(request.getLogDuration());
         String lineSeparator = System.getProperty("line.separator");
         Date lastCheckedDate = dateUtils.getTruncateDBDate();
 
-        while(shouldContinueScan) {
-            List<String> fileNames;
-            Date firstDateOfTheFolder = null;
-            fileNames = getFilenames(request, lastCheckedDate);
+        List<String> fileNames;
+        fileNames = getFilenames(request, lastCheckedDate);
 
-            for (String fileName : fileNames) {
-                String currentLog = "";
-                boolean shouldIncludePreviousLog = false;
-                File file = new File(fileName);
-                try {
-                    Scanner myReader = new Scanner(file);
-                    while (myReader.hasNextLine()) {
-                        String line = myReader.nextLine();
-                        String[] splitLine = line.split(" ");
+        for (String fileName : fileNames) {
+            try {
+                byte[] arr = getLogFileBuffers(fileName);
 
-                        if (!verifyIfNewLog(splitLine, request.getLogLevel())) {
-                            currentLog += lineSeparator + line;
-                            continue;
-                        }
+                String orig = new String(arr);
+                String test = orig.concat("0000-00-00 00:00:00");
 
-                        if (!currentLog.isEmpty() && shouldIncludePreviousLog) {
-                            finalLogMsg += currentLog + lineSeparator;
-                        }
-                        currentLog = line;
-                        shouldIncludePreviousLog = shouldIncludeLog(splitLine, request.getLogLevel(), startTime);
+                String logLevel = ServerLogEnums.getLogLevelRegex(request.getLogLevel());
 
-                        if (splitLine.length >= 2 && isNull(firstDateOfTheFolder)) {
-                            firstDateOfTheFolder = dateUtils.getDateFromISOString(splitLine[0] + " " + splitLine[1]);
-                        }
+                String patternString = "(?<time>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})"+ " "
+                        + "(?<level>" + logLevel + ")" + " (.+?)(?=\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})";
+
+                Pattern pattern = Pattern.compile(patternString, Pattern.DOTALL);
+                Matcher matcher = pattern.matcher(test);
+
+//              List<String> listMatches = new ArrayList<>();
+
+                while(matcher.find()) {
+                    String date = matcher.group(1);
+                    String level = matcher.group(2);
+                    boolean includeLog = isLogDateValid(startTime, date);
+                    if (!includeLog) {
+                        break;
                     }
-
-                    if (!currentLog.isEmpty() && shouldIncludePreviousLog) {
-                        finalLogMsg += currentLog + lineSeparator;
+                    includeLog = includeLog && isLogLevelValid(request.getLogLevel(), level);
+                    if (includeLog) {
+                        finalLogMsg += matcher.group(0) + lineSeparator;
                     }
-                    myReader.close();
-                } catch (Exception ex) {
-                    logger.error(ex.getMessage());
+//                  listMatches.add(matcher.group(0));
                 }
-            }
-
-            if (isNull(firstDateOfTheFolder) || startTime.compareTo(firstDateOfTheFolder) < 1) {
-                lastCheckedDate = dateUtils.addDays(lastCheckedDate, -1);
-                if(dateUtils.truncate(startTime).compareTo(lastCheckedDate) > 0) {
-                    shouldContinueScan = false;
-                }
-            } else {
-                shouldContinueScan = false;
+            } catch (Exception ex) {
+                logger.error(ex.getMessage());
             }
         }
 
-//        response.setLogMsg("<pre>" + finalLogMsg + "</pre>");
         response.setLogMsg(finalLogMsg);
         return response;
     }
@@ -143,9 +162,9 @@ public class ServerLogService {
     }
 
     private Date getStartTimeForFetchingLogs(Integer reqLogDuration) {
-        Date currentDate = dateUtils.getCurrentUTCDate();
+        Date currentDate = dateUtils.addDays(dateUtils.getCurrentUTCDate(), -4);
         Integer logDuration = isNull(reqLogDuration) ? -15 : reqLogDuration;
-        logDuration = -(2*1440);
+//        logDuration = -(2*1440);
         Date startTime = dateUtils.addOrSubtractMinutes(currentDate, logDuration);
         return  startTime;
     }
@@ -176,6 +195,16 @@ public class ServerLogService {
         }
 
         return result;
+    }
+
+    private boolean isLogDateValid (Date startTime, String logDateString) {
+        Date logDateTime = dateUtils.getDateFromISOString(logDateString);
+        return logDateTime.after(startTime);
+    }
+
+    private boolean isLogLevelValid (String targetLogLevel, String logLevel) {
+        ServerLogEnums level = ServerLogEnums.valueOf(logLevel);
+        return ServerLogEnums.valueOf(targetLogLevel).isLowerOrEqualPrecedent(level);
     }
 
     public boolean isValidLogLevel(String validatingLogLevel) {
@@ -214,9 +243,6 @@ public class ServerLogService {
         Configuration config = ctx.getConfiguration();
         RollingFileAppender rollingFileAppender = config.getAppender(logFileName);
 
-//        logger.error(rollingFileAppender.getFileName().replaceFirst("[^\\/]+$", ""));
-//        logger.info(rollingFileAppender.getFileName().replaceFirst("[^\\/]+$", ""));
-
         // If it is the current date, then, target log file should be scanned as well.
         if ((isNull(logDate) || dateUtils.getDateHour().compareTo(dateUtils.getLastTimeOfDate(logDate)) < 0)
                 && FileUtils.validateFileExists(rollingFileAppender.getFileName())) {
@@ -234,20 +260,34 @@ public class ServerLogService {
             currentFileName = currentFileName.replace("%d{MM-dd-yyyy}" , fileNameDateString);
             currentFileName = currentFileName.replace("${date:yyyy-MM}" , folderNameDateString);
             currentFileName = currentFileName.replace("%i" , index.toString());
+            logger.info(currentFileName);
 
             if (FileUtils.validateFileExists(currentFileName)) {
                 if (currentFileName.endsWith(".gz")) {
-                    String temporaryServerLogPath = getTemporaryServerLogPath(getParentDirForServerLog(), request.getModule(),
-                            null, fileNameDateString, index.toString());
-//                    String target = rollingFileAppender.getFileName().substring(0, rollingFileAppender.getFileName().length() - "ACapp.log".length());
-
-                    FileUtils.unzipGzip(currentFileName, temporaryServerLogPath);
+                    byte[] buffer = FileUtils.getGzipBuffer(currentFileName);
+                    System.out.println(buffer);
                 }
                 fileNames.add(currentFileName);
             }
         }
 
         return fileNames;
+    }
+
+    private byte[] getLogFileBuffers(String fileName) throws Exception {
+
+        byte[] buffer;
+        if(FileUtils.validateFileExists(fileName)) {
+            if (fileName.endsWith(".gz")) {
+                buffer = FileUtils.getGzipBuffer(fileName);
+            } else {
+                buffer = Files.readAllBytes(Paths.get(fileName));
+            }
+        } else {
+            buffer = new byte[10];
+        }
+
+        return buffer;
     }
 
     private String getRollingFileName(String moduleName) {
@@ -302,12 +342,13 @@ public class ServerLogService {
             String serverLogPath = getTemporaryServerLogPath(getParentDirForServerLog(), moduleLogLevelDTO.getModule(),
                     moduleLogLevelDTO.getLogLevel(), fileNameDateString, null);
 
-            FileUtils.createFile(serverLogPath, null, "log");
+//            FileUtils.createFile(serverLogPath, null, "log");
             String fileName = serverLogPath + ".log";
-            FileUtils.writeToFile(singleModuleResponse.getLogMsg(), fileName, false);
+//            FileUtils.writeToFile(singleModuleResponse.getLogMsg(), fileName, false);
 
             AttachmentUpdateRequestDTO attachReq = new AttachmentUpdateRequestDTO();
             copyProperties(response, attachReq);
+            attachReq.setAttachment(singleModuleResponse.getLogMsg().getBytes());
             attachReq.setBusinessUnit(singleModuleReq.getBusinessUnit());
 
             response = uploadLogFilesInDB(attachReq, fileName);
@@ -321,15 +362,17 @@ public class ServerLogService {
         File file = new File(filePath);
 
         req.setFilename(file.getName());
-        req.setAttachment(Files.readAllBytes(Paths.get(filePath)));
+        if (isNull(req.getAttachment())) {
+            req.setAttachment(Files.readAllBytes(Paths.get(filePath)));
+        }
         req.setModuleType("AC");
         req.setAtSn(0);
         req.setAtRev(0);
         req.setCritAttachPk(0);
         req.setStoreDoc("F");
-        req.setStoreFile("F");
+        req.setStoreFile("T");
         req.setDocViewed("F");
-        req.setReuseAttachGrp(false);
+        req.setReuseAttachGrp(true);
         req.setProprietary("F");
         req.setUpdateKind(UpdateKind.Insert);
 
