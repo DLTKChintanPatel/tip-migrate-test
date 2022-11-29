@@ -1,4 +1,4 @@
-// LINT_TAG B70C4B134DECB3B4C75264A1DFD4B146F68D06619A825946DBCF9572244B4018
+// LINT_TAG 8DD28FF8266D5CDDB50D6DA4CF0B831A7834A19B3BA413DAA2063ADFE137E10B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -344,6 +344,7 @@ class SFEClockController extends ComponentController {
         newRecord.modified = true;
         newRecord.loginid = this.loginid;
         newRecord.onFlag = true;
+        newRecord.revisedBy = newRecord.loginid;
         if (this.isForExternalDataSend) {
             newRecord.timeChargeType = this.timeChargeType;
             if (this.timeChargeType == "L") {
@@ -1521,6 +1522,12 @@ class SFEClockController extends ComponentController {
                 "dataField": 'workShift',
                 "dataType":  'string',
                 "caption":   lang.WORK_SHIFT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang.REVISED_BY
             }
 
         ];
