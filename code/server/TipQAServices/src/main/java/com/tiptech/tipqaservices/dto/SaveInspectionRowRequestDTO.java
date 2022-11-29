@@ -1,4 +1,4 @@
-// LINT_TAG 8A3473B1DB8C7DAAEB548F60870F463479DCF8E70160D5B6DA11A2CBEC36E91F
+// LINT_TAG BD2579E1461343861C1F45D5E1779898443EFE1DA6A770C29096C20B7575E1A6
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -59,6 +59,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean ipCompletingFromLinkedNcClosing;
 
     private boolean operationStepComplete;
+    private boolean fromSFE;
+    private boolean allOpStepsCompleted;
 
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
         this.ipsn = ipsn;
@@ -440,5 +442,21 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setOperationStepComplete(boolean operationStepComplete) {
         this.operationStepComplete = operationStepComplete;
+    }
+
+    public boolean isFromSFE() {
+        return fromSFE;
+    }
+
+    public void setFromSFE(boolean fromSFE) {
+        this.fromSFE = fromSFE;
+    }
+
+    public boolean isAllOpStepsCompleted() {
+        return allOpStepsCompleted;
+    }
+
+    public void setAllOpStepsCompleted(boolean allOpStepsCompleted) {
+        this.allOpStepsCompleted = allOpStepsCompleted;
     }
 }
