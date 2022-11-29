@@ -723,7 +723,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameterList("orgIds", orgIds);
             }
             setWareHouseFilterParameter(agentOptions, query);
-            setOrganizationIdFilterParameter(agentOptions, query);
+//            setOrganizationIdFilterParameter(agentOptions, query);
             hostRoutings = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {
