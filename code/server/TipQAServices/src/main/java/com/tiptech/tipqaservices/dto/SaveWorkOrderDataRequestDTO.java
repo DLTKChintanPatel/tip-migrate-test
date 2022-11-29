@@ -1,4 +1,4 @@
-// LINT_TAG F65C9C19F48859DB47A991509ECF6687DC8A95EAF3845BAA9A10860CC3FFC1DD
+// LINT_TAG B9050E9661DCEE041CAE8F1573977ED088C74C7C62D5D3915BE2FA680872FCED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ public class SaveWorkOrderDataRequestDTO {
     private List<WoOpStepResultTextDTO> initWoOperationStepsList;
     private String priority;
     private boolean cloneInstructions;
+
+    private boolean fromSfeWorkInstructionScreen;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -129,11 +131,19 @@ public class SaveWorkOrderDataRequestDTO {
             }
             message.append("\nBusiness Unit : ").append(businessUnit);
         }
-        
+
         if ( message.length() > 0 ) {
             throw new IllegalArgumentException(message.toString());
         }
-        
+
         return true;
+    }
+
+    public boolean isFromSfeWorkInstructionScreen() {
+        return fromSfeWorkInstructionScreen;
+    }
+
+    public void setFromSfeWorkInstructionScreen(boolean fromSfeWorkInstructionScreen) {
+        this.fromSfeWorkInstructionScreen = fromSfeWorkInstructionScreen;
     }
 }
