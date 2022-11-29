@@ -1,7 +1,8 @@
-// LINT_TAG 55490A4ACCD1DDB292DE3B377EB6031B8463E9603363C87856EF6CF2A0145A55
+// LINT_TAG 5E165E59B4E36A3D389F73A9FDBCBCEFE70E8B06326AD719D5C4CDCF30675EF8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
+import com.tiptech.tipqadatamodel.dto.DashboardCallBoardCountDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -14,7 +15,7 @@ import java.util.Map;
 
 @Repository(value = "GDashboardApprovalGroupUsersDAO")
 public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
-    
+
     public Map<String, Map<String, Integer>> getApprovalGroupNCCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
@@ -1216,5 +1217,36 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions);
         return gWorkOrderCallBoardList;
+    }
+
+    public Map<String, DashboardCallBoardCountDTO> getApprovalGroupCallBoardCount(Session session, List<String> approvalGroups,
+                                                                           String businessUnit) {
+
+        Map<String, DashboardCallBoardCountDTO> result = new HashMap<>();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT BUSINESS_UNIT, APPROVAL_GROUP, COUNT(1) AS TOTCNT  \n");
+        sql.append("FROM G_WORK_ORDER_CALL_BOARD  \n");
+        sql.append("WHERE APPROVAL_GROUP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :approvalGroups ) \n");
+        sql.append("AND BUSINESS_UNIT = (:businessUnit)\n");
+        sql.append("GROUP BY BUSINESS_UNIT, APPROVAL_GROUP \n");
+
+        LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("approvalGroups", approvalGroups);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+
+        for (Object[] element : queryResult) {
+            DashboardCallBoardCountDTO record = new DashboardCallBoardCountDTO(element);
+            result.put(record.getApprovalGroup(), record);
+        }
+        return result;
     }
 }

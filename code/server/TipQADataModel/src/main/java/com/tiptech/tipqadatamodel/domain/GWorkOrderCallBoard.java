@@ -1,4 +1,4 @@
-// LINT_TAG B56CEEBA7B12F4BA3DC7E5C6DB106E1CC393EA18C554A089DB7BB178DA96D106
+// LINT_TAG 5EACD6B50562398473D25B52E73C0E346F467D4CE56D9D9314355B7EDB73FDAB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,16 +17,21 @@ public class GWorkOrderCallBoard extends DomainBase {
      private Date dateAdded;
      private String businessUnit;
      private String rStatus;
+     private long stepOrder;
+     private long stepOrderSub;
 
     public GWorkOrderCallBoard() {
     }
 
-    public GWorkOrderCallBoard(String workOrder, String approvalGroup, Date dateAdded, String businessUnit) {
+    public GWorkOrderCallBoard(String workOrder, String approvalGroup, Date dateAdded, String businessUnit,
+                               long stepOrder, long stepOrderSub) {
         this.workOrder = workOrder;
         this.approvalGroup = approvalGroup;
         this.businessUnit = businessUnit;
         this.dateAdded = dateAdded;
         this.rStatus = "A";
+        this.stepOrder = stepOrder;
+        this.stepOrderSub = stepOrderSub;
     }
 
     public long getgWorkOrderCallBoardPk() {
@@ -75,6 +80,22 @@ public class GWorkOrderCallBoard extends DomainBase {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 }
 

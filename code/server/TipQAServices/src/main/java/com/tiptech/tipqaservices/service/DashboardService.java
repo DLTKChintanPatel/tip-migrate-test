@@ -1,4 +1,4 @@
-// LINT_TAG 1D5DF3CCB841DE8A9A313CBAB9737E64E335950D43C77BD191468950E056D706
+// LINT_TAG E3E9079BC50BDEA6B0D9DE380F414270CA8001B3F7813509C300A3C6AE335045
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOperation;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardApprGrpCountDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardCallBoardCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
@@ -1336,17 +1338,6 @@ public class DashboardService {
                 }
 
                 List<String> buList = businessUnitService.getBusinessUnitList(session, user.getBusinessUnit()); // MBU's Operation Code can be added to CBU's Work Order Operation Steps
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeInspectionCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), buList);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setSfeInspectionCount(userMap.get(log));
-                        }
-                    }
-                }
-
                 mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), buList);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
@@ -1368,6 +1359,19 @@ public class DashboardService {
                         }
                     }
                 }
+
+                Map<String, DashboardCallBoardCountDTO> callBoardCountMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCallBoardCount(session,
+                        allowedApprovalGroupsList, user.getBusinessUnit());
+
+                List<DashboardCallBoardCountDTO> callBoardCountList = new ArrayList<>();
+                if (!callBoardCountMap.isEmpty()) {
+                    callBoardCountList = new ArrayList<DashboardCallBoardCountDTO>(callBoardCountMap.values());;
+                }
+                callBoardCountList.addAll(allowedApprovalGroupsList.stream()
+                        .filter(group -> callBoardCountMap.isEmpty() || !callBoardCountMap.containsKey(group))
+                        .map(group -> new DashboardCallBoardCountDTO(group, user.getBusinessUnit(), 0))
+                        .collect(Collectors.toList()));
+                response.setDashboardCallBoardCountList(callBoardCountList);
             }
         }
 
@@ -2016,14 +2020,15 @@ public class DashboardService {
         return spcHandlingTabAndColName;
     }
 
-    public void updateCallBoardCount(String workOrder, String approvalGroup, String businessUnit) {
+    public void updateCallBoardCount(String workOrder, String approvalGroup, String businessUnit,
+                                     long stepOrder, long stepOrderSub) {
         List<GWorkOrderCallBoard> callBoardRecordsToUpdate = gDashboardApprovalGroupUsersDAO.
                 getActiveCallBoardRecordsByWorkOrder(workOrder, businessUnit);
         if (!ListUtils.isListNullOrEmpty(callBoardRecordsToUpdate)) {
             callBoardRecordsToUpdate.forEach(record -> record.setrStatus("I"));
         }
         GWorkOrderCallBoard newRecord = new GWorkOrderCallBoard(workOrder, approvalGroup, utilDao.getCurrentUTCDate(),
-                businessUnit);
+                businessUnit, stepOrder, stepOrderSub);
         callBoardRecordsToUpdate.add(newRecord);
         gDashboardApprovalGroupUsersDAO.saveOrUpdateObjects(callBoardRecordsToUpdate);
     }

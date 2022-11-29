@@ -34,6 +34,16 @@
     <property name="rStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <property name="stepOrder" type="long">
+      <column name="STEP_ORDER" not-null="true" precision="10" scale="0">
+        <comment>The order of the operations on the routing which needs inspection.</comment>
+      </column>
+    </property>
+    <property name="stepOrderSub" type="long">
+      <column name="STEP_ORDER_SUB" not-null="true" precision="10" scale="0">
+        <comment>The order of the sub operations under an operation on the routing which needs inspection.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
@@ -46,7 +56,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_WORK_ORDER_CALL_BOARD001" ON "G_WORK_ORDER_CALL_BOARD" ("WORK_ORDER", "BUSINESS_UNIT", "R_STATUS")
+      CREATE UNIQUE INDEX "G_WORK_ORDER_CALL_BOARD001" ON "G_WORK_ORDER_CALL_BOARD" ("WORK_ORDER", "BUSINESS_UNIT", "R_STATUS", "STEP_ORDER", "STEP_ORDER_SUB")
     </create>
     <drop></drop>
   </database-object>
