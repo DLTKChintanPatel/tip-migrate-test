@@ -1,4 +1,4 @@
-// LINT_TAG CBB0E738B9C75E3F5E2C1F7E88918E5E133580BF6AA10B7742FA1B752D3E648B
+// LINT_TAG 4797BFD8A1B31D59EF502A258E6A51E91C3DC919A9C19E808F6853133CD0DA5D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3566,11 +3566,20 @@ public class InspectionService {
                             && !isNullorEmpty(ipRecord.getOperationCode())
                             && ipRecord.getStepOrder() != null && ipRecord.getStepOrder() != 0
                             && ipRecord.getStepOrderSub() != null && ipRecord.getStepOrderSub() != 0) {
-                        GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
-                                ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(),
-                                ipRecord.getBusinessUnit(), req.getMasterBusinessUnit());
+                        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getOrderedGWorkOrderOperationSteps(ipRecord.getWorkOrder(),
+                                null, null, null, ipRecord.getBusinessUnit(), req.getMasterBusinessUnit());
+
+                        GWorkOrderOperationSteps gWorkOrderOperationSteps = gWorkOrderOperationStepsList.stream().filter(item ->
+                                        item.getOperationCode().equals(ipRecord.getOperationCode()) &&
+                                        item.getStepOrder() == ipRecord.getStepOrder() &&
+                                        item.getStepOrderSub() == ipRecord.getStepOrderSub())
+                                .findFirst().orElse(null);
                         if(gWorkOrderOperationSteps != null && !isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus()) && "C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
                             response.setOperationStepComplete(true);
+                        }
+                        if (req.isFromSFE() && req.isCompleting()) {
+                            boolean allOpStepsCompleted = inspectionUtilService.isAllOpStepsAreCompletedForWO(gWorkOrderOperationStepsList);
+                            response.setAllOpStepsCompleted(allOpStepsCompleted);
                         }
                     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F3C65B5022A26E998C84A52000A466BCC753111054119B389A57D1D3A0D67965
+// LINT_TAG 9760884E2CAE5E997E56679D8CAE3572FDEF79469E4F9E620453A90FB3F325E4
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
 import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -217,6 +219,13 @@ public class TestInspectSaveService {
                 requestDTO.getLoginId(),
                 currentDBDate);
         responseDTO.setWoCloseVerificationMsg(wocvMsg);
+        if (requestDTO.isFromSFE() && StringHelper.isNullorEmpty(wocvMsg)) {
+            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getOrderedGWorkOrderOperationSteps(requestDTO.getWorkOrder(),
+                    null, null, null, requestDTO.getBusinessUnit(), "");
+            boolean allOpStepsCompleted = inspectionUtilService.isAllOpStepsAreCompletedForWO(gWorkOrderOperationStepsList);
+            responseDTO.setAllOpStepsCompleted(allOpStepsCompleted);
+
+        }
         return responseDTO;
     }
 
