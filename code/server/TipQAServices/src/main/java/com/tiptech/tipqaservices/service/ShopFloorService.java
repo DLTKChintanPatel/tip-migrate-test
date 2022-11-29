@@ -1,4 +1,4 @@
-// LINT_TAG F0822F3DB8F7960D52D0321C7859CA624A382DC6B90816E7D2A3BE3E57C1DB2F
+// LINT_TAG 361E20AEE1F6A0057FFFE47A5570393435CD825F12ED3BEB63B3420F9B6792C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2082,7 +2082,6 @@ public class ShopFloorService {
             SfeClock newClock = request.getSfeClock();
             String loginId = newClock.getLoginid() != null ? newClock.getLoginid() : userInfo.getLoginId();
             String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
-            newClock.setRevisedBy(loginId);
 
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
@@ -2222,7 +2221,6 @@ public class ShopFloorService {
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                    newSfeClock.setRevisedBy(isNullorEmpty(sfeClock.getLoginid()) ? userInfo.getLoginId() : sfeClock.getLoginid());
                 }
 
                 String clockBusinessUnit = !isNullorEmpty(sfeClock.getBusinessUnit()) ? sfeClock.getBusinessUnit() : userInfo.getBusinessUnit();
