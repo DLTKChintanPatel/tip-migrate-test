@@ -1,4 +1,4 @@
-// LINT_TAG 2652B85125F2EFD790096C3F475670B558F9FB54932BF215E6788A60F50AD62D
+// LINT_TAG 8A2638182701D45D80BB52155DF833D0AA11086841C289404BD7319FD30E659C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5498,7 +5498,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.productSubgroup = rec.productSubgroup;
             this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
-            this.ncRecord.ncDrawNum = rec.drawingNumber;
+            this.ncRecord.ncDrawNum = this.ncRecord.modLinkFrom === "IP" && this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
