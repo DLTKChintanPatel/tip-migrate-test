@@ -1,4 +1,4 @@
-// LINT_TAG 92B58E3592DA9CD7F852FE5410BC404B49B40AF82A0D4D92C3FD95C349B9E769
+// LINT_TAG 255A079A217A6ECE7A088B472124C874BB51D146915D879C8F9A92684E9E3E29
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -23,7 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "StgWorkCenterDAO")
 @Transactional
@@ -51,21 +52,26 @@ public class StgWorkCenterDAO {
         return  workCenterList;
     }
 
-    public GWorkCenter getGWorkCenter(String workCenter, String businessUnit){
+    public GWorkCenter getGWorkCenter(String workCenter, String businessUnit, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GWorkCenter.class);
 
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("workCenter", workCenter));
         cr.add(Restrictions.eq("RStatus", "A"));
 
-        GWorkCenter gWorkCenter = (GWorkCenter) cr.uniqueResult();
+        List<GWorkCenter> gWorkCenterList = cr.list();
+        GWorkCenter gWorkCenter;
 
-        if (Objects.isNull(gWorkCenter)) {
+        if (isNull(gWorkCenterList) || gWorkCenterList.isEmpty()) {
             gWorkCenter = new GWorkCenter();
             gWorkCenter.setRStatus("A");
             gWorkCenter.setBusinessUnit(businessUnit);
+        } else {
+            gWorkCenter = gWorkCenterList.stream()
+                    .filter( workCenterObj -> businessUnit.equals(workCenterObj.getBusinessUnit()) ).findAny().orElse(null);
+            gWorkCenter = isNull(gWorkCenter) ? gWorkCenterList.get(0) : gWorkCenter;
         }
 
         return gWorkCenter;
