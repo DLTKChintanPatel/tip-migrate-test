@@ -1,4 +1,4 @@
-// LINT_TAG CFCE272F090251BBAB9D5C373A99205073BA4D0307EF75655EA17DC5FE6B1EED
+// LINT_TAG 52210DC2193ABD6FF8D664E91D075C78B694FA22F51C49039E0ABB70FC7308ED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -257,6 +257,12 @@ class ShopFloorExecutionController extends ComponentController {
             });
             self.populateGroupListing(self.domain.selectedWoRows, false, true);
         });
+
+        $scope.$on('TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
+            let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
+            this.takeConfirmationToCloseWO(woOperationStepRecord);
+        });
+
         this.allowQEFind = true;
 
         this.getSessionVars();
@@ -10721,7 +10727,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#sfeModal').modal('hide');
     }
 
-    orderCloseValidation() {
+    orderCloseValidation(woOperationStepRecord, ignoreTakingConfirmationToCloseWO) {
         let params = {
             "orderNum":     this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.domain.selectedWorkOrderData.businessUnit
@@ -10732,41 +10738,29 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
-                    this.orderCloseValidationResultsList = data.data.results;
-                    this.woCanClose = data.data.canClose;
-                    if (this.woCanClose == "N" &&  this.orderCloseValidationResultsList.length > 0) {
+                    let orderCloseValidationResultsList = data.data.results;
+                    let woCanClose = data.data.canClose;
+                    if (woCanClose == "N" &&  orderCloseValidationResultsList.length > 0) {
                         let message;
                         let finalMessage = "";
-                        for (let i = 0; i < this.orderCloseValidationResultsList.length; i++) {
-                            message = this.orderCloseValidationResultsList[i];
+                        for (let i = 0; i < orderCloseValidationResultsList.length; i++) {
+                            message = orderCloseValidationResultsList[i];
                             finalMessage = finalMessage + "\n" + message;
                         }
                         this.warningMessage = finalMessage;
                         angular.element('#sfeWarningMess').modal('show');
                     } else {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                let serialNumbers = [];
-                                if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
-                                    serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
+                        if (ignoreTakingConfirmationToCloseWO) {
+                            let params1 = this.getRequestParmasToCloseWorkOrder(woOperationStepRecord, false);
+                            this.workOrderCompleteFunction(params1);
+                        } else {
+                            this.domain.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    let params1 = this.getRequestParmasToCloseWorkOrder(this.domain.currentOperationInfo.woOperationStepRecord, true);
+                                    this.workOrderCompleteFunction(params1);
                                 }
-                                let params1 = {
-                                    "workOrderOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
-                                    "currentWoOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
-                                    "nextWoOperationStep":    this.getNextWoOperationRecord(),
-                                    "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
-                                    "serialNumbers":          serialNumbers,
-                                    "customElementsData":     this.customElementsDataFromDb,
-                                    "routeRev":               this.domain.selectedWorkOrderData.routeRev,
-                                    "planNumber":             this.domain.selectedWorkOrderData.planNumber,
-                                    "planRevision":           this.domain.selectedWorkOrderData.planRevision,
-                                    "batchNumber":            null,
-                                    "allocationToCure":       this.failedMatAllocs,
-                                    "forceClose":             true
-                                };
-                                this.workOrderCompleteFunction(params1);
-                            }
-                        });
+                            });
+                        }
                     }
                 }
             });
@@ -21921,6 +21915,37 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         return gridConfig;
+    }
+
+    takeConfirmationToCloseWO(woOperationStepRecord) {
+        let message = this.getVariMessage("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE");
+        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.orderCloseValidation(woOperationStepRecord, true);
+            }
+        });
+    }
+
+    getRequestParmasToCloseWorkOrder(woOperationStepRecord, forceClose) {
+        let serialNumbers = [];
+        if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
+            serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
+        }
+        let params = {
+            "workOrderOperationStep": woOperationStepRecord,
+            "currentWoOperationStep": woOperationStepRecord,
+            "nextWoOperationStep":    this.getNextWoOperationRecord(),
+            "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
+            "serialNumbers":          serialNumbers,
+            "customElementsData":     this.customElementsDataFromDb,
+            "routeRev":               this.domain.selectedWorkOrderData.routeRev,
+            "planNumber":             this.domain.selectedWorkOrderData.planNumber,
+            "planRevision":           this.domain.selectedWorkOrderData.planRevision,
+            "batchNumber":            null,
+            "allocationToCure":       this.failedMatAllocs,
+            "forceClose":             forceClose
+        };
+        return params;
     }
 }
 

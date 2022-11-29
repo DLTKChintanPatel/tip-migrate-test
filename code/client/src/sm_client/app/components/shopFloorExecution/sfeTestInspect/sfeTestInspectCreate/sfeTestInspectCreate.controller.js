@@ -1,4 +1,4 @@
-// LINT_TAG 4308562052E43757822C8854E258C2BD6F037CBF84FEB3160AE73FE9CB79260C
+// LINT_TAG CDE61EE8473A063B7137785C7CB888624D1EE75104758178E818F50D4BAD87BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -946,7 +946,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev":   this.dataObject.gWorkOrders.partRevision,
             // "customElementsData": this.getCustomElementDataToSave(),
-            "operator":            this.dataObject.loginId
+            "operator":            this.dataObject.loginId,
+            "fromSFE":             true
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
@@ -1284,9 +1285,16 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     saveTestInspect(params) {
         this.service.saveTestInspect(params).then(response => {
             this.domain.disableReverseFunction = true;
+            let woCloseVerificationMsg = lodash.get(response, 'data.woCloseVerificationMsg');
+            let allOpStepsCompleted = lodash.get(response, 'data.allOpStepsCompleted');
+            if (allOpStepsCompleted && this.isNullOrEmpty(woCloseVerificationMsg)) {
+                let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
+                this.takeConfirmationToCloseWO(woOperationStepRecord);
+            }
+
             let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-            if (response && response.data && !this.isNullOrEmpty(response.data.woCloseVerificationMsg)) {
-                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (!this.isNullOrEmpty(woCloseVerificationMsg)) {
+                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             woCloseVerificationMsgPromise.then(modalEndAction => {
                 this.dataObject.ncsn = null; //Clear out any saved nonconformance.
