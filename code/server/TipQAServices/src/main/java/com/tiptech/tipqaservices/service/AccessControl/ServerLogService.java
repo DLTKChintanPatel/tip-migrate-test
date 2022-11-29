@@ -380,13 +380,35 @@ public class ServerLogService {
     }
 
 
-    public ServerLogResponseDTO sendServerLogEmail(EmailWithAttachmentSendDTO request) throws Exception {
-        ServerLogResponseDTO response = new ServerLogResponseDTO();
+    public BaseDTO sendServerLogEmail(EmailWithAttachmentSendDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        TEmailOptions emailOptions = interfaceReportsDAO.getEmailOptions(userInfo.getBusinessUnit());
 
-//        List<AttachmentResponseDTO> attachmentList = attachmentsService.getAttachmentList(request.getAttachmentInfo());
+        String emailToAddress = request.getEmailInfo().getEmailTo();
+        String emailFromAddress =!isNullorEmpty(request.getEmailInfo().getEmailFrom())
+                ? request.getEmailInfo().getEmailFrom() :
+                (!isNullorEmpty(emailOptions.smtpUserName)
+                        ? emailOptions.smtpUserName
+                        : InterfaceReportsMailDAO.getDefaultFrom());
 
 
 
+        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
+                emailOptions, dateUtils.getCurrentUTCDate(), new byte[10], true,
+                "title", emailToAddress, emailFromAddress, userInfo.getLoginId(), request.getEmailInfo().getEmailSubject(),
+                request.getEmailInfo().getEmailBody(), request.getEmailInfo().getEmailCc());
+
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService,
+                notificationTemplateService, emailMsgWebDAO);
+        ExecutorService executor = executorService.getInstance();
+        Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+        boolean success = emailSendingFuture.get().booleanValue();
+
+        if (success) {
+            response.setMessage("Success");
+        } else {
+            response.setMessage("Email Sending Failed");
+        }
 
         return response;
     }

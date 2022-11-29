@@ -1,9 +1,10 @@
-// LINT_TAG AFA434B445F88248BE602B73BEA2A3BDF789179EDCEE2446038DE5B8A6120E4
+// LINT_TAG 758F9162CA16E929CA39D448AB906D59884339E3F5E2745DDEE6E45C7CF7B5CB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.EmailWithAttachmentSendDTO;
 import com.tiptech.tipqaservices.service.AccessControl.ServerLogService;
 import org.apache.logging.log4j.LogManager;
@@ -57,9 +58,9 @@ public class ServerLogMaintenanceController {
         return response;
     }
 
-    @RequestMapping(value = "/ac/sendServerLogEmail", method = RequestMethod.PUT)
-    ServerLogResponseDTO sendServerLogEmail(@RequestBody EmailWithAttachmentSendDTO request) {
-        ServerLogResponseDTO response = null;
+    @RequestMapping(value = "/sendServerLogEmail", method = RequestMethod.PUT)
+    BaseDTO sendServerLogEmail(@RequestBody EmailWithAttachmentSendDTO request) {
+        BaseDTO response = null;
         try {
             if (request != null) {
                 response = serverLogService.sendServerLogEmail(request);

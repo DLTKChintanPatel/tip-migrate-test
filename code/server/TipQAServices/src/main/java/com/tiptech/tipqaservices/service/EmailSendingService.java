@@ -1,4 +1,4 @@
-// LINT_TAG 90AE0362709DCD0A122F517A6127EE125A83C61ED40C6C50A7F4A71034205F63
+// LINT_TAG 3C0322F8792A098AC74CC7F92A440464B15D367588EA7BC5B981A8A28926B08C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -122,12 +122,23 @@ public class EmailSendingService implements Callable<Boolean> {
         }
         
         if(this.emailInfoDto.isSendEmailWithoutEmailLog()) {
-            this.sendEmail(
-                    this.emailSession, this.emailInfoDto.getFromEmail(), this.emailInfoDto.getUserName(), this.emailInfoDto.getToEmail(),
-                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getSubject(), this.emailInfoDto.getBody(), this.emailInfoDto.getToday(), 
-                    this.emailInfoDto.isHtmlCotent()
+            return sendServerLogEmail(
+                    this.emailSession, this.emailInfoDto.getBytearray(),
+                    this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail(),
+                    this.emailInfoDto.getUserName()
             );
-            return true;
+        }
+
+        if (this.emailInfoDto.isSendServerLogEmail()) {
+            return this.sendServerLogEmail(
+                    this.emailSession, this.emailInfoDto.getBytearray(),
+                    this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail(),
+                    this.emailInfoDto.getUserName()
+            );
         }
         
         return sendEmailAndInsertLogEmail(
@@ -267,9 +278,26 @@ public class EmailSendingService implements Callable<Boolean> {
         }
     }
 
-    public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title, String emailRecipients, String ccRecipients,
-                                          Date currentDate, TEmailOptions emailOptions, String bodyText,
-                                          String subject, String fromEmail) throws Exception {
+    public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title,
+                                          String emailRecipients, String ccRecipients, Date currentDate,
+                                          TEmailOptions emailOptions, String bodyText, String subject,
+                                          String fromEmail) throws Exception {
+        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients, currentDate,
+                emailOptions, bodyText, subject, fromEmail, fromEmail);
+    }
+
+    public boolean sendServerLogEmail(javax.mail.Session emailSession, byte[] bytearray, String title,
+                                          String emailRecipients, String ccRecipients, Date currentDate,
+                                          TEmailOptions emailOptions, String bodyText, String subject,
+                                          String fromEmail, String userName) throws Exception {
+        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients, currentDate,
+                emailOptions, bodyText, subject, fromEmail, userName);
+    }
+
+    public boolean sendEmailWithAttachment(javax.mail.Session emailSession, byte[] bytearray, String title,
+                                           String emailRecipients, String ccRecipients, Date currentDate,
+                                           TEmailOptions emailOptions, String bodyText, String subject,
+                                           String fromEmail, String userName) throws Exception {
 
         boolean emailSentSuccessfully = false;
         try {
@@ -277,8 +305,8 @@ public class EmailSendingService implements Callable<Boolean> {
             fromEmail = !isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName;
             MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(
                     emailSession,
-                    fromEmail, 
                     fromEmail,
+                    userName,
                     currentDate, subject
             );
             
