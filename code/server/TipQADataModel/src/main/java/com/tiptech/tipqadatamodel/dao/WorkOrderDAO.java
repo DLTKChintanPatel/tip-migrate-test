@@ -1,4 +1,4 @@
-// LINT_TAG 89EF39EAF33B7065EEE27CBD6B64D54A60702ECB9B87E80F62A2B3EFE7CD1AA
+// LINT_TAG 688D347104DF0E0901CD9C3BEC2B6F6E88E5779E68C550D73ACB06A10E414DC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1371,6 +1371,8 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:businessUnitList) \n");
             sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
                     "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:businessUnitList) \n");
+            sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                    "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
         if(!isNull(qOptions)) {
             for ( String crit : qOptions.getJoins() ) {
                 if(!crit.contains("G_WORK_ORDER_OPERATION_STEPS")) {

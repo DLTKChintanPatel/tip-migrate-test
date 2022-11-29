@@ -4277,7 +4277,7 @@ public class ReceivingDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" UPDATE  ").append(tableName);
         sql.append(" SET RECEIVER_NUM = :receiverNum ");
-        sql.append(" WHERE RECEIVER_NUM IN (SELECT RECEIVER_NUM FROM RI_RECORD WHERE BUSINESS_UNIT = :businessUnit AND PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber AND RECEIVER_NUM LIKE :receiptNum )");
+        sql.append(" WHERE RECEIVER_NUM IN (SELECT RECEIVER_NUM FROM RI_RECORD WHERE BUSINESS_UNIT = :businessUnit AND PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber AND INSP_STATUS = 'W' AND RECEIVER_NUM LIKE :receiptNum )");
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
         try{
             session = sessionFactory.openSession();
