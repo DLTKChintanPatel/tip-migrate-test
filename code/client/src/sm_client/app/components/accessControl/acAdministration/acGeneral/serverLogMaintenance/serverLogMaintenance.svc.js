@@ -1,4 +1,4 @@
-// LINT_TAG 5974852FF6D357A88BAEF65EFDF53A4E52C0C56379BD6A6474E184692339C0F4
+// LINT_TAG 77204DE0D26F6C31192752BD6307EEE847DF837ADEA31F2FD4E473C5AD258EFC
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -197,6 +197,10 @@ class ServerLogMaintenanceService {
 
     getServerLogsForEmail(params) {
         return this.dataService.getServerLogsForEmail(params).then(result => result.data);
+    }
+
+    sendServerLogEmail(params) {
+        return this.dataService.sendServerLogEmail(params).then(result => result.data);
     }
 
     static factory(dataService) {

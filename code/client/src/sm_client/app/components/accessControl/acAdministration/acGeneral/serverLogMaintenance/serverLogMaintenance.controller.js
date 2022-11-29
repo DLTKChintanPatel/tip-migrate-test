@@ -1,4 +1,4 @@
-// LINT_TAG BC56491C7F2FCEEC7E20FD3FE487451F8A0F7FD3D58E9743A35BED17A7542B6D
+// LINT_TAG ADDC2C97D6FFAD2BBAA1A75C53CF56D05CD27C19DCF3C7A47BE7F8CBAAE4262
 'use strict';
 import $log from 'hlog';
 
@@ -57,6 +57,13 @@ class ServerLogMaintenanceController extends ComponentController {
 
     prepareDataSource() {
         this.attachementList = new Set();
+        this.currentSelectedTemplate = {
+            "emailTo":      "",
+            "emailCc":      "",
+            "emailFrom":    "",
+            "emailSubject": "",
+            "emailBody":    ""
+        };
         this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
         this.dataSource = this.dataSource.map(item => {
             item.logLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
@@ -246,6 +253,8 @@ class ServerLogMaintenanceController extends ComponentController {
             };
         });
 
+        this.currentSelectedTemplate.emailSubject = this.buildEmailSubject(moduleLogLevelList);
+
         let params = {
             "moduleLogLevelList": moduleLogLevelList,
             "businessUnit":       this.userData.businessUnit
@@ -269,6 +278,21 @@ class ServerLogMaintenanceController extends ComponentController {
         });
     }
 
+    buildEmailSubject(moduleLogLevelList) {
+        let subject = "TipWeb Server Logs: ";
+        let modules = "";
+
+        moduleLogLevelList.forEach(element => {
+            if (modules.length > 0) {
+                modules = modules + ", ";
+            }
+            modules = modules + element.module;
+        });
+
+        subject = subject + modules;
+        return subject;
+    }
+
     getEmailEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -289,7 +313,7 @@ class ServerLogMaintenanceController extends ComponentController {
         };
         editorConfig.width = '100%';
         editorConfig.bindingOptions = {
-            "value":    'vm.currentSelectedTemplate.content',
+            "value":    'vm.currentSelectedTemplate.emailbody',
             "readOnly": 'false',
             "disabled": 'false'
         };
@@ -312,6 +336,25 @@ class ServerLogMaintenanceController extends ComponentController {
 
     cancelEmailSending() {
 
+    }
+
+    sendEmail() {
+        this.currentSelectedTemplate.businessUnit = this.userData.businessUnit;
+        let attachmentInfoParams = {
+            "moduleType":    "AC",
+            "businessUnit":  this.emailAttachmentSettings.businessUnit,
+            "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
+        };
+
+        let params = {
+            "emailInfo":      this.currentSelectedTemplate,
+            "attachmentInfo": attachmentInfoParams
+        };
+        this.serverLogMaintenanceService.sendServerLogEmail(params).then(data => {
+            if (data.message != "Success") {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 
