@@ -1,4 +1,4 @@
-// LINT_TAG 8F84C96056A18414620C4C747D09392AF63EC9AEC0D8955117ED608F21C89F3C
+// LINT_TAG C095F2B2325A0EFCB9612DE07E05A91848D84D4DE3A7E6FF03569A27F7969472
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -45,6 +45,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.defaultAllSelectedEdit = false;
         this.isFailedLowerLevelValidation = false;
         this.domain.isRowUpdated = false;
+        this.domain.isNewRow = false;
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
         this.traceableConfigurationService = traceableconfigurationservice;
@@ -1037,6 +1038,8 @@ class TcDetailController extends TraceableConfigurationController {
                             this.uidLowerEnabled = false;
                         }
                         this.currentLowerRecord = row;
+                        this.currentRecordIndex = this.tcLowerLevelList.indexOf(e.selectedRowsData[0]);
+                        this.currentLowerRecordOrig = angular.copy(this.currentLowerRecord);
                     } else {
                         this.loadLowerLevelCommentAttachments(null);
                     }
@@ -1139,7 +1142,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (self.haveChangesBeenMade == false && !e.component.hasEditData()) {
+            if (self.domain.isRowUpdated == false && !e.component.hasEditData()) {
                 if (e.rowType != "header") {
                     self.newRec = self.lowerGridResults.indexOf(e.data);
                     if (e.column && e.column.type != "selection" && self.newRec >= 0) {
@@ -2953,7 +2956,7 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
             return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true || this.lowerLevelReceiverNumEditingStart
-            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged || this.domain.isRowUpdated === true);
+            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged || this.domain.isRowUpdated === true || this.domain.isNewRow);
         } else {
             return false;
         }
@@ -2962,29 +2965,50 @@ class TcDetailController extends TraceableConfigurationController {
     cancelGridChanges () {
         cancelAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
-            if (dataGrid.hasEditData()) {
-                dataGrid.cancelEditData();
-                this.currentLowerRecord.totalQuantity = this.oldDataForCancel.totalQuantity;
-                dataGrid.refresh();
-            }
-            if (this.lowerLevelPartNumberEditingStart == true || this.lowerLevelWorkOrderEditingStart || this.lowerLevelReceiverNumEditingStart) {
-                this.lowerLevelPartNumberEditingStart = false;
-                this.lowerLevelReceiverNumEditingStart = false;
-                this.lowerLevelWorkOrderEditingStart = false;
-                this.rowConfirmationChanged = false;
-                this.currentLowerRecord = angular.copy(this.originalCurrentLowerRecord);
-                let index = dataGrid.getSelectedRowKeys()[0];
-                if (index != -1) {
-                    this.tcLowerLevelList[index] = this.currentLowerRecord;
+            if (this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true || this.lowerLevelReceiverNumEditingStart
+                || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged || this.domain.isRowUpdated === true || this.domain.isNewRow) {
+                if (this.domain.isNewRow) {
+                    this.tcLowerLevelList.splice(this.currentRecordIndex, 1);
+                    if (this.tcLowerLevelList.length > 0) {
+                        let selectedRow = {};
+                        if (this.currentRecordIndex == 0) {
+                            selectedRow = this.tcLowerLevelList[this.currentRecordIndex];
+                        } else {
+                            selectedRow = this.tcLowerLevelList[this.currentRecordIndex - 1];
+                        }
+                        dataGrid.selectRows( [ selectedRow.id ], false );
+                    }
+                } else {
+                    this.currentLowerRecord = angular.copy(this.currentLowerRecordOrig);
+                    this.tcLowerLevelList[this.currentRecordIndex] = angular.copy(this.currentLowerRecordOrig);
                 }
-                this.originalCurrentLowerRecord = {};
+
+                // if (dataGrid.hasEditData()) {
+                //     dataGrid.cancelEditData();
+                //     this.currentLowerRecord.totalQuantity = this.oldDataForCancel.totalQuantity;
+                //     dataGrid.refresh();
+                // }
+
+                if (this.lowerLevelPartNumberEditingStart == true || this.lowerLevelWorkOrderEditingStart || this.lowerLevelReceiverNumEditingStart) {
+                    this.lowerLevelPartNumberEditingStart = false;
+                    this.lowerLevelReceiverNumEditingStart = false;
+                    this.lowerLevelWorkOrderEditingStart = false;
+                    this.rowConfirmationChanged = false;
+                    this.currentLowerRecord = angular.copy(this.originalCurrentLowerRecord);
+                    let index = dataGrid.getSelectedRowKeys()[0];
+                    if (index != -1) {
+                        this.tcLowerLevelList[index] = this.currentLowerRecord;
+                    }
+                    this.originalCurrentLowerRecord = {};
+                }
+                this.defaultAllSelectedEdit = false;
+                this.domain.isRowUpdated = false;
+                this.domain.isNewRow = false;
+                this.latestSnUpperLevel = null;
+                this.haveChangesBeenMade = true;
+                this.confirmRowButtonClicked = false;
+                this.isFailedLowerLevelValidation = false;
             }
-            this.defaultAllSelectedEdit = false;
-            this.domain.isRowUpdated = false;
-            this.latestSnUpperLevel = null;
-            this.haveChangesBeenMade = true;
-            this.confirmRowButtonClicked = false;
-            this.isFailedLowerLevelValidation = false;
         });
     }
 
@@ -3572,12 +3596,14 @@ class TcDetailController extends TraceableConfigurationController {
                 // 40219 - remove sub step order validation and allow null.
                 // if (this.validateStepOrderSub()) {
                 return this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation).then(() => {
+                    this.currentLowerRecordOrig = angular.copy(this.currentLowerRecord);
                     this.lowerEditingStart = false;
                     this.lowerLevelPartNumberEditingStart = false;
                     this.lowerLevelReceiverNumEditingStart = false;
                     this.lowerLevelWorkOrderEditingStart = false;
                     this.defaultAllSelectedEdit = false;
                     this.domain.isRowUpdated = false;
+                    this.domain.isNewRow = false;
                     this.haveChangesBeenMade = true;
                     this.rowConfirmationChanged = false;
                     if (!this.massDataEntry) {
@@ -4703,6 +4729,7 @@ class TcDetailController extends TraceableConfigurationController {
                 dataGrid.selectRowsByIndexes([ this.tcLowerLevelList.length - 1 ]);
             }, 100);
             this.domain.isRowUpdated = true;
+            this.domain.isNewRow = true;
             // this.hasAddData = true;
             this.lockIfUnlocked();
         });
