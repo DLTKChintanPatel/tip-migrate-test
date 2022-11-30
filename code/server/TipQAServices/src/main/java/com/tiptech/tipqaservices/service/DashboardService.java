@@ -1,4 +1,4 @@
-// LINT_TAG 72E99DB05825410061E9F0B6DFA1E57D347A7F0E0D4DF58A2E9932D50EE01BF7
+// LINT_TAG 7875A34164FEB8B36E68C1F39C997F1FC3E6742EE2E343128BFD6740CA96F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2021,8 +2021,8 @@ public class DashboardService {
     }
 
     public void increaseCallBoardCount(String workOrder, String approvalGroup, String businessUnit,
-                                       long stepOrder, long stepOrderSub) {
-        List<GWorkOrderCallBoard> callBoardRecordsToUpdate = getCallBoardRecordsToDeactivate(workOrder, businessUnit);
+                                       long stepOrder, long stepOrderSub, Session session) {
+        List<GWorkOrderCallBoard> callBoardRecordsToUpdate = getCallBoardRecordsToDeactivate(workOrder, businessUnit, session);
         GWorkOrderCallBoard newRecord = new GWorkOrderCallBoard(workOrder, approvalGroup, utilDao.getCurrentUTCDate(),
                 businessUnit, stepOrder, stepOrderSub);
         callBoardRecordsToUpdate.add(newRecord);
@@ -2030,15 +2030,19 @@ public class DashboardService {
     }
 
     public void decreaseCallBoardCount(String workOrder, String businessUnit) {
-        List<GWorkOrderCallBoard> callBoardRecordsToUpdate = getCallBoardRecordsToDeactivate(workOrder, businessUnit);
+        decreaseCallBoardCount(workOrder, businessUnit, null);
+    }
+
+    public void decreaseCallBoardCount(String workOrder, String businessUnit, Session session) {
+        List<GWorkOrderCallBoard> callBoardRecordsToUpdate = getCallBoardRecordsToDeactivate(workOrder, businessUnit, session);
         if (!callBoardRecordsToUpdate.isEmpty()) {
             gDashboardApprovalGroupUsersDAO.saveOrUpdateObjects(callBoardRecordsToUpdate);
         }
     }
 
-    public List<GWorkOrderCallBoard> getCallBoardRecordsToDeactivate(String workOrder, String businessUnit) {
+    public List<GWorkOrderCallBoard> getCallBoardRecordsToDeactivate(String workOrder, String businessUnit, Session session) {
         List<GWorkOrderCallBoard> previousCallBoardRecords = gDashboardApprovalGroupUsersDAO.
-                getActiveCallBoardRecordsByWorkOrder(workOrder, businessUnit);
+                getActiveCallBoardRecordsByWorkOrder(workOrder, businessUnit, session);
         if (!ListUtils.isListNullOrEmpty(previousCallBoardRecords)) {
             previousCallBoardRecords.forEach(record -> record.setrStatus("I"));
         }

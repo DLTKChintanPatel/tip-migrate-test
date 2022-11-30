@@ -1,4 +1,4 @@
-// LINT_TAG 2C98BC4260E1969710388D99D565AB700642D584EF8AF09EA3BC9FDF5F7D45E7
+// LINT_TAG B06FA30EE5494E79658620D56438B68FA749E63B849979DCF886F92D8A00F5BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -380,6 +380,9 @@ public class WorkOrderService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private DashboardService dashboardService;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -1068,6 +1071,9 @@ public class WorkOrderService {
                         }
                     }
                 }
+                if ("CMP".equals(workOrderNew.getWorkOrderStatus())) {
+                    dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
+                }
             }
 
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
@@ -1280,6 +1286,7 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+        dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5E165E59B4E36A3D389F73A9FDBCBCEFE70E8B06326AD719D5C4CDCF30675EF8
+// LINT_TAG 93C68AB9C9E036536BB369168ED43F585EC493CEA35882D070770FFE695C2EA7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1210,12 +1211,14 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByWorkOrder(String workOrder, String businessUnit) {
+    @Transactional
+    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByWorkOrder(String workOrder, String businessUnit, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
+        session = session == null ? sessionFactory.getCurrentSession() : session;
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
-        List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions);
+        List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions, session);
         return gWorkOrderCallBoardList;
     }
 
@@ -1233,6 +1236,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         }
         sql.append(" IN ( :approvalGroups ) \n");
         sql.append("AND BUSINESS_UNIT = (:businessUnit)\n");
+        sql.append("AND R_STATUS = 'A'\n");
         sql.append("GROUP BY BUSINESS_UNIT, APPROVAL_GROUP \n");
 
         LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
