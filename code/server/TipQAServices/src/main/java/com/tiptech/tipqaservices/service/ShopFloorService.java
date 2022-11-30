@@ -1,4 +1,4 @@
-// LINT_TAG 9A398971D9D47A8ACB1C28114C8FA4712C04DFA7C61A3796C7E6399C4EFB5D59
+// LINT_TAG 6B7C23965FCA2ADA106FE2734EF10E1D66ABD353D65881122423C05152844C00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5153,7 +5153,7 @@ public class ShopFloorService {
     }
 
     //Need to verify that all steps of alternate group is complete (not just one)
-    private boolean allSubStepsInAlternateGroupComplete(WorkOrderOperationsResponseDTO woOpStep, List<WorkOrderOperationsResponseDTO> woOpStepRelList) {
+    public boolean allSubStepsInAlternateGroupComplete(WorkOrderOperationsResponseDTO woOpStep, List<WorkOrderOperationsResponseDTO> woOpStepRelList) {
         Long alternateGroup = woOpStep.getAlternateGrp();
         if(alternateGroup == null) {
             return false;
