@@ -1,4 +1,4 @@
-// LINT_TAG D7EA429C59AE26D6559F8CA4F72F3ADE6D3720C9480FBEF62193FD8046C3348D
+// LINT_TAG ED744111840800BD2514D6E7DEAB0CD5B4ACD1027F4F3AAF752B50049779C867
 'use strict';
 
 class Enums {
@@ -847,8 +847,8 @@ class Enums {
         this.TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer";
         this.TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName";
         this.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer";
-        this.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
-        this.TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
+        this.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER = "tmPersonnelMasterBuGridContainer";
+        this.TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME = "tmPersonnelMasterBuGridGenericName";
         this.TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER = 'tmPersonnelMasterListPivotContainer';
         this.TM_PERSONNEL_MASTER_LIST_PIVOT_GENERIC_NAME = 'tmPersonnelMasterListPivotGenericName';
 

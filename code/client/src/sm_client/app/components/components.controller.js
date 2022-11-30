@@ -1,4 +1,4 @@
-// LINT_TAG 1A4026BB5DDF6F6C1094DD82F0BAEE4A18ADFD987039DB58A57D946D62A14938
+// LINT_TAG 5A49A78DDAC54A474630421EFE05DF91EEA8D81E9AED94A85EF27F142337019F
 /**
  * Base controller class
  */
@@ -2611,10 +2611,10 @@ class ComponentController {
         }
     }
 
-    // If value is of floating type then rounds it to certain number of decimal places
+    // If value is of floating type then rounds it to certain number of decimal places then removing trailing zeros
     getToFixedOrIntegerValue(value, place) {
         if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
-            return value.toFixed(place);
+            return parseFloat(value.toFixed(place));
         } else {
             return value;
         }

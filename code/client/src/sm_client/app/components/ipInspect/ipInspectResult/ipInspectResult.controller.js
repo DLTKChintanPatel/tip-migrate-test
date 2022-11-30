@@ -1,4 +1,4 @@
-// LINT_TAG B986AE8D8D25BB7E4A8FE7DA0E83CDF519624FF718385ACDCF3E5D46E155FB50
+// LINT_TAG 1A3E6E1EBF5541D1503816CA23906238B8C3274BEDD6FBA9ED95BE26C54C1BEA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1695,7 +1695,8 @@ class IpInspectResultController extends IpInspectController {
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
             "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailedWithoutAmPm(new Date(this.inspectionData.ipRec.dateInsp)) : null,
             "country":             this.inspectionData.ipRec.country,
-            "additionalChanges":   this.inspectionData.ipRec.additionalChanges
+            "additionalChanges":   this.inspectionData.ipRec.additionalChanges,
+            "fromSFE":             this.domain.locus == "SFE"
         };
         if ( this.saveFai ) {
             params.faiComplete = this.faiComplete ? "T" : "F";
@@ -1724,12 +1725,16 @@ class IpInspectResultController extends IpInspectController {
                 };
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
+                if (data && data.allOpStepsCompleted && this.isNullOrEmpty(data.woCloseVerificationMsg)) {
+                    this.$scope.$emit("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
+                }
+
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (data && !this.isNullOrEmpty(data.woCloseVerificationMsg)) {
                     woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
-                    this.getUserPreference().then(() => { 
+                    this.getUserPreference().then(() => {
                         if (this.domain.locus == "SFE") {
                             if (this.ClockOffCompletingSFEOP) {
                                 this.domain.externalDomain.offClockOffWarn = true;
@@ -1745,7 +1750,7 @@ class IpInspectResultController extends IpInspectController {
                             } else {
                                 this.$scope.$emit('REFRESH_CURRENT_DATA');
                             }
-                        } 
+                        }
                     });
                 });
                 //need to add in flag for operation not being complete

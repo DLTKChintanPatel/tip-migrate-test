@@ -1,4 +1,4 @@
-// LINT_TAG A54839A80F1FDB78E0E192AD9BDE028519A914AB8D442CB9AE332721143CC732
+// LINT_TAG 77E652DA20BF36389F10C5E1862965CC382688F3F4FC60DD230DB6F1B8374132
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -250,6 +250,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.domain.showGroupManagementFooter = false;
             self.domain.currentGroupManagementModalState = "fullScreen";
             self.toggleBetweenFullScreenAndModal();
+            this.readOnlyShopDataOperationNotes = true;
             angular.element('#sfeGroupManagement').modal('show');
             self.timeout(function() {
                 angular.element('#gmListing').trigger('click');
@@ -257,6 +258,12 @@ class ShopFloorExecutionController extends ComponentController {
             });
             self.populateGroupListing(self.domain.selectedWoRows, false, true);
         });
+
+        $scope.$on('TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
+            let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
+            this.takeConfirmationToCloseWO(woOperationStepRecord);
+        });
+
         this.allowQEFind = true;
 
         this.getSessionVars();
@@ -8354,7 +8361,6 @@ class ShopFloorExecutionController extends ComponentController {
     okShopDataCollection() {
         //checking whether any custom data calculation segment has unsaved changes
         this.expirationWarningFromMaterialAllocationLoad = false;
-        this.readOnlyShopDataOperationNotes = false;
         if (this.unsavedChangesInDataCollectionTab() || this.isOperationNotesEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
@@ -10727,7 +10733,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#sfeModal').modal('hide');
     }
 
-    orderCloseValidation() {
+    orderCloseValidation(woOperationStepRecord, ignoreTakingConfirmationToCloseWO) {
         let params = {
             "orderNum":     this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.domain.selectedWorkOrderData.businessUnit
@@ -10738,41 +10744,29 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
-                    this.orderCloseValidationResultsList = data.data.results;
-                    this.woCanClose = data.data.canClose;
-                    if (this.woCanClose == "N" &&  this.orderCloseValidationResultsList.length > 0) {
+                    let orderCloseValidationResultsList = data.data.results;
+                    let woCanClose = data.data.canClose;
+                    if (woCanClose == "N" &&  orderCloseValidationResultsList.length > 0) {
                         let message;
                         let finalMessage = "";
-                        for (let i = 0; i < this.orderCloseValidationResultsList.length; i++) {
-                            message = this.orderCloseValidationResultsList[i];
+                        for (let i = 0; i < orderCloseValidationResultsList.length; i++) {
+                            message = orderCloseValidationResultsList[i];
                             finalMessage = finalMessage + "\n" + message;
                         }
                         this.warningMessage = finalMessage;
                         angular.element('#sfeWarningMess').modal('show');
                     } else {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                let serialNumbers = [];
-                                if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
-                                    serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
+                        if (ignoreTakingConfirmationToCloseWO) {
+                            let params1 = this.getRequestParmasToCloseWorkOrder(woOperationStepRecord, false);
+                            this.workOrderCompleteFunction(params1);
+                        } else {
+                            this.domain.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    let params1 = this.getRequestParmasToCloseWorkOrder(this.domain.currentOperationInfo.woOperationStepRecord, true);
+                                    this.workOrderCompleteFunction(params1);
                                 }
-                                let params1 = {
-                                    "workOrderOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
-                                    "currentWoOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
-                                    "nextWoOperationStep":    this.getNextWoOperationRecord(),
-                                    "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
-                                    "serialNumbers":          serialNumbers,
-                                    "customElementsData":     this.customElementsDataFromDb,
-                                    "routeRev":               this.domain.selectedWorkOrderData.routeRev,
-                                    "planNumber":             this.domain.selectedWorkOrderData.planNumber,
-                                    "planRevision":           this.domain.selectedWorkOrderData.planRevision,
-                                    "batchNumber":            null,
-                                    "allocationToCure":       this.failedMatAllocs,
-                                    "forceClose":             true
-                                };
-                                this.workOrderCompleteFunction(params1);
-                            }
-                        });
+                            });
+                        }
                     }
                 }
             });
@@ -16184,7 +16178,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupManagementClicked() {
         angular.element('#groupManagementModal').modal('show');
-        this.readOnlyShopDataOperationNotes = true;
         this.domain.currentGroupManagementModalState = "fullScreen";
         this.toggleBetweenFullScreenAndModal();
     }
@@ -16193,6 +16186,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#groupManagementModal').modal('hide');
         if (this.domain.selectedGroupOperationListRows && this.domain.selectedGroupOperationListRows.length > 0) {
             this.domain.showGroupManagementFooter = false;
+            this.readOnlyShopDataOperationNotes = true;
             angular.element('#sfeGroupManagement').modal('show');
             this.timeout(function() {
                 angular.element('#gmListing').trigger('click');
@@ -16207,6 +16201,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.data.message) {
                     this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.readOnlyShopDataOperationNotes = true;
                     angular.element('#sfeGroupManagement').modal('show');
                     this.timeout(function() {
                         angular.element('#gmListing').trigger('click');
@@ -17276,6 +17271,7 @@ class ShopFloorExecutionController extends ComponentController {
                         let preventionMsg = this.getVariMessage("GROUP_HAS_BEEN_CREATE_FOR_SELECTED_WORKORDER_STEPS");
                         preventionMsg = preventionMsg.replace('%1%', this.createdGroupNumber);
                         this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            this.readOnlyShopDataOperationNotes = true;
                             angular.element('#sfeGroupManagement').modal('show');
                             this.setUpAfterGroupCreated(data.data.sfeWorkOrderGroupList, groupCreateOption);
                         });
@@ -17595,6 +17591,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.selectedGroupManagementWoTabListingRow = null;
         this.domain.groupManagementWoTabListingSelectedIdx = -1;
         this.domain.serializedGroup = false;
+        this.readOnlyShopDataOperationNotes = false;
     }
 
     disableCreateGroupByUsingSelectedRecords() {
@@ -21863,7 +21860,9 @@ class ShopFloorExecutionController extends ComponentController {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (lodash.size(customDataCapture) > 0 && lodash.size(this.domain.batchList) === 0 && orderQty === 1) {
-            this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+            if (!this.priorStepIncomplete()) {
+                this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+            }
         }
     }
 
@@ -21875,7 +21874,7 @@ class ShopFloorExecutionController extends ComponentController {
     isOperationNotesReadOnly() {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
-            || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
+            || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes;
         this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
         return isOperationNotesReadOnly;
     }
@@ -21926,6 +21925,37 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         return gridConfig;
+    }
+
+    takeConfirmationToCloseWO(woOperationStepRecord) {
+        let message = this.getVariMessage("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE");
+        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.orderCloseValidation(woOperationStepRecord, true);
+            }
+        });
+    }
+
+    getRequestParmasToCloseWorkOrder(woOperationStepRecord, forceClose) {
+        let serialNumbers = [];
+        if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
+            serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
+        }
+        let params = {
+            "workOrderOperationStep": woOperationStepRecord,
+            "currentWoOperationStep": woOperationStepRecord,
+            "nextWoOperationStep":    this.getNextWoOperationRecord(),
+            "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
+            "serialNumbers":          serialNumbers,
+            "customElementsData":     this.customElementsDataFromDb,
+            "routeRev":               this.domain.selectedWorkOrderData.routeRev,
+            "planNumber":             this.domain.selectedWorkOrderData.planNumber,
+            "planRevision":           this.domain.selectedWorkOrderData.planRevision,
+            "batchNumber":            null,
+            "allocationToCure":       this.failedMatAllocs,
+            "forceClose":             forceClose
+        };
+        return params;
     }
 }
 
