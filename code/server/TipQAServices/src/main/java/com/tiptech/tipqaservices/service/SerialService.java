@@ -1,4 +1,4 @@
-// LINT_TAG 20155477EAEA127B4F203FB80A8E70D9E3F80D68B6DFB91C7DB101E2ED3179CE
+// LINT_TAG 9BD4F7CA68BC3608B5F978DC7062D316282AA87244C7294DE8148BAEFA30EEC5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -33,6 +33,7 @@ import com.tiptech.tipqaservices.dto.GSerialAssignListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiTransactInfoForActionRDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignResponse;
 import org.apache.logging.log4j.LogManager;
@@ -162,8 +163,8 @@ public class SerialService {
         }
 
         boolean allPartFilter =  "S".equals( master.getSerialNumberUniqueness());
-
-        // get disposition codes 
+        List<RiTransactInfoForActionRDTO> infoListOfR = new ArrayList<>();
+        // get disposition codes
         List<String> mrpList = new ArrayList<>();
         mrpList.add( "S" );
         mrpList.add( "D" );
@@ -220,12 +221,28 @@ public class SerialService {
             RiTransact rt = riTransactDAO.getLastRiTransact( session, buList, partNumber, serialNum, allPartFilter );
             if ( rt != null ) {
                 String rtAction = rt.getAction();
-                if ( "S".equals( rtAction ) || "D".equals( rtAction ) || "R".equals( rtAction ) ) {
+                if ( "S".equals( rtAction ) || "D".equals( rtAction ) ){
                     response.add( serialNum );
                     continue;
+                } else if("R".equals( rtAction ) ) {
+                    RiTransactInfoForActionRDTO info = new RiTransactInfoForActionRDTO();
+                    info.setSerialNum(serialNum);
+                    info.setSiteCode(rt.getSiteCode());
+                    info.setSupplierSn(rt.getSupplierSn());
+                    infoListOfR.add(info);
                 }
             }
 
+        }
+
+        for ( RiTransactInfoForActionRDTO item : infoListOfR ) {
+            String serialNum = item.getSerialNum();
+            String siteCode = item.getSiteCode();
+            String supplierSn = item.getSupplierSn();
+            List<RiTransact> numberOfCompletedRiRecord = riTransactDAO.countCompletedRiRecordForSerialNumber( session, buList, partNumber, serialNum, siteCode, supplierSn, allPartFilter );
+            if ( numberOfCompletedRiRecord.size() <= 0 ) {
+                response.add(serialNum);
+            }
         }
 
         return response;

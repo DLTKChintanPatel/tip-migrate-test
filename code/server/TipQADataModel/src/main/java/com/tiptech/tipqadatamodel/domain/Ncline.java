@@ -1,4 +1,4 @@
-// LINT_TAG 3FAA8425BC858F6AE5F46D642EF1BDAE27409DCBFB13DFBC1EA94FE7F0B38D90
+// LINT_TAG 9B7816A6D38DFFD21BBEB4E7780D7592BC0480B5C5BD2F0B726FC70D734A657
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,6 +61,7 @@ public class Ncline  extends DomainBase {
      private List<NcSerialCreateDTO> ncSerialCreateFromNcline;
      private String splitToNcnumber;
      private String splitFromNcnumber;
+     private String responsibleUser;
      
      //Non DB fields
      private boolean deleteTaskPlans;
@@ -474,6 +475,14 @@ public class Ncline  extends DomainBase {
 
     public void setIsLetterUpdating(String isLetterUpdating) {
         this.isLetterUpdating = isLetterUpdating;
+    }
+
+    public String getResponsibleUser() {
+        return responsibleUser;
+    }
+
+    public void setResponsibleUser(String responsibleUser) {
+        this.responsibleUser = responsibleUser;
     }
 }
 

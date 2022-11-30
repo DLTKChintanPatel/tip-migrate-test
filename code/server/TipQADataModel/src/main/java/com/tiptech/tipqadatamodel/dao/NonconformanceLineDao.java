@@ -1,7 +1,8 @@
-// LINT_TAG EEAE562EA795D9E4A431FB5D2C99BBAA7E3188CE62CD3E2F06CAE799B5B258BA
+// LINT_TAG B44764C3B30CDC4CA809C89B25A09F530A324DD7F2A2BDE66DEA96E809B88F39
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
 import com.tiptech.tipqadatamodel.domain.NclineD;
@@ -607,5 +608,14 @@ public class NonconformanceLineDao extends BaseDAO {
         cr.add(Restrictions.eq("childDocNcsn", ncsn));
         List <NclineD> list = cr.list();
         return list;
+    }
+
+    public List<Ncline> getOrderedNCLineDiscrepancy(long ncsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ncLetterOrd"));
+        return queryList(Ncline.class, conditions, orderConditions);
     }
 }

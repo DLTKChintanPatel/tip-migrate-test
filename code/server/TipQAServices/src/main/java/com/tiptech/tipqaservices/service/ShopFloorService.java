@@ -1,4 +1,4 @@
-// LINT_TAG 4D1E598E94CFAC532B6E291FE1818CFCA0E5D51F3E0358DAE119E25DF73F6E91
+// LINT_TAG 6B7C23965FCA2ADA106FE2734EF10E1D66ABD353D65881122423C05152844C00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1642,8 +1642,8 @@ public class ShopFloorService {
         }
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = session != null ?
-                shopFloorDAO.getSnIdentHist(session, req )
-                : shopFloorDAO.getSnIdentHist(req ) ;
+                shopFloorDAO.getSnIdentHist(session, req, buList )
+                : shopFloorDAO.getSnIdentHist(req, buList ) ;
         List<SnSpecInstructions> instructions = new ArrayList<>();
         if ( transHist.size() > 0 && !req.isIgnoreTransHistRelation()) {
             // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
@@ -4578,13 +4578,13 @@ public class ShopFloorService {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
         specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
-        List<SnTransHist> transHist = session != null ?
-                shopFloorDAO.getSnIdentHist(session, specInstReqest )
-                : shopFloorDAO.getSnIdentHist(specInstReqest);
-        List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = session != null
                 ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
                 : businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
+        List<SnTransHist> transHist = session != null ?
+                shopFloorDAO.getSnIdentHist(session, specInstReqest, buList )
+                : shopFloorDAO.getSnIdentHist(specInstReqest, buList );
+        List<SnSpecInstructions> instructions = new ArrayList<>();
         GWorkOrders gWorkOrders = session != null ?
                 workOrderDAO.getGWorkOrder(session, request.getWorkOrderOperationStep().getWorkOrder(), buList)
                 : workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
@@ -5142,7 +5142,7 @@ public class ShopFloorService {
     }
 
     //Need to verify that all steps of alternate group is complete (not just one)
-    private boolean allSubStepsInAlternateGroupComplete(WorkOrderOperationsResponseDTO woOpStep, List<WorkOrderOperationsResponseDTO> woOpStepRelList) {
+    public boolean allSubStepsInAlternateGroupComplete(WorkOrderOperationsResponseDTO woOpStep, List<WorkOrderOperationsResponseDTO> woOpStepRelList) {
         Long alternateGroup = woOpStep.getAlternateGrp();
         if(alternateGroup == null) {
             return false;

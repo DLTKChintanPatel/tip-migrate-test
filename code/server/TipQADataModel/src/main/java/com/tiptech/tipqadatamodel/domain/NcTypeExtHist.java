@@ -1,4 +1,4 @@
-// LINT_TAG EE839BB95B78F0F5A9ACF7458A2E5B366F4762469B4B02CB4C5BC09179503030
+// LINT_TAG D042BA4CF9A83C07C85FACF0DDB3EFA64BA2FF6260282746C9E47BDD8DE995BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ public class NcTypeExtHist {
     private String discrepancyDesc;
     private String dispositionDesc;
     private String editOwnerWoReverse;
+    private String validateResponsibleUser;
 
     // one-to-one
     @JsonIgnore
@@ -72,6 +73,7 @@ public class NcTypeExtHist {
         this.lockSubstepOrder = "F";
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
+        this.validateResponsibleUser = "O";
     }
 
     public long getNcTypeHistPk() {
@@ -376,5 +378,13 @@ public class NcTypeExtHist {
 
     public void setEditOwnerWoReverse(String editOwnerWoReverse) {
         this.editOwnerWoReverse = editOwnerWoReverse;
+    }
+
+    public String getValidateResponsibleUser() {
+        return validateResponsibleUser;
+    }
+
+    public void setValidateResponsibleUser(String validateResponsibleUser) {
+        this.validateResponsibleUser = validateResponsibleUser;
     }
 }

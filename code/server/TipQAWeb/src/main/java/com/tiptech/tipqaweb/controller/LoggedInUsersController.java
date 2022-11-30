@@ -1,4 +1,4 @@
-// LINT_TAG 47A2ACC5A99E643BADC8B4BA7FC940024FF29C7EB4969D883BDB07C9A0EC49AA
+// LINT_TAG DED755D1366FCC67305B8611F659F919AACBB2434EC56693BD41F23AF6CA3C4E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
@@ -69,6 +69,20 @@ public class LoggedInUsersController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new LoggedInUsersHistResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getModuleLicenseUsageData", method = RequestMethod.PUT)
+    public LoggedInUsersResponseDTO getModuleLicenseUsage() {
+        LoggedInUsersResponseDTO response;
+        try {
+            response = loggedInUsersService.getModuleLicenseUsageData();
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new LoggedInUsersResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

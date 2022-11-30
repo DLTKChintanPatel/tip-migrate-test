@@ -189,6 +189,11 @@
               <comment>Split from Nc Number: The nc number from which this nc is created by splitting</comment>
           </column>
       </property>
+      <property name="responsibleUser" type="string">
+          <column length="8" name="RESPONSIBLE_USER">
+              <comment>Responsible User: Represents the value of the UI field Responsible User.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

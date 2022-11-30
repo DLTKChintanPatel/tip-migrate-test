@@ -1,4 +1,4 @@
-// LINT_TAG DFA2B232023F8B0D5D692508F89A83B81C113ABCDEDDB32214512B74A270BCC9
+// LINT_TAG 3341B3498A68AF7F73C8BDF382D3EE48A906B986782A8B107F85126BBD58C512
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -405,6 +405,7 @@ public class NcTypeHistDTO {
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
     private BigDecimal autoCloseBelowExtendedCost;
+    private String validateResponsibleUser;
     
     public NcTypeHistDTO() {}
 
@@ -3510,5 +3511,13 @@ public class NcTypeHistDTO {
 
     public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
         this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
+    }
+
+    public String getValidateResponsibleUser() {
+        return validateResponsibleUser;
+    }
+
+    public void setValidateResponsibleUser(String validateResponsibleUser) {
+        this.validateResponsibleUser = validateResponsibleUser;
     }
 }

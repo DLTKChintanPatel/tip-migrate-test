@@ -1,4 +1,4 @@
-// LINT_TAG FCBECE98CFD7719BC400B013CE98614A61AC7B8F13AD73DBF7BFFC08CB38DBAB
+// LINT_TAG EF7065F3CA4B26A33DA279D1FEB4894E4DB0ED9654EB25FA359256C7CF7C722C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -192,7 +192,15 @@ public class SnProcDAO extends BaseDAO {
             cr.add( Restrictions.eq( "partNumber", aRequest.getPartNumber() ) );
         }
         cr.add( Restrictions.eq( "businessUnit", aRequest.getBusinessUnit() ) );
-        return (SnTransCurr) cr.uniqueResult();
+        cr.addOrder(Order.desc("snsn"));
+
+        List<SnTransCurr> snTransCurrList = cr.list();
+
+        if (!snTransCurrList.isEmpty()) {
+            return snTransCurrList.get(0);
+        } else {
+            return null;
+        }
     }
     
     private void setSnTransCurrDefault( SnTransCurr snTransCurr ) throws Exception {
@@ -847,9 +855,15 @@ public class SnProcDAO extends BaseDAO {
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.eq( "serialnum", serialNumber ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.addOrder(Order.desc("snsn"));
 
-        SnTransCurr snTransCurr = (SnTransCurr) cr.uniqueResult();
-        return snTransCurr;
+        List<SnTransCurr> snTransCurrList = cr.list();
+
+        if (!snTransCurrList.isEmpty()) {
+            return snTransCurrList.get(0);
+        } else {
+            return null;
+        }
     }
 
     public SnTransHist getSnTransHist ( String partNumber, String serialNumber, String businessUnit, String workOrder, Long stepOrder, Long stepOrderSub ) {
