@@ -16,6 +16,7 @@
                 </a>
             </li>
         </ul>
+        
         <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
             <div ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.domain.supervisedLoginIdList.length > 0">
                 <sfedashboard></sfedashboard>
@@ -27,6 +28,27 @@
                 <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLoginFindFormModal();">{{vm.vari[0].CHANGE_LOGIN_ID}}</button>
                 <button type="button" class="btn btn-primary ng-binding" ng-click="vm.refreshQueries();">{{vm.vari[0].REFRESH_QUERIES}}</button>
             </div>
+            
+            <div class="white-bk">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER_INSPECTION_CALLBOARD}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.workOrderCallBoardGridContainer"
+                            gridconfig="vm.workOrderCallBoardGridConfig"
+                            results="vm.workOrderCallBoardGridData"
+                            stategenericname="vm.workOrderCallBoardGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.workOrderCallBoardGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups="vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+
             <div class="white-bk"
                 ng-show="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' && !vm.userData.isSupplier && vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                 <div class="row">
@@ -42,6 +64,7 @@
                     </div>
                 </div>
             </div>
+            
             <div class="white-bk">
                 <div class="row">
                     <div class="col-sm-12">
