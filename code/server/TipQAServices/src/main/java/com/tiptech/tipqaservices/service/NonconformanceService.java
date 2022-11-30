@@ -1480,6 +1480,7 @@ public class NonconformanceService {
         String outboundNcType = gBusinessUnit.getNcTransType();
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         if (outboundActivated && (outboundNcType.equals(outboundType) || "B".equals(outboundNcType))) { //lgh 12/15/2015: "B" indicates both at create and close.
+
             nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit,outboundType);
         }
     }
@@ -1547,6 +1548,10 @@ public class NonconformanceService {
 
         if(aRequest.getReleaseNum() != null){
             nonconformance.setReleaseNum(aRequest.getReleaseNum());
+        }
+
+        if(aRequest.getSiteCode() != null && StringUtils.isNotEmpty(aRequest.getSiteCode())){
+            nonconformance.setSiteCode(aRequest.getSiteCode());
         }
         //lgh: make sure nullable fields have default values, since we aren't passing these up from the client yet. Maybe do this before BeanUtils.copyPoperties?
         nonconformance.setNcRev("A");
