@@ -1,4 +1,4 @@
-// LINT_TAG 513C14E2793FF0BB0A078678AD3CFCBDF8AEE13C247D3F8A23FFFA3AC5284298
+// LINT_TAG 9A398971D9D47A8ACB1C28114C8FA4712C04DFA7C61A3796C7E6399C4EFB5D59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -202,7 +202,6 @@ import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.file.Files;
-import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -2339,12 +2338,13 @@ public class ShopFloorService {
         }
 
         if (isOpStepCompleting) {
-            shouldSendEmail = !isNullorEmpty(operation.getInspectApprovalGrp());
+            shouldSendEmail = !isNullorEmpty(operation.getInspectApprovalGrp()) &&
+                    ("I".equals(opStep.getLaunchExternalType()) || "T".equals(opStep.getLaunchExternalType()));
             templateDescription = !isNullorEmpty(operation.getActionItemEmailTemplt()) ?
                     operation.getActionItemEmailTemplt() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getInspectApprovalGrp();
             if (shouldSendEmail) {
-                dashboardService.updateCallBoardCount(opStep.getWorkOrder(), operation.getInspectApprovalGrp(),
+                dashboardService.increaseCallBoardCount(opStep.getWorkOrder(), operation.getInspectApprovalGrp(),
                         opStep.getBusinessUnit(), opStep.getStepOrder(), opStep.getStepOrderSub());
             }
         } else {
@@ -2673,7 +2673,7 @@ public class ShopFloorService {
                     GWorkOrderOperationSteps nextOpStep = getNextOperationStep(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
                             assignStep.getRouteRev(), assignStep.getOperationCode(), assignStep.getStepOrder(),
                             assignStep.getStepOrderSub(), true, session);
-
+                    dashboardService.decreaseCallBoardCount(assignStep.getWorkOrder(), assignStep.getBusinessUnit());
                     if (!isNull(nextOpStep)) {
                         writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                 }
@@ -4250,6 +4250,7 @@ public class ShopFloorService {
                         writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                     } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus()) && hasNextWoOpStep) {
                         PropertyHelper.copyProperties(request.getNextWoOperationStep(), opStep);
+                        dashboardService.decreaseCallBoardCount(opStep.getWorkOrder(), opStep.getBusinessUnit());
                         writeEmailRecordsForSfeOpSteps(opStep, true, null, session);
             }
                 }
@@ -4351,6 +4352,8 @@ public class ShopFloorService {
                             parentOperationObject.getBusinessUnit(), parentOperationObject.getRouteRev(),
                             parentOperationObject.getOperationCode(), parentOperationObject.getStepOrder(),
                             parentOperationObject.getStepOrderSub(), true, session);
+                    dashboardService.decreaseCallBoardCount(parentOperationObject.getWorkOrder(),
+                            parentOperationObject.getBusinessUnit());
                     if (!isNull(nextOpStep)) {
                         writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                     }
@@ -4426,6 +4429,7 @@ public class ShopFloorService {
             }
             GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
             record.setWorkOrderStatus( "CMP" );
+            dashboardService.decreaseCallBoardCount(record.getWorkOrder(), record.getBusinessUnit());
             woStatusDAO.updateWorkOrderStatusRecord( record );
             response.setIsWorkOrderComplete(allOperationsComplete);
         }
@@ -8500,6 +8504,8 @@ public class ShopFloorService {
             GWorkOrderOperationSteps nextOpStep = getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
                     gWorkOrderOperationSteps.getRouteRev(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                     gWorkOrderOperationSteps.getStepOrderSub(), true);
+            dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
+                    gWorkOrderOperationSteps.getBusinessUnit());
             if (!isNull(nextOpStep)) {
                 writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
             }

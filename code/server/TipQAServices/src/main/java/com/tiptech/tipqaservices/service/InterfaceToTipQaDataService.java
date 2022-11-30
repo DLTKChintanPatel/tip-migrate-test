@@ -1,4 +1,4 @@
-// LINT_TAG A13CB683536E95A595ACA81ED59B5FFBA0569E37F12CD712E8AC69D950D71818
+// LINT_TAG 1001B7B154F2996FE270E8949B85859D009410FD2441113562C6A8235D2FBD72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -803,6 +803,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private SerialDAO serialDAO;
+
+    @Autowired
+    private DashboardService dashboardService;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -4642,6 +4645,8 @@ public class InterfaceToTipQaDataService {
                         GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
                                 woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
+
+                        dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit());
 
                         if (!isNull(nextOpStep)) {
                             shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);

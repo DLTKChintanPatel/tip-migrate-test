@@ -1,4 +1,4 @@
-// LINT_TAG 67444C70BA5289B0CE73FEC0A38F37CF58E6BC2360D773E977CA486141B80485
+// LINT_TAG FA04D347233D5C79678CC805865D5B5A64A23A0F08CCBB7DFBE149318813B77D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -495,6 +495,9 @@ public class InspectionService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DashboardService dashboardService;
 
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -7411,6 +7414,8 @@ public class InspectionService {
                                 gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
                                 gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                                 gWorkOrderOperationSteps.getStepOrderSub(), true);
+                        dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
+                                gWorkOrderOperationSteps.getBusinessUnit());
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
                     if (!isNull(opStepForEmailSending)) {
