@@ -1,4 +1,4 @@
-// LINT_TAG DE94A3D50B14819D7874D0E9AEEC801E36F34A13C4B9101B6525623EF88328C8
+// LINT_TAG 842C1CA431750F2E76123A00124522937794434EAB842305CCBC2A85554D708A
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -155,13 +155,6 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.vari[0], this.isTmSkillRelationByPersonnelViewOnly() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { "mode": 'single' };
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.paging = {
-            "enabled": false
-        };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
@@ -491,8 +484,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     openSkillLevelFindFormModal(index) {
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
-            let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
-            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            this.gridDataKey = undefined;
+            if (this.selectedRelationIndex >= 0 && this.selectedRelationIndex < this.tmSkillRelationListGridData.length) {
+                this.gridDataKey = this.tmSkillRelationListGridData[this.selectedRelationIndex];
+            }
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
                 this.timeout(() => {
                     angular.element("#skillLevelQuery").modal("show");

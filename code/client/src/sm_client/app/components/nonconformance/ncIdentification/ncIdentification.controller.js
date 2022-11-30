@@ -1,4 +1,4 @@
-// LINT_TAG 661EBB54FC21F57757C1C7FED2AE79F389204AE107488269EFDFCD7B61763F39
+// LINT_TAG AA71661A91162BDFECCA40F6889CA3FE59F2A3A505E3995EA5F8BDD601B9DC00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2059,6 +2059,9 @@ class NcIdentificationController extends NonconformanceController {
     processNextFromSerialModel() {
         if (this.traceBySerialGridData.length != 0) {
             this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+                this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+            }
         } else {
             this.isTraceBySerial = false;
         }
@@ -5375,6 +5378,10 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    cancelChangeState() {
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+    }
+
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -5495,7 +5502,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.productSubgroup = rec.productSubgroup;
             this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
-            this.ncRecord.ncDrawNum = rec.drawingNumber;
+            this.ncRecord.ncDrawNum = this.ncRecord.modLinkFrom === "IP" && this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
