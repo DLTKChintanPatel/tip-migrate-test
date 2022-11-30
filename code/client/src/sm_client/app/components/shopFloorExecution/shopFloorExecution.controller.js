@@ -1,4 +1,4 @@
-// LINT_TAG 77E652DA20BF36389F10C5E1862965CC382688F3F4FC60DD230DB6F1B8374132
+// LINT_TAG 84ECF285F6A58FCC13000AE5574B89BE2563FAC51EF660C6D4BA5788B8169813
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6130,17 +6130,23 @@ class ShopFloorExecutionController extends ComponentController {
 
     getNextWoOperationRecord(groupManagementInfo) {
         let gridData;
-        let operationCode;
+        let operationCode, stepOrder, stepOrderSub;
         if (!this.objectIsEmpty(groupManagementInfo)) {
             gridData = groupManagementInfo.allOpStepsForWo;
             operationCode = groupManagementInfo.operationCode;
+            stepOrder = groupManagementInfo.stepOrder;
+            stepOrderSub = groupManagementInfo.stepOrderSub;
         } else {
             gridData = this.domain.originalOperationGridData;
             operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+            stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         }
         if (gridData) {
             for (let i = 0; i < gridData.length; i++) {
-                if (operationCode == gridData[i].operationCode) {
+                if (operationCode == gridData[i].operationCode
+                    && stepOrder == gridData[i].stepOrder
+                    && stepOrderSub == gridData[i].stepOrderSub) {
                     if ((i + 1) < gridData.length) {
                         return gridData[i + 1];
                     }
