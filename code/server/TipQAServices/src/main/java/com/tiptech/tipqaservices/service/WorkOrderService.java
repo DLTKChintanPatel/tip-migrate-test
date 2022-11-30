@@ -1,4 +1,4 @@
-// LINT_TAG 958F91D281C4D9ECFC0C1FE74C99F40519C9A7AA5ED930204693E779EAD12840
+// LINT_TAG 2C98BC4260E1969710388D99D565AB700642D584EF8AF09EA3BC9FDF5F7D45E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -64,6 +65,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -78,6 +80,7 @@ import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.OperationNotesSubDTO;
 import com.tiptech.tipqadatamodel.dto.PieceLevelSerialDTO;
 import com.tiptech.tipqadatamodel.dto.PieceLevelSerialDataSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -85,6 +88,8 @@ import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -372,6 +377,9 @@ public class WorkOrderService {
 
     @Autowired
     private ProjectAccess projectAccess;
+
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -2704,6 +2712,9 @@ public class WorkOrderService {
                 detailReport.setSfeClockData( sfeClockList );
             }
 
+            // Prepare Operation Notes and its attachments
+            prepareOperationNotes(detailReport, businessUnit);
+
             resultList.add(detailReport);
         }
         return resultList;
@@ -3377,6 +3388,33 @@ public class WorkOrderService {
                 specInstruction.setText(modifiedText);
             }
 
+        }
+    }
+
+    public void prepareOperationNotes(WorkOrderTravelerDetailReportDTO detailReport, String businessUnit) throws SQLException {
+        SFEOperationNotesRequestDTO sfeOperationNotesRequestDTO = new SFEOperationNotesRequestDTO();
+        sfeOperationNotesRequestDTO.setStepSn(detailReport.getStepSn());
+        sfeOperationNotesRequestDTO.setBusinessUnit(businessUnit);
+
+        SFEOperationNotesResponseDTO sfeOperationNotesResponseDTO = shopFloorService.getOperationNotes(sfeOperationNotesRequestDTO);
+
+        AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO();
+        attachmentRequestDTO.setModuleType("G");
+        attachmentRequestDTO.setrStatus("A");
+        attachmentRequestDTO.setAttachmentGrp(sfeOperationNotesResponseDTO.getAttachmentGrp());
+        attachmentRequestDTO.setBusinessUnit(businessUnit);
+
+        List<AttachmentResponseDTO> attachmentResponseDTOList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
+        List<String> attachmentFileNameList = attachmentResponseDTOList.stream().map(AttachmentResponseDTO :: getFilename).collect(Collectors.toList());
+
+        if (!(attachmentFileNameList.isEmpty() && sfeOperationNotesResponseDTO.getText().isEmpty())) {
+            OperationNotesSubDTO operationNotesSubDTO = new OperationNotesSubDTO();
+            operationNotesSubDTO.setOperationNotes(sfeOperationNotesResponseDTO.getText());
+            operationNotesSubDTO.setAttachmentFileNameList(attachmentFileNameList);
+
+            List<OperationNotesSubDTO> operationNotesSubDTOList = new ArrayList<>();
+            operationNotesSubDTOList.add(operationNotesSubDTO);
+            detailReport.setOperationNotesList(operationNotesSubDTOList);
         }
     }
 }

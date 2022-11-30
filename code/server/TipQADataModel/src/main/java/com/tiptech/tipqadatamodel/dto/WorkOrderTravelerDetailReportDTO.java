@@ -1,4 +1,4 @@
-// LINT_TAG 4678E11EE92CA958554B84689C0B3097E3728339E080F9FA4C759E4558EF6A2D
+// LINT_TAG D8817A192ACE9546E6E433E7397CAA50F4C6ACE6F0805517EEC6BAF027C275D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class WorkOrderTravelerDetailReportDTO {
     private Long stepOrderSub;
     private Long changeEventNum;
     private Long gworkOrderOperStepsPk;
+    private Long stepSn;
     private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
     private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
     private Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial;
@@ -34,6 +35,7 @@ public class WorkOrderTravelerDetailReportDTO {
     private List<SnSpecInstructionsDTO> specInstructionList;
     private List<ShopDataBatchForReportDTO> shopDataBatchList;
     private List<SfeClockSubDTO> sfeClockData;
+    private List<OperationNotesSubDTO> operationNotesList;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = ((BigDecimal) element[0]).longValue();
@@ -46,6 +48,7 @@ public class WorkOrderTravelerDetailReportDTO {
         this.changeEventNum = ((BigDecimal) element[7]).longValue();
         this.gworkOrderOperStepsPk = element[8] != null ? ((BigDecimal) element[8]).longValue() : 0L;
         this.orderQty = element[9] != null ? new BigDecimal( ( (Number) element[9] ).toString() ) : BigDecimal.ZERO;
+        this.stepSn = element[10] != null ? ((BigDecimal) element[10]).longValue() : 0L;
     }
 
     public Long getChangeEventNum() {
@@ -191,4 +194,12 @@ public class WorkOrderTravelerDetailReportDTO {
     public void setSfeClockData(List<SfeClockSubDTO> sfeClockData) {
         this.sfeClockData = sfeClockData;
     }
+
+    public List<OperationNotesSubDTO> getOperationNotesList() { return operationNotesList; }
+
+    public void setOperationNotesList(List<OperationNotesSubDTO> operationNotesList) { this.operationNotesList = operationNotesList; }
+
+    public Long getStepSn() { return stepSn; }
+
+    public void setStepSn(Long stepSn) { this.stepSn = stepSn; }
 }
