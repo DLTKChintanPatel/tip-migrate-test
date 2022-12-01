@@ -4087,7 +4087,7 @@ public class InterfaceToTipQaDataService {
 
                 boolean[] traceCheckResults = new boolean[2];
                 traceCheckResults = canUpdateTraceability(agentInfo, pickList, totalQtyIssued,
-                        filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs, traceCheckResults);
+                        filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs, traceCheckResults, isDeltekInterface);
 
                 boolean canUpdateTraceExceptLot = traceCheckResults[0];
 
@@ -4256,7 +4256,7 @@ public class InterfaceToTipQaDataService {
                                           BigDecimal totalQtyIssued, Object[] lowerConfigObject,
                                           List<Object[]> upperConfig, BigDecimal qtyConfigurations,
                                           BigDecimal qtyPerLine, Long logId, List<AgentLogDTO> logs,
-                                          boolean[] traceCheckResults) {
+                                          boolean[] traceCheckResults, boolean isDeltekInterface) {
         boolean result = false;
         boolean isSerialized =
          gWorkOrdersPickList.getSerialNumber() != null && !gWorkOrdersPickList.getSerialNumber().isEmpty();
@@ -4274,13 +4274,24 @@ public class InterfaceToTipQaDataService {
         }
         if (isSerialized) {
             BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(lowerConfigObject[1]);
-            result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
-                    && equalBigDecimal(llQuantity, qtyPerLine)
-                    && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
+            //TWJ-8750 - Ignoring referenceDesignator for deltek interface
+            if (!isDeltekInterface) {
+                result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                        && equalBigDecimal(llQuantity, qtyPerLine)
+                        && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
+            } else {
+                result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                        && equalBigDecimal(llQuantity, qtyPerLine);
+            }
             traceCheckResults[0] = result;
             traceCheckResults[1] = result;
         } else {
+            //TWJ-8750 - Ignoring referenceDesignator for deltek interface
+            if (!isDeltekInterface) {
                 traceCheckResults[0] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot) && !hasReferenceDesignator; //can update all traceability except lot
+            } else {
+                traceCheckResults[0] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot); //can update all traceability except lot
+            }
                 traceCheckResults[1] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot); //can update lot
         }
 
