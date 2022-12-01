@@ -1,4 +1,4 @@
-// LINT_TAG D4F9CE7477C83D33D25389D24962A8698D8555249300136552880FC3CFFA1E23
+// LINT_TAG 5DCF8500C08E045C0F8CD8BE46572603A75F90F8CE66C8E52B086EA4FA3BF05F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -546,6 +546,19 @@ public class GSerialAssignDAO extends BaseDAO {
         ca.add(Restrictions.eq("partNumber", partNumber));
         GSerialAssign records = (GSerialAssign) ca.uniqueResult();
         return records;
+    }
+
+    public List<GSerialAssign> getGSerialAssignRecordsByPnAndSnList(List<String> serialNumberList, String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecordsByPnAndSnList(session, serialNumberList, partNumber, businessUnit);
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecordsByPnAndSnList(Session session, List<String> serialNumberList, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialNumberList));
+        return queryList(GSerialAssign.class, conditions, session);
     }
     
     public GSerialAssign getGSerialAssignRecordByPk(long GSerialAssignPk){

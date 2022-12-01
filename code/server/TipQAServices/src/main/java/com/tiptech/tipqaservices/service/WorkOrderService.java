@@ -1,4 +1,4 @@
-// LINT_TAG 2C98BC4260E1969710388D99D565AB700642D584EF8AF09EA3BC9FDF5F7D45E7
+// LINT_TAG FAB267DA07E719490EBB614BBDD3B0B281DA3F36DE1FF703EF551D71715B1E85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1831,7 +1831,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -1855,7 +1855,9 @@ public class WorkOrderService {
 
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
-        GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
+        if(gWorkOrders == null) {
+            gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
+        }
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
 
@@ -3294,7 +3296,6 @@ public class WorkOrderService {
                 }
                 dataSegments.add(spec);
             }
-
             instruction.setOperationCode(step.getOperationCode());
             instruction.setSpecInstSn(zNextIdStepSN.getNextId());
             if (hasTimeLapseEventDataSegment) {

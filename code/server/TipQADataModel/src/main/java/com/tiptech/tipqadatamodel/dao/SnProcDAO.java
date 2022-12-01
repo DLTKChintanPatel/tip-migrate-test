@@ -1,4 +1,4 @@
-// LINT_TAG EF7065F3CA4B26A33DA279D1FEB4894E4DB0ED9654EB25FA359256C7CF7C722C
+// LINT_TAG 6B2C7BAE25B1D13F967A77697BD8CB24318D34AFA91FB76FBA7F9BF5700CD21B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -864,6 +864,22 @@ public class SnProcDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+    
+    public List<SnTransCurr> getSnTranCurrRecordRecordListByPartNumberAndSerialList( String partNumber, List<String> serialNumberList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSnTranCurrRecordRecordListByPartNumberAndSerialList(partNumber, serialNumberList, businessUnit, session);
+    }
+
+    public List<SnTransCurr> getSnTranCurrRecordRecordListByPartNumberAndSerialList ( String partNumber, List<String> serialNumberList, String businessUnit, Session session ) {
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialNumberList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        
+        List<SnTransCurr> snTransCurrList = queryList(SnTransCurr.class, conditions, session);
+        return snTransCurrList;
     }
 
     public SnTransHist getSnTransHist ( String partNumber, String serialNumber, String businessUnit, String workOrder, Long stepOrder, Long stepOrderSub ) {
