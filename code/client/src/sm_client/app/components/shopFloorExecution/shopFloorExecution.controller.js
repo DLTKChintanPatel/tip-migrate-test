@@ -1,4 +1,4 @@
-// LINT_TAG CFCE272F090251BBAB9D5C373A99205073BA4D0307EF75655EA17DC5FE6B1EED
+// LINT_TAG A2A1C8BE3D07033F7DCEB29894B392BF4C394325201F435BEEF0521810B3B7D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2851,6 +2851,12 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'workShift',
                 "caption":   lang.WORK_SHIFT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang.REVISED_BY
             }
         ];
         return columns;

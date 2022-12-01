@@ -1,4 +1,4 @@
-// LINT_TAG 8DD28FF8266D5CDDB50D6DA4CF0B831A7834A19B3BA413DAA2063ADFE137E10B
+// LINT_TAG 24CA0BD967B8760A3CBBA30D76CABA6D80A01FE026ED3FEB9958196E4B751D60
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -344,7 +344,6 @@ class SFEClockController extends ComponentController {
         newRecord.modified = true;
         newRecord.loginid = this.loginid;
         newRecord.onFlag = true;
-        newRecord.revisedBy = newRecord.loginid;
         if (this.isForExternalDataSend) {
             newRecord.timeChargeType = this.timeChargeType;
             if (this.timeChargeType == "L") {
@@ -488,8 +487,9 @@ class SFEClockController extends ComponentController {
     async sfeMultiClockSaveInternalClockOffRecords(clockedOffRecords) {
         let success = true;
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "sfeClockList": clockedOffRecords
+            "businessUnit":       this.userData.businessUnit,
+            "sfeClockList":       clockedOffRecords,
+            "loginAuthenticated": this.loginAuthenticated
         };
         const result = await this.dataService.saveMultiClockOffRecords(params);
         let data = result.data;
@@ -521,8 +521,9 @@ class SFEClockController extends ComponentController {
 
     sfeMultiCLockSaveForInternalSingleClockIn(sfeClock) {
         let params = {
-            "sfeClock":       sfeClock,
-            "gWorkOrderStep": this.getGWorkOrderStepForRequest()
+            "sfeClock":           sfeClock,
+            "gWorkOrderStep":     this.getGWorkOrderStepForRequest(),
+            "loginAuthenticated": this.loginAuthenticated
         };
 
         return this.dataService.saveClockOnClockOffData(params).then(data => {
