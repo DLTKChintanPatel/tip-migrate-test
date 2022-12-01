@@ -1,4 +1,4 @@
-// LINT_TAG 52210DC2193ABD6FF8D664E91D075C78B694FA22F51C49039E0ABB70FC7308ED
+// LINT_TAG 77E652DA20BF36389F10C5E1862965CC382688F3F4FC60DD230DB6F1B8374132
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -250,6 +250,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.domain.showGroupManagementFooter = false;
             self.domain.currentGroupManagementModalState = "fullScreen";
             self.toggleBetweenFullScreenAndModal();
+            this.readOnlyShopDataOperationNotes = true;
             angular.element('#sfeGroupManagement').modal('show');
             self.timeout(function() {
                 angular.element('#gmListing').trigger('click');
@@ -8360,7 +8361,6 @@ class ShopFloorExecutionController extends ComponentController {
     okShopDataCollection() {
         //checking whether any custom data calculation segment has unsaved changes
         this.expirationWarningFromMaterialAllocationLoad = false;
-        this.readOnlyShopDataOperationNotes = false;
         if (this.unsavedChangesInDataCollectionTab() || this.isOperationNotesEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
@@ -16172,7 +16172,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupManagementClicked() {
         angular.element('#groupManagementModal').modal('show');
-        this.readOnlyShopDataOperationNotes = true;
         this.domain.currentGroupManagementModalState = "fullScreen";
         this.toggleBetweenFullScreenAndModal();
     }
@@ -16181,6 +16180,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#groupManagementModal').modal('hide');
         if (this.domain.selectedGroupOperationListRows && this.domain.selectedGroupOperationListRows.length > 0) {
             this.domain.showGroupManagementFooter = false;
+            this.readOnlyShopDataOperationNotes = true;
             angular.element('#sfeGroupManagement').modal('show');
             this.timeout(function() {
                 angular.element('#gmListing').trigger('click');
@@ -16195,6 +16195,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.data.message) {
                     this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.readOnlyShopDataOperationNotes = true;
                     angular.element('#sfeGroupManagement').modal('show');
                     this.timeout(function() {
                         angular.element('#gmListing').trigger('click');
@@ -17264,6 +17265,7 @@ class ShopFloorExecutionController extends ComponentController {
                         let preventionMsg = this.getVariMessage("GROUP_HAS_BEEN_CREATE_FOR_SELECTED_WORKORDER_STEPS");
                         preventionMsg = preventionMsg.replace('%1%', this.createdGroupNumber);
                         this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            this.readOnlyShopDataOperationNotes = true;
                             angular.element('#sfeGroupManagement').modal('show');
                             this.setUpAfterGroupCreated(data.data.sfeWorkOrderGroupList, groupCreateOption);
                         });
@@ -17583,6 +17585,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.selectedGroupManagementWoTabListingRow = null;
         this.domain.groupManagementWoTabListingSelectedIdx = -1;
         this.domain.serializedGroup = false;
+        this.readOnlyShopDataOperationNotes = false;
     }
 
     disableCreateGroupByUsingSelectedRecords() {
@@ -21852,7 +21855,9 @@ class ShopFloorExecutionController extends ComponentController {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (lodash.size(customDataCapture) > 0 && lodash.size(this.domain.batchList) === 0 && orderQty === 1) {
-            this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+            if (!this.priorStepIncomplete()) {
+                this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
+            }
         }
     }
 
@@ -21864,7 +21869,7 @@ class ShopFloorExecutionController extends ComponentController {
     isOperationNotesReadOnly() {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
-            || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
+            || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes;
         this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
         return isOperationNotesReadOnly;
     }
