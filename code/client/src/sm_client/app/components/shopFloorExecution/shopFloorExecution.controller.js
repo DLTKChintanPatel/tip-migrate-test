@@ -1,4 +1,4 @@
-// LINT_TAG CFCE272F090251BBAB9D5C373A99205073BA4D0307EF75655EA17DC5FE6B1EED
+// LINT_TAG EB3584DD0B125CC8E2E37F806DDC4922AAAE2C624978724B595979EC95C0E4F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4736,7 +4736,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.domain.completionMemoTextCache = [];
         this.domain.completionMemoTextFetchPromises = {};
-        this.domain.completionsStepSnFetchPromises = {};
         this.domain.clockOnValidationPerformedForThisOpStep = false;
 
         if (!this.validateOpenNcBeforeCompletingOperation(this.objectIsEmpty(groupManagementInfo)
@@ -5764,7 +5763,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.isStepAlreadyReversedFromComplete = false;
         this.domain.serialNumbersInfoFetchedForCompletion = false;
         this.domain.completionMemoTextFetchPromises = {};
-        this.domain.completionsStepSnFetchPromises = {};
         this.domain.clockOnValidationPerformedForThisOpStep = false;
         this.domain.clockOnValidationResponseForOpCompletion = null;
     }
@@ -7893,6 +7891,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMinStepSn(groupManagementInfo) {
         let operationStepObj = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagementInfo;
+        if (lodash.isEmpty(operationStepObj)) {
+            Promise.resolve(null);
+        }
         let stepSn = operationStepObj.stepSn;
         let businessUnit = operationStepObj.businessUnit;
 

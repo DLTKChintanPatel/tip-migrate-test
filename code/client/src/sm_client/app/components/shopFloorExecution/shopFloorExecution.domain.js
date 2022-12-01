@@ -1,4 +1,4 @@
-// LINT_TAG 2AE2FA796AC558AD37E2A52FDA76B4981FA87DED5E6A548777D1ABCC3DB0C00D
+// LINT_TAG 7237F777FDC209B62172361FE6D2CC048809660279F733558D17E709CF1C308F
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -111,6 +111,7 @@ class ShopFloorExecutionDomain {
         this.isFromSfeInstruction = false;
         this.minStepSnMap = {};
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
+        this.completionsStepSnFetchPromises = {};
     }
 
     clear () {

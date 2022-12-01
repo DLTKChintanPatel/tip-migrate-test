@@ -1,4 +1,4 @@
-// LINT_TAG A627222B995B4A0EB405A3E5B0E16817A5092FCBD0001D0FB4412AAD960D81E3
+// LINT_TAG 8A6B4C3FBF740F2CCA893CCA74BE6DB0B13027930558752913BC65976088207B
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1290,23 +1290,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
             }
 
-            if (this.domain.currentOperationInfo.woOperationStepRecord &&
-                this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-                let params = {
-                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
-                    "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
-                };
-                return this.instructionService.getMinStepSn(params).then(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element('#sfeInstWarningMess').modal('show');
-                    } else {
-                        this.elementIdSn = data.stepSn;
-                        return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
-                    }
-                });
-            }
+            this.getMinStepSn(null).then(minStepSn => {
+                if (minStepSn) {
+                    this.elementIdSn = data.stepSn;
+                    return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
+                }
+            });
         });
     }
 
