@@ -1,4 +1,4 @@
-// LINT_TAG DBF672AA5DBEF8F2C947EC9C9E3C59E43FFD54AAD1473F49152F200CFA43D489
+// LINT_TAG 386476FF74DFE1EE95F1B08220C0E18C4F75356B579B360F9F81FD965058C08F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -11,7 +11,6 @@ public class IpLotCertificationLetterReportDTO {
     private String partNumber;
     private String partDesc;
     private long ipsn;
-    private String lotNumber;
     private BigDecimal lotQty;
     private String workOrder;
     private String workCenter;
@@ -70,14 +69,6 @@ public class IpLotCertificationLetterReportDTO {
 
     public void setIpsn(long ipsn) {
         this.ipsn = ipsn;
-    }
-
-    public String getLotNumber() {
-        return lotNumber;
-    }
-
-    public void setLotNumber(String lotNumber) {
-        this.lotNumber = lotNumber;
     }
 
     public BigDecimal getLotQty() {

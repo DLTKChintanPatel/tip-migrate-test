@@ -41,7 +41,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Criteria Code"]]></textFieldExpression>
 				</textField>
-				<textField textAdjust="ScaleFont">
+				<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 					<reportElement x="100" y="0" width="150" height="18" uuid="5c7c7052-46ca-4443-b943-97327176cc0f">
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -64,7 +64,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="340" y="15" width="200" height="18" uuid="d072d20b-6bcc-4f77-87ee-36e1c857134b">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
