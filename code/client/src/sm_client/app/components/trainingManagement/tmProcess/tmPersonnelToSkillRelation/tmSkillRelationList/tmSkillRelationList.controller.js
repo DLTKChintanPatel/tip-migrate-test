@@ -1,4 +1,4 @@
-// LINT_TAG 842C1CA431750F2E76123A00124522937794434EAB842305CCBC2A85554D708A
+// LINT_TAG AD5F6C9ACD837B69A34CA9828569ABBC3D0BCA2564F9300E64023998DBEFCACC
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -441,12 +441,14 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             };
             this.timeout(() => {
                 this.tmSkillRelationListGridData.push(row);
+                this.domain.tmSkillRelationListData.push(row);
                 this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
                 this.dataChanged();
+                this.disableSaveCancel = true;
             }, 0);
         });
     }
@@ -485,8 +487,8 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     openSkillLevelFindFormModal(index) {
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
             this.gridDataKey = undefined;
-            if (this.selectedRelationIndex >= 0 && this.selectedRelationIndex < this.tmSkillRelationListGridData.length) {
-                this.gridDataKey = this.tmSkillRelationListGridData[this.selectedRelationIndex];
+            if (this.selectedRelationIndex >= 0 && this.selectedRelationIndex < this.domain.tmSkillRelationListData.length) {
+                this.gridDataKey = this.domain.tmSkillRelationListData[this.selectedRelationIndex];
             }
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
                 this.timeout(() => {
@@ -558,6 +560,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                             this.tmSkillRelationListGridData.forEach( (element) => {
                                 element.isNewOrModified = false;
                             });
+                            this.disableSaveCancel = false;
                         }
                     });
                 });
@@ -567,6 +570,8 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     cancelChange() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.selectedRelationIndex = 0;
+            this.disableSaveCancel = false;
             this.loadListData();
         });
     }
