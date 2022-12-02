@@ -1,4 +1,4 @@
-// LINT_TAG E222A31D87802CDF43C262B6E91C42E056C35C8CB5906FA0AA3D3D72FB998079
+// LINT_TAG 77A1FA278DDE3FA6D0DDBD3BB7E146A5712EA0E68CBF520EF57FA9B928E05093
 package com.tiptech.tipqadatamodel.dto;
 
 public class DashboardCallBoardCountDTO {
@@ -27,7 +27,7 @@ public class DashboardCallBoardCountDTO {
     }
 
     public void setApprovalGroup(String approvalGroup) {
-        approvalGroup = approvalGroup;
+        this.approvalGroup = approvalGroup;
     }
 
     public String getBusinessUnit() {

@@ -1,4 +1,4 @@
-// LINT_TAG 3F371273F5E5B81E940D37010F2350F4822B8CA45E5A6BC9643317ACF998068F
+// LINT_TAG 169792E620AE6C0166771D0B652B986C65C6A1FCF2FEA8D26F445CC9C17D4345
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -352,6 +352,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwocb.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
         sql.append(" 	AND gwocb.BUSINESS_UNIT IN (:buList) \n");
         sql.append(" 	AND gwocb.APPROVAL_GROUP IN (:approvalGroup) \n");
+        sql.append(" 	AND gwocb.R_STATUS = 'A' \n");
     }
 
     private void addSfeWorkOrderDashboardConditionsForInspection(StringBuilder sql) {

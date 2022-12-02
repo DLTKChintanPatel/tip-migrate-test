@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 11/DD/2022
+   date: 12/02/2022
    versions: 10.0.0.17
    issue: TWJ-8498
    desc:  Create new table G_WORK_ORDER_CALL_BOARD for dashboard callboard related data
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o2211DDx';
+  filename := 'o221202a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

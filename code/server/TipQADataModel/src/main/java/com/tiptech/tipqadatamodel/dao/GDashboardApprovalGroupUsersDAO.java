@@ -1,4 +1,4 @@
-// LINT_TAG 93C68AB9C9E036536BB369168ED43F585EC493CEA35882D070770FFE695C2EA7
+// LINT_TAG CA0C3555583CFB56DC83291C8E2E07337660DBA1E72361787433C9DB175913F7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
@@ -1074,60 +1074,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
         List<Object[]> queryResult = query.list();
         Map<String, Map<String, Integer>> result = objListToMap(queryResult);
-        return result;
-    }
-
-    public Map<String, Map<String, Integer>> getApprovalGroupSfeInspectionCounts(Session session, List<String> approvalGroupList,
-                                                                                 String businessUnit, List<String> businessUnitList) {
-        Map<String, Map<String, Integer>> result = new HashMap<>();
-        StringBuilder sql = new StringBuilder(1024);
-        // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
-        sql.append(" SELECT \n");
-        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
-        sql.append(" FROM \n");
-        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
-        sql.append(" INNER JOIN \n");
-        sql.append("    (SELECT \n");
-        sql.append("    gwoos2.WORK_ORDER, \n");
-        sql.append("    gwoos2.BUSINESS_UNIT, \n");
-        sql.append("    gwoos2.STEP_ORDER, \n");
-        sql.append("    gwoos2.STEP_ORDER_SUB, \n");
-        sql.append("    MAX(gwoos2.ROUTE_REV) ROUTE_REV \n");
-        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
-        sql.append("    GROUP BY \n");
-        sql.append("    gwoos2.WORK_ORDER, \n");
-        sql.append("    gwoos2.BUSINESS_UNIT, \n");
-        sql.append("    gwoos2.STEP_ORDER, \n");
-        sql.append("    gwoos2.STEP_ORDER_SUB \n");
-        sql.append("    ) gwoos3 ON \n");
-        sql.append("    gwoos3.WORK_ORDER = gwoos.WORK_ORDER \n");
-        sql.append("    AND gwoos3.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT \n");
-        sql.append("    AND gwoos3.STEP_ORDER = gwoos.STEP_ORDER \n");
-        sql.append("    AND gwoos3.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
-        sql.append("    AND gwoos3.ROUTE_REV = gwoos.ROUTE_REV \n");
-        sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
-        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
-        sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
-        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
-        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
-        sql.append(" 	gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
-        sql.append(" 	AND gwo.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" WHERE \n");
-        sql.append(" 	goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
-        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
-        sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
-        sql.append(" 	AND gwo.R_STATUS = 'A' \n");
-        sql.append(" GROUP BY \n");
-        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
-
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("approvalGroupList", approvalGroupList);
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
-        List<Object[]> queryResult = query.list();
-        result = objListToMap(queryResult);
         return result;
     }
 
