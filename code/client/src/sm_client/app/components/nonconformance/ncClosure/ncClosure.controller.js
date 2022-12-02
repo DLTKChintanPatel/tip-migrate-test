@@ -774,7 +774,7 @@ class ncClosureController extends NonconformanceController {
                         this.warningMessage = this.getVariMessage( data.message);
                         angular.element('#warningMessNcClose').modal('show');
                     }
-                    if(data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName == "app.shopfloorexecution.sfenonconformance.sfencclosure") {
+                    if(data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
                         
                         this.getUserPreference().then(() => {
                             if (this.ClockOffCompletingSFEOP) {
@@ -2009,8 +2009,8 @@ class ncClosureController extends NonconformanceController {
         this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
             $log.info('getClockState: ', data);
             if (data.data.message) {
-                self.warningMessage = self.getVariMessage(data.data.message);
-                angular.element('#warningMess').modal('show');
+                self.warningMessageDynamic = self.getVariMessage(data.data.message);
+                angular.element('#warningMessNcCloseDynamic').modal('show');
             } else {
                 self.domain.externalDomain.sfeClockState = data.data.clock;
             }
