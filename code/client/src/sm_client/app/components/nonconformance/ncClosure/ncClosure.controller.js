@@ -690,12 +690,20 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
-        if (physicalQty > this.ncRecord.ncQtyNc) {
-            return true;
-        } else {
+        let maxRelDiff = Number.EPSILON;
+        let difference = Math.abs(physicalQty - this.ncRecord.ncQtyNc);
+        let largest = Math.max(Math.abs(physicalQty), Math.abs(this.ncRecord.ncQtyNc));
+        if(difference <= largest * maxRelDiff){
             return false;
+        }else{
+           return true;
         }
+        // physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
+        // if (physicalQty > this.ncRecord.ncQtyNc) {
+        //     return true;
+        // } else {
+        //     return false;
+        // }
     }
 
     checkFromState () {
