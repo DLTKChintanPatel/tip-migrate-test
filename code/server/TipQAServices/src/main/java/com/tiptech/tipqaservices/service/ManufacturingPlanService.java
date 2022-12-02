@@ -1,4 +1,4 @@
-// LINT_TAG 7409C9AC9EF0112B30A9370228F1D0DC430E46B86582F78C6C809EF5A297034F
+// LINT_TAG 64FCA72691C86208A092147BBAE33EB7577A38D8B8151520F773883AC8935A7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4598,6 +4598,11 @@ public class ManufacturingPlanService {
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {
+                if ("workOrder".equals(req.getCopyStepsFrom())) {
+                    // Inactivate the existing specific instructions and remove existing specific instructions from specificInstructionsList list
+                    inactivateExistingSpecificInstructions(specificInstructionsList);
+                }
+
                 shopFloorDAO.saveOrUpdateSpecificInstructionList(specificInstructionsList);
                 updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
                 if(!previousSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
@@ -5131,6 +5136,14 @@ public class ManufacturingPlanService {
             );
         }
         return savePlanResp;
+    }
+
+    private void inactivateExistingSpecificInstructions(List<SnSpecInstructions> specificInstructionsList) {
+        List<SnSpecInstructions> instructionsToInactivate = specificInstructionsList.stream().filter(item -> "I".equals(item.getRStatus())).collect(Collectors.toList());
+        specificInstructionsList.removeIf(item -> "I".equals(item.getRStatus()));
+        if (!instructionsToInactivate.isEmpty()) {
+            shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionsToInactivate);
+        }
     }
 }
 
