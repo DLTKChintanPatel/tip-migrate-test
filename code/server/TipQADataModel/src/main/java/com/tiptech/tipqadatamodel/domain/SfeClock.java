@@ -1,4 +1,4 @@
-// LINT_TAG 817F5EBB124BCF1A7C28C1EA614FD72E3A6C3C3868EAEC7154B7E225E288A215
+// LINT_TAG 4C5FD7C437C9800A8FA1D0459FB31713297956F56CF70DB4E09B2303E4B2F041
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -35,6 +35,7 @@ public class SfeClock  extends DomainBase {
      private String deptNum;
      private String workShift;
      private String clockFromMachine;
+     private String revisedBy;
 
     public SfeClock() {
     }
@@ -91,6 +92,7 @@ public class SfeClock  extends DomainBase {
         this.sfeClockPk = ((BigDecimal) element[13]).longValueExact();
         this.workShift = (String) element[14];
         this.clockFromMachine = (String) element[15];
+        this.revisedBy = (String) element[16];
     }
 
     public long getSfeClockPk() {
@@ -206,6 +208,14 @@ public class SfeClock  extends DomainBase {
 
     public void setClockFromMachine(String clockFromMachine) {
         this.clockFromMachine = clockFromMachine;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
     }
 }
 
