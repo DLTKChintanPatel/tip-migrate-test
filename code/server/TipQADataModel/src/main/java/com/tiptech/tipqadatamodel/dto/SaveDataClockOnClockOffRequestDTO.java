@@ -1,3 +1,4 @@
+// LINT_TAG 152781296577AC617E08CE53546E0C129A8653DB7F2E4D7CF1978069D8E8D7FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.SfeClock;
 public class SaveDataClockOnClockOffRequestDTO {
     private SfeClock sfeClock;
     private UpdateWorkOrderOperationStepsRequestDTO gWorkOrderStep;
+    private String loginAuthenticated;
     
     public SaveDataClockOnClockOffRequestDTO() {}
 
@@ -33,7 +35,15 @@ public class SaveDataClockOnClockOffRequestDTO {
     public void setgWorkOrderStep(UpdateWorkOrderOperationStepsRequestDTO gWorkOrderStep) {
         this.gWorkOrderStep = gWorkOrderStep;
     }
-    
+
+    public String getLoginAuthenticated() {
+        return loginAuthenticated;
+    }
+
+    public void setLoginAuthenticated(String loginAuthenticated) {
+        this.loginAuthenticated = loginAuthenticated;
+    }
+
     public boolean validate() {
         StringBuilder message = new StringBuilder();
         if ( sfeClock == null ) {
