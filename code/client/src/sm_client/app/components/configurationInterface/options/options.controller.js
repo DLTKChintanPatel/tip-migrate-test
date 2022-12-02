@@ -1,4 +1,4 @@
-// LINT_TAG BE9518DE2C176143B0C9C3E2BFBEDF136F41FE2D0DD77E8886D9CEA3187F2903
+// LINT_TAG A0B08F0C54BE8B1A6C1F109944142ACE8EFFD868CDE826124D9CF8B21AE7F02E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -482,6 +482,11 @@ class optionsController extends configurationInterface {
             }
         });
     }
+
+    keypressOnReceiptDate(e) {
+        e.preventDefault();
+    }
+
 }
 
 export default optionsController;
