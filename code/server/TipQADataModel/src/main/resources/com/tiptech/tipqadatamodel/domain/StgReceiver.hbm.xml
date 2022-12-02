@@ -186,6 +186,9 @@
                 <comment>Part Group: A user-defined grouping for multiple part numbers to facilitate inspection planning and/or reporting.</comment>
             </column>
         </property>
+        <property name="purchasingUom" type="string">
+            <column length="4" name="PURCHASING_UOM"/>
+        </property>
     </class>
 
   <database-object>
