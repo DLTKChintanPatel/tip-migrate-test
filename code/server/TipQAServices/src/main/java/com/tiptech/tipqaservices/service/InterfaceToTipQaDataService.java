@@ -1,4 +1,4 @@
-// LINT_TAG A13CB683536E95A595ACA81ED59B5FFBA0569E37F12CD712E8AC69D950D71818
+// LINT_TAG A993E98D8BECC5DE80A921316B8DE1EF7CF35DE31D5AF28F34BA00DC4A0C7AA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4087,7 +4087,7 @@ public class InterfaceToTipQaDataService {
 
                 boolean[] traceCheckResults = new boolean[2];
                 traceCheckResults = canUpdateTraceability(agentInfo, pickList, totalQtyIssued,
-                        filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs, traceCheckResults);
+                        filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs, traceCheckResults, isDeltekInterface);
 
                 boolean canUpdateTraceExceptLot = traceCheckResults[0];
 
@@ -4256,7 +4256,7 @@ public class InterfaceToTipQaDataService {
                                           BigDecimal totalQtyIssued, Object[] lowerConfigObject,
                                           List<Object[]> upperConfig, BigDecimal qtyConfigurations,
                                           BigDecimal qtyPerLine, Long logId, List<AgentLogDTO> logs,
-                                          boolean[] traceCheckResults) {
+                                          boolean[] traceCheckResults, boolean isDeltekInterface) {
         boolean result = false;
         boolean isSerialized =
          gWorkOrdersPickList.getSerialNumber() != null && !gWorkOrdersPickList.getSerialNumber().isEmpty();
@@ -4274,13 +4274,24 @@ public class InterfaceToTipQaDataService {
         }
         if (isSerialized) {
             BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(lowerConfigObject[1]);
-            result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
-                    && equalBigDecimal(llQuantity, qtyPerLine)
-                    && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
+            //TWJ-8750 - Ignoring referenceDesignator for deltek interface
+            if (!isDeltekInterface) {
+                result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                        && equalBigDecimal(llQuantity, qtyPerLine)
+                        && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
+            } else {
+                result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                        && equalBigDecimal(llQuantity, qtyPerLine);
+            }
             traceCheckResults[0] = result;
             traceCheckResults[1] = result;
         } else {
+            //TWJ-8750 - Ignoring referenceDesignator for deltek interface
+            if (!isDeltekInterface) {
                 traceCheckResults[0] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot) && !hasReferenceDesignator; //can update all traceability except lot
+            } else {
+                traceCheckResults[0] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot); //can update all traceability except lot
+            }
                 traceCheckResults[1] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot); //can update lot
         }
 
@@ -7664,18 +7675,24 @@ public class InterfaceToTipQaDataService {
             if(stgWorkCenterList != null) {
                 agentRecordProcessCount = stgWorkCenterList.size();
             }
+            List<String> childOrParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
             for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+
                 uniqueIdentifier = "Work Center record - Work Center: " + stgWorkCenter.getWorkCenter();
                 String errorMessage = null;
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
 
-                GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit);
-                Boolean newRecord = !(gWorkCenter.getGWorkCenterPk() > 0L);
+                GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit, childOrParentBuList);
+                if(!gWorkCenter.getBusinessUnit().equals((stgWorkCenter.getBusinessUnit()))) {
+                    errorMessage = "A Duplicate Work Center already exists in child/parent business unit.";
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, errorMessage, logs);
+                    updateStgWorkCenter(false, stgWorkCenter, errorMessage, uniqueIdentifier, interfaceAgentLogDTO, logId, agentInfo, logs);
+                } else if ("A".equals(gWorkCenter.getRStatus())) {
+                    Boolean newRecord = !(gWorkCenter.getGWorkCenterPk() > 0L);
 
-                if ("A".equals(gWorkCenter.getRStatus())) {
                     if ("D".equals(stgWorkCenter.getTransType()) && !newRecord) {
                         gWorkCenter.setRStatus("I");
                     }
@@ -7695,10 +7712,7 @@ public class InterfaceToTipQaDataService {
                                 errorMessage, logs, stackTrace);
                         logger.error(e);
                     }
-                    stgWorkCenter.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
-                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkCenter, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
-                    stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
+                    updateStgWorkCenter(saveResult, stgWorkCenter, errorMessage, uniqueIdentifier, interfaceAgentLogDTO, logId, agentInfo, logs);
                 }
             }
             response = true;
@@ -7709,6 +7723,14 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Work Center", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    public void updateStgWorkCenter(boolean noError, StgWorkCenter stgWorkCenter, String errorMessage, String uniqueIdentifier,
+                                    InterfaceAgentLogDTO interfaceAgentLogDTO, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws  Exception {
+        stgWorkCenter.setrStatus(noError ? "C" : "E");
+        ErrorHandler.handleError(ErrorHandler.getStat(noError), errorMessage, stgWorkCenter);
+        interfaceAgentNotificationService.handleAgentNotifications(stgWorkCenter, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
     }
 
     public Boolean isIntegratingActiveDirectory (AgentInfoDTO agentInfo) {

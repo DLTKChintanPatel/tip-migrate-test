@@ -1,4 +1,4 @@
-// LINT_TAG 754B2CA7B01C76D66EAF0FD7F14F5FE7332BC2737F31B4AEB73F6D66E98710DE
+// LINT_TAG 79A9684F2DE96176CC9D55CF54A3C62982CCEF5381EBA10C720C3D8573485496
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,14 @@ import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -537,4 +540,68 @@ public class UtilService {
         return existingRecordPk != newRecordPk;
     }
 
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for (String crit : criteria) {
+            critIdx++;
+            if (!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if (!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            switch (crit) {
+                case "SHAND_INSTRUCTION_MEMO":
+                    sql.append("SN_MEMO_TEXT.MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ("AND".equals(curr.getRelation())) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if (specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
+
+    }
+
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+
+        for (QuerySpecificDTO entry : specs) {
+
+            switch (entry.getName()) {
+                case "SHAND_INSTRUCTION_MEMO":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN SN_SPEC_INSTRUCTIONS_EXT ")) {
+                        String join = "LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT ON SN_SPEC_INSTRUCTIONS_EXT.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER AND SN_SPEC_INSTRUCTIONS_EXT.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT AND SN_SPEC_INSTRUCTIONS_EXT.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION\n";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN SN_SPEC_INSTRUCTIONS ")) {
+                        String join = "LEFT JOIN SN_SPEC_INSTRUCTIONS ON SN_SPEC_INSTRUCTIONS.SN_SPEC_INSTRUCTIONS_PK = SN_SPEC_INSTRUCTIONS_EXT.SN_SPEC_INSTRUCTIONS_PK AND SN_SPEC_INSTRUCTIONS.R_STATUS = 'A'\n";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "SN_MEMO_TEXT ")) {
+                        String join = "LEFT JOIN SN_MEMO_TEXT ON SN_MEMO_TEXT.BUSINESS_UNIT = SN_SPEC_INSTRUCTIONS.BUSINESS_UNIT AND SN_MEMO_TEXT.MTSN = SN_SPEC_INSTRUCTIONS.SPEC_INST_MTSN  \n";
+                        joins.add(join);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
 }

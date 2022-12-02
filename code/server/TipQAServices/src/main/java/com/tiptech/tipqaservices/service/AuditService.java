@@ -1,4 +1,4 @@
-// LINT_TAG 8D90E6605BBBDA68494C5975657B2948A8E92E003ADF5E22C495F51ADB8072E7
+// LINT_TAG DBFEDD0EBF818DC99BDEA68703597A777F107553DD7DBBAD13FA7D6454989A4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -836,7 +836,8 @@ public class AuditService {
             }
         }
     }
-    
+
+    // specialHandling method From utilService may be used instead of this method
     public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;

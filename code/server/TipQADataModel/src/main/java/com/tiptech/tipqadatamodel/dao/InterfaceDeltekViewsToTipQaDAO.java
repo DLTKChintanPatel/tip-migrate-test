@@ -708,7 +708,28 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
-        addOrganizationIdFilter(agentOptions, woRoutingSql, agentInfo);
+        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty() && agentOptions.NLCharsForOrgFilter != null && agentOptions.NLCharsForOrgFilter > 0) {
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                woRoutingSql.append(" AND SUBSTRING(R.ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            } else {
+                woRoutingSql.append(" AND SUBSTR(R.ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            }
+        } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
+            boolean atleastOneActiveOrgExists = false;
+            for(OrganizationFilterItem list : agentOptions.organizations) {
+                if ("A".equals(list.RSTATUS)) {
+                    atleastOneActiveOrgExists = true;
+                }
+            }
+            if(atleastOneActiveOrgExists) {
+                woRoutingSql.append(" AND R.ORG_ID IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            }
+        }
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
