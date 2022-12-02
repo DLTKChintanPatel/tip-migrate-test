@@ -1,4 +1,4 @@
-// LINT_TAG D7749B253CA60971F60AC81CF5CF514BA1ABCAA0588249E219B4C81289307843
+// LINT_TAG 8984403F303E3F7CD1AAE33AF7EDC3FECF4DF7A60038EFC6986B2FFC6FC13A0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2589,6 +2589,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgReceiver.setPartBuyer(Objects.toString(queryResult[36], null));
         stgReceiver.setHostOrganization(Objects.toString(queryResult[39], null));
         stgReceiver.setUnitOfMeasure(Objects.toString(queryResult[40], null));
+        stgReceiver.setPurchasingUom(Objects.toString(queryResult[41], null));
 
         if(BigDecimal.ZERO.compareTo(lotQty) == 0) {
             stgReceiver.setTransType("D");
@@ -2607,6 +2608,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } else {
             stgReceiver.setLotQty(lotQty);
         }
+
     }
 
     private Date getMaxReceiverDate(Object [] receiverQueryResult) {
