@@ -1,4 +1,4 @@
-// LINT_TAG C45C665FBA6912A0514D676863899EB23858272A404F5326483C5D47D2BD90C3
+// LINT_TAG 75611306D2AEAEBE35109CF20A8B7DBAB9C5DBC0F65ECB0D1A15CE319555FDDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -292,7 +292,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
-        sb.append(" G_PROJECT.PROJECT_DESC \n ");
+        sb.append(" G_PROJECT.PROJECT_DESC, \n ");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION, \n");
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION \n");
         if (loadAdditionalField) {
             sb.append(" , gwoos.STEP_SN \n");
         }
@@ -630,6 +632,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setRouteNumber(item[index] == null ? 1L : ((BigDecimal)item[index]).longValue());
             index++;
             dto.setProjectDesc((String) item[index++] );
+            dto.setNextOperation((String) item[index++]);
+            dto.setLastOperation((String) item[index++]);
             if (loadAdditionalField) {
                 dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
                 index++;

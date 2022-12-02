@@ -8088,6 +8088,8 @@ public class NonconformanceService {
 
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
+        }else if(inspectionResponse.isOperationStepComplete()){
+            response = "OPERATION_COMPLETED";
         }
         return response;
     }
