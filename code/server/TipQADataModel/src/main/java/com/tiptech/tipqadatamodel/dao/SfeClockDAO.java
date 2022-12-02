@@ -1,4 +1,4 @@
-// LINT_TAG 883BF4D4B69226F120667C8456FEFC137B54F0E5906E384CEC97D376EA3C14CC
+// LINT_TAG A50436E26836B57BDD147B6BCD290DBFBFF3E9A583BCA65EFFBB6902B0A69FDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -35,7 +34,6 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -673,5 +671,13 @@ public class SfeClockDAO extends BaseDAO {
 
         List<ExternalClockData> externalClockDataList = query.list();
         return externalClockDataList;
+    }
+    public List<SfeClock> getSfeClockInRecords ( Date clockoutTime ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SfeClock.class );
+        cr.add( Restrictions.eq( "transactType", "I" ) );
+        cr.add( Restrictions.lt( "clockInOutTime", clockoutTime ) );
+        List<SfeClock> sfeClockList = cr.list();
+        return sfeClockList;
     }
 }

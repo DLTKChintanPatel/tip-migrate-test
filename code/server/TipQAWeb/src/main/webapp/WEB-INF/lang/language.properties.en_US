@@ -11566,3 +11566,5 @@ RESPONSIBLE_USER_INVALID = The Login ID entered is not valid. Do you wish to con
 PASS_FAIL_VALUE_REQUIRED_ON_GT_CRITERIA_ROW = A Pass/Fail value is required on one or more Criteria (%1%) before the GT can be completed on Calibration Criteria tab.
 INSTRUCTION_MEMO = Instruction Memo
 PURCHASING_UOM = Purchasing UOM
+AUTO_OUT_CLEANUP_THRESHOLD = Auto-Out Cleanup Threshold (hrs)
+AUTO_OUT_CLEANUP_HINT = The Auto-Out Cleanup Threshold is used to automatically labor out users who have been clocked onto a job for longer than the specified time limit (in hours) defined above.
