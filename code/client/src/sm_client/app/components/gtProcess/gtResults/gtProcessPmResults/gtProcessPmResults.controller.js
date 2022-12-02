@@ -1,4 +1,4 @@
-// LINT_TAG B52DABE75699221C4919A18A1A9BB05E26A822CAFC12CC4506EBB82463FAE3E4
+// LINT_TAG 3338E19B6F46CDB86ACFEC03557D2504C2BE5256DE468039130816A43E6CE69E
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -831,7 +831,27 @@ class GtProcessPmResultsController extends GtResultController {
         // }
         // Criteria validation  gtType.statusRequired == 'T'
 
+        if (this.validatePassFailValueForCriteria()) {
+            return;
+        }
+
         this.saveOrCompleteCalibration(true);
+    }
+
+    validatePassFailValueForCriteria() {
+        let criteriaWithEmptyPassFail = this.domain.toolCriteria.filter(item => {
+            return item.passFailRequired == 'T' && this.isNullOrEmpty(item.passFail);
+        });
+
+        if (criteriaWithEmptyPassFail.length > 0) {
+            let criteriaList = [];
+            criteriaWithEmptyPassFail.forEach(item => criteriaList.push(item.critCode));
+            let warning = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_GT_CRITERIA_ROW');
+            warning = warning.replace("%1%", criteriaList.join(", "));
+            this.messageDialogBoxService.show(warning, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 
     saveOrCompleteCalibration(isComplete) {
