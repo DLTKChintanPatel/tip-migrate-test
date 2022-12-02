@@ -1,4 +1,4 @@
-// LINT_TAG B00CD5C5195AF929A24C23D59461E14BDFECB6E2784AD3E51FEE6268AF53F4FC
+// LINT_TAG A555348FEBB705D8FD95E770594E68B28CE11151FA8E5F8079C95CCCC24745
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -387,7 +387,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
      
     private void addManufacturingPlanQuerySelectString(StringBuilder sql) {
-        sql.append("SELECT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK, \n");
+        sql.append("SELECT DISTINCT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK, \n");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_NUMBER, \n");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_REVISION, \n");
         sql.append("        G_MANUFACTURING_PLAN.PART_NUMBER, \n");

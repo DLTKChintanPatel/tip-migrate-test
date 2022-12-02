@@ -1,4 +1,4 @@
-// LINT_TAG 29EF0CD44F7CED75787F2640B95F251661F9F052A8749F7595DBEF47F7EC3476
+// LINT_TAG F15B4618D25DFE7604C23033A9C958D9F02A5F5D26E804B4139E2A2BBDEBBA81
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -706,6 +706,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
+    // specialHandling method From utilService may be used instead of this method
     public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;

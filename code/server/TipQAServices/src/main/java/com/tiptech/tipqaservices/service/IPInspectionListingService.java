@@ -1,4 +1,4 @@
-// LINT_TAG 839EDF8B6FB6E5BF0AB77633E9FCECD5648785D1C2198C45788C2C5AF13BD31
+// LINT_TAG A6F2FBE4E436746FD288004542F219CC4B1D1931A30CAEECE50AB33B406C8215
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -218,7 +218,8 @@ public class IPInspectionListingService {
             }
         }
     }
-    
+
+    // specialHandling method From utilService may be used instead of this method
     public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;

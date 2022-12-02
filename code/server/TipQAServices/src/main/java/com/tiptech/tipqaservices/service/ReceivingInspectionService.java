@@ -1,4 +1,4 @@
-// LINT_TAG B84A5EBCD6B6865A27E02A15B54BFC1A3637B05664694A6D9CBA55154DD73EED
+// LINT_TAG 1A10310BBBB47CEADDA371A737E7731AAE4F51FF6661C14723EB41F1FE8360FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1112,6 +1112,7 @@ public class ReceivingInspectionService {
         }
     }
 
+    // specialHandling method From utilService may be used instead of this method
     public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
