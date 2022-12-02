@@ -1,4 +1,4 @@
-// LINT_TAG 2C98BC4260E1969710388D99D565AB700642D584EF8AF09EA3BC9FDF5F7D45E7
+// LINT_TAG BB8CC62664261BEB9D8AA7B06DFA83618184F4765DF0B8799FE328B2B5F06A6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3202,7 +3202,7 @@ public class WorkOrderService {
                 businessUnitList,
                 workOrder.getWorkOrder()
         );
-        if(existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty()) {
+        if(existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty() && !fromWorkOrder) {
             return false;
         }
 
@@ -3325,6 +3325,14 @@ public class WorkOrderService {
                 dataSegmentsOfPlanZeroInsts.put(instruction.getSpecInstSn(), dataSegments);
             }
         }
+        if (fromWorkOrder && existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty()) {
+            for (SnSpecInstructions existingInstruction : existingSpecInstForCurrentPlan) {
+                existingInstruction.setRStatus("I");
+                existingInstruction.setWhoModified(userInfo.getLoginId());
+                existingInstruction.setDateModified(currentDBDate);
+                instructionsList.add(existingInstruction);
+            }
+        }
         return false;
     }
 
@@ -3358,6 +3366,10 @@ public class WorkOrderService {
         List <SnSpecInstructions> instructionsList = new ArrayList<>();
         Date now = dateUtils.getCurrentUTCDate();
         for(SnSpecInstructions instruction : instructions){
+            if (fromWorkOrder && "I".equals(instruction.getRStatus())) {
+                instructionsList.add(instruction);
+                continue;
+            }
             instructionsList.add(updateSpecificInstructionWithWoData(instruction, workOrder, "NEW", now));
         }
 
