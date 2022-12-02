@@ -1,4 +1,4 @@
-// LINT_TAG 962E280A7D0AC4572BE19429736882A2B0DBF747F01EECAAEF6EACE0C8D16393
+// LINT_TAG A4075A31B11ED7926877BDF0DCE47714951C12D941DAEA49965A075A43C19819
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -450,7 +450,11 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
         sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
         sql.append( "     FROM dm_document_hist x \n" );
-        sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+        if (req.getFromDmViewer()) {
+            sql.append("      WHERE x.DM_STATUS = 'REL' \n");
+        } else {
+            sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+        }
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
         if(req.isAuthenticated()) {
@@ -491,7 +495,7 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        if ("T".equals(req.getIsForAttachmentBar()) || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
+        if ("T".equals(req.getIsForAttachmentBar()) || req.getFromDmViewer() || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");

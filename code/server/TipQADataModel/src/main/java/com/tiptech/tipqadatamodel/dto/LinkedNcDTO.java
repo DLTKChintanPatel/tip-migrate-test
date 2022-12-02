@@ -1,4 +1,4 @@
-// LINT_TAG 66C8C76109F3D020869ACAC3D9AFF0FBE08561497039720515F17F300E5B7FF6
+// LINT_TAG DF60EB4ABC28D6132C558BDEBBC26C0C0DB1740F6CFE9AF109BC7B7CDDE9FE7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,14 @@
 package com.tiptech.tipqadatamodel.dto;
 
 
+import java.math.BigDecimal;
+
 public class LinkedNcDTO {
     
     private long ncsn;
     private String ncnumber;
     private String ncStatus;
-    private long ncQtyNc;
+    private BigDecimal ncQtyNc;
     private String modLinkFrom;
     private Long modLinkSn;
 
@@ -41,11 +43,11 @@ public class LinkedNcDTO {
         this.ncStatus = ncStatus;
     }
 
-    public long getNcQtyNc() {
+    public BigDecimal getNcQtyNc() {
         return ncQtyNc;
     }
 
-    public void setNcQtyNc(long ncQtyNc) {
+    public void setNcQtyNc(BigDecimal ncQtyNc) {
         this.ncQtyNc = ncQtyNc;
     }
 

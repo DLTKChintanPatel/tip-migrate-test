@@ -1,46 +1,128 @@
 /*
-   Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Enosis
-   date: 12/02/2022
+   Quality Database ModIFication SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2022
+    mods by: Enosis
+       date: 12/02/2022
    versions: 10.0.0.17
-   issue: TWJ-8736
-   desc: Add new column PURCHASING_UOM in STG_RECEIVER table
+      issue: TWJ-7598
+       desc: 
+	   1. Add "Instruction Memo" in SFE>Manufacturing Plan Query Builder
+	   2. Add "Alternate", "Route Code", "Routing Number" in SFE>Manufacturing Plan Fast Find
+	   3. Add "Inspection", "Manufacturing", and "OSP" in SFE>Manufacturing Plan Query Builder
 */
 
 DECLARE 
-	filename VARCHAR(10);
-	res NUMBER;
-	column_exists EXCEPTION;
-	PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  filename varchar(10);
+  res NUMBER;
 BEGIN
   filename := 'o221202a';
-  res := update_begin_step(filename, '10.0.0.17');
-  if res = 1 then
-    Begin
+  res := update_BEGIN_step(filename, '10.0.0.17');
+  IF res = 1 then
+    BEGIN
       dbms_output.put_line(concat('skipped ', filename));
       RETURN;
-    End;
+    END;
   Else
-    Begin
+    BEGIN
 	  dbms_output.put_line(concat('execute ', filename));
-		-- ----------------------------------------------------------------------
-		--			Put all SQL statements here
-		-- ----------------------------------------------------------------------
-		BEGIN
-			EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER ADD PURCHASING_UOM VARCHAR2(4 CHAR)';
-		EXCEPTION
-		  WHEN column_exists THEN
-			NULL;
-		END;
-		-- ----------------------------------------------------------------------
-		-- This EXECUTE MUST be here to prevent this batch from running again
-		-- ----------------------------------------------------------------------
-	  update_end_step(filename);
-      COMMIT;
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+
+      BEGIN
+        INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (1392, 'INSTRUCTION_MEMO', 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'text', 'SHAND_INSTRUCTION_MEMO', 'F');
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+        INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('MANUFAC_PLAN', 1392, 25, 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'text', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+        INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('MANUFAC_PLAN', 877, 15, 'text', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+        INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('MANUFAC_PLAN', 878, 20, 'number', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+        INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('MANUFAC_PLAN', 879, 25, 'text', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+        INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (1393, 'INSPECTION', 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'tfOnly', 'G_OPERATION.OP_CONTROL_INSPECTION', 'F');
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+        INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('MANUFAC_PLAN', 1393, 30, 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'tfOnly', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+        INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (1394, 'MANUFACTURING', 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'tfOnly', 'G_OPERATION.OP_CONTROL_MANUFACTURING', 'F');
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+        INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES  ('MANUFAC_PLAN', 1394, 35, 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'tfOnly', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
+        INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (1395, 'OSP', 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'tfOnly', 'G_OPERATION.OP_CONTROL_OSP', 'F');
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+        INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('MANUFAC_PLAN', 1395, 40, 'MANUFACTURING_PLAN_ROUTING_OP_FIELDS', 'tfOnly', NULL, NULL);
+	  EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+	  END;
+	  
+	BEGIN
+        INSERT INTO Q_JOIN (JOIN_TABLE, Q_TYPE, JOIN_LEVEL, JOIN_TEXT)
+	VALUES ('G_OPERATION', 'MANUFAC_PLAN', 1, 'JOIN G_OPERATION ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_OPERATION.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_OPERATION.PLAN_REVISION AND G_OPERATION.BUSINESS_UNIT IN ( :businessUnitList ) AND G_OPERATION.R_STATUS=''A''');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+		  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_END_step(filename);
+	  commit;
 	  
     END;
-  End If;	 
+  END IF;	 
 END;
 /
-Exit;
+
+Exit;  
