@@ -1,4 +1,4 @@
-// LINT_TAG C7CFACF0B00F71EC7AB037454BB8E8C5FAA03C9D6ABCD27D80BD8E4BCB7EB87E
+// LINT_TAG 6288B61A0597B48B925CE9861EF8D7D4841C8443EC5A9CC6C4AA7DD38BF279CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+import java.util.Arrays;
 
 
 public class ReportResponseDTO extends BaseDTO{
@@ -39,5 +41,13 @@ public class ReportResponseDTO extends BaseDTO{
         this.filename = filename.replaceAll("\\\\", "_");
         this.filename = this.filename.replaceAll("/", "_");
         //this.filename = filename;
+    }
+
+    @Override
+    public String toString() {
+        return "ReportResponseDTO{" +
+                "attachment=" + Arrays.toString(attachment) +
+                ", filename='" + filename + '\'' +
+                '}';
     }
 }

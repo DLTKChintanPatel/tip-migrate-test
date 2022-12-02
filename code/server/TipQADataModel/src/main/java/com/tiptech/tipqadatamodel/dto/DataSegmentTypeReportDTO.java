@@ -1,4 +1,4 @@
-// LINT_TAG 9CD02DDD43783183684B03E641A44F108C129E12F80E51AA22C33A779CD71980
+// LINT_TAG 62411F3C375775575C95C9FBC11EECF73491B561129B81219FACC2A806ADE865
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
@@ -75,5 +75,19 @@ public class DataSegmentTypeReportDTO {
 
     public void setTimeLapseEventList(List<TimeLapseEventTypeDTO> timeLapseEventList) {
         this.timeLapseEventList = timeLapseEventList;
+    }
+
+    @Override
+    public String toString() {
+        return "DataSegmentTypeReportDTO{" +
+                "fieldLabelAndValueList=" + fieldLabelAndValueList +
+                ", textboxValueAndAttachmentList=" + textboxValueAndAttachmentList +
+                ", checkboxAndSectionHeaderList=" + checkboxAndSectionHeaderList +
+                ", spcDataEntryList=" + spcDataEntryList +
+                ", radioSelectList=" + radioSelectList +
+                ", timeDurationList=" + timeDurationList +
+                ", customDataCalList=" + customDataCalList +
+                ", timeLapseEventList=" + timeLapseEventList +
+                '}';
     }
 }

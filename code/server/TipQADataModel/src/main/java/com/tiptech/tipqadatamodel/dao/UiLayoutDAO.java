@@ -1,4 +1,4 @@
-// LINT_TAG 4E914691F659B4CF74FE6E5335304EDE9F10BCEEE45CAA4B063FA1B8C244FE16
+// LINT_TAG C005CE32BE31BB558519BFE2961A806EA31C37A793AE1F951B8AEAAC4F30B649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,7 @@ public class UiLayoutDAO extends BaseDAO{
     }
     
     public GUiLayout loadUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
-
+        logger.error("TWJ-8760: Starting  loadUILayout ");
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiLayout.class);
         Projection proj = Projections.max("typeRev");
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
@@ -54,6 +54,7 @@ public class UiLayoutDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("typeRev", maxRevisionQuery));
         GUiLayout gUILayout = (GUiLayout) cr.uniqueResult();
+        logger.error("TWJ-8760: End of loadUILayout ");
         return gUILayout;
     }
      

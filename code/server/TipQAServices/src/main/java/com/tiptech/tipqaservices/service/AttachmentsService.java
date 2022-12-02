@@ -1,4 +1,4 @@
-// LINT_TAG EFBF9E3E554179F35F2574697BCB2F4FF495F7B1859591A66221CB35B1BEBF6D
+// LINT_TAG 4EE0BAB7446F429854672E94B58442BEB9936CEBE8C760F7F32D2F6A3EC24F99
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -108,6 +108,7 @@ public class AttachmentsService {
     }
     
     public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest, boolean doNotMarkAsViewed) throws SQLException {
+        logger.error("TWJ-8760: Starting  getAttachment ");
         AttachmentResponseDTO response = null;
 
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
@@ -147,7 +148,7 @@ public class AttachmentsService {
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
             }
         }
-
+        logger.error("TWJ-8760: End of getAttachment ");
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 26317BACF2AE8D5CE4C3D6B2A2518C80AE522835C4773D084566CC816FF9BF79
+// LINT_TAG 6D3E2763B1CEFFAA8AF6340C669524A4D5A576CF2C465290409751E6A34D4DB4
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -63,6 +63,7 @@ public class MemoService {
     }
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory, Session session) {
+        logger.error("TWJ-8760: Starting  getMemoText ");
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
         }
@@ -140,6 +141,7 @@ public class MemoService {
                 }
             }
         }
+        logger.error("TWJ-8760: End of getMemoText ");
         return memoResponseDTO;
     }
 
