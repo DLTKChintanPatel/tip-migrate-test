@@ -21,11 +21,11 @@
             <button class="btn btn-default" ng-attr-title="{{vm.vari[0].MASS_INSERT}}" ng-disabled="!vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly() || vm.isGridDataModified" ng-click="vm.openSkillLevelFindFormMultiple()"> {{vm.vari[0].MASS_INSERT}} </button>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.disableSaveCancel || !vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly()"
+            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.disableAddRemove || !vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly()"
                 ng-click="vm.addRowSkillRecord()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableSaveCancel || !vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly() || vm.selectedSkillRowData.businessUnit != vm.userData.businessUnit"
+            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableAddRemove || !vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly() || vm.selectedSkillRowData.businessUnit != vm.userData.businessUnit"
                 ng-click="vm.deleteWarn(vm.tmSkillRelationListGridContainer, vm.deleteRowFromGrid)">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>

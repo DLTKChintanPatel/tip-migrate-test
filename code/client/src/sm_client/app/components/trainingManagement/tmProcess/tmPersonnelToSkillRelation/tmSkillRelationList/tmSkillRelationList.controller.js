@@ -1,4 +1,4 @@
-// LINT_TAG AD5F6C9ACD837B69A34CA9828569ABBC3D0BCA2564F9300E64023998DBEFCACC
+// LINT_TAG 35671A1A40437DAB55BB184E89A7B6C22C67D8AF872D3BF1C4988FE5E32EDBDD
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -448,7 +448,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
                 this.dataChanged();
-                this.disableSaveCancel = true;
+                this.disableAddRemove = true;
             }, 0);
         });
     }
@@ -560,7 +560,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                             this.tmSkillRelationListGridData.forEach( (element) => {
                                 element.isNewOrModified = false;
                             });
-                            this.disableSaveCancel = false;
+                            this.disableAddRemove = false;
                         }
                     });
                 });
@@ -571,7 +571,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     cancelChange() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.selectedRelationIndex = 0;
-            this.disableSaveCancel = false;
+            this.disableAddRemove = false;
             this.loadListData();
         });
     }
