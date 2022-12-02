@@ -1,4 +1,4 @@
-// LINT_TAG 2F8BCFEAE07434F6989B9A2CFBEC186E04FB883E87481AFD37BFC8EECB7F876
+// LINT_TAG 7ED4504039384B85CD75DEC752D9CB42A63E68FC7204AF35E5B48D1756C10251
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -383,7 +383,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "assignedTo":          this.dataObject.assignedTo ? this.dataObject.assignedTo : null,
             "authenticated":       !!this.userData,
             "businessUnits":       this.currentSelectedBusinessUnits,
-            "supplierSiteCodeMap": this.userData ? this.userData.supplierSiteCodeMap : null
+            "supplierSiteCodeMap": this.userData ? this.userData.supplierSiteCodeMap : null,
+            "fromDmViewer":        true
         };
     }
 
