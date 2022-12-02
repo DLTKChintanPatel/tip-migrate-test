@@ -1,4 +1,4 @@
-// LINT_TAG E604B3DF2DAD778E87F7F517C23CD3F85DF9FBF74BCBD173583EEA0F0603A37F
+// LINT_TAG 3CACA54DD788B35F4CF736CBED9EBFC073F152A7FBFAB3371A6BD45182A27406
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1629,10 +1629,10 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                 this.newRec = this.selectedStepIndex;
                 this.updatedOpSteps = [];
-
                 if (data.workOrder && data.workOrder.planApprovalStatus) {
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
+                this.getSpecificInstructionList(this.selectedStep);
             }
         });
     }
