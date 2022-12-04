@@ -1,4 +1,4 @@
-// LINT_TAG 4797BFD8A1B31D59EF502A258E6A51E91C3DC919A9C19E808F6853133CD0DA5D
+// LINT_TAG 6744D3FD04A0F641D2F397FE9C5D0B53F448CE8E398B1B7ACD459365964F4344
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8289,6 +8289,18 @@ public class InspectionService {
         ReportResponseDTO response = new ReportResponseDTO();
         IpLotCertificationLetterReportDTO ipLotCertificationLetter = new IpLotCertificationLetterReportDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getSequenceNumber());
+        if (ipRecord.getLotQty() != null) {
+            ipRecord.setLotQty(ipRecord.getLotQty().setScale(4, RoundingMode.HALF_UP));
+        }
+        if (ipRecord.getQtyAccepted() != null) {
+            ipRecord.setQtyAccepted(ipRecord.getQtyAccepted().setScale(4, RoundingMode.HALF_UP));
+        }
+        if (ipRecord.getQtyMrb() != null) {
+            ipRecord.setQtyMrb(ipRecord.getQtyMrb().setScale(4, RoundingMode.HALF_UP));
+        }
+        if (ipRecord.getQtyScrap() != null) {
+            ipRecord.setQtyScrap(ipRecord.getQtyScrap().setScale(4, RoundingMode.HALF_UP));
+        }
         IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
 
         fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
@@ -8328,9 +8340,27 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
         List<SerialDTO> serialDTOList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getWorkOrder());
         ipLotCertificationLetter.setIpTransactionList(serialDTOList);
+        serialDTOList.forEach(transaction -> {
+            if (transaction.getQuantity() != null) {
+               transaction.setQuantity(transaction.getQuantity().setScale(4, RoundingMode.HALF_UP)); 
+            }
+        });
+        List<SerialDTO> lotControlledTransactionList = serialDTOList.stream().filter(transaction -> !isNullorEmpty(transaction.getLotCode())).toList();
+        ipLotCertificationLetter.setIpLotControlledTransactionList(lotControlledTransactionList);
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
         List<InspectionCriteriaDTO> criteriaList = transformIpResults(
                 ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn());
+        criteriaList.forEach(criteria -> {
+            if (criteria.getPassQty() != null) {
+                criteria.setPassQty(criteria.getPassQty().setScale(4, RoundingMode.HALF_UP));
+            }
+            if (criteria.getFailQty() != null) {
+                criteria.setFailQty(criteria.getFailQty().setScale(4, RoundingMode.HALF_UP));
+            }
+            if (criteria.getMeasure() != null) {
+                criteria.setMeasure(criteria.getMeasure().setScale(4, RoundingMode.HALF_UP));
+            }
+        });
         populateAndSetMinMaxAvgMeasure(criteriaList);
         ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
                 "H".equals(criteria.getCritType())).toList());
@@ -8352,6 +8382,9 @@ public class InspectionService {
         List<Nonconform> nonconformList = nonconformanceDAO.getLinkedNcRecordList(ipRecord.getBusinessUnit(), "IP", ipRecord.getIpsn());
         for (Nonconform ncRecord : nonconformList) {
             LinkedNcForLotCertLetterReportDTO linkedNc = new LinkedNcForLotCertLetterReportDTO();
+            if (ncRecord.getNcQtyNc() != null) {
+                ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().setScale(4, RoundingMode.HALF_UP));
+            }
             copyProperties(ncRecord, linkedNc);
             linkedNcList.add(linkedNc);
         }

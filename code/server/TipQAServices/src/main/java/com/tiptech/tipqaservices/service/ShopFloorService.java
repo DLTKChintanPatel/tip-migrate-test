@@ -2082,7 +2082,7 @@ public class ShopFloorService {
             SfeClock newClock = request.getSfeClock();
             String loginId = newClock.getLoginid() != null ? newClock.getLoginid() : userInfo.getLoginId();
             String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
-
+            newClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? newClock.getLoginid() : request.getLoginAuthenticated());
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
             if ( lastClock != null ) {
@@ -2221,6 +2221,7 @@ public class ShopFloorService {
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                    newSfeClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? sfeClock.getLoginid() : request.getLoginAuthenticated());
                 }
 
                 String clockBusinessUnit = !isNullorEmpty(sfeClock.getBusinessUnit()) ? sfeClock.getBusinessUnit() : userInfo.getBusinessUnit();

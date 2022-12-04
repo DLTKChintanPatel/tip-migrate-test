@@ -1,4 +1,4 @@
-// LINT_TAG F26A43B5249BB718052FC673A33210D3B1A1DC2EDEE9401E71DA898DE125CB16
+// LINT_TAG 11B8CA44BBC484A702EAAE8E1405AFE7645E65696347CF9EEA9713EFA707FAE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
     private String projectDesc;
+    private String lastOperation;
+    private String nextOperation;
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -792,5 +794,21 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
+    }
+
+    public String getLastOperation() {
+        return lastOperation;
+    }
+
+    public void setLastOperation(String lastOperation) {
+        this.lastOperation = lastOperation;
+    }
+
+    public String getNextOperation() {
+        return nextOperation;
+    }
+
+    public void setNextOperation(String nextOperation) {
+        this.nextOperation = nextOperation;
     }
 }

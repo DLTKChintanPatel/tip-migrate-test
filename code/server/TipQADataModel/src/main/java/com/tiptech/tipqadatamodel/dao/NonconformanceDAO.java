@@ -1,4 +1,4 @@
-// LINT_TAG B0026CA7003FFB67F221824FBDFF9B8E478E17DC4D1EC2F57353237BE98EE8A6
+// LINT_TAG 6AF06A3EC8E6381A8C148100AF7C0E8A3F35FDDE1A58CE55E81C7B083969817F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5173,7 +5173,7 @@ public class NonconformanceDAO extends BaseDAO {
             record.setNcsn(((Number) queryObj[0]).longValue());
             record.setNcnumber(((String) queryObj[1]));
             record.setNcStatus(((String) queryObj[2]));
-            record.setNcQtyNc((queryObj[3] != null)?((Number)queryObj[3]).longValue() : 0L);
+            record.setNcQtyNc((queryObj[3] != null)?((BigDecimal)queryObj[3]) : BigDecimal.ZERO);
             record.setModLinkFrom(((String) queryObj[4]));
             record.setModLinkSn((queryObj[5] != null)?((Number)queryObj[5]).longValue() : 0L);
             response.add(record);

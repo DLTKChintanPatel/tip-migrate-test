@@ -1,4 +1,4 @@
-// LINT_TAG 72ADDB006FBCE9DC87F3D84446CF8088DCAA9532738CE9530CFE41C111BFECF3
+// LINT_TAG 303F7947EE077D5ADADFA53717B283502AD8B3421A641EED773348AB5FC1128E
 
 package com.tiptech.tipqaservices.service;
 
@@ -8088,6 +8088,8 @@ public class NonconformanceService {
 
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
+        }else if(inspectionResponse.isOperationStepComplete()){
+            response = "OPERATION_COMPLETED";
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 78B056B91E1B142D03A7F4D1F2D767B5C29BADB0D2F718AA785037693EBEA3DD
+// LINT_TAG 275415706DB8436FD9AB8E011E85D1FFF1C21EE79D24BA1A7B95E13AD5EB6952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,7 +708,28 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
-//        addOrganizationIdFilter(agentOptions, woRoutingSql, agentInfo);
+        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty() && agentOptions.NLCharsForOrgFilter != null && agentOptions.NLCharsForOrgFilter > 0) {
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                woRoutingSql.append(" AND SUBSTRING(R.ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            } else {
+                woRoutingSql.append(" AND SUBSTR(R.ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            }
+        } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
+            boolean atleastOneActiveOrgExists = false;
+            for(OrganizationFilterItem list : agentOptions.organizations) {
+                if ("A".equals(list.RSTATUS)) {
+                    atleastOneActiveOrgExists = true;
+                }
+            }
+            if(atleastOneActiveOrgExists) {
+                woRoutingSql.append(" AND R.ORG_ID IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            }
+        }
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
@@ -723,7 +744,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameterList("orgIds", orgIds);
             }
             setWareHouseFilterParameter(agentOptions, query);
-//            setOrganizationIdFilterParameter(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
             hostRoutings = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {

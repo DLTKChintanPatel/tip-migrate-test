@@ -1,4 +1,4 @@
-// LINT_TAG 3C529BC39481AC9EB663FEC89291441D0D5EE5FE7911E7C3516488EA2A97266D
+// LINT_TAG E9379E6C06A82E2E8E7A68768680B417659B0DC381EDA86C1501443ACA3F4B58
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -145,7 +145,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.LOCATION_CODE, \n");
         sql.append("    TCM_INVENTORY.INITIAL_CONTAINER_QTY, \n");
         sql.append("    G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
-        sql.append("    RI_RECORD.UNIT_OF_MEASURE AS PURCHASING_UOM, \n");
+        sql.append("    RI_RECORD.PURCHASING_UOM, \n");
         sql.append("    RI_TRANSACT.QTY_SN, \n");
         sql.append("    RI_RECORD.RISN, \n");
         sql.append("    G_WORK_ORDERS.ORDER_QTY, \n");
