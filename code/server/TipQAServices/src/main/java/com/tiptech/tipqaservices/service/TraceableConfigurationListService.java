@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseWithPickListDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -2491,7 +2492,15 @@ public class TraceableConfigurationListService {
             if(snUpperLevelDto.getUlConfigMtsn() == null) {
                 snUpperLevelDto.setUlConfigMtsn(0L);
             }
-            List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(), snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = new ArrayList<>();
+            List<LowerLevelResponseWithPickListDTO> lowerLevelResponseWithPickListDTOS = new ArrayList<>();
+            if("T".equals(gbu.getUsePickListCreateConfig())) {
+                lowerLevelResponseWithPickListDTOS = itemDAO.getSnLowerLevelWithPickListItems(snUpperLevelDto.getBusinessUnit(),
+                        snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
+            } else {
+                lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(),
+                        snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
+            }
             if("T".equals(gbu.getUsePickListCreateConfig())) {
                 for(LowerLevelResponseDTO llConf : lowerLevelConfiguration) {
                     String workOrder = llConf.getWorkOrder();
