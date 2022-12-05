@@ -1925,10 +1925,16 @@ class ncDiscrepancyController extends NonconformanceController {
             for ( let i = 0; i < this.ncData.nclines.length;i++ ) {
                 nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
             }
-            let maxRelDiff = Number.EPSILON;
-            let difference = Math.abs(nclinesQtyTotal - this.ncRecord.ncQtyNc);
-            let largest = Math.max(Math.abs(nclinesQtyTotal), Math.abs(this.ncRecord.ncQtyNc));
-            if(difference <= largest * maxRelDiff){
+
+            //TWJ-8783 issue: NC qty with more than two decimal points are not processing
+            //NP: changed the way quantities were being compared 
+            //reference taken from https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
+            //similar code change in ncClosure.controller.js
+            let epsilon = Number.EPSILON;
+            let qtyDifference = Math.abs(nclinesQtyTotal - this.ncRecord.ncQtyNc);
+            let largestQty = Math.max(Math.abs(nclinesQtyTotal), Math.abs(this.ncRecord.ncQtyNc));
+            
+            if(qtyDifference <= largestQty * epsilon){
                 deferred.resolve( [] );
             }else{
                 this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
