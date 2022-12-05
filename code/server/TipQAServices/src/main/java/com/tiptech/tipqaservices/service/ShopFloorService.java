@@ -1,4 +1,4 @@
-// LINT_TAG 70F47FB7E30CF2DA59983DEB07D97AE7AB5D1609238113E5E1589E220A71D2FB
+// LINT_TAG C5D470E3A8D17F38C36188A14813805DFAED0705B508B04E695C38EE043AAFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2522,7 +2522,7 @@ public class ShopFloorService {
 
         if (isOpStepCompleting) {
             shouldSendEmail = !isNullorEmpty(operation.getInspectApprovalGrp()) &&
-                    ("I".equals(opStep.getLaunchExternalType()) || "T".equals(opStep.getLaunchExternalType()));
+                    ("I".equals(opStep.getLaunchExternalType()) || "S".equals(opStep.getLaunchExternalType()));
             templateDescription = !isNullorEmpty(operation.getActionItemEmailTemplt()) ?
                     operation.getActionItemEmailTemplt() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getInspectApprovalGrp();

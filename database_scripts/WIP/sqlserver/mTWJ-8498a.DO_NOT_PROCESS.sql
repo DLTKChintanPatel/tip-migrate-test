@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 12/o2/2022
+   date: 12/05/2022
    versions: 10.0.0.17
    issue: TWJ-8498
    desc:  Create new table G_WORK_ORDER_CALL_BOARD for dashboard callboard related data
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm221202a'
+select @filename = 'm221205a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
