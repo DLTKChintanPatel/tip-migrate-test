@@ -46,33 +46,34 @@ Begin
                         AND sth.DATE_MODIFIED = sth_max.max_date
                 INNER JOIN (
                         SELECT
-                        gwoos.* 
+                          gwoos.* 
                         from 
-                        G_WORK_ORDER_OPERATION_STEPS gwoos 
+                          G_WORK_ORDER_OPERATION_STEPS gwoos 
                         INNER JOIN (
                             SELECT 
-                            WORK_ORDER, 
-                            STEP_ORDER, 
-                            STEP_ORDER_SUB,
-                            BUSINESS_UNIT,
-                            MAX(ROUTE_REV) AS max_route_rev 
+                              WORK_ORDER, 
+                              STEP_ORDER, 
+                              STEP_ORDER_SUB,
+                              BUSINESS_UNIT,
+                              MAX(ROUTE_REV) AS max_route_rev 
                             from 
-                            G_WORK_ORDER_OPERATION_STEPS 
+                              G_WORK_ORDER_OPERATION_STEPS 
                             GROUP BY 
-                            WORK_ORDER, 
-                            STEP_ORDER, 
-                            STEP_ORDER_SUB,
-                            BUSINESS_UNIT
-                        ) max_route_rev_gwoos ON max_route_rev_gwoos.WORK_ORDER = gwoos.WORK_ORDER 
-                        AND max_route_rev_gwoos.STEP_ORDER = gwoos.STEP_ORDER 
-                        AND max_route_rev_gwoos.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
-                        AND max_route_rev_gwoos.max_route_rev = gwoos.ROUTE_REV 
-                        AND gwoos.BUSINESS_UNIT = max_route_rev_gwoos.BUSINESS_UNIT
+                              WORK_ORDER, 
+                              STEP_ORDER, 
+                              STEP_ORDER_SUB,
+                              BUSINESS_UNIT
+                            ) max_route_rev_gwoos 
+                              ON max_route_rev_gwoos.WORK_ORDER = gwoos.WORK_ORDER 
+                              AND max_route_rev_gwoos.STEP_ORDER = gwoos.STEP_ORDER 
+                              AND max_route_rev_gwoos.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
+                              AND max_route_rev_gwoos.max_route_rev = gwoos.ROUTE_REV 
+                              AND gwoos.BUSINESS_UNIT = max_route_rev_gwoos.BUSINESS_UNIT
                         ) gwoos
-                        ON gwoos.WORK_ORDER = sth.WORK_ORDER 
-                        AND gwoos.STEP_ORDER = sth.STEP_ORDER 
-                        AND gwoos.STEP_ORDER_SUB = sth.STEP_ORDER_SUB 
-                        AND gwoos.BUSINESS_UNIT = sth.BUSINESS_UNIT 
+                          ON gwoos.WORK_ORDER = sth.WORK_ORDER 
+                          AND gwoos.STEP_ORDER = sth.STEP_ORDER 
+                          AND gwoos.STEP_ORDER_SUB = sth.STEP_ORDER_SUB 
+                          AND gwoos.BUSINESS_UNIT = sth.BUSINESS_UNIT 
                 INNER JOIN G_OPERATION_EXT goe ON 
                         goe.OPERATION_CODE = gwoos.OPERATION_CODE AND goe.REVISION = gwoos.OPCODE_REVISION 
                         AND goe.BUSINESS_UNIT = gwoos.BUSINESS_UNIT AND (goe.INSPECT_APPROVAL_GRP IS NOT NULL AND goe.INSPECT_APPROVAL_GRP <> '');

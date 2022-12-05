@@ -21,7 +21,7 @@
       </column>
     </property>
     <property name="dateAdded" type="timestamp">
-      <column length="7" name="DATE_ADDED">
+      <column length="7" name="DATE_ADDED" not-null="true">
         <comment>Date Added: Date when the approval needed record is added for the work order.</comment>
       </column>
     </property>

@@ -1,4 +1,4 @@
-// LINT_TAG 7875A34164FEB8B36E68C1F39C997F1FC3E6742EE2E343128BFD6740CA96F3
+// LINT_TAG BE6917017AFEA3D2BE32B22E881EFC6FFFC89CC97024BAA3D74344D24BE9851F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1365,7 +1365,7 @@ public class DashboardService {
 
                 List<DashboardCallBoardCountDTO> callBoardCountList = new ArrayList<>();
                 if (!callBoardCountMap.isEmpty()) {
-                    callBoardCountList = new ArrayList<DashboardCallBoardCountDTO>(callBoardCountMap.values());;
+                    callBoardCountList = new ArrayList<>(callBoardCountMap.values());;
                 }
                 callBoardCountList.addAll(allowedApprovalGroupsList.stream()
                         .filter(group -> callBoardCountMap.isEmpty() || !callBoardCountMap.containsKey(group))

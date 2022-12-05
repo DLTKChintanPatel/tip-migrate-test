@@ -41,7 +41,7 @@ BEGIN
                         STEP_ORDER,
                         STEP_ORDER_SUB,
                         R_STATUS )
-        SELECT sth.WORK_ORDER, sth.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, sth.DATE_MODIFIED, sth.NEXT_OPERATION_STEP_ORDER, sth.NEXT_OPERATION_STEP_ORDER_SUB, 'A' 
+        SELECT sth.WORK_ORDER, sth.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, sth.DATE_MODIFIED, sth.NEXT_OPERATION_STEP_ORDER, sth.NEXT_OPERATION_STEP_ORDER_SUB, ''A'' 
                 FROM SN_TRANS_HIST sth
                 INNER JOIN (SELECT WORK_ORDER, BUSINESS_UNIT, MAX(DATE_MODIFIED) as max_date FROM SN_TRANS_HIST sth 
                     GROUP BY WORK_ORDER, BUSINESS_UNIT)	sth_max
@@ -50,36 +50,37 @@ BEGIN
                         AND sth.DATE_MODIFIED = sth_max.max_date
                 INNER JOIN (
                         SELECT
-                        gwoos.* 
+                                gwoos.* 
                         from 
-                        G_WORK_ORDER_OPERATION_STEPS gwoos 
-                        INNER JOIN (
-                            SELECT 
-                            WORK_ORDER, 
-                            STEP_ORDER, 
-                            STEP_ORDER_SUB,
-                            BUSINESS_UNIT,
-                            MAX(ROUTE_REV) AS max_route_rev 
-                            from 
-                            G_WORK_ORDER_OPERATION_STEPS 
-                            GROUP BY 
-                            WORK_ORDER, 
-                            STEP_ORDER, 
-                            STEP_ORDER_SUB,
-                            BUSINESS_UNIT
-                        ) max_route_rev_gwoos ON max_route_rev_gwoos.WORK_ORDER = gwoos.WORK_ORDER 
-                        AND max_route_rev_gwoos.STEP_ORDER = gwoos.STEP_ORDER 
-                        AND max_route_rev_gwoos.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
-                        AND max_route_rev_gwoos.max_route_rev = gwoos.ROUTE_REV 
-                        AND gwoos.BUSINESS_UNIT = max_route_rev_gwoos.BUSINESS_UNIT
+                                G_WORK_ORDER_OPERATION_STEPS gwoos 
+                                INNER JOIN (
+                                        SELECT 
+                                                WORK_ORDER, 
+                                                STEP_ORDER, 
+                                                STEP_ORDER_SUB,
+                                                BUSINESS_UNIT,
+                                                MAX(ROUTE_REV) AS max_route_rev 
+                                        from 
+                                                G_WORK_ORDER_OPERATION_STEPS 
+                                        GROUP BY 
+                                                WORK_ORDER, 
+                                                STEP_ORDER, 
+                                                STEP_ORDER_SUB,
+                                                BUSINESS_UNIT
+                                        ) max_route_rev_gwoos 
+                                                ON max_route_rev_gwoos.WORK_ORDER = gwoos.WORK_ORDER 
+                                                AND max_route_rev_gwoos.STEP_ORDER = gwoos.STEP_ORDER 
+                                                AND max_route_rev_gwoos.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
+                                                AND max_route_rev_gwoos.max_route_rev = gwoos.ROUTE_REV 
+                                                AND gwoos.BUSINESS_UNIT = max_route_rev_gwoos.BUSINESS_UNIT
                         ) gwoos
-                        ON gwoos.WORK_ORDER = sth.WORK_ORDER 
-                        AND gwoos.STEP_ORDER = sth.STEP_ORDER 
-                        AND gwoos.STEP_ORDER_SUB = sth.STEP_ORDER_SUB 
-                        AND gwoos.BUSINESS_UNIT = sth.BUSINESS_UNIT 
+                                ON gwoos.WORK_ORDER = sth.WORK_ORDER 
+                                AND gwoos.STEP_ORDER = sth.STEP_ORDER 
+                                AND gwoos.STEP_ORDER_SUB = sth.STEP_ORDER_SUB 
+                                AND gwoos.BUSINESS_UNIT = sth.BUSINESS_UNIT 
                 INNER JOIN G_OPERATION_EXT goe ON 
                         goe.OPERATION_CODE = gwoos.OPERATION_CODE AND goe.REVISION = gwoos.OPCODE_REVISION 
-                        AND goe.BUSINESS_UNIT = gwoos.BUSINESS_UNIT AND (goe.INSPECT_APPROVAL_GRP IS NOT NULL AND goe.INSPECT_APPROVAL_GRP <> '')'; 
+                        AND goe.BUSINESS_UNIT = gwoos.BUSINESS_UNIT AND (goe.INSPECT_APPROVAL_GRP IS NOT NULL AND goe.INSPECT_APPROVAL_GRP <> '''')'; 
       EXCEPTION
 				WHEN table_not_exists THEN
 					NULL;
