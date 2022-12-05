@@ -1,4 +1,4 @@
-// LINT_TAG 3CACA54DD788B35F4CF736CBED9EBFC073F152A7FBFAB3371A6BD45182A27406
+// LINT_TAG 70FFE4E8451A2C1F4FAFBCFCF447F1018ED6950EEFFDA7F41FC03568A25BCC59
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -620,14 +620,15 @@ class WOOpStepRelController extends WorkInstructionController {
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":             this.userData.businessUnit,
-                "isNew":                    false,
-                "workOrderRecord":          this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList":     this.updatedOpSteps,
-                "initWoOperationStepsList": this.initOpStepListGridData,
+                "businessUnit":                 this.userData.businessUnit,
+                "isNew":                        false,
+                "workOrderRecord":              this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+                "woOperationStepsList":         this.updatedOpSteps,
+                "initWoOperationStepsList":     this.initOpStepListGridData,
                 //skip adding a template
-                "skipSpecificRouting":      true,
-                "cloneInstructions":        true
+                "skipSpecificRouting":          true,
+                "cloneInstructions":            true,
+                "fromSfeWorkInstructionScreen": true
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)

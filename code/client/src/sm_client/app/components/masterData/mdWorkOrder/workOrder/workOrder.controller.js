@@ -1,4 +1,4 @@
-// LINT_TAG 914FCEEBA99EACCEA0FA599981BD33B7F3F48264D7D6DBD1C9C42E2AE10EE2E2
+// LINT_TAG 17CB13640DDA2F6F2BC6B80537635C3F5CCEDCB5F9BB40BBEE50FAF2A02CBF9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -308,6 +308,9 @@ class WorkOrderController extends MasterDataController {
             this.checkWorkOrderCancelled(this.workOrderData);
 
         if (!this.domain.active && !this.domain.newRecord) {
+            this.viewOnlyState = true;
+        }
+        if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
             this.viewOnlyState = true;
         }
     }
