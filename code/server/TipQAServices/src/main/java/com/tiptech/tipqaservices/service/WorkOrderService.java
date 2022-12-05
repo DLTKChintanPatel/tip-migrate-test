@@ -1,4 +1,4 @@
-// LINT_TAG BB8CC62664261BEB9D8AA7B06DFA83618184F4765DF0B8799FE328B2B5F06A6B
+// LINT_TAG 5DDB47B5498179E99466BC2EF9CA4C562FC004CB26207F5F02257C83A93D7186
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1430,6 +1430,7 @@ public class WorkOrderService {
     }
 
     public ReportResponseDTO generateWorkOrderTravelerReport(WorkOrderQueryRequestDTO request) throws JRException, IOException, Exception {
+        logger.error("TWJ-8760: Starting Generate Work Order Traveler Report ");
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
@@ -1438,6 +1439,7 @@ public class WorkOrderService {
         } else {
             response = this.fillWorkOrderTravelerReport(compiledReportFilePath, request);
         }
+        logger.error("TWJ-8760:End of Generate Work Order Traveler Report ");
         return response;
     }
 
@@ -1446,6 +1448,7 @@ public class WorkOrderService {
     }
 
     public ReportResponseDTO fillWorkOrderTravelerReportMultiple(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
+        logger.error("TWJ-8760: Starting  fillWorkOrderTravelerReportMultiple ");
         ReportResponseDTO response = new ReportResponseDTO();
 
         String webAppContextPath = context.getRealPath("");
@@ -1526,7 +1529,7 @@ public class WorkOrderService {
         if (zipFile.exists()) {
             FileUtils.forceDelete(zipFile);
         }
-
+        logger.error("TWJ-8760: End of fillWorkOrderTravelerReportMultiple ");
         return response;
     }
 
@@ -1548,6 +1551,7 @@ public class WorkOrderService {
     }
 
     public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
+        logger.error("TWJ-8760: Starting Printable Reports. Request "+ request);
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1639,6 +1643,7 @@ public class WorkOrderService {
             //Need this to set the file name
             request.setWorkOrder(workOrderTravelerReportList.get(0).getWorkOrder());
         }
+        logger.error("TWJ-8760: End of getPrintableReports ");
         return reportList;
     }
 
@@ -2657,6 +2662,7 @@ public class WorkOrderService {
 
     private List<WorkOrderTravelerDetailReportDTO> prepareWorkOrderTravelerDataForReport(List<WorkOrderTravelerDetailReportDTO> travelerList,
                                                                                          String workOrder, String businessUnit, String serialNumber, WorkOrderQueryRequestDTO request) throws Exception {
+        logger.error("TWJ-8760: Starting prepareWorkOrderTravelerDataForReport ");
         List<WorkOrderTravelerDetailReportDTO> resultList = new ArrayList<>();
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
@@ -2670,12 +2676,16 @@ public class WorkOrderService {
 
             //Create a map by serial which is needed for printing seperate report for each serial number
             if(!detailReport.getTransactionSequencesList().isEmpty()) {
+                logger.error("TWJ-8760: Starting  transactionSequencesListBySerial ");
                 Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial = transactionSequencesList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerTransactionSequencesDTO::getSerialNumber));
                 detailReport.setTransactionSequencesListBySerial(transactionSequencesListBySerial);
+                logger.error("TWJ-8760: Complete transactionSequencesListBySerial ");
             }
             if(!detailReport.getProcesInspectionList().isEmpty()) {
+                logger.error("TWJ-8760: Starting  procesInspectionListBySerial ");
                 Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial = procesInspectionList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerInProcessInspectionDTO::getSerialNumber));
                 detailReport.setProcesInspectionListBySerial(procesInspectionListBySerial);
+                logger.error("TWJ-8760: Complete procesInspectionListBySerial ");
             }
 
             List<SFEInstructionDTO> sfeInstructions = new ArrayList<>();
@@ -2717,14 +2727,18 @@ public class WorkOrderService {
 
             resultList.add(detailReport);
         }
+        logger.error("TWJ-8760: End of prepareWorkOrderTravelerDataForReport " + resultList);
         return resultList;
     }
 
     public SpecificInstructionReportAndDataDTO getInstructionListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException {
+        logger.error("TWJ-8760: Starting getInstructionListForTravelerReport ");
         SpecificInstructionReportAndDataDTO response = new SpecificInstructionReportAndDataDTO();
         List<SnSpecInstructionsDTO> travelerReportInstructionList = new ArrayList<>();
         GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        logger.error("TWJ-8760: Successfully Fetched workOrderRecord " + workOrderRecord);
         GWorkOrderOperationSteps operationStepsRecord = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
+        logger.error("TWJ-8760: Successfully Fetched operationStepsRecord " + operationStepsRecord);
         if (operationStepsRecord != null) {
             SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStepsRecord, workOrderRecord);
             SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
@@ -2734,6 +2748,7 @@ public class WorkOrderService {
             }
         }
         response.setTravelerReportInstructionList(travelerReportInstructionList);
+        logger.error("TWJ-8760: End of getInstructionListForTravelerReport ");
         return response;
     }
 
@@ -2757,6 +2772,7 @@ public class WorkOrderService {
     }
 
     private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) {
+        logger.error("TWJ-8760: Starting  prepareInstructionListForTravelerReport ");
         List<SnSpecInstructionsDTO> specInstructionsDTOList = new ArrayList<>();
         List<SFEInstructionDTO> sfeInstructionList = sfeInstructionData.getInstructionData();
         for (SFEInstructionDTO sfeInstructionDTO : sfeInstructionList) {
@@ -2771,6 +2787,7 @@ public class WorkOrderService {
             specInstruction.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsDTOList.add(specInstruction);
         }
+        logger.error("TWJ-8760: End of prepareInstructionListForTravelerReport " + specInstructionsDTOList);
         return specInstructionsDTOList;
     }
 
@@ -2856,11 +2873,12 @@ public class WorkOrderService {
 
     private List<ShopDataBatchForReportDTO> getShopDataBatchListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport,
                                                                                   String businessUnit, List<SFEInstructionDTO> sftInstructions) throws Exception {
+        logger.error("TWJ-8760: Starting  getShopDataBatchListForTravelerReport ");
         List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
         List <String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         GWorkOrderOperationSteps operationStep = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
-
+        logger.error("TWJ-8760: Successfully Fetched operationStep " + operationStep);
         if (!isNull(operationStep)) {
             GOperation operation;
             if(operationStep.getGOperationHistPk() != null) {
@@ -2869,6 +2887,7 @@ public class WorkOrderService {
                 operation = operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), businessUnitList,
                         operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision());
             }
+            logger.error("TWJ-8760: Successfully Fetched operation " + operation);
             long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), businessUnit);
             List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnitList);
@@ -2889,7 +2908,7 @@ public class WorkOrderService {
                         operationStep.getOperationCode(), operationStep.getOpcodeRevision(), operation.getBusinessUnit());
                 LoadLayoutResponseDTO layout = uiLayoutService.loadUILayout(layoutRequest);
                 String layoutObject = !isNull(layout) ? layout.getLayoutObject() : "";
-
+                logger.error("TWJ-8760: Successfully Fetched layoutObject " + layoutObject);
                 CustomElementGetSaveDataRequestDTO custElementDataGetRequest = new CustomElementGetSaveDataRequestDTO(elementIdList,
                         minStepSn, businessUnit);
                 custElementDataGetRequest.setrStatus("A");
@@ -2953,6 +2972,7 @@ public class WorkOrderService {
                 shopDataBatchList.addAll(shopDataBatchList1);
             }
         }
+        logger.error("TWJ-8760: End of getShopDataBatchListForTravelerReport ");
         return shopDataBatchList;
     }
 
@@ -2962,6 +2982,7 @@ public class WorkOrderService {
                                                                              TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList,
                                                                              long operationPkForTimeLapse, String layoutObj, BigDecimal orderQty, boolean forSpecificInstruction,
                                                                              Long modulePk) {
+        logger.error("TWJ-8760: Starting  prepareShopDataSegmentsForReport ");
         List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
 
         for (SfeBatchRecords batchRecord : batchRecords) {
@@ -3008,6 +3029,7 @@ public class WorkOrderService {
                         }
                     } catch (Exception ex) {
                         logger.error(ex.getMessage(), ex);
+                        logger.error("TWJ-8760: Exception occured at PrepareShopDataSegmentsReport function " , ex);
                     }
                 }
                 shopDataBatch.setDataSegmentTypesDTO(dataSegmentTypesList);
@@ -3096,11 +3118,12 @@ public class WorkOrderService {
                 shopDataBatchList.add(shopDataBatch);
             }
         }
-
+        logger.error("TWJ-8760: End of prepareShopDataSegmentsForReport " + shopDataBatchList);
         return shopDataBatchList;
     }
 
     private List<PieceLevelSerialDTO> getPieceLevelDataSegments(String batchNumber, CustomElementGetResponseDTO customElementList, CustomElementGetSaveDataResponseDTO customElementDataList) {
+        logger.error("TWJ-8760: Starting getPieceLevelDataSegments  ");
         List<PieceLevelSerialDTO> pieceLevelSerialDTOList = new ArrayList<>();
 
         if (!isNull(customElementList)) {
@@ -3155,7 +3178,7 @@ public class WorkOrderService {
         }
 
         pieceLevelSerialDTOList = sortPieceLevelSerialList(pieceLevelSerialDTOList);
-
+        logger.error("TWJ-8760: End of getPieceLevelDataSegments "  + pieceLevelSerialDTOList);
         return pieceLevelSerialDTOList;
     }
 
@@ -3393,6 +3416,7 @@ public class WorkOrderService {
     }
     private void addBreakToSpecInstructionsHtmlText(List<SnSpecInstructionsDTO>instructionList){
         for(SnSpecInstructionsDTO instruction: instructionList){
+        logger.error("TWJ-8760: Starting  addBreakToSpecInstructionsHtmlText ");
             List<SpecificInstructionEditorDTO> specInstructionEditorDTO = instruction.getSpecInstructionEditorDTO();
             for(SpecificInstructionEditorDTO specInstruction : specInstructionEditorDTO) {
                 String text = specInstruction.getText();
@@ -3400,6 +3424,7 @@ public class WorkOrderService {
                 specInstruction.setText(modifiedText);
             }
 
+        logger.error("TWJ-8760: End of addBreakToSpecInstructionsHtmlText ");
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 88B344514BA4DD74268B78E7EE56C48F2BFD370FAD644AFAE413A6616EA7482C
+// LINT_TAG 6ADC8448A3581A55E699936A95665024353687AFA475B9A4B99365168DFD37C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -186,6 +186,7 @@ public class UtilService {
     }
 
     public List<MemoTextForReportDTO> getMemoTextForReportDTO(String htmlText) {
+        logger.error("TWJ-8760: Starting  getMemoTextForReportDTO ");
         List<MemoTextForReportDTO> memoTextForReportDTOList = new ArrayList<>();
         if (isNullorEmpty(htmlText)) {
             return memoTextForReportDTOList;
@@ -274,6 +275,7 @@ public class UtilService {
                 memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
             }
         }
+        logger.error("TWJ-8760: End of getMemoTextForReportDTO ");
         return memoTextForReportDTOList;
     }
 

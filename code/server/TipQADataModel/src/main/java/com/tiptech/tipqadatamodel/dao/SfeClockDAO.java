@@ -1,4 +1,4 @@
-// LINT_TAG 883BF4D4B69226F120667C8456FEFC137B54F0E5906E384CEC97D376EA3C14CC
+// LINT_TAG E2367EF53BFB7DCF0A1B6ACEDD41090E80AFF6A37118EB16D8A1C7D47AC23A10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -35,7 +34,6 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -152,6 +150,7 @@ public class SfeClockDAO extends BaseDAO {
     }
 
     public List<SfeClockSubDTO> getSfeClockData (String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub) {
+        logger.error("TWJ-8760: Starting  getSfeClockData ");
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
@@ -187,6 +186,7 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sql.toString());
+        logger.error("TWJ-8760: SQLquery " + sql);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -205,7 +205,7 @@ public class SfeClockDAO extends BaseDAO {
             SfeClockSubDTO record = new SfeClockSubDTO(element);
             sfeClockList.add(record);
         }
-
+        logger.error("TWJ-8760: End of getSfeClockData " + sfeClockList);
         return sfeClockList;
     }
 

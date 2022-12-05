@@ -1,4 +1,4 @@
-// LINT_TAG F96D36121CA099318839A913A1104B9C281E699C848819055477213EC4BF050D
+// LINT_TAG C6205C52E3E16F73BA0B50DAC9F89A51D5713295088252DFDFC7E2D1B2E688C3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -50,5 +50,15 @@ public class SfeClockSubDTO extends SfeClock {
 
     public void setStepOrderDesc(String stepOrderDesc) {
         this.stepOrderDesc = stepOrderDesc;
+    }
+
+    @Override
+    public String toString() {
+        return "SfeClockSubDTO{" +
+                "firstname='" + firstname + '\'' +
+                ", lastname='" + lastname + '\'' +
+                ", fullName='" + fullName + '\'' +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                '}';
     }
 }
