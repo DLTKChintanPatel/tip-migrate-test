@@ -1,4 +1,4 @@
-// LINT_TAG A41378E66FB540EBD710B3CC3093F775A0FD6A3D1BD5480C984ECB98C4380484
+// LINT_TAG BE525BF05A19A47DE24FA6979F566BC42A7AD7A731C893677B68487E655BD80C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -363,8 +363,10 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
     }
 
     public GWorkOrderOperationSteps getWorkOrderOperationStepsByPk(long GWorkOrderOperStepsPk) {
+        logger.error("TWJ-8760: Starting  getWorkOrderOperationStepsByPk ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GWorkOrderOperStepsPk", GWorkOrderOperStepsPk));
+        logger.error("TWJ-8760: End of getWorkOrderOperationStepsByPk ");
         return querySingle(GWorkOrderOperationSteps.class, conditions);
     }
 

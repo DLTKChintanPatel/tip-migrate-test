@@ -1,4 +1,4 @@
-// LINT_TAG 45FA5957D323466FA4A47FD199250C18E5BA4F07F48239E43600F502D89B1B4D
+// LINT_TAG B04666E37F6BD873AD28F210FB821245C87247EC89F7DAAADE349074BD461E5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,47 @@ import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.AmCustomData;
+import com.tiptech.tipqadatamodel.domain.ApqCustomData;
+import com.tiptech.tipqadatamodel.domain.CaCustomData;
+import com.tiptech.tipqadatamodel.domain.ChCustomData;
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.DmCustomData;
+import com.tiptech.tipqadatamodel.domain.FmeCustomData;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.GUiLayout;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.domain.GtCustomData;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
+import com.tiptech.tipqadatamodel.domain.ImCustomData;
+import com.tiptech.tipqadatamodel.domain.IpCustomData;
+import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
+import com.tiptech.tipqadatamodel.domain.QChoice;
+import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.domain.QOpGroup;
+import com.tiptech.tipqadatamodel.domain.QOperation;
+import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.domain.RiCustomData;
+import com.tiptech.tipqadatamodel.domain.RskCustomData;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SrCustomData;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -262,6 +302,8 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
+
+    final static Logger logger = LogManager.getLogger(CustomDataCaptureService.class);
 
     public class AttributeClass {
 
@@ -790,6 +832,7 @@ public class CustomDataCaptureService {
     }
 
     public GetCustomElementsInBatchResponseDTO getCustomElementsInBatch(GetCustomElementsInBatchRequestDTO request) throws SQLException {
+        logger.error("TWJ-8760: Starting getCustomElementsInBatch  ");
         GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
@@ -800,10 +843,12 @@ public class CustomDataCaptureService {
             }
         }
         response.setResponseDTOList(responseDTOS);
+        logger.error("TWJ-8760: End of getCustomElementsInBatch " + response);
         return response;
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
+        logger.error("TWJ-8760: Starting getElementsByCustomRecord  ");
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
@@ -919,6 +964,7 @@ public class CustomDataCaptureService {
         response.setgUiRecordsToElements(recordsToElements);
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
+        logger.error("TWJ-8760: End of getElementsByCustomRecord ");
         return response;
     }
 
@@ -1080,6 +1126,7 @@ public class CustomDataCaptureService {
 
 
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
+        logger.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
         List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, request.getrStatus());
@@ -1088,6 +1135,7 @@ public class CustomDataCaptureService {
             response.setAssetCustomData(availableRecordAssetData);
         }
         response.setCustomElementsData(savedData);
+        logger.error("TWJ-8760: End of getSnCustomElementsDataAll ");
         return response;
     }
 
@@ -1784,7 +1832,7 @@ public class CustomDataCaptureService {
         return false;
     }
 
-    private boolean formatApplies(ConditionalFormat format, List<SnCustomElementDataDTO> elementDataList,  String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) throws Exception {
+    private boolean formatApplies(ConditionalFormat format, List<SnCustomElementDataDTO> elementDataList, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) throws Exception {
         // do conditions
         // no notifications, nothing to do
         if ( !"T".equals(format.getSendEmail()) && !"T".equals(format.getSendSms()) ) {

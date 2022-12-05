@@ -1,4 +1,4 @@
-// LINT_TAG D91C8DBAEB75BF4E3186C8E63E06C39A965CA2E59C13200200CE7B60DA2B83AC
+// LINT_TAG 93610623599CC75C0F7881FAB804C7745A877367F4459DC3F2C89CA394890039
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -620,6 +620,61 @@ public class GWorkOrderOperationSteps extends DomainBase {
 
     public void setTotalRunHours(BigDecimal totalRunHours) {
         this.totalRunHours = totalRunHours;
+    }
+
+    @Override
+    public String toString() {
+        return "GWorkOrderOperationSteps{" +
+                "GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", stepSn=" + stepSn +
+                ", groupId=" + groupId +
+                ", routeRev=" + routeRev +
+                ", operationCode='" + operationCode + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", altOperation='" + altOperation + '\'' +
+                ", operationHours=" + operationHours +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", deptCode='" + deptCode + '\'' +
+                ", reworkType='" + reworkType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", toolNum='" + toolNum + '\'' +
+                ", priorityOverrideType='" + priorityOverrideType + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", whoModifiedStep='" + whoModifiedStep + '\'' +
+                ", dateModifiedStep=" + dateModifiedStep +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostItemid=" + hostItemid +
+                ", stepOrderSub=" + stepOrderSub +
+                ", fromHost='" + fromHost + '\'' +
+                ", reworkStep='" + reworkStep + '\'' +
+                ", stepOrderMtsn=" + stepOrderMtsn +
+                ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", qtyAccepted=" + qtyAccepted +
+                ", qtyScrap=" + qtyScrap +
+                ", qtyNcr=" + qtyNcr +
+                ", qtyMfg=" + qtyMfg +
+                ", opcodeRevision=" + opcodeRevision +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", alternateGrp=" + alternateGrp +
+                ", operator='" + operator + '\'' +
+                ", GOperationHistPk=" + GOperationHistPk +
+                ", isStepReversedFromComplete='" + isStepReversedFromComplete + '\'' +
+                ", totalRunHours=" + totalRunHours +
+                '}';
     }
 }
 

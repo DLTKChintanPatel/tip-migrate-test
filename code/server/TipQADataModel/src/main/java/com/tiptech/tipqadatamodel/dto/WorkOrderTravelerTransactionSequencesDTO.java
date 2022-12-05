@@ -1,4 +1,4 @@
-// LINT_TAG 56AA6712EF3DC30B08737D49AB98A4285C3B709122025DD6809303BF0A5B2CAE
+// LINT_TAG 424F43F94FA4F92B2294E49A8514CDA5EC061785B3D3F25B57002957C1A08FDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,4 +129,19 @@ public class WorkOrderTravelerTransactionSequencesDTO {
         this.ncNumber = ncNumber;
     }
 
+    @Override
+    public String toString() {
+        return "WorkOrderTravelerTransactionSequencesDTO{" +
+                "serialNumber='" + serialNumber + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", whoModified='" + whoModified + '\'' +
+                ", opDate=" + opDate +
+                ", lotCode='" + lotCode + '\'' +
+                ", dateCodeQty=" + dateCodeQty +
+                ", deffectNumber='" + deffectNumber + '\'' +
+                ", ncStatus='" + ncStatus + '\'' +
+                ", ncSummary='" + ncSummary + '\'' +
+                ", ncNumber='" + ncNumber + '\'' +
+                '}';
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 835F39B9ABF97AE9B8B5061E37333C4E58EA380DFD30293B40D5DCC75BF40131
+// LINT_TAG 52C61FC97DFB2646F31E7F1494B3CBC61F0194A2F44E7B66432FD7EBFE7F1595
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -800,6 +800,7 @@ public class NonconformanceListService {
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
 
+    // specialHandling method From utilService may be used instead of this method
     public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;

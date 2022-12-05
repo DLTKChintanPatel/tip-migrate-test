@@ -1,4 +1,4 @@
-// LINT_TAG BE6917017AFEA3D2BE32B22E881EFC6FFFC89CC97024BAA3D74344D24BE9851F
+// LINT_TAG 9EAD323460AD2E01F061F10CB14B2AAED485640D6F7F473D56563BCF9F69F388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1349,7 +1349,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, combinedApprovalGroup.stream().toList());
+                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, combinedApprovalGroup.stream().toList(),true);
                 if(!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1732,7 +1732,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, logins, false);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);

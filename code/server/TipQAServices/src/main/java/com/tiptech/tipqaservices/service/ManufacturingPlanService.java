@@ -1,4 +1,4 @@
-// LINT_TAG CCE8FC0538CDA6BC42C5BF7AE5A4FAB31902E4C204193F44E0911371C4326D92
+// LINT_TAG 64FCA72691C86208A092147BBAE33EB7577A38D8B8151520F773883AC8935A7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1837,6 +1837,10 @@ public class ManufacturingPlanService {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+
+        if (!qOptions.getSpecialRequests().isEmpty()) {
+            utilService.specialHandling(qOptions);
+        }
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -4594,6 +4598,11 @@ public class ManufacturingPlanService {
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {
+                if ("workOrder".equals(req.getCopyStepsFrom())) {
+                    // Inactivate the existing specific instructions and remove existing specific instructions from specificInstructionsList list
+                    inactivateExistingSpecificInstructions(specificInstructionsList);
+                }
+
                 shopFloorDAO.saveOrUpdateSpecificInstructionList(specificInstructionsList);
                 updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
                 if(!previousSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
@@ -5127,6 +5136,14 @@ public class ManufacturingPlanService {
             );
         }
         return savePlanResp;
+    }
+
+    private void inactivateExistingSpecificInstructions(List<SnSpecInstructions> specificInstructionsList) {
+        List<SnSpecInstructions> instructionsToInactivate = specificInstructionsList.stream().filter(item -> "I".equals(item.getRStatus())).collect(Collectors.toList());
+        specificInstructionsList.removeIf(item -> "I".equals(item.getRStatus()));
+        if (!instructionsToInactivate.isEmpty()) {
+            shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionsToInactivate);
+        }
     }
 }
 

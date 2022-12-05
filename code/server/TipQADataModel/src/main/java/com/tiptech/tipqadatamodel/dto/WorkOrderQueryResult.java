@@ -1,4 +1,4 @@
-// LINT_TAG 8CBB05128A2789257728B824F7C7F961CD31498E164570D495CD390599DB1D6A
+// LINT_TAG 45366C2F88181AE54EB7991E2B5BF497211C9CAC55B263FF2CB3C31103BB4EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -778,5 +778,93 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "WorkOrderQueryResult{" +
+                "GWorkOrdersPk=" + GWorkOrdersPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", subjobNum='" + subjobNum + '\'' +
+                ", adddate=" + adddate +
+                ", jobdate=" + jobdate +
+                ", project='" + project + '\'' +
+                ", orderQty=" + orderQty +
+                ", partRevision='" + partRevision + '\'' +
+                ", planner='" + planner + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", schCompleteDate=" + schCompleteDate +
+                ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
+                ", templateRouteRevUsed=" + templateRouteRevUsed +
+                ", customerId='" + customerId + '\'' +
+                ", woPriority=" + woPriority +
+                ", woOffset=" + woOffset +
+                ", snPattern='" + snPattern + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", partStdCost=" + partStdCost +
+                ", workOrderType='" + workOrderType + '\'' +
+                ", configEffDate=" + configEffDate +
+                ", bomConfigId='" + bomConfigId + '\'' +
+                ", productGroup='" + productGroup + '\'' +
+                ", productSubgroup='" + productSubgroup + '\'' +
+                ", fracasIdentifier='" + fracasIdentifier + '\'' +
+                ", actualCost=" + actualCost +
+                ", workSupervisor='" + workSupervisor + '\'' +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
+                ", woRoutingTemplateRev=" + woRoutingTemplateRev +
+                ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
+                ", dateModifiedRouting=" + dateModifiedRouting +
+                ", routeRev=" + routeRev +
+                ", routingFromHost='" + routingFromHost + '\'' +
+                ", acctClassCode='" + acctClassCode + '\'' +
+                ", totalIncurredCost=" + totalIncurredCost +
+                ", repairNumber='" + repairNumber + '\'' +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", workOrderNoteMtsn=" + workOrderNoteMtsn +
+                ", attachmentGrp=" + attachmentGrp +
+                ", workOrderStatus='" + workOrderStatus + '\'' +
+                ", routeType='" + routeType + '\'' +
+                ", routeReleased='" + routeReleased + '\'' +
+                ", templateRouteNumberUsed=" + templateRouteNumberUsed +
+                ", contract='" + contract + '\'' +
+                ", factoryCode='" + factoryCode + '\'' +
+                ", templateRoutingSeqIdUsed=" + templateRoutingSeqIdUsed +
+                ", warehouse='" + warehouse + '\'' +
+                ", taskName='" + taskName + '\'' +
+                ", planningGroup='" + planningGroup + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", hostWorkOrderPriority=" + hostWorkOrderPriority +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", alternate='" + alternate + '\'' +
+                ", manufacturingPlanRequired='" + manufacturingPlanRequired + '\'' +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", planningApprovalType='" + planningApprovalType + '\'' +
+                ", woPlanningApprovalType='" + woPlanningApprovalType + '\'' +
+                ", workOrderRevision=" + workOrderRevision +
+                ", changeEventParentWorkOrder='" + changeEventParentWorkOrder + '\'' +
+                ", holdStepOrder=" + holdStepOrder +
+                ", holdStepOrderSub=" + holdStepOrderSub +
+                ", bldInvtAbbrv='" + bldInvtAbbrv + '\'' +
+                ", bldProjAbbvr='" + bldProjAbbvr + '\'' +
+                ", sasyInvtAbbrv='" + sasyInvtAbbrv + '\'' +
+                ", rmInvtAbbrv='" + rmInvtAbbrv + '\'' +
+                ", csInvtAbbrv='" + csInvtAbbrv + '\'' +
+                ", approvalMtsn=" + approvalMtsn +
+                ", attachGrpAppr=" + attachGrpAppr +
+                ", routeNumber=" + routeNumber +
+                ", proprietary='" + proprietary + '\'' +
+                ", countryCode='" + countryCode + '\'' +
+                ", partDesc='" + partDesc + '\'' +
+                ", partCriticalityCode='" + partCriticalityCode + '\'' +
+                ", lotCode='" + lotCode + '\'' +
+                ", priority='" + priority + '\'' +
+                ", prioritySequence=" + prioritySequence +
+                ", projectPriorityRating='" + projectPriorityRating + '\'' +
+                '}';
     }
 }

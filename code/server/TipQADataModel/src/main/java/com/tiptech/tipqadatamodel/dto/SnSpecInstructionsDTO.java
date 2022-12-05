@@ -1,4 +1,4 @@
-// LINT_TAG D7E690EB7F4AB2AC390B79BD622C175C272CD2FCFA6F9CCD10F7600F5B8985D2
+// LINT_TAG F5D0F96256FCA91A7C6E6FA69A6AB2C9A0A3DA717CF3FDB02798D8F05F9C54B3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -142,5 +142,25 @@ public class SnSpecInstructionsDTO {
 
     public void setSpecInstructionEditorDTO(List<SpecificInstructionEditorDTO> specInstructionEditorDTO) {
         this.specInstructionEditorDTO = specInstructionEditorDTO;
+    }
+
+    @Override
+    public String toString() {
+        return "SnSpecInstructionsDTO{" +
+                "specInstSn=" + specInstSn +
+                ", specInstRev=" + specInstRev +
+                ", specInstOrder=" + specInstOrder +
+                ", specInstMtsn=" + specInstMtsn +
+                ", dateModified=" + dateModified +
+                ", whoModified='" + whoModified + '\'' +
+                ", instImage=" + instImage +
+                ", instText='" + instText + '\'' +
+                ", editedSn=" + editedSn +
+                ", RStatus='" + RStatus + '\'' +
+                ", segmentList='" + segmentList + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", instructionCommentsDTO=" + instructionCommentsDTO +
+                ", specInstructionEditorDTO=" + specInstructionEditorDTO +
+                '}';
     }
 }
