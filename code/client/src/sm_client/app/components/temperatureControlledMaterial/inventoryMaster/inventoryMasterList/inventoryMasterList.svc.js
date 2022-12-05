@@ -1,4 +1,4 @@
-// LINT_TAG 62BC6C199FC6D7E92DA0DBE489B731AE05E8CEA1E17F52222B0E5D2342B8167F
+// LINT_TAG 4A37D603415787F3A7CB576A89D87D5B73AAC288E5819EB578243E02CE7163AA
 'use strict';
 
 class inventoryMasterListService {
@@ -246,7 +246,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'purchasingUom',
-                "caption":   lang.PURCHASE_UOM
+                "caption":   lang.PURCHASING_UOM
             },
             {
                 "alignment": 'center',

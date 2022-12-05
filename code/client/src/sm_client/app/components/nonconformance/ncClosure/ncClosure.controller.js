@@ -7,6 +7,7 @@ import GridController, { updateGridColumns } from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class ncClosureController extends NonconformanceController {
     constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
@@ -748,7 +749,7 @@ class ncClosureController extends NonconformanceController {
         };
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
+                if ( data.message && data.message != "OPERATION_COMPLETED" && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
                         this.warningMessage = this.getVariMessage( data.message);
@@ -773,6 +774,24 @@ class ncClosureController extends NonconformanceController {
                         this.warningMessage = this.getVariMessage( data.message);
                         angular.element('#warningMessNcClose').modal('show');
                     }
+                    if(data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
+                        
+                        this.getUserPreference().then(() => {
+                            if (this.ClockOffCompletingSFEOP) {
+                                this.domain.externalDomain.offClockOffWarn = true;
+                                runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                    this.domain.externalDomain.offClockOffWarn = false;
+                                    if ( result.clockedOff ) {
+                                        this.getFinalClockState();
+                                    }
+                                });
+                                const currentDate = new Date();
+                                const timestamp = currentDate.getTime();
+                                $log.info("This is the current time ", timestamp);
+                            }
+                        });
+                    }
+
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
@@ -1963,6 +1982,39 @@ class ncClosureController extends NonconformanceController {
             return false;
         }
         return true;
+    }
+
+    getUserPreference () {
+        let params = {
+            "loginId": this.userData.loginId,
+        };
+        return this.dataService.getUserPref( params ).then( result =>{
+            if ( result.data.ldata ) {
+                let userPrefdata = JSON.parse( result.data.ldata );
+                this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
+                this.defaultOperationCode = userPrefdata.defaultOperationCode;
+                this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+                this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
+            } else {
+                this.enableDefaultOperationCodeForNewTC = false;
+                this.defaultOperationCode = '';
+                this.promptWhenSNAssignTCCreateIsInited = false;
+                this.ClockOffCompletingSFEOP = false;
+            }
+        } );
+    }
+
+    getFinalClockState() {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessageDynamic = self.getVariMessage(data.data.message);
+                angular.element('#warningMessNcCloseDynamic').modal('show');
+            } else {
+                self.domain.externalDomain.sfeClockState = data.data.clock;
+            }
+        });
     }
 }
 

@@ -1372,7 +1372,7 @@ class IpInspectResultController extends IpInspectController {
                         }
                     } else {
                         //check for failed criteria without open nc's for nonTraceable because other check wont catch it
-                        if (this.inspectionData.ipRec.qtyMrb > 0) {
+                        if (this.inspectionData.ipRec.qtyMrb > 0 && this.inspectionData.ipTypeObj.preventCompleteWoNc == "T") {
                             this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT_NONTRACE;
                             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
                         } else {

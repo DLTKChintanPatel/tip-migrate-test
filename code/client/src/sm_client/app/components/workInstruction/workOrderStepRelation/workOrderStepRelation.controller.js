@@ -1,4 +1,4 @@
-// LINT_TAG 9BC89F869ECDE1FAABD913949AA2E51F43E365800AECA051521D10E7F7A99B46
+// LINT_TAG 3CACA54DD788B35F4CF736CBED9EBFC073F152A7FBFAB3371A6BD45182A27406
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -403,6 +403,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
+        this.checkIfNewRecord = true;
         //gridAddRow(this.workOrderStepGridContainer);
         let params = {
             "stepOrderSub":           1,
@@ -442,6 +443,10 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     RowValidation(data, applyingStepList) {
+        if (this.checkIfNewRecord) {
+            this.checkIfNewRecord = false;
+            return;
+        }
         let response = true;
         if (data.stepOrder) {
             if (data.operationCode) {
@@ -1624,10 +1629,10 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                 this.newRec = this.selectedStepIndex;
                 this.updatedOpSteps = [];
-
                 if (data.workOrder && data.workOrder.planApprovalStatus) {
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
+                this.getSpecificInstructionList(this.selectedStep);
             }
         });
     }
