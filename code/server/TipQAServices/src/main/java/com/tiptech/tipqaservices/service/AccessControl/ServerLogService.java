@@ -1,4 +1,4 @@
-// LINT_TAG 1BAF542876A48C15FD75FACF8FD8573BA8364CF212726389DF8570627BD8B356
+// LINT_TAG 5DD4FD456489FFA923E434941E228F87D1F4F0CBB9110DFE671416099F6C4EE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -258,15 +258,72 @@ public class ServerLogService {
     }
 
     private String getRollingFileName(String moduleName) {
-        String fileName = "";
+        String fileName;
 
         switch (moduleName) {
             case "AC":
                 fileName = "AcRollingFile";
-//                break;
+                break;
+            case "AM":
+                fileName = "AmRollingFile";
+                break;
+            case "CM":
+                fileName = "CmRollingFile";
+                break;
+            case "CA":
+                fileName = "CaRollingFile";
+                break;
+            case "CH":
+                fileName = "ChRollingFile";
+                break;
+            case "DM":
+                fileName = "DmRollingFile";
+                break;
+            case "FME":
+                fileName = "FmeRollingFile";
+                break;
+            case "GT":
+                fileName = "GtRollingFile";
+                break;
+            case "IAL":
+                fileName = "InboundInterfaceRollingFile";
+                break;
+            case "IP":
+                fileName = "IpRollingFile";
+                break;
+            case "MD":
+                fileName = "MdRollingFile";
+                break;
             case "NC":
                 fileName = "NcRollingFile";
-//                break;
+                break;
+            case "OAL":
+                fileName = "OutboundInterfaceRollingFile";
+                break;
+            case "RI":
+                fileName = "RiRollingFile";
+                break;
+            case "RSK":
+                fileName = "RskRollingFile";
+                break;
+            case "SFE":
+                fileName = "SfeRollingFile";
+                break;
+            case "SM":
+                fileName = "SmRollingFile";
+                break;
+            case "SN":
+                fileName = "SnRollingFile";
+                break;
+            case "SPC":
+                fileName = "SpcRollingFile";
+                break;
+            case "TCM":
+                fileName = "TcmRollingFile";
+                break;
+            case "TM":
+                fileName = "TmRollingFile";
+                break;
             default:
                 fileName = "RollingFile";
         }
@@ -274,14 +331,72 @@ public class ServerLogService {
         return  fileName;
     }
 
-        String fileName = "";
+    private String getLogFileName(String moduleName) {
+        String fileName;
 
         switch (moduleName) {
             case "AC":
-                fileName = "ACapp";
+                fileName = "AcModule";
+                break;
+            case "AM":
+                fileName = "AmModule";
+                break;
+            case "CM":
+                fileName = "CmModule";
+                break;
+            case "CA":
+                fileName = "CaModule";
+                break;
+            case "CH":
+                fileName = "ChModule";
+                break;
+            case "DM":
+                fileName = "DmModule";
+                break;
+            case "FME":
+                fileName = "FmeModule";
+                break;
+            case "GT":
+                fileName = "GtModule";
+                break;
+            case "IAL":
+                fileName = "InboundInterfaceModule";
+                break;
+            case "IP":
+                fileName = "IpModule";
+                break;
+            case "MD":
+                fileName = "MdModule";
                 break;
             case "NC":
-                fileName = "NCapp";
+                fileName = "NcModule";
+                break;
+            case "OAL":
+                fileName = "OutboundInterfaceModule";
+                break;
+            case "RI":
+                fileName = "RiModule";
+                break;
+            case "RSK":
+                fileName = "RskModule";
+                break;
+            case "SFE":
+                fileName = "SfeModule";
+                break;
+            case "SM":
+                fileName = "SmModule";
+                break;
+            case "SN":
+                fileName = "SnModule";
+                break;
+            case "SPC":
+                fileName = "SpcModule";
+                break;
+            case "TCM":
+                fileName = "TcmModule";
+                break;
+            case "TM":
+                fileName = "TmModule";
                 break;
             default:
                 fileName = "app";
