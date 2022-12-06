@@ -1,4 +1,4 @@
-// LINT_TAG 5F2529A2233528270FE66128DE98C07B7E04A77DAB6531D41E20861AADA32BE2
+// LINT_TAG 2388A3B4E20B07DD614F755E137EA758F1C20BCECA22DD6B00415A7D11C521CC
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -59,5 +59,17 @@ public class ShopDataBatchForReportDTO {
 
     public void setPieceLevelSerialDTOList(List<PieceLevelSerialDTO> pieceLevelSerialDTOList) {
         this.pieceLevelSerialDTOList = pieceLevelSerialDTOList;
+    }
+
+    @Override
+    public String toString() {
+        return "ShopDataBatchForReportDTO{" +
+                "batchNumber='" + batchNumber + '\'' +
+                ", batchSerials='" + batchSerials + '\'' +
+                ", quantity=" + quantity +
+                ", workorderQty=" + workorderQty +
+                ", dataSegmentTypesDTO=" + dataSegmentTypesDTO +
+                ", pieceLevelSerialDTOList=" + pieceLevelSerialDTOList +
+                '}';
     }
 }

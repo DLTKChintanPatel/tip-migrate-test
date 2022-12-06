@@ -1,21 +1,22 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: tab
-       date: 06/09/2021
-   versions: 10.0.0.16
-      issue: TWJ-5392
-       desc: Added ENABLED_SECURED_FILE_SYSTEM to G_SETUP
+   Copyright (C) TIP Technologies, Inc. 1989-2022
+   mods by: Enosis
+   date: 12/02/2022
+   versions: 10.0.0.17
+   issue: TWJ-8656
+   desc: Add REVISED_BY field in SFE_CLOCK table.
 */
-set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  
 BEGIN
-  filename := 'o210609a';
-  res := update_begin_step(filename, '10.0.0.16');
+  filename := 'o221202b';
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -27,20 +28,23 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+      
+      
+      BEGIN
+		Execute Immediate
+		'ALTER TABLE SFE_CLOCK ADD REVISED_BY VARCHAR2(8 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 
-	BEGIN
-	  Execute Immediate 'ALTER TABLE G_SETUP ADD ENABLE_SECURED_FILE_SYSTEM VARCHAR2(1 CHAR) DEFAULT ''F''';
-	EXCEPTION
-	  WHEN column_exists THEN
-		NULL;
-	END;
-
-	  -- ----------------------------------------------------------------------
+      
+      -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
-	
+      commit;
+
     end;
   End If;
 END;

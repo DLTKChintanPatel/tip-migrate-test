@@ -1,4 +1,4 @@
-// LINT_TAG D23A01B9667987A65716005405FA26CFC391B7DA163BFDFFD7CA05025DA08DC1
+// LINT_TAG 21E833A836DDA9FFB6C9B83BEA10A4057A159B9231B4D386580B9C999551DDB9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -881,5 +881,94 @@ public class SnTransHist  extends DomainBase {
 
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "SnTransHist{" +
+                "snTransHistPk=" + snTransHistPk +
+                ", serialnum='" + serialnum + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", operation='" + operation + '\'' +
+                ", opdatetime=" + opdatetime +
+                ", operator='" + operator + '\'' +
+                ", defectnum='" + defectnum + '\'' +
+                ", component='" + component + '\'' +
+                ", designate='" + designate + '\'' +
+                ", compvend='" + compvend + '\'' +
+                ", transHistMtsn=" + transHistMtsn +
+                ", operresp='" + operresp + '\'' +
+                ", queTimeHrs=" + queTimeHrs +
+                ", retestInsp='" + retestInsp + '\'' +
+                ", defectQty=" + defectQty +
+                ", ncsn=" + ncsn +
+                ", snsn=" + snsn +
+                ", failureSn=" + failureSn +
+                ", failureGrouping=" + failureGrouping +
+                ", failureParent=" + failureParent +
+                ", essSetNumber=" + essSetNumber +
+                ", essSetPosition=" + essSetPosition +
+                ", essOccuranceNum=" + essOccuranceNum +
+                ", essSessionSn=" + essSessionSn +
+                ", essTestdate=" + essTestdate +
+                ", dpmCounted='" + dpmCounted + '\'' +
+                ", attachmentGrp=" + attachmentGrp +
+                ", defectPopupSn=" + defectPopupSn +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", partRev='" + partRev + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", workOrder='" + workOrder + '\'' +
+                ", prevWorkOrder='" + prevWorkOrder + '\'' +
+                ", ncnumber='" + ncnumber + '\'' +
+                ", ncLetter='" + ncLetter + '\'' +
+                ", lineQty=" + lineQty +
+                ", workCenter='" + workCenter + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", accepted='" + accepted + '\'' +
+                ", dateCodeQuantity=" + dateCodeQuantity +
+                ", lotCode='" + lotCode + '\'' +
+                ", revision=" + revision +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", isTextRevised='" + isTextRevised + '\'' +
+                ", isAttachmentRevised='" + isAttachmentRevised + '\'' +
+                ", snPopupType='" + snPopupType + '\'' +
+                ", customPopRevision=" + customPopRevision +
+                ", storedUid='" + storedUid + '\'' +
+                ", rawUid='" + rawUid + '\'' +
+                ", concatenatedUid='" + concatenatedUid + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", heatCode='" + heatCode + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", fromHost='" + fromHost + '\'' +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", traceCode='" + traceCode + '\'' +
+                ", nextOperationStepOrder=" + nextOperationStepOrder +
+                ", locateCode='" + locateCode + '\'' +
+                ", factoryCode='" + factoryCode + '\'' +
+                ", nextOperation='" + nextOperation + '\'' +
+                ", inspectPartRevision='" + inspectPartRevision + '\'' +
+                ", stepOrderSub=" + stepOrderSub +
+                ", nextOperationStepOrderSub=" + nextOperationStepOrderSub +
+                ", reworkStep='" + reworkStep + '\'' +
+                ", uidConfirmed='" + uidConfirmed + '\'' +
+                ", dateUidConfirmed=" + dateUidConfirmed +
+                ", whoUidConfirmed='" + whoUidConfirmed + '\'' +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", opcodeRevision=" + opcodeRevision +
+                ", overrideAttachmentGrp=" + overrideAttachmentGrp +
+                ", overrideBy='" + overrideBy + '\'' +
+                ", overrideMtsn=" + overrideMtsn +
+                ", workShift='" + workShift + '\'' +
+                ", supervisor='" + supervisor + '\'' +
+                ", commentsMtsn=" + commentsMtsn +
+                ", batchNumber='" + batchNumber + '\'' +
+                ", commentText='" + commentText + '\'' +
+                ", isCommentRevised='" + isCommentRevised + '\'' +
+                '}';
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 72ADDB006FBCE9DC87F3D84446CF8088DCAA9532738CE9530CFE41C111BFECF3
+// LINT_TAG 303F7947EE077D5ADADFA53717B283502AD8B3421A641EED773348AB5FC1128E
 
 package com.tiptech.tipqaservices.service;
 
@@ -1529,6 +1529,7 @@ public class NonconformanceService {
         String outboundNcType = gBusinessUnit.getNcTransType();
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         if (outboundActivated && (outboundNcType.equals(outboundType) || "B".equals(outboundNcType))) { //lgh 12/15/2015: "B" indicates both at create and close.
+
             nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit,outboundType);
         }
     }
@@ -1596,6 +1597,10 @@ public class NonconformanceService {
 
         if(aRequest.getReleaseNum() != null){
             nonconformance.setReleaseNum(aRequest.getReleaseNum());
+        }
+
+        if(aRequest.getSiteCode() != null && StringUtils.isNotEmpty(aRequest.getSiteCode())){
+            nonconformance.setSiteCode(aRequest.getSiteCode());
         }
         //lgh: make sure nullable fields have default values, since we aren't passing these up from the client yet. Maybe do this before BeanUtils.copyPoperties?
         nonconformance.setNcRev("A");
@@ -8085,6 +8090,8 @@ public class NonconformanceService {
 
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
+        }else if(inspectionResponse.isOperationStepComplete()){
+            response = "OPERATION_COMPLETED";
         }
         return response;
     }

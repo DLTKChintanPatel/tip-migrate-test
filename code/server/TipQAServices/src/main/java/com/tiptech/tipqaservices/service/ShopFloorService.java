@@ -1,4 +1,4 @@
-// LINT_TAG 6B7C23965FCA2ADA106FE2734EF10E1D66ABD353D65881122423C05152844C00
+// LINT_TAG 70F47FB7E30CF2DA59983DEB07D97AE7AB5D1609238113E5E1589E220A71D2FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,8 +47,180 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerParts;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GProjectTask;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
+import com.tiptech.tipqadatamodel.domain.SfeClock;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
+import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockedInDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
+import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.OpCodeSpecificSerializedGroupCreateInfoDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
+import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
+import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataApiRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
+import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockRetDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
+import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
+import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
+import com.tiptech.tipqadatamodel.dto.UidDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepBatchDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -202,7 +374,6 @@ import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.file.Files;
-import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -1597,6 +1768,7 @@ public class ShopFloorService {
                                                                       List<String> businessUnits,
                                                                       long changeEventNum,
                                                                       AdditionalParamsToFetchInstruction additionalParams) {
+        logger.error("TWJ-8760: Starting WorkInstructionUptoChangeEvent ");
         List<SnSpecInstructions> instructions = snSpecInstDAO.getSnSpecInstructionUptoChangeEvent(session, workOrder, businessUnits, changeEventNum, additionalParams);
         List<SnSpecInstructions> activeInstructions = new ArrayList<>();
         for(SnSpecInstructions inst: instructions) {
@@ -1615,10 +1787,12 @@ public class ShopFloorService {
                 activeInstructions.add(inst);
             }
         }
+        logger.error("TWJ-8760: End of WorkInstructionUptoChangeEvent " + activeInstructions);
         return activeInstructions;
     }
 
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req, Session session ) throws SQLException {
+        logger.error("TWJ-8760: Starting  getInstructionData ");
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
         List<String> buList = new ArrayList<>();
@@ -1629,6 +1803,7 @@ public class ShopFloorService {
         SnSetupDTO snSetup = session != null ?
                 snSetUpDAO.getSnSetup(session, userInfo.getBusinessUnit())
                 : snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        logger.error("TWJ-8760: Successfully Fetched snSetup " + snSetup);
         if("T".equals(snSetup.getTurnOffPartRevSpecInst())) {
             /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
             req.setPartRevision(null);
@@ -1636,7 +1811,7 @@ public class ShopFloorService {
         GWorkOrders gWorkOrders = session != null ?
                 workOrderDAO.getGWorkOrder(session, req.getWorkOrder(), buList)
                 : workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
-
+        logger.error("TWJ-8760: Successfully Fetched gWorkOrders " + gWorkOrders);
         if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
         }
@@ -1722,11 +1897,13 @@ public class ShopFloorService {
         if(req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
             operationCode = session != null ? operationDAO.getOperationByHist(req.getGOperationHistPk(), session)
                     : operationDAO.getOperationByHist(req.getGOperationHistPk());
+            logger.error("TWJ-8760: Successfully Fetched operationCode " + operationCode);
         } else if(req.getOpcodeRevision()!=null) {
             // TODO: should get from operationHistPk of step
             operationCode = session != null ?
                     operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision(), session)
                     : operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+            logger.error("TWJ-8760: Successfully Fetched operationCode " + operationCode);
         }
 
         if (!instructions.isEmpty()) {
@@ -1771,6 +1948,7 @@ public class ShopFloorService {
                 attReq.setModuleType( "SN" );
                 attReq.setrStatus( "A" );
                 inst.setAttatchment(session != null ? attachmentsService.getAttachment(session, attReq, false ) : attachmentsService.getAttachment( attReq ) );
+                logger.error("TWJ-8760: Successfully Fetched Attachment " + inst.getAttatchment());
             }
 
             if ( temp.getSpecInstMtsn() != null && temp.getSpecInstMtsn() > 0 ) {
@@ -1782,6 +1960,7 @@ public class ShopFloorService {
                 inst.setMemoText(session != null
                         ? memoService.getMemoText( memoReq, temp.getBusinessUnit(), false, session ).getMemoHtml()
                         : memoService.getMemoText( memoReq, temp.getBusinessUnit(), false ).getMemoHtml());
+                logger.error("TWJ-8760: Successfully Fetched memoText " + inst.getMemoText());
             }
 
             if(temp.getAttachmentGrp() != 0) {
@@ -1793,6 +1972,7 @@ public class ShopFloorService {
             CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SNS", null, 0L, temp.getBusinessUnit());
             CustomElementGetResponseDTO customElementDetails = session != null ? customDataCaptureService.getElementsByCustomRecord(session, custElementReq)
                     : customDataCaptureService.getElementsByCustomRecord(custElementReq);
+            logger.error("TWJ-8760: Successfully Fetched customElementDetails " + customElementDetails);
             if(customElementDetails != null) {
                 inst.setCustomElementsData(customElementDetails.getElements());
                 inst.setCustomRecordDetail(customElementDetails.getCustomRecordDetail());
@@ -1826,6 +2006,7 @@ public class ShopFloorService {
            }
            response.setInstructionConcatenated(concat);
         }
+        logger.error("TWJ-8760: End of instructionData " + response);
         return response;
     }
 
@@ -2082,7 +2263,7 @@ public class ShopFloorService {
             SfeClock newClock = request.getSfeClock();
             String loginId = newClock.getLoginid() != null ? newClock.getLoginid() : userInfo.getLoginId();
             String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
-
+            newClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? newClock.getLoginid() : request.getLoginAuthenticated());
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
             if ( lastClock != null ) {
@@ -2221,6 +2402,7 @@ public class ShopFloorService {
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                    newSfeClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? sfeClock.getLoginid() : request.getLoginAuthenticated());
                 }
 
                 String clockBusinessUnit = !isNullorEmpty(sfeClock.getBusinessUnit()) ? sfeClock.getBusinessUnit() : userInfo.getBusinessUnit();
@@ -6419,6 +6601,7 @@ public class ShopFloorService {
     }
 
     public TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationDataForAllBatches(TimeLapseOperationDataRequestDTO request, Boolean isFromWarning) throws SQLException{
+        logger.error("TWJ-8760: Starting  getTimeLapseOperationDataForAllBatches ");
         TimeLapseOperationDataForAllBatchesResponseDTO response = new TimeLapseOperationDataForAllBatchesResponseDTO();
         List <TimeLapseOperationDataResponseDTO> timeLapseDataListForBatch = new ArrayList<>();
         List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn(), request.getModulePk());
@@ -6484,6 +6667,7 @@ public class ShopFloorService {
         timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));
         response.setTimeLapseOperationDataList(timeLapseDataListForBatch);
         response.setTimeLapseBatchSelectList(timeLapseBatchSelectList);
+        logger.error("TWJ-8760: End of getTimeLapseOperationDataForAllBatches " + response);
         return response;
     }
 
@@ -7722,6 +7906,7 @@ public class ShopFloorService {
     }
 
     private void filterSpecInstBySpecInstSn(Session session, long planNumber, long planRevision, List<SnSpecInstructions> filteredSpecificInstructions, List<SnSpecInstructions> instructionList, List<String> businessUnitList) {
+        logger.error("TWJ-8760: Starting filterSpecInstBySpecInstSn  ");
         final List<SnSpecInstructionsExt> instructionsExtList = session != null ?
                 shopFloorDAO.getSpecificInstructionExtByPlan(session, planNumber, planRevision, businessUnitList)
                 : shopFloorDAO.getSpecificInstructionExtByPlan(planNumber, planRevision, businessUnitList);
@@ -7738,6 +7923,7 @@ public class ShopFloorService {
             inst.setPlanNumber(planNumber);
             inst.setPlanRevision(planRevision);
         }
+        logger.error("TWJ-8760: End of filterSpecInstBySpecInstSn ");
     }
 
     public BaseDTO overrideDataSegment(DataSegmentOverrideRequestDTO request) {
@@ -7769,6 +7955,7 @@ public class ShopFloorService {
 
     private List<SnSpecInstructions> filterSpecInstructions(Session session, List<SnSpecInstructions> instructions, SFEInstructionDataRequestDTO request,
                                                             GOperation operationCode, GWorkOrders workOrder, List<String> buList) {
+        logger.error("TWJ-8760: Starting filterSpecInstructions  ");
         List<SnSpecInstructions> resultList = new ArrayList<>();
 
         if (!isNull(workOrder) && workOrder.getPlanNumber() > 0L && workOrder.getPlanRevision() > 0L) {
@@ -7788,7 +7975,7 @@ public class ShopFloorService {
             }
         }
 
-
+        logger.error("TWJ-8760: End of filterSpecInstructions ");
         return resultList;
     }
 

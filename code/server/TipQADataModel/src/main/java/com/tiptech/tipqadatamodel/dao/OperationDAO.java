@@ -1,4 +1,4 @@
-// LINT_TAG A44E9173FEC5664635949C23130B86DC4C6E75BA95FB77E646330225046F51B2
+// LINT_TAG 9EE661A0E1BB74A971795CAC63B52228EE289CFF965C585B8404C36BB2F3AE21
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -101,6 +101,7 @@ public class OperationDAO extends BaseDAO {
     }
 
     public GOperation getOperationByHist(Long gOperationHistPk, Session session) {
+        logger.error("TWJ-8760: Starting  getOperationByHist ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", gOperationHistPk));
         GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
@@ -128,8 +129,10 @@ public class OperationDAO extends BaseDAO {
             if(StringHelper.isNullorEmpty(gOp.getCommonOperation())) {
                 gOp.setCommonOperation("T");
             }
+            logger.error("TWJ-8760: End of getOperationByHist ");
             return gOp;
         } else {
+            logger.error("TWJ-8760: End of getOperationByHist ");
             return null;
         }
     }
@@ -154,6 +157,7 @@ public class OperationDAO extends BaseDAO {
     
     public GOperation getOperationByRev(String operationCode, List<String> businessUnits, Long planNumber, Long planRevision,
                                         long revision, Session session) {
+        logger.error("TWJ-8760: Starting  getOperationByRev ");
 
         GOperation operationObj = new GOperation();
         GOperation operationObjCurrent = getOperation(session, operationCode, planNumber, planRevision, businessUnits);
@@ -188,7 +192,7 @@ public class OperationDAO extends BaseDAO {
                 operationObj.setAllowEditPieceLevelData(ext == null ? "F" : ext.getAllowEditPieceLevelData());
             }
         }
-        
+        logger.error("TWJ-8760: End of getOperationByRev ");
         return operationObj;
     }
     
@@ -427,6 +431,7 @@ public class OperationDAO extends BaseDAO {
     public GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit,
             Long planNumber, Long planRevision,
             long revision){
+        logger.error("TWJ-8760: Starting  getOperationCodeExtensionByRev ");
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GOperationExt.class); // since it uses composite key, we cannot use criteria builder here
@@ -446,6 +451,7 @@ public class OperationDAO extends BaseDAO {
         }
         cr.add(Restrictions.eq("revision", revision));
         GOperationExt result = (GOperationExt) cr.uniqueResult();
+        logger.error("TWJ-8760: End of getOperationCodeExtensionByRev ");
         return result;
     }
     
@@ -1548,10 +1554,12 @@ public class OperationDAO extends BaseDAO {
 
     public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber,
                                               Long planRevision, long opcodeRevision, Session session) {
+        logger.error("TWJ-8760: Starting  getOperationCodeForStep ");
         GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision, session);
         if (isNull(operation) || operation.getGOperationPk() == 0) {
             operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision, session);
         }
+        logger.error("TWJ-8760: End of getOperationCodeForStep ");
         return operation;
     }
 

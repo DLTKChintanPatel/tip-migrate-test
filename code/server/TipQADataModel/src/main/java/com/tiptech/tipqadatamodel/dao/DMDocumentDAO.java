@@ -1,4 +1,4 @@
-// LINT_TAG 962E280A7D0AC4572BE19429736882A2B0DBF747F01EECAAEF6EACE0C8D16393
+// LINT_TAG 4EB67C34A347ABA52F3BF3C25D289DD4B22A675FC3AD22FC2434139383A7DA7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -450,7 +450,11 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
         sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
         sql.append( "     FROM dm_document_hist x \n" );
-        sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+        if (req.getFromDmViewer()) {
+            sql.append("      WHERE x.DM_STATUS = 'REL' \n");
+        } else {
+            sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+        }
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
         if(req.isAuthenticated()) {
@@ -491,7 +495,7 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        if ("T".equals(req.getIsForAttachmentBar()) || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
+        if ("T".equals(req.getIsForAttachmentBar()) || req.getFromDmViewer() || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
@@ -1229,6 +1233,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
+        logger.error("TWJ-8760: Starting  getLatestReleasedDocRev ");
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT hist.doc_rev \n" );
         sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
@@ -1239,6 +1244,7 @@ public class DMDocumentDAO extends BaseDAO {
                 " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
+        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<String> revList = query.list();
@@ -1259,6 +1265,7 @@ public class DMDocumentDAO extends BaseDAO {
                 }
             }
         }
+        logger.error("TWJ-8760: End of getLatestReleasedDocRev ");
         return Integer.toString(major) + minor;
     }
 

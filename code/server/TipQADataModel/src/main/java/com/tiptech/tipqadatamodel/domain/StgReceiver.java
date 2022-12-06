@@ -1,4 +1,4 @@
-// LINT_TAG 25BE43A72190E3879B45508642EC31FB8D9A6A3CD65C1FE81981C447B6BA22FC
+// LINT_TAG 544314CF08E8E6D0E27CE8BD8FF41884A308EC85B405F1DA438DD7C94E0EE773
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -54,6 +54,8 @@ public class StgReceiver extends StgMasterBase {
     private String custom3;
     private String inspectionStatusCode;
     private String partGroup;
+
+    private String purchasingUom;
 
     public String getWorkOrder() {
         return workOrder;
@@ -437,6 +439,14 @@ public class StgReceiver extends StgMasterBase {
 
     public void setPartGroup(String partGroup) {
         this.partGroup = partGroup;
+    }
+
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
     }
 
     @Override

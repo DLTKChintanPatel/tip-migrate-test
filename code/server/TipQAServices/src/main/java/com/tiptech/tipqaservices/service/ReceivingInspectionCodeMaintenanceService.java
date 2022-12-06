@@ -1,4 +1,4 @@
-// LINT_TAG DC7906D0C5D305D5E23EA5D34DF46F2F38B8DB2FC1470C58057236D4D3ACDE5F
+// LINT_TAG 20DD0420576CB84DE23331047213287DCDD714E121B95923573092AA16147CD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1890,6 +1890,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
         parameters.put("finalQry", scheduleData.get(0).getFinalQry());
         parameters.put("inspByFullName", accessControlDAO.getLoginIdFullName(scheduleData.get(0).getInspBy()));
+        parameters.put("purchasingUom", scheduleData.get(0).getPurchasingUom());
         scheduleData.get(0).setWhoModified(scheduleData.get(0).getWhoModified() + "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getWhoModified()));
         scheduleData.get(0).setWhoModified(scheduleData.get(0).getStartedBy()+ "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getStartedBy()));
         }
