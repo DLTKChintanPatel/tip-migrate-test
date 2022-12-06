@@ -1,4 +1,4 @@
-// LINT_TAG EBC999BCCC4E54996569D1C88148090973838B8AE452CEA9CFFA52A7DA995A22
+// LINT_TAG 21485F16340F9DAEDE41D117DC9C03D11D762E16915BC0676B9967081A26D41F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -50,7 +49,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -165,7 +163,6 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
@@ -265,9 +262,6 @@ public class InterfaceService {
 
     @Autowired
     NotificationTemplateService notificationTemplateService;
-
-    @Autowired
-    private SfeClockDAO sfeClockDAO;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
@@ -660,27 +654,7 @@ public class InterfaceService {
             String jsonString = mapper.writeValueAsString(res);
             response.getAgentInfo().setAgentOptionsString(jsonString);
         }
-        this.insertClockOutRecordInSfeClockTable();
         return response;
-    }
-
-    public void insertClockOutRecordInSfeClockTable() throws Exception {
-        List<AgentInfoDTO>  agentInfoDTOList = interfaceDAO.getAgentDetail(userInfo.getBusinessUnit(), "labordatasync", null, null);
-        int autoCleanupThreshold = 24;
-        if (!isNull(agentInfoDTOList) && !agentInfoDTOList.isEmpty() && !isNull(agentInfoDTOList.get(0).getAgentOptions()) && agentInfoDTOList.get(0).getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold != null) {
-            autoCleanupThreshold = agentInfoDTOList.get(0).getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold.intValue();
-        }
-        Date tresholdDate = dateUtils.addOrSubtractMinutes(dateUtils.getCurrentUTCDate(), autoCleanupThreshold * -60);
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClockInRecords(tresholdDate);
-        for (SfeClock sfeClock: sfeClockList) {
-            SfeClock newSfeClock = new SfeClock();
-            BeanUtils.copyProperties(sfeClock, newSfeClock);
-            newSfeClock.setSfeClockPk(0);
-            newSfeClock.setClockSn(0);
-            newSfeClock.setTransactType("O");
-            newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
-            sfeClockDAO.saveSfeClockRecord(newSfeClock);
-        }
     }
 
     private AgentInfoDTO fillUpAgentInfoDTOForScheduleInfo(String agentType, String interfaceType, String agentOptionsString) throws IOException, SQLException {
