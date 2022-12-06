@@ -11581,3 +11581,5 @@ EMAIL_LOGS = Email Logs
 EMAIL_REQUIRED = Email Required
 TO_EMAIL = To Email
 CC_EMAIL = CC Email
+NO_LOGS_FOUND_FOR_VARIED_REASONS = No logs were found while performing this action, this could be due to multiple reasons, please ensure a module was selected prior to selecting email logs or there may simply be no active log files to view/email.
+LOG_TOO_LARGE_FOR_EMAIL_CONTACT_ADMINISTRATOR = The Log files you are trying to send are too large for an email, please reach out to your administrator to pull the server logs for you.

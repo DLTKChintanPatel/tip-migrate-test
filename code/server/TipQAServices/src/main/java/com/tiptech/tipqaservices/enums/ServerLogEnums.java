@@ -1,4 +1,4 @@
-// LINT_TAG 3DBF5534C4CDE06D0A2F5819367F68B0CEE7767EB2DB5069926AF517E11EEEF9
+// LINT_TAG CF2F6C990FC536FED09F2131CF590B47A26D2D61674D638379574FE5395B0D7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,8 +44,9 @@ public enum ServerLogEnums {
             }
         }
 
-        if (logLevelRegex.length() > 0)
-        logLevelRegex = "(".concat(logLevelRegex.concat(")"));
+        if (logLevelRegex.length() > 0) {
+            logLevelRegex = "(".concat(logLevelRegex.concat(")"));
+        }
         return  logLevelRegex;
     }
 

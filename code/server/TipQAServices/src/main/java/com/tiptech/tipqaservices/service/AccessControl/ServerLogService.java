@@ -1,4 +1,4 @@
-// LINT_TAG CF23E4F297BA68F67AE3547CD6C2B466A415ABDE748AAB508F5533D2AB56D574
+// LINT_TAG 1BAF542876A48C15FD75FACF8FD8573BA8364CF212726389DF8570627BD8B356
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service.AccessControl;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.ModuleLogLevelDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -20,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.EmailWithAttachmentSendDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import com.tiptech.tipqaservices.enums.ServerLogEnums;
 import com.tiptech.tipqaservices.service.AttachmentsService;
@@ -40,19 +43,27 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqaservices.service.ReportService.convertToZipIncludingSubFolders;
 import static java.util.Objects.isNull;
 
 /**
@@ -78,9 +89,6 @@ public class ServerLogService {
     private InterfaceReportsDAO interfaceReportsDAO;
 
     @Autowired
-    private ThreadExecutorService executorService;
-
-    @Autowired
     NotificationService notificationService;
 
     @Autowired
@@ -89,23 +97,23 @@ public class ServerLogService {
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
 
+    @Autowired
+    AttachmentsDAO attachmentsDAO;
+
+    private static final int ATTACHMENT_SIZE_LIMIT = 10000000;
+
     final static Logger logger = LogManager.getLogger(ServerLogService.class);
     
     public ServerLogResponseDTO getServerLogForView(ServerLogRequestDTO request) throws Exception{
-        ServerLogResponseDTO response = new ServerLogResponseDTO();
-
-        response = getServerLogsForSingleModule(request);
-
-        return response;
+        return getServerLogsForSingleModule(request);
     }
 
     ServerLogResponseDTO getServerLogsForSingleModule(ServerLogRequestDTO request) throws Exception{
         flushAllServerLogs();
 
         ServerLogResponseDTO response = new ServerLogResponseDTO();
-        String finalLogMsg = "";
+        StringBuilder finalLogMsg = new StringBuilder();
         Date startTime = getStartTimeForFetchingLogs(request.getLogDuration());
-        String lineSeparator = System.getProperty("line.separator");
         Date lastCheckedDate = dateUtils.getTruncateDBDate();
 
         List<String> fileNames;
@@ -115,38 +123,41 @@ public class ServerLogService {
             try {
                 byte[] arr = getLogFileBuffers(fileName);
 
-                String orig = new String(arr);
-                String test = orig.concat("0000-00-00 00:00:00");
+                String s = new String(arr, StandardCharsets.UTF_8);
+                StringBuilder sb = new StringBuilder(s);
+                sb.append("0000-00-00 00:00:00");   // Adding dummy date time to match the regex for the last log entry
 
                 String logLevel = ServerLogEnums.getLogLevelRegex(request.getLogLevel());
 
-                String patternString = "(?<time>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})"+ " "
+                String patternString = "(?<dateTime>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})"+ " "
                         + "(?<level>" + logLevel + ")" + " (.+?)(?=\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})";
 
                 Pattern pattern = Pattern.compile(patternString, Pattern.DOTALL);
-                Matcher matcher = pattern.matcher(test);
-
-//              List<String> listMatches = new ArrayList<>();
+                Matcher matcher = pattern.matcher(sb);
 
                 while(matcher.find()) {
-                    String date = matcher.group(1);
-                    String level = matcher.group(2);
-                    boolean includeLog = isLogDateValid(startTime, date);
+                    String dateTime = matcher.group("dateTime");
+                    String level = matcher.group("level");
+                    boolean includeLog = isLogDateValid(startTime, dateTime);
                     if (!includeLog) {
-                        break;
+                        break;  // Discontinuing based on log time
                     }
-                    includeLog = includeLog && isLogLevelValid(request.getLogLevel(), level);
+
+                    includeLog = isLogLevelValid(request.getLogLevel(), level);
                     if (includeLog) {
-                        finalLogMsg += matcher.group(0) + lineSeparator;
+                        finalLogMsg.append(matcher.group(0));
                     }
-//                  listMatches.add(matcher.group(0));
                 }
             } catch (Exception ex) {
                 logger.error(ex.getMessage());
             }
         }
 
-        response.setLogMsg(finalLogMsg);
+        if (finalLogMsg.length() == 0) {
+            response.setMessage("NO_LOGS_FOUND_FOR_VARIED_REASONS");
+        } else {
+            response.setLogMsg(finalLogMsg.toString());
+        }
         return response;
     }
 
@@ -155,50 +166,20 @@ public class ServerLogService {
         for(final org.apache.logging.log4j.core.Logger logger : logCtx.getLoggers()) {
             for(final Appender appender : logger.getAppenders().values()) {
                 if(appender instanceof AbstractOutputStreamAppender) {
-                    ((AbstractOutputStreamAppender) appender).getManager().flush();
+                    ((AbstractOutputStreamAppender<?>) appender).getManager().flush();
                 }
             }
         }
     }
 
     private Date getStartTimeForFetchingLogs(Integer reqLogDuration) {
-        Date currentDate = dateUtils.addDays(dateUtils.getCurrentUTCDate(), -4);
-        Integer logDuration = isNull(reqLogDuration) ? -15 : reqLogDuration;
-//        logDuration = -(2*1440);
-        Date startTime = dateUtils.addOrSubtractMinutes(currentDate, logDuration);
-        return  startTime;
-    }
-
-    private boolean verifyIfNewLog(String[] splited, String targetLogLevel) {
-        boolean result = true;
-
-        if (splited.length < 2 || isNull(dateUtils.getDateFromISOString(splited[0] + " " + splited[1]))) {
-            result = false;
-        }
-
-
-        if (splited.length < 3 || !isValidLogLevel(targetLogLevel)) {
-            result = false;
-        }
-
-        return result;
-    }
-
-    private boolean shouldIncludeLog(String[] splited, String targetLogLevel, Date startTime) {
-        boolean result = false;
-
-        Date logDateTime = dateUtils.getDateFromISOString(splited[0] + " " + splited[1]);
-        ServerLogEnums logLevel = ServerLogEnums.valueOf(splited[2]);
-
-        if (logDateTime.after(startTime) && ServerLogEnums.valueOf(targetLogLevel).isLowerOrEqualPrecedent(logLevel)) {
-            result = true;
-        }
-
-        return result;
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        int logDuration = isNull(reqLogDuration) ? -60 : reqLogDuration;
+        return DateUtils.addOrSubtractMinutes(currentDate, logDuration);
     }
 
     private boolean isLogDateValid (Date startTime, String logDateString) {
-        Date logDateTime = dateUtils.getDateFromISOString(logDateString);
+        Date logDateTime = DateUtils.getDateFromISOString(logDateString);
         return logDateTime.after(startTime);
     }
 
@@ -207,20 +188,13 @@ public class ServerLogService {
         return ServerLogEnums.valueOf(targetLogLevel).isLowerOrEqualPrecedent(level);
     }
 
-    public boolean isValidLogLevel(String validatingLogLevel) {
-        ServerLogEnums[] logLevels = ServerLogEnums.values();
-        boolean isValidLoglevel = Arrays.stream(logLevels).anyMatch(item -> item.getValue().equals(validatingLogLevel));
-        return  isValidLoglevel;
-    }
-
     private String getParentDirForServerLog() {
         String webAppContextPath = context.getRealPath("");
         return webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "server-log";
     }
 
-    private String getTemporaryServerLogPath(String parentDir, String module, String logLevel,
-                                             String fileNameDateString, String index) {
-        String serverLogPath = parentDir + File.separator + getLogFileName(module, false);
+    private String getTemporaryServerLogPath(String parentDir, String module, String logLevel, String fileNameDateString) {
+        String serverLogPath = parentDir + File.separator + getLogFileName(module);
 
         if (!isNull(logLevel)) {
             serverLogPath = serverLogPath + "-" + logLevel;
@@ -228,11 +202,8 @@ public class ServerLogService {
         if (!isNull(fileNameDateString)) {
             serverLogPath = serverLogPath + "-" + fileNameDateString;
         }
-        if (!isNull(index)) {
-            serverLogPath = serverLogPath + "-" + index;
-        }
-        return serverLogPath + File.separator + getLogFileName(module, false) + "-" + fileNameDateString
-                + (!isNull(index) ? "-" + index :"");
+
+        return serverLogPath + File.separator + getLogFileName(module) + "-" + fileNameDateString;
     }
 
     private List<String> getFilenames(ServerLogRequestDTO request, Date logDate) throws Exception {
@@ -244,29 +215,25 @@ public class ServerLogService {
         RollingFileAppender rollingFileAppender = config.getAppender(logFileName);
 
         // If it is the current date, then, target log file should be scanned as well.
-        if ((isNull(logDate) || dateUtils.getDateHour().compareTo(dateUtils.getLastTimeOfDate(logDate)) < 0)
+        if ((isNull(logDate) || dateUtils.getDateHour().compareTo(DateUtils.getLastTimeOfDate(logDate)) < 0)
                 && FileUtils.validateFileExists(rollingFileAppender.getFileName())) {
             fileNames.add(rollingFileAppender.getFileName());
         }
 
-        Integer rollFileStartIndex = 1;
-        Integer rollFileEndIndex = 15;
+        // Getting logs up to 5~10 MB which will be present within target log file and the first archive file
+        int rollFileStartIndex = 1;
+        int rollFileEndIndex = 1;
         String filePattern = rollingFileAppender.getFilePattern();
         String fileNameDateString = dateUtils.getDateString(logDate, "MM-dd-yyyy");
         String folderNameDateString = dateUtils.getMonthYearFromDate(logDate, "yyyy-MM");
 
-        for (Integer index = rollFileStartIndex; index <= rollFileEndIndex; index++) {
+        for (int index = rollFileStartIndex; index <= rollFileEndIndex; index++) {
             String currentFileName = filePattern;
             currentFileName = currentFileName.replace("%d{MM-dd-yyyy}" , fileNameDateString);
             currentFileName = currentFileName.replace("${date:yyyy-MM}" , folderNameDateString);
-            currentFileName = currentFileName.replace("%i" , index.toString());
-            logger.info(currentFileName);
+            currentFileName = currentFileName.replace("%i" , Integer.toString(index));
 
             if (FileUtils.validateFileExists(currentFileName)) {
-                if (currentFileName.endsWith(".gz")) {
-                    byte[] buffer = FileUtils.getGzipBuffer(currentFileName);
-                    System.out.println(buffer);
-                }
                 fileNames.add(currentFileName);
             }
         }
@@ -307,7 +274,6 @@ public class ServerLogService {
         return  fileName;
     }
 
-    private String getLogFileName(String moduleName, boolean withExtension) {
         String fileName = "";
 
         switch (moduleName) {
@@ -321,10 +287,6 @@ public class ServerLogService {
                 fileName = "app";
         }
 
-        if(withExtension) {
-            fileName += ".log";
-        }
-
         return  fileName;
     }
 
@@ -332,19 +294,22 @@ public class ServerLogService {
         AttachmentResponseDTO response = new AttachmentResponseDTO();
         List<ModuleLogLevelDTO> moduleLogLevelList = request.getModuleLogLevelList();
         String fileNameDateString = dateUtils.getDateString(dateUtils.getTruncateDBDate(), "MM-dd-yyyy");
+        int failCnt = 0;
         for(ModuleLogLevelDTO moduleLogLevelDTO: moduleLogLevelList) {
             ServerLogRequestDTO singleModuleReq = new ServerLogRequestDTO();
-            ServerLogResponseDTO singleModuleResponse = new ServerLogResponseDTO();
+            ServerLogResponseDTO singleModuleResponse;
             copyProperties(request, singleModuleReq);
             singleModuleReq.setModule(moduleLogLevelDTO.getModule());
             singleModuleReq.setLogLevel(moduleLogLevelDTO.getLogLevel());
             singleModuleResponse = getServerLogsForSingleModule(singleModuleReq);
+            if (!isNullorEmpty(singleModuleResponse.getMessage())) {
+                failCnt++;
+                continue;
+            }
             String serverLogPath = getTemporaryServerLogPath(getParentDirForServerLog(), moduleLogLevelDTO.getModule(),
-                    moduleLogLevelDTO.getLogLevel(), fileNameDateString, null);
+                    moduleLogLevelDTO.getLogLevel(), fileNameDateString);
 
-//            FileUtils.createFile(serverLogPath, null, "log");
             String fileName = serverLogPath + ".log";
-//            FileUtils.writeToFile(singleModuleResponse.getLogMsg(), fileName, false);
 
             AttachmentUpdateRequestDTO attachReq = new AttachmentUpdateRequestDTO();
             copyProperties(response, attachReq);
@@ -352,6 +317,10 @@ public class ServerLogService {
             attachReq.setBusinessUnit(singleModuleReq.getBusinessUnit());
 
             response = uploadLogFilesInDB(attachReq, fileName);
+        }
+
+        if (failCnt == moduleLogLevelList.size()) {
+            response.setMessage("NO_LOGS_FOUND_FOR_VARIED_REASONS");
         }
 
         return response;
@@ -368,7 +337,6 @@ public class ServerLogService {
         req.setModuleType("AC");
         req.setAtSn(0);
         req.setAtRev(0);
-        req.setCritAttachPk(0);
         req.setStoreDoc("F");
         req.setStoreFile("T");
         req.setDocViewed("F");
@@ -380,7 +348,7 @@ public class ServerLogService {
     }
 
 
-    public BaseDTO sendServerLogEmail(EmailWithAttachmentSendDTO request) throws Exception {
+    public BaseDTO sendServerLogEmail(EmailWithAttachmentSendDTO request) throws Throwable {
         BaseDTO response = new BaseDTO();
         TEmailOptions emailOptions = interfaceReportsDAO.getEmailOptions(userInfo.getBusinessUnit());
 
@@ -391,18 +359,24 @@ public class ServerLogService {
                         ? emailOptions.smtpUserName
                         : InterfaceReportsMailDAO.getDefaultFrom());
 
+        ReportResponseDTO reportResponseDTO = generateZipForLogFiles(request.getAttachmentInfo(), "ServerLog");
 
+        if (!isNullorEmpty(reportResponseDTO.getMessage())) {
+            response.setMessage(reportResponseDTO.getMessage());
+            return response;
+        }
 
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
-                emailOptions, dateUtils.getCurrentUTCDate(), new byte[10], true,
-                "title", emailToAddress, emailFromAddress, userInfo.getLoginId(), request.getEmailInfo().getEmailSubject(),
-                request.getEmailInfo().getEmailBody(), request.getEmailInfo().getEmailCc());
+                emailOptions, dateUtils.getCurrentUTCDate(), reportResponseDTO.getAttachment(), true,
+                reportResponseDTO.getFilename(), emailToAddress, emailFromAddress, userInfo.getLoginId(),
+                request.getEmailInfo().getEmailSubject(), request.getEmailInfo().getEmailBody(),
+                request.getEmailInfo().getEmailCc());
 
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService,
                 notificationTemplateService, emailMsgWebDAO);
-        ExecutorService executor = executorService.getInstance();
+        ExecutorService executor = ThreadExecutorService.getInstance();
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
-        boolean success = emailSendingFuture.get().booleanValue();
+        boolean success = emailSendingFuture.get();
 
         if (success) {
             response.setMessage("Success");
@@ -410,6 +384,101 @@ public class ServerLogService {
             response.setMessage("Email Sending Failed");
         }
 
+        return response;
+    }
+
+    public ReportResponseDTO generateZipForLogFiles(AttachmentRequestDTO request, String logFileName) throws  Throwable  {
+        ReportResponseDTO response = new ReportResponseDTO();
+        long attachmentGrp = request.getAttachmentGrp();
+        String businessUnit = request.getBusinessUnit();
+        String moduleType = request.getModuleType();
+
+        if (attachmentGrp == 0) {
+            return response;
+        }
+
+        String webAppContextPath = context.getRealPath("");
+        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + logFileName;
+        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+        String zipFileName = logFileName + "s";
+        String folderName = zipFileName + "_" + strDate;
+        String actualFolderPath = reportTempFolder + File.separator + folderName;
+        File file = new File(actualFolderPath);
+        if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(
+                    attachmentGrp, businessUnit, moduleType);
+
+            for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                if ("T".equals(attachmentResponse.getStoreFile())) {
+                    OutputStream attachmentOutputStream = new FileOutputStream(actualFolderPath + File.separator + attachmentResponse.getFilename());
+                    if (attachmentResponse.getAttachment() != null) {
+                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                    }
+                    attachmentOutputStream.close();
+                }
+            }
+
+            ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualFolderPath + ".zip"));
+            convertToZipIncludingSubFolders(file, reportZip, actualFolderPath);
+            reportZip.close();
+            File zipFile = new File(actualFolderPath + ".zip");
+            byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+
+            response.setAttachment(zipByteArr);
+            response.setFilename(zipFileName + ".zip");
+            if (file.exists()) {
+                org.apache.commons.io.FileUtils.forceDelete(file);
+            }
+            if (zipFile.exists()) {
+                org.apache.commons.io.FileUtils.forceDelete(zipFile);
+            }
+            if (zipByteArr.length > ATTACHMENT_SIZE_LIMIT) {
+                response.setMessage("LOG_TOO_LARGE_FOR_EMAIL_CONTACT_ADMINISTRATOR");
+                return response;
+            }
+        }
+        else {
+            throw new IOException("No write permission");
+        }
+        return response;
+    }
+
+    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
+        List <AttachmentResponseDTO> responseList = new ArrayList<>();
+        AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
+        aRequest.setAttachmentGrp(grp);
+        aRequest.setBusinessUnit(businessUnit);
+        aRequest.setrStatus("A");
+        aRequest.setModuleType(moduleType);
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+
+            if (responses != null && responses.size() > 0) {
+                for (AttachmentResponseDTO response : responses) {
+                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+
+                    tempRequest.setAtSn(response.getAtSn());
+                    tempRequest.setAtRev(response.getAtRev());
+                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                    tempRequest.setModuleType(aRequest.getModuleType());
+                    tempRequest.setrStatus(aRequest.getrStatus());
+                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                }
+            }
+        }
+        return responseList;
+    }
+
+    public BaseDTO deleteServerLogEmailAttachments(AttachmentRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        int cnt = attachmentsDAO.deleteHardAttachments(request.getModuleType(), request.getAttachmentGrp(),
+                request.getBusinessUnit());
+        if (cnt == 0) {
+            response.setMessage("Attachment Delete Failed");
+        }
         return response;
     }
 
