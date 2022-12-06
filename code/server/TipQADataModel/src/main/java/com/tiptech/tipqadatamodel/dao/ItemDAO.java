@@ -1,4 +1,4 @@
-// LINT_TAG C5590AEDC03A45AA84D57ECA230095805AEDCE2F0D73EEB169E8BAC081AB21F0
+// LINT_TAG FA51BDA04CCC7F6F5A1CD804DB34CBA2C0F7C296BC7B46BED57055DEAF3FD546
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -401,9 +401,9 @@ public class ItemDAO extends BaseDAO {
         sb.append(" G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM ");
         if (getPickListItems) {
             sb.append(", G_WORK_ORDERS_PICK_LIST.SERIAL_NUMBER, ");
-            sb.append(", G_WORK_ORDERS_PICK_LIST.BATCH_LOT_CODE, ");
-            sb.append(", G_WORK_ORDERS_PICK_LIST.DATE_CODE, ");
-            sb.append(", G_WORK_ORDERS_PICK_LIST.HEAT_CODE ");
+            sb.append(" G_WORK_ORDERS_PICK_LIST.BATCH_LOT_CODE, ");
+            sb.append(" G_WORK_ORDERS_PICK_LIST.DATE_CODE AS PICK_LIST_DATE_CODE, ");
+            sb.append(" G_WORK_ORDERS_PICK_LIST.HEAT_CODE AS PICK_LIST_HEAT_CODE ");
         }
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
@@ -427,7 +427,7 @@ public class ItemDAO extends BaseDAO {
             sb.append("        AND G_WORK_ORDERS_PICK_LIST.R_STATUS = 'A'   ");
             sb.append("        AND G_WORK_ORDERS_PICK_LIST.COMPONENT = SN_LOWER_LEVEL.LL_PART_NUMBER   ");
             sb.append("        AND (SN_LOWER_LEVEL.LL_COMPONENT_BOM_CONFIG_ID IS NULL OR  ");
-            sb.append("             SN_LOWER_LEVEL.LL_COMPONENT_BOM_CONFIG_ID = G_WORK_ORDER_PICK_LIST.LL_COMPONENT_BOM_CONFIG_ID))   ");
+            sb.append("             SN_LOWER_LEVEL.LL_COMPONENT_BOM_CONFIG_ID = G_WORK_ORDERS_PICK_LIST.LL_COMPONENT_BOM_CONFIG_ID))   ");
         }
         return sb;
     }
@@ -490,8 +490,8 @@ public class ItemDAO extends BaseDAO {
     }
 
     public List<LowerLevelResponseDTO> getSnLowerLevel(Session session, String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList, Long stepOrder) {
-        NativeQuery query = prepareSnLowerLevelGetQuery(session, businessUnit, ulsn, ulRev, businessUnitList, stepOrder);
-
+        NativeQuery query = prepareSnLowerLevelGetQuery(session, businessUnit, ulsn, ulRev, businessUnitList,
+                stepOrder, false);
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
         List<LowerLevelResponseDTO> lowerLevelResponseDTO = new ArrayList();
@@ -4830,11 +4830,13 @@ public class ItemDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public List<LowerLevelResponseWithPickListDTO> getSnLowerLevelWithPickListItems(String businessUnit, Long ulsn, BigDecimal ulRev,
                                                                                     List<String> businessUnitList, Long stepOrder) {
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = prepareSnLowerLevelGetQuery(session, businessUnit, ulsn, ulRev, businessUnitList, stepOrder);
+        NativeQuery query = prepareSnLowerLevelGetQuery(session, businessUnit, ulsn, ulRev, businessUnitList,
+                stepOrder, true);
         List<Object[]> queryResponseList = query.list();
         List<LowerLevelResponseWithPickListDTO> lowerLevelResponseWithPickListDTOS = new ArrayList();
         //Convert query lowerLevelResponseDTO to return type:
@@ -4845,8 +4847,8 @@ public class ItemDAO extends BaseDAO {
     }
 
     private NativeQuery prepareSnLowerLevelGetQuery(Session session, String businessUnit, Long ulsn, BigDecimal ulRev,
-                                                    List<String> businessUnitList, Long stepOrder) {
-        StringBuilder sb = getLowerLevelResponseSelect();
+                                                    List<String> businessUnitList, Long stepOrder, Boolean getPickListItems) {
+        StringBuilder sb = getLowerLevelResponseSelect(getPickListItems);
 
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
         sb.append("   AND SN_LOWER_LEVEL.UL_REV = :UL_REV ");

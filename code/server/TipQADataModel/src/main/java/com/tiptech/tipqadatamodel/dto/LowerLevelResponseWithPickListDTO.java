@@ -1,19 +1,19 @@
-// LINT_TAG DD88A3B0E6441C98461E6F1092406658257CAE14E85EBAED67F0D4DB15AC363C
+// LINT_TAG 82883F7E81479712083C8F3058B3822E723AC28BD28DD2A3B226125BAE5FCDB
 package com.tiptech.tipqadatamodel.dto;
 
 public class LowerLevelResponseWithPickListDTO extends LowerLevelResponseDTO {
     private String serialNum;
-    private String lotCode;
-    private String dateCode;
-    private String heatCode;
+    private String batchLotCode;
+    private String pickListDateCode;
+    private String pickListHeatCode;
 
     public LowerLevelResponseWithPickListDTO(Object[] queryResult ) {
         super(queryResult);
         int index = 93;
         this.serialNum = (String) queryResult[index++];
-        this.lotCode = (String) queryResult[index++];
-        this.dateCode = (String) queryResult[index++];
-        this.heatCode = (String) queryResult[index++];
+        this.batchLotCode = (String) queryResult[index++];
+        this.pickListDateCode = (String) queryResult[index++];
+        this.pickListHeatCode = (String) queryResult[index++];
     }
 
     public String getSerialNum() {
@@ -25,32 +25,32 @@ public class LowerLevelResponseWithPickListDTO extends LowerLevelResponseDTO {
     }
 
     @Override
-    public String getLotCode() {
-        return lotCode;
+    public String getBatchLotCode() {
+        return batchLotCode;
     }
 
     @Override
-    public void setLotCode(String lotCode) {
-        this.lotCode = lotCode;
+    public void setBatchLotCode(String batchLotCode) {
+        this.batchLotCode = batchLotCode;
     }
 
     @Override
-    public String getDateCode() {
-        return dateCode;
+    public String getPickListDateCode() {
+        return pickListDateCode;
     }
 
     @Override
-    public void setDateCode(String dateCode) {
-        this.dateCode = dateCode;
+    public void setPickListDateCode(String pickListDateCode) {
+        this.pickListDateCode = pickListDateCode;
     }
 
     @Override
-    public String getHeatCode() {
-        return heatCode;
+    public String getPickListHeatCode() {
+        return pickListHeatCode;
     }
 
     @Override
-    public void setHeatCode(String heatCode) {
-        this.heatCode = heatCode;
+    public void setPickListHeatCode(String pickListHeatCode) {
+        this.pickListHeatCode = pickListHeatCode;
     }
 }
