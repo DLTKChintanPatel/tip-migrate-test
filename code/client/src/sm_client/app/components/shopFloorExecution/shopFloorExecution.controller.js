@@ -1,4 +1,4 @@
-// LINT_TAG 77E652DA20BF36389F10C5E1862965CC382688F3F4FC60DD230DB6F1B8374132
+// LINT_TAG 90162738A7B146C80705D3BA50827C49B9EB43D177ADC2882014D02BF82BD1BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -680,6 +680,7 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
+                    this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
                         this.domain.stateChangeGoingState = goingToState;
@@ -2858,6 +2859,12 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'workShift',
                 "caption":   lang.WORK_SHIFT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang.REVISED_BY
             }
         ];
         return columns;

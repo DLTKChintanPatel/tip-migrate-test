@@ -1,4 +1,4 @@
-// LINT_TAG 9BC89F869ECDE1FAABD913949AA2E51F43E365800AECA051521D10E7F7A99B46
+// LINT_TAG 70FFE4E8451A2C1F4FAFBCFCF447F1018ED6950EEFFDA7F41FC03568A25BCC59
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -403,6 +403,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
+        this.checkIfNewRecord = true;
         //gridAddRow(this.workOrderStepGridContainer);
         let params = {
             "stepOrderSub":           1,
@@ -442,6 +443,10 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     RowValidation(data, applyingStepList) {
+        if (this.checkIfNewRecord) {
+            this.checkIfNewRecord = false;
+            return;
+        }
         let response = true;
         if (data.stepOrder) {
             if (data.operationCode) {
@@ -615,14 +620,15 @@ class WOOpStepRelController extends WorkInstructionController {
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":             this.userData.businessUnit,
-                "isNew":                    false,
-                "workOrderRecord":          this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList":     this.updatedOpSteps,
-                "initWoOperationStepsList": this.initOpStepListGridData,
+                "businessUnit":                 this.userData.businessUnit,
+                "isNew":                        false,
+                "workOrderRecord":              this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+                "woOperationStepsList":         this.updatedOpSteps,
+                "initWoOperationStepsList":     this.initOpStepListGridData,
                 //skip adding a template
-                "skipSpecificRouting":      true,
-                "cloneInstructions":        true
+                "skipSpecificRouting":          true,
+                "cloneInstructions":            true,
+                "fromSfeWorkInstructionScreen": true
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)
@@ -1624,10 +1630,10 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                 this.newRec = this.selectedStepIndex;
                 this.updatedOpSteps = [];
-
                 if (data.workOrder && data.workOrder.planApprovalStatus) {
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
+                this.getSpecificInstructionList(this.selectedStep);
             }
         });
     }
