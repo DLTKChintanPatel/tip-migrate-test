@@ -1,4 +1,4 @@
-// LINT_TAG 427C850E9402AFFCC459A13B2B1127E7768E2A098F2167A5C04D8446C90EA10E
+// LINT_TAG 10DB5CC1FFA1BC65CC35D9D49AB26A3FAEBAA0928916EEFB377B7A1B66E20C24
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -55,11 +55,6 @@ class NcListController extends NonconformanceController {
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
             this.domain.sfeOperation = {};
-        }
-
-        if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-            // this.loadNcListGrid( this.domain.query );
         }
 
         this.firstLoad = true;
@@ -890,44 +885,6 @@ class NcListController extends NonconformanceController {
 
     updateListView() {
         this.isDetailView = (this.listViewType == 'detail');
-    }
-
-    loadSfeQuery(workOrder) {
-        if (this.domain.sfeWorkOrder != workOrder) {
-            this.domain.sfeWorkOrder = workOrder;
-            let params = {};
-            let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
-                    {
-                        "columnValue":    121,
-                        "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                    },
-                    {
-                        "columnValue":    132,
-                        "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
-                    }
-                ]
-            };
-            let crit = [ tempCondition ];
-
-            params.queryType = "NC";
-            let q = {
-                "conditions": crit
-            };
-            params.conditions = JSON.stringify(q);
-            params.ignoreSupplierRestriction = true;
-            params.includeFailChain = true;
-
-            this.domain.setNcList({});
-            this.domain.currentGridResults = [];
-            this.domain.query = params;
-        }
-        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
-        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
 
     cleanup(eventType, event) {
