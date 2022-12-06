@@ -1,4 +1,4 @@
-// LINT_TAG D90286A24B51B36B131DB1E7599905A712DB165CD2348D6357EB55B202D72BAA
+// LINT_TAG 2D2BD74730019888D59BA4688CE6B597DE49977B7AEAC1364B8CCB8333E41F14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1276,7 +1276,7 @@ public class TrainingManagementService {
                 //SET DEFAULT PEOPERTIES
 //                setDeafultNclineFields(nclineUpdate);
             } else {
-                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised"};
+                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised", "dateModified"};
                 canSave = (PropertyHelper.isModified(fetchedTmSkillsToEmp, updatesTmSkillToCourseTemp, false, excludedProperties) || "T".equals(updatesTmSkillToCourseTemp.getIsCommentTextRevised()));
                 gSkillsToEmpUpdate = fetchedTmSkillsToEmp;
             }

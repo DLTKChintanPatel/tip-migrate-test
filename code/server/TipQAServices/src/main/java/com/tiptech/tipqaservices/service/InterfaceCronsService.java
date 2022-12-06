@@ -1,4 +1,4 @@
-// LINT_TAG 5D88912E01B296BBF8FC1C8B341F4B9A6E8E5BB4AA258942CCB8D52F13646088
+// LINT_TAG 436DDD4CFE18B8148B5937E850888314F8B7D7A29DE58A9FFD9BEEE6D00F6526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3452,6 +3452,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         sfeClockToSave.setClockSn(0);
         sfeClockToSave.setTransactType("O");
         sfeClockToSave.setClockInOutTime(clockoutTime);
+        sfeClockToSave.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         return sfeClockToSave;
     }
 

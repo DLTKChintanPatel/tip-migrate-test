@@ -1,3 +1,4 @@
+// LINT_TAG 27B3A110D6C08DD710A690DF1E8B64D3EE8726CBDD19C8FAD97E1E1EF8FC9E65
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -15,8 +16,8 @@ public class SfeClockApiDTO extends SfeClock {
 
     public SfeClockApiDTO(Object[] element) {
         super(element);
-        this.personnelId = (String) element[16];
-        this.operationMethod = (String) element[17];
+        this.personnelId = (String) element[17];
+        this.operationMethod = (String) element[18];
     }
 
     public String getPersonnelId() {

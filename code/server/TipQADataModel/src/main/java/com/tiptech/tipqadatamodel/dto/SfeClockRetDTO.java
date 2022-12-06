@@ -1,4 +1,4 @@
-// LINT_TAG E83912611E88BEEBDFA49B6EA5832BEFE40F21C82D9D9A47D4432384D5EA895
+// LINT_TAG BC973063BFECED32A285C727D5C7CB505073B231DB99ED59DAB7B4101762A9A0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -30,6 +30,7 @@ public class SfeClockRetDTO {
     private String clockFromMachine;
 
     private String timeChargeType;
+    private String revisedBy;
 
     public SfeClockRetDTO() {
     }
@@ -55,6 +56,7 @@ public class SfeClockRetDTO {
         this.workShift = (String) element[14];
         this.clockFromMachine = (String) element[15];
         this.timeChargeType = "L";
+        this.revisedBy = (String) element[16];
     }
 
     public long getSfeClockPk() {
@@ -191,5 +193,13 @@ public class SfeClockRetDTO {
 
     public void setTimeChargeType(String timeChargeType) {
         this.timeChargeType = timeChargeType;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
     }
 }

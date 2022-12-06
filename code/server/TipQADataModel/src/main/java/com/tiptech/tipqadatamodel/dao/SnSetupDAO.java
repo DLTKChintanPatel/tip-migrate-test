@@ -1,17 +1,10 @@
-// LINT_TAG CC7A5683CE488BC4044DBFC9073C0FEE75BB86019895B641CBA2423FF9C92AEC
+// LINT_TAG 987B394468B994DF79D36410182D7375B8DACBF80232DFB3803E4EE2D7E72694
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.DetachedCriteria;
@@ -22,6 +15,14 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Repository(value = "SnSetupDAO")
 @Transactional
@@ -36,6 +37,7 @@ public class SnSetupDAO extends BaseDAO {
     }
     
     public SnSetupDTO getSnSetup(Session session, String businessUnit) {
+        logger.error("TWJ-8760: Starting  getSnSetup ");
 //        StringBuilder sb = new StringBuilder(200);
 //        sb.append("SELECT * ");
 //        sb.append("from SN_SETUP  ");
@@ -72,6 +74,7 @@ public class SnSetupDAO extends BaseDAO {
 //        query.addEntity(SnSetup.class);
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        return (SnSetup) query.uniqueResult();
+        logger.error("TWJ-8760: End of getSnSetup ");
         return response;
     }
     

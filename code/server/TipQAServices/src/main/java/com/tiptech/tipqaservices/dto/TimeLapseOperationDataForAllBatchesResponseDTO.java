@@ -1,4 +1,4 @@
-// LINT_TAG 1EDABF363A041C134027B239B19D557E6A4DD94E1212BBB6A86AEE4F680005B1
+// LINT_TAG DF1DE8DC65B0187B921275E0AC5B68799567C6CFA47B2D9CCD481DFAF3A64CDB
 
 package com.tiptech.tipqaservices.dto;
 
@@ -51,5 +51,16 @@ public class TimeLapseOperationDataForAllBatchesResponseDTO extends BaseDTO{
 
     public void setTimeLapseBatchSelectList(List<TimeLapseBatchSelectListRecordDTO> timeLapseBatchSelectList) {
         this.timeLapseBatchSelectList = timeLapseBatchSelectList;
+    }
+
+    @Override
+    public String toString() {
+        return "TimeLapseOperationDataForAllBatchesResponseDTO{" +
+                "timeLapseOperationDataList=" + timeLapseOperationDataList +
+                ", attribute='" + attribute + '\'' +
+                ", gOperationPk=" + gOperationPk +
+                ", gUiElementsPk=" + gUiElementsPk +
+                ", timeLapseBatchSelectList=" + timeLapseBatchSelectList +
+                '}';
     }
 }

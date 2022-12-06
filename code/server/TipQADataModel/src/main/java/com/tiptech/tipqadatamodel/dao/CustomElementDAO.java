@@ -1,4 +1,4 @@
-// LINT_TAG 90C6F7C2C06A729102323C3056E6F6F4BAEF47DBBA4EF81B89835772235D2784
+// LINT_TAG 12B871DF572A6A7AA4A4094D753EDAA7DFD7BF1ECC3CC69D9229495AF36B3B11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -430,6 +430,7 @@ public class CustomElementDAO extends BaseDAO {
     }
      
     public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
+        logger.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -458,6 +459,7 @@ public class CustomElementDAO extends BaseDAO {
         }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        logger.error("TWJ-8760: SQLquery " + sql);
         query.addEntity(SnCustomData.class);
         query.setParameter("businessUnit", businessUnit);
         //query.setParameterList("elementIdList", elementIdList);
@@ -472,6 +474,7 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("rStatus", rStatus);
         }
         List<SnCustomData> result = query.list();
+        logger.error("TWJ-8760: End of getSnCustomElementsDataAll " + result);
         return result;
     }
     
@@ -798,6 +801,7 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public GUiCustomRecords getMaxVersionedCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
+        logger.error("TWJ-8760: Starting  getMaxVersionedCustomRecord ");
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
@@ -812,6 +816,7 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.addOrder(Order.desc("moduleRev"));
         List<GUiCustomRecords> result = cr.list();
+        logger.error("TWJ-8760: End of getMaxVersionedCustomRecord ");
         if (result.isEmpty()) {
             return null;
         } else {
@@ -880,9 +885,11 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public GUiElements getUiElementByPk(Session session, long elementPk) {
+        logger.error("TWJ-8760: Starting  getUiElementByPk ");
         Criteria cr = session.createCriteria(GUiElements.class);
         cr.add(Restrictions.eq("GUiElementsPk", elementPk));
         GUiElements result = (GUiElements) cr.uniqueResult();
+        logger.error("TWJ-8760: End of getUiElementByPk ");
         return result;
     }
     
@@ -907,9 +914,11 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<GUiElements> getAllElementsByPk(Session session, List<Long> gUiElementsPk) {
+        logger.error("TWJ-8760: Starting  getAllElementsByPk ");
         Criteria cr = session.createCriteria(GUiElements.class);
         cr.add(Restrictions.in("GUiElementsPk", gUiElementsPk));
         List<GUiElements> result = cr.list();
+        logger.error("TWJ-8760: End of getAllElementsByPk ");
         return result;
     }
     
@@ -919,6 +928,7 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<GUiElements> getLatestElementsByIds(Session session, Set<Long> elementIdList) {
+        logger.error("TWJ-8760: Starting  getLatestElementsByIds ");
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n")
                 .append("FROM G_UI_ELEMENTS A\n")
@@ -928,9 +938,11 @@ public class CustomElementDAO extends BaseDAO {
                 .append("WHERE B.REVISION IS NULL\n")
                 .append("AND A.ELEMENT_ID IN (:elementIdList)\n");       
         NativeQuery query = session.createNativeQuery(sql.toString());
+        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addEntity(GUiElements.class);
         query.setParameterList("elementIdList", elementIdList);
         List<GUiElements> result = query.list();
+        logger.error("TWJ-8760: End of getLatestElementsByIds ");
         return result;
     }
     
@@ -940,11 +952,13 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit, String moduleName) {
+        logger.error("TWJ-8760: Starting  getAllElementsPkByModuleSn ");
         Criteria cr = session.createCriteria(GUiElementsRevisions.class);
         cr.add(Restrictions.eq("moduleSn", moduleSn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("moduleName", moduleName));
         List<GUiElementsRevisions> result = cr.list();
+        logger.error("TWJ-8760: End of getAllElementsPkByModuleSn ");
         return result;
     }
     
@@ -1274,6 +1288,7 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<GUiRecordsToElements> getElementsByCustomRecord(Session session, long guiCustomRecordsPk, String screenName) {
+        logger.error("TWJ-8760: Starting  getElementsByCustomRecord ");
         Criteria cr = session.createCriteria(GUiRecordsToElements.class);
         cr.add(Restrictions.eq("GUiCustomRecordsPk", guiCustomRecordsPk));
         //Screen name will be null for operation code. In NC screen name would be any tab e.g. ncIdentification
@@ -1281,6 +1296,7 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.eq("screenName", screenName));
         }
         List<GUiRecordsToElements> result = cr.list();
+        logger.error("TWJ-8760: End of getElementsByCustomRecord ");
         return result;
     }
     
@@ -1346,9 +1362,11 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public GUiElements getGUiElementOfSpecificRevision(Session session, long elementId, Long elementRev) {
+        logger.error("TWJ-8760: Starting getGUiElementOfSpecificRevision  ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "elementId", elementId));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", elementRev == null ? 0 : elementRev));
+        logger.error("TWJ-8760: End of getGUiElementOfSpecificRevision ");
         if(session != null) {
             return querySingle(session, GUiElements.class, conditions);
         } else {
@@ -1528,6 +1546,7 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<TimeLapseBatchSelectListRecordDTO> getTimeLapseOperationCollectionBatchListRecords (long snsn, String businessUnit, Boolean isFromWarning) {
+        logger.error("TWJ-8760: Starting  getTimeLapseOperationCollectionBatchListRecords ");
         Session session = sessionFactory.getCurrentSession();
         List<TimeLapseBatchSelectListRecordDTO> response = new ArrayList<>();
         
@@ -1557,6 +1576,7 @@ public class CustomElementDAO extends BaseDAO {
         }
         
         NativeQuery query = session.createNativeQuery(sb.toString());
+        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter("snsn", snsn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
@@ -1572,10 +1592,12 @@ public class CustomElementDAO extends BaseDAO {
             dto.setSerialNumber((String) item[index++] );
             response.add(dto);
         }
+        logger.error("TWJ-8760: End of getTimeLapseOperationCollectionBatchListRecords ");
         return response;
     }
     
     public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn, Long modulePk) {
+        logger.error("TWJ-8760: Starting  getOperationTimeLapseBatchList ");
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
@@ -1620,6 +1642,7 @@ public class CustomElementDAO extends BaseDAO {
         }
 
         NativeQuery query = session.createNativeQuery(sb.toString());
+        logger.error("TWJ-8760: SQLQUERY  " + sb);
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
         query.setParameter("opCodeRevision", opCodeRevision);
@@ -1654,7 +1677,7 @@ public class CustomElementDAO extends BaseDAO {
             index++;
             result.add(dto);
         }
-        
+        logger.error("TWJ-8760: End of getOperationTimeLapseBatchList ");
         return result;
     }
 
