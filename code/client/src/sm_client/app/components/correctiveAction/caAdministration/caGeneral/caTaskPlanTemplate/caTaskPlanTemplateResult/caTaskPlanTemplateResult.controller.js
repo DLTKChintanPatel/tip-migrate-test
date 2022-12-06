@@ -908,15 +908,15 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             return false;
         }
 
-        if (this.templateCaCodeGridData.map(item => {
-            return item.correctCode;
-        }).indexOf(this.selectedCaCode.correctCode) != this.templateCaCodeGridData.map(item => {
-            return item.correctCode;
-        }).lastIndexOf(this.selectedCaCode.correctCode)) {
-            this.warningMessage = this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST;
-            angular.element('#caCodeDataWarningModal').modal('show');
-            return false;
-        }
+        // if (this.templateCaCodeGridData.map(item => {
+        //     return item.correctCode;
+        // }).indexOf(this.selectedCaCode.correctCode) != this.templateCaCodeGridData.map(item => {
+        //     return item.correctCode;
+        // }).lastIndexOf(this.selectedCaCode.correctCode)) {
+        //     this.warningMessage = this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST;
+        //     angular.element('#caCodeDataWarningModal').modal('show');
+        //     return false;
+        // }
 
         return true;
     }
@@ -926,12 +926,12 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             return false;
         }
 
-        let exist = relationList.some(item => this.templateCaCodeGridData.some(item2 => item2.correctCode == item.correctCode));
-        if (exist) {
-            this.warningMessage = this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST;
-            angular.element('#caCodeDataWarningModal').modal('show');
-            return false;
-        }
+        // let exist = relationList.some(item => this.templateCaCodeGridData.some(item2 => item2.correctCode == item.correctCode));
+        // if (exist) {
+        //     this.warningMessage = this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST;
+        //     angular.element('#caCodeDataWarningModal').modal('show');
+        //     return false;
+        // }
 
         return true;
     }
