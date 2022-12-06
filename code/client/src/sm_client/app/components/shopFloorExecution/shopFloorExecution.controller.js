@@ -1,4 +1,4 @@
-// LINT_TAG 77E652DA20BF36389F10C5E1862965CC382688F3F4FC60DD230DB6F1B8374132
+// LINT_TAG 9D6ADAA01F37FAFF28A9A20605D4BA4B9BDFFEC3FEB19B4DF6A6D39AE6F4E90C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -192,6 +192,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
         this.inventoryCheckCalledInternally = false;
+        this.lowerLevelIdToElementMap = {};
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
@@ -15735,10 +15736,14 @@ class ShopFloorExecutionController extends ComponentController {
             // dataGrid.endUpdate();
         }
         this.lowerLevelCustomElementIds = [];
-        this.lowerLevelIdToElementMap = {};
-        this.getUILayoutForLowerLevel().then(() => {
+        if (this.objectIsEmpty(this.lowerLevelIdToElementMap)) {
+            this.getUILayoutForLowerLevel().then(() => {
+                this.getTcLowerLevelListForMassDataEntry();
+            });
+        } else {
             this.getTcLowerLevelListForMassDataEntry();
-        });
+        }
+
         angular.element("#recordTraceabilityModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
     }
