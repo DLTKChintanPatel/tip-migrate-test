@@ -1,4 +1,4 @@
-// LINT_TAG 11B8CA44BBC484A702EAAE8E1405AFE7645E65696347CF9EEA9713EFA707FAE6
+// LINT_TAG 7A60D31AE8A477FA0F3537CFB55A1650B9A48DF43ADF234404906444D26778AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,10 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String projectDesc;
     private String lastOperation;
     private String nextOperation;
+    private Long lastStepOrder;
+    private Long nextStepOrder;
+    private Long lastSubStepOrder;
+    private Long nextSubStepOrder;
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -810,5 +814,37 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setNextOperation(String nextOperation) {
         this.nextOperation = nextOperation;
+    }
+
+    public Long getLastStepOrder() {
+        return lastStepOrder;
+    }
+
+    public void setLastStepOrder(Long lastStepOrder) {
+        this.lastStepOrder = lastStepOrder;
+    }
+
+    public Long getNextStepOrder() {
+        return nextStepOrder;
+    }
+
+    public void setNextStepOrder(Long nextStepOrder) {
+        this.nextStepOrder = nextStepOrder;
+    }
+
+    public Long getLastSubStepOrder() {
+        return lastSubStepOrder;
+    }
+
+    public void setLastSubStepOrder(Long lastSubStepOrder) {
+        this.lastSubStepOrder = lastSubStepOrder;
+    }
+
+    public Long getNextSubStepOrder() {
+        return nextSubStepOrder;
+    }
+
+    public void setNextSubStepOrder(Long nextSubStepOrder) {
+        this.nextSubStepOrder = nextSubStepOrder;
     }
 }
