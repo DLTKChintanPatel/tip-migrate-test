@@ -1,4 +1,4 @@
-// LINT_TAG A10ABFFD8458B7E6F36A0243CCD225AB26F94A47059A12458C8AFA75A853E91
+// LINT_TAG C2AA9FDD1A5AC6BEFCFA8C1C8A77663DBB9436689B51F35A23CC6226987D4A43
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -300,6 +300,7 @@ public class SnSpecInstDAO extends BaseDAO {
                                                                         List<String> businessUnits,
                                                                         long changeEventNum,
                                                                         AdditionalParamsToFetchInstruction additionalParams) {
+        logger.error("TWJ-8760: Starting  getSnSpecInstructionUptoChangeEvent ");
         String naString = "'N/A'";
         String zeroString = "0";
         StringBuilder sql = new StringBuilder();
@@ -360,6 +361,7 @@ public class SnSpecInstDAO extends BaseDAO {
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
+        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addEntity(SnSpecInstructions.class);
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("workOrder", workOrder);
@@ -399,6 +401,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 session.detach(instruction);
             }
         }
+        logger.error("TWJ-8760: End of getSnSpecInstructionUptoChangeEvent ");
         return snSpecInstructionsList;
     }
 
@@ -408,6 +411,7 @@ public class SnSpecInstDAO extends BaseDAO {
     }
 
     public Long maxRevisionOfASpecificInstruction(Session session, long specInstSn, String businessUnit) {
+        logger.error("TWJ-8760: Starting maxRevisionOfASpecificInstruction  ");
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT MAX(SPEC_INST_REV) AS MAXREV FROM SN_SPEC_INSTRUCTIONS WHERE SPEC_INST_SN = :specInstSn AND BUSINESS_UNIT = :bu ");
 
@@ -415,10 +419,12 @@ public class SnSpecInstDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
+        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
         query.setParameter("specInstSn", specInstSn);
         Long max = (Long) query.uniqueResult();
+        logger.error("TWJ-8760: End of maxRevisionOfASpecificInstruction ");
         return max == null ? 0L : max;
     }
 }
