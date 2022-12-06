@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="ALL" name="TipQA" packages="" monitorInterval="5">
+<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120">
     <Appenders>
         <Console name="Console" direct="true" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
@@ -1259,7 +1259,7 @@
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        !-- FME module loggers-->
+        <!-- FME module loggers-->
         <Logger name="com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO" level="TRACE" additivity="false">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
