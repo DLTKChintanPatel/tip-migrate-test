@@ -1,4 +1,4 @@
-// LINT_TAG C09D548E1D89656BEA641513F3700B972D3A3BF0222CF39000EB856C24102C16
+// LINT_TAG 6041500A33C56A24BEBE19679DDBE366EED1D858A538A7882959AEE844944249
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -78,6 +78,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
@@ -401,6 +402,69 @@ public class NotificationTemplateService {
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session, notificationService, notificationTemplateService, emailMsgWebDAO);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
         return emailSendingFuture;
+    }
+
+
+    public Boolean sendEmailAndInsertLogEmailWithoutDifferentThread(Session session, GEmailMsgWeb emailMsg, Date today,
+                                              String errorMsgHeader, String successMessage,
+                                              TEmailOptions emailOptions) {
+        Boolean response = false;
+        if (errorMsgHeader == null) {
+            errorMsgHeader = "";
+        }
+        String toList = emailMsg.getRecipntEmailAddr();
+        if (toList == null) {
+            toList = "";
+        } else {
+            toList = toList.trim();
+        }
+        if (StringUtils.isNotEmpty(emailMsg.getRecipntEmailAddr2())) {
+            toList = toList + (toList.endsWith(";") ? "" : ";") + emailMsg.getRecipntEmailAddr2().trim();
+        }
+        toList = toList.replaceAll(";", ",");
+        String ccList = emailMsg.getCcEmailAddr();
+        if (ccList == null) {
+            ccList = "";
+        } else {
+            ccList = ccList.trim();
+        }
+        if (StringUtils.isNotEmpty(emailMsg.getCcEmailAddr2())) {
+            ccList = ccList + (ccList.endsWith(";") ? "" : ";") + emailMsg.getCcEmailAddr2().trim();
+        }
+        ccList = ccList.replaceAll(";", ",");
+        try {
+            NotificationService.sendHTMLEmail(NotificationService.createEmailSession(emailOptions.smtpServer,
+                            emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), emailOptions.smtpUserName,
+                            emailOptions.decryptPassword(emailOptions.smtpPwd), Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                            Boolean.parseBoolean(emailOptions.smtpUseTLS)), emailMsg.getFromEmail(), emailOptions.smtpUserName,
+                    toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), today);
+            emailMsg.setrStatus("D");
+            emailMsg.setSentDate(today);
+            emailMsg.setBothMessageText(successMessage);
+            response = true;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            emailMsg.setrStatus("E");
+            emailMsg.setSentDate(today);
+            String errorMessage = "";
+            if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
+                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>",
+                        sanitizeString(emailMsg.getRecipientCode()));
+            } else if ("Illegal address".equals(ex.getMessage())) {
+                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>",
+                        sanitizeString(emailMsg.getRecipientCode()));
+            } else {
+                errorMessage = ex.getMessage();
+            }
+            emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
+            response = false;
+        }
+        try {
+            emailMsgWebDAO.insertEmailMsgWebRecord(session, emailMsg);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+        return response;
     }
 
     public String getNCEmailSuccessfulMessage(Nonconform ncRecord, String templateDescription) {
@@ -843,9 +907,16 @@ public class NotificationTemplateService {
                     ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, rtype, primlog, cclog,
                     toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
-            sendEmailAndInsertLogEmail(session, emailMsg, today,
-                    getNCEmailErrorTextHeader(ncRecord, templateDescription),
-                    getNCEmailSuccessfulMessage(ncRecord, templateDescription), emailOptions);
+            String sendMailFromDifferentThread = PropertyUtil.getSystemPropertiesValue("SEND_EMAIL_IN_DIFFERENT_THREAD");
+            if("true".equals(sendMailFromDifferentThread)) {     
+                sendEmailAndInsertLogEmail(session, emailMsg, today,
+                        getNCEmailErrorTextHeader(ncRecord, templateDescription),
+                        getNCEmailSuccessfulMessage(ncRecord, templateDescription), emailOptions);
+            } else {
+                sendEmailAndInsertLogEmailWithoutDifferentThread(session, emailMsg, today,
+                        getNCEmailErrorTextHeader(ncRecord, templateDescription),
+                        getNCEmailSuccessfulMessage(ncRecord, templateDescription), emailOptions);
+            }
 
             return allFit && allFitCc;
         } else {
