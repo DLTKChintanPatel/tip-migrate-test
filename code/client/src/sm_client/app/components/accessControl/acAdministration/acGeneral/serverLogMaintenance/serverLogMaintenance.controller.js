@@ -1,4 +1,4 @@
-// LINT_TAG 413A87295C587D75B6E76FC9A88AC9D3E9FEF2EC4C95C736BC4154EF36BB767F
+// LINT_TAG B0FA821BED46A9AB3CB84189B27DE106E9EC323395460DA2C7CE2C5CCC27903D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,8 +61,7 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        this.domain.isReadOnly = lodash.get(this.userData, "menuAccessMap.ACfrmServerLogMaintenance326.accessType", 'N') == 'E'
-            && lodash.get(this.domain, "currentSelectedRecord.businessUnit", '') == this.userData.businessUnit;
+        this.isReadOnly = lodash.get(this.userData, "menuAccessMap.ACfrmServerLogMaintenance326.accessType", 'N') == 'V';
     }
 
     prepareDataSource() {
