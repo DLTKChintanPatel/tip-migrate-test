@@ -1,4 +1,4 @@
-// LINT_TAG C144A0F18B3E15C489D52FE02D42531721AA3C6A0CB5D27381F04A06A02CC4BB
+// LINT_TAG F13A371AB2EE2F50FE7FD99ED49C3BC43859593475B6CBC850D364F1656FB21F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ServerLogRequestDTO;
@@ -29,7 +29,7 @@ public class ServerLogMaintenanceController {
     }
 
     @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
-    ServerLogResponseDTO viewServerLog(@RequestBody ServerLogRequestDTO request) {
+    ServerLogResponseDTO getServerLogs(@RequestBody ServerLogRequestDTO request) {
         ServerLogResponseDTO response = null;
         try {
             if (request != null) {
@@ -76,10 +76,10 @@ public class ServerLogMaintenanceController {
 
     @RequestMapping(value = "/deleteServerLogEmailAttachments", method = RequestMethod.PUT)
     BaseDTO deleteServerLogEmailAttachments(@RequestBody AttachmentRequestDTO request) {
-        BaseDTO response = null;
+        BaseDTO response = new BaseDTO();
         try {
             if (request != null) {
-                response = serverLogService.deleteServerLogEmailAttachments(request);
+                serverLogService.deleteServerLogEmailAttachments(request);
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
