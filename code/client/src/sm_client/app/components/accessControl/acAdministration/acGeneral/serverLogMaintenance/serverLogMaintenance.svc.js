@@ -1,4 +1,4 @@
-// LINT_TAG 6DC32A9DC6AA035D4616600C39A62D6A215A8C2ACF157EE5525F7443FA9F489A
+// LINT_TAG F649A16AD83FC07C7520E81AC1CD718A34A54A56F0843191D1ADCEFC34BB3755
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -25,13 +25,10 @@ class ServerLogMaintenanceService {
     getLogGridColumns(lang, self) {
         let columns = [
             {
-                "alignment":      'left',
-                "dataField":      'module',
-                "caption":        lang.MODULE,
-                "allowSorting":   false,
-                "allowFiltering": false,
-                "allowSearching": false,
-                "allowEditing":   false,
+                "alignment":    'left',
+                "dataField":    'module',
+                "caption":      lang.MODULE,
+                "allowEditing": false,
             },
             {
                 "alignment":      'left',
@@ -55,7 +52,10 @@ class ServerLogMaintenanceService {
                         })
                         .appendTo(cellElement);
                 },
-                "allowEditing": false,
+                "allowSorting":   false,
+                "allowFiltering": false,
+                "allowSearching": false,
+                "allowEditing":   false,
             },
         ];
         return columns;
