@@ -1,4 +1,4 @@
-// LINT_TAG 771E1AC568A3AD08D82C9FC30720BA03B479917DEC7A015390D84B84CBB454D8
+// LINT_TAG 6DC32A9DC6AA035D4616600C39A62D6A215A8C2ACF157EE5525F7443FA9F489A
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -6,8 +6,16 @@ class ServerLogMaintenanceService {
         this.dataService = dataService;
     }
 
-    getServerLogMaintenanceHistList(params) {
-        return this.dataService.getServerLogMaintenanceHistList(params).then(result => result.data);
+    getServerLogs(params) {
+        return this.dataService.getServerLogs(params).then(result => result.data);
+    }
+
+    getServerLogsForEmail(params) {
+        return this.dataService.getServerLogsForEmail(params).then(result => result.data);
+    }
+
+    sendServerLogEmail(params) {
+        return this.dataService.sendServerLogEmail(params).then(result => result.data);
     }
 
     deleteServerLogEmailAttachments(params, hideLoadPanel) {
@@ -159,57 +167,6 @@ class ServerLogMaintenanceService {
             "moduleKey": lang.OUTBOUND_AGENT_LOGS,
             "logButton": ""
         } ];
-    }
-
-    getToolBarItems () {
-        return [
-            "undo",
-            "redo",
-            "separator", {
-                "formatName":   "size",
-                "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ]
-            }, {
-                "formatName":   "font",
-                "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
-            },
-            "separator",
-            "bold",
-            "italic",
-            "strike",
-            "underline",
-            "separator",
-            "alignLeft",
-            "alignCenter",
-            "alignRight",
-            "alignJustify",
-            "separator", {
-                "formatName":   "header",
-                "formatValues": [ 1, 2, 3, 4, 5, false ]
-            },
-            "separator",
-            "orderedList",
-            "bulletList",
-            "separator",
-            "color",
-            // "background",
-            "separator",
-            // "link",
-            // "image",
-            "separator",
-            "clear",
-        ];
-    }
-
-    getServerLogs(params) {
-        return this.dataService.getServerLogs(params).then(result => result.data);
-    }
-
-    getServerLogsForEmail(params) {
-        return this.dataService.getServerLogsForEmail(params).then(result => result.data);
-    }
-
-    sendServerLogEmail(params) {
-        return this.dataService.sendServerLogEmail(params).then(result => result.data);
     }
 
     static factory(dataService) {

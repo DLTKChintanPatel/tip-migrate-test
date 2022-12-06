@@ -1,4 +1,4 @@
-// LINT_TAG 5920A35EC8D95F3A73620471D60E82DFB96711C3EB54953E763E68CEBBD79D55
+// LINT_TAG 413A87295C587D75B6E76FC9A88AC9D3E9FEF2EC4C95C736BC4154EF36BB767F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,11 +8,9 @@ import GridController, { getGridInstance } from '../../../../grid/grid.controlle
 
 class ServerLogMaintenanceController extends ComponentController {
     constructor(name, dataService, serverLogMaintenanceService, serverLogMaintenanceDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, serverLogMaintenanceDomain);
 
         this.scope = $scope;
-        this.state = $state;
-        this.timeout = $timeout;
         this.domain = serverLogMaintenanceDomain;
         this.dataService = dataService;
         this.serverLogMaintenanceService = serverLogMaintenanceService;
@@ -21,9 +19,6 @@ class ServerLogMaintenanceController extends ComponentController {
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
 
         this.validateUnAuthorizedAccess('ACfrmServerLogMaintenance326');
 
@@ -49,18 +44,18 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     initiateModal() {
-        this.makeModalsResiableAndDraggable('viewLogModal');
+        this.makeModalsResizableAndDraggable('viewLogModal');
     }
 
-    makeModalsResiableAndDraggable(modalName) {
+    makeModalsResizableAndDraggable(modalName) {
         $('#' + modalName).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#' + modalName).find('.modal-dialog').draggable({ "handle": '.modal-header' });
-        $('#' + modalName).on('show.bs.modal', function () {
+        $('#' + modalName).on('show.bs.modal', () => {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
         });
-        $('#' + modalName).on('shown.bs.modal', function () {
+        $('#' + modalName).on('shown.bs.modal', () => {
             $(document).off('focusin.modal');
         });
     }
@@ -104,9 +99,10 @@ class ServerLogMaintenanceController extends ComponentController {
 
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": true, // Setting up update ability for future updates when log level can be changed
         };
 
+        // Setting up update ability for future updates when log level can be changed
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
             superCustomizeColumns(columns);
@@ -117,10 +113,10 @@ class ServerLogMaintenanceController extends ComponentController {
                 if ( col.dataField === 'logLevel' ) {
                     col.lookup = {
                         "dataSource": [
-                            { "key": 'DEBUG', "value": 'DEBUG' },
-                            { "key": 'INFO', "value": 'INFO' },
-                            { "key": 'ERROR', "value": 'ERROR' },
-                            { "key": 'TRACE', "value": 'TRACE' },
+                            { "key": this.enums.LOGGING_LEVEL.DEBUG, "value": this.enums.LOGGING_LEVEL.DEBUG },
+                            { "key": this.enums.LOGGING_LEVEL.INFO, "value": this.enums.LOGGING_LEVEL.INFO },
+                            { "key": this.enums.LOGGING_LEVEL.ERROR, "value": this.enums.LOGGING_LEVEL.ERROR },
+                            { "key": this.enums.LOGGING_LEVEL.TRACE, "value": this.enums.LOGGING_LEVEL.TRACE },
                         ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
@@ -223,7 +219,6 @@ class ServerLogMaintenanceController extends ComponentController {
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
 
-                this.domain.clear();
                 doLogout = false;
             }
                 break;
@@ -275,24 +270,13 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     buildEmailSubject(moduleLogLevelList) {
-        let subject = "TipWeb Server Logs: ";
-        let modules = "";
-
-        moduleLogLevelList.forEach(element => {
-            if (modules.length > 0) {
-                modules = modules + ", ";
-            }
-            modules = modules + element.module;
-        });
-
-        subject = subject + modules;
-        return subject;
+        let modules = moduleLogLevelList.join(", ");
+        return this.getVariMessage("TIPQA_SERVER_LOGS_OF_MODULES").replace("%1", modules);
     }
 
     getEmailEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.toolbar.items = this.serverLogMaintenanceService.getToolBarItems();
         editorConfig.height = 350;
         editorConfig.width = '100%';
         editorConfig.bindingOptions = {
@@ -324,7 +308,7 @@ class ServerLogMaintenanceController extends ComponentController {
             "businessUnit":  this.emailAttachmentSettings.businessUnit,
             "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
         };
-        this.serverLogMaintenanceService.deleteServerLogEmailAttachments(attachmentInfoParams);
+        this.serverLogMaintenanceService.deleteServerLogEmailAttachments(attachmentInfoParams, true);
     }
 
     sendEmail() {
