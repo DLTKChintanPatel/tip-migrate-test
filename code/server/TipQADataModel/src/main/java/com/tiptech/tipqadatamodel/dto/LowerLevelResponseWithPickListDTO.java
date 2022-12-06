@@ -1,4 +1,4 @@
-// LINT_TAG 82883F7E81479712083C8F3058B3822E723AC28BD28DD2A3B226125BAE5FCDB
+// LINT_TAG D64C3DE258BBB495E3994D2E18087137F3195726A0C6DFC78C65A336DE5A1DA9
 package com.tiptech.tipqadatamodel.dto;
 
 public class LowerLevelResponseWithPickListDTO extends LowerLevelResponseDTO {
@@ -24,32 +24,26 @@ public class LowerLevelResponseWithPickListDTO extends LowerLevelResponseDTO {
         this.serialNum = serialNum;
     }
 
-    @Override
     public String getBatchLotCode() {
         return batchLotCode;
     }
 
-    @Override
     public void setBatchLotCode(String batchLotCode) {
         this.batchLotCode = batchLotCode;
     }
 
-    @Override
     public String getPickListDateCode() {
         return pickListDateCode;
     }
 
-    @Override
     public void setPickListDateCode(String pickListDateCode) {
         this.pickListDateCode = pickListDateCode;
     }
 
-    @Override
     public String getPickListHeatCode() {
         return pickListHeatCode;
     }
 
-    @Override
     public void setPickListHeatCode(String pickListHeatCode) {
         this.pickListHeatCode = pickListHeatCode;
     }
