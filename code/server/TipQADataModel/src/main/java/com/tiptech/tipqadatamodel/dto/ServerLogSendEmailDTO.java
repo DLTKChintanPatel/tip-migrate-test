@@ -1,9 +1,8 @@
 // LINT_TAG A795E99BB2ED942BB994111CE7ACE7DC7685DEEFB8A9682139EA7CBC06AE8E13
-package com.tiptech.tipqadatamodel.domain;
+package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 

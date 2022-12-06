@@ -1,8 +1,8 @@
-// LINT_TAG D65485DF2AB4C92B47AC61C500DBF3C8D635209F3EF3D9FE0912638288A04243
+// LINT_TAG C144A0F18B3E15C489D52FE02D42531721AA3C6A0CB5D27381F04A06A02CC4BB
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
-import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;

@@ -1,7 +1,5 @@
 // LINT_TAG 7F4A38E5DADCDE792DA39A67D5130375DFF59D0C098E8ECD025F0989DAB733BD
-package com.tiptech.tipqadatamodel.domain;
-
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 

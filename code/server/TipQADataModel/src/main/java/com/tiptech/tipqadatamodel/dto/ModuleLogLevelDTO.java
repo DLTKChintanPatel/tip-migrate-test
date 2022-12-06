@@ -1,5 +1,5 @@
 // LINT_TAG DD313C6E89621A5132BF67981A3F5E64643B7763C8AFDDCB9848527F1C7913E1
-package com.tiptech.tipqadatamodel.domain;
+package com.tiptech.tipqadatamodel.dto;
 
 public class ModuleLogLevelDTO {
 

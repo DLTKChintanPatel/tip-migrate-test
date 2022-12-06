@@ -1,4 +1,4 @@
-// LINT_TAG F206776E93D9FE8D71828473E95DC451315C08761C8A04540874E83192EE5D1
+// LINT_TAG F6C8F85EABD4545D47E4AE37B3F9DC20DEB7D525F90E089505153CB9E2129504
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,9 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO;
-import com.tiptech.tipqadatamodel.domain.ModuleLogLevelDTO;
-import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
-import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ModuleLogLevelDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;

@@ -1,7 +1,5 @@
 // LINT_TAG 8B82166275C63A25F12C1E7042E066552BBB3D356636BB0E9D450BDBAB2FA9B0
-package com.tiptech.tipqadatamodel.domain;
-
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+package com.tiptech.tipqadatamodel.dto;
 
 public class ServerLogResponseDTO extends BaseDTO {
 
