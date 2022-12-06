@@ -1,4 +1,4 @@
-// LINT_TAG 7542D39A24B8D1BC516B45660FB87352CA6F7751A5F9B50C7C50ADB83D1C778
+// LINT_TAG 90162738A7B146C80705D3BA50827C49B9EB43D177ADC2882014D02BF82BD1BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -680,6 +680,7 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
+                    this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
                         this.domain.stateChangeGoingState = goingToState;
