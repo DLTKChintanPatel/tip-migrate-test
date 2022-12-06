@@ -576,6 +576,7 @@ class CopyMultiNcFormController {
         params.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
         params.ncline = [];
         params.releaseNum = row.releaseNum;
+        params.siteCode = row.siteCode;
         for (let i = 0; i < lineArr.length; i++) {
             let line = angular.copy(lineArr[i]);
             line.ncsn = 0;
@@ -767,6 +768,7 @@ class CopyMultiNcFormController {
         this.newNc.processCode = row.processCode;
         this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
         this.newNc.releaseNum = row.releaseNum;
+        this.newNc.siteCode = row.siteCode;
     }
 
     copyNC() {
@@ -811,6 +813,7 @@ class CopyMultiNcFormController {
             this.newNc.isCopy = true;
             // copy nclines
             this.newNcLines = [];
+            this.newNcLines[0] = {};
             this.newLinesFromOld(old.ncsn);
             this.setDefaultNcData();
             this.lookupTypeCode(this.newNc.ncType);
@@ -1284,6 +1287,7 @@ class CopyMultiNcFormController {
         angular.element('#supplierQuery').modal('hide');
         if (this.newNc.ncSupplier != row.supplierNumber) {
             this.newNc.ncSupplier = row.supplierNumber;
+            this.newNc.siteCode = row.siteCode;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');

@@ -1,4 +1,4 @@
-// LINT_TAG 60CA7AC3A03B6C8DC8D7D8CA564BA6BAF1604D9620AA0B84959FA18F69995EEF
+// LINT_TAG 4C6DD49EA70E2DBDDE35E7947ADC472BB8C342962DBEAD425AB8A3900372B24E
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -504,8 +504,7 @@ class NonconformanceController extends ComponentController {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = angular.copy(message);
-            this.domain.lockedByOther = true;
-            this.domain.lockedNcsn = 0;
+            this.updateLockStatus(0, true);
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
@@ -4733,7 +4732,17 @@ class NonconformanceController extends ComponentController {
     }
 
     updateLockStatus(lockSn, lockByOther) {
+        if (lockByOther == false && !this.isNullOrEmpty(this.domain.ncsnLock) && this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncsnLock == this.domain.ncData.ncRecord.ncsn) {
+            this.setRecord(this.domain.ncData.ncRecord, this.Scope);
+        }
         this.domain.lockedNcsn = lockSn;
+        if (this.domain.ncData && this.domain.ncData.ncRecord && lockByOther) {
+            // Used to determine if record was in locked state by another user and is no longer in locked state
+            // We must reload (setRecord() to ensure that we have the latest revision)
+            this.domain.ncsnLock = this.domain.ncData.ncRecord.ncsn;
+        } else {
+            this.domain.ncsnLock = null;
+        }
         this.domain.lockedByOther = lockByOther;
     }
 

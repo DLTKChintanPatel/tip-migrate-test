@@ -1,4 +1,4 @@
-// LINT_TAG 6C655BE8E2B106F87B87457B8B8215E9ECDEA8C0DBB259735DAA7898ABD0239A
+// LINT_TAG EE221F41B939622DCD8A628AEF0F5B93554E42974E0CB1AC9DC561C0A2377CA5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -553,12 +553,12 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 if ( col.dataField === 'operationCode' ) {
                     col.cellTemplate = (container, options) => {
                         container.append(`${options.data.operationCode ? options.data.operationCode : ""}`);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.Scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.data.grouteOperationStepsPk})"></i>`)(self.Scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.data.grouteOperationStepsPk})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.Scope));
                     };
@@ -567,7 +567,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.deptCode);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.Scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.data.grouteOperationStepsPk})"></i>`)(self.Scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -590,7 +590,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                             });
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.data.grouteOperationStepsPk})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.Scope));
                     };
@@ -599,7 +599,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.workCenter);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform"  ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.Scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform"  ng-click="vm.workCenterFind(${options.data.grouteOperationStepsPk})"></i>`)(self.Scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -622,7 +622,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                             });
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.data.grouteOperationStepsPk})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.Scope));
                     };
@@ -951,10 +951,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opRecordedEdited = true;
     }
 
-    openOperationFindForm(index) {
+    openOperationFindForm(selectedRowPk) {
         if (this.allowUpdatingRoute()) {
             let datagrid = getGridInstance(this.gridListContainer);
-            this.gridKey = datagrid.getKeyByRowIndex(index);
+            this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
                     return;
@@ -1015,10 +1015,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         }
     }
 
-    workCenterFind(index) {
+    workCenterFind(selectedRowPk) {
         if (this.allowUpdatingRoute()) {
             let datagrid = getGridInstance(this.gridListContainer);
-            this.gridKey = datagrid.getKeyByRowIndex(index);
+            this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
                     return;
@@ -1049,10 +1049,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         }
     }
 
-    openDepartmentFind(index) {
+    openDepartmentFind(selectedRowPk) {
         if (this.allowUpdatingRoute()) {
             let datagrid = getGridInstance(this.gridListContainer);
-            this.gridKey = datagrid.getKeyByRowIndex(index);
+            this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
                     return;
@@ -1138,6 +1138,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             });
         }
         return isValid;
+    }
+
+    getGridKeyForSelectedRow(selectedRowPk) {
+        let selectedRowIndex = this.opStepListGridData.findIndex(item => item.grouteOperationStepsPk === selectedRowPk);
+        return this.opStepListGridData[selectedRowIndex];
     }
 }
 

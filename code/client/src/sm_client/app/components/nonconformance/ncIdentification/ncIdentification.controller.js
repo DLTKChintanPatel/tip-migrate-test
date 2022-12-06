@@ -2060,7 +2060,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.traceBySerialGridData.length != 0) {
             this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
             if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
-                this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+                this.ncRecord.partExtendedCost = this.roundDecimal(this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc);
             }
         } else {
             this.isTraceBySerial = false;
@@ -3063,7 +3063,7 @@ class NcIdentificationController extends NonconformanceController {
         this.checkNcQuantity();
 
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
-            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+            this.ncRecord.partExtendedCost = this.roundDecimal(this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc);
         }
     }
 
@@ -5506,7 +5506,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
-            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+            this.ncRecord.partExtendedCost = this.roundDecimal(this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc);
         } else {
             this.ncRecord.partExtendedCost = null;
         }

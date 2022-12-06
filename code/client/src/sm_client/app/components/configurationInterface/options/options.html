@@ -62,7 +62,15 @@
                             ng-attr-title="{{vm.vari[0].RECEIPT_START_DATE}}">{{vm.vari[0].RECEIPT_START_DATE}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="date" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-model="vm.StartDateForOra" name="none" autocomplete="off">
+                        <input type="date"
+                               ng-change="vm.valueChanged()"
+                               ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
+                               class="form-control"
+                               ng-model="vm.StartDateForOra"
+                               name="none"
+                               autocomplete="off"
+                               ng-keydown="vm.keypressOnReceiptDate($event)"
+                        >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -588,6 +596,7 @@
                                 ng-model="vm.StartDateForDeltek"
                                 ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                 ng-change="vm.valueChanged()"
+                                ng-keydown="vm.keypressOnReceiptDate($event)"
                             />
                         </div>
                     </div>
