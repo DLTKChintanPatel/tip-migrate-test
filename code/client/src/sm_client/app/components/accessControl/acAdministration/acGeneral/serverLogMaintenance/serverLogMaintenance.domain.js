@@ -1,4 +1,4 @@
-// LINT_TAG A858ECACF85A56E637461D225CF15CE0702A2CB5EE2AC2B58CAD7105FDDF1982
+// LINT_TAG 385674F34A0F00F89D38ECCB6B9DF3D6EB6070CEF3A85360249E5C8942502D23
 'use strict';
 
 class ServerLogMaintenanceDomain {
@@ -67,7 +67,6 @@ class ServerLogMaintenanceDomain {
     }
 
     clear() {
-        this.showHistory = false;
         this.newRecord = false;
         this.recordEdited = false;
         this.saveDataDisable = true;

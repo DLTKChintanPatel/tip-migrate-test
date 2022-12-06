@@ -1,4 +1,4 @@
-// LINT_TAG 77204DE0D26F6C31192752BD6307EEE847DF837ADEA31F2FD4E473C5AD258EFC
+// LINT_TAG 771E1AC568A3AD08D82C9FC30720BA03B479917DEC7A015390D84B84CBB454D8
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -8,6 +8,10 @@ class ServerLogMaintenanceService {
 
     getServerLogMaintenanceHistList(params) {
         return this.dataService.getServerLogMaintenanceHistList(params).then(result => result.data);
+    }
+
+    deleteServerLogEmailAttachments(params, hideLoadPanel) {
+        return this.dataService.deleteServerLogEmailAttachments(params, hideLoadPanel).then(result => result.data);
     }
 
     getLogGridColumns(lang, self) {
@@ -28,7 +32,7 @@ class ServerLogMaintenanceService {
                 "allowSorting":   false,
                 "allowFiltering": false,
                 "allowSearching": false,
-                "allowEditing":   true,
+                "allowEditing":   false,
             },
             {
                 "alignment":    'center',
@@ -63,6 +67,11 @@ class ServerLogMaintenanceService {
         {
             "module":    lang.AUDIT_MANAGEMENT,
             "moduleKey": lang.AM_MODULE,
+            "logButton": ""
+        },
+        {
+            "module":    lang.CORRECTIVE_ACTION,
+            "moduleKey": lang.CA_MODULE,
             "logButton": ""
         },
         {

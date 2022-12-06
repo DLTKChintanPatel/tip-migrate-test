@@ -1,4 +1,4 @@
-// LINT_TAG 71D7060E1C0D0BB84EED28461E7916426F1295BADFCDBFF58AF5D32E621326E0
+// LINT_TAG 1A6DD3FD2A4C05EC44EA79FFF40D66AD80BFB4C39B969B49A8B134978ED1213F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11263,6 +11263,10 @@ class DataService {
 
     sendServerLogEmail(params) {
         return this.doPut('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params, hideLoadPanel) {
+        return this.doPut('deleteServerLogEmailAttachments', params, hideLoadPanel);
     }
 
     static factory($q, $http, restService) {

@@ -1,6 +1,7 @@
-// LINT_TAG ADDC2C97D6FFAD2BBAA1A75C53CF56D05CD27C19DCF3C7A47BE7F8CBAAE4262
+// LINT_TAG 5920A35EC8D95F3A73620471D60E82DFB96711C3EB54953E763E68CEBBD79D55
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 import ComponentController from '../../../../components.controller';
 import GridController, { getGridInstance } from '../../../../grid/grid.controller';
@@ -30,7 +31,8 @@ class ServerLogMaintenanceController extends ComponentController {
         this.getAttachmentSettings();
         this.serverLogGridConfig = this.getGridConfig();
 
-        // this.setScreenReadOnly();
+        this.setScreenReadOnly();
+        this.initiateModal();
 
         this.scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
@@ -46,16 +48,38 @@ class ServerLogMaintenanceController extends ComponentController {
         });
     }
 
+    initiateModal() {
+        this.makeModalsResiableAndDraggable('viewLogModal');
+    }
+
+    makeModalsResiableAndDraggable(modalName) {
+        $('#' + modalName).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#' + modalName).find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#' + modalName).on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+        $('#' + modalName).on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
+    }
+
     setScreenReadOnly() {
-        if (this.userData.menuAccessMap.ACfrmServerLogMaintenance326 && this.userData.menuAccessMap.ACfrmServerLogMaintenance326.accessType == 'E' &&
-            this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
-            this.domain.isReadOnly = this.domain.showHistory;
-        } else {
-            this.domain.isReadOnly = true;
-        }
+        this.domain.isReadOnly = lodash.get(this.userData, "menuAccessMap.ACfrmServerLogMaintenance326.accessType", 'N') == 'E'
+            && lodash.get(this.domain, "currentSelectedRecord.businessUnit", '') == this.userData.businessUnit;
     }
 
     prepareDataSource() {
+        this.defaultEmailDetails();
+        this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
+        this.dataSource = this.dataSource.map(item => {
+            item.logLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
+            return item;
+        });
+    }
+
+    defaultEmailDetails() {
         this.attachementList = new Set();
         this.currentSelectedTemplate = {
             "emailTo":      "",
@@ -64,11 +88,6 @@ class ServerLogMaintenanceController extends ComponentController {
             "emailSubject": "",
             "emailBody":    ""
         };
-        this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
-        this.dataSource = this.dataSource.map(item => {
-            item.logLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
-            return item;
-        });
     }
 
     getGridConfig() {
@@ -123,29 +142,6 @@ class ServerLogMaintenanceController extends ComponentController {
                     this.setCachedModuleLogLevelValue(e.row.data.moduleKey, args.value);
                 };
             }
-        };
-
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            // self.currentRecordIndex = self.standardToolNumListGridData.indexOf(e.selectedRowsData[0]);
-            // self.stnCurrentSelectedRecord = self.standardToolNumListGridData[self.standardToolNumListGridData.indexOf(e.selectedRowsData[0])];
-        };
-
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            // if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            //     if (self.relationDataEdited == false) {
-            //         self.stnCurrentSelectedRecord = e.data;
-            //         this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
-            //     }
-            //     let dataGrid = getGridInstance(self.gridStandardListContainer);
-            //     dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
-            //     if ((self.stnCurrentSelectedRecord.businessUnit != self.userData.businessUnit)) {
-            //         self.disableDeleteButton = true;
-            //     } else {
-            //         self.disableDeleteButton = false;
-            //     }
-            // }
         };
 
         gridConfig.onCellClick = (e) => {
@@ -226,9 +222,8 @@ class ServerLogMaintenanceController extends ComponentController {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                if (!super.getGoingToState().includes("app.cmtype")) {
-                    this.domain.clear();
-                }
+
+                this.domain.clear();
                 doLogout = false;
             }
                 break;
@@ -242,6 +237,7 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     openEmailSendingModal() {
+        this.defaultEmailDetails();
         let dataGrid = getGridInstance(this.serverLogGridContainer);
         $log.info('getServerLogs ', dataGrid);
 
@@ -273,7 +269,7 @@ class ServerLogMaintenanceController extends ComponentController {
                     "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
                 });
 
-                angular.element('#editTemplateModal').modal('show');
+                angular.element('#emailSendingModal').modal('show');
             }
         });
     }
@@ -298,19 +294,6 @@ class ServerLogMaintenanceController extends ComponentController {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.toolbar.items = this.serverLogMaintenanceService.getToolBarItems();
         editorConfig.height = 350;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    self.contentEdited = true;
-                    self.valueChanged();
-                }
-            });
-            angular.element(`#templateEditorContainer .dx-quill-container`).on('focusin', () => {
-                self.currentFocusElement = ELEMENT_TYPE.EDITOR;
-            });
-        };
         editorConfig.width = '100%';
         editorConfig.bindingOptions = {
             "value":    'vm.currentSelectedTemplate.emailbody',
@@ -335,7 +318,13 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     cancelEmailSending() {
-
+        angular.element('#emailSendingModal').modal('hide');
+        let attachmentInfoParams = {
+            "moduleType":    "AC",
+            "businessUnit":  this.emailAttachmentSettings.businessUnit,
+            "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
+        };
+        this.serverLogMaintenanceService.deleteServerLogEmailAttachments(attachmentInfoParams);
     }
 
     sendEmail() {
@@ -353,6 +342,8 @@ class ServerLogMaintenanceController extends ComponentController {
         this.serverLogMaintenanceService.sendServerLogEmail(params).then(data => {
             if (data.message != "Success") {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.cancelEmailSending();
             }
         });
     }
