@@ -1,4 +1,4 @@
-// LINT_TAG 3C0322F8792A098AC74CC7F92A440464B15D367588EA7BC5B981A8A28926B08C
+// LINT_TAG 9C630BD7D0702C4ECB5C4F1B7A3BDA45A2530D45AC7308A927616CBE07205504
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -326,7 +326,7 @@ public class EmailSendingService implements Callable<Boolean> {
             emailSentSuccessfully = true;
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-            emailSentSuccessfully = false;
+            throw ex;
         }
         return emailSentSuccessfully;
     }

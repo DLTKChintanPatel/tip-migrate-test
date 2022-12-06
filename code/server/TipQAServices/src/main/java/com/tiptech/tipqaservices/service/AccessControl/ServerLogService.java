@@ -1,4 +1,4 @@
-// LINT_TAG 5DD4FD456489FFA923E434941E228F87D1F4F0CBB9110DFE671416099F6C4EE2
+// LINT_TAG F206776E93D9FE8D71828473E95DC451315C08761C8A04540874E83192EE5D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -495,8 +495,6 @@ public class ServerLogService {
 
         if (success) {
             response.setMessage("Success");
-        } else {
-            response.setMessage("Email Sending Failed");
         }
 
         return response;
