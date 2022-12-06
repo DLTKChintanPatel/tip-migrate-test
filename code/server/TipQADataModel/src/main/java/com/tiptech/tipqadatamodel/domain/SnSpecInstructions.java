@@ -1,4 +1,4 @@
-// LINT_TAG C05A5FCEA4DF310B948D815DFD5017977023E01E078815233EEC2EFC0B99A1F6
+// LINT_TAG 9FC9D0154E9E8F12072CD62F503A00F23567E011336D3188035E4F63A8898664
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -346,4 +346,41 @@ public class SnSpecInstructions extends DomainBase {
             Comparator.comparingLong(SnSpecInstructions::getStepOrder)
             .thenComparingLong(SnSpecInstructions::getStepOrderSub)
             .compare(snSpecInstructions1, snSpecInstructions2);
+
+    @Override
+    public String toString() {
+        return "SnSpecInstructions{" +
+                "snSpecInstructionsPk=" + snSpecInstructionsPk +
+                ", specInstSn=" + specInstSn +
+                ", specInstRev=" + specInstRev +
+                ", partNumber='" + partNumber + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", specInstOrder=" + specInstOrder +
+                ", specInstMtsn=" + specInstMtsn +
+                ", attachmentGrp=" + attachmentGrp +
+                ", dateModified=" + dateModified +
+                ", whoModified='" + whoModified + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", routeCode='" + routeCode + '\'' +
+                ", workOrder='" + workOrder + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", attachmentGrpViewable=" + attachmentGrpViewable +
+                ", stepOrderSub=" + stepOrderSub +
+                ", partRevision='" + partRevision + '\'' +
+                ", routeNumber=" + routeNumber +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", alternate='" + alternate + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", approvalMtsn=" + approvalMtsn +
+                ", attachGrpAppr=" + attachGrpAppr +
+                ", recordChanged='" + recordChanged + '\'' +
+                ", planningApprovalType='" + planningApprovalType + '\'' +
+                ", goperationPk=" + goperationPk +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                '}';
+    }
 }

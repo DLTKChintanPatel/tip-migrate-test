@@ -1,4 +1,4 @@
-// LINT_TAG D8817A192ACE9546E6E433E7397CAA50F4C6ACE6F0805517EEC6BAF027C275D4
+// LINT_TAG A26D5E1372B6A941894302E6EE3DC257FD61917D67C0355D66E3765BF486FA85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -202,4 +202,30 @@ public class WorkOrderTravelerDetailReportDTO {
     public Long getStepSn() { return stepSn; }
 
     public void setStepSn(Long stepSn) { this.stepSn = stepSn; }
+
+    @Override
+    public String toString() {
+        return "WorkOrderTravelerDetailReportDTO{" +
+                "workorder='" + workorder + '\'' +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", operationDesc='" + operationDesc + '\'' +
+                ", orderQty=" + orderQty +
+                ", stepOrder=" + stepOrder +
+                ", stepOrderSub=" + stepOrderSub +
+                ", changeEventNum=" + changeEventNum +
+                ", gworkOrderOperStepsPk=" + gworkOrderOperStepsPk +
+                ", stepSn=" + stepSn +
+                ", procesInspectionList=" + procesInspectionList +
+                ", transactionSequencesList=" + transactionSequencesList +
+                ", procesInspectionListBySerial=" + procesInspectionListBySerial +
+                ", transactionSequencesListBySerial=" + transactionSequencesListBySerial +
+                ", specInstructionList=" + specInstructionList +
+                ", shopDataBatchList=" + shopDataBatchList +
+                ", sfeClockData=" + sfeClockData +
+                ", operationNotesList=" + operationNotesList +
+                '}';
+    }
 }
