@@ -1,4 +1,4 @@
-// LINT_TAG F65C9C19F48859DB47A991509ECF6687DC8A95EAF3845BAA9A10860CC3FFC1DD
+// LINT_TAG ABE8E8190E465457DD110CEDBDCE1141ADDB0F09FE84CED8F4152B6B83D44B5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,8 @@ public class SaveWorkOrderDataRequestDTO {
     private String priority;
     private boolean cloneInstructions;
 
+    private boolean fromSfeWorkInstructionScreen;
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -34,7 +36,7 @@ public class SaveWorkOrderDataRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
     public boolean isIsNew() {
         return isNew;
     }
@@ -58,7 +60,7 @@ public class SaveWorkOrderDataRequestDTO {
     public void setSpecificRoutingInit(boolean specificRoutingInit) {
         this.specificRoutingInit = specificRoutingInit;
     }
-    
+
     public GWorkOrders getWorkOrderRecord() {
         return workOrderRecord;
     }
@@ -106,10 +108,10 @@ public class SaveWorkOrderDataRequestDTO {
     public void setCloneInstructions(boolean cloneInstructions) {
         this.cloneInstructions = cloneInstructions;
     }
-    
+
     public boolean validate() {
         StringBuffer message = new StringBuffer(500);
-            
+
         String workOrder = null;
         if ( workOrderRecord != null ) {
             workOrder = workOrderRecord.getWorkOrder();
@@ -120,7 +122,7 @@ public class SaveWorkOrderDataRequestDTO {
                 message.append("\nReceived the values :");
             }
             message.append("\nWork Order : ").append(workOrder);
-            
+
         }
         if ( StringUtils.isEmpty(businessUnit) ) {
             if ( message.length() == 0 ) {
@@ -129,11 +131,19 @@ public class SaveWorkOrderDataRequestDTO {
             }
             message.append("\nBusiness Unit : ").append(businessUnit);
         }
-        
+
         if ( message.length() > 0 ) {
             throw new IllegalArgumentException(message.toString());
         }
-        
+
         return true;
+    }
+
+    public boolean isFromSfeWorkInstructionScreen() {
+        return fromSfeWorkInstructionScreen;
+    }
+
+    public void setFromSfeWorkInstructionScreen(boolean fromSfeWorkInstructionScreen) {
+        this.fromSfeWorkInstructionScreen = fromSfeWorkInstructionScreen;
     }
 }

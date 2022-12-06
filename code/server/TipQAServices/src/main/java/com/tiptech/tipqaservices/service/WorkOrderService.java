@@ -1,4 +1,4 @@
-// LINT_TAG 5DDB47B5498179E99466BC2EF9CA4C562FC004CB26207F5F02257C83A93D7186
+// LINT_TAG FB0102C096CA9D9FD1633E3451C68B5E2AAA0FA339620A9817BAFCA693BF4BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1048,7 +1048,9 @@ public class WorkOrderService {
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
-                        gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
+                        if(request.isFromSfeWorkInstructionScreen()) {
+                            gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
+                        }
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
