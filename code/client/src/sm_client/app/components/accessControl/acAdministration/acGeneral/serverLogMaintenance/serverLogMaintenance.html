@@ -125,10 +125,18 @@
                     </div>
                 </div>
                 <div class="modal-footer text-center">
-                    <button type="button" class="btn btn-default pull-right" ng-mousedown="vm.cancelEmailSending()"
-                        >{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-default pull-right" ng-mousedown="vm.sendEmail()"
-                        >{{vm.vari[0].SEND}}</button>
+                    <button type="button" class="btn btn-default pull-right" 
+                        ng-click="vm.cancelEmailSending()"
+                        ng-keydown="vm.keydownFromModal($event)" 
+                        save-parent="vm.saveAttachment(attachmentGrp)"
+                        data-dismiss="modal">
+                        {{vm.vari[0].CANCEL}}
+                    </button>
+                    <button type="button" class="btn btn-default pull-right" 
+                        ng-click="vm.sendEmail()"
+                        data-dismiss="modal">
+                        {{vm.vari[0].SEND}}
+                    </button>
                 </div>
             </div>
         </form>

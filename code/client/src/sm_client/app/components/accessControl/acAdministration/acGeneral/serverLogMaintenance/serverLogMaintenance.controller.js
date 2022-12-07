@@ -1,10 +1,11 @@
-// LINT_TAG B0FA821BED46A9AB3CB84189B27DE106E9EC323395460DA2C7CE2C5CCC27903D
+// LINT_TAG C296AFC0A1A4DE704FFD1304FB86C825BDB3460A5CAF31A91A24C55AF29B92E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 
 import ComponentController from '../../../../components.controller';
 import GridController, { getGridInstance } from '../../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class ServerLogMaintenanceController extends ComponentController {
     constructor(name, dataService, serverLogMaintenanceService, serverLogMaintenanceDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
@@ -256,7 +257,6 @@ class ServerLogMaintenanceController extends ComponentController {
             } else {
                 this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
                 this.emailAttachmentSettings.businessUnit = data.businessUnit;
-                this.emailAttachmentSettings.critAttachPk = data.critAttachPk;
                 this.attachementList.add({
                     "moduleType":    "AC",
                     "businessUnit":  this.emailAttachmentSettings.businessUnit,
@@ -269,12 +269,12 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     buildEmailSubject(moduleLogLevelList) {
-        let modules = moduleLogLevelList.join(", ");
-        return this.getVariMessage("TIPQA_SERVER_LOGS_OF_MODULES").replace("%1", modules);
+        let moduleList = moduleLogLevelList.map(item => item.module);
+        let modules = moduleList.join(", ");
+        return this.getVariMessage("TIPQA_SERVER_LOGS_OF_MODULES").replace("%1%", modules);
     }
 
     getEmailEditorConfig() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.width = '100%';
@@ -300,35 +300,64 @@ class ServerLogMaintenanceController extends ComponentController {
         };
     }
 
-    cancelEmailSending() {
+    cancelEmailSending(skipAttachmentCancel) {
+        if (skipAttachmentCancel) {
+            this.closeEmailSendingModal();
+            return;
+        }
+
+        cancelAttachmentBars([ this.emailAttachmentSettings ]).then(() => {
+            this.closeEmailSendingModal();
+        });
+    }
+
+    closeEmailSendingModal() {
         angular.element('#emailSendingModal').modal('hide');
-        let attachmentInfoParams = {
-            "moduleType":    "AC",
-            "businessUnit":  this.emailAttachmentSettings.businessUnit,
-            "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
-        };
-        this.serverLogMaintenanceService.deleteServerLogEmailAttachments(attachmentInfoParams, true);
+        if (this.emailAttachmentSettings.attachmentGrp > 0 ) {
+            let attachmentInfoParams = {
+                "moduleType":    "AC",
+                "businessUnit":  this.emailAttachmentSettings.businessUnit,
+                "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
+            };
+            this.serverLogMaintenanceService.deleteServerLogEmailAttachments(attachmentInfoParams, true);
+        }
     }
 
     sendEmail() {
-        this.currentSelectedTemplate.businessUnit = this.userData.businessUnit;
-        let attachmentInfoParams = {
-            "moduleType":    "AC",
-            "businessUnit":  this.emailAttachmentSettings.businessUnit,
-            "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
-        };
+        saveAttachmentBars([ this.emailAttachmentSettings ]).then(() => {
+            this.currentSelectedTemplate.businessUnit = this.userData.businessUnit;
+            let attachmentInfoParams = {
+                "moduleType":    "AC",
+                "businessUnit":  this.emailAttachmentSettings.businessUnit,
+                "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
+            };
 
-        let params = {
-            "emailInfo":      this.currentSelectedTemplate,
-            "attachmentInfo": attachmentInfoParams
-        };
-        this.serverLogMaintenanceService.sendServerLogEmail(params).then(data => {
-            if (data.message != "Success") {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.cancelEmailSending();
-            }
+            let params = {
+                "emailInfo":      this.currentSelectedTemplate,
+                "attachmentInfo": attachmentInfoParams
+            };
+            this.serverLogMaintenanceService.sendServerLogEmail(params).then(data => {
+                if (data.message != "Success") {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+
+                this.cancelEmailSending(true);
+            });
         });
+    }
+
+    keydownFromModal(event) {
+        if (event.keyCode == 27) {
+            this.cancelEmailSending();
+        }
+    }
+
+    saveAttachment(attachmentGrp) {
+        this.emailAttachmentSettings.attachmentGrp = attachmentGrp;
+    }
+
+    dmDocumentFindClickCancel() {
+        // Dummy function to prevent console error when cancelling DM Document modal from attachment bar
     }
 }
 
