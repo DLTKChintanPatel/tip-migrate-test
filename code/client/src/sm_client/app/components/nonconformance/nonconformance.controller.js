@@ -1,4 +1,4 @@
-// LINT_TAG 5BCE9741FC3C8D082C723A4CFF4C80ED0A878D22145137AE7CEA350CDF1D3CFE
+// LINT_TAG 7F65D69C792FCDCAF1378FF86C8DC471123CDF3628B42A15297498D50A43E1E6
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1206,7 +1206,9 @@ class NonconformanceController extends ComponentController {
                 lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
-            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+            if (this.domain.siState != "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
+                this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+            }
         }
     }
 
