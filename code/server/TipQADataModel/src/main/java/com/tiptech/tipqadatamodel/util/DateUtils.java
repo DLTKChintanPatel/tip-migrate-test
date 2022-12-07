@@ -29,12 +29,13 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -595,7 +596,7 @@ public class DateUtils {
 
     public static int getYearFromDate(Date date) {
         int result = -1;
-        if (!Objects.isNull(date)) {
+        if (!isNull(date)) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.YEAR);
@@ -605,7 +606,7 @@ public class DateUtils {
 
     public static int getMonthFromDate(Date date) {
         int result = -1;
-        if (!Objects.isNull(date)) {
+        if (!isNull(date)) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.MONTH);
@@ -687,7 +688,7 @@ public class DateUtils {
     public Date convertObjectToDate(Object obj, String backUpDateFormat) throws Exception {
         String dateString = obj.toString();
         Date dateObj = getDateFromISOString(dateString);
-        if (Objects.isNull(dateObj)) {
+        if (isNull(dateObj)) {
             SimpleDateFormat format = new SimpleDateFormat(backUpDateFormat);
             dateObj = format.parse(dateString);
         }
@@ -825,6 +826,25 @@ public class DateUtils {
             date = convertToUTCTimezone(date, timeZoneId);
             mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
         }
+    }
+
+    public String getMonthYearFromDate(Date date, String pattern) throws  Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM";
+        }
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
+    }
+
+    public String getDateString(Date date, String pattern) throws Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM-dd";
+        }
+
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
     }
 }
 

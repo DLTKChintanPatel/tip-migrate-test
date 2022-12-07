@@ -1,4 +1,4 @@
-// LINT_TAG B04666E37F6BD873AD28F210FB821245C87247EC89F7DAAADE349074BD461E5F
+// LINT_TAG 322A72632F55B8AE69F87111DACF09DEA28869EB09E12743E4EB04302F72E36A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -302,8 +302,6 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
-
-    final static Logger logger = LogManager.getLogger(CustomDataCaptureService.class);
 
     public class AttributeClass {
 
@@ -832,7 +830,7 @@ public class CustomDataCaptureService {
     }
 
     public GetCustomElementsInBatchResponseDTO getCustomElementsInBatch(GetCustomElementsInBatchRequestDTO request) throws SQLException {
-        logger.error("TWJ-8760: Starting getCustomElementsInBatch  ");
+        LOGGER.error("TWJ-8760: Starting getCustomElementsInBatch  ");
         GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
@@ -843,12 +841,12 @@ public class CustomDataCaptureService {
             }
         }
         response.setResponseDTOList(responseDTOS);
-        logger.error("TWJ-8760: End of getCustomElementsInBatch " + response);
+        LOGGER.error("TWJ-8760: End of getCustomElementsInBatch " + response);
         return response;
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
-        logger.error("TWJ-8760: Starting getElementsByCustomRecord  ");
+        LOGGER.error("TWJ-8760: Starting getElementsByCustomRecord  ");
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
@@ -964,7 +962,7 @@ public class CustomDataCaptureService {
         response.setgUiRecordsToElements(recordsToElements);
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
-        logger.error("TWJ-8760: End of getElementsByCustomRecord ");
+        LOGGER.error("TWJ-8760: End of getElementsByCustomRecord ");
         return response;
     }
 
@@ -1126,7 +1124,7 @@ public class CustomDataCaptureService {
 
 
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
-        logger.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
+        LOGGER.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
         List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, request.getrStatus());
@@ -1135,7 +1133,7 @@ public class CustomDataCaptureService {
             response.setAssetCustomData(availableRecordAssetData);
         }
         response.setCustomElementsData(savedData);
-        logger.error("TWJ-8760: End of getSnCustomElementsDataAll ");
+        LOGGER.error("TWJ-8760: End of getSnCustomElementsDataAll ");
         return response;
     }
 
