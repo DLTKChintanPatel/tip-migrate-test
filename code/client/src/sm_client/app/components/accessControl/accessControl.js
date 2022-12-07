@@ -1,4 +1,4 @@
-// LINT_TAG 311FBD54FDF5F2EEA4EB2F97A92812F6EA95988E8C4BB8AEF5C9F4528C46FC9E
+// LINT_TAG F018376611F2942909579EDE4D7F0B5FDCE451541664F948FCF6C608D6C3F200
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
 import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import loggedInUsers from './acAdministration/acGeneral/loggedInUsers/loggedInUsers';
 import importExportBuSettings from './acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings';
+import serverLogMaintenance from './acAdministration/acGeneral/serverLogMaintenance/serverLogMaintnenance';
 import 'angular-ui-sortable';
 
 let accessControl = angular.module('app.accessControl', [
@@ -31,7 +32,8 @@ let accessControl = angular.module('app.accessControl', [
     transactionLog.name,
     cloneData.name,
     loggedInUsers.name,
-    importExportBuSettings.name
+    importExportBuSettings.name,
+    serverLogMaintenance.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

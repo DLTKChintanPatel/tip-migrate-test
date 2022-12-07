@@ -1,4 +1,4 @@
-// LINT_TAG 94A71D93D08602FC49BDF228E2242C7A5F43AD3932A812B19AE3BA191BA34A49
+// LINT_TAG 885593EA20C6B58A0A4997DD4647B076DC976A7A029CA97E305D360E16D56086
 'use strict';
 import $log from 'hlog';
 
@@ -82,12 +82,12 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption":   lang.LAST_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption":   lang.LAST_SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
@@ -536,6 +536,26 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'lastOperation',
                 "caption":   lang.LAST_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastStepOrder',
+                "caption":   lang.LAST_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastSubStepOrder',
+                "caption":   lang.LAST_SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextStepOrder',
+                "caption":   lang.NEXT_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextSubStepOrder',
+                "caption":   lang.NEXT_SUB_STEP_ORDER
             }
         ];
         return columns;
@@ -1159,6 +1179,26 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'lastOperation',
                 "caption":   lang.LAST_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastStepOrder',
+                "caption":   lang.LAST_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastSubStepOrder',
+                "caption":   lang.LAST_SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextStepOrder',
+                "caption":   lang.NEXT_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextSubStepOrder',
+                "caption":   lang.NEXT_SUB_STEP_ORDER
             }
         ];
         return columns;
