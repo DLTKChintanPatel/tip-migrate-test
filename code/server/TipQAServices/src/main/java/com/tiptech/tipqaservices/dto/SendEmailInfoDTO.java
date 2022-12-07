@@ -1,4 +1,4 @@
-// LINT_TAG 3D8362A4895572C8EFBDBA1F8E95BB8DB438E1968019DDF47E4FB4FD06BDFA0D
+// LINT_TAG 60725FA1970B43A56727D551683DC4A650079DE1A1D948592D3845ECC58A8D2E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -26,6 +26,8 @@ public class SendEmailInfoDTO {
     private boolean sendEmailWithoutEmailLog;
     //If user wants to update a log instead of inserting a new one
     private boolean updateEmailMsg;
+    // If user wants to send server log email
+    private boolean sendServerLogEmail;
 
 
     //Default constructor
@@ -103,6 +105,21 @@ public class SendEmailInfoDTO {
         this.sendEmailWithoutEmailLog = sendEmailWithoutEmailLog;
         this.ccEmail = ccEmail;
         this.updateEmailMsg = updateEmailMsg;
+    }
+
+    public SendEmailInfoDTO(TEmailOptions emailOptions, Date today, byte[] bytearray, boolean sendServerLogEmail, String title, String toEmail,
+                            String fromEmail, String userName, String subject, String body, String ccEmail) {
+        this.emailOptions = emailOptions;
+        this.today = today;
+        this.bytearray = bytearray;
+        this.sendServerLogEmail = sendServerLogEmail;
+        this.title = title;
+        this.toEmail = toEmail;
+        this.fromEmail = fromEmail;
+        this.userName = userName;
+        this.subject = subject;
+        this.body = body;
+        this.ccEmail = ccEmail;
     }
     
 
@@ -242,5 +259,13 @@ public class SendEmailInfoDTO {
 
     public void setUpdateEmailMsg(boolean updateEmailMsg) {
         this.updateEmailMsg = updateEmailMsg;
+    }
+
+    public boolean isSendServerLogEmail() {
+        return sendServerLogEmail;
+    }
+
+    public void setSendServerLogEmail(boolean sendServerLogEmail) {
+        this.sendServerLogEmail = sendServerLogEmail;
     }
 }

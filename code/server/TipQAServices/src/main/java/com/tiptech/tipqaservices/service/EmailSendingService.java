@@ -1,4 +1,4 @@
-// LINT_TAG 845B95E234248A045C1CAA83B43150B149B721E0CE8CFDA3BF16965EF04CFAE8
+// LINT_TAG 569FF74D8CA0CAC90E8C5C472F8634D5A42777F4E94A1B10B9F043C9CC537EE0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -6,8 +6,6 @@ import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.logging.log4j.LogManager;
@@ -25,6 +23,8 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.Date;
 import java.util.concurrent.Callable;
 
@@ -122,12 +122,23 @@ public class EmailSendingService implements Callable<Boolean> {
         }
         
         if(this.emailInfoDto.isSendEmailWithoutEmailLog()) {
-            this.sendEmail(
-                    this.emailSession, this.emailInfoDto.getFromEmail(), this.emailInfoDto.getUserName(), this.emailInfoDto.getToEmail(),
-                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getSubject(), this.emailInfoDto.getBody(), this.emailInfoDto.getToday(), 
-                    this.emailInfoDto.isHtmlCotent()
+            return sendServerLogEmail(
+                    this.emailSession, this.emailInfoDto.getBytearray(),
+                    this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail(),
+                    this.emailInfoDto.getUserName()
             );
-            return true;
+        }
+
+        if (this.emailInfoDto.isSendServerLogEmail()) {
+            return this.sendServerLogEmail(
+                    this.emailSession, this.emailInfoDto.getBytearray(),
+                    this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail(),
+                    this.emailInfoDto.getUserName()
+            );
         }
         
         return sendEmailAndInsertLogEmail(
@@ -267,18 +278,35 @@ public class EmailSendingService implements Callable<Boolean> {
         }
     }
 
-    public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title, String emailRecipients, String ccRecipients,
-                                          Date currentDate, TEmailOptions emailOptions, String bodyText,
-                                          String subject, String fromEmail) throws Exception {
+    public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title,
+                                          String emailRecipients, String ccRecipients, Date currentDate,
+                                          TEmailOptions emailOptions, String bodyText, String subject,
+                                          String fromEmail) throws Exception {
+        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients, currentDate,
+                emailOptions, bodyText, subject, fromEmail, fromEmail, false);
+    }
+
+    public boolean sendServerLogEmail(javax.mail.Session emailSession, byte[] bytearray, String title,
+                                          String emailRecipients, String ccRecipients, Date currentDate,
+                                          TEmailOptions emailOptions, String bodyText, String subject,
+                                          String fromEmail, String userName) throws Exception {
+        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients, currentDate,
+                emailOptions, bodyText, subject, fromEmail, userName, true);
+    }
+
+    public boolean sendEmailWithAttachment(javax.mail.Session emailSession, byte[] bytearray, String title,
+                                           String emailRecipients, String ccRecipients, Date currentDate,
+                                           TEmailOptions emailOptions, String bodyText, String subject,
+                                           String fromEmail, String userName, boolean isHtmlContent) throws Exception {
 
         boolean emailSentSuccessfully = false;
         try {
-            Multipart multipart = getMultipartBodyContent(bytearray, title, bodyText);
+            Multipart multipart = getMultipartBodyContent(bytearray, title, bodyText, isHtmlContent);
             fromEmail = !isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName;
             MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(
                     emailSession,
-                    fromEmail, 
                     fromEmail,
+                    userName,
                     currentDate, subject
             );
             
@@ -298,12 +326,12 @@ public class EmailSendingService implements Callable<Boolean> {
             emailSentSuccessfully = true;
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-            emailSentSuccessfully = false;
+            throw ex;
         }
         return emailSentSuccessfully;
     }
     
-    private Multipart getMultipartBodyContent(byte[] byteArray, String title, String bodyText) throws Exception {
+    private Multipart getMultipartBodyContent(byte[] byteArray, String title, String bodyText, boolean isHtmlContent) throws Exception {
         Multipart multipart = new MimeMultipart();
         //Attach File for mail
         MimeBodyPart msgBodyPart = new MimeBodyPart();
@@ -313,7 +341,13 @@ public class EmailSendingService implements Callable<Boolean> {
         multipart.addBodyPart(msgBodyPart);
         if(bodyText != null) {
             MimeBodyPart msgBodyText = new MimeBodyPart();
-            msgBodyText.setText(bodyText);
+            if(isHtmlContent) {
+                msgBodyText.setContent(
+                        bodyText,
+                        "text/html");
+            } else {
+                msgBodyText.setText(bodyText);
+            }
             multipart.addBodyPart(msgBodyText);
         }
         return multipart;
