@@ -1,4 +1,4 @@
-// LINT_TAG 303F7947EE077D5ADADFA53717B283502AD8B3421A641EED773348AB5FC1128E
+// LINT_TAG FDA99768BEEB9F401F8B8B809E5AD9195F5A65CB97C507BE6E7E487115640B8A
 
 package com.tiptech.tipqaservices.service;
 
@@ -4460,8 +4460,6 @@ public class NonconformanceService {
             if (ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroupCheck.getApprovalGroups()) || approvalGroupCheck.getApprovalGroups().isEmpty())) {
                 finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, finalStatus, ncPwadmin);
             }
-        } else if (finalStatus != NonconformanceStatus.WCA){
-//            throw new Exception("TEST forced from NC Process. ");
         }
 
         BaseDTO validateResponsibleUserDTO = validateResponsibleUser(req, nonconformObj, ncTypeHistObj);

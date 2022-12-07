@@ -1,4 +1,4 @@
-// LINT_TAG 7A135C51267039FE69F9A1BF5F86A2E4A254926BE432BFF7E65A426D2531B41B
+// LINT_TAG 6E874256CF995BCDD0B6ECE369B784DA2E0CD99B0A0FC2E0A82EDEB308EFC284
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -695,5 +695,4 @@ public class LoginController {
         }
         return response;
     }
-
 }

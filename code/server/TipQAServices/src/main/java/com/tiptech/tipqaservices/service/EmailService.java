@@ -1,4 +1,4 @@
-// LINT_TAG 75C6EE0942684570A46F164E0A5C6724E54B0407F67FCECE22F03B05DFB9975C
+// LINT_TAG B06A58E9AA24D87C591ECD6709F2E52ECF518755A50CAB2E335ED75FB3938CCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.EmailAttachmentDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -811,61 +810,5 @@ public class EmailService {
             }
             return false;
         }
-    }
-
-    public boolean writeEmailRecordForServerLogs(Session session, List<EmailAttachmentDTO> serverLogFiles, BaseReportDTO req) throws Exception {
-        GEmailMsgWeb emailRecord = new GEmailMsgWeb();
-
-        emailRecord.setRecipientType("U");
-        emailRecord.setRecipientCode(req.getEmailTo());
-
-        if (!StringHelper.isNullorEmpty(req.getEmailBody())) {
-            emailRecord.setContent(req.getEmailBody());
-        }
-        emailRecord.setRecipntEmailAddr(req.getEmailTo());
-        if(!StringHelper.isNullorEmpty(req.getEmailCc())) {
-            emailRecord.setCcEmailAddr(req.getEmailCc());
-        }
-
-        emailRecord.setMessageType(req.getMessageType());
-        emailRecord.setMessageMtsn(0);
-        emailRecord.setBusinessUnit(req.getBusinessUnit());
-
-
-        Date today = dateUtils.getCurrentUTCDate();
-        emailRecord.setEnteredDate(today);
-        if(!StringHelper.isNullorEmpty(req.getEmailSubject())) {
-            emailRecord.setSubject(req.getEmailSubject());
-        }
-
-        if(!StringHelper.isNullorEmpty(req.getEmailFrom())) {
-            emailRecord.setFromEmail(req.getEmailFrom());
-        }
-
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, req.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
-        TEmailOptions emailOptions = new TEmailOptions();
-        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-        } else {
-            return false;
-        }
-
-        try {
-//            InterfaceReportsMailDAO.sendMail(serverLogFiles,
-//                    req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(),
-//                    agentInfo.getBusinessUnit(), req.getEmailSubject(), req.getEmailFrom());
-//            emailRecord.setrStatus("D");
-//            emailRecord.setBothMessageText("Successfully Sent");
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            emailRecord.setBothMessageText("Error processing Report email.\n" + ex.getMessage());
-            emailRecord.setrStatus("E");
-        }
-
-//        emailRecord.setSentDate(today);
-//        emailDAO.insertEmailMsg(session, emailRecord);
-//        attachmentsDAO.insertEmailAttachment(session, emailRecord.getMsgId(), reportResponse.getAttachment(), reportResponse.getFilename(), emailRecord.getBusinessUnit());
-        return true;
-
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4D30EAA1BC4890A9CD9F621BCAAB7B655755A9C3D8AACD27F35AAD27C0420585
+// LINT_TAG 2C41A677A39DD0606552CE96D9F572EDCF1514998351BC97740C28DB978127BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,7 +144,6 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import org.apache.commons.logging.LogFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -1159,7 +1158,6 @@ public class NonconformanceController {
         } catch (Throwable e) {
             response = new NcProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
-            LogFactory.release(NonconformanceController.class.getClassLoader());
             response.setMessage(((e.getMessage() == null) ? e.getClass().getName() : e.getMessage()));
         }
         return response;
