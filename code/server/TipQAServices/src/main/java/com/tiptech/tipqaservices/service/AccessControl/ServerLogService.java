@@ -1,4 +1,4 @@
-// LINT_TAG 2ED31FAA04458F61D70319C235C80241A1E95C7708734482EAE5FD04A58CC1B5
+// LINT_TAG 92E4B730DB19DBDAB344906060B3281DD34409E4363B383CCBAC1CB265F1B898
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,7 +170,7 @@ public class ServerLogService {
 
     private Date getStartTimeForFetchingLogs(Integer reqLogDuration) {
         Date currentDate = dateUtils.getCurrentUTCDate();
-        int logDuration = isNull(reqLogDuration) ? -DAY_IN_MINUTES : -reqLogDuration;
+        int logDuration = isNull(reqLogDuration) ? -HOUR_IN_MINUTES : -reqLogDuration;
         return DateUtils.addOrSubtractMinutes(currentDate, logDuration);
     }
 
@@ -399,7 +399,7 @@ public class ServerLogService {
             copyProperties(request, singleModuleReq);
             singleModuleReq.setModule(moduleLogLevelDTO.getModule());
             singleModuleReq.setLogLevel(moduleLogLevelDTO.getLogLevel());
-            singleModuleReq.setLogDuration(HOUR_IN_MINUTES);
+            singleModuleReq.setLogDuration(DAY_IN_MINUTES);
             singleModuleResponse = getServerLogsForSingleModule(singleModuleReq);
             if (!isNullorEmpty(singleModuleResponse.getMessage())) {
                 failCnt++;
