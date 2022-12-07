@@ -1,4 +1,4 @@
-// LINT_TAG D8B562BADE426222E6379B17992E32268046B1FDBC2AD0E67A27AD523AB5AD32
+// LINT_TAG 280D8A9B7EB5455B125F5B171F150D18117B79BB73D7C6F6CB2BDDA3623E2BCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -674,8 +674,7 @@ public class SfeClockDAO extends BaseDAO {
         List<ExternalClockData> externalClockDataList = query.list();
         return externalClockDataList;
     }
-    public List<SfeClock> getSfeClockInRecords () {
-        List<SfeClock> sfeClockList = new ArrayList<>();
+    public List<SfeClock> getCurrentSfeClockInRecords() {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT " +
                 "allClockRecord.CLOCK_SN, " +
@@ -721,11 +720,7 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        List<Object[]> resultList = query.getResultList();
-        for (Object[] element : resultList) {
-            SfeClock record = new SfeClock(element);
-            sfeClockList.add(record);
-        }
-        return sfeClockList;
+        query.addEntity(SfeClock.class);
+        return (List<SfeClock>) query.getResultList();
     }
 }

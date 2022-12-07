@@ -3355,8 +3355,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             autoCleanupThreshold = agentInfo.getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold.intValue();
         }
         Date tresholdDate = dateUtils.addOrSubtractMinutes(dateUtils.getCurrentUTCDate(), autoCleanupThreshold * -60);
-//        String tresholdDateString = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(tresholdDate);
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClockInRecords();
+        List<SfeClock> sfeClockList = sfeClockDAO.getCurrentSfeClockInRecords();
         for (SfeClock sfeClock: sfeClockList) {
             if (tresholdDate.after(sfeClock.getClockInOutTime())) {
                 SfeClock newSfeClock = new SfeClock();
