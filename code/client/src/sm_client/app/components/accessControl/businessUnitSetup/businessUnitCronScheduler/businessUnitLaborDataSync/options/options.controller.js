@@ -1,4 +1,4 @@
-// LINT_TAG 219F70D9DCA45FF858717E902EEFABB4CC9470D1F020B923654F885FA682EF6C
+// LINT_TAG 9F4BBFCA20CCAC4E8942BD7892E63A725DDE802B55AF7B598FD1B6EBCF87433
 'use strict';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import lodash from 'lodash';
@@ -20,6 +20,9 @@ class optionsController extends businessUnitLaborDataSync {
         $scope.$on('CANCEL_LABOR_DATA_SYNC_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
+            if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
+                this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
+            }
         });
         $scope.$on('SAVE_LABOR_DATA_SYNC_CHANGES', () => {
             this.saveScheduleData();
@@ -27,6 +30,9 @@ class optionsController extends businessUnitLaborDataSync {
         $scope.$on('INITIALIZE_LABOR_DATA_SYNC_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
+            if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
+                this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
+            }
         });
     }
 
@@ -51,6 +57,9 @@ class optionsController extends businessUnitLaborDataSync {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
                     this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+                    if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
+                        this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
+                    }
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
