@@ -1,4 +1,4 @@
-// LINT_TAG 9F4BBFCA20CCAC4E8942BD7892E63A725DDE802B55AF7B598FD1B6EBCF87433
+// LINT_TAG C96C67862F0B6C3C101EE94EBFF29B5A97696C66475A1686B5CC14F844872245
 'use strict';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import lodash from 'lodash';
@@ -18,22 +18,22 @@ class optionsController extends businessUnitLaborDataSync {
             this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`);
         }
         $scope.$on('CANCEL_LABOR_DATA_SYNC_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
-            if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
-                this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
-            }
+            this.initLaborData();
         });
         $scope.$on('SAVE_LABOR_DATA_SYNC_CHANGES', () => {
             this.saveScheduleData();
         });
         $scope.$on('INITIALIZE_LABOR_DATA_SYNC_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
-            if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
-                this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
-            }
+            this.initLaborData();
         });
+    }
+
+    initLaborData() {
+        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
+        if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
+            this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
+        }
     }
 
     saveScheduleData() {
@@ -56,11 +56,7 @@ class optionsController extends businessUnitLaborDataSync {
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
-                    if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
-                        this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
-                    }
-                    this.queryData = lodash.cloneDeep(this.domain.agentData);
+                    this.initLaborData();
                 }
             });
     }
