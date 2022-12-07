@@ -2906,6 +2906,9 @@ public class InterfaceService {
             overWriteSettingsForColumn.put("CUSTOM2", 0L);
             overWriteSettingsForColumn.put("CUSTOM3", 0L);
         }
+        if(className == TmPersonnel.class && EnumTypes.MRP_TYPE.getType(mrpType).equals(EnumTypes.MRP_TYPE.TIPQA)) {
+            overWriteSettingsForColumn.put("SECURITY_GROUPS", 0L);
+        }
         return overWriteSettingsForColumn;
     }
 
