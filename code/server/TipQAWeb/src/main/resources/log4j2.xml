@@ -351,6 +351,9 @@
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
 
+        <!-- Module based logger references start -->
+        <!-- New Class/Service/DAO files that used loggers need to be listed under here referencing to the appropriate rolling file -->
+
         <!-- Master Data loggers-->
         <Logger name="com.tiptech.api.md.OperationcodeController" level="TRACE" additivity="false">
             <AppenderRef ref="MdRollingFile"/>
@@ -2460,6 +2463,8 @@
         <Logger name="com.tiptech.tipqaweb.controller.TrainingManagementController" level="TRACE" additivity="false">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
+
+        <!-- Module based logger references end -->
 
         <Root level="ALL">
             <AppenderRef ref="Console" level="ERROR"/>
