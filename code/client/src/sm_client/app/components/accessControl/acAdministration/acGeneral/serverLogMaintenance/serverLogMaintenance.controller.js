@@ -1,4 +1,4 @@
-// LINT_TAG C296AFC0A1A4DE704FFD1304FB86C825BDB3460A5CAF31A91A24C55AF29B92E8
+// LINT_TAG 4E948FBF35AB04C2C051DFD46FF8F6FF0943F010A384127E41E08EDCE176B26A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -279,7 +279,7 @@ class ServerLogMaintenanceController extends ComponentController {
         editorConfig.height = 350;
         editorConfig.width = '100%';
         editorConfig.bindingOptions = {
-            "value":    'vm.currentSelectedTemplate.emailbody',
+            "value":    'vm.currentSelectedTemplate.emailBody',
             "readOnly": 'false',
             "disabled": 'false'
         };
