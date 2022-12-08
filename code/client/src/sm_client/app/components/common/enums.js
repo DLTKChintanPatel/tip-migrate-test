@@ -1275,6 +1275,15 @@ class Enums {
 
         this.EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer";
 
+        // Server Log Maintenance
+        this.SERVER_LOG_MAINTENANCE_GRID_CONTAINER = "serverLogMaintenaceGridContainer";
+        this.LOGGING_LEVEL = {
+            "DEBUG": "DEBUG",
+            "INFO":  "INFO",
+            "ERROR": "ERROR",
+            "TRACE": "TRACE"
+        };
+
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";

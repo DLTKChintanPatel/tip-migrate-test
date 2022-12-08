@@ -5010,6 +5010,14 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('ACfrmTransactionLog326'),
                                         "parentName": "app.accesscontrol.transactionlog",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmTransactionLog326 ? this.userData.menuAccessMap.ACfrmTransactionLog326.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.SERVER_LOG_MAINTENANCE,
+                                        "url":        "app.accesscontrol.serverlogmaintenance",
+                                        "isVisible":  this.userCanViewPage('ACfrmServerLogMaintenance326'),
+                                        "parentName": "app.accesscontrol.serverlogmaintenance",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmServerLogMaintenance326 ?
+                                            this.userData.menuAccessMap.ACfrmServerLogMaintenance326.accessType : "N"
                                     }
 
                                 ]
