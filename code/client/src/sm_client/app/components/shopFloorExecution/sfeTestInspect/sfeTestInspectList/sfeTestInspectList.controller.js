@@ -1,4 +1,4 @@
-// LINT_TAG D8C550B6D96867D069D6E6A51A4D91304C510A42358C920279F96ADC9A440791
+// LINT_TAG A4854021B0007F384DD1E507C56E379A3E39BCEBC2CF85129BC576754DFB7637
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -170,7 +170,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
                     this.selectedStepOrder = this.domain.step.stepOrder;
                     this.selectedStepOrderSub = this.domain.step.stepOrderSub;
 
-                    if (!this.userHasSkillLevel) {
+                    if (!this.userHasSkillLevel
+                        && !this.domain.currentOperationInfo.hasBeenOverridden
+                        && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != "C") {
                         this.warningMessage = this.vari[0].SKILL_REQ_1 + this.selectedOperationCode + this.vari[0].SKILL_REQ_2 + this.selectedStepOrder + this.vari[0].SKILL_REQ_3 + this.selectedStepOrderSub + this.vari[0].SKILL_REQ_4;
                         angular.element('#warningMess').modal('show');
                     } else if (this.selectedPartOnHold) {
