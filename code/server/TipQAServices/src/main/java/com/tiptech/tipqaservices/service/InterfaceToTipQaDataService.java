@@ -7825,7 +7825,7 @@ public class InterfaceToTipQaDataService {
                         savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
                                 newRecord, logs);
                         if(isGenericPersonnelAgent(agentInfo)) {
-                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault());
+                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault(), newRecord);
                             updatedSecAndApprGrps = true;
                         }
                         TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
@@ -7959,7 +7959,7 @@ public class InterfaceToTipQaDataService {
                                         businessUnitObject.getBusinessUnit());
                             }
                             if(!updatedSecAndApprGrps && isGenericPersonnelAgent(agentInfo)) {
-                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault());
+                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault(), newRecord);
                             }
                             /*Inserting into AcIdsAudit*/
                             AcIdsAudit acIdsAudit = new AcIdsAudit();
@@ -8150,16 +8150,24 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String buDefaultSecurityGroup) throws Exception {
+    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String buDefaultSecurityGroup, boolean newRecord) throws Exception {
         boolean appGrpCreated = false;
-        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
+        List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
+                agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
+
+        Long allowType = getAllowType(overwriteSettings, "SECURITY_GROUPS");
+
+        if (!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
             appGrpCreated = createApprovalGrp(stgPersonnel, agentInfo, logId, logs);
         }
-        if(!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
-            createSecurityGrp(stgPersonnel, agentInfo, logId, logs, appGrpCreated);
-        }
 
-        deleteLoginIdSecurityGroupRelationsForMissingSecurityGroups(stgPersonnel, agentInfo, logId, logs, buDefaultSecurityGroup);
+        //Update Security group information if new record or if Allow Type is set to allow(1) or allow not null(1)
+        if (newRecord || allowType == 0 || (allowType == 1 && !isNullorEmpty(stgPersonnel.getSecurityGroups()))){
+            if (!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
+                createSecurityGrp(stgPersonnel, agentInfo, logId, logs, appGrpCreated);
+            }
+            deleteLoginIdSecurityGroupRelationsForMissingSecurityGroups(stgPersonnel, agentInfo, logId, logs, buDefaultSecurityGroup);
+        }
     }
 
     private String [] getTrimSecurityGrpNameList (String securityGrpNames) {
@@ -8324,7 +8332,7 @@ public class InterfaceToTipQaDataService {
         List<String> updatedSecurityGroupList = Arrays.stream(getTrimSecurityGrpNameList(stgPersonnel.getSecurityGroups())).toList();
         List<AcIdSecgrpRel> existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
         existingSecurityGrp.removeAll(existingSecurityGrp.stream().filter(item ->
-                updatedSecurityGroupList.contains(item.getSecurityGroup()) || item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList());
+                updatedSecurityGroupList.contains(item.getSecurityGroup())).toList());
 
         if (!existingSecurityGrp.isEmpty()) {
             SaveLoginIdSecurityGroupRequest request = new SaveLoginIdSecurityGroupRequest();
@@ -8338,7 +8346,8 @@ public class InterfaceToTipQaDataService {
                             + " for Login-Id/Personnel-Id : {" + stgPersonnel.getLoginid() + "/" + stgPersonnel.getPersonnelId() + "}", logs);
 
             existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
-            if (existingSecurityGrp.stream().filter(item -> item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList().isEmpty()) {
+            // We are only adding the Default security group if current users security group relation is empty. This will happen for new or update.
+            if (existingSecurityGrp.isEmpty()) {
                 insertNewAcIdSecgroupRelation(stgPersonnel.getLoginid(), buDefaultSecurityGroup, stgPersonnel.getDfltBusinessUnit());
             }
         }

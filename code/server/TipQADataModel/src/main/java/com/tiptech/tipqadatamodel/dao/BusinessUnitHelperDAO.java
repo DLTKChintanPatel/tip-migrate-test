@@ -1,4 +1,4 @@
-// LINT_TAG 5124C0F158E19FD39C23845C9D9017F0BDF2D52008D93E30FF533AEA5D5BBC5B
+// LINT_TAG CF8CFA083F2EFEDAC33B70C07F248D35BD3CB9BD03993EEE3FCC4BB4DDF823D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2374,7 +2374,7 @@ public class BusinessUnitHelperDAO {
                 agentOptions = null;
                 break;
             case "labordatasync":
-                agentOptions = "{\"TLaborDataSyncOptions.Data\":{\"Username\":\"\",\"Password\":\"\",\"ApiUrl\":\"\",\"ApiKey\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                agentOptions = "{\"TLaborDataSyncOptions.Data\":{\"Username\":\"\",\"Password\":\"\",\"ApiUrl\":\"\",\"ApiKey\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\", \"autoCleanupThreshold\": \"24\"}}";
                 break;
             default:
                 agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

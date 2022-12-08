@@ -1,4 +1,4 @@
-// LINT_TAG C5D470E3A8D17F38C36188A14813805DFAED0705B508B04E695C38EE043AAFE
+// LINT_TAG 6C170E5E2312BA1FC86F395F56C4522ECB408353C3D307F451160AAC077CCE19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8165,6 +8165,7 @@ public class ShopFloorService {
                         clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
                         clockIn.setOperationCode(immediateOperationStepFromHost.getOperationCode());
                     }
+                    clockIn.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? clockIn.getLoginid() : request.getLoginAuthenticated());
                     sfeClockDAO.saveOrUpdate(clockIn);
                     current.add(clockIn.getExternalClockDataPk());
                 }
@@ -8191,6 +8192,7 @@ public class ShopFloorService {
                 clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
                 clockOut.setOperationCode(immediateOperationStepFromHost.getOperationCode());
             }
+            clockOut.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? clockOut.getLoginid() : request.getLoginAuthenticated());
             sfeClockDAO.saveOrUpdate(clockOut);
             current.add(clockOut.getExternalClockDataPk());
             // Update clocked out
