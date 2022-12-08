@@ -297,4 +297,42 @@ public class GWorkDaysDAO extends BaseDAO{
     public void saveWorkDays(Session session, GWorkDays rec) {
         session.saveOrUpdate(rec);
     }
+
+
+    public int checkCurrentHourInWorkDay(Date dateWithoutTime, int dayofWeek, String businessUnit, int hourOftheDayIndicator) {
+
+        Session session = sessionFactory.getCurrentSession();
+        int workingHours = 0;
+
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append(" SELECT ( \n");
+
+                sb.append(" (CASE WHEN H");
+                sb.append(++hourOftheDayIndicator);
+                sb.append(" = 'T' THEN 1 ELSE 0 END)");
+
+
+            sb.append("\n ) AS SUM_OF_WORK_HOURS ");
+            sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
+            sb.append("\n WHERE ");
+            sb.append(" GWD.WORK_DAY = 'T' ");
+            sb.append(" AND GWD.CALENDAR_DATE = :DATEVALUE ");
+            sb.append(" AND GWD.BUSINESS_UNIT = :BUSINESS_UNIT ");
+            sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
+            sb.append(" AND GAH.DOW = :DAYOFWEEK ");
+
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("DATEVALUE", dateWithoutTime);
+            query.setParameter("DAYOFWEEK", dayofWeek);
+            
+            Object result = query.uniqueResult();
+            if(result != null) {
+                workingHours = Integer.parseInt(result.toString());
+            }
+
+
+        return workingHours;
+
+    }
 }
