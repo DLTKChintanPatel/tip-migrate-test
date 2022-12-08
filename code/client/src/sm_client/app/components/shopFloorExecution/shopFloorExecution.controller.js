@@ -6137,17 +6137,23 @@ class ShopFloorExecutionController extends ComponentController {
 
     getNextWoOperationRecord(groupManagementInfo) {
         let gridData;
-        let operationCode;
+        let operationCode, stepOrder, stepOrderSub;
         if (!this.objectIsEmpty(groupManagementInfo)) {
             gridData = groupManagementInfo.allOpStepsForWo;
             operationCode = groupManagementInfo.operationCode;
+            stepOrder = groupManagementInfo.stepOrder;
+            stepOrderSub = groupManagementInfo.stepOrderSub;
         } else {
             gridData = this.domain.originalOperationGridData;
             operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+            stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         }
         if (gridData) {
             for (let i = 0; i < gridData.length; i++) {
-                if (operationCode == gridData[i].operationCode) {
+                if (operationCode == gridData[i].operationCode
+                    && stepOrder == gridData[i].stepOrder
+                    && stepOrderSub == gridData[i].stepOrderSub) {
                     if ((i + 1) < gridData.length) {
                         return gridData[i + 1];
                     }
