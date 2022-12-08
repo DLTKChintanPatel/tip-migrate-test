@@ -1,4 +1,4 @@
-// LINT_TAG 24CA0BD967B8760A3CBBA30D76CABA6D80A01FE026ED3FEB9958196E4B751D60
+// LINT_TAG E4EF41EFEBBF3D49D2460FE6C3DD350BF77F1D96767DB990CB20B7B67EC6C180
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -464,7 +464,8 @@ class SFEClockController extends ComponentController {
         let params = {
             "externalClockInDataList":  externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
-            "businessUnit":             this.userData.businessUnit
+            "businessUnit":             this.userData.businessUnit,
+            "loginAuthenticated":       this.loginAuthenticated
         };
         return this.dataService.externalClockInOut(params).then(result => {
             let reload = true;
