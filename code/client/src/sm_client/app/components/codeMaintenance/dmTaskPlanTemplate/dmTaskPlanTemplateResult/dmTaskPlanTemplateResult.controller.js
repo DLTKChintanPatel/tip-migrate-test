@@ -467,7 +467,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:20px; padding-right:6px" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:20px; padding-right:6px" ng-click = "vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         } else {

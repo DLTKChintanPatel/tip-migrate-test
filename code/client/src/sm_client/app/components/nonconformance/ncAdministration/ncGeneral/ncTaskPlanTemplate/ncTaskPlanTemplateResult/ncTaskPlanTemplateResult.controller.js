@@ -375,7 +375,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
             let data = [];
             let param = {
-                "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
+                "ncTaskPlanTemplateLowPk": this.selectedTaskCode.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
                 "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
                 "businessUnit":            this.userData.businessUnit,
                 "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
