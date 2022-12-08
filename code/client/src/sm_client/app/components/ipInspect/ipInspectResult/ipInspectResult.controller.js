@@ -1306,6 +1306,8 @@ class IpInspectResultController extends IpInspectController {
                     }
                 }
             });
+        } else {
+            this.inspectionCompletion();
         }
     }
 

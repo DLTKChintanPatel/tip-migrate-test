@@ -4178,6 +4178,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
             let self = this;
             setTimeout(function () {
+                dataGrid.getScrollable().scrollTo(0);
                 dataGrid.selectRows(self.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
                 dataGrid.refresh();
             }, 1000);
@@ -4211,7 +4212,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
-
         gridConfig.scrolling.columnRenderingMode = 'virtual';
 
         // gridConfig.scrolling = {
