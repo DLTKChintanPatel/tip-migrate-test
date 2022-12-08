@@ -1,4 +1,4 @@
-// LINT_TAG C6A075780E2155762B91AB34E2ED77D781B7973DE84AB1E8423D30C7A9FDACA7
+// LINT_TAG E2C50102249F43CC8A03B60B0FC23DE105118D76AEBBD62C8CE45B49E63C6F55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,7 +294,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
         sb.append(" G_PROJECT.PROJECT_DESC, \n ");
         sb.append(" SN_TRANS_CURR.NEXT_OPERATION, \n");
-        sb.append(" SN_TRANS_CURR.LAST_OPERATION \n");
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB \n");
         if (loadAdditionalField) {
             sb.append(" , gwoos.STEP_SN \n");
         }
@@ -348,15 +352,16 @@ public class ShopFloorDAO extends BaseDAO {
 
     private void addSfeWorkOrderDashboardJoinsForInspection(StringBuilder sql) {
         addWorkOrderOperationStepsJoinWithWorkOrder(sql);
-        sql.append(" LEFT JOIN G_OPERATION_EXT goe ON \n");
-        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
-        sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");
-        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" INNER JOIN G_WORK_ORDER_CALL_BOARD gwocb ON \n");
+        sql.append(" 	gwocb.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" 	AND gwocb.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" 	AND gwocb.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" 	AND gwocb.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 	AND gwocb.APPROVAL_GROUP IN (:approvalGroup) \n");
+        sql.append(" 	AND gwocb.R_STATUS = 'A' \n");
     }
 
     private void addSfeWorkOrderDashboardConditionsForInspection(StringBuilder sql) {
-        sql.append(" 	AND goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
-        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP = :approvalGroup \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
@@ -634,6 +639,24 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setProjectDesc((String) item[index++] );
             dto.setNextOperation((String) item[index++]);
             dto.setLastOperation((String) item[index++]);
+
+            if(item[index] != null) {
+                dto.setLastStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+            if(item[index] != null) {
+                dto.setLastSubStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+            if(item[index] != null) {
+                dto.setNextStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+            if(item[index] != null) {
+                dto.setNextSubStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+
             if (loadAdditionalField) {
                 dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
                 index++;

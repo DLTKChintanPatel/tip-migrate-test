@@ -1,4 +1,4 @@
-// LINT_TAG 4D30EAA1BC4890A9CD9F621BCAAB7B655755A9C3D8AACD27F35AAD27C0420585
+// LINT_TAG 2C41A677A39DD0606552CE96D9F572EDCF1514998351BC97740C28DB978127BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
@@ -90,7 +91,6 @@ import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
@@ -110,9 +110,9 @@ import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;

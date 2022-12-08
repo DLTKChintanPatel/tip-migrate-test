@@ -381,6 +381,9 @@ public class WorkOrderService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
 
+    @Autowired
+    private DashboardService dashboardService;
+
 //    private static final String TRUE_FLAG = "T";
 
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
@@ -1070,6 +1073,9 @@ public class WorkOrderService {
                         }
                     }
                 }
+                if ("CMP".equals(workOrderNew.getWorkOrderStatus())) {
+                    dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
+                }
             }
 
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
@@ -1282,6 +1288,7 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+        dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }

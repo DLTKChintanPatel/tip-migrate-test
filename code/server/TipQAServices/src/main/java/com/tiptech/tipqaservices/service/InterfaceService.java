@@ -1,4 +1,4 @@
-// LINT_TAG 43BB3A3A04A733235F7829D1D53E229969A7D2BFD86510375A3066B9ACA5AE20
+// LINT_TAG 21485F16340F9DAEDE41D117DC9C03D11D762E16915BC0676B9967081A26D41F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2905,6 +2905,9 @@ public class InterfaceService {
             overWriteSettingsForColumn.put("CUSTOM1", 0L);
             overWriteSettingsForColumn.put("CUSTOM2", 0L);
             overWriteSettingsForColumn.put("CUSTOM3", 0L);
+        }
+        if(className == TmPersonnel.class && EnumTypes.MRP_TYPE.getType(mrpType).equals(EnumTypes.MRP_TYPE.TIPQA)) {
+            overWriteSettingsForColumn.put("SECURITY_GROUPS", 0L);
         }
         return overWriteSettingsForColumn;
     }

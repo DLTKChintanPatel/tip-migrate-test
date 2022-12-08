@@ -1,4 +1,4 @@
-// LINT_TAG 2D2BD74730019888D59BA4688CE6B597DE49977B7AEAC1364B8CCB8333E41F14
+// LINT_TAG BDCA86E4843A2B598B45309274A1035BC65D36F628198964B014109FBD14F60B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1239,7 +1239,7 @@ public class TrainingManagementService {
             tmPersonnelToSkillRelListFromDb.forEach((tmPersonnelToSkillRelFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < tmPersonnelToSkillRelList.size() && !found; i++) {
-                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()));
+                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()) || "I".equals(tmPersonnelToSkillRelFromDb.getRStatus()));
                 }
                 if (!found) {
                     tmPersonnelToSkillRelFromDb.setRStatus("I");
