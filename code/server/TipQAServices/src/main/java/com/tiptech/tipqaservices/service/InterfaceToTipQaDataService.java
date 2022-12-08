@@ -804,6 +804,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private SerialDAO serialDAO;
 
+    @Autowired
+    private DashboardService dashboardService;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -4653,6 +4656,8 @@ public class InterfaceToTipQaDataService {
                         GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
                                 woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
+
+                        dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit());
 
                         if (!isNull(nextOpStep)) {
                             shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
