@@ -1,4 +1,4 @@
-// LINT_TAG 2F511F77A36D8D95FCCA1A24167B6F9DAB6CD2E9D2FB6F2111D895EDEC950C7B
+// LINT_TAG E1C27AF1263AA3CDE21849B74A44884B2FE1596A7BE7675C5680FC6137F14406
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,7 +167,7 @@ public class InspectionUtilService {
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
-            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
                     gWorkOrderOperationSteps.getBusinessUnit());
