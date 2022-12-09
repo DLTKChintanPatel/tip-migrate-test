@@ -1,4 +1,4 @@
-// LINT_TAG 6C170E5E2312BA1FC86F395F56C4522ECB408353C3D307F451160AAC077CCE19
+// LINT_TAG FC097EEC2191ACA662104ADFDA644FBFEBF3419376604B95361AC8171E9EB6F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,6 +183,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchWithSerialRelationDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockRetDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
@@ -1797,7 +1798,25 @@ public class ShopFloorService {
         return activeInstructions;
     }
 
-    public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req, Session session ) throws SQLException {
+
+    public SFEInstructionDataResponseDTO getInstructionData(SFEInstructionDataRequestDTO req, Session session) throws SQLException {
+        List<String> buList = new ArrayList<>();
+        buList.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add( userInfo.getMasterBusinessUnit() );
+        }
+        GWorkOrders gWorkOrders = session != null ?
+                workOrderDAO.getGWorkOrder(session, req.getWorkOrder(), buList)
+                : workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
+
+        List<SnTransHist> transHist = session != null ?
+                shopFloorDAO.getSnIdentHist(session, req, buList )
+                : shopFloorDAO.getSnIdentHist(req, buList ) ;
+        return getInstructionData(req, gWorkOrders,  transHist,false, session);
+    }
+
+    public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req, GWorkOrders gWorkOrders, List<SnTransHist> transHist,
+                                                              boolean isBeforeOperationCompletion, Session session ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
         List<String> buList = new ArrayList<>();
@@ -1813,9 +1832,6 @@ public class ShopFloorService {
             /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
             req.setPartRevision(null);
         }
-        GWorkOrders gWorkOrders = session != null ?
-                workOrderDAO.getGWorkOrder(session, req.getWorkOrder(), buList)
-                : workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
 
         if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
@@ -2020,7 +2036,6 @@ public class ShopFloorService {
             }
             response.setInstructionConcatenated(concat);
         }
-        return response;
     }
 
     public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(SFEInstructionDataRequestDTO req) throws Exception {
