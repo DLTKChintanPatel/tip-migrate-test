@@ -1,4 +1,4 @@
-// LINT_TAG 90162738A7B146C80705D3BA50827C49B9EB43D177ADC2882014D02BF82BD1BB
+// LINT_TAG 1B398D007CCB950CE52ED8ED6EA38D5D774079E659A02B7F3D883CC3CB1E2882
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12753,7 +12753,9 @@ class ShopFloorExecutionController extends ComponentController {
                 //     this.lowerLevelTransactMaterialGridData.push(element);
                 //     //this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                 // });
-                // this.transactionTypeDropDownChange();
+                this.timeout(() => {
+                    this.transactionTypeDropDownChange();
+                }, 0);
             }
         });
     }
@@ -12982,27 +12984,30 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactionTypeDropDownChange() {
-        // if (this.lowerLevelTransactionTypeList) {
-        //     this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
-        //         return row.allocStatus === this.lowerLevelTransactionType;
-        //     });
-        //     let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-        //     if (!this.objectIsEmpty(dataGrid) && !this.objectIsEmpty(dataGrid.getDataSource())) {
-        //         if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
-        //             this.hideAvailableQuantity = true;
-        //             let opFilter = [
-        //                 [ [ "transactionType", "=", "N" ] ]
-        //             ];
-        //             dataGrid.filter(opFilter);
-        //         } else {
-        //             this.hideAvailableQuantity = false;
-        //             let opFilter = [
-        //                 [ [ "transactionType", "=", "P" ] ]
-        //             ];
-        //             dataGrid.filter(opFilter);
-        //         }
-        //     }
-        // }
+        if (this.lowerLevelTransactionTypeList) {
+            this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+                return row.allocStatus === this.lowerLevelTransactionType;
+            });
+            let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
+            if (!this.objectIsEmpty(dataGrid) && !this.objectIsEmpty(dataGrid.getDataSource())) {
+                if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
+                    // this.hideAvailableQuantity = true;
+                    // let opFilter = [
+                    //     [ [ "transactionType", "=", "N" ] ]
+                    // ];
+                    dataGrid.filter(null);
+                } else {
+                    // this.hideAvailableQuantity = false;
+                    // let opFilter = [
+                    //     [ [ "transactionType", "=", "P" ] ]
+                    // ];
+                    let opFilter = [
+                        [ [ "transactionQuantity", ">", 0 ] ]
+                    ];
+                    dataGrid.filter(opFilter);
+                }
+            }
+        }
     }
 
     updateTotalIssuedQuantities () {
