@@ -24,9 +24,9 @@
 		</band>
 	</title>
 	<detail>
-		<band height="22" splitType="Immediate">
+		<band height="16" splitType="Immediate">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="50" y="0" width="580" height="15" isPrintWhenDetailOverflows="true" uuid="07b055a8-6837-4719-b280-8f9fa45007f0">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="50" y="0" width="620" height="15" isPrintWhenDetailOverflows="true" uuid="07b055a8-6837-4719-b280-8f9fa45007f0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
