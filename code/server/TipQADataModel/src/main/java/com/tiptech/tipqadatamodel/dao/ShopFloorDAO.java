@@ -352,15 +352,16 @@ public class ShopFloorDAO extends BaseDAO {
 
     private void addSfeWorkOrderDashboardJoinsForInspection(StringBuilder sql) {
         addWorkOrderOperationStepsJoinWithWorkOrder(sql);
-        sql.append(" LEFT JOIN G_OPERATION_EXT goe ON \n");
-        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
-        sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");
-        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" INNER JOIN G_WORK_ORDER_CALL_BOARD gwocb ON \n");
+        sql.append(" 	gwocb.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" 	AND gwocb.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" 	AND gwocb.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" 	AND gwocb.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 	AND gwocb.APPROVAL_GROUP IN (:approvalGroup) \n");
+        sql.append(" 	AND gwocb.R_STATUS = 'A' \n");
     }
 
     private void addSfeWorkOrderDashboardConditionsForInspection(StringBuilder sql) {
-        sql.append(" 	AND goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
-        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP = :approvalGroup \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");

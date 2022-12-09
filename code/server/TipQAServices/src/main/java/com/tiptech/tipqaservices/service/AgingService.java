@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -42,6 +43,9 @@ public class AgingService {
     @Autowired
     private UtilDAO utilDAO;
 
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
                               String deptResp, String revision, String agingMemo, String actionBy, String businessUnit) throws Exception {
         saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, Long.valueOf(0), null);
@@ -60,14 +64,17 @@ public class AgingService {
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp, Date transactionDate) throws Exception {
         
-        Date actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate; //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date prevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
+        Date actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentBuTimeZoneDate(businessUnit) : transactionDate; //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date tempPrevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
+        Date prevActionDate = dateUtils.convertToBuTimeZone(tempPrevActionDate, businessUnitDAO.getBuTimeZone(businessUnit));
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
         }
         
         long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
-        
+
+        actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate;
+        prevActionDate = tempPrevActionDate;
         long mtsn = 0;
         
         if (!StringHelper.isNullorEmpty(agingMemo)) {
@@ -86,15 +93,19 @@ public class AgingService {
     public void saveAgingInfo(Session session, String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
         
-        Date actionDate = utilDAO.getCurrentUTCDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date prevActionDate = agingDAO.getPreviousActionDate(session, module, sequenceNumber, businessUnit);
+          //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date actionDate = dateUtils.getCurrentBuTimeZoneDate(businessUnit);
+        Date tempPrevActionDate = agingDAO.getPreviousActionDate(session, module, sequenceNumber, businessUnit);
+        Date prevActionDate = dateUtils.convertToBuTimeZone(tempPrevActionDate, businessUnitDAO.getBuTimeZone(businessUnit));
         
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
         }
         
         long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
-        
+
+        actionDate = utilDAO.getCurrentUTCDate();
+        prevActionDate = tempPrevActionDate;
         long mtsn = 0;
         
         if (!StringHelper.isNullorEmpty(agingMemo)) {

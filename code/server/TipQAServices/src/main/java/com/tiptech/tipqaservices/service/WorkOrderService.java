@@ -381,6 +381,9 @@ public class WorkOrderService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
 
+    @Autowired
+    private DashboardService dashboardService;
+
 //    private static final String TRUE_FLAG = "T";
 
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
@@ -1070,6 +1073,9 @@ public class WorkOrderService {
                         }
                     }
                 }
+                if ("CMP".equals(workOrderNew.getWorkOrderStatus())) {
+                    dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
+                }
             }
 
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
@@ -1282,6 +1288,7 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+        dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }
@@ -1659,7 +1666,22 @@ public class WorkOrderService {
 //            Thread.currentThread().interrupt();
 //        }
 //    }
-
+    public WorkInstructionListRequestDTO generateWorkInstructionListRequest(WorkOrderQueryRequestDTO req, GWorkOrderOperationStepsDTO item) {
+        WorkInstructionListRequestDTO res = new WorkInstructionListRequestDTO();
+        res.setBusinessUnit(req.getBusinessUnit());
+        res.setGOperationHistPk(item.getGOperationHistPk());
+        res.setManageByRoute(false);
+        res.setOperationCode(item.getOperationCode());
+        res.setOpcodeRevision(item.getOpcodeRevision());
+        res.setPartNumber(req.getPartNumber());
+        res.setPartRevision(req.getPartRevision());
+        res.setPlanNumber(req.getPlanNumber());
+        res.setPlanRevision(req.getPlanRevision());
+        res.setStepOrder(item.getStepOrder());
+        res.setStepOrderSub(item.getStepOrderSub());
+        res.setWorkOrder(req.getWorkOrder());
+        return res;
+    }
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = false;
@@ -1696,14 +1718,16 @@ public class WorkOrderService {
                 dto.setOperationDesc(op.getOperationDesc());
             }
 
-//            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
-//                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit(),
-                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
+//            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit(),
+//                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);
-            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+//            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(wo.getPlanNumber(), wo.getPlanRevision(), businessUnitList);
+//            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+
+            WorkInstructionListRequestDTO workInstructionListReq = generateWorkInstructionListRequest(req, item);
+            WorkInstructionListResponseDTO workInstructionListResponse = shopFloorService.getWorkInstructionList(workInstructionListReq);
+            List<SnSpecInstructions> instructionList = workInstructionListResponse.getSpecInstructionList();
 
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
 
