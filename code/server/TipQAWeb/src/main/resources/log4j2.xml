@@ -327,12 +327,12 @@
             <AppenderRef ref="RollingFile" />
         </Logger>
         
-        <Logger name="com.tiptech.tipqaservices.service.EmailSendingService" level="DEBUG" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.EmailSendingService" level="ERROR" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="EmailSendingRollingFile" />
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NotificationService" level="DEBUG" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NotificationService" level="ERROR" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="EmailSendingRollingFile" />
         </Logger>
