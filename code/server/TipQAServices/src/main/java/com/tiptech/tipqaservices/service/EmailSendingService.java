@@ -1,4 +1,4 @@
-// LINT_TAG 569FF74D8CA0CAC90E8C5C472F8634D5A42777F4E94A1B10B9F043C9CC537EE0
+// LINT_TAG 90AE0362709DCD0A122F517A6127EE125A83C61ED40C6C50A7F4A71034205F63
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -256,7 +256,7 @@ public class EmailSendingService implements Callable<Boolean> {
             if(isHtmlContent) {
                 msg.setContent(
                         body,
-                        "text/plain");
+                        "text/html");
             } else {
                 msg.setText(body);
             }
