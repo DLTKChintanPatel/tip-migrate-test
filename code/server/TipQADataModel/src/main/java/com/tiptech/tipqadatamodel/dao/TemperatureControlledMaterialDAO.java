@@ -1,4 +1,4 @@
-// LINT_TAG 71E73408762F2B51BF187F9C08473A652BBCB2B8FC606A636B021445548F07EA
+// LINT_TAG E3BBCD790FCF3DC9D2563C8F1B097510F826C9007E8B752C40ABB11F46FCF14A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -601,8 +601,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES, ");
         sql.append(" 	RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append(" 	RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append(" 	TCM_INVENTORY.LOT_CODE, ");
-        sql.append(" 	TCM_INVENTORY.CONTAINER, ");
+        sql.append(" 	TCM_TRANSACTION.LOT_CODE, ");
+        sql.append(" 	TCM_TRANSACTION.CONTAINER, ");
         sql.append(" 	TCM_INVENTORY.RECEIVER_DISPOSITION, ");
         sql.append(" 	TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
         sql.append(" 	TCM_INVENTORY.INSPECTED_BY, ");
