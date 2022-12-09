@@ -1,4 +1,4 @@
-// LINT_TAG 72C599E5F88E06D100F90C74B6DAFEEBDB2713816BE8AF42472AB6D8990847BC
+// LINT_TAG 7FE8E5F1C088E820E352D6E76DC54B0BB7F26A725937B515391E0B8E91C3BFB3
 package com.tiptech.tipqadatamodel.dto;
 
 import java.awt.image.BufferedImage;
@@ -41,5 +41,15 @@ public class SpecificInstructionEditorDTO {
 
     public void setDataSegmentTypesDTO(List<DataSegmentTypeReportDTO> dataSegmentTypesDTO) {
         this.dataSegmentTypesDTO = dataSegmentTypesDTO;
+    }
+
+    @Override
+    public String toString() {
+        return "SpecificInstructionEditorDTO{" +
+                "text='" + text + '\'' +
+                ", htmlTable='" + htmlTable + '\'' +
+                ", image=" + image +
+                ", dataSegmentTypesDTO=" + dataSegmentTypesDTO +
+                '}';
     }
 }

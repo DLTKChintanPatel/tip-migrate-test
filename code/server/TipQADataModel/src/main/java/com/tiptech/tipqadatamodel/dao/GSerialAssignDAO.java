@@ -1,4 +1,4 @@
-// LINT_TAG 5DCF8500C08E045C0F8CD8BE46572603A75F90F8CE66C8E52B086EA4FA3BF05F
+// LINT_TAG BE68E3898BA6F591E5AB9D3105B431BF4E7843517D1264E8FDA33CB33E09073B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -570,10 +570,12 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
     public List<GSerialAssign> getGSerialAssignRecordByPk(List<Long> GSerialAssignPks){
+        logger.error("TWJ-8760: Starting  getGSerialAssignRecordByPk ");
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSerialAssign.class);
         ca.add(Restrictions.in("GSerialAssignPk", GSerialAssignPks));
         List<GSerialAssign> record = ca.list();
+        logger.error("TWJ-8760: End of getGSerialAssignRecordByPk ");
         return record;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 8E1E9598345FE1B3777934A8D771DA38CEDFFDD99A060071CDC85E5E39F04D65
+// LINT_TAG 92698591862366FF7ABE46EED04C209BD09A8EB53CC4F40E6322DC274FDF2518
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,5 +54,15 @@ public class SFEInstructionDataResponseDTO extends BaseDTO{
 
     public void setInstructionsList(List<SnSpecInstructions> instructionsList) {
         this.instructionsList = instructionsList;
+    }
+
+    @Override
+    public String toString() {
+        return "SFEInstructionDataResponseDTO{" +
+                "instructionData=" + instructionData +
+                ", instructionConcatenated=" + instructionConcatenated +
+                ", nonViewableAttachments=" + nonViewableAttachments +
+                ", instructionsList=" + instructionsList +
+                '}';
     }
 }

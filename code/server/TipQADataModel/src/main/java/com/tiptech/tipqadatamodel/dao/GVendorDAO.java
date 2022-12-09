@@ -134,6 +134,24 @@ public class GVendorDAO extends BaseDAO{
     }
 
     @Transactional
+    public GVendor getRatingGVendor(String supplier, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRatingGVendor(session, supplier, businessUnit);
+    }
+
+    public GVendor getRatingGVendor(Session session, String supplier, List<String> businessUnit) {
+        Criteria cr = session.createCriteria(GVendor.class);
+        GVendor vendor = null;
+        if(supplier != null && businessUnit != null) {
+            cr.add(Restrictions.ilike("VNumber", supplier));
+            cr.add(Restrictions.in("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("RStatus", "A"));
+            vendor = (GVendor) cr.uniqueResult();
+        }
+        return vendor;
+    }
+
+    @Transactional
     public List<GVendor> getGVendorListForSaveUpdate(String supplier, List<String> businessUnits) {
         Session session= sessionFactory.getCurrentSession();
 

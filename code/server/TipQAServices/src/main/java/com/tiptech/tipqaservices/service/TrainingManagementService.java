@@ -1,4 +1,4 @@
-// LINT_TAG D90286A24B51B36B131DB1E7599905A712DB165CD2348D6357EB55B202D72BAA
+// LINT_TAG BDCA86E4843A2B598B45309274A1035BC65D36F628198964B014109FBD14F60B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1239,7 +1239,7 @@ public class TrainingManagementService {
             tmPersonnelToSkillRelListFromDb.forEach((tmPersonnelToSkillRelFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < tmPersonnelToSkillRelList.size() && !found; i++) {
-                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()));
+                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()) || "I".equals(tmPersonnelToSkillRelFromDb.getRStatus()));
                 }
                 if (!found) {
                     tmPersonnelToSkillRelFromDb.setRStatus("I");
@@ -1276,7 +1276,7 @@ public class TrainingManagementService {
                 //SET DEFAULT PEOPERTIES
 //                setDeafultNclineFields(nclineUpdate);
             } else {
-                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised"};
+                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised", "dateModified"};
                 canSave = (PropertyHelper.isModified(fetchedTmSkillsToEmp, updatesTmSkillToCourseTemp, false, excludedProperties) || "T".equals(updatesTmSkillToCourseTemp.getIsCommentTextRevised()));
                 gSkillsToEmpUpdate = fetchedTmSkillsToEmp;
             }

@@ -1,18 +1,22 @@
-// LINT_TAG 204C6EDCE86C77B9E278DD7A68642C0CB005B78CDB4B5B9DC55DA28AB4FAA5F8
+// LINT_TAG CA0C3555583CFB56DC83291C8E2E07337660DBA1E72361787433C9DB175913F7
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
+import com.tiptech.tipqadatamodel.dto.DashboardCallBoardCountDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @Repository(value = "GDashboardApprovalGroupUsersDAO")
 public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
-    
+
     public Map<String, Map<String, Integer>> getApprovalGroupNCCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
@@ -1073,60 +1077,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupSfeInspectionCounts(Session session, List<String> approvalGroupList,
-                                                                                 String businessUnit, List<String> businessUnitList) {
-        Map<String, Map<String, Integer>> result = new HashMap<>();
-        StringBuilder sql = new StringBuilder(1024);
-        // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
-        sql.append(" SELECT \n");
-        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
-        sql.append(" FROM \n");
-        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
-        sql.append(" INNER JOIN \n");
-        sql.append("    (SELECT \n");
-        sql.append("    gwoos2.WORK_ORDER, \n");
-        sql.append("    gwoos2.BUSINESS_UNIT, \n");
-        sql.append("    gwoos2.STEP_ORDER, \n");
-        sql.append("    gwoos2.STEP_ORDER_SUB, \n");
-        sql.append("    MAX(gwoos2.ROUTE_REV) ROUTE_REV \n");
-        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
-        sql.append("    GROUP BY \n");
-        sql.append("    gwoos2.WORK_ORDER, \n");
-        sql.append("    gwoos2.BUSINESS_UNIT, \n");
-        sql.append("    gwoos2.STEP_ORDER, \n");
-        sql.append("    gwoos2.STEP_ORDER_SUB \n");
-        sql.append("    ) gwoos3 ON \n");
-        sql.append("    gwoos3.WORK_ORDER = gwoos.WORK_ORDER \n");
-        sql.append("    AND gwoos3.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT \n");
-        sql.append("    AND gwoos3.STEP_ORDER = gwoos.STEP_ORDER \n");
-        sql.append("    AND gwoos3.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
-        sql.append("    AND gwoos3.ROUTE_REV = gwoos.ROUTE_REV \n");
-        sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
-        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
-        sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
-        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
-        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
-        sql.append(" 	gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
-        sql.append(" 	AND gwo.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" WHERE \n");
-        sql.append(" 	goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
-        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
-        sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
-        sql.append(" 	AND gwo.R_STATUS = 'A' \n");
-        sql.append(" GROUP BY \n");
-        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
-
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("approvalGroupList", approvalGroupList);
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
-        List<Object[]> queryResult = query.list();
-        result = objListToMap(queryResult);
-        return result;
-    }
-
     public Map<String, Map<String, Integer>> getApprovalGroupSfeWitnessCounts(Session session, List<String> approvalGroupList,
                                                                                  String businessUnit, List<String> businessUnitList) {
         Map<String, Map<String, Integer>> result = new HashMap<>();
@@ -1204,6 +1154,49 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResult = query.list();
         result = objListToMap(queryResult);
+        return result;
+    }
+
+    @Transactional
+    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByWorkOrder(String workOrder, String businessUnit, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        session = session == null ? sessionFactory.getCurrentSession() : session;
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions, session);
+        return gWorkOrderCallBoardList;
+    }
+
+    public Map<String, DashboardCallBoardCountDTO> getApprovalGroupCallBoardCount(Session session, List<String> approvalGroups,
+                                                                           String businessUnit) {
+
+        Map<String, DashboardCallBoardCountDTO> result = new HashMap<>();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT BUSINESS_UNIT, APPROVAL_GROUP, COUNT(1) AS TOTCNT  \n");
+        sql.append("FROM G_WORK_ORDER_CALL_BOARD  \n");
+        sql.append("WHERE APPROVAL_GROUP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :approvalGroups ) \n");
+        sql.append("AND BUSINESS_UNIT = (:businessUnit)\n");
+        sql.append("AND R_STATUS = 'A'\n");
+        sql.append("GROUP BY BUSINESS_UNIT, APPROVAL_GROUP \n");
+
+        LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("approvalGroups", approvalGroups);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+
+        for (Object[] element : queryResult) {
+            DashboardCallBoardCountDTO record = new DashboardCallBoardCountDTO(element);
+            result.put(record.getApprovalGroup(), record);
+        }
         return result;
     }
 }

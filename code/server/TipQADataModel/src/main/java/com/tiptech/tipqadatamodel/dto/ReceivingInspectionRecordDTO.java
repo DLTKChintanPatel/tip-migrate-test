@@ -1,4 +1,4 @@
-// LINT_TAG 8A5D3FA3C8257F04298E9DAD9A5C821D992CB22D7C8356F3E9FA5B9147B31E3E
+// LINT_TAG E83B18AA8B0DB608EC89F1FB5F42EBF283A423F55D6777A593952B65BC882E34
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -125,6 +125,7 @@ public class ReceivingInspectionRecordDTO {
     private Date dateApproved;
     private String rStatus;
     private String wdsProjectDesc;
+    private String purchasingUom;
 
     public String getApprovedBy() {
         return approvedBy;
@@ -899,5 +900,13 @@ public class ReceivingInspectionRecordDTO {
 
     public void setWdsProjectDesc(String wdsProjectDesc) {
         this.wdsProjectDesc = wdsProjectDesc;
+    }
+
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
     }
 }

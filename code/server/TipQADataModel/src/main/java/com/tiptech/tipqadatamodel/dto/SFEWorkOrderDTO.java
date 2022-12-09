@@ -1,4 +1,4 @@
-// LINT_TAG F26A43B5249BB718052FC673A33210D3B1A1DC2EDEE9401E71DA898DE125CB16
+// LINT_TAG 7A60D31AE8A477FA0F3537CFB55A1650B9A48DF43ADF234404906444D26778AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,12 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
     private String projectDesc;
+    private String lastOperation;
+    private String nextOperation;
+    private Long lastStepOrder;
+    private Long nextStepOrder;
+    private Long lastSubStepOrder;
+    private Long nextSubStepOrder;
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -792,5 +798,53 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
+    }
+
+    public String getLastOperation() {
+        return lastOperation;
+    }
+
+    public void setLastOperation(String lastOperation) {
+        this.lastOperation = lastOperation;
+    }
+
+    public String getNextOperation() {
+        return nextOperation;
+    }
+
+    public void setNextOperation(String nextOperation) {
+        this.nextOperation = nextOperation;
+    }
+
+    public Long getLastStepOrder() {
+        return lastStepOrder;
+    }
+
+    public void setLastStepOrder(Long lastStepOrder) {
+        this.lastStepOrder = lastStepOrder;
+    }
+
+    public Long getNextStepOrder() {
+        return nextStepOrder;
+    }
+
+    public void setNextStepOrder(Long nextStepOrder) {
+        this.nextStepOrder = nextStepOrder;
+    }
+
+    public Long getLastSubStepOrder() {
+        return lastSubStepOrder;
+    }
+
+    public void setLastSubStepOrder(Long lastSubStepOrder) {
+        this.lastSubStepOrder = lastSubStepOrder;
+    }
+
+    public Long getNextSubStepOrder() {
+        return nextSubStepOrder;
+    }
+
+    public void setNextSubStepOrder(Long nextSubStepOrder) {
+        this.nextSubStepOrder = nextSubStepOrder;
     }
 }

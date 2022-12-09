@@ -1,4 +1,4 @@
-// LINT_TAG B26B512EDC55964DE3736A9FBCEBCE449731D21E5DEDE770AD0666479FA718A8
+// LINT_TAG 4EB67C34A347ABA52F3BF3C25D289DD4B22A675FC3AD22FC2434139383A7DA7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1233,6 +1233,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
+        logger.error("TWJ-8760: Starting  getLatestReleasedDocRev ");
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT hist.doc_rev \n" );
         sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
@@ -1243,6 +1244,7 @@ public class DMDocumentDAO extends BaseDAO {
                 " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
+        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<String> revList = query.list();
@@ -1263,6 +1265,7 @@ public class DMDocumentDAO extends BaseDAO {
                 }
             }
         }
+        logger.error("TWJ-8760: End of getLatestReleasedDocRev ");
         return Integer.toString(major) + minor;
     }
 

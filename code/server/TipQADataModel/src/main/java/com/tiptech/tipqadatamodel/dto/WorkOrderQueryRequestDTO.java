@@ -1,4 +1,4 @@
-// LINT_TAG 6CC4E03EA1E5F33BA481BD7DA7CD70B1A98FB2F1D931158267E44859DE8D6D7F
+// LINT_TAG 30D1A7C88104EFF42377B2E39DB6B0C6526DFDD67FF6243EC5B313D45BF5D0AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -736,5 +736,86 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setWorkOrderList(List<String> workOrderList) {
         this.workOrderList = workOrderList;
+    }
+
+    @Override
+    public String toString() {
+        return "WorkOrderQueryRequestDTO{" +
+                "businessUnit='" + businessUnit + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", workOrder='" + workOrder + '\'' +
+                ", workOrderStatus=" + workOrderStatus +
+                ", workOrderType='" + workOrderType + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", snPattern='" + snPattern + '\'' +
+                ", adddateFrom=" + adddateFrom +
+                ", adddateTo=" + adddateTo +
+                ", subjobNum='" + subjobNum + '\'' +
+                ", customerId='" + customerId + '\'' +
+                ", orderQty=" + orderQty +
+                ", dateReleasedFrom=" + dateReleasedFrom +
+                ", dateReleasedTo=" + dateReleasedTo +
+                ", schCompleteDateFrom=" + schCompleteDateFrom +
+                ", schCompleteDateTo=" + schCompleteDateTo +
+                ", contract='" + contract + '\'' +
+                ", woPriority=" + woPriority +
+                ", woOffset=" + woOffset +
+                ", planner='" + planner + '\'' +
+                ", project='" + project + '\'' +
+                ", bomConfigId='" + bomConfigId + '\'' +
+                ", productGroup='" + productGroup + '\'' +
+                ", productSubgroup='" + productSubgroup + '\'' +
+                ", acctClassCode='" + acctClassCode + '\'' +
+                ", repairNumber='" + repairNumber + '\'' +
+                ", workSupervisor='" + workSupervisor + '\'' +
+                ", fracasIdentifier='" + fracasIdentifier + '\'' +
+                ", warehouse='" + warehouse + '\'' +
+                ", partStdCost=" + partStdCost +
+                ", actualCost=" + actualCost +
+                ", totalIncurredCost=" + totalIncurredCost +
+                ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
+                ", templateRouteRevUsed=" + templateRouteRevUsed +
+                ", templateRouteNumberUsed=" + templateRouteNumberUsed +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routeReleased='" + routeReleased + '\'' +
+                ", routingFromHost='" + routingFromHost + '\'' +
+                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
+                ", woRoutingTemplateRev=" + woRoutingTemplateRev +
+                ", routeType='" + routeType + '\'' +
+                ", selectedWorkOrderSteps='" + selectedWorkOrderSteps + '\'' +
+                ", serialNmber='" + serialNmber + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", workOrderList=" + workOrderList +
+                ", jobDate=" + jobDate +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", alternate='" + alternate + '\'' +
+                ", isFromDashboard=" + isFromDashboard +
+                ", dashboradSelectedBU='" + dashboradSelectedBU + '\'' +
+                ", dashboardSelectedGroup='" + dashboardSelectedGroup + '\'' +
+                ", printOneReportForEachSerial=" + printOneReportForEachSerial +
+                ", ignoreWildCard=" + ignoreWildCard +
+                ", priority='" + priority + '\'' +
+                ", taskName='" + taskName + '\'' +
+                ", planningGroup='" + planningGroup + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", lotCode='" + lotCode + '\'' +
+                ", projectPriorityRating='" + projectPriorityRating + '\'' +
+                ", prioritySequence=" + prioritySequence +
+                ", hostWorkOrderPriority=" + hostWorkOrderPriority +
+                ", allStepCount=" + allStepCount +
+                ", groupNumber='" + groupNumber + '\'' +
+                ", changeEventParent='" + changeEventParent + '\'' +
+                ", includeBatchData=" + includeBatchData +
+                ", includeInstructions=" + includeInstructions +
+                ", includeTimeCharges=" + includeTimeCharges +
+                ", defaultBuildTo='" + defaultBuildTo + '\'' +
+                ", subassembly='" + subassembly + '\'' +
+                ", rawMaterial='" + rawMaterial + '\'' +
+                ", commonStock='" + commonStock + '\'' +
+                ", projAbbrev='" + projAbbrev + '\'' +
+                ", currentSNAssignment='" + currentSNAssignment + '\'' +
+                '}';
     }
 }
