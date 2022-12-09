@@ -1,4 +1,4 @@
-// LINT_TAG 77E652DA20BF36389F10C5E1862965CC382688F3F4FC60DD230DB6F1B8374132
+// LINT_TAG 8DAA6B151352621328EA28ADE95684921477F4277F883AEC61DD2EEAB4128C54
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7257,7 +7257,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (fromCompletion) {
                 self.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
             } else {
-                if (this.domain.serialNumbersInfoFetchedForCompletion) {
+                if (!this.domain.serialNumbersInfoFetchedForCompletion) {
                     this.dataService.getGSerialAssignRecords(params).then(data => {
                         if (data.data.message) {
                             this.warningMessage = data.data.message;

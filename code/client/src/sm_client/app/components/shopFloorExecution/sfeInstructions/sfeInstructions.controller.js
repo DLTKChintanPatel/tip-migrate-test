@@ -1,4 +1,4 @@
-// LINT_TAG CF72B9202378876B18D60801350981F1B2282E0E2E36CA9517F176391B0A1EA6
+// LINT_TAG 7809879715011D543036086DB27037DFC6660C6F4365986B3FC46C5757AA5E42
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1298,8 +1298,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
             this.getMinStepSn(null).then(minStepSn => {
                 if (minStepSn) {
-                    this.elementIdSn = data.stepSn;
-                    return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
+                    this.elementIdSn = minStepSn;
+                    return this.getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn); // ModuleSn
                 }
             });
         });
