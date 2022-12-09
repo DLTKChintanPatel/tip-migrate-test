@@ -3271,16 +3271,25 @@ public class WorkOrderService {
         }
         Long planNumber = usePlanNumberOfOperation ? origOperation.getPlanNumber(): step.getPlanNumber();
         Long planRevision = usePlanNumberOfOperation ? origOperation.getPlanRevision(): step.getPlanRevision();
-        if (planNumber == 0 && planRevision == 0) {
+        long planNumberOfWorkOrderOfFromStep = 0;
+        long planRevisionOfWorkOrderOfFromStep = 0;
+        if (fromWorkOrder && planNumber == 0 && planRevision == 0) {
+            GWorkOrders workOrderOfFromStep = workOrderDAO.getGWorkOrder(step.getWorkOrder(), step.getBusinessUnit());
+            if (workOrderOfFromStep != null) {
+                planNumberOfWorkOrderOfFromStep = workOrderOfFromStep.getPlanNumber();
+                planRevisionOfWorkOrderOfFromStep = workOrderOfFromStep.getPlanRevision();
+            }
+        }
+        if (planNumber == 0 && planRevision == 0 && planNumberOfWorkOrderOfFromStep == 0 && planRevisionOfWorkOrderOfFromStep == 0) {
             return true;
         }
         List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
-                planNumber,
-                planRevision,
+                planNumber == 0 ? planNumberOfWorkOrderOfFromStep : planNumber,
+                planRevision == 0 ? planRevisionOfWorkOrderOfFromStep: planRevision,
                 businessUnitList,
                 step.getOperationCode(),
                 null,
-                step.getPlanNumber() == 0L || usePlanNumberOfOperation,
+                (step.getPlanNumber() == 0L || usePlanNumberOfOperation) && !fromWorkOrder,
                 stepOrder,
                 stepOrderSub,
                 step.getPlanNumber() == 0L || usePlanNumberOfOperation,
@@ -3345,6 +3354,9 @@ public class WorkOrderService {
                 }
                 dataSegments.add(spec);
             }
+
+            long planNumberForInstruction = planNumber == 0 ? workOrder.getPlanNumber() : planNumber;
+            long planRevisionForInstruction = planRevision == 0 ? workOrder.getPlanRevision() : planRevision;
             instruction.setOperationCode(step.getOperationCode());
             instruction.setSpecInstSn(zNextIdStepSN.getNextId());
             if (hasTimeLapseEventDataSegment) {
@@ -3352,8 +3364,8 @@ public class WorkOrderService {
             }
             instruction.setSnSpecInstructionsPk(0);
             instruction.setSpecInstRev(1);
-            instruction.setPlanNumber(planNumber);
-            instruction.setPlanRevision(planRevision);
+            instruction.setPlanNumber(planNumberForInstruction);
+            instruction.setPlanRevision(planRevisionForInstruction);
             instruction.setPlanApprovalStatus("NEW");
             instruction.setRecordChanged("F");
             instruction.setWhoModified(userInfo.getLoginId());
