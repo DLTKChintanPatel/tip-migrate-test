@@ -1,4 +1,4 @@
-// LINT_TAG ED744111840800BD2514D6E7DEAB0CD5B4ACD1027F4F3AAF752B50049779C867
+// LINT_TAG 18B02C3073F73D59D554618BF27CD1319869162446A0910F4AB67EE7DD68706C
 'use strict';
 
 class Enums {
@@ -1275,6 +1275,15 @@ class Enums {
 
         this.EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer";
 
+        // Server Log Maintenance
+        this.SERVER_LOG_MAINTENANCE_GRID_CONTAINER = "serverLogMaintenaceGridContainer";
+        this.LOGGING_LEVEL = {
+            "DEBUG": "DEBUG",
+            "INFO":  "INFO",
+            "ERROR": "ERROR",
+            "TRACE": "TRACE"
+        };
+
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
@@ -2229,6 +2238,10 @@ class Enums {
         // SFE traceability Bom Grid
         this.SFE_TRACEABILITY_BOM_GRID_CONTAINER = "sfeTraceabilityBomGridContainer";
         this.SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME = "sfeTraceabilityBomGridGenericName";
+
+        // Dashboard Work Order Inspection Call Board Grid
+        this.WORK_ORDER_CALL_BOARD_GRID_CONTAINER = "workOrderCallBoardGridContainer";
+        this.WORK_ORDER_CALL_BOARD_GENERIC_NAME = "workOrderCallBoardGridGenericName";
     }
 }
 

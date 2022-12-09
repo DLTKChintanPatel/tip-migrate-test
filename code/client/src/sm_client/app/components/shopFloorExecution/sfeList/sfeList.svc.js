@@ -1,4 +1,4 @@
-// LINT_TAG 6B2F1797786A8E1FEA7CB3862FCADA5B2B3A594A90BE146F725D6E3EFEEBB4D7
+// LINT_TAG 885593EA20C6B58A0A4997DD4647B076DC976A7A029CA97E305D360E16D56086
 'use strict';
 import $log from 'hlog';
 
@@ -82,12 +82,12 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption":   lang.LAST_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption":   lang.LAST_SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
@@ -526,6 +526,36 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'hostWorkOrderPriority',
                 "caption":   lang.HOST_WORK_ORDER_PRIORITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextOperation',
+                "caption":   lang.NEXT_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastOperation',
+                "caption":   lang.LAST_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastStepOrder',
+                "caption":   lang.LAST_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastSubStepOrder',
+                "caption":   lang.LAST_SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextStepOrder',
+                "caption":   lang.NEXT_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextSubStepOrder',
+                "caption":   lang.NEXT_SUB_STEP_ORDER
             }
         ];
         return columns;
@@ -1139,6 +1169,36 @@ class sfeListService {
                 "dataType":  'datetime',
                 "dataField": 'dateModifiedStep',
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextOperation',
+                "caption":   lang.NEXT_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastOperation',
+                "caption":   lang.LAST_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastStepOrder',
+                "caption":   lang.LAST_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastSubStepOrder',
+                "caption":   lang.LAST_SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextStepOrder',
+                "caption":   lang.NEXT_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextSubStepOrder',
+                "caption":   lang.NEXT_SUB_STEP_ORDER
             }
         ];
         return columns;

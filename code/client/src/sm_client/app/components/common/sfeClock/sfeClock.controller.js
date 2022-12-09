@@ -1,4 +1,4 @@
-// LINT_TAG B70C4B134DECB3B4C75264A1DFD4B146F68D06619A825946DBCF9572244B4018
+// LINT_TAG E4EF41EFEBBF3D49D2460FE6C3DD350BF77F1D96767DB990CB20B7B67EC6C180
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -464,7 +464,8 @@ class SFEClockController extends ComponentController {
         let params = {
             "externalClockInDataList":  externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
-            "businessUnit":             this.userData.businessUnit
+            "businessUnit":             this.userData.businessUnit,
+            "loginAuthenticated":       this.loginAuthenticated
         };
         return this.dataService.externalClockInOut(params).then(result => {
             let reload = true;
@@ -487,8 +488,9 @@ class SFEClockController extends ComponentController {
     async sfeMultiClockSaveInternalClockOffRecords(clockedOffRecords) {
         let success = true;
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "sfeClockList": clockedOffRecords
+            "businessUnit":       this.userData.businessUnit,
+            "sfeClockList":       clockedOffRecords,
+            "loginAuthenticated": this.loginAuthenticated
         };
         const result = await this.dataService.saveMultiClockOffRecords(params);
         let data = result.data;
@@ -520,8 +522,9 @@ class SFEClockController extends ComponentController {
 
     sfeMultiCLockSaveForInternalSingleClockIn(sfeClock) {
         let params = {
-            "sfeClock":       sfeClock,
-            "gWorkOrderStep": this.getGWorkOrderStepForRequest()
+            "sfeClock":           sfeClock,
+            "gWorkOrderStep":     this.getGWorkOrderStepForRequest(),
+            "loginAuthenticated": this.loginAuthenticated
         };
 
         return this.dataService.saveClockOnClockOffData(params).then(data => {
@@ -1521,6 +1524,12 @@ class SFEClockController extends ComponentController {
                 "dataField": 'workShift',
                 "dataType":  'string',
                 "caption":   lang.WORK_SHIFT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang.REVISED_BY
             }
 
         ];

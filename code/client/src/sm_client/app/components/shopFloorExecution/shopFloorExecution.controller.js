@@ -1,4 +1,4 @@
-// LINT_TAG 8DAA6B151352621328EA28ADE95684921477F4277F883AEC61DD2EEAB4128C54
+// LINT_TAG 90162738A7B146C80705D3BA50827C49B9EB43D177ADC2882014D02BF82BD1BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -680,6 +680,7 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
+                    this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
                         this.domain.stateChangeGoingState = goingToState;
@@ -2860,6 +2861,12 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'workShift',
                 "caption":   lang.WORK_SHIFT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang.REVISED_BY
             }
         ];
         return columns;
@@ -4162,6 +4169,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
             let self = this;
             setTimeout(function () {
+                dataGrid.getScrollable().scrollTo(0);
                 dataGrid.selectRows(self.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
                 dataGrid.refresh();
             }, 1000);
@@ -4195,7 +4203,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
-
         gridConfig.scrolling.columnRenderingMode = 'virtual';
 
         // gridConfig.scrolling = {
@@ -4813,7 +4820,7 @@ class ShopFloorExecutionController extends ComponentController {
                             } else {
                                 if (!this.objectIsEmpty(groupManagementInfo)) {
                                     this.completePartialModalClickOK(completeAll, groupManagementInfo);
-                                } else if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
+                                } else if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.pieceLevelDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
                                     this.completePartialModalOpen();
                                 } else {
                                     this.openSelectSerialModal();
@@ -5458,7 +5465,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Non Serilized Completion
     completePartialModalOpen() {
-        if ((this.enableCustomDataCapture || this.customDataCaptureInstView.length > 0 || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
+        if ((this.enableCustomDataCapture || this.customDataCaptureInstView.length > 0 || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.pieceLevelDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
             let noCompletableBatch = false;
             if (this.domain.batchList.length > 0) {
                 let completableBatches = this.domain.batchList.filter(x => {
@@ -6148,17 +6155,23 @@ class ShopFloorExecutionController extends ComponentController {
 
     getNextWoOperationRecord(groupManagementInfo) {
         let gridData;
-        let operationCode;
+        let operationCode, stepOrder, stepOrderSub;
         if (!this.objectIsEmpty(groupManagementInfo)) {
             gridData = groupManagementInfo.allOpStepsForWo;
             operationCode = groupManagementInfo.operationCode;
+            stepOrder = groupManagementInfo.stepOrder;
+            stepOrderSub = groupManagementInfo.stepOrderSub;
         } else {
             gridData = this.domain.originalOperationGridData;
             operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+            stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         }
         if (gridData) {
             for (let i = 0; i < gridData.length; i++) {
-                if (operationCode == gridData[i].operationCode) {
+                if (operationCode == gridData[i].operationCode
+                    && stepOrder == gridData[i].stepOrder
+                    && stepOrderSub == gridData[i].stepOrderSub) {
                     if ((i + 1) < gridData.length) {
                         return gridData[i + 1];
                     }

@@ -467,7 +467,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:20px; padding-right:6px" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:20px; padding-right:6px" ng-click = "vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         } else {
@@ -1127,12 +1127,12 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             return false;
         }
 
-        let exist = relationList.some(item => this.gridListData.some(item2 => item2.taskCode == item.taskCode));
-        if (exist) {
-            let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
+        // let exist = relationList.some(item => this.gridListData.some(item2 => item2.taskCode == item.taskCode));
+        // if (exist) {
+        //     let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+        //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     return false;
+        // }
 
         return true;
     }

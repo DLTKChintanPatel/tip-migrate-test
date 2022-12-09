@@ -1,4 +1,4 @@
-// LINT_TAG 60CA7AC3A03B6C8DC8D7D8CA564BA6BAF1604D9620AA0B84959FA18F69995EEF
+// LINT_TAG 5BCE9741FC3C8D082C723A4CFF4C80ED0A878D22145137AE7CEA350CDF1D3CFE
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -131,6 +131,10 @@ class NonconformanceController extends ComponentController {
         this.initModals();
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
         this.setUserEditAccessForSfe(this, shopfloorexecutiondomain);
+
+        if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+        }
     }
 
     getUserHasEditAccess(thisScope) {
@@ -504,8 +508,7 @@ class NonconformanceController extends ComponentController {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = angular.copy(message);
-            this.domain.lockedByOther = true;
-            this.domain.lockedNcsn = 0;
+            this.updateLockStatus(0, true);
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
@@ -4733,7 +4736,17 @@ class NonconformanceController extends ComponentController {
     }
 
     updateLockStatus(lockSn, lockByOther) {
+        if (lockByOther == false && !this.isNullOrEmpty(this.domain.ncsnLock) && this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncsnLock == this.domain.ncData.ncRecord.ncsn) {
+            this.setRecord(this.domain.ncData.ncRecord, this.Scope);
+        }
         this.domain.lockedNcsn = lockSn;
+        if (this.domain.ncData && this.domain.ncData.ncRecord && lockByOther) {
+            // Used to determine if record was in locked state by another user and is no longer in locked state
+            // We must reload (setRecord() to ensure that we have the latest revision)
+            this.domain.ncsnLock = this.domain.ncData.ncRecord.ncsn;
+        } else {
+            this.domain.ncsnLock = null;
+        }
         this.domain.lockedByOther = lockByOther;
     }
 
@@ -5594,6 +5607,44 @@ class NonconformanceController extends ComponentController {
 
     isDisabledFromSFE() {
         return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+    }
+
+    loadSfeQuery(workOrder) {
+        if (this.domain.sfeWorkOrder != workOrder) {
+            this.domain.sfeWorkOrder = workOrder;
+            let params = {};
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
+            let crit = [ tempCondition ];
+
+            params.queryType = "NC";
+            let q = {
+                "conditions": crit
+            };
+            params.conditions = JSON.stringify(q);
+            params.ignoreSupplierRestriction = true;
+            params.includeFailChain = true;
+
+            this.domain.setNcList({});
+            this.domain.currentGridResults = [];
+            this.domain.query = params;
+        }
+        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
+        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
+        this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
 }
 

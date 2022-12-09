@@ -1,4 +1,4 @@
-// LINT_TAG 9127C09393D06214448FD84C6753A8B3E38B3CBDB6E8C01014858DAE2B8901A1
+// LINT_TAG 1A6DD3FD2A4C05EC44EA79FFF40D66AD80BFB4C39B969B49A8B134978ED1213F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11251,6 +11251,22 @@ class DataService {
 
     getModuleLicenseUsageData() {
         return this.doPut("getModuleLicenseUsageData");
+    }
+
+    getServerLogs(params) {
+        return this.doPut('getServerLogs', params);
+    }
+
+    getServerLogsForEmail(params) {
+        return this.doPut('getServerLogsForEmail',  params);
+    }
+
+    sendServerLogEmail(params) {
+        return this.doPut('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params, hideLoadPanel) {
+        return this.doPut('deleteServerLogEmailAttachments', params, hideLoadPanel);
     }
 
     static factory($q, $http, restService) {
