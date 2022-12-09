@@ -99,7 +99,9 @@ class ShopFloorExecutionDomain {
         this.nonSerializedWorkingQty = null;
         this.isAllocateSerialModalOpenFromAddButton = false;
         this.isFromSfeInstruction = false;
+        this.minStepSnMap = {};
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
+        this.completionsStepSnFetchPromises = {};
     }
 
     clear () {

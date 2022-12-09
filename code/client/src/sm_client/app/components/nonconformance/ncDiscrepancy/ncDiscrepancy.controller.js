@@ -1,4 +1,4 @@
-// LINT_TAG A9B66F1ED01D84228F24DB9AA8F663562F0084C274222DCAE4D44C36C1EB67C
+// LINT_TAG B9194C5CD90CE81BE1C381396971EF1713DF91D2FA9E308C93F5FD2AAA5B0221
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -556,6 +556,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "maxlength":               8,
                 "helpdoc_key":             "RESPONSIBLE_USER"
             }
         ];
@@ -1927,21 +1928,21 @@ class ncDiscrepancyController extends NonconformanceController {
             }
 
             //TWJ-8783 issue: NC qty with more than two decimal points are not processing
-            //NP: changed the way quantities were being compared 
+            //NP: changed the way quantities were being compared
             //reference taken from https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
             //similar code change in ncClosure.controller.js
             let epsilon = Number.EPSILON;
             let qtyDifference = Math.abs(nclinesQtyTotal - this.ncRecord.ncQtyNc);
             let largestQty = Math.max(Math.abs(nclinesQtyTotal), Math.abs(this.ncRecord.ncQtyNc));
-            
-            if(qtyDifference <= largestQty * epsilon){
+
+            if (qtyDifference <= largestQty * epsilon) {
                 deferred.resolve( [] );
-            }else{
+            } else {
                 this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
-               deferred.reject( "qty not valid" );
+                deferred.reject( "qty not valid" );
             }
 
-           // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
+            // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
             // if ( nclinesQtyTotal < this.ncRecord.ncQtyNc ) {
             //     this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
             //     deferred.reject( "qty not valid" );
