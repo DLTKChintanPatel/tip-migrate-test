@@ -1,4 +1,4 @@
-// LINT_TAG B4E2E0455FECAA73ED43A9F8A1BA3B86134F42F96CA6AFECFE730CF7CC3BCAAF
+// LINT_TAG 551EE02B7960DDB2AB7D21A6F824F7170314EE214D15CDEDD67B410965316044
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4258,6 +4258,14 @@ public class ShopFloorService {
                 + ", route_rev: " + request.getWorkOrderOperationStep().getRouteRev());
             throw new Exception("OPERATION_STEP_UPDATE_FAILED");
         }
+        
+        WorkOrderOperationsResponseDTO requestedStepCorrespondingDto = operationList.stream().filter(operationRecord -> request.getWorkOrderOperationStep().getStepOrder() == operationRecord.getStepOrder() 
+                && request.getWorkOrderOperationStep().getStepOrderSub() == operationRecord.getStepOrderSub()).findAny().orElse(null);
+        if(requestedStepCorrespondingDto != null) {
+            requestedStepCorrespondingDto.setQtyMfg(request.getCurrentWoOperationStep().getQtyMfg());
+            requestedStepCorrespondingDto.setOperationStatus(request.getWorkOrderOperationStep().getOperationStatus());
+        }
+        
         logger.debug("QARBON end update mfg qty and status");
         List<WorkOrderOperationsResponseDTO> operationListForSpecifiedStep = operationList.stream().filter(operationRecord -> request.getWorkOrderOperationStep().getStepOrder() == operationRecord.getStepOrder())
                 .collect(Collectors.toList());
