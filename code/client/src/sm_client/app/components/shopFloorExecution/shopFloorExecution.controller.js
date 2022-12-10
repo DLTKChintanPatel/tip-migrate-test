@@ -1,4 +1,4 @@
-// LINT_TAG 90162738A7B146C80705D3BA50827C49B9EB43D177ADC2882014D02BF82BD1BB
+// LINT_TAG F97D0CED87FFF268B26DA917754C70A64AD6DE85C459F095AE5EF30C6006055A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2870,9 +2870,23 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-    initiateMultiClock() {
+    initiateMultiClock(clockOnFrom) {
         this.domain.clockMode = "multiOn";
-        this.takeActionOnClockSelection();
+        if (clockOnFrom == "fromGroupManagement") {
+            let warningMessage = this.getVariMessage("CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.clockOnFromGroupManagement = true;
+                        this.takeActionOnClockSelection();
+                    } else {
+                        return;
+                    }
+                });
+        } else {
+            this.clockOnFromGroupManagement = false;
+            this.takeActionOnClockSelection();
+        }
     }
 
     performMultiClock() {

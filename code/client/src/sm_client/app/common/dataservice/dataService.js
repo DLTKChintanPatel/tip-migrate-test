@@ -1,4 +1,4 @@
-// LINT_TAG 9127C09393D06214448FD84C6753A8B3E38B3CBDB6E8C01014858DAE2B8901A1
+// LINT_TAG 2FB750BF71AB4FD1F83DC0BCFA769ED5399281062B8C60A5D0C317E4E72B4F26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11251,6 +11251,10 @@ class DataService {
 
     getModuleLicenseUsageData() {
         return this.doPut("getModuleLicenseUsageData");
+    }
+
+    getClockStateForMultipleStep(params) {
+        return this.doPut("sf/getClockStateForMultipleStep", params);
     }
 
     static factory($q, $http, restService) {
