@@ -1,4 +1,4 @@
-// LINT_TAG D86930454107884F7AC791DF693B13E289081A4BE6AE3BBF06DF557E694C8D5B
+// LINT_TAG ED001975915A60B730814F30CCC5C90208C6178981811456233F305B8ED9293
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -162,11 +162,9 @@ public class DatabaseConnection {
                 if ((file.getName().contains("211119a") && "Update".equals(directoryName))) {
                     executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
                 }
-                if (file.getName().contains("221207a") && "Update".equals(directoryName)
+                if (file.getName().contains("221212a") && "Update".equals(directoryName)
                 && duplicatePersonnelIdExists(connectionSettings,tmPersonnelMasterUtil)) {
-                    Log.appendLog(file.getName() + " : Cannot put unique index on personnel Id as duplicate exists. Please resolve the duplicates\n");
-                    Log.appendLog("sql to find the duplicate Personnel Ids:\n");
-                    Log.appendLog(String.valueOf(tmPersonnelMasterUtil.getAllDuplicatePersonnelIdDetailsSql()));
+                    Log.appendLog(tmPersonnelMasterUtil.getDuplicatePersonnelIdWarningMessage(file.getName()));
                     continue;
                 }
                 runSQLFile(connectionSettings, serverName, file);

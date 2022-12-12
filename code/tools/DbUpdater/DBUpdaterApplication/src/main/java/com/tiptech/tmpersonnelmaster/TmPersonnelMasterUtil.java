@@ -1,4 +1,4 @@
-// LINT_TAG 8EC120A7FF2C6F81EA13E4241E7FFD38328C43B6D231A58DC74CA7F70302AB34
+// LINT_TAG 82C6A9AC21D245242462093217A821A84704DF333C88638EDCD83D38AA449DBC
 package com.tiptech.tmpersonnelmaster;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
@@ -56,5 +56,17 @@ public class TmPersonnelMasterUtil {
         sql.append("    On\n");
         sql.append("    tp.PERSONNEL_ID = tp2.PERSONNEL_ID and tp2.CNT > 1\n");
         return sql;
+    }
+
+    public String getDuplicatePersonnelIdWarningMessage(String fileName) {
+        return "The script " + fileName + " has identified duplicate personnel IDs in your system. \n" +
+                "This cannot be corrected by the script and need user intervention. \n" +
+                "Please execute the following script against your TIPQA database to identify the duplicate records and manually correct them  \n" +
+                "-Assign new personnel IDs or delete the duplicate records per your discretion.\n" +
+                "\n" +
+                getAllDuplicatePersonnelIdDetailsSql() +
+                "\n" +
+                " Once you have corrected the duplicate personnel IDs, Please navigate to the \"Personnel to Skill Relations\" and the \"Class Scheduling\" menu items within the application and add/update the records for the corrected personnel IDs\" \n" +
+                "Once completed, re-run the DBUpdater to allow this script to execute.\n";
     }
 }
