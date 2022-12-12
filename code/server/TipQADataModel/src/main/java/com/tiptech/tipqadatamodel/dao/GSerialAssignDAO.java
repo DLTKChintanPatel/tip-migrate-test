@@ -547,6 +547,19 @@ public class GSerialAssignDAO extends BaseDAO {
         GSerialAssign records = (GSerialAssign) ca.uniqueResult();
         return records;
     }
+
+    public List<GSerialAssign> getGSerialAssignRecordsByPnAndSnList(List<String> serialNumberList, String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecordsByPnAndSnList(session, serialNumberList, partNumber, businessUnit);
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecordsByPnAndSnList(Session session, List<String> serialNumberList, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialNumberList));
+        return queryList(GSerialAssign.class, conditions, session);
+    }
     
     public GSerialAssign getGSerialAssignRecordByPk(long GSerialAssignPk){
         Session session = sessionFactory.getCurrentSession();

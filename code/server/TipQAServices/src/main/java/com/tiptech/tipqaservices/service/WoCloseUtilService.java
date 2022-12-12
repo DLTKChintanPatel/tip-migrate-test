@@ -1,4 +1,4 @@
-// LINT_TAG 4AD507E6033BA6942C46745211553B1401F17498567EBB965F35039986265BFB
+// LINT_TAG 31A711A7A9E698768C697DF4CA96719C6E752AA8C2F02E89B42F3FC32D22B9D9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -115,7 +115,7 @@ public class WoCloseUtilService {
             shouldSendEmail = "C".equals(newStatus) || "S".equals(newStatus);
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
-            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
                     gWorkOrderOperationSteps.getBusinessUnit());
