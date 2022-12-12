@@ -1,4 +1,4 @@
-// LINT_TAG E4EF41EFEBBF3D49D2460FE6C3DD350BF77F1D96767DB990CB20B7B67EC6C180
+// LINT_TAG 4347E6EAE2BB32FFDB6D9AB43EC8440AE7BE912F5771AEC28894E023841D85E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -560,6 +560,9 @@ class SFEClockController extends ComponentController {
                 const message = responses.map(r => r.message).reduce((previous, current) => current == null ? previous : current,
                     null);
                 if (clockedOnOperationStatus) {
+                    if (parentScope.startOperationIfNotStarted) {
+                        parentScope.startOperationIfNotStarted();
+                    }
                     this.updateSelectedOperationStatus(clockedOnOperationStatus);
                 }
                 if (message) {
