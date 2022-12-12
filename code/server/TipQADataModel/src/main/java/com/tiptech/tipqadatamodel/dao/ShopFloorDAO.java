@@ -1,4 +1,4 @@
-// LINT_TAG B6D44435D26B247D3DBB9430E1C0B32F73C2B0610B414E0356DA799371C282E5
+// LINT_TAG ECA57A926BEDFEC5F888445BB1153A55329D5BB0EEEBB00F7BF3E3B989A2E524
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -332,13 +332,13 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS ON " +
                     "G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
                     "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
-                    "AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A')\n" );
+                    "AND "+ workOrderDao.getWorkOrderOperationStepConditionForOpGroup() + "\n" );
             sb.append( "INNER JOIN G_OPERATION_HIST G_OPERATION_HIST ON " +
                     "G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n" );
             sb.append( "INNER JOIN G_OPERATION_EXT ON G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE " +
                     "AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT " +
                     "AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION " +
-                    "AND G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T' \n" );
+                    "AND "+ workOrderDao.getWorkOrderOperationExtConditionForOpGroup() + " \n" );
 
         }
     }
