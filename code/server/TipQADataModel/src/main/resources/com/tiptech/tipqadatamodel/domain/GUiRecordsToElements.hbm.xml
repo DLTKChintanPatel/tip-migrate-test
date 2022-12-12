@@ -27,12 +27,12 @@
           </column>
         </property>
         <property name="isLocked" type="string">
-            <column length="1" name="IS_LOCKED" not-null="true">
+            <column length="1" name="IS_LOCKED" not-null="true" default="'F'">
                 <comment>Value will be 'T' if segment is selected as Locked in UI configuration.</comment>
             </column>
         </property>
         <property name="canFlowOver" type="string">
-            <column length="1" name="CAN_FLOW_OVER" not-null="true">
+            <column length="1" name="CAN_FLOW_OVER" not-null="true" default="'F'">
                 <comment>Value will be 'T' if segment is selcted as Flow Over.</comment>
             </column>
         </property>
