@@ -496,6 +496,9 @@ public class InspectionService {
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
 
+    @Autowired
+    private DashboardService dashboardService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -7420,6 +7423,8 @@ public class InspectionService {
                                 gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
                                 gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                                 gWorkOrderOperationSteps.getStepOrderSub(), true);
+                        dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
+                                gWorkOrderOperationSteps.getBusinessUnit());
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
                     if (!isNull(opStepForEmailSending)) {

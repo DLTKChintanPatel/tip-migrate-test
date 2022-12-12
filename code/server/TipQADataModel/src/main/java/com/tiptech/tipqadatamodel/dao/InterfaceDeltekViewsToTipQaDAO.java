@@ -1937,7 +1937,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             sql.append(" AND WAREHOUSE IN :warehouseFilter ");
         }
-        sql.append(" AND TRANSACTION_QUANTITY <> 0 ");
 
         try {
             session = sessionFactoryDeltek.openSession();

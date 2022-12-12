@@ -293,7 +293,7 @@ public class SupplierPerformanceService {
                 try {
                     /* Note: We can send the rating result for only one vendor to the UI */
                     SpRatingResult spSupplierRatingResult = new SpRatingResult();
-                    GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
+                    GVendor gVendor = gVendorDAO.getRatingGVendor(spSupplierSearch.getSupplier(), businessUnitMBUList);
                     if(isNull(gVendor)) {
                         continue;
                     }

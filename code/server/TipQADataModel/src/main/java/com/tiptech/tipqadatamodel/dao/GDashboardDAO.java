@@ -1,4 +1,4 @@
-// LINT_TAG 356A0E15D3A499A8CAAEF6CA6EDFC641E1E9496A341F0B54FE4ABC95897448FA
+// LINT_TAG 5CE282C14C5DC02F90E6C534519EDA1413256DBC3237B84C9BD15F582692CDD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
@@ -22,8 +19,8 @@ import java.util.Map;
  * @author Paul
  */
 @Repository(value = "GDashboardDAO")
-public class GDashboardDAO {
-    
+public class GDashboardDAO extends BaseDAO {
+
     final static Logger LOGGER = LogManager.getLogger(GDashboardDAO.class);
     
     protected Map<String,Map<String,Integer>> objListToMap(List<Object[]> olist) {

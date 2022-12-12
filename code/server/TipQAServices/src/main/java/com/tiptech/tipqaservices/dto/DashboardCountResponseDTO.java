@@ -1,9 +1,10 @@
-// LINT_TAG F1530B69513C363AAF55415B308BBCC7B8E453180274EF17745F0574E6D66119
+// LINT_TAG 25B965D350231DDAC4E0B6DDAC9ECF11CF8B95A8F38EE3D5550366B16D6F3DCE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardApprGrpCountDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardCallBoardCountDTO;
 
 import java.util.List;
 
@@ -15,6 +16,7 @@ public class DashboardCountResponseDTO extends BaseDTO {
 
     private List<DashboardActionCountDTO> dashboardAssignedToCountList;
     private List<DashboardApprGrpCountDTO> dashboardApprGroupCountList;
+    private List<DashboardCallBoardCountDTO> dashboardCallBoardCountList;
 
     public DashboardCountResponseDTO() {
         super();
@@ -34,5 +36,13 @@ public class DashboardCountResponseDTO extends BaseDTO {
 
     public void setDashboardApprGroupCountList(List<DashboardApprGrpCountDTO> dashboardApprGroupCountList) {
         this.dashboardApprGroupCountList = dashboardApprGroupCountList;
+    }
+
+    public List<DashboardCallBoardCountDTO> getDashboardCallBoardCountList() {
+        return dashboardCallBoardCountList;
+    }
+
+    public void setDashboardCallBoardCountList(List<DashboardCallBoardCountDTO> dashboardCallBoardCountList) {
+        this.dashboardCallBoardCountList = dashboardCallBoardCountList;
     }
 }
