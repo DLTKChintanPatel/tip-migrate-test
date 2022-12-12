@@ -1,4 +1,4 @@
-// LINT_TAG F62EE361B2D7D18DB261423E57F9748D144A290E1A9C9EE4831BF6BDFF49A64B
+// LINT_TAG 9E97ECA6839739B30089866D99B6548B1A3BB04FF5501043FF03ABFD77A0805F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -440,6 +440,8 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);
                 }
+
+                this.loadPartNumberDetails(this.ncRecord.ncPn, true);
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDatafromOtherModToNc();
             }
@@ -5448,7 +5450,7 @@ class NcIdentificationController extends NonconformanceController {
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
         }
-        if (this.stateParams.fromModule == "IP" && modlink) {
+        if ((this.stateParams.fromModule == "IP" || this.ncRecord.modLinkFrom == "SFE") && modlink) {
             this.ncRecord.ncPn = this.ncRecord.ncPn ? this.ncRecord.ncPn : rec.partNumber;
             this.ncRecord.ncPnDesc = this.ncRecord.ncPnDesc ? this.ncRecord.ncPnDesc : rec.partDesc;
             this.ncRecord.planner = this.ncRecord.planner ? this.ncRecord.planner : rec.partPlanner;
@@ -5461,7 +5463,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.partFamily = this.ncRecord.partFamily ? this.ncRecord.partFamily : rec.partFamily;
             this.ncRecord.mslLevel = this.ncRecord.mslLevel ? this.ncRecord.mslLevel : rec.mslLevel;
             this.ncRecord.unitOfMeasure = this.ncRecord.unitOfMeasure ? this.ncRecord.unitOfMeasure : rec.unitOfMeasure;
-            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.productGroup;
+            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.prodGroup;
             this.ncRecord.productSubgroup = this.ncRecord.productSubgroup ? this.ncRecord.productSubgroup : rec.productSubgroup;
             this.ncRecord.ncEndItemSn = this.ncRecord.ncEndItemSn ? this.ncRecord.ncEndItemSn : rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
