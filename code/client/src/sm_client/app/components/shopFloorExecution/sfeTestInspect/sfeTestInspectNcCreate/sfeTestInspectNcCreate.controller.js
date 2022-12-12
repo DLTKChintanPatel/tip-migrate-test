@@ -278,6 +278,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.stepOrderSub = this.entryStateParams.nonconformanceListDto.subStepOrder;
         this.ncRecord.stepOrder = this.entryStateParams.nonconformanceListDto.stepOrder;
         this.ncRecord.operationCode = this.entryStateParams.nonconformanceListDto.operationCode;
+        this.ncRecord.ncProject = this.entryStateParams.nonconformanceListDto.project;
         if (this.ncRecord.ncDateCreat) {
             this.ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(this.ncRecord.ncDateCreat);
         } else {
