@@ -1,4 +1,4 @@
-// LINT_TAG 208F1370BE6CAF737634DD66ED2654AD4819E4CE5D60D8788B05B4F7D669724C
+// LINT_TAG E55C0CE39F5055161D2AF462311A8216BB30E39268C2739EA395556CB02DA8FA
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -99,7 +99,9 @@ class ShopFloorExecutionDomain {
         this.nonSerializedWorkingQty = null;
         this.isAllocateSerialModalOpenFromAddButton = false;
         this.isFromSfeInstruction = false;
+        this.minStepSnMap = {};
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
+        this.completionsStepSnFetchPromises = {};
     }
 
     clear () {
