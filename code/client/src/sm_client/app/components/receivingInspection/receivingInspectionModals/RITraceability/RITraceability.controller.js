@@ -1,4 +1,4 @@
-// LINT_TAG B5C1F2511E5A344AFE35649ACB3A570F86E6AFB5B806EF34722D9C063C4C15F8
+// LINT_TAG 1996739D9FAF0383495D2906EC1914308B1934362A0AB86D72F71609DEF3271A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -522,7 +522,20 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O') || (this.currentSelectedTrace && this.currentSelectedTrace.hostOrderNumber);
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        let selectedRows = this.isNullOrUndefined(dataGrid) ? [] : dataGrid.getSelectedRowsData();
+        if (this.isNullOrUndefined(selectedRows) || selectedRows.length < 1) {
+            return true;
+        }
+
+        let cantDelet = false;
+        for (let row of selectedRows) {
+            cantDelet = this.isSerialized() || (row && row.action && row.action != 'O') || (row && row.hostOrderNumber);
+            if (cantDelet) {
+                break;
+            }
+        }
+        return cantDelet;
     }
 
     isRIFromHostAndTracedByInventory() {

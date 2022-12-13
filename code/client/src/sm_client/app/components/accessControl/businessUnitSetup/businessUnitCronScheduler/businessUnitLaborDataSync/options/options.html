@@ -1,3 +1,23 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTO_OUT_CLEANUP_THRESHOLD}}">{{vm.vari[0].AUTO_OUT_CLEANUP_THRESHOLD}}</label>
+            <input type="number" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.autoCleanupThreshold" ng-disabled="vm.screenIsViewOnly"/>
+            <span class="help-block">{{vm.vari[0].AUTO_OUT_CLEANUP_HINT}}</span>
+        </div>
+    </div>
+
+    <div class="row text-right">
+        <button class="btn btn-default"
+            ng-disabled="vm.screenIsViewOnly"
+            ng-click="vm.cancelChanges()"
+            ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+        <button class="btn btn-default"
+            ng-disabled="vm.screenIsViewOnly || !vm.domain.recordEdited"
+            ng-click="vm.saveChanges()"
+            ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+    </div>
+</div>
 <!-- <div class="white-bk">
     <div class="row margin-btn-rows">
         <label ng-attr-title="{{vm.vari[0].EXTERNAL_API_CONNECTION_FOR_LABOR_SYNC}}">{{vm.vari[0].EXTERNAL_API_CONNECTION_FOR_LABOR_SYNC}}</label>

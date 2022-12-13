@@ -1,4 +1,4 @@
-// LINT_TAG 5F8ED8D34738D4B1D6851BB914E2E49B68CF055502630A450BF8F00921E7EDBD
+// LINT_TAG 7D685135E5CA96391FAA3407FA1A92C917475B49E135A2FB39D54DFA4C961EB2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2402,31 +2402,6 @@ class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfeInspectionCount',
-                "caption":      lang.SFE_INSPECTION,
-                "cellTemplate": (container, options) => {
-                    container.append(options.data.sfeInspectionCount);
-                    if (options.data.sfeInspectionCount > 0) {
-                        $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
-                            .click(function () {
-                                let params = {
-                                    "approvalGroup":     options.data.approvalGroup,
-                                    "isInspectionQuery": true,
-                                    "isFromDashboard":   true,
-                                    "QEChoice":          "NO_COND"
-                                };
-                                let navigateToState = 'app.shopfloorexecution.sfelist';
-                                params.menuAccessMap = 'SFEfrmSfeProcess822';
-                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
-                            })
-                            .appendTo(container);
-                    }
-                }
-            },
-            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -3453,6 +3428,49 @@ class DashboardService {
                 "dataField": 'description',
                 "caption":   lang.DESCRIPTION
             }
+        ];
+        return columns;
+    }
+
+    getWorkOrderCallBoard(self) {
+        let lang = self.vari[0];
+        let thisSvc = this;
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'sfeInspectionCount',
+                "caption":      lang.SFE_INSPECTION,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeInspectionCount);
+                    if (options.data.sfeInspectionCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "approvalGroup":     options.data.approvalGroup,
+                                    "isInspectionQuery": true,
+                                    "isFromDashboard":   true,
+                                    "QEChoice":          "NO_COND"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
         ];
         return columns;
     }
