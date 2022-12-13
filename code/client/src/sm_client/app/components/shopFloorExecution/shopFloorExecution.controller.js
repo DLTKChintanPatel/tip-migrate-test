@@ -192,6 +192,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
         this.inventoryCheckCalledInternally = false;
+        this.lowerLevelIdToElementMap = {};
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
@@ -9835,8 +9836,12 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     this.openingRecordTraceabilityModal = false;
                 }
-                this.loadOpenTraceableConfigurationsForWorkOrders(this.tcMultipleWorkOrders)
-                    .then(() => this.handleUpdatedTcLowerLevelList());
+                if (this.tcMultipleWorkOrders && this.tcMultipleWorkOrders.length > 0) {
+                    this.loadOpenTraceableConfigurationsForWorkOrders(this.tcMultipleWorkOrders)
+                        .then(() => this.handleUpdatedTcLowerLevelList());
+                } else {
+                    this.handleUpdatedTcLowerLevelList();
+                }
                 return deferred.resolve([]);
             }
         });
@@ -9846,13 +9851,15 @@ class ShopFloorExecutionController extends ComponentController {
     handleUpdatedTcLowerLevelList() {
         let self = this;
         this.updateTotalIssuedQuantities();
-        setTimeout(() => {
-            self.filterChange(self);
-            self.tcGridLoaded = true;
-            this.sortTraceableGrid();
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            dataGrid.repaint();
 
+        self.filterChange(self);
+        self.tcGridLoaded = true;
+        this.sortTraceableGrid();
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        dataGrid.refresh();
+        dataGrid.repaint();
+
+        setTimeout(() => {
             if (this.oldSelectedLower) {
                 let visibleLowerList = dataGrid.getVisibleRows().map(row => row.data);
                 let index = visibleLowerList.findIndex(row => row.snLowerLevelPk == this.oldSelectedLower.snLowerLevelPk);
@@ -9861,7 +9868,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             self.loadLowerLevelCommentAttachments(dataGrid.getSelectedRowsData()[0]);
-        }, 300);
+        }, 100);
     }
 
     checkIfTraceableInformationIsSame(lowerRecordA, lowerRecordB) {
@@ -15776,21 +15783,25 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
             let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
-            dataGrid.beginUpdate();
-            for (let column of columns) {
-                for (let field in column) {
-                    if (field != 'dataField') {
-                        dataGrid.columnOption(column.dataField, field, column[field]);
-                    }
-                }
-            }
-            dataGrid.endUpdate();
+            // dataGrid.beginUpdate();
+            // for (let column of columns) {
+            //     for (let field in column) {
+            //         if (field !=  'dataField') {
+            //             dataGrid.columnOption(column.dataField, field, column[field]);
+            //         }
+            //     }
+            // }
+            // dataGrid.endUpdate();
         }
         this.lowerLevelCustomElementIds = [];
-        this.lowerLevelIdToElementMap = {};
-        this.getUILayoutForLowerLevel().then(() => {
+        if (this.objectIsEmpty(this.lowerLevelIdToElementMap)) {
+            this.getUILayoutForLowerLevel().then(() => {
+                this.getTcLowerLevelListForMassDataEntry();
+            });
+        } else {
             this.getTcLowerLevelListForMassDataEntry();
-        });
+        }
+
         angular.element("#recordTraceabilityModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
     }
@@ -20732,7 +20743,6 @@ class ShopFloorExecutionController extends ComponentController {
         let state = dataGrid.state();
         dataGrid.option("columns", columns);
         dataGrid.state(state);
-        dataGrid.refresh();
     }
 
     validateCustomElementRequiredFields() {
