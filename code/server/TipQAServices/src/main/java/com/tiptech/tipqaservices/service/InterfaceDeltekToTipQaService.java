@@ -548,6 +548,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgItemMaster.setRiPlanningRequired(Objects.toString(queryResult[fieldNo], null));
         fieldNo = 28;
 	    stgItemMaster.setTraceByShelfLife(Objects.toString(queryResult[fieldNo], null));
+        stgItemMaster.setDfltLocationAccept(Objects.toString(queryResult[29], null));
     }
 
     public Boolean processItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
