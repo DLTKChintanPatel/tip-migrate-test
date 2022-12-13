@@ -401,7 +401,8 @@ public final class StringHelper {
                 .replaceAll("(<div>)+","<br>")
                 .replace("</div>","")
                 .replace("<p>","<br>")
-                .replace("</p>","");
+                .replace("</p>","")
+                .replace("<p class=\"MsoNormal\">","<br>");
     }
     
     public static String filterMemoTextForPdf(String memoHtml) {
