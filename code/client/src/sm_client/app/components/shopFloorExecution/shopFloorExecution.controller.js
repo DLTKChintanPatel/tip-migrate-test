@@ -1,4 +1,4 @@
-// LINT_TAG AC0A36880C6B58AFA6EE0A7CEB8FAE3150CA337F3B61B871672802F0933DF3D3
+// LINT_TAG 56F6BD8EBEFD0D53E6A8C53354C733267B9EA4D70CC66793335789B6D80777E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22085,6 +22085,9 @@ class ShopFloorExecutionController extends ComponentController {
         let dataGrid = getGridInstance(this.domain.opGridController);
         if (dataGrid) {
             this.multiSelectedStepsForOperations = dataGrid.getSelectedRowsData();
+            this.multiSelectedStepsForOperations.sort((step1, step2) => {
+                return parseInt(step1.stepOrder) - parseInt(step2.stepOrder) || parseInt(step1.stepOrderSub) - parseInt(step2.stepOrderSub);
+            });
         } else {
             this.multiSelectedStepsForOperations = [];
         }
