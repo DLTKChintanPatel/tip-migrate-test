@@ -11591,3 +11591,7 @@ TIPQA_SERVER_LOGS_OF_MODULES = TipWeb Server Logs: %1%
 WORK_ORDER_INSPECTION_CALLBOARD=Work Order Inspection Callboard
 ASSOCIATE_SUPPLIER_CAN_ONLY_BE_ADDED_AT_A_STATUS_OF_WE_WAITING_EVALUATION = Note: Associated Supplier can only be added to a document at a status of WE Waiting Evaluation
 ASSOCIATE_CUSTOMER_CAN_ONLY_BE_ADDED_AT_A_STATUS_OF_WE_WAITING_EVALUATION = Note: Associated Customer can only be added to a document at a status of WE Waiting Evaluation
+STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION = Step %1%/%2% can not be selected/deselected for completion.
+STEP_COMPLETION_FAILED = Completion failed for step %1%/%2%.
+PRIOR_STEPS_COMPLETED = Prior steps have been completed successfully.
+SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB = Multiple steps selected. Please select a single step before changing tabs.
