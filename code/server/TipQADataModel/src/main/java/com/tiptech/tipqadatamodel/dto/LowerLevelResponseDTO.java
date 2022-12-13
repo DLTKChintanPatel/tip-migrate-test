@@ -1,4 +1,4 @@
-// LINT_TAG 1FAA57E6CC451CE5926F9E2FF0C74401A8D537E003A7F9F3C76C3799B9B740C8
+// LINT_TAG BF05FD4354863E579858CC20758BC4B3068A17712391815BEB460302E33ECD0E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -150,6 +150,10 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     // Custom Element Data
     private Map<Long, TraceableCustomData> customElementDataMap;
+
+    public LowerLevelResponseDTO() {
+
+    }
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
