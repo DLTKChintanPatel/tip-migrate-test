@@ -1,4 +1,4 @@
-// LINT_TAG 2AE2FA796AC558AD37E2A52FDA76B4981FA87DED5E6A548777D1ABCC3DB0C00D
+// LINT_TAG 208F1370BE6CAF737634DD66ED2654AD4819E4CE5D60D8788B05B4F7D669724C
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -49,17 +49,7 @@ class ShopFloorExecutionDomain {
             "genericName":    this.enums.SFE_LIST_GENERIC_NAME_TI
         };
 
-        this.infoWO = {
-            "queryType":      'SFE_WO',
-            "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerWO",
-            "gridConfig":     {},
-            "gridData":       [],
-            "gridContainer":  'gridContainerWO',
-            "gridResults":    [],
-            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
-        };
+        this.clearInfoWo();
 
         this.infoWORoute = {
             "queryType":      'SFE_WO_ROUTE',
@@ -109,7 +99,9 @@ class ShopFloorExecutionDomain {
         this.nonSerializedWorkingQty = null;
         this.isAllocateSerialModalOpenFromAddButton = false;
         this.isFromSfeInstruction = false;
+        this.minStepSnMap = {};
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
+        this.completionsStepSnFetchPromises = {};
     }
 
     clear () {
@@ -342,6 +334,20 @@ class ShopFloorExecutionDomain {
         let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials);
         message = message.replace("%2%", workOrderQty);
         return message;
+    }
+
+    clearInfoWo() {
+        this.infoWO = {
+            "queryType":      'SFE_WO',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWO",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWO',
+            "gridResults":    [],
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
+        };
     }
 
     static factory () {

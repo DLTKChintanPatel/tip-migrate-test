@@ -1,0 +1,144 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-xs-12">
+            <button type="button" class="btn btn-default pull-right" 
+                ng-disabled="vm.isReadOnly || !vm.isModuleSelected()" 
+                ng-click="vm.openEmailSendingModal()"
+                >{{vm.vari[0].EMAIL}}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid 
+                gridcontainer="vm.serverLogGridContainer" 
+                gridconfig="vm.serverLogGridConfig"
+                result ="vm.dataSource" 
+                lang="vm.vari[0]">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- View Log Modal -->
+<div class="modal" id="viewLogModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 70%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-2" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].MODULE}}">{{vm.vari[0].MODULE}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" ng-disabled="true"
+                            ng-model="vm.logResponse.module" />
+                    </div>
+                    <div class="col-md-3" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input class="form-control" ng-disabled="true"
+                            ng-model="vm.logResponse.logLevel" />
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-sm btn-default pull-right" 
+                        ng-click="vm.refreshLogs()" ng-attr-title="{{vm.lang.REFRESH}}">
+                        <i class="fa fa-refresh"></i></button>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].LOG}}">{{vm.vari[0].LOG}}</label>
+                    </div>
+                </div>
+                <div class="row" style="padding-top:8px">
+                    <div class="col-md-12" style="overflow-y:auto; height:650px;">
+                        <pre>{{vm.logResponse.logMsg}}</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary"
+                    ng-click="vm.viewLogModalHide()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Email Sending Modal -->
+<div class="modal" id="emailSendingModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 100px !important; margin-bottom: 5px; width:1100px;">
+        <form name="emailTemplate">
+            <div class="modal-content">
+                <div class="modal-header">
+                    {{vm.vari[0].EMAIL_LOGS}}
+                </div>
+                <div class="modal-body" style="height: 500px;">
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].TO_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input type="text" class="form-control"
+                            ng-model="vm.currentSelectedTemplate.emailTo"
+                            name="emailTo" maxlength="100"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].CC_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input type="text" class="form-control"
+                            ng-model="vm.currentSelectedTemplate.emailCc"
+                            name="emailCc" maxlength="100"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].FROM_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input type="text" class="form-control"
+                            ng-model="vm.currentSelectedTemplate.emailFrom"
+                            name="emailFrom" maxlength="100"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].SUBJECT}}</label>
+                        </div>
+                        <div class="col-md-10" style="padding-left: 0px">
+                            <input id="emailsubject" maxlength="255" type="text" class="form-control"
+                                ng-model="vm.currentSelectedTemplate.emailSubject" />
+                        </div>
+                    </div>
+                    <div id="emailSendingEditor" class="margin-btn-rows" dx-html-editor="vm.getEmailEditorConfig()"></div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar class="dropup" settings="vm.emailAttachmentSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer text-center">
+                    <button type="button" class="btn btn-default pull-right" 
+                        ng-click="vm.cancelEmailSending()"
+                        ng-keydown="vm.keydownFromModal($event)" 
+                        save-parent="vm.saveAttachment(attachmentGrp)"
+                        data-dismiss="modal">
+                        {{vm.vari[0].CANCEL}}
+                    </button>
+                    <button type="button" class="btn btn-default pull-right" 
+                        ng-click="vm.sendEmail()"
+                        data-dismiss="modal">
+                        {{vm.vari[0].SEND}}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

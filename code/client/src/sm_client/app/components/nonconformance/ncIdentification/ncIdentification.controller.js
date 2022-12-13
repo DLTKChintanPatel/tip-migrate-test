@@ -1,4 +1,4 @@
-// LINT_TAG AA71661A91162BDFECCA40F6889CA3FE59F2A3A505E3995EA5F8BDD601B9DC00
+// LINT_TAG 9E97ECA6839739B30089866D99B6548B1A3BB04FF5501043FF03ABFD77A0805F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -199,8 +199,12 @@ class NcIdentificationController extends NonconformanceController {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
 
+        this.partCriticalityList = [ {
+            "id":   '',
+            "name": ''
+        } ];
+        this.getPartcriticalityList();
         this.activate();
-
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
@@ -436,6 +440,8 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);
                 }
+
+                this.loadPartNumberDetails(this.ncRecord.ncPn, true);
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDatafromOtherModToNc();
             }
@@ -2943,6 +2949,7 @@ class NcIdentificationController extends NonconformanceController {
                         //Do not display message otherwise it will bother the user while typing the workorder manually
                         // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         // angular.element('#warningMessNcIdent').modal('show');
+                        this.dataModified();
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
@@ -3145,8 +3152,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "workOrder",
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
-            "ngBlurEventName":         "workOrderModified",
-            "ngChangeEventName":       "dataModified",
+            "ngChangeEventName":       "workOrderModified",
             "maxlength":               50,
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
@@ -4480,26 +4486,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.fracasIdentifierList = [];
         }
 
-        this.ncRecord.partCriticalityList = [ {
-            "id":   '',
-            "name": ''
-        } ];
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "rstatus":      'A'
-        };
-        this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
-            if (data.partCriticalityList) {
-                data.partCriticalityList.forEach(code => {
-                    let item = {
-                        "id":   code.partCriticalityCode,
-                        "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
-                    };
-                    this.ncRecord.partCriticalityList.push(item);
-                });
-                this.ncRecord.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
-            }
-        });
+        this.ncRecord.partCriticalityList = this.partCriticalityList;
 
         if (!super.objectIsEmpty(this.ncData)) {
             if (this.ncData.gfracasIdentifierList) {
@@ -5463,7 +5450,7 @@ class NcIdentificationController extends NonconformanceController {
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
         }
-        if (this.stateParams.fromModule == "IP" && modlink) {
+        if ((this.stateParams.fromModule == "IP" || this.ncRecord.modLinkFrom == "SFE") && modlink) {
             this.ncRecord.ncPn = this.ncRecord.ncPn ? this.ncRecord.ncPn : rec.partNumber;
             this.ncRecord.ncPnDesc = this.ncRecord.ncPnDesc ? this.ncRecord.ncPnDesc : rec.partDesc;
             this.ncRecord.planner = this.ncRecord.planner ? this.ncRecord.planner : rec.partPlanner;
@@ -5476,7 +5463,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.partFamily = this.ncRecord.partFamily ? this.ncRecord.partFamily : rec.partFamily;
             this.ncRecord.mslLevel = this.ncRecord.mslLevel ? this.ncRecord.mslLevel : rec.mslLevel;
             this.ncRecord.unitOfMeasure = this.ncRecord.unitOfMeasure ? this.ncRecord.unitOfMeasure : rec.unitOfMeasure;
-            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.productGroup;
+            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.prodGroup;
             this.ncRecord.productSubgroup = this.ncRecord.productSubgroup ? this.ncRecord.productSubgroup : rec.productSubgroup;
             this.ncRecord.ncEndItemSn = this.ncRecord.ncEndItemSn ? this.ncRecord.ncEndItemSn : rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
@@ -5502,7 +5489,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.productSubgroup = rec.productSubgroup;
             this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
-            this.ncRecord.ncDrawNum = this.ncRecord.modLinkFrom === "IP" && this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
+            this.ncRecord.ncDrawNum = rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
@@ -7748,6 +7735,26 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncToolNum = selectedRow[0].toolNum;
         this.ncRecord.ncToolDesc = selectedRow[0].toolNumDesc;
         this.dataModified();
+    }
+
+    getPartcriticalityList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      'A'
+        };
+
+        return this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
+            if (data.partCriticalityList) {
+                data.partCriticalityList.forEach(code => {
+                    let item = {
+                        "id":   code.partCriticalityCode,
+                        "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
+                    };
+                    this.partCriticalityList.push(item);
+                });
+                return this.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            }
+        });
     }
 }
 
