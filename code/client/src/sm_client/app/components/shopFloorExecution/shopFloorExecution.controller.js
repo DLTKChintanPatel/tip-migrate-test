@@ -1,4 +1,4 @@
-// LINT_TAG 56F6BD8EBEFD0D53E6A8C53354C733267B9EA4D70CC66793335789B6D80777E1
+// LINT_TAG BC7532B9CF99700EDFFD14EB92EFB8D908B7C0A3F19A6A72A1C0A0B012C3927E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1241,9 +1241,10 @@ class ShopFloorExecutionController extends ComponentController {
                 this.setCurrentOperation( e.selectedRowsData[0], this);
                 self.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
             }
+            let warningMessage;
             if (!self.isValidationNeededOnStepSelectionChanged) {
                 self.isValidationNeededOnStepSelectionChanged = true;
-            } else if (self.domain.isMultipleOperationStepSelected && !self.isChangedSelectionValid(e.selectedRowsData)) {
+            } else if (self.domain.isMultipleOperationStepSelected && (warningMessage = self.getWarningMessageForInvalidStepSelection(e.selectedRowsData)) != "") {
                 self.isValidationNeededOnStepSelectionChanged = false;
                 let selectedOrDeselectedStep;
                 if (e.currentDeselectedRowKeys.length) {
@@ -1253,10 +1254,7 @@ class ShopFloorExecutionController extends ComponentController {
                     selectedOrDeselectedStep = self.domain.originalOperationGridData.find(step => step.stepSn == e.currentSelectedRowKeys[0]);
                     e.component.deselectRows(e.currentSelectedRowKeys);
                 }
-                let warningMessage = this.getVariMessage("STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION");
-                warningMessage = warningMessage.replace("%1%", selectedOrDeselectedStep.stepOrder);
-                warningMessage = warningMessage.replace("%2%", selectedOrDeselectedStep.stepOrderSub);
-                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.showWarningForInvalidStepSelection(selectedOrDeselectedStep, warningMessage);
             }
             // self.domain.clear();
         };
@@ -5800,11 +5798,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
                                         this.domain.offClockOffWarn = false;
-                                        if (!this.domain.completingMultipleSteps) {
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo));
-                                        } else {
-                                            this.resolveSingleStepCompletionPromise(true);
-                                        }
+                                        this.completionQuantitiesUpdated(groupManagementInfo);
                                     });
                                     // } else {
                                     //     this.performMultiClock().then(() => {
@@ -5813,24 +5807,24 @@ class ShopFloorExecutionController extends ComponentController {
                                     //     });
                                     // }
                                 } else {
-                                    if (!this.domain.completingMultipleSteps) {
-                                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo));
-                                    } else {
-                                        this.resolveSingleStepCompletionPromise(true);
-                                    }
+                                    this.completionQuantitiesUpdated(groupManagementInfo);
                                 }
                             });
                         } else {
-                            if (!this.domain.completingMultipleSteps) {
-                                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo))  ;
-                            } else {
-                                this.resolveSingleStepCompletionPromise(true);
-                            }
+                            this.completionQuantitiesUpdated(groupManagementInfo);
                         }
                     });
                 });
             }
         });
+    }
+
+    completionQuantitiesUpdated(groupManagementInfo) {
+        if (this.domain.completingMultipleSteps) {
+            this.resolveSingleStepCompletionPromise(true);
+        } else {
+            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo));
+        }
     }
 
     clearTemporaryFlagsUsedForOpCompletion() {
@@ -6100,14 +6094,8 @@ class ShopFloorExecutionController extends ComponentController {
                     self.performActionsAfterClockValidationForSerialzied(data.data, groupManagementInfo,
                         serialNumberList, completeAll);
                 });
-            }).catch((error) => {
-                console.error(error);
-                this.resolveSingleStepCompletionPromise(false);
-            });
-        }).catch((error) => {
-            console.error(error);
-            this.resolveSingleStepCompletionPromise(false);
-        });
+            }).catch(() => this.resolveSingleStepCompletionPromise(false));
+        }).catch(() => this.resolveSingleStepCompletionPromise(false));
     }
 
     performActionsAfterClockValidationForSerialzied(clockOnValidationResponseData, groupManagementInfo, serialNumberList, completeAll) {
@@ -22082,16 +22070,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completeAllClicked() {
-        let dataGrid = getGridInstance(this.domain.opGridController);
-        if (dataGrid) {
-            this.multiSelectedStepsForOperations = dataGrid.getSelectedRowsData();
-            this.multiSelectedStepsForOperations.sort((step1, step2) => {
-                return parseInt(step1.stepOrder) - parseInt(step2.stepOrder) || parseInt(step1.stepOrderSub) - parseInt(step2.stepOrderSub);
-            });
-        } else {
-            this.multiSelectedStepsForOperations = [];
-        }
-        if (this.multiSelectedStepsForOperations && this.multiSelectedStepsForOperations.length > 1) {
+        if (this.domain.isMultipleOperationStepSelected) {
             this.domain.completingMultipleSteps = true;
             this.completeMultipleSteps();
         } else {
@@ -22100,6 +22079,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     async completeMultipleSteps() {
+        this.prepareSelectedStepsForCompletion();
         let completedSteps = 0;
         for (let step of this.multiSelectedStepsForOperations) {
             let hasSkill = await this.setCurrentOperation(step, this);
@@ -22118,6 +22098,18 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.completingMultipleSteps = false;
         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() => this.advanceOperation());
+    }
+
+    prepareSelectedStepsForCompletion() {
+        let dataGrid = getGridInstance(this.domain.opGridController);
+        if (dataGrid) {
+            this.multiSelectedStepsForOperations = dataGrid.getSelectedRowsData();
+            this.multiSelectedStepsForOperations.sort((step1, step2) => {
+                return parseInt(step1.stepOrder) - parseInt(step2.stepOrder) || parseInt(step1.stepOrderSub) - parseInt(step2.stepOrderSub);
+            });
+        } else {
+            this.multiSelectedStepsForOperations = [];
+        }
     }
 
     stepFailed(step, priorCompleted) {
@@ -22141,7 +22133,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    isChangedSelectionValid(selectedRows) {
+    getWarningMessageForInvalidStepSelection(selectedRows) {
         let completedOrStartedAlternateGrpMap = [];
         for (let step of this.domain.originalOperationGridData) {
             if (step.altOperation == 'Y' && (step.operationStatus == 'C' || step.operationStatus == 'S')) {
@@ -22154,7 +22146,7 @@ class ShopFloorExecutionController extends ComponentController {
                 continue;
             } else if ((selectedAlternateGrpMap[step.alternateGrp] && selectedAlternateGrpMap[step.alternateGrp] != step.stepOrder) ||
             (completedOrStartedAlternateGrpMap[step.alternateGrp] && completedOrStartedAlternateGrpMap[step.alternateGrp] != step.stepOrder)) {
-                return false;
+                return "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
             }
             selectedAlternateGrpMap[step.alternateGrp] = step.stepOrder;
         }
@@ -22165,24 +22157,32 @@ class ShopFloorExecutionController extends ComponentController {
                 (this.domain.selectedWorkOrderData.holdStepOrder < step.stepOrder ||
                 (this.domain.selectedWorkOrderData.holdStepOrder == step.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= step.stepOrderSub));
             if (isSelected && readonlyOpStep) {
-                return false;
+                return "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
             } else if (isSelected && (step.launchExternalType != 'N' || step.operationStatus == 'C')) {
-                return false;
+                return "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
             } else if (step.launchExternalType == 'P' || step.operationStatus == 'C') {
                 continue;
             } else if (!isSelected && step.altOperation == 'N') {
-                return false;
+                return "NONSEQUENTIAL_STEP_SELECTION_NOT_ALLOWED";
             } else if (!isSelected && step.altOperation == 'Y' &&
-            (selectedAlternateGrpMap[step.alternateGrp] == step.stepOrder || completedOrStartedAlternateGrpMap[step.alternateGrp] == step.stepOrder)) {
-                return false;
+            ((!selectedAlternateGrpMap[step.alternateGrp] && !completedOrStartedAlternateGrpMap[step.alternateGrp]) ||
+            (selectedAlternateGrpMap[step.alternateGrp] == step.stepOrder || completedOrStartedAlternateGrpMap[step.alternateGrp] == step.stepOrder))) {
+                return "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
             } else if (isSelected) {
                 validSelectedStepCnt++;
             }
             if (validSelectedStepCnt == selectedRows.length) {
-                return true;
+                return "";
             }
         }
-        return (validSelectedStepCnt == selectedRows.length);
+        return (validSelectedStepCnt == selectedRows.length) ? "" : "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
+    }
+
+    showWarningForInvalidStepSelection(selectedOrDeselectedStep, warningMessage) {
+        warningMessage = this.getVariMessage(warningMessage);
+        warningMessage = warningMessage.replace("%1%", selectedOrDeselectedStep.stepOrder);
+        warningMessage = warningMessage.replace("%2%", selectedOrDeselectedStep.stepOrderSub);
+        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
