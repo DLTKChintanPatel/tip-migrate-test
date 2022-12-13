@@ -1,4 +1,4 @@
-// LINT_TAG 9E80AE03E87CC8F45AEC99A47866402F8BA6615E2E3B0E204267E96F94F54661
+// LINT_TAG AC0A36880C6B58AFA6EE0A7CEB8FAE3150CA337F3B61B871672802F0933DF3D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5816,7 +5816,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     if (!this.domain.completingMultipleSteps) {
                                         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo));
                                     } else {
-                                        this.resolveSingleStepCompletionPromise(data.data.isStepComplete);
+                                        this.resolveSingleStepCompletionPromise(true);
                                     }
                                 }
                             });
@@ -5824,7 +5824,7 @@ class ShopFloorExecutionController extends ComponentController {
                             if (!this.domain.completingMultipleSteps) {
                                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo))  ;
                             } else {
-                                this.resolveSingleStepCompletionPromise(data.data.isStepComplete);
+                                this.resolveSingleStepCompletionPromise(true);
                             }
                         }
                     });
