@@ -20,6 +20,8 @@ public class NcProcessToNextStatusResponseDTO extends BaseDTO{
     private Boolean isCreateApprovalGroup;
     private List<NcApprovals> approvalGroups;
 
+    private Boolean conditionalGroupReqsMet;
+
     public Nonconform getNcRecord() {
         return ncRecord;
     }
@@ -42,6 +44,14 @@ public class NcProcessToNextStatusResponseDTO extends BaseDTO{
 
     public void setApprovalGroups(List<NcApprovals> approvalGroups) {
         this.approvalGroups = approvalGroups;
+    }
+
+    public Boolean getConditionalGroupReqsMet() {
+        return conditionalGroupReqsMet;
+    }
+
+    public void setConditionalGroupReqsMet(Boolean conditionalGroupReqsMet) {
+        this.conditionalGroupReqsMet = conditionalGroupReqsMet;
     }
 
     @Override

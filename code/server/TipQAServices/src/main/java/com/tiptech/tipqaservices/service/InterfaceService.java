@@ -1,4 +1,4 @@
-// LINT_TAG 43BB3A3A04A733235F7829D1D53E229969A7D2BFD86510375A3066B9ACA5AE20
+// LINT_TAG 21485F16340F9DAEDE41D117DC9C03D11D762E16915BC0676B9967081A26D41F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -674,16 +674,27 @@ public class InterfaceService {
     public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit, String mrpType) {
         List<GAgentOverwriteSettings> response = interfaceDAO.getAgentOverwriteSettings(interfaceType,
                agentType, businessUnit);
-        if(response != null && !response.isEmpty()) {
-            return response;
+        // We need to get overwrite default settings and check to make sure no new items need to be added.
+        if(response == null || response.isEmpty()) {
+            response = new ArrayList<>();
         }
-        response = new ArrayList<>();
-        response.addAll(getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
-                interfaceType, agentType, businessUnit, mrpType,  getStagingKeyFieldForAgent(agentType)));
+
+        List<GAgentOverwriteSettings> defaultSettings = getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
+                interfaceType, agentType, businessUnit, mrpType,  getStagingKeyFieldForAgent(agentType));
+        for(GAgentOverwriteSettings overwrite : defaultSettings) {
+            if(!response.stream().anyMatch(item -> item.getOverwriteField().equals(overwrite.getOverwriteField()))) {
+                response.add(overwrite);
+            }
+        }
 
         List<Pair<Class, String>> childDomains = getChildAgentClasses(agentType);
         for(Pair<Class, String> child : childDomains) {
-            response.addAll(getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, mrpType, child.getRight()));
+            List<GAgentOverwriteSettings> defaultChildSettings = getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, mrpType, child.getRight());
+            for(GAgentOverwriteSettings overwrite : defaultChildSettings) {
+                if(!response.stream().anyMatch(item -> item.getOverwriteField().equals(overwrite.getOverwriteField()))) {
+                    response.add(overwrite);
+                }
+            }
         }
         return response;
     }
@@ -2905,6 +2916,9 @@ public class InterfaceService {
             overWriteSettingsForColumn.put("CUSTOM1", 0L);
             overWriteSettingsForColumn.put("CUSTOM2", 0L);
             overWriteSettingsForColumn.put("CUSTOM3", 0L);
+        }
+        if(className == TmPersonnel.class && EnumTypes.MRP_TYPE.getType(mrpType).equals(EnumTypes.MRP_TYPE.TIPQA)) {
+            overWriteSettingsForColumn.put("SECURITY_GROUPS", 0L);
         }
         return overWriteSettingsForColumn;
     }

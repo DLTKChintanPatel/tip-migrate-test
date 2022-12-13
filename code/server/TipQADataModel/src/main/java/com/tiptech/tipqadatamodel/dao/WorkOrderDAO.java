@@ -1,4 +1,4 @@
-// LINT_TAG 93695D2F4723A88F35E3CCF05416DD100843ABE8D92AC8133399EC8E98793D07
+// LINT_TAG 8D89FB9D0A7939AFBE0E2558852A4F05A10CEAB2771A89D39800301196EC582B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1415,8 +1415,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
         logger.debug("TWJ-8149: showBatchOp: " + showBatchOp);
         if("T".equals(showBatchOp)) {
-            sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
-            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A'))\n");
+            sb.append("AND ("+ getWorkOrderOperationExtConditionForOpGroup() +") \n");
+            sb.append("AND ("+ getWorkOrderOperationStepConditionForOpGroup() + ")\n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         if(stepOrder != 0) {
@@ -1490,6 +1490,14 @@ public class WorkOrderDAO extends BaseDAO {
             logger.debug("TWJ-8149: Total Record Sending from WorkOrderDAO so far: " + resultList.size());
         }
         return resultList;
+    }
+
+    public String getWorkOrderOperationExtConditionForOpGroup() {
+        return "G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T'";
+    }
+
+    public String getWorkOrderOperationStepConditionForOpGroup() {
+        return "G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W', 'S', 'A')";
     }
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {

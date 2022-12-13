@@ -1,4 +1,4 @@
-// LINT_TAG CCD4FB2D0C68EF43953A0409D66CD610FAE9DA861836328501E2560DBA320CBC
+// LINT_TAG 5952A8CFCFCD2B04793DA4493C3A09779FA6EB118AAE4EEDD356B0815549BBA3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -263,6 +264,9 @@ public class NonconformanceListDAO extends BaseDAO {
         }
         sb.append( "  ) \n" );
         sb.append( ") \n" );
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+             sb.append("OPTION(RECOMPILE)\n");
+        }
         
         logger.debug( "getNonconformanceSerialList: " + sb.toString() );
         

@@ -1,4 +1,4 @@
-// LINT_TAG C6A075780E2155762B91AB34E2ED77D781B7973DE84AB1E8423D30C7A9FDACA7
+// LINT_TAG ECA57A926BEDFEC5F888445BB1153A55329D5BB0EEEBB00F7BF3E3B989A2E524
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchWithSerialRelationDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
@@ -84,7 +85,13 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -131,12 +138,12 @@ public class ShopFloorDAO extends BaseDAO {
     private InterfaceDAO interfaceDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer,
-                                                    QueryOptionsDTO qOptions, String rStatus, int limit ) {
+                                                    QueryOptionsDTO qOptions, String rStatus, int limit, String showBatchOp ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        prepareWorkOrderListQuery(sb, false);
+        prepareWorkOrderListQuery(sb, false, showBatchOp);
         addSfeWorkOrderQueryConditionsAndJoins(sb, rStatus, customer, projectsql, qOptions);
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
 
@@ -164,7 +171,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 4092 );
         boolean shouldFetchStepSn = req.getIsFromDashboard() && req.isShowRouteOperations();
-        prepareWorkOrderListQuery(sb, shouldFetchStepSn);
+        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null);
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
@@ -211,7 +218,7 @@ public class ShopFloorDAO extends BaseDAO {
         return projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
     }
 
-    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField) {
+    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
         sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
@@ -294,7 +301,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
         sb.append(" G_PROJECT.PROJECT_DESC, \n ");
         sb.append(" SN_TRANS_CURR.NEXT_OPERATION, \n");
-        sb.append(" SN_TRANS_CURR.LAST_OPERATION \n");
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB \n");
         if (loadAdditionalField) {
             sb.append(" , gwoos.STEP_SN \n");
         }
@@ -316,6 +327,20 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
                 "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:buList) \n" );
+
+        if("T".equals(showBatchOp)) {
+            sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS ON " +
+                    "G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                    "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
+                    "AND "+ workOrderDao.getWorkOrderOperationStepConditionForOpGroup() + "\n" );
+            sb.append( "INNER JOIN G_OPERATION_HIST G_OPERATION_HIST ON " +
+                    "G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n" );
+            sb.append( "INNER JOIN G_OPERATION_EXT ON G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE " +
+                    "AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT " +
+                    "AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION " +
+                    "AND "+ workOrderDao.getWorkOrderOperationExtConditionForOpGroup() + " \n" );
+
+        }
     }
 
     private void addCommonQueryConditionsAndJoins(StringBuilder sb, String rStatus, String customer, String projectsql) {
@@ -635,6 +660,24 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setProjectDesc((String) item[index++] );
             dto.setNextOperation((String) item[index++]);
             dto.setLastOperation((String) item[index++]);
+
+            if(item[index] != null) {
+                dto.setLastStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+            if(item[index] != null) {
+                dto.setLastSubStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+            if(item[index] != null) {
+                dto.setNextStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+            if(item[index] != null) {
+                dto.setNextSubStepOrder(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+
             if (loadAdditionalField) {
                 dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
                 index++;
@@ -3112,6 +3155,30 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SfeBatchRecords.class, conditions, session);
     }
 
+    public Long getSumOfBatchRecordBySnsnQuantity(long snsn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        logger.error("TWJ-8760: Starting  getBatchRecordsBySnsn Quantity Count ");
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        Root<SfeBatchRecords> root = criteria.from(SfeBatchRecords.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("snsn"), snsn));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        criteria.select(builder.sumAsLong(root.get("quantity")))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        Long result = session.createQuery(criteria).getSingleResult();
+        if(result == null) {
+            result = 0L;
+        }
+
+        logger.error("TWJ-8760: End of getBatchRecordsBySnsn Quantity Count ");
+        return result;
+    }
+
     public List<SfeBatchRecords> getBatchRecordsBySnsn(long snsn, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         return getBatchRecordsBySnsn(session, snsn, businessUnitList);
@@ -3239,30 +3306,60 @@ public class ShopFloorDAO extends BaseDAO {
         return querySingle(session, OpTimeLapseBatchRel.class, conditions);
     }
     
-    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn(long gSerialAssignPk, long snsn, String businessUnit) {
+    public List<SfeBatchWithSerialRelationDTO> getBatchRecordBySerialPkAndSnsn(List<Long> gSerialAssignPkList, long snsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getBatchRecordBySerialPkAndSnsn(session, gSerialAssignPk, snsn, businessUnit);
+        return getBatchRecordBySerialPkAndSnsn(session, gSerialAssignPkList, snsn, businessUnit);
     }
     
-    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn (Session session, long gSerialAssignPk, long snsn, String businessUnit) {
+    public List<SfeBatchWithSerialRelationDTO> getBatchRecordBySerialPkAndSnsn (Session session, List<Long> gSerialAssignPkList, long snsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("Select A.*\n");
+        sql.append("Select A.SFE_BATCH_RECORDS_PK," ); //0
+        sql.append( " A.BATCH_NUMBER, " );
+        sql.append(" A.WHO_MODIFIED, \n");
+        sql.append(" A.DATE_MODIFIED, " );
+        sql.append(" A.REVISION, " );
+        sql.append(" A.QUANTITY, " ); //5
+        sql.append( " A.STATUS, " );
+        sql.append( " A.BUSINESS_UNIT, " );
+        sql.append( " A.SNSN, ");
+        sql.append( " B.SFE_BATCH_TO_SERIAL_NUMS_PK, ");
+        sql.append(" B.G_SERIAL_ASSIGN_PK "); //10
         sql.append("FROM SFE_BATCH_RECORDS A\n");
         sql.append("JOIN SFE_BATCH_TO_SERIAL_NUMS B \n");
         sql.append("ON A.SFE_BATCH_RECORDS_PK = B.SFE_BATCH_RECORDS_PK\n");
-        sql.append("Where B.G_SERIAL_ASSIGN_PK = :gSerialAssignPk \n");
+        sql.append("Where B.G_SERIAL_ASSIGN_PK in (:gSerialAssignPkList) \n");
         sql.append("AND A.SNSN = :snsn\n");
         sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND B.R_STATUS = 'A' \n");
         
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("gSerialAssignPk", gSerialAssignPk);
+        query.setParameterList("gSerialAssignPkList", gSerialAssignPkList);
         query.setParameter("snsn", snsn);
         query.setParameter("businessUnit", businessUnit);
         
-        query.addEntity(SfeBatchRecords.class);
-        return (SfeBatchRecords) query.uniqueResult();
+        List<Object[]> queryResultList = query.list();
+        
+        List<SfeBatchWithSerialRelationDTO> batchWithSerialRelationList = new ArrayList<>();
+        
+        if(queryResultList != null) {
+            for(Object[] queryResponse : queryResultList) {
+                SfeBatchWithSerialRelationDTO batchWithSerialRelationDto = new SfeBatchWithSerialRelationDTO();
+                batchWithSerialRelationDto.setSfeBatchRecordsPk(queryResponse[0] != null ? ((BigDecimal) queryResponse[0]).longValue() :  0);
+                batchWithSerialRelationDto.setBatchNumber((String) queryResponse[1]);
+                batchWithSerialRelationDto.setWhoModified((String) queryResponse[2]);
+                batchWithSerialRelationDto.setDateModified((Date) queryResponse[3]);
+                batchWithSerialRelationDto.setRevision(queryResponse[4] != null ? ((BigDecimal) queryResponse[4]).longValue() :  0);
+                batchWithSerialRelationDto.setQuantity(queryResponse[5] != null ? ((BigDecimal) queryResponse[5]).longValue() :  0L);
+                batchWithSerialRelationDto.setStatus((String) queryResponse[6]);
+                batchWithSerialRelationDto.setBusinessUnit((String) queryResponse[7]);
+                batchWithSerialRelationDto.setSnsn(queryResponse[8] != null ? ((BigDecimal) queryResponse[8]).longValue() :  0);
+                batchWithSerialRelationDto.setSfeBatchToSerialNumsPk(queryResponse[9] != null ? ((BigDecimal) queryResponse[9]).longValue() :  0);
+                batchWithSerialRelationDto.setgSerialAssignPk(queryResponse[10] != null ? ((BigDecimal) queryResponse[10]).longValue() :  0);
+                batchWithSerialRelationList.add(batchWithSerialRelationDto);
+            }
+        }
+        return batchWithSerialRelationList;
     }
     
     public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn(String batchNumber, long snsn, String businessUnit) {

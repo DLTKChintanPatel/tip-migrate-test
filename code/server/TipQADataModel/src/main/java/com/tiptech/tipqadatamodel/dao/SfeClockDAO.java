@@ -1,4 +1,4 @@
-// LINT_TAG E2367EF53BFB7DCF0A1B6ACEDD41090E80AFF6A37118EB16D8A1C7D47AC23A10
+// LINT_TAG 280D8A9B7EB5455B125F5B171F150D18117B79BB73D7C6F6CB2BDDA3623E2BCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -673,5 +673,54 @@ public class SfeClockDAO extends BaseDAO {
 
         List<ExternalClockData> externalClockDataList = query.list();
         return externalClockDataList;
+    }
+    public List<SfeClock> getCurrentSfeClockInRecords() {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT " +
+                "allClockRecord.CLOCK_SN, " +
+                "allClockRecord.LOGINID, " +
+                "allClockRecord.TRANSACT_TYPE, " +
+                "allClockRecord.WORK_ORDER, " +
+                "allClockRecord.OPERATION_CODE, " +
+                "allClockRecord.STEP_ORDER, " +
+                "allClockRecord.WORK_CENTER, " +
+                "allClockRecord.CLOCK_IN_OUT_TIME, " +
+                "allClockRecord.BUSINESS_UNIT, " +
+                "allClockRecord.STEP_ORDER_SUB, " +
+                "allClockRecord.LABOR_TYPE, " +
+                "allClockRecord.REJECT_DOCUMENT, " +
+                "allClockRecord.DEPT_NUM, " +
+                "allClockRecord.SFE_CLOCK_PK, " +
+                "allClockRecord.WORK_SHIFT, " +
+                "allClockRecord.CLOCK_FROM_MACHINE, " +
+                "allClockRecord.REVISED_BY \n" +
+                "FROM SFE_CLOCK allClockRecord\n");
+        sql.append("INNER JOIN (SELECT allClockRecordInner.LOGINID, " +
+                "allClockRecordInner.BUSINESS_UNIT, " +
+                "allClockRecordInner.WORK_ORDER, " +
+                "allClockRecordInner.OPERATION_CODE, " +
+                "allClockRecordInner.STEP_ORDER, " +
+                "allClockRecordInner.STEP_ORDER_SUB, " +
+                "MAX(allClockRecordInner.CLOCK_SN) as maxSnValue \n" +
+                "FROM SFE_CLOCK allClockRecordInner\n" +
+                "GROUP BY allClockRecordInner.LOGINID, " +
+                "allClockRecordInner.BUSINESS_UNIT, " +
+                "allClockRecordInner.WORK_ORDER, " +
+                "allClockRecordInner.OPERATION_CODE, " +
+                "allClockRecordInner.STEP_ORDER, " +
+                "allClockRecordInner.STEP_ORDER_SUB) recordsWithMaxSn \n" +
+                "ON allClockRecord.BUSINESS_UNIT = recordsWithMaxSn.BUSINESS_UNIT AND \n" +
+                "allClockRecord.WORK_ORDER = recordsWithMaxSn.WORK_ORDER AND \n" +
+                "allClockRecord.STEP_ORDER = recordsWithMaxSn.STEP_ORDER AND \n" +
+                "allClockRecord.STEP_ORDER_SUB = recordsWithMaxSn.STEP_ORDER_SUB AND \n" +
+                "allClockRecord.OPERATION_CODE = recordsWithMaxSn.OPERATION_CODE AND \n" +
+                "allClockRecord.LOGINID = recordsWithMaxSn.LOGINID AND \n" +
+                "allClockRecord.CLOCK_SN = recordsWithMaxSn.maxSnValue AND \n" +
+                "allClockRecord .TRANSACT_TYPE = 'I' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SfeClock.class);
+        return (List<SfeClock>) query.getResultList();
     }
 }

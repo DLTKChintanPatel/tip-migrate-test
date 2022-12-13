@@ -1,4 +1,4 @@
-// LINT_TAG D09265F4178EC346E3B1D42A4C0F2522A09866510BF11EEE91CEB64BA2B644A3
+// LINT_TAG 5B184B0695F5D16DD8CE2E95E4E2C551A309532AAF6BFD58BBB474F6580C96A5
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -37,4 +37,7 @@ public class TLaborDataSyncOptions {
 
     @JsonProperty("NoOfDaysToPurgeSuccRec")
     public Long noOfDaysToPurgeSuccRec;
+
+    @JsonProperty("autoCleanupThreshold")
+    public Long autoCleanupThreshold;
 }

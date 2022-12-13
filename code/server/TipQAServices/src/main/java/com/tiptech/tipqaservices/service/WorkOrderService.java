@@ -1666,7 +1666,22 @@ public class WorkOrderService {
 //            Thread.currentThread().interrupt();
 //        }
 //    }
-
+    public WorkInstructionListRequestDTO generateWorkInstructionListRequest(WorkOrderQueryRequestDTO req, GWorkOrderOperationStepsDTO item) {
+        WorkInstructionListRequestDTO res = new WorkInstructionListRequestDTO();
+        res.setBusinessUnit(req.getBusinessUnit());
+        res.setGOperationHistPk(item.getGOperationHistPk());
+        res.setManageByRoute(false);
+        res.setOperationCode(item.getOperationCode());
+        res.setOpcodeRevision(item.getOpcodeRevision());
+        res.setPartNumber(req.getPartNumber());
+        res.setPartRevision(req.getPartRevision());
+        res.setPlanNumber(req.getPlanNumber());
+        res.setPlanRevision(req.getPlanRevision());
+        res.setStepOrder(item.getStepOrder());
+        res.setStepOrderSub(item.getStepOrderSub());
+        res.setWorkOrder(req.getWorkOrder());
+        return res;
+    }
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = false;
@@ -1703,14 +1718,16 @@ public class WorkOrderService {
                 dto.setOperationDesc(op.getOperationDesc());
             }
 
-//            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
-//                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit(),
-                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
+//            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit(),
+//                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);
-            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+//            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(wo.getPlanNumber(), wo.getPlanRevision(), businessUnitList);
+//            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+
+            WorkInstructionListRequestDTO workInstructionListReq = generateWorkInstructionListRequest(req, item);
+            WorkInstructionListResponseDTO workInstructionListResponse = shopFloorService.getWorkInstructionList(workInstructionListReq);
+            List<SnSpecInstructions> instructionList = workInstructionListResponse.getSpecInstructionList();
 
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
 
@@ -1845,7 +1862,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -1869,7 +1886,9 @@ public class WorkOrderService {
 
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
-        GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
+        if(gWorkOrders == null) {
+            gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
+        }
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
 
@@ -3252,16 +3271,25 @@ public class WorkOrderService {
         }
         Long planNumber = usePlanNumberOfOperation ? origOperation.getPlanNumber(): step.getPlanNumber();
         Long planRevision = usePlanNumberOfOperation ? origOperation.getPlanRevision(): step.getPlanRevision();
-        if (planNumber == 0 && planRevision == 0) {
+        long planNumberOfWorkOrderOfFromStep = 0;
+        long planRevisionOfWorkOrderOfFromStep = 0;
+        if (fromWorkOrder && planNumber == 0 && planRevision == 0) {
+            GWorkOrders workOrderOfFromStep = workOrderDAO.getGWorkOrder(step.getWorkOrder(), step.getBusinessUnit());
+            if (workOrderOfFromStep != null) {
+                planNumberOfWorkOrderOfFromStep = workOrderOfFromStep.getPlanNumber();
+                planRevisionOfWorkOrderOfFromStep = workOrderOfFromStep.getPlanRevision();
+            }
+        }
+        if (planNumber == 0 && planRevision == 0 && planNumberOfWorkOrderOfFromStep == 0 && planRevisionOfWorkOrderOfFromStep == 0) {
             return true;
         }
         List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
-                planNumber,
-                planRevision,
+                planNumber == 0 ? planNumberOfWorkOrderOfFromStep : planNumber,
+                planRevision == 0 ? planRevisionOfWorkOrderOfFromStep: planRevision,
                 businessUnitList,
                 step.getOperationCode(),
                 null,
-                step.getPlanNumber() == 0L || usePlanNumberOfOperation,
+                (step.getPlanNumber() == 0L || usePlanNumberOfOperation) && !fromWorkOrder,
                 stepOrder,
                 stepOrderSub,
                 step.getPlanNumber() == 0L || usePlanNumberOfOperation,
@@ -3327,6 +3355,8 @@ public class WorkOrderService {
                 dataSegments.add(spec);
             }
 
+            long planNumberForInstruction = planNumber == 0 ? workOrder.getPlanNumber() : planNumber;
+            long planRevisionForInstruction = planRevision == 0 ? workOrder.getPlanRevision() : planRevision;
             instruction.setOperationCode(step.getOperationCode());
             instruction.setSpecInstSn(zNextIdStepSN.getNextId());
             if (hasTimeLapseEventDataSegment) {
@@ -3334,8 +3364,8 @@ public class WorkOrderService {
             }
             instruction.setSnSpecInstructionsPk(0);
             instruction.setSpecInstRev(1);
-            instruction.setPlanNumber(planNumber);
-            instruction.setPlanRevision(planRevision);
+            instruction.setPlanNumber(planNumberForInstruction);
+            instruction.setPlanRevision(planRevisionForInstruction);
             instruction.setPlanApprovalStatus("NEW");
             instruction.setRecordChanged("F");
             instruction.setWhoModified(userInfo.getLoginId());

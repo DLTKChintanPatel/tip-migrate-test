@@ -1,4 +1,4 @@
-// LINT_TAG CFD224146854BB422E1A75E856332CFA8D467966CA30974A29BC8BB9D5AA2DA6
+// LINT_TAG C99C03E8F8DF4B4D65F7D2F48B14C993290723F69C8E79776EF5A287AFAAC10D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,8 +29,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import org.apache.commons.exec.LogOutputStream;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -59,14 +57,10 @@ import org.springframework.stereotype.Service;
 import javax.annotation.PostConstruct;
 import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
-import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
-import javax.mail.SendFailedException;
 import javax.mail.Session;
 import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.sql.SQLException;
@@ -424,37 +418,6 @@ public class NotificationService {
             fromEmail = defaultFrom;
         }
         return fromEmail;
-    }
-
-    public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String htmlBody, Date sentDate) throws Exception {
-        try {
-
-            MimeMessage msg = new MimeMessage(session);
-            msg.addHeader("format", "flowed");
-
-            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
-            msg.setFrom(new InternetAddress(fromEmail));
-            msg.setSubject(subject, "UTF-8");
-            msg.setContent(
-                    htmlBody,
-                    "text/html");
-            msg.setSentDate(sentDate);
-            if(toEmail != null && toEmail.trim().length() > 0) {
-                msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-                if (StringUtils.isNotBlank(ccEmail)) {
-                    msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
-                }
-                Transport.send(msg);
-            }
-
-        } catch (SendFailedException ex) {
-            ex.printStackTrace();
-            logger.error(ex);
-            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                throw new Exception("INVALID_EMAIL_ADDRESS : "+ ExceptionUtils.getRootCauseMessage(ex));
-            }
-            throw ex;
-        }
     }
    
     public void reinitializeNotifications() throws SQLException, Exception {

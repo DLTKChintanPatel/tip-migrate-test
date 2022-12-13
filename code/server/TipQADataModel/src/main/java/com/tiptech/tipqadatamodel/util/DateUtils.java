@@ -29,12 +29,13 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -54,6 +55,7 @@ public class DateUtils {
     BusinessUnitDAO businessUnitDAO;
 
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
+
 
     private static enum GAgeHoursEnum {
         H1(0), //12:00 AM
@@ -158,7 +160,10 @@ public class DateUtils {
          *  or
          *  startDate is same as endDate and but action hours are not same)
          */
-        if(startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours())) {
+        int prevToStartedHour = startedHr - 1;
+        GAgeHoursEnum startedHourMinus = GAgeHoursEnum.values()[prevToStartedHour];
+        int statrtedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
+        if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
             workingTimeInMins += (59 - startedMin);
         }
 
@@ -168,24 +173,27 @@ public class DateUtils {
         cal.setTime(endDate);
         int endedHr = cal.get(Calendar.HOUR_OF_DAY);
         int endedMin = cal.get(Calendar.MINUTE);
-
+        int prevToEndedHour = endedHr - 1;
         if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && (startedHr < endedHr)) {
             /**
             * IF START AND END IS ON SAME DAY BUT NO IN SAME HOURS
             */
             GAgeHoursEnum startedHourValue = GAgeHoursEnum.values()[startedHr];
-            GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+            GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[prevToEndedHour];
                 workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
                     truncate(cal.getTime()),
                     cal.get(Calendar.DAY_OF_WEEK),
                     businessUnit,
                     EnumSet.range(startedHourValue, endedHourValue).toArray()) * 60);
+                if(startedHourValue.getHourOfTheDayIndicator() == endedHourValue.getHourOfTheDayIndicator()){
+                    workingTimeInMins -= 60;
+                }
         } else if( startDateWithoutTime.compareTo(endDateWithoutTime) < 0 ){
             /**
             * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
             * NEED TO ACCOUNT ONLY FOR THE MINUTES
             */
-           GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+           GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[prevToEndedHour];
            if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
                workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
                        truncate(cal.getTime()),
@@ -198,13 +206,30 @@ public class DateUtils {
          * STEP5 : Account for the minute value in end time. This captures the
          * minutes worked before the next hour
          */
-        workingTimeInMins += endedMin;
+        /** Do  not need to add minutes if the endhour is last working hour and
+         * minutes are falling out of working hour range
+         *
+         * Utilizing getNumberOfWorkHoursInAWorkDay method by provinding endhour as the start of range and endhour + 1 as the
+         * end of range. If End hour is the last hour of current working day then the minutes will be 60 and in that case no need
+         * to add the endMin to workingTimeMins
+         *
+         */
+       // GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[--endedHr];
+        GAgeHoursEnum endHourValuePlus = GAgeHoursEnum.values()[endedHr];
+        int endedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  endHourValuePlus.getHourOfTheDayIndicator());
+        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0 && startDate.getHours() != endDate.getHours()) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
+            workingTimeInMins += endedMin;
+        }
 
         /**
          * IF START AND END DATE IS SAME AS WELL AS HOURS ARE ALSO SAME THAN REMOVE MINUTE ON WHICH NOONE WORKED
          */
-        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours()){
-            workingTimeInMins -= startedMin;
+//        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours() ){
+//            workingTimeInMins -= startedMin;
+//        }else
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours() && endedHourInWorkDay == 1 && statrtedHourInWorkDay == 1){
+           workingTimeInMins = 0;
+            workingTimeInMins = endedMin - startedMin;
         }
         return workingTimeInMins;
     }
@@ -595,7 +620,7 @@ public class DateUtils {
 
     public static int getYearFromDate(Date date) {
         int result = -1;
-        if (!Objects.isNull(date)) {
+        if (!isNull(date)) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.YEAR);
@@ -605,7 +630,7 @@ public class DateUtils {
 
     public static int getMonthFromDate(Date date) {
         int result = -1;
-        if (!Objects.isNull(date)) {
+        if (!isNull(date)) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.MONTH);
@@ -687,7 +712,7 @@ public class DateUtils {
     public Date convertObjectToDate(Object obj, String backUpDateFormat) throws Exception {
         String dateString = obj.toString();
         Date dateObj = getDateFromISOString(dateString);
-        if (Objects.isNull(dateObj)) {
+        if (isNull(dateObj)) {
             SimpleDateFormat format = new SimpleDateFormat(backUpDateFormat);
             dateObj = format.parse(dateString);
         }
@@ -825,6 +850,25 @@ public class DateUtils {
             date = convertToUTCTimezone(date, timeZoneId);
             mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
         }
+    }
+
+    public String getMonthYearFromDate(Date date, String pattern) throws  Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM";
+        }
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
+    }
+
+    public String getDateString(Date date, String pattern) throws Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM-dd";
+        }
+
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
     }
 }
 

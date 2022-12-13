@@ -1,4 +1,4 @@
-// LINT_TAG 67E22C25A4E5EB871045A252D13CAA09B1C05913765D9F2616176D2B2633758E
+// LINT_TAG E41B7339436945DE3E719A4A90C583956174B455778D46710E3CAC92B0B4D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -497,7 +497,7 @@ public class WorkOrderController {
     public @ResponseBody WorkOrderCompleteResponse calculateWorkOrderComplete(@RequestBody WorkOrderCompleteRequest req) {
         WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
         try {
-            resp = workOrderService.calculateWorkOrderComplete(req, false);
+            resp = workOrderService.calculateWorkOrderComplete(req, false, null);
         } catch (Exception e) {
             logger.error("Exception occurred during WO Complete verification", e);
             
