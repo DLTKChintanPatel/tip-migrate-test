@@ -355,2112 +355,2112 @@
         <!-- New Class/Service/DAO files that used loggers need to be listed under here referencing to the appropriate rolling file -->
 
         <!-- Master Data loggers-->
-        <Logger name="com.tiptech.api.md.OperationcodeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.md.OperationcodeController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.receivinginspection.CommoncodeMaintController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.receivinginspection.CommoncodeMaintController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.BinLocationDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.BinLocationDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.CustomerDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.CustomerDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GCommCodeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GCommCodeDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GPartGroupDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GPartGroupDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GProjectTaskDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GProjectTaskDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ItemDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ItemDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.UtilDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.UtilDAO" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.FileUtils" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.FileUtils" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.ProgramAccess" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.ProgramAccess" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.ProjectAccess" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.ProjectAccess" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.PropertyUtil" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.PropertyUtil" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CommonCodeMaintService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CommonCodeMaintService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CSVFileGenerateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CSVFileGenerateService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CustomDataCaptureService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CustomDataCaptureService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CustomerService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CustomerService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.FactoryService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.FactoryService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.FracasIdentifierService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.FracasIdentifierService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ItemMasterHoldService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ItemMasterHoldService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ItemMasterService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ItemMasterService" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.util.ConversionUtility" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.util.ConversionUtility" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.util.HtmlToRtfConverter" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.util.HtmlToRtfConverter" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.ConversionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.ConversionController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.ItemMasterCodeMaintController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.ItemMasterCodeMaintController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CustomDataCaptureController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CustomDataCaptureController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CustomerController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CustomerController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.FracasIdentifierController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.FracasIdentifierController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ItemMasterController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ItemMasterController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ItemMasterHoldController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ItemMasterHoldController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.OperationCodeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.OperationCodeController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.StandardDispController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.StandardDispController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.StandardRemarkController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.StandardRemarkController" level="TRACE">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
         <!-- AC module loggers-->
-        <Logger name="com.tiptech.tipqaservices.service.AccessControl" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AccessControl" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.common.LookUpController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.common.LookUpController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.info.ApplicationHealthController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.info.ApplicationHealthController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.info.VersionInfoController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.info.VersionInfoController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.security.LoginController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.security.LoginController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsBumDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsBumDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AcIdsDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AgentLogDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AgentLogDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AgentStatusDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AgentStatusDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AgingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AgingDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AttachmentsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AttachmentsDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.BaseDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.BaseDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.CountryCodeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.CountryCodeDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GDashboardChartDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GDashboardChartDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GDashboardDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GDashboardDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GUserSettingsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GUserSettingsDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GWorkDaysDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GWorkDaysDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceCronsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceCronsDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.LicenseDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.LicenseDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.MemosDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.MemosDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.MessageJobDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.MessageJobDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.PopupMigrationDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.PopupMigrationDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.QueryDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.QueryDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RecordLockingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RecordLockingDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SecurityDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SecurityDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TablesNameDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TablesNameDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.UserDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.UserDAO" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SqlQuery" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SqlQuery" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.TipQALicenseInfo" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.TipQALicenseInfo" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.AgentLog" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.AgentLog" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.DbVersionInfo" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.DbVersionInfo" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.HostConnectionUtils" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.HostConnectionUtils" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.StartupExecutionUtils" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.StartupExecutionUtils" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.TipUtils" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.TipUtils" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.util.UTCDateSerializer" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.util.UTCDateSerializer" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.dto.migration.MigrationLoggerService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.dto.migration.MigrationLoggerService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AccessControlService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AccessControlService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AccessService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AccessService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AgentETLScheduler" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AgentETLScheduler" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AgentLogPurgeExecutor" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AgentLogPurgeExecutor" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AgentScheduleExecutor" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AgentScheduleExecutor" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ApprovalGroupService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ApprovalGroupService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AttachmentsService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AttachmentsService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.BaseBackgroundService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.BaseBackgroundService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ConditionalFormatNotificationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ConditionalFormatNotificationService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ConditionalFormatService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ConditionalFormatService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.DashboardService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.DashboardService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.EmailReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.EmailReportService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GDepartmentsService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GDepartmentsService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GlobalProductSetupService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GlobalProductSetupService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InfoDrilldownService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InfoDrilldownService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceAgentNotificationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceAgentNotificationService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceCronsService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceCronsService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceERPService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceERPService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfacePurgeRecordService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfacePurgeRecordService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceReportsService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceReportsService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.LanguageService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.LanguageService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.LicenseService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.LicenseService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.LookupService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.LookupService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.MemoService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.MemoService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NotificationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NotificationService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NotificationTemplateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NotificationTemplateService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.PopupMigrationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.PopupMigrationService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ProcessAgentThreadRunOnce" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ProcessAgentThreadRunOnce" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ProcessTipQaAgentThreadSchedule" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ProcessTipQaAgentThreadSchedule" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.QueryService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.QueryService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ReportService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SchedulerService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SchedulerService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SecurityGroupService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SecurityGroupService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ServerLogService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ServerLogService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SubscriptionService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SubscriptionService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TipQaAgentScheduleExecutor" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TipQaAgentScheduleExecutor" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TipQaCommodityAgent" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TipQaCommodityAgent" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.UserInfo" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.UserInfo" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.UserService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.UserService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.UtilService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.UtilService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ValidationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ValidationService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.WorkDaysService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.WorkDaysService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.util.JwtTokenGenerator" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.util.JwtTokenGenerator" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.util.SchedulerConfiguration" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.util.SchedulerConfiguration" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.util.StaleAuditRecordsCleanUpUtility" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.util.StaleAuditRecordsCleanUpUtility" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.aspect.ControllerAspect" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.aspect.ControllerAspect" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.config.CustomSamlEntryPoint" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.config.CustomSamlEntryPoint" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.config.EncryptedPasswordsKeyManager" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.config.EncryptedPasswordsKeyManager" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AccessController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AccessController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AccountController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AccountController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ApprovalGroupController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ApprovalGroupController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AttachmentController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AttachmentController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.BusinessUnitController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.BusinessUnitController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.CommonCodeMaintController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.CommonCodeMaintController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ConditionalFormatController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ConditionalFormatController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.DashboardController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.DashboardController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.DbUtilitiesController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.DbUtilitiesController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.EmailReportController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.EmailReportController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ExportLicenseController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ExportLicenseController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.FindPersonOrApprGrpController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.FindPersonOrApprGrpController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GDepartmentsController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GDepartmentsController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GlobalProductSetupController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GlobalProductSetupController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GridLayoutController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GridLayoutController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ImportExportBuSettingsController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ImportExportBuSettingsController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.InfoDrilldownController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.InfoDrilldownController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.InterfaceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.InterfaceController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.LanguageController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.LanguageController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.LicenseController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.LicenseController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.LoggedInUsersController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.LoggedInUsersController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.LoginController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.LoginController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.LookupController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.LookupController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.MemoController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.MemoController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.MRUController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.MRUController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NotificationTemplateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NotificationTemplateController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.PopupMigrationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.PopupMigrationController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.QueryController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.QueryController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.RecordLockingController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.RecordLockingController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SecurityGroupController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SecurityGroupController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ServerLogMaintenanceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ServerLogMaintenanceController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SubscriptionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SubscriptionController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.UidLabelController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.UidLabelController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.UiLayoutController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.UiLayoutController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.UserLayoutCongurationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.UserLayoutCongurationController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.UserSettingsController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.UserSettingsController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.UtilController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.UtilController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.WorkDayController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.WorkDayController" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.listener.TipServletContextListener" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.listener.TipServletContextListener" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.security.JwtUtil" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.security.JwtUtil" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.security.SessionEndedListener" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.security.SessionEndedListener" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.service.HeartbeatService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.service.HeartbeatService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.service.MessageJobLookupService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.service.MessageJobLookupService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.service.SweepService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.service.SweepService" level="TRACE">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
         <!-- Am module loggers-->
-        <Logger name="com.tiptech.api.am.AuditController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.am.AuditController" level="TRACE">
             <AppenderRef ref="AmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AuditDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AuditDAO" level="TRACE">
             <AppenderRef ref="AmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AuditProcessReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AuditProcessReportService" level="TRACE">
             <AppenderRef ref="AmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AuditService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AuditService" level="TRACE">
             <AppenderRef ref="AmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AuditController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AuditController" level="TRACE">
             <AppenderRef ref="AmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AuditTrailController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AuditTrailController" level="TRACE">
             <AppenderRef ref="AmRollingFile"/>
         </Logger>
 
         <!-- APQ module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ApqVoidDAO" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ApqVoidDAO" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AdvProductQualityService" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AdvProductQualityService" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ApqBackgroundTaskExecutor" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ApqBackgroundTaskExecutor" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ApqTypeService" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ApqTypeService" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AdvProductQualityController" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AdvProductQualityController" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ApqTypeController" level="INFO" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ApqTypeController" level="TRACE">
             <AppenderRef ref="ApqRollingFile"/>
         </Logger>
 
         <!-- CA module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO" level="TRACE">
             <AppenderRef ref="CaRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO" level="TRACE">
             <AppenderRef ref="CaRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CaTypeService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CaTypeService" level="TRACE">
             <AppenderRef ref="CaRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CorrectiveActionService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CorrectiveActionService" level="TRACE">
             <AppenderRef ref="CaRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CaTypeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CaTypeController" level="TRACE">
             <AppenderRef ref="CaRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CorrectiveActionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CorrectiveActionController" level="TRACE">
             <AppenderRef ref="CaRollingFile"/>
         </Logger>
 
         <!-- CH module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ChangeManagementService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ChangeManagementService" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ComplaintHandlingReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ComplaintHandlingReportService" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ComplaintHandlingService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ComplaintHandlingService" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ChangeManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ChangeManagementController" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CharManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CharManagementController" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ComplaintHandlingController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ComplaintHandlingController" level="TRACE">
             <AppenderRef ref="ChRollingFile"/>
         </Logger>
 
         <!-- CM module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.ChangeManagementDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ChangeManagementDAO" level="TRACE">
             <AppenderRef ref="CmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO" level="TRACE">
             <AppenderRef ref="CmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.CmTypeService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.CmTypeService" level="TRACE">
             <AppenderRef ref="CmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CmTypeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CmTypeController" level="TRACE">
             <AppenderRef ref="CmRollingFile"/>
         </Logger>
 
         <!-- DM module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.DMTypeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.DMTypeDAO" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.DMDocumentService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.DMDocumentService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.DmProcessReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.DmProcessReportService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.DmSubscriptionRelationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.DmSubscriptionRelationService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.DmTaskCodeService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.DmTaskCodeService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GDmCustomerRelService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GDmCustomerRelService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GDmItemMasterService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GDmItemMasterService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GDmVendorRelService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GDmVendorRelService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GEscalationDocumentService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GEscalationDocumentService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.KeywordService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.KeywordService" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.DMCategoryController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.DMCategoryController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.DMDocumentController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.DMDocumentController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.DmProcessReportController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.DmProcessReportController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.DmSubscriptionRelationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.DmSubscriptionRelationController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GDmCustomerRelController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GDmCustomerRelController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GDmItemMasterController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GDmItemMasterController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GDmVendorRelController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GDmVendorRelController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GEscalationDocumentController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GEscalationDocumentController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.KeywordController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.KeywordController" level="TRACE">
             <AppenderRef ref="DmRollingFile"/>
         </Logger>
 
         <!-- FME module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO" level="TRACE">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.FmeVoidDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.FmeVoidDAO" level="TRACE">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.FailureModeEffectsService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.FailureModeEffectsService" level="TRACE">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.FmeTypeService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.FmeTypeService" level="TRACE">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.FailureModeEffectsController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.FailureModeEffectsController" level="TRACE">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.FmeTypeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.FmeTypeController" level="TRACE">
             <AppenderRef ref="FmeRollingFile"/>
         </Logger>
 
         <!-- GT module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtCalRecordDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtCalRecordDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtCommCodeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtCommCodeDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtCommCritDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtCommCritDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtCriteriaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtCriteriaDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtMasterDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtMasterDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtProcessDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtProcessDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GtTransactionsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GtTransactionsDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ToolDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ToolDAO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.dto.GTransactLogResponseDTO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.dto.GTransactLogResponseDTO" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.AssetManagementService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.AssetManagementService" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GageAndToolService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GageAndToolService" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.GTaskPlanTemplateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.GTaskPlanTemplateService" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.HandHeldAssetManagementService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.HandHeldAssetManagementService" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ToolUsageService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ToolUsageService" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.AssetManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.AssetManagementController" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GageAndToolController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GageAndToolController" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GTaskController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GTaskController" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.GTaskPlanTemplateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.GTaskPlanTemplateController" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ToolController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ToolController" level="TRACE">
             <AppenderRef ref="GtRollingFile"/>
         </Logger>
 
         <!-- InboundInterface module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceERPToTipQaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceERPToTipQaDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgAltItemDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgAltItemDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgBomDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgBomDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgCommCodeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgCommCodeDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgCustomerDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgCustomerDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgDepartmentDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgDepartmentDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgItemMasterDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgItemMasterDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgNonconformDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgNonconformDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgOperationDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgOperationDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgPersonnelDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgPersonnelDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgPoLineDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgPoLineDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgProjectDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgProjectDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgReceiverDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgReceiverDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgRoutingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgRoutingDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgSerialNumDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgSerialNumDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgSnConfigDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgSnConfigDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgSnTransactionsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgSnTransactionsDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgVendorDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgVendorDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgWoPickListDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgWoPickListDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.StgBase" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.StgBase" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceDeltekService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceDeltekService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceDeltekWebToTipQaService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceDeltekWebToTipQaService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceOracleService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceOracleService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceSAPService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceSAPService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceToTipQaDataService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceToTipQaDataService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceToTipQaService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceToTipQaService" level="TRACE">
             <AppenderRef ref="InboundInterfaceRollingFile"/>
         </Logger>
 
         <!-- IP module loggers-->
-        <Logger name="com.tiptech.api.inprocessinspection.IPInspectionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.inprocessinspection.IPInspectionController" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.AutoSamplingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.AutoSamplingDAO" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.InspectionDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InspectionDAO" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.IpSetupDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.IpSetupDAO" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.IpTypeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.IpTypeDAO" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InspectionService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InspectionService" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.IpGlobalParamsSetupService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.IpGlobalParamsSetupService" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.IPInspectionListingService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.IPInspectionListingService" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.IpInspectionReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.IpInspectionReportService" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.IPInspectResultCSVFileGenerateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.IPInspectResultCSVFileGenerateService" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.IPInspectionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.IPInspectionController" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.IPInspectionListingController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.IPInspectionListingController" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.IPInspectResultCSVFileGenerateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.IPInspectResultCSVFileGenerateController" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.IpProductSetupController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.IpProductSetupController" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.IpTypeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.IpTypeController" level="TRACE">
             <AppenderRef ref="IpRollingFile"/>
         </Logger>
 
         <!-- NC module loggers-->
-        <Logger name="com.tiptech.api.nonconformance.NonconformanceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.nonconformance.NonconformanceController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GDllFormsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GDllFormsDAO" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.NcTracePopupDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.NcTracePopupDAO" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.NcTypeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.NcTypeDAO" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceDAO" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceLineDao" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceLineDao" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceListDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceListDAO" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.iFrame.NonconformanceService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.iFrame.NonconformanceService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NcTypeService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NcTypeService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NonconformanceClosureService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NonconformanceClosureService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NonconformanceGeneralService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NonconformanceGeneralService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NonconformanceListService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NonconformanceListService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NonconformanceReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NonconformanceReportService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NonconformanceService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NonconformanceService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.NonconformSplitService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.NonconformSplitService" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NcTypeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NcTypeController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceClosureController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceClosureController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceGeneralController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceGeneralController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceListController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceListController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceTaskController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceTaskController" level="TRACE">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
         <!-- OutboundInterface module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.GHostTransDeliverDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GHostTransDeliverDAO" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GHostVendorCommodityStatusDao" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GHostVendorCommodityStatusDao" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GHostVendorPartStatusDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GHostVendorPartStatusDAO" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceTipQaToOracleDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.InterfaceTipQaToOracleDAO" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceQaToOracleService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceQaToOracleService" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceTipQaToDeltekService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceTipQaToDeltekService" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.InterfaceTipQaToSAPService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.InterfaceTipQaToSAPService" level="TRACE">
             <AppenderRef ref="OutboundInterfaceRollingFile"/>
         </Logger>
 
         <!-- RI module loggers-->
-        <Logger name="com.tiptech.api.common.CriteriaController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.common.CriteriaController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.receivinginspection.ReceivingInspectionCodeMaintenanceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.receivinginspection.ReceivingInspectionCodeMaintenanceController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GOperationStatusDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GOperationStatusDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.PoDeliveryDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.PoDeliveryDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.PoLineItemDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.PoLineItemDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ReceivingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ReceivingDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiCommCritDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiCommCritDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiCriteriaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiCriteriaDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiRecordDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiRecordDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiskManagementDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiskManagementDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RiTransactDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RiTransactDAO" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.PurchasingDetailService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.PurchasingDetailService" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ReceivingInspectionService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ReceivingInspectionService" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.RiResultCSVFileGenerateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.RiResultCSVFileGenerateService" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.RiskManagementService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.RiskManagementService" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SourceInspectionReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SourceInspectionReportService" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SourceInspectionService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SourceInspectionService" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.CriteriaController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.CriteriaController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ReceivingInspectionCodeMaintenanceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ReceivingInspectionCodeMaintenanceController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ReceivingInspectionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ReceivingInspectionController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.RiResultCSVFileGenerateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.RiResultCSVFileGenerateController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.RiResultLabelGenerateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.RiResultLabelGenerateController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SourceInspectionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SourceInspectionController" level="TRACE">
             <AppenderRef ref="RiRollingFile"/>
         </Logger>
 
         <!-- RSK module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO" level="TRACE">
             <AppenderRef ref="RskRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.RskVoidDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.RskVoidDAO" level="TRACE">
             <AppenderRef ref="RskRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.RskTypeService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.RskTypeService" level="TRACE">
             <AppenderRef ref="RskRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.RiskManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.RiskManagementController" level="TRACE">
             <AppenderRef ref="RskRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.RskTypeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.RskTypeController" level="TRACE">
             <AppenderRef ref="RskRollingFile"/>
         </Logger>
 
         <!-- SFE module loggers-->
-        <Logger name="com.tiptech.api.sfe.ShopFloorController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.sfe.ShopFloorController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.sfe.SpecificInstructionApiController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.sfe.SpecificInstructionApiController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.api.sfe.WorkOrderController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.sfe.WorkOrderController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SfeClockDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SfeClockDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SFEDashboardDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SFEDashboardDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SFEQueryDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SFEQueryDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.WorkOrderDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.WorkOrderDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.WOStatusDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.WOStatusDAO" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ManufacturingPlanService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ManufacturingPlanService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SFEDashboardService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SFEDashboardService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SFEQueryService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SFEQueryService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.ShopFloorService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.ShopFloorService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SpecInstructionService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SpecInstructionService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.utils.InspectionUtilService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.utils.InspectionUtilService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.WoCloseUtilService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.WoCloseUtilService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.WorkOrderCompleteService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.WorkOrderCompleteService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.WorkOrderService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.WorkOrderService" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ManufacturingPlanController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ManufacturingPlanController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.RoutingCodeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.RoutingCodeController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SFEDashboardController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SFEDashboardController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SFEQueryController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SFEQueryController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ShopFloorController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ShopFloorController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SpecificInstructionController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SpecificInstructionController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.WOListController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.WOListController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.WorkOrderController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.WorkOrderController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.WOStatusController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.WOStatusController" level="TRACE">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
         <!-- SM module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GVendorSitesDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GVendorSitesDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.QicRanksDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.QicRanksDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SrDeliveryDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SrDeliveryDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SrReceiverDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SrReceiverDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierMasterDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierMasterDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierMasterHistDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierMasterHistDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceCronDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceCronDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceQualitativeDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceQualitativeDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceRIQualityDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierPerformanceRIQualityDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierRatingDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierRatingDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpBlendRate" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpBlendRate" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpDelivery" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpDelivery" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpNcRate" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpNcRate" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpPoDelivery" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpPoDelivery" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpPoRate" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpPoRate" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpQualitative" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpQualitative" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpQuality" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpQuality" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpRatingResult" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpRatingResult" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpRIDelivery" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpRIDelivery" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpRIQuality" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpRIQuality" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpRIRate" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpRIRate" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpxDelivery" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpxDelivery" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SupplierPODelivery" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SupplierPODelivery" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SupplierPORecord" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SupplierPORecord" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SupplierRIQuality" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SupplierRIQuality" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.BidCalculatorService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.BidCalculatorService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierMasterService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierMasterService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierMonthlyResultService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierMonthlyResultService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceBlendService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceBlendService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceCaService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceCaService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceCronService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceCronService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceNonconformanceService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceNonconformanceService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformancePoService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformancePoService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceQicService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceQicService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceReceivingService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceReceivingService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceReportService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceRIQualityService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceRIQualityService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierPerformanceService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SupplierSiteMigrationService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SupplierSiteMigrationService" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SupplierCategoryController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SupplierCategoryController" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SupplierCommunicationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SupplierCommunicationController" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SupplierManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SupplierManagementController" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SupplierMasterController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SupplierMasterController" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SupplierPerformanceController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SupplierPerformanceController" level="TRACE">
             <AppenderRef ref="SmRollingFile"/>
         </Logger>
 
         <!-- SN module loggers-->
-        <Logger name="com.tiptech.api.traceableconfiguration.DeviceApprovalController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.traceableconfiguration.DeviceApprovalController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GSerialAssignDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GSerialAssignDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SerialDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SerialDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SnDevHistRptDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SnDevHistRptDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SnProcDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SnProcDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TestInspectListDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TestInspectListDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TestInspectValidationDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TestInspectValidationDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO.orig" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO.orig" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.DeviceApprovalService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.DeviceApprovalService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SerialService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SerialService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.SnProcService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.SnProcService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TestInspectionCSVFileGenerateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TestInspectionCSVFileGenerateService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TestInspectListService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TestInspectListService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TestInspectService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TestInspectService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TestInspectValidateService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TestInspectValidateService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TraceableConfigurationListService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TraceableConfigurationListService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TraceableConfigurationReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TraceableConfigurationReportService" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ConfigurationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ConfigurationController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.FleetManagementReportController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.FleetManagementReportController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.PartReplacementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.PartReplacementController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SerialController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SerialController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SerialNumberRangeController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SerialNumberRangeController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TestInspectController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TestInspectController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TestInspectionValidateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TestInspectionValidateController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TestInspectListController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TestInspectListController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TestInspectorCSVFileGenerateController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TestInspectorCSVFileGenerateController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TraceableConfigurationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TraceableConfigurationController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.ViewConfigurationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.ViewConfigurationController" level="TRACE">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
         <!-- SPC module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpCaDemerit" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpCaDemerit" level="TRACE">
             <AppenderRef ref="SpcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.domain.SpCaRate" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.domain.SpCaRate" level="TRACE">
             <AppenderRef ref="SpcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.SpcController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.SpcController" level="TRACE">
             <AppenderRef ref="SpcRollingFile"/>
         </Logger>
 
         <!-- TCM module loggers-->
-        <Logger name="com.tiptech.api.tcminventory.TcmInventoryController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.api.tcminventory.TcmInventoryController" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.GHostTransDispDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GHostTransDispDAO" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TCMInventoryMasterService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TCMInventoryMasterService" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TemperatureControlledMaterialService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TemperatureControlledMaterialService" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.TCMAllocationStatusController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.TCMAllocationStatusController" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.TCMInventoryStatusController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.TCMInventoryStatusController" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TCMInventoryMasterController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TCMInventoryMasterController" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TCMWORelationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TCMWORelationController" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TemperatureControlledMaterialController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TemperatureControlledMaterialController" level="TRACE">
             <AppenderRef ref="TcmRollingFile"/>
         </Logger>
 
         <!-- TM module loggers-->
-        <Logger name="com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TmPersonnelDAO" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.TrainingManagementDAO" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqadatamodel.dao.TrainingManagementDAO" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TrainingManagementReportService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TrainingManagementReportService" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.TrainingManagementService" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaservices.service.TrainingManagementService" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.TmCodeMaintController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.codemaintenance.TmCodeMaintController" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.SkillValidationController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.SkillValidationController" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.TrainingManagementController" level="TRACE" additivity="false">
+        <Logger name="com.tiptech.tipqaweb.controller.TrainingManagementController" level="TRACE">
             <AppenderRef ref="TmRollingFile"/>
         </Logger>
 
