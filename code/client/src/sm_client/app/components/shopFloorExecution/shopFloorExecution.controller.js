@@ -1,4 +1,4 @@
-// LINT_TAG CC7DDD74E85C7DC565CF9C632C3E76805754B7887EF15EFDE63C6236A4136F74
+// LINT_TAG 8B9381417D652E2FCEEA17269A90A95ABBA27851BE0A5371229A417E87494AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5816,7 +5816,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     if (!this.domain.completingMultipleSteps) {
                                         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo));
                                     } else {
-                                        this.resolveSingleStepCompletionPromise(true);
+                                        this.resolveSingleStepCompletionPromise(data.data.isStepComplete);
                                     }
                                 }
                             });
@@ -5824,7 +5824,7 @@ class ShopFloorExecutionController extends ComponentController {
                             if (!this.domain.completingMultipleSteps) {
                                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() =>  this.advanceOperation(groupManagementInfo))  ;
                             } else {
-                                this.resolveSingleStepCompletionPromise(true);
+                                this.resolveSingleStepCompletionPromise(data.data.isStepComplete);
                             }
                         }
                     });
@@ -22115,7 +22115,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.completingMultipleSteps = false;
         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() => {
-            if(completedSteps == this.multiSelectedStepsForOperations.length) {
+            if (completedSteps == this.multiSelectedStepsForOperations.length) {
                 this.advanceOperation();
             }
         });
