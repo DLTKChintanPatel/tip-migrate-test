@@ -201,6 +201,12 @@
       </column>
     </property>
 
+    <property name="mfgPercentageCmplt" type="java.lang.Long">
+      <column name="MFG_PCT_COMPLETE" precision="3" scale="0"  default="0">
+        <comment> </comment>
+      </column>
+    </property>
+
   </class>
 
   <database-object>

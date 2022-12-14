@@ -1,4 +1,4 @@
-// LINT_TAG FC097EEC2191ACA662104ADFDA644FBFEBF3419376604B95361AC8171E9EB6F3
+// LINT_TAG D95B122D472BDB7AFB8C6D59584C99F4085C78886ADBF22998FEF5EDE361C8BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5157,6 +5157,7 @@ public class ShopFloorService {
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
             gWorkOrderOperationStepsNew.setWhoModifiedStep(userInfo.getLoginId());
             gWorkOrderOperationStepsNew.setDateModifiedStep(dateUtils.getCurrentUTCDate());
+            gWorkOrderOperationStepsNew.setMfgPercentageCmplt(0L);
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
         }
         List<String> businessUnits = new ArrayList<>();

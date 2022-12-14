@@ -1,4 +1,4 @@
-// LINT_TAG 5AF797253B621CC95E55934E89D310D9CC523D5DEC4849CF5CBB1DDA37BC0696
+// LINT_TAG CAA3B4F1CF927003D7C166D1CDF04B20AB93523515BC6C0A6A3B125B7BC97D50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3317,6 +3317,7 @@ public class InterfaceToTipQaDataService {
         gWoOpSteps.setQtyNcr(BigDecimal.ZERO);
         gWoOpSteps.setQtyScrap(BigDecimal.ZERO);
         gWoOpSteps.setIsStepReversedFromComplete("F");
+        gWoOpSteps.setMfgPercentageCmplt(0L);
     }
 
     private void populateOperationStepsFromOperation(GWorkOrderOperationSteps gWoOpSteps, GOperation gOperation) {
@@ -3419,6 +3420,10 @@ public class InterfaceToTipQaDataService {
             }
             if (null != gWoOpSteps.getAltOperation()) {
                 gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
+            }
+
+            if(null == gWoOpSteps.getMfgPercentageCmplt() && newOpStepsRecord) {
+                gWoOpSteps.setMfgPercentageCmplt(0L);
             }
 
             GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnits, businessUnit, false);
