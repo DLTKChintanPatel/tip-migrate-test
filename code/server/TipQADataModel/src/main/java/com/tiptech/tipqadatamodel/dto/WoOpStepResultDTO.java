@@ -1,4 +1,4 @@
-// LINT_TAG 279A38F4A83C5597A83C9467EF1CCA52CFD5929F8471338F64DE05F0DC715331
+// LINT_TAG 8993219CD04D5EE9F2E428F91D40E9E00FD9E46A6221779AD3047DF3325AEDAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,7 +81,6 @@ public class WoOpStepResultDTO {
     private Long GOperationHistPk;
 
     private BigDecimal totalRunHours;
-    private Long mfgPercentageCmplt;
 
     public WoOpStepResultDTO () {
         super();
@@ -140,7 +139,6 @@ public class WoOpStepResultDTO {
         //not seeing this set anywhere
         this.operator = (String) element[48];
         this.totalRunHours = (BigDecimal) element[49];
-        this.mfgPercentageCmplt = element[51] == null ? 0 : ((BigDecimal) element[51]).longValue();
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -557,14 +555,6 @@ public class WoOpStepResultDTO {
 
     public void setTotalRunHours(BigDecimal totalRunHours) {
         this.totalRunHours = totalRunHours;
-    }
-
-    public Long getMfgPercentageCmplt() {
-        return mfgPercentageCmplt;
-    }
-
-    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
-        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 
     @Override

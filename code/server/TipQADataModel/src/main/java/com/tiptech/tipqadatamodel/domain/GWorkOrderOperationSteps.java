@@ -1,4 +1,4 @@
-// LINT_TAG B27A1D8C694D48FD8FCE4913A11EC4872772C9009E5D7547B464ABCFF2DEE404
+// LINT_TAG 93610623599CC75C0F7881FAB804C7745A877367F4459DC3F2C89CA394890039
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -60,8 +60,6 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private String operator;
     private Long GOperationHistPk;
     private String isStepReversedFromComplete;
-
-    private Long mfgPercentageCmplt;
 
     private BigDecimal totalRunHours;
 
@@ -622,14 +620,6 @@ public class GWorkOrderOperationSteps extends DomainBase {
 
     public void setTotalRunHours(BigDecimal totalRunHours) {
         this.totalRunHours = totalRunHours;
-    }
-
-    public Long getMfgPercentageCmplt() {
-        return mfgPercentageCmplt;
-    }
-
-    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
-        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 
     @Override
