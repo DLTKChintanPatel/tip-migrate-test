@@ -1199,8 +1199,7 @@ class NonconformanceController extends ComponentController {
             row.ncPartNumber = ncRecord.ncPn;
             row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
-
-            let selectedListRowItem = ncList.find(item => item.ncsn == ncRecord.ncsn
+            let selectedListRowItem = Array.from(ncList).find(item => item.ncsn == ncRecord.ncsn
                 && item.businessUnit == ncRecord.businessUnit);
             if (selectedListRowItem) {
                 lodash.merge(selectedListRowItem, ncRecord);
@@ -1220,7 +1219,7 @@ class NonconformanceController extends ComponentController {
             row.ncPartNumber = ncRecord.ncPn;
             row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
-            ncList.push(row);
+            Array.from(ncList).push(row);
             this.domain.setNcList(ncList);
             if (this.domain.currentGridResults !== this.domain.ncResults) {
                 this.domain.currentGridResults.push(row);
