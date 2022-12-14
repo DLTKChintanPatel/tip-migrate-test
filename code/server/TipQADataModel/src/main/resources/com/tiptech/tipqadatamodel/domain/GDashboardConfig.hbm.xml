@@ -91,12 +91,12 @@
             </column>
         </property>
         <property name="pointsToPlot" type="long">
-            <column name="POINTS_TO_PLOT" precision="10" scale="0" default="'100'" not-null="true">
+            <column name="POINTS_TO_PLOT" precision="10" scale="0" default="100" not-null="true">
                 <comment>Maximum number of points that will be displayed on chart</comment>
             </column>
         </property>
         <property name="pointsToSave" type="long">
-            <column name="POINTS_TO_SAVE" precision="10" scale="0" default="'9999'" not-null="true">
+            <column name="POINTS_TO_SAVE" precision="10" scale="0" default="9999" not-null="true">
                 <comment>Maximum number of points that can stored in the database at any particular time</comment>
             </column>
         </property>

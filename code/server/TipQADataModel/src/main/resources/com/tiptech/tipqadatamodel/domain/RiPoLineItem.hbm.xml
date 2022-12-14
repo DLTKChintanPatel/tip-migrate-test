@@ -159,13 +159,13 @@
       <column length="50" name="SUPPLIER_PART_NUMBER"/>
     </property>
     <property name="releaseNum" type="long">
-      <column name="RELEASE_NUM" not-null="true" precision="10" scale="0"/>
+      <column name="RELEASE_NUM" not-null="true" precision="10" scale="0" default="0"/>
     </property>
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM_PK" ON "RI_PO_LINE_ITEM" ("RI_PO_LINE_ITEM_PK") 
+      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM_PK" ON "RI_PO_LINE_ITEM" ("RI_PO_LINE_ITEM_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -173,7 +173,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM001" ON "RI_PO_LINE_ITEM" ("BUSINESS_UNIT", "PO_NUMBER", "RELEASE_NUM", "PO_LINE") 
+      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM001" ON "RI_PO_LINE_ITEM" ("BUSINESS_UNIT", "PO_NUMBER", "RELEASE_NUM", "PO_LINE")
     </create>
     <drop></drop>
   </database-object>
@@ -181,7 +181,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "RI_PO_LINE_ITEM002" ON "RI_PO_LINE_ITEM" ("PO_LINE_STATUS", "INSP_REQUIRED", "BUSINESS_UNIT") 
+      CREATE INDEX "RI_PO_LINE_ITEM002" ON "RI_PO_LINE_ITEM" ("PO_LINE_STATUS", "INSP_REQUIRED", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -189,7 +189,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "RI_PO_LINE_ITEM003" ON "RI_PO_LINE_ITEM" ("PART_NUMBER", "RIROUTING_LAST_RUN_DATE", "BUSINESS_UNIT") 
+      CREATE INDEX "RI_PO_LINE_ITEM003" ON "RI_PO_LINE_ITEM" ("PART_NUMBER", "RIROUTING_LAST_RUN_DATE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -197,7 +197,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "RI_PO_LINE_ITEM004" ON "RI_PO_LINE_ITEM" ("PART_NUMBER", "PO_LINE_STATUS", "BUSINESS_UNIT") 
+      CREATE INDEX "RI_PO_LINE_ITEM004" ON "RI_PO_LINE_ITEM" ("PART_NUMBER", "PO_LINE_STATUS", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -205,7 +205,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "RI_PO_LINE_ITEM005" ON "RI_PO_LINE_ITEM" ("ALT_MAT_NUM", "RIROUTING_LAST_RUN_DATE", "BUSINESS_UNIT") 
+      CREATE INDEX "RI_PO_LINE_ITEM005" ON "RI_PO_LINE_ITEM" ("ALT_MAT_NUM", "RIROUTING_LAST_RUN_DATE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -213,14 +213,14 @@
 
   <database-object>
     <create>
-      CREATE INDEX "RI_PO_LINE_ITEM006" ON "RI_PO_LINE_ITEM" ("BUSINESS_UNIT", "TRANSTAT") 
+      CREATE INDEX "RI_PO_LINE_ITEM006" ON "RI_PO_LINE_ITEM" ("BUSINESS_UNIT", "TRANSTAT")
     </create>
     <drop></drop>
   </database-object>
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "RI_PO_LINE_ITEM_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "RI_PO_LINE_ITEM_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -229,12 +229,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "RI_PO_LINE_ITEM_TRG" 
+
+        CREATE OR REPLACE TRIGGER "RI_PO_LINE_ITEM_TRG"
       BEFORE INSERT ON RI_PO_LINE_ITEM
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.RI_PO_LINE_ITEM_PK IS NULL) OR (NEW.RI_PO_LINE_ITEM_PK &lt; 1)) BEGIN
-        :NEW.RI_PO_LINE_ITEM_PK := RI_PO_LINE_ITEM_SEQ.NEXTVAL; 
+        :NEW.RI_PO_LINE_ITEM_PK := RI_PO_LINE_ITEM_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>
