@@ -40,7 +40,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="70" splitType="Prevent">
+		<band height="71" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{dataSegmentTypesDTO} != null && $F{dataSegmentTypesDTO}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -78,7 +78,7 @@
 				<textFieldExpression><![CDATA["Serial Numbers: " + $F{batchSerials}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="71">
+		<band height="71" splitType="Immediate">
 			<printWhenExpression><![CDATA[$F{pieceLevelSerialDTOList} != null && $F{pieceLevelSerialDTOList}.size() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="40" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0799ed25-6d45-459f-b192-daaf0ea0125e"/>

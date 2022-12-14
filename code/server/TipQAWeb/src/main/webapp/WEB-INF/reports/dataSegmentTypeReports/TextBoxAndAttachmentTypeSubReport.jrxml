@@ -67,7 +67,7 @@
 				<textFieldExpression><![CDATA[$F{textBoxLabel}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="40">
+		<band height="40" splitType="Immediate">
 			<printWhenExpression><![CDATA[$F{showAttachmentsBool} == true]]></printWhenExpression>
 			<staticText>
 				<reportElement mode="Opaque" x="200" y="0" width="530" height="16" backcolor="#EBEBEB" uuid="60086c5d-a81b-459d-9382-e9ef07b084e0"/>

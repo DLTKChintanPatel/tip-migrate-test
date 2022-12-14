@@ -26,7 +26,7 @@
 				<textFieldExpression><![CDATA["Shop Data"]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="22">
+		<band height="22" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$P{shopDataBatchList} != null && $P{shopDataBatchList}.size() > 0]]></printWhenExpression>
 			<subreport>
