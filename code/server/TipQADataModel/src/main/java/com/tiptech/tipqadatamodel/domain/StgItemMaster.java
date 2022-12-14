@@ -69,6 +69,7 @@ public class StgItemMaster extends StgMasterBase {
     private String productSubgroup;
     private String cotsItem;
     private String externallyManaged;
+    private String dfltLocationAccept;
 
     public long getItemMasterId() {
         return itemMasterId;
@@ -574,4 +575,11 @@ public class StgItemMaster extends StgMasterBase {
         this.externallyManaged = externallyManaged;
     }
 
+    public String getDfltLocationAccept() {
+        return dfltLocationAccept;
+    }
+
+    public void setDfltLocationAccept(String dfltLocationAccept) {
+        this.dfltLocationAccept = dfltLocationAccept;
+    }
 }
