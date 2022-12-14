@@ -223,9 +223,6 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-    <property name="dfltLocationAccept" type="string">
-      <column length="60" name="DFLT_LOCATION_ACCEPT"/>
-    </property>
   </class>
 
   <database-object>
