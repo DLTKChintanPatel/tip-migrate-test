@@ -1,4 +1,4 @@
-// LINT_TAG 92E4B730DB19DBDAB344906060B3281DD34409E4363B383CCBAC1CB265F1B898
+// LINT_TAG F2B1DEE3537A795062F55AD75E8C09AE2A5545609796F7F17531B3BD6F78CAEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,21 +10,21 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO;
-import com.tiptech.tipqadatamodel.dto.ModuleLogLevelDTO;
-import com.tiptech.tipqadatamodel.dto.ServerLogRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.EmailWithAttachmentSendDTO;
+import com.tiptech.tipqadatamodel.dto.ModuleLogLevelDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogAttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
-import com.tiptech.tipqaservices.enums.ServerLogEnums;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.EmailSendingService;
 import com.tiptech.tipqaservices.service.NotificationService;
@@ -57,14 +57,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.service.ReportService.convertToZipIncludingSubFolders;
-import static java.util.Objects.isNull;
 
 /**
  *
@@ -107,6 +104,7 @@ public class ServerLogService {
     final static Logger logger = LogManager.getLogger(ServerLogService.class);
     
     public ServerLogResponseDTO getServerLogForView(ServerLogRequestDTO request) throws Exception{
+        request.setLogDuration(HOUR_IN_MINUTES);
         return getServerLogsForSingleModule(request);
     }
 
@@ -115,7 +113,6 @@ public class ServerLogService {
 
         ServerLogResponseDTO response = new ServerLogResponseDTO();
         StringBuilder finalLogMsg = new StringBuilder();
-        Date startTime = getStartTimeForFetchingLogs(request.getLogDuration());
         Date lastCheckedDate = dateUtils.getTruncateDBDate();
 
         List<String> fileNames;
@@ -124,26 +121,8 @@ public class ServerLogService {
         for (String fileName : fileNames) {
             try {
                 byte[] arr = getLogFileBuffers(fileName);
-
                 String s = new String(arr, StandardCharsets.UTF_8);
-                StringBuilder sb = new StringBuilder(s);
-                sb.append("0000-00-00 00:00:00");   // Adding dummy date time to match the regex for the last log entry
-
-                String logLevel = ServerLogEnums.getLogLevelRegex(request.getLogLevel());
-
-                String patternString = "(?<dateTime>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})"+ " "
-                        + "(?<level>" + logLevel + ")" + " (.+?)(?=\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})";
-
-                Pattern pattern = Pattern.compile(patternString, Pattern.DOTALL);
-                Matcher matcher = pattern.matcher(sb);
-
-                while(matcher.find()) {
-                    String dateTime = matcher.group("dateTime");
-                    String level = matcher.group("level");
-                    if (isLogDateValid(startTime, dateTime) && isLogLevelValid(request.getLogLevel(), level)) {
-                        finalLogMsg.append(matcher.group(0));
-                    }
-                }
+                finalLogMsg.append(s);
             } catch (Exception ex) {
                 logger.error(ex.getMessage());
             }
@@ -168,22 +147,6 @@ public class ServerLogService {
         }
     }
 
-    private Date getStartTimeForFetchingLogs(Integer reqLogDuration) {
-        Date currentDate = dateUtils.getCurrentUTCDate();
-        int logDuration = isNull(reqLogDuration) ? -HOUR_IN_MINUTES : -reqLogDuration;
-        return DateUtils.addOrSubtractMinutes(currentDate, logDuration);
-    }
-
-    private boolean isLogDateValid (Date startTime, String logDateString) {
-        Date logDateTime = DateUtils.getDateFromISOString(logDateString);
-        return logDateTime.after(startTime);
-    }
-
-    private boolean isLogLevelValid (String targetLogLevel, String logLevel) {
-        ServerLogEnums level = ServerLogEnums.valueOf(logLevel);
-        return ServerLogEnums.valueOf(targetLogLevel).isLowerOrEqualPrecedent(level);
-    }
-
     private List<String> getFilenames(ServerLogRequestDTO request, Date logDate) throws Exception {
 
         List<String> fileNames = new ArrayList<>();
@@ -192,15 +155,13 @@ public class ServerLogService {
         Configuration config = ctx.getConfiguration();
         RollingFileAppender rollingFileAppender = config.getAppender(logFileName);
 
-        // If it is the current date, then, target log file should be scanned as well.
-        if ((isNull(logDate) || dateUtils.getDateHour().compareTo(DateUtils.getLastTimeOfDate(logDate)) < 0)
-                && FileUtils.validateFileExists(rollingFileAppender.getFileName())) {
-            fileNames.add(rollingFileAppender.getFileName());
-        }
+        // Always include the target log file
+        fileNames.add(rollingFileAppender.getFileName());
 
         // Getting logs up to 5~10 MB which will be present within target log file and the first archive file
         int rollFileStartIndex = 1;
-        int rollFileEndIndex = 1;
+        // When we are showing logs only, generally we should not need to go further than the first archive file
+        int rollFileEndIndex = Integer.valueOf(HOUR_IN_MINUTES).equals(request.getLogDuration()) ? 1 : 15;
         String filePattern = rollingFileAppender.getFilePattern();
         String fileNameDateString = dateUtils.getDateString(logDate, "MM-dd-yyyy");
         String folderNameDateString = dateUtils.getMonthYearFromDate(logDate, "yyyy-MM");
@@ -389,10 +350,10 @@ public class ServerLogService {
         return  fileName;
     }
 
-    public AttachmentResponseDTO getServerLogsForEmail(ServerLogRequestDTO request) throws Exception {
-        AttachmentResponseDTO response = new AttachmentResponseDTO();
+    public ServerLogAttachmentResponseDTO getServerLogsForEmail(ServerLogRequestDTO request) throws Exception {
+        ServerLogAttachmentResponseDTO response = new ServerLogAttachmentResponseDTO();
         List<ModuleLogLevelDTO> moduleLogLevelList = request.getModuleLogLevelList();
-        int failCnt = 0;
+        List<String> failedModuleList = new ArrayList<>();
         for(ModuleLogLevelDTO moduleLogLevelDTO: moduleLogLevelList) {
             ServerLogRequestDTO singleModuleReq = new ServerLogRequestDTO();
             ServerLogResponseDTO singleModuleResponse;
@@ -402,7 +363,7 @@ public class ServerLogService {
             singleModuleReq.setLogDuration(DAY_IN_MINUTES);
             singleModuleResponse = getServerLogsForSingleModule(singleModuleReq);
             if (!isNullorEmpty(singleModuleResponse.getMessage())) {
-                failCnt++;
+                failedModuleList.add(singleModuleReq.getModule());
                 continue;
             }
 
@@ -412,11 +373,13 @@ public class ServerLogService {
             attachReq.setAttachment(singleModuleResponse.getLogMsg().getBytes());
             attachReq.setBusinessUnit(singleModuleReq.getBusinessUnit());
 
-            response = uploadLogFilesInDB(attachReq, fileName);
+            AttachmentResponseDTO attachmentResponseDTO = uploadLogFilesInDB(attachReq, fileName);
+            copyProperties(attachmentResponseDTO, response);
         }
 
-        if (failCnt == moduleLogLevelList.size()) {
+        if (failedModuleList.size() > 0) {
             response.setMessage("NO_LOGS_FOUND_FOR_VARIED_REASONS");
+            response.setFailedModuleList(failedModuleList);
         }
 
         return response;
