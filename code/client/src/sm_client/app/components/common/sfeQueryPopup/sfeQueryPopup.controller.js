@@ -1,4 +1,4 @@
-// LINT_TAG 735D78ABC6FD653BC23BE805E66C63F3D458DB6407BA5519FAB8724A05C43D4B
+// LINT_TAG A0CBB8200E04064CEB69D8FFFA572AED4DB03E28359E3A4D10441927CB483BBD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -607,6 +607,7 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     onOperationChange(bindValue, id) {
+        let column = this.lookUpUIElementById[id - 1];
         let menu = this.lookUpUIElementById[id];
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onOperationChange.oid = " + oid);
@@ -619,6 +620,13 @@ class SFEQueryPopupController extends ComponentController {
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
+                if (column && element) {
+                    let columnId = column.dataSource[column.bindValue];
+                    let columnField = this.getColumnById(columnId);
+                    if (columnField && columnField.name === 'Work Order' && op && op.name === 'Contained in List') {
+                        this.doFocus(element.id);
+                    }
+                }
                 switch (op.valType) {
                     case "date":
                         element.elementType = "QBinputDate";
@@ -707,6 +715,12 @@ class SFEQueryPopupController extends ComponentController {
         };
         criteriaField.ngClickEvent = (id) => {
             self.deleteCondition(id);
+        };
+        criteriaField.ngEnterEvent = (id) => {
+            self.onCriteriaChange(id);
+        };
+        criteriaField.ngTabEvent = (id) => {
+            self.onCriteriaChange(id);
         };
         this.queryView.push(criteriaField);
 
@@ -822,6 +836,12 @@ class SFEQueryPopupController extends ComponentController {
                 criteriaField.id = self.counter++;
                 criteriaField.bindValue = "criteria" + self.bindCounter;
                 criteriaField.dataSource = self.valsrc;
+                criteriaField.ngEnterEvent = (id) => {
+                    self.onCriteriaChange(id);
+                };
+                criteriaField.ngTabEvent = (id) => {
+                    self.onCriteriaChange(id);
+                };
                 switch (op.valType) {
                     case "date":
                         criteriaField.elementType = "QBinputDate";
@@ -855,6 +875,7 @@ class SFEQueryPopupController extends ComponentController {
                 }
                 switch (op.valType) {
                     case "listtext":
+                    case "listtextfind":
                         criteriaField.defaultValue = item.criteriaValue.join(',');
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
@@ -996,6 +1017,9 @@ class SFEQueryPopupController extends ComponentController {
                         if (op.valAllowed == "T") {
                             switch (op.valType) {
                                 case "listtext":
+                                case "listtextmru":
+                                case "listtextfind":
+                                case "listtextfindmru":
                                     {
                                         let result = [];
                                         let str = element.dataSource[element.bindValue];
@@ -1308,6 +1332,28 @@ class SFEQueryPopupController extends ComponentController {
 
         this.prepareSecGrpAcIdsSelection();
         this.saveQueryReadOnly = this.currentQuery.ownerId != this.userData.loginId;
+    }
+
+    onCriteriaChange(id) {
+        let column = this.lookUpUIElementById[id - 2];
+        let operation = this.lookUpUIElementById[id - 1];
+        let criteriaField = this.lookUpUIElementById[id];
+        if (column && operation && criteriaField) {
+            let columnId = column.dataSource[column.bindValue];
+            let columnField = this.getColumnById(columnId);
+            let operationId = operation.dataSource[operation.bindValue];
+            let operationField = this.getOpById(operationId);
+            if (columnField && columnField.name === 'Work Order' && operationField && operationField.name === 'Contained in List') {
+                criteriaField.defaultValue = criteriaField.dataSource[criteriaField.bindValue] + ',';
+                criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+            }
+        }
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
     }
 }
 
