@@ -92,7 +92,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="22" splitType="Immediate">
+		<band height="22" splitType="Stretch">
 			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
 				<reportElement x="10" y="5" width="90" height="13" uuid="96998f35-94d2-4dec-a218-5b955825780a"/>
 				<textElement textAlignment="Center">

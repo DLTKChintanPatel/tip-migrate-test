@@ -29,7 +29,7 @@
 				<textFieldExpression><![CDATA["Specific Instructions"]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="20">
+		<band height="20" splitType="Immediate">
 			<printWhenExpression><![CDATA[$F{specInstructionEditorDTO} != null && $F{specInstructionEditorDTO}.size() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="10" y="0" width="742" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="51b87672-6198-4529-9bab-c70ab8072d86">
