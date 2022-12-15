@@ -1,4 +1,4 @@
-// LINT_TAG A2BD1E644E3D5B31418F90FC05E47353E6857587BC0861CCC62CF01AB41EFE31
+// LINT_TAG 6CBA026B0A99A45C3DEFE63CC2EF863A41AC934996C88D3730CDE204967C7C98
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -431,6 +431,16 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         this.domain.preventionMessageForLessSerialInWoThenRequired = this.getVariMessage("THE_NUMBER_OF_SERIAL_NUMBERS_ASSIGNED_IS_LESS_THAN_THE_WORK_ORDER_QUANTITY");
+        this.defaultPartialCompletionModal();
+    }
+
+    defaultPartialCompletionModal() {
+        this.orderOperationQty = 0;
+        this.currentCmpltQty = 0;
+        this.openQty = 0;
+        this.enterQtyToCmplt = 0;
+        this.currentPctCmplt = 0;
+        this.updatePctCmplt = 0;
     }
 
     initializeSfeHeaderInfo() {

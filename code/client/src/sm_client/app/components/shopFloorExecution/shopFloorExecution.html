@@ -1527,6 +1527,64 @@
     </div>
 </div>
 
+<div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width: 70em">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].PARTIAL_COMPLETION_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].ORDER_OPERATION_QTY}}</label>
+                            <input type="text" validate-number readonly class="form-control" ng-model="vm.orderOperationQty">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].CURRENT_COMPLETION_QTY}}</label>
+                            <input type="text" validate-number readonly class="form-control" ng-model="vm.currentCmpltQty">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].OPEN_QUANTITY}}</label>
+                            <input type="text" validate-number readonly class="form-control" ng-model="vm.openQty">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
+                            <input type="text" validate-number class="form-control" ng-model="vm.enterQtyToCmplt">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].CURRENT_PERCENT_COMPLETE}}</label>
+                            <input type="text" validate-number readonly class="form-control" ng-model="vm.currentPctCmplt">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].UPDATE_PERCENT_COMPLETE}}</label>
+                            <input type="text" validate-number class="form-control" ng-model="vm.updatePctCmplt">
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.completePartialModalClickOK(false)">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Legend Modal -->
 <div class="modal" id="legendModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
