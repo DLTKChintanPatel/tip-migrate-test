@@ -36,7 +36,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="70" splitType="Prevent">
+		<band height="70" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{pieceLevelSerialDataSegmentDTOList} != null && $F{pieceLevelSerialDataSegmentDTOList}.size() > 0]]></printWhenExpression>
 			<subreport>

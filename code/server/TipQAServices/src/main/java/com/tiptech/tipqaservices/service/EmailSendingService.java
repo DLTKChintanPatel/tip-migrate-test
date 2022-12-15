@@ -1,4 +1,4 @@
-// LINT_TAG 569FF74D8CA0CAC90E8C5C472F8634D5A42777F4E94A1B10B9F043C9CC537EE0
+// LINT_TAG A591668D2EDA9B230615535DB7F533CA28A0DBAEEC41E3B4A6E28CF1EC6ACD5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -150,9 +150,9 @@ public class EmailSendingService implements Callable<Boolean> {
 
     public void printMachineNameInLog() {
         try {
-            logger.error("Initiating email from: " + InetAddress.getLocalHost().getHostName());
+            logger.debug("Initiating email from: " + InetAddress.getLocalHost().getHostName());
         } catch (UnknownHostException ex) {
-            logger.error("Could not resolve Host name.");
+            logger.error("Could not resolve Host name.", ex);
         }
     }
 
@@ -256,7 +256,7 @@ public class EmailSendingService implements Callable<Boolean> {
             if(isHtmlContent) {
                 msg.setContent(
                         body,
-                        "text/plain");
+                        "text/html");
             } else {
                 msg.setText(body);
             }

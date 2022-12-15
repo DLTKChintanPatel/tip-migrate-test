@@ -674,16 +674,27 @@ public class InterfaceService {
     public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit, String mrpType) {
         List<GAgentOverwriteSettings> response = interfaceDAO.getAgentOverwriteSettings(interfaceType,
                agentType, businessUnit);
-        if(response != null && !response.isEmpty()) {
-            return response;
+        // We need to get overwrite default settings and check to make sure no new items need to be added.
+        if(response == null || response.isEmpty()) {
+            response = new ArrayList<>();
         }
-        response = new ArrayList<>();
-        response.addAll(getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
-                interfaceType, agentType, businessUnit, mrpType,  getStagingKeyFieldForAgent(agentType)));
+
+        List<GAgentOverwriteSettings> defaultSettings = getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
+                interfaceType, agentType, businessUnit, mrpType,  getStagingKeyFieldForAgent(agentType));
+        for(GAgentOverwriteSettings overwrite : defaultSettings) {
+            if(!response.stream().anyMatch(item -> item.getOverwriteField().equals(overwrite.getOverwriteField()))) {
+                response.add(overwrite);
+            }
+        }
 
         List<Pair<Class, String>> childDomains = getChildAgentClasses(agentType);
         for(Pair<Class, String> child : childDomains) {
-            response.addAll(getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, mrpType, child.getRight()));
+            List<GAgentOverwriteSettings> defaultChildSettings = getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, mrpType, child.getRight());
+            for(GAgentOverwriteSettings overwrite : defaultChildSettings) {
+                if(!response.stream().anyMatch(item -> item.getOverwriteField().equals(overwrite.getOverwriteField()))) {
+                    response.add(overwrite);
+                }
+            }
         }
         return response;
     }
