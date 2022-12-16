@@ -329,12 +329,12 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:buList) \n" );
 
         if("T".equals(showBatchOp)) {
-            sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS ON " +
-                    "G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                    "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
-                    "AND "+ workOrderDao.getWorkOrderOperationStepConditionForOpGroup() + "\n" );
+            sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON " +
+                    "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                    "AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
+                    "AND gwoos.OPERATION_STATUS IN ('W', 'S', 'A')  \n" );
             sb.append( "INNER JOIN G_OPERATION_HIST G_OPERATION_HIST ON " +
-                    "G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n" );
+                    "G_OPERATION_HIST.G_OPERATION_HIST_PK = gwoos.G_OPERATION_HIST_PK \n" );
             sb.append( "INNER JOIN G_OPERATION_EXT ON G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE " +
                     "AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT " +
                     "AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION " +
