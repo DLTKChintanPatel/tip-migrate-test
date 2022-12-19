@@ -1,10 +1,11 @@
-// LINT_TAG DD6A0F22EDE4208154025C3ABFCDC4DE693B81DCAACD9E59C21FB84B703D2A28
+// LINT_TAG 72807B9817B5DA29AE485182995E655B538277E60E504C0AE1C02BD6E73A0F62
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
+import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -155,10 +156,16 @@ public class DatabaseConnection {
             MainMenu.initiateProgressBar(listOfFiles.length);
         }
 
+        TmPersonnelMasterUtil tmPersonnelMasterUtil = new TmPersonnelMasterUtil();
         for(File file : listOfFiles) {
             if (file.isFile()) {
                 if ((file.getName().contains("211119a") && "Update".equals(directoryName))) {
                     executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
+                }
+                if (file.getName().contains("221219b") && "Update".equals(directoryName)
+                && duplicatePersonnelIdExists(connectionSettings,tmPersonnelMasterUtil)) {
+                    Log.appendLog(tmPersonnelMasterUtil.getDuplicatePersonnelIdWarningMessage(file.getName()));
+                    continue;
                 }
                 runSQLFile(connectionSettings, serverName, file);
                 counter ++;
@@ -529,6 +536,17 @@ public class DatabaseConnection {
         config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
         SessionFactory sessionFactoryHost = config.buildSessionFactory();
         return sessionFactoryHost;
+    }
+
+    public static boolean duplicatePersonnelIdExists(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
+        try {
+            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExists(connectionSettings);
+            return duplicateExists;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
     }
 
 }
