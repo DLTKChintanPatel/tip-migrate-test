@@ -80,7 +80,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "         AND G_WORK_ORDERS.R_STATUS = 'A'\n" +
                     "         AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT)\n" +
-                    "         AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W', 'A'))\n" +
+                    "         AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','A'))\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV\n" +
@@ -90,7 +90,9 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
         query.setParameterList("businessUnitList", businessUnitList);
+
         List<Object[]> queryResult = query.list();
+
         for(Object[] element: queryResult){
             OpenWOWaitingOperationRoutingRecordResponseDTO record = new OpenWOWaitingOperationRoutingRecordResponseDTO(element);
             response.add(record);

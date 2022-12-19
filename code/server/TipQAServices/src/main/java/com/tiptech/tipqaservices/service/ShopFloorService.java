@@ -653,7 +653,8 @@ public class ShopFloorService {
             }
         } else {
             qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
-            res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
+            res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(),
+                    maxplus, req.getShowGroupOp() );
         }
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
@@ -774,17 +775,9 @@ public class ShopFloorService {
             List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
-                List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
-                BigDecimal availableQty;
-                if(batchesCreatedForStep != null && batchesCreatedForStep.size() > 0) {
-                    long totalAssignedQty = 0;
-                    for(SfeBatchRecords stepBatch : batchesCreatedForStep) {
-                        totalAssignedQty += stepBatch.getQuantity();
-                    }
-                    availableQty = operationData.getWorkOrderQty().subtract(new BigDecimal(totalAssignedQty));
-                } else {
-                    availableQty = operationData.getWorkOrderQty();
-                }
+                Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
+                BigDecimal availableQty = operationData.getWorkOrderQty().subtract(new BigDecimal(totalAssignedQty));
+
                 operationData.setAvailableQuantity(availableQty);
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);

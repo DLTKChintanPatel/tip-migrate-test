@@ -1,4 +1,4 @@
-// LINT_TAG 5A532D78762308DCDC34FD303BB30AEA649CB110CD5EDAB9C61BC6ECD64F9D55
+// LINT_TAG B251909E7E4C45E84FF3A6711887096F0D0A2DCBAC82F671BA71FDC5519704EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1044,6 +1044,9 @@ public class TCMInventoryMasterService {
                 if (req.getInventoryItemNumber().equals(riTransact.getInventoryItemNumber())
                         && "O".equals(riTransact.getAction())) {
                     riTransact.setInventoryItemNumber(null);
+                    if (isNullorEmpty(receiverDTO.getRiRecord().getTraceFromHost())) {
+                        riTransact.setHostOrderNumber(null);
+                    }
                     riTransact.setShelfLifeExpire(null);
                     riTransact.setWhoResp(userInfo.getLoginId());
                     riTransactDAO.saveRiTransact(riTransact);
