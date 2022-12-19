@@ -75,7 +75,7 @@ public class SnSpecInstDAO extends BaseDAO {
     public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(long planNumber, long planRev, String workOrder, String substWorkOrder, String partNumber, String substPartNum, List<String> businessUnits,
                                                                        String operationCode, long stepOrder, long stepOrderSub, long changeEventNum, boolean common) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT DISTINCT * FROM SN_SPEC_INSTRUCTIONS sn1 \n" +
+        sql.append("SELECT DISTINCT sn1.*, se1.PLAN_NUMBER, se1.PLAN_REVISION, se1.PLAN_APPROVAL_STATUS, se1.APPROVAL_MTSN, se1.ATTACH_GRP_APPR, se1.RECORD_CHANGED FROM SN_SPEC_INSTRUCTIONS sn1 \n" +
                 "LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT se1 ON \n" +
                     "se1.SPEC_INST_SN = sn1.SPEC_INST_SN \n" +
                     "AND se1.PLAN_NUMBER IN :planNumbers \n" +
