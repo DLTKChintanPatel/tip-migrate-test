@@ -2,7 +2,7 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 19/12/2022
+       date: 12/19/2022
    versions: 10.0.0.17
       issue: TWJ-8761
        desc: Remove Work Order from SN_BOM_LOWER and SN_BOM_UPPER, which does not exist in G_WORK_ORDER table or Subset Work Order in SN_SETUP.
