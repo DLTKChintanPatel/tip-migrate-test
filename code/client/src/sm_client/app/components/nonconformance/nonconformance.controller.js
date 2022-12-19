@@ -131,10 +131,6 @@ class NonconformanceController extends ComponentController {
         this.initModals();
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
         this.setUserEditAccessForSfe(this, shopfloorexecutiondomain);
-
-        if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-        }
     }
 
     getUserHasEditAccess(thisScope) {
@@ -1199,8 +1195,7 @@ class NonconformanceController extends ComponentController {
             row.ncPartNumber = ncRecord.ncPn;
             row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
-
-            let selectedListRowItem = ncList.find(item => item.ncsn == ncRecord.ncsn
+            let selectedListRowItem = Array.from(ncList).find(item => item.ncsn == ncRecord.ncsn
                 && item.businessUnit == ncRecord.businessUnit);
             if (selectedListRowItem) {
                 lodash.merge(selectedListRowItem, ncRecord);
@@ -1222,7 +1217,7 @@ class NonconformanceController extends ComponentController {
             row.ncPartNumber = ncRecord.ncPn;
             row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
-            ncList.push(row);
+            Array.from(ncList).push(row);
             this.domain.setNcList(ncList);
             if (this.domain.currentGridResults !== this.domain.ncResults) {
                 this.domain.currentGridResults.push(row);
@@ -5609,44 +5604,6 @@ class NonconformanceController extends ComponentController {
 
     isDisabledFromSFE() {
         return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
-    }
-
-    loadSfeQuery(workOrder) {
-        if (this.domain.sfeWorkOrder != workOrder) {
-            this.domain.sfeWorkOrder = workOrder;
-            let params = {};
-            let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
-                    {
-                        "columnValue":    121,
-                        "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                    },
-                    {
-                        "columnValue":    132,
-                        "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
-                    }
-                ]
-            };
-            let crit = [ tempCondition ];
-
-            params.queryType = "NC";
-            let q = {
-                "conditions": crit
-            };
-            params.conditions = JSON.stringify(q);
-            params.ignoreSupplierRestriction = true;
-            params.includeFailChain = true;
-
-            this.domain.setNcList({});
-            this.domain.currentGridResults = [];
-            this.domain.query = params;
-        }
-        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
-        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
 }
 

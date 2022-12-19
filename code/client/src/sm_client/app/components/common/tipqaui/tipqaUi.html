@@ -303,7 +303,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="none"/>
+			<input id="{{vm.element.id}}" type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keydown="vm.keydownEvent($event,vm.element)" autocomplete="off" name="none"/>
 		</div>
 	</div>
 </div>

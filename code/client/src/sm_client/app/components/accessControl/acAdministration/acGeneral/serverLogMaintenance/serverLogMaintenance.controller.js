@@ -1,4 +1,4 @@
-// LINT_TAG 4E948FBF35AB04C2C051DFD46FF8F6FF0943F010A384127E41E08EDCE176B26A
+// LINT_TAG F819C021DC48EDA3881841E7C1350B816110A6DB1D06D05BC98DA605E50B49B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,7 +24,7 @@ class ServerLogMaintenanceController extends ComponentController {
         this.validateUnAuthorizedAccess('ACfrmServerLogMaintenance326');
 
         this.prepareDataSource();
-        this.getAttachmentSettings();
+        this.loadDefaultAttachmentSettings();
         this.serverLogGridConfig = this.getGridConfig();
 
         this.setScreenReadOnly();
@@ -75,7 +75,6 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     defaultEmailDetails() {
-        this.attachementList = new Set();
         this.currentSelectedTemplate = {
             "emailTo":      "",
             "emailCc":      "",
@@ -252,20 +251,28 @@ class ServerLogMaintenanceController extends ComponentController {
         };
 
         this.serverLogMaintenanceService.getServerLogsForEmail(params).then((data)=>{
-            if (data.message && !(data.messageType == "INFO" && data.message.includes("Success"))) {
+            if (data.message == "NO_LOGS_FOUND_FOR_VARIED_REASONS" && data.failedModuleList.length > 0) {
+                let warnMessage = this.getVariMessage(data.message) + "\n"
+                    + this.getVariMessage("LIST_OF_MODULES_WITH_NO_LOGS").replace("%1%", data.failedModuleList.join(", "));
+
+                this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    if (moduleLogLevelList.length > data.failedModuleList.length) {
+                        this.prepareDataAndShowEmailSendingModal(data);
+                    }
+                });
+            } else if (data.message && !(data.messageType == "INFO" && data.message.includes("Success"))) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
-                this.emailAttachmentSettings.businessUnit = data.businessUnit;
-                this.attachementList.add({
-                    "moduleType":    "AC",
-                    "businessUnit":  this.emailAttachmentSettings.businessUnit,
-                    "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
-                });
-
-                angular.element('#emailSendingModal').modal('show');
+                this.prepareDataAndShowEmailSendingModal(data);
             }
         });
+    }
+
+    prepareDataAndShowEmailSendingModal(data) {
+        this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
+        this.emailAttachmentSettings.businessUnit = data.businessUnit;
+
+        angular.element('#emailSendingModal').modal('show');
     }
 
     buildEmailSubject(moduleLogLevelList) {
@@ -286,7 +293,7 @@ class ServerLogMaintenanceController extends ComponentController {
         return editorConfig;
     }
 
-    getAttachmentSettings() {
+    loadDefaultAttachmentSettings() {
         this.emailAttachmentSettings = {
             "isViewOnly":          false,
             "moduleType":          "AC",
@@ -302,13 +309,18 @@ class ServerLogMaintenanceController extends ComponentController {
 
     cancelEmailSending(skipAttachmentCancel) {
         if (skipAttachmentCancel) {
-            this.closeEmailSendingModal();
+            this.callCloseEmailSendingModal();
             return;
         }
 
         cancelAttachmentBars([ this.emailAttachmentSettings ]).then(() => {
-            this.closeEmailSendingModal();
+            this.callCloseEmailSendingModal();
         });
+    }
+
+    callCloseEmailSendingModal() {
+        this.closeEmailSendingModal();
+        this.loadDefaultAttachmentSettings();
     }
 
     closeEmailSendingModal() {

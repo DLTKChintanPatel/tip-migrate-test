@@ -1,4 +1,4 @@
-// LINT_TAG 9E97ECA6839739B30089866D99B6548B1A3BB04FF5501043FF03ABFD77A0805F
+// LINT_TAG 88FC779B0689F5CFD52767E256319C8F4C17FC6C00AD1DEAB18F92BB99A338C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -400,7 +400,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
-            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder) {
+            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.stateParams.fromModule !== "IP") {
                 // Creating new NC from ShopFloor
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
@@ -440,8 +440,6 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);
                 }
-
-                this.loadPartNumberDetails(this.ncRecord.ncPn, true);
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDatafromOtherModToNc();
             }
@@ -5450,7 +5448,7 @@ class NcIdentificationController extends NonconformanceController {
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
         }
-        if ((this.stateParams.fromModule == "IP" || this.ncRecord.modLinkFrom == "SFE") && modlink) {
+        if ((this.stateParams.fromModule == "IP") && modlink) {
             this.ncRecord.ncPn = this.ncRecord.ncPn ? this.ncRecord.ncPn : rec.partNumber;
             this.ncRecord.ncPnDesc = this.ncRecord.ncPnDesc ? this.ncRecord.ncPnDesc : rec.partDesc;
             this.ncRecord.planner = this.ncRecord.planner ? this.ncRecord.planner : rec.partPlanner;

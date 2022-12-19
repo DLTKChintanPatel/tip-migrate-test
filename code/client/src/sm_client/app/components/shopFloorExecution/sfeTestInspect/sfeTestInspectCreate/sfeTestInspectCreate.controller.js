@@ -776,7 +776,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "stepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
             "subStepOrder":      this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "lineNumber":        0,
-            "releaseNumber":     0
+            "releaseNumber":     0,
+            "project":           this.dataObject.gWorkOrders.project,
         };
         //if (this.isSerialized){
         setTimeout(() => {
@@ -900,8 +901,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":              lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
-            "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
+            "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk,
+            "project":                 this.dataObject.gWorkOrders.project,
         };
+        
     }
     isNeedsFailChain() {
         return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain());
