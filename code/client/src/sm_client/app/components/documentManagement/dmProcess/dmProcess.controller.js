@@ -1,4 +1,4 @@
-// LINT_TAG 58020DC4B7B21E7BE9FD3B42089CABF84F311D027641C0B18D9B0AC9FE0A661B
+// LINT_TAG 9FC0D91E0979DB6C68880BFE5110E40B48123E622FBC834750746909714E5E13
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -207,7 +207,7 @@ class dmProcessController extends ComponentController {
         params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = data.data.message;
                 angular.element("#warningMessDm").modal("show");
             } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = data.data.dmDocument;
