@@ -1,4 +1,4 @@
-// LINT_TAG ED001975915A60B730814F30CCC5C90208C6178981811456233F305B8ED9293
+// LINT_TAG 72807B9817B5DA29AE485182995E655B538277E60E504C0AE1C02BD6E73A0F62
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -162,7 +162,7 @@ public class DatabaseConnection {
                 if ((file.getName().contains("211119a") && "Update".equals(directoryName))) {
                     executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
                 }
-                if (file.getName().contains("221212a") && "Update".equals(directoryName)
+                if (file.getName().contains("221219b") && "Update".equals(directoryName)
                 && duplicatePersonnelIdExists(connectionSettings,tmPersonnelMasterUtil)) {
                     Log.appendLog(tmPersonnelMasterUtil.getDuplicatePersonnelIdWarningMessage(file.getName()));
                     continue;
