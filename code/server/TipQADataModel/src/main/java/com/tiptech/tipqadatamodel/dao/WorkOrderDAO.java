@@ -1,4 +1,4 @@
-// LINT_TAG 8D89FB9D0A7939AFBE0E2558852A4F05A10CEAB2771A89D39800301196EC582B
+// LINT_TAG 1C4CAB9545901DDA5FF7741031ACC686A8439F94DC5E9FE364D457A0E2688A00
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2979,6 +2979,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("AND SN_TRANS_HIST.STEP_ORDER_SUB= :stepOrderSub \n");
         sb.append("AND SN_TRANS_HIST.WORK_ORDER = :workOrder \n");
         sb.append("AND SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("AND SN_TRANS_HIST.DATE_CODE_QUANTITY > 0 \n");
 
         if (!isNullorEmpty(serialNumber)) {
             sb.append("AND SN_TRANS_HIST.SERIALNUM ");
