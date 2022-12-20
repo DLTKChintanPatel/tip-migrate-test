@@ -1,4 +1,4 @@
-// LINT_TAG FC097EEC2191ACA662104ADFDA644FBFEBF3419376604B95361AC8171E9EB6F3
+// LINT_TAG EE67C602D25A6E626EEADD33222FFDBA4C42E8F717D482650033982C6E2CEEC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2539,8 +2539,7 @@ public class ShopFloorService {
         }
 
         if (isOpStepCompleting) {
-            shouldSendEmail = !isNullorEmpty(operation.getInspectApprovalGrp()) &&
-                    ("I".equals(opStep.getLaunchExternalType()) || "S".equals(opStep.getLaunchExternalType()));
+            shouldSendEmail = !isNullorEmpty(operation.getInspectApprovalGrp());
             templateDescription = !isNullorEmpty(operation.getActionItemEmailTemplt()) ?
                     operation.getActionItemEmailTemplt() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getInspectApprovalGrp();
@@ -2871,10 +2870,11 @@ public class ShopFloorService {
                     assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
 
-                    GWorkOrderOperationSteps nextOpStep = getNextOperationStep(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
+                    GWorkOrderOperationSteps nextOpStep = checkAndGetOpStepForCallBoardIncrement(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
                             assignStep.getRouteRev(), assignStep.getOperationCode(), assignStep.getStepOrder(),
                             assignStep.getStepOrderSub(), true, session);
-                    dashboardService.decreaseCallBoardCount(assignStep.getWorkOrder(), assignStep.getBusinessUnit(), session);
+                    dashboardService.decreaseCallBoardCount(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
+                            assignStep.getStepOrder(), assignStep.getStepOrderSub(), session);
                     if (!isNull(nextOpStep)) {
                         writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                 }
@@ -4508,9 +4508,16 @@ public class ShopFloorService {
                         PropertyHelper.copyProperties(request.getWorkOrderOperationStep(), opStep);
                         writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                     } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus()) && hasNextWoOpStep) {
-                        PropertyHelper.copyProperties(request.getNextWoOperationStep(), opStep);
-                        dashboardService.decreaseCallBoardCount(opStep.getWorkOrder(), opStep.getBusinessUnit(), session);
-                        writeEmailRecordsForSfeOpSteps(opStep, true, null, session);
+                        opStep = checkAndGetOpStepForCallBoardIncrement(request.getCurrentWoOperationStep().getWorkOrder(),
+                                request.getCurrentWoOperationStep().getBusinessUnit(), request.getCurrentWoOperationStep().getRouteRev(),
+                                request.getCurrentWoOperationStep().getOperationCode(), request.getCurrentWoOperationStep().getStepOrder(),
+                                request.getCurrentWoOperationStep().getStepOrderSub(), true, session);
+                        dashboardService.decreaseCallBoardCount(request.getCurrentWoOperationStep().getWorkOrder(),
+                                request.getCurrentWoOperationStep().getBusinessUnit(), request.getCurrentWoOperationStep().getStepOrder(),
+                                request.getCurrentWoOperationStep().getStepOrderSub(), session);
+                        if (!isNull(opStep)) {
+                            writeEmailRecordsForSfeOpSteps(opStep, true, null, session);
+                        }
             }
                 }
             }
@@ -4612,12 +4619,13 @@ public class ShopFloorService {
                 parentOperationObject.setDateCodeQuantity(request.getMfgQty());
                 if(stepComplete) {
                     parentOperationObject.setOperationStatus("C");
-                    GWorkOrderOperationSteps nextOpStep = getNextOperationStep(parentOperationObject.getWorkOrder(),
+                    GWorkOrderOperationSteps nextOpStep = checkAndGetOpStepForCallBoardIncrement(parentOperationObject.getWorkOrder(),
                             parentOperationObject.getBusinessUnit(), parentOperationObject.getRouteRev(),
                             parentOperationObject.getOperationCode(), parentOperationObject.getStepOrder(),
                             parentOperationObject.getStepOrderSub(), true, session);
                     dashboardService.decreaseCallBoardCount(parentOperationObject.getWorkOrder(),
-                            parentOperationObject.getBusinessUnit(), session);
+                            parentOperationObject.getBusinessUnit(), parentOperationObject.getStepOrder(),
+                            parentOperationObject.getStepOrderSub(), session);
                     if (!isNull(nextOpStep)) {
                         writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                     }
@@ -4633,39 +4641,6 @@ public class ShopFloorService {
             }
         }
         return parentOperationObject;
-    }
-
-    public GWorkOrderOperationSteps getNextOperationStep(String workOrder, String businessUnit, long routeRev,
-                                                         String operationCode, long stepOrder, long stepOrderSub,
-                                                         boolean ignoreAltOperationFilter) {
-        return getNextOperationStep(workOrder, businessUnit, routeRev, operationCode, stepOrder, stepOrderSub,
-                ignoreAltOperationFilter, null);
-    }
-
-    public GWorkOrderOperationSteps getNextOperationStep(String workOrder, String businessUnit, long routeRev,
-                                                         String operationCode, long stepOrder, long stepOrderSub,
-                                                         boolean ignoreAltOperationFilter, Session session) {
-
-        List<GWorkOrderOperationSteps> operationList = session != null ?
-                workOrderDAO.getGWorkOrderOperationSteps(session, workOrder, businessUnit, routeRev, ignoreAltOperationFilter)
-                : workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
-        boolean currentStepFound = false;
-        GWorkOrderOperationSteps nextOpStep = null;
-
-        for(GWorkOrderOperationSteps opStep: operationList) {
-            if (operationCode.equals(opStep.getOperationCode()) && opStep.getStepOrder() == stepOrder
-                    && opStep.getStepOrderSub() == stepOrderSub) {
-                currentStepFound = true;
-                continue;
-            }
-            if (currentStepFound && !"P".equals(opStep.getLaunchExternalType())) {
-                nextOpStep = new GWorkOrderOperationSteps();
-                PropertyHelper.copyProperties(opStep, nextOpStep);
-                break;
-            }
-        }
-
-        return nextOpStep;
     }
 
     public WoOperationStepCompletionQtyUpdateResponseDTO performCompletionWorkOrderUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
@@ -8796,11 +8771,12 @@ public class ShopFloorService {
         if ("S".equals(newStatus)) {
             writeEmailRecordsForSfeOpSteps(gWorkOrderOperationSteps, false, null);
         } else if ("C".equals(newStatus)) {
-            GWorkOrderOperationSteps nextOpStep = getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
+            GWorkOrderOperationSteps nextOpStep = checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
                     gWorkOrderOperationSteps.getRouteRev(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                     gWorkOrderOperationSteps.getStepOrderSub(), true);
             dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
-                    gWorkOrderOperationSteps.getBusinessUnit());
+                    gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getStepOrder(),
+                    gWorkOrderOperationSteps.getStepOrderSub());
             if (!isNull(nextOpStep)) {
                 writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
             }
@@ -9010,6 +8986,50 @@ public class ShopFloorService {
             response.setSuccess(false);
         }
         return response;
+    }
+
+    private boolean checkOpStepInspection(GWorkOrderOperationSteps opStep) {
+        return "I".equals(opStep.getLaunchExternalType()) || "S".equals(opStep.getLaunchExternalType());
+    }
+
+    public GWorkOrderOperationSteps checkAndGetOpStepForCallBoardIncrement(String workOrder, String businessUnit, long routeRev,
+                                                         String operationCode, long stepOrder, long stepOrderSub,
+                                                         boolean ignoreAltOperationFilter) {
+        return checkAndGetOpStepForCallBoardIncrement(workOrder, businessUnit, routeRev, operationCode, stepOrder, stepOrderSub,
+                ignoreAltOperationFilter, null);
+    }
+
+    private GWorkOrderOperationSteps checkAndGetOpStepForCallBoardIncrement(String workOrder, String businessUnit, long routeRev,
+                                                                            String operationCode, long stepOrder, long stepOrderSub,
+                                                                            boolean ignoreAltOperationFilter, Session session) {
+        List<GWorkOrderOperationSteps> operationList = session != null ?
+                workOrderDAO.getGWorkOrderOperationSteps(session, workOrder, businessUnit, routeRev, ignoreAltOperationFilter)
+                : workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
+        boolean currentStepFound = false;
+        boolean incompleteManufacturingStep = false;
+
+        for(GWorkOrderOperationSteps opStep: operationList) {
+            if (operationCode.equals(opStep.getOperationCode()) && opStep.getStepOrder() == stepOrder
+                    && opStep.getStepOrderSub() == stepOrderSub) {
+                currentStepFound = true;
+                if (incompleteManufacturingStep) {
+                    return null;
+                }
+                continue;
+            } else {
+                if ("N".equals(opStep.getLaunchExternalType()) && !"C".equals(opStep.getOperationStatus())) {
+                    incompleteManufacturingStep = true;
+                }
+            }
+            if (checkOpStepInspection(opStep)) {
+                if (!currentStepFound) {
+                    incompleteManufacturingStep = false;
+                } else {
+                    return incompleteManufacturingStep ? null : opStep;
+                }
+            }
+        }
+        return null;
     }
 }
 
