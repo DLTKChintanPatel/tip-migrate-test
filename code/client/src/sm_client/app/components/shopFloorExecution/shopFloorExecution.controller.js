@@ -1,4 +1,4 @@
-// LINT_TAG 2D563FF75C5DEE823190BE3E77D418A7432E669E12F341B81B2D54560B13097B
+// LINT_TAG 4E89284552A24238CA2B8193EF05405880920401E130821BD60DA2C564D7CF72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -343,7 +343,7 @@ class ShopFloorExecutionController extends ComponentController {
         //Auto focus input field when page opens
         angular.element('#qeInput').focus();
 
-        this.operationNotes = null;
+        this.domain.operationNotes = null;
         this.operationAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "G",
@@ -9812,7 +9812,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { "data": data.message });
                     } else {
-                        this.operationNotes = data;
+                        this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         this.isOperationNotesEdited = false;
                         this.addRedBorderToShopDataButton();
@@ -9845,7 +9845,7 @@ class ShopFloorExecutionController extends ComponentController {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
                 "stepSn":                 operationStepObj.stepSn,
-                "text":                   this.operationNotes.text,
+                "text":                   this.domain.operationNotes.text,
                 "stepOrderAttachmentGrp": operationStepObj.stepOrderAttachmentGrp,
                 "businessUnit":           this.userData.businessUnit
             };
@@ -9855,7 +9855,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { "data": data.message });
                     } else {
-                        this.operationNotes = data;
+                        this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
                         let failedOpList = this.getIncompleteOperationsList(groupManagementInfo, true);
@@ -21713,7 +21713,7 @@ class ShopFloorExecutionController extends ComponentController {
         // }
         // let opRecord = this.domain.opGridResults[this.domain.opResIndex];
         // return opRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text)
-        return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
+        return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.domain.operationNotes) && !this.isNullOrEmpty(this.domain.operationNotes.text);
     }
 
     clearLocalStorage () {

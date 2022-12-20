@@ -1,4 +1,4 @@
-// LINT_TAG 315B086D26DAED998DFA24FB0ED86E5EF3062F441E14FB72690E2611C5FBDAB0
+// LINT_TAG DE79F79543E807BEC00A77E3E540108BBAFD632C1D6FDFD1C4FD84A8E7AB48E5
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -10,7 +10,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         this.operationNotesService = sfeOperationNotesService;
         this.isReadOnly = this.domain.currentOperationInfo.isOperationReadOnly;
 
-        this.operationNotes = null;
+        this.domain.operationNotes = null;
 
         this.operationAttachSettings = {
             "isViewOnly":          true,
@@ -85,7 +85,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         self.$state.go( 'error', { "data": data.message } );
                     } else {
-                        this.operationNotes = data;
+                        this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData( data );
                     }
                 } );
@@ -95,7 +95,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
     saveOperationData () {
         let request = {
             "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-            "text":         this.operationNotes.text,
+            "text":         this.domain.operationNotes.text,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -105,7 +105,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 if ( data.message && data.messageType == 'ERROR' ) {
                     self.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.operationNotes = data;
+                    this.domain.operationNotes = data;
                     this.domain.setSfeOperationNotesData( data );
                     this.tabSaved = true;
                 }
@@ -115,7 +115,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
-        if ( this.operationNotes ) {
+        if ( this.domain.operationNotes ) {
             switch ( eventType ) {
                 case "stateChange":
                     super.cleanup();
