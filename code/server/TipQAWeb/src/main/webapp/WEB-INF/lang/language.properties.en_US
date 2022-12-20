@@ -11596,3 +11596,4 @@ STEP_COMPLETION_FAILED = Completion failed for step %1%/%2%.
 PRIOR_STEPS_COMPLETED = Prior steps have been completed successfully.
 SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB = Multiple steps selected. Please select a single step before changing tabs.
 NONSEQUENTIAL_STEP_SELECTION_NOT_ALLOWED = Completing multiple operation only allowed on sequential steps. Skipping steps not allowed.
+LIST_OF_MODULES_WITH_NO_LOGS = List of Modules with No Logs: %1%

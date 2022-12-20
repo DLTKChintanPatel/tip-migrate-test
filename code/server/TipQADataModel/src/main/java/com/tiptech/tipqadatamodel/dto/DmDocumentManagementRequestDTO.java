@@ -1,4 +1,4 @@
-// LINT_TAG 1D6C07DB31EE4966619006DF67CB21FBD495DB44C6BB150746AF28253B44F02D
+// LINT_TAG D61A6F0A006CD68BB8A542A8595DA094824210D91BFB23E94292BF52AA621E1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,6 +139,8 @@ public class DmDocumentManagementRequestDTO {
     private boolean userAcceptedWarnings;
 
     private DmCreateAttachmentWithoutContentDTO uploadedAttachment;
+
+    private Boolean fromDmEvaluation;
 
     public boolean isDropAutoLink() {
         return dropAutoLink;
@@ -866,5 +868,13 @@ public class DmDocumentManagementRequestDTO {
 
     public void setUploadedAttachment(DmCreateAttachmentWithoutContentDTO uploadedAttachment) {
         this.uploadedAttachment = uploadedAttachment;
+    }
+
+    public Boolean isFromDmEvaluation() {
+        return fromDmEvaluation;
+    }
+
+    public void setFromDmEvaluation(Boolean fromDmEvaluation) {
+        this.fromDmEvaluation = fromDmEvaluation;
     }
 }
