@@ -1,4 +1,4 @@
-// LINT_TAG 40112297A85F08CA9C43341204416544D8022348F3D33E6183D48AFF1D74A8A7
+// LINT_TAG B4C4F5E72401F48701E54180565ABB0F338DD8ABC35BE2D9644265ABB1BCF8C3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7629,8 +7629,13 @@ public class ReceivingInspectionService {
             if(!"T".equals(riRecord.getIsSerialized()) && !"T".equals(riRecord.getIsLotControlled())) {
                 //getting hostOrder number form SR receiver
                 List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
-                List<SrReceiver> srReceiverListForCorrection = new ArrayList<>(srReceiverList);
-
+//                List<SrReceiver> srReceiverListForCorrection = new ArrayList<>(srReceiverList);
+                List<SrReceiver> srReceiverListForCorrection =  new ArrayList<>();
+                if (srReceiverList != null && !srReceiverList.isEmpty()) {
+                   for (SrReceiver srReceiverRecord : srReceiverList) {
+                       srReceiverListForCorrection.add(srReceiverRecord.clone());
+                   }
+                }
                 //Insert each disposition into seperate row of G_HOST_TRANS
                 if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
                     if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0) {

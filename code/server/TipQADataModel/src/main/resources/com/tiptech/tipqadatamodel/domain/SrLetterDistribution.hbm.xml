@@ -41,17 +41,17 @@
             </column>
         </property>
         <property name="limitRating" type="string">
-            <column name="LIMIT_RATING" length="1" not-null="true">
+            <column name="LIMIT_RATING" length="1" not-null="true" default="'F'">
                 <comment>Rating limit flag</comment>
             </column>
         </property>
         <property name="includeMonth" type="string">
-            <column name="INCLUDE_MONTH" length="1" not-null="true">
+            <column name="INCLUDE_MONTH" length="1" not-null="true" default="'F'">
                 <comment>Month include flag</comment>
             </column>
         </property>
         <property name="useSupplier" type="string">
-            <column name="USE_SUPPLIER" length="1" not-null="true">
+            <column name="USE_SUPPLIER" length="1" not-null="true" default="'F'">
                 <comment>Supplier usage flag</comment>
             </column>
         </property>
@@ -66,7 +66,7 @@
             </column>
         </property>
         <property name="automateDistribution" type="string">
-            <column name="AUTOMATE_DISTRIBUTION" length="1" not-null="true">
+            <column name="AUTOMATE_DISTRIBUTION" length="1" not-null="true" default="'F'">
                 <comment>Automate distribution flag</comment>
             </column>
         </property>
