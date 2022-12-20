@@ -1,4 +1,4 @@
-// LINT_TAG 5CBEE11189F0C545695ECCC5BB885240497171B033CB6411A9EE2AA3DE2E6643
+// LINT_TAG 89F1FBB1D3080B4F3FA8D550D45C11CC63E3BB9604C6D25C6A167753A346D0BC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1593,25 +1593,34 @@ public class WorkOrderDAO extends BaseDAO {
 
     public synchronized boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         //TODO change to use StringBuffer for sql creation
-        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
+        StringBuilder sql = new StringBuilder();
+        sql.append(" UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n");
         switch (updateField) {
             case "OPERATION_STATUS":
-                sql = sql + "  OPERATION_STATUS = :operationStatus \n";
+                sql.append("  OPERATION_STATUS = :operationStatus \n");
                 break;
             case "QTY_MFG":
-                sql = sql + "  QTY_MFG = :mfgQty \n";
+                sql.append("  QTY_MFG = :mfgQty \n");
                 break;
             case "QTY_AND_STATUS":
-                sql = sql + "  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus \n";
+                sql.append("  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus");
+                if("C".equals(request.getOperationStatus()) && !isNullorEmpty(request.getLaunchExternalType()) && "N".equals(request.getLaunchExternalType())) {
+                    sql.append(", MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                }
+                sql.append(" \n");
                 break;
             case "STATUS_AND_REVERSED_COMPLETE":
-                sql = sql + "  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus \n";
+                sql.append("  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus");
+                if("S".equals(request.getOperationStatus())) {
+                    sql.append(", MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                }
+                sql.append(" \n");
                 break;
             default:
                 break;
         }
 
-        sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n"
+        sql.append(" WHERE     (WORK_ORDER = :workOrder)\n"
                 + "       AND (STEP_ORDER = :stepOrder)\n"
                 + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
                 + "       AND (BUSINESS_UNIT = :businessUnit)\n"
@@ -1622,14 +1631,14 @@ public class WorkOrderDAO extends BaseDAO {
                 + "                 WHERE     WORK_ORDER = :workOrder\n"
                 + "                       AND STEP_ORDER = :stepOrder\n"
                 + "                       AND STEP_ORDER_SUB = :stepOrderSub\n"
-                + "                       AND BUSINESS_UNIT = :businessUnit\n)";
+                + "                       AND BUSINESS_UNIT = :businessUnit\n)");
 
         boolean success = false;
         
         if ( session == null ) {
             session = sessionFactory.getCurrentSession();
         }
-        NativeQuery query = session.createNativeQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql.toString());
         switch (updateField) {
             case "OPERATION_STATUS":
                 query.setParameter("operationStatus", request.getOperationStatus());
@@ -1640,10 +1649,16 @@ public class WorkOrderDAO extends BaseDAO {
             case "QTY_AND_STATUS":
                 query.setParameter("mfgQty", request.getMfgQty());
                 query.setParameter("operationStatus", request.getOperationStatus());
+                if("C".equals(request.getOperationStatus()) && !isNullorEmpty(request.getLaunchExternalType()) && "N".equals(request.getLaunchExternalType())) {
+                    query.setParameter("mfgPercentageCmplt", request.getMfgPercentageCmplt());
+                }
                 break;
             case "STATUS_AND_REVERSED_COMPLETE":
                 query.setParameter("isStepReversedFromComplete", request.getIsStepReversedFromComplete());
                 query.setParameter("operationStatus", request.getOperationStatus());
+                if("S".equals(request.getOperationStatus())) {
+                    query.setParameter("mfgPercentageCmplt", 0L);
+                }
                 break;
             default:
                 break;

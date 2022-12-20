@@ -1,4 +1,4 @@
-// LINT_TAG D95B122D472BDB7AFB8C6D59584C99F4085C78886ADBF22998FEF5EDE361C8BF
+// LINT_TAG 600B07FF248B706A5BA5FEBB53B164A7A15A3BBCC33CE2FF38142D9A57123BCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2862,6 +2862,7 @@ public class ShopFloorService {
             if ( wo.getOrderQty() != null && wo.getOrderQty().compareTo(BigDecimal.valueOf(tmpList.size())) <= 0 ) {
                 // complete the step, if needed.
                 if(!"C".equals(assignStep.getOperationStatus())) {
+
                     assignStep.setOperationStatus("C");
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
                     assignStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
@@ -3911,6 +3912,12 @@ public class ShopFloorService {
         request.getWorkOrderOperationStep().setMfgQty(updatedMfgQty);
         String updatedOperationStatus = request.getCurrentWoOperationStep().getWorkOrderQty().longValue() <= (updatedMfgQty + request.getScrapQty()) ? "C" : "S";
         request.getWorkOrderOperationStep().setOperationStatus(updatedOperationStatus);
+        String opMethod = request.getCurrentWoOperationStep().getLaunchExternalType();
+        request.getWorkOrderOperationStep().setLaunchExternalType(opMethod);
+        if("C".equals(updatedOperationStatus) && "N".equals(opMethod)) {
+            request.getWorkOrderOperationStep().setMfgPercentageCmplt(100L);
+        }
+
     }
 
     private long getUpdatedMfgQtyForOperationCompletion(long completionQty, WorkOrderOperationsResponseDTO currentOperationStep) {
@@ -7621,6 +7628,7 @@ public class ShopFloorService {
         } else if ("C".equals(req.getOperationStatus())) {
             req.setOperationStatus("S");
             req.setIsStepReversedFromComplete("T");
+            req.setMfgPercentageCmplt(0L);
         } else {
             req.setOperationStatus("W");
         }
