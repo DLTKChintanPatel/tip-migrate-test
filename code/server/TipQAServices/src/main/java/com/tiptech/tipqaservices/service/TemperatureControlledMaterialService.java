@@ -318,8 +318,10 @@ public class TemperatureControlledMaterialService {
             }
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),
                     record.getInventoryItemNumber(), null);
-            if (inventoryRecord != null && inventoryRecord.getRemainingRoomMinutes() != null && inventoryRecord.getRoomLifeWarningMinutes() != null
-                    && inventoryRecord.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0) {
+            if (inventoryRecord != null && inventoryRecord.getRoomLifeWarningMinutes() != null && (((inventoryRecord.getRemainingRoomMinutes() != null
+                    && inventoryRecord.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0) && !"WorkOrder".equals(req.getTransactionType())) ||
+                    ((record.getRemainingRoomMinutes() != null && record.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0)
+                            && "WorkOrder".equals(req.getTransactionType())))) {
 
                 if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
@@ -557,7 +559,9 @@ public class TemperatureControlledMaterialService {
                     materialAllocation.setTransactionSn(transactionSnValue);
                 }
 
-                if (transactionInRecord != null) {
+                if (transactionInRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
+                        && materialAllocation.getRemainingCoolerMinutes() != null
+                        && transactionInRecord.getStorageType().equals("COOLER")) {
                     Date outDate = now;
                     Date inDate = transactionInRecord.getInDate();
                     long diffInMillies = 0;
@@ -565,7 +569,7 @@ public class TemperatureControlledMaterialService {
                         diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
                     }
                     long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
-                    materialAllocation.setRemainingCoolerMinutes(diff);
+                    materialAllocation.setRemainingCoolerMinutes(materialAllocation.getRemainingCoolerMinutes() - diff);
                 }
             }
             tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
