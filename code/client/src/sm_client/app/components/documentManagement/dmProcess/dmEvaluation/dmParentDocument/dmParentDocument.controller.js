@@ -1,4 +1,4 @@
-// LINT_TAG AAA37B45B594195EF0D647871D2FBE9C70DC219FD701F2B9C21A128F804D5299
+// LINT_TAG 5845BE8D0D6E41AC7D06C4C52CCC89098DE71B6A22D4CB31D90A8DB752F472B0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -746,6 +746,7 @@ class DmParentDocumentController extends dmEvaluationController {
         params.dmDocumentToKeywordList = this.dmDocumentToKeywordList ? this.dmDocumentToKeywordList : [];
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated ? this.domain.dmData.dmRecord.keywordsUpdated : false;
         params.dropAutoLink = this.dropAutoLink;
+        params.fromDmEvaluation = true;
 
         if (params.dmsn == "") {
             params.dmsn = 0;
