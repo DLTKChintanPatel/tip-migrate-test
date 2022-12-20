@@ -1,4 +1,4 @@
-// LINT_TAG 4EB67C34A347ABA52F3BF3C25D289DD4B22A675FC3AD22FC2434139383A7DA7A
+// LINT_TAG 64B4DA058C25304A77F062BE69E3B87A4A48459A35073FBDB595613C0D18A798
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -448,10 +448,21 @@ public class DMDocumentDAO extends BaseDAO {
         }
         sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
-        sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
+        if( req.getFromDmViewer() && "T".equals(req.getIsDocSuperseded())){
+            sql.append( " WHERE d.revision IN (SELECT revision \n" );
+        } else {
+            sql.append(" WHERE d.revision = (SELECT MAX (revision) \n");
+        }
         sql.append( "     FROM dm_document_hist x \n" );
         if (req.getFromDmViewer()) {
-            sql.append("      WHERE x.DM_STATUS = 'REL' \n");
+            if("T".equals(req.getIsDocSuperseded()) && "T".equals(req.getIsObsoleteDocument())){
+                sql.append("      WHERE x.DM_STATUS IN ('OBS','REL') \n");
+            }
+            else if("T".equals(req.getIsObsoleteDocument())){
+                sql.append("      WHERE x.DM_STATUS = 'OBS' \n");
+            } else {
+                sql.append("      WHERE x.DM_STATUS = 'REL' \n");
+            }
         } else {
             sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
         }
@@ -468,22 +479,41 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" AND business_unit = d.business_unit) \n");
             sql.append(" AND deny_view_edit = 'T') \n");
         }
-
+        sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
-            sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
-        } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()) )  {
-            sql.append(" AND (t.alw_view_superseded_doc <> 'P' AND (r.doc_superseded = 'T')) \n");
+            if(req.getFromDmViewer()){
+                sql.append(" AND ((r.doc_superseded = 'F' OR r.doc_superseded IS NULL) AND DD.DM_STATUS != 'OBS'  \n");
+            } else {
+                sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            }
+        } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded())) {
+                sql.append(" AND ((t.alw_view_superseded_doc <> 'P' " +
+                        "AND ((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' ))) \n");
         } else if (!"T".equals(req.getIsForAttachmentBar())) {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
+            if(req.getFromDmViewer()){
+                sql.append( " AND (( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
+            } else {
+                sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
+            }
+
         } else {
-            sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            if(req.getFromDmViewer()){
+                sql.append(" AND ((r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            } else {
+                sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            }
         }
 
-        sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
+
 
         // current version (which may not be released yet) is obsolete
-        sql.append( " AND d.dmsn IN \n" );
+        if(req.getFromDmViewer()){
+            sql.append( " OR d.dmsn IN \n" );
+        } else {
+            sql.append( " AND d.dmsn IN \n" );
+        }
+
         sql.append( " (SELECT dmsn \n" );
         sql.append( " FROM dm_document \n" );
         if ( dmPwAdmin == null || "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) || "F".equals(req.getIsObsoleteDocument())) {
@@ -499,6 +529,9 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
+        }
+        if(req.getFromDmViewer()){
+            sql.append(" ) \n");
         }
 
         // match bus unit
