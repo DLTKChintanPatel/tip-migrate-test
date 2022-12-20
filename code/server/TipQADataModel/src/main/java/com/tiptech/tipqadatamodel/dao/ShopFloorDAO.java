@@ -1,4 +1,4 @@
-// LINT_TAG ECA57A926BEDFEC5F888445BB1153A55329D5BB0EEEBB00F7BF3E3B989A2E524
+// LINT_TAG 98BCAD5485BF08F941C4F1C14EE47878067A8F38F74B4919494B6FDBC55E8221
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3261,16 +3261,20 @@ public class ShopFloorDAO extends BaseDAO {
     public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave, OpTimeLapseBatchRel timeLapsebatchRelToSave) throws  Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(isNew) {
+                logger.error("TWJ-8833: the batch record is new and getting saved instead of being updated");
                 session.save(sfeBatchRecord);
             } else {
+                logger.error("TWJ-8833: the batch record is not new and getting updated");
                 session.update(sfeBatchRecord);
             }
-            SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
+            logger.error("TWJ-8833: batchRecord being saved to database. The records is: " + sfeBatchRecord.toString());
             BeanUtils.copyProperties(sfeBatchRecord, batchRecordHist);
+            logger.error("TWJ-8833: history record gets populated from saved batch record. The history record is: " + batchRecordHist.toString());
             session.save(batchRecordHist);
             if(relationsToSave != null && relationsToSave.size() > 0) {
                 for(SfeBatchToSerialNums relation : relationsToSave) {
@@ -3288,6 +3292,9 @@ public class ShopFloorDAO extends BaseDAO {
             if(tx != null) {
                 tx.rollback();
             }
+            logger.error("TWJ-8833: Exception happened while saving batch information: " + e.getMessage());
+            logger.error("TWJ-8833: batchRecord: " + sfeBatchRecord.toString());
+            logger.error("TWJ-8833: batchHistRecord: " + batchRecordHist.toString());
             throw e;
         } finally {
             if(session != null) {

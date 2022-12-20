@@ -1,4 +1,4 @@
-// LINT_TAG 8A9485BC2D1C978ABF33EA78A01225C6F0BAB9D6689212C59A9CA907CB1B31BB
+// LINT_TAG 3B843207BE94A71270C9F57AF526AFE7296D24CA4F6D711E0624A050F5AE387A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,5 +106,18 @@ public class SfeBatchRecordsHist extends DomainBase {
 
     public void setSnsn(long snsn) {
         this.snsn = snsn;
+    }
+
+    public String toString() {
+        return  "sfeBatchRecordsHistPk: " + this.sfeBatchRecordsHistPk + " \n "
+                + "sfeBatchRecordsPk: " + this.sfeBatchRecordsPk + " \n "
+                + "batchNumber: " + this.batchNumber + " \n "
+                + "whoModified: " + this.whoModified + " \n "
+                + "dateModified: " + this.dateModified + " \n "
+                + "revision: " + this.revision + " \n "
+                + "quantity: " + this.quantity + " \n "
+                + "status: " + this.status + " \n "
+                + "businessUnit: " + this.businessUnit + " \n "
+                + "snsn: " + this.snsn + " \n ";
     }
 }
