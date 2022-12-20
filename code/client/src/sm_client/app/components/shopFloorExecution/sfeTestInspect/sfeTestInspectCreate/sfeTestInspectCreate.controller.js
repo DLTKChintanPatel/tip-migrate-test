@@ -1,4 +1,4 @@
-// LINT_TAG CDE61EE8473A063B7137785C7CB888624D1EE75104758178E818F50D4BAD87BC
+// LINT_TAG 1FC6B7A1C33CB5ACB7AA9376F4AA7FEEDD01C675F882B89642E85C4E2CD05642
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -355,6 +355,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.dataObject = this.domain.currentTestInspection.dataObject;
             this.dataObject.ncsn = this.entryStateParams.ncsn;
             this.ncCreationDone = true;
+            this.doTestInspectComplete();
         }
     }
 
