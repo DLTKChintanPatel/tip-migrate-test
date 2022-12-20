@@ -1,4 +1,4 @@
-// LINT_TAG 6744D3FD04A0F641D2F397FE9C5D0B53F448CE8E398B1B7ACD459365964F4344
+// LINT_TAG 8E6991C42361C21A2587DD173F89A971366C3B27139126C3F8446286650B4EC6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7419,12 +7419,13 @@ public class InspectionService {
                     } else {
                         gWorkOrderOperationSteps.setOperationStatus("C");
                         isOpStepCompleting = true;
-                        opStepForEmailSending = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+                        opStepForEmailSending = shopFloorService.checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(),
                                 gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
                                 gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                                 gWorkOrderOperationSteps.getStepOrderSub(), true);
                         dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
-                                gWorkOrderOperationSteps.getBusinessUnit());
+                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getStepOrder(),
+                                gWorkOrderOperationSteps.getStepOrderSub());
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
                     if (!isNull(opStepForEmailSending)) {

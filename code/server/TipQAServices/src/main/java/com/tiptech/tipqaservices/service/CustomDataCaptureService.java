@@ -1,4 +1,4 @@
-// LINT_TAG 322A72632F55B8AE69F87111DACF09DEA28869EB09E12743E4EB04302F72E36A
+// LINT_TAG 14D37C3F0F2A47B8D016536DF8FD2EA6DC8B619C043FB1C9A66137D60A3A6535
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1336,13 +1336,16 @@ public class CustomDataCaptureService {
 
     public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        LOGGER.error("TWJ-8833: sn custom data with batch record save is started ");
         boolean success = true;
         SfeBatchRecords batchRecord = null;
         SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
         if(batchRecordDTO != null) {
+            LOGGER.error("TWJ-8833: batch record save is started ");
             batchRecord = updateOrSaveBatchRecordOnCustomDataSave(batchRecordDTO, req.isWorkOrderSerializable(), false, now, whoModified);
+            LOGGER.error("TWJ-8833: batch record save is completed ");
         }
 
         if(req.getGroupRecord() != null) {
@@ -1394,16 +1397,19 @@ public class CustomDataCaptureService {
         List<SfeBatchToSerialNums> reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
         batchRecord.setWhoModified(whoModified);
         batchRecord.setDateModified(now);
+        LOGGER.error("TWJ-8833: batchRecords to be saved: " + batchRecord.toString());
         List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
         if(batchRecord.getSfeBatchRecordsPk() != 0) {
             isNew = false;
             batchRecord.setRevision(batchRecord.getRevision()+1);
+            LOGGER.error("TWJ-8833: batch record is not new therefore the revision being incremented to " + batchRecord.getRevision());
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
                 relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);
+            LOGGER.error("TWJ-8833: batch record is new therefore the revision being set to " + batchRecord.getRevision());
             if(isWorkOrderSerializable && reqSerialNums != null && reqSerialNums.size() > 0) {
                 updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, whoModified, now, relationsToSave);
             }
@@ -1411,11 +1417,16 @@ public class CustomDataCaptureService {
         //Check if SFE Batch Records Hist Exists for the new Revision record
         SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
         if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+            LOGGER.error("TWJ-8833: Bad history record with greater revision being found which is: ");
+            LOGGER.error("TWJ-8833: " + histRecord.toString());
             batchRecord.setRevision(histRecord.getRevision()+1);
+            LOGGER.error("TWJ-8833: Revision of current batch has been incremented dut to bad history record. New revision is: " + batchRecord.getRevision());
         }
 
         OpTimeLapseBatchRel newTimeLapseBatchRel = getUpdatedTimeLapseBatchRelOnCustomElementUpdate(batchRecordDTO, batchRecord, now);
+        LOGGER.error("TWJ-8833: Actual batch update dao call being started");
         shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
+        LOGGER.error("TWJ-8833: Actual batch update dao call ended");
         return batchRecord;
     }
 

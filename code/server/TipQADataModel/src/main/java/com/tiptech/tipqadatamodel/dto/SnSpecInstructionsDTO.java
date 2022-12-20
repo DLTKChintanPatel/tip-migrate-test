@@ -1,4 +1,4 @@
-// LINT_TAG F5D0F96256FCA91A7C6E6FA69A6AB2C9A0A3DA717CF3FDB02798D8F05F9C54B3
+// LINT_TAG 86C5E67C431451CC4429F119E2F5F7FD96439D720E136A76611530FB3A14C569
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,7 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
-import java.awt.Image;
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.Date;
 import java.util.List;
 
@@ -26,6 +27,7 @@ public class SnSpecInstructionsDTO {
     private String RStatus;
     private String segmentList;
     private Long changeEventNum;
+    private List<BufferedImage> visibleAttachments;
     private List<MemoTextForReportDTO> instructionCommentsDTO;
     private List<SpecificInstructionEditorDTO> specInstructionEditorDTO;
 
@@ -144,6 +146,10 @@ public class SnSpecInstructionsDTO {
         this.specInstructionEditorDTO = specInstructionEditorDTO;
     }
 
+    public List<BufferedImage> getVisibleAttachments() { return visibleAttachments; }
+
+    public void setVisibleAttachments(List<BufferedImage> visibleAttachments) { this.visibleAttachments = visibleAttachments; }
+
     @Override
     public String toString() {
         return "SnSpecInstructionsDTO{" +
@@ -159,6 +165,7 @@ public class SnSpecInstructionsDTO {
                 ", RStatus='" + RStatus + '\'' +
                 ", segmentList='" + segmentList + '\'' +
                 ", changeEventNum=" + changeEventNum +
+                ", visibleAttachments=" + visibleAttachments +
                 ", instructionCommentsDTO=" + instructionCommentsDTO +
                 ", specInstructionEditorDTO=" + specInstructionEditorDTO +
                 '}';

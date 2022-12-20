@@ -1,4 +1,4 @@
-// LINT_TAG CA0C3555583CFB56DC83291C8E2E07337660DBA1E72361787433C9DB175913F7
+// LINT_TAG F7D3683BD9C2D71B23B5C4AA09FA4A4F205ED816F7834215F8663B6F2C0FE397
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
@@ -1167,6 +1167,22 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions, session);
         return gWorkOrderCallBoardList;
     }
+
+    @Transactional
+    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByWorkOrderAndStep(String workOrder, String businessUnit,
+                                                                                 long stepOrder, long stepOrderSub,
+                                                                                 Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        session = session == null ? sessionFactory.getCurrentSession() : session;
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions, session);
+        return gWorkOrderCallBoardList;
+    }
+
 
     public Map<String, DashboardCallBoardCountDTO> getApprovalGroupCallBoardCount(Session session, List<String> approvalGroups,
                                                                            String businessUnit) {
