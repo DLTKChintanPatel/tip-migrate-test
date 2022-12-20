@@ -1,4 +1,4 @@
-// LINT_TAG FE8F27D08ED9A039B94D025CAEA3A8A11BF46C1DBE4B555AD4B4CED8AE54D3BB
+// LINT_TAG A6516DD1BA7AE62EA11E42DC72A471DB6E211667EB6DA65270810733DE7C8BBC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -735,6 +735,7 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     fetchTransactionList(params) {
+        this.validInventoryListAppend = [];
         return this.tcmTransactionOutService.getInventoryRecordForTransactionOut(params)
             .then(data => {
                 if (data.message) {
@@ -743,13 +744,15 @@ class TcmTransactionOutController extends ComponentController {
                     });
                     return;
                 }
-                this.appendGridData(data.validInventoryList);
+                this.validInventoryListAppend = angular.copy(data.validInventoryList);
                 if (lodash.size(data.invalidInventoryList)) {
                     let invalidInventoryList = this.prepareRecordsForWarningModal(data.invalidInventoryList);
                     this.findFormLoaded.tiptransactioninandoutwarning = true;
                     this.$timeout(() => {
                         openTransactionInAndOutWarningModal(this, invalidInventoryList);
                     }, 0);
+                } else {
+                    this.appendGridData(this.validInventoryListAppend);
                 }
             });
     }
@@ -1148,6 +1151,7 @@ class TcmTransactionOutController extends ComponentController {
     transactionInAndOutWarningModalClickOk(allowedRecordList, recordsToOverride) {
         angular.element('#transactionInAndOutWarningId').modal('hide');
         this.findFormLoaded.tiptransactioninandoutwarning = false;
+        this.appendGridData(this.validInventoryListAppend);
         this.appendGridData(allowedRecordList);
         if (lodash.size(recordsToOverride)) {
             this.tempInventoryGridData = recordsToOverride;
