@@ -1,4 +1,4 @@
-// LINT_TAG 693169B94B84C608E1ACC08ED2B82297E9EE2744C2A53E1B1A987FE3DB03ADF0
+// LINT_TAG 54726A0E1BB2E02D03A6B6359943C458B2ECF8F3419762DCE4851F7DB2FBB303
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -147,7 +147,8 @@ class WOOpStepRelController extends MasterDataController {
                     'priorityOverrideType',
                     'processCode',
                     'toolNum',
-                    'skillLevel'
+                    'skillLevel',
+                    'stepOrderSub'
                 ];
                 datagrid.beginUpdate();
                 for (let column of columns) {
@@ -197,7 +198,8 @@ class WOOpStepRelController extends MasterDataController {
             "stepOrderMtsn":          0,
             "text":                   "",
             "textEdited":             false,
-            "planApprovalStatus":     "APPROVED"
+            "planApprovalStatus":     "APPROVED",
+            "mfgPercentageCmplt":     0
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -480,6 +482,7 @@ class WOOpStepRelController extends MasterDataController {
             e.data.opControlManufacturing = 'F';
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
+            e.data.mfgPercentageCmplt = 0;
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -1003,6 +1006,16 @@ class WOOpStepRelController extends MasterDataController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.row.data.stepOrder = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "mfgPercentageCmplt") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.mfgPercentageCmplt = args.value;
                         self.domain.recordEdited = true;
                         self.opRecordedEdited = true;
                     };

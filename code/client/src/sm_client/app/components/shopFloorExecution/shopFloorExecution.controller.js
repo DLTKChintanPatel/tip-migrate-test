@@ -1,4 +1,4 @@
-// LINT_TAG 2D563FF75C5DEE823190BE3E77D418A7432E669E12F341B81B2D54560B13097B
+// LINT_TAG 5723AE8E4A694B276A4E8641C59CA7A68444D1E0CA12B4EEFE435110CFA45A24
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4598,6 +4598,13 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment":    'center',
                 "dataField":    'totalRunHours',
                 "caption":      lang.TOTAL_RUN_HOURS,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'mfgPercentageCmplt',
+                "caption":      lang.MFG_PERCENTAGE_COMPLETE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

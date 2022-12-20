@@ -1,4 +1,4 @@
-// LINT_TAG 885593EA20C6B58A0A4997DD4647B076DC976A7A029CA97E305D360E16D56086
+// LINT_TAG 6A3E9828CFFAE52A4F09D733571C626F0DB9E7DEEDB99EDA71B8A83252287644
 'use strict';
 import $log from 'hlog';
 
@@ -1199,6 +1199,11 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'nextSubStepOrder',
                 "caption":   lang.NEXT_SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mfgPercentageCmplt',
+                "caption":   lang.MFG_PERCENTAGE_COMPLETE,
             }
         ];
         return columns;

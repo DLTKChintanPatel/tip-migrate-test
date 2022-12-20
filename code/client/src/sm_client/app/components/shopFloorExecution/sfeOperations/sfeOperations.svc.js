@@ -1,4 +1,4 @@
-// LINT_TAG 88FDF6102668411EBF897C7B6F85BCAACC37A3FA943289BDBD8DD3635FC85B
+// LINT_TAG 61082AB71F0564D8F9FCDA90D13FDF3853EB607F55E138936E673B7D5755E292
 'use strict';
 import $log from 'hlog';
 
@@ -186,6 +186,11 @@ class sfeOperationsService {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
                 "caption":   lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mfgPercentageCmplt',
+                "caption":   lang.MFG_PERCENTAGE_COMPLETE,
             }
         ];
         return columns;
