@@ -1,4 +1,4 @@
-// LINT_TAG A598DD3B8B2A6BF87959CFDA72584CFF1DF3958B685EAE0847613306866032F3
+// LINT_TAG 1D1C07011678030BCB31545D8A95F040C6D98727C51827139C75C0BF4BA6FC2A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -690,15 +690,15 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        
+
         let epsilon = Number.EPSILON;
         let qtyDifference = Math.abs(physicalQty - this.ncRecord.ncQtyNc);
         let largestQty = Math.max(Math.abs(physicalQty), Math.abs(this.ncRecord.ncQtyNc));
-        
-        if(qtyDifference >= 1 && physicalQty > this.ncRecord.ncQtyNc){
+
+        if (qtyDifference >= 1 && physicalQty > this.ncRecord.ncQtyNc) {
             return true;
-        }else {
-           return false;
+        } else {
+            return false;
         }
         // physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
         // if (physicalQty > this.ncRecord.ncQtyNc) {
@@ -784,8 +784,7 @@ class ncClosureController extends NonconformanceController {
                         this.warningMessage = this.getVariMessage( data.message);
                         angular.element('#warningMessNcClose').modal('show');
                     }
-                    if(data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
-                        
+                    if (data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
                         this.getUserPreference().then(() => {
                             if (this.ClockOffCompletingSFEOP) {
                                 this.domain.externalDomain.offClockOffWarn = true;
@@ -847,9 +846,9 @@ class ncClosureController extends NonconformanceController {
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
                 this.$state.go( 'app.sourceinspection.sourceresults' );
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-            }
-            if (this.domain.isShopFloorNc) {
+                let params = { "ncsn": this.ncRecord.ncsn,  "ncNumber": this.ncRecord.ncnumber, "ncStatus": this.ncRecord.ncStatus };
+                this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', params);
+            } else if (this.domain.isShopFloorNc) {
                 this.ncScope.$emit('UPDATE_STEP_NC_STATUS');
             }
         }
