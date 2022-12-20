@@ -1,4 +1,4 @@
-// LINT_TAG A2BD1E644E3D5B31418F90FC05E47353E6857587BC0861CCC62CF01AB41EFE31
+// LINT_TAG 2D563FF75C5DEE823190BE3E77D418A7432E669E12F341B81B2D54560B13097B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22115,7 +22115,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataGrid) {
             this.multiSelectedStepsForOperations = dataGrid.getSelectedRowsData();
             this.multiSelectedStepsForOperations.sort((step1, step2) => {
-                return parseInt(step1.stepOrder) - parseInt(step2.stepOrder) || parseInt(step1.stepOrderSub) - parseInt(step2.stepOrderSub);
+                return this.compareStepOrders(step1, step2);
             });
         } else {
             this.multiSelectedStepsForOperations = [];
@@ -22144,6 +22144,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getWarningMessageForInvalidStepSelection(selectedRows) {
+        selectedRows.sort((step1, step2) => {
+            return this.compareStepOrders(step1, step2);
+        });
         let completedOrStartedAlternateGrpMap = [];
         for (let step of this.domain.originalOperationGridData) {
             if (step.altOperation == 'Y' && (step.operationStatus == 'C' || step.operationStatus == 'S')) {
@@ -22161,7 +22164,14 @@ class ShopFloorExecutionController extends ComponentController {
             selectedAlternateGrpMap[step.alternateGrp] = step.stepOrder;
         }
         let validSelectedStepCnt = 0;
-        for (let step of this.domain.originalOperationGridData) {
+        let filteredOriginalList = this.domain.originalOperationGridData.filter(row => {
+            if (parseInt(row.stepOrder) > parseInt(selectedRows[0].stepOrder)) {
+                return true;
+            } else if (parseInt(row.stepOrder) == parseInt(selectedRows[0].stepOrder)) {
+                return parseInt(row.stepOrderSub) >= parseInt(selectedRows[0].stepOrderSub);
+            }
+        });
+        for (let step of filteredOriginalList) {
             let isSelected = selectedRows.map(row => row.stepSn).includes(step.stepSn);
             let readonlyOpStep = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' &&
                 (this.domain.selectedWorkOrderData.holdStepOrder < step.stepOrder ||
@@ -22186,6 +22196,16 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return (validSelectedStepCnt == selectedRows.length) ? "" : "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
+    }
+
+    compareStepOrders(step1, step2) {
+        if (parseInt(step1.stepOrder) > parseInt(step2.stepOrder)) {
+            return true;
+        } else if (parseInt(step1.stepOrder) == parseInt(step2.stepOrder)) {
+            return parseInt(step1.stepOrderSub) > parseInt(step2.stepOrderSub);
+        } else {
+            return false;
+        }
     }
 
     showWarningForInvalidStepSelection(selectedOrDeselectedStep, warningMessage) {
