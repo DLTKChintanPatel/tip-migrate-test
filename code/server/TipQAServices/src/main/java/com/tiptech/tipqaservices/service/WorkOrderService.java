@@ -1,4 +1,4 @@
-// LINT_TAG FB0102C096CA9D9FD1633E3451C68B5E2AAA0FA339620A9817BAFCA693BF4BD
+// LINT_TAG E5CF705098B831447D4585C6D72620176466EC69210C5BC62E5289FE327C3A1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,6 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -203,11 +202,15 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -2746,7 +2749,7 @@ public class WorkOrderService {
         return resultList;
     }
 
-    public SpecificInstructionReportAndDataDTO getInstructionListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException {
+    public SpecificInstructionReportAndDataDTO getInstructionListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException, IOException {
         logger.error("TWJ-8760: Starting getInstructionListForTravelerReport ");
         SpecificInstructionReportAndDataDTO response = new SpecificInstructionReportAndDataDTO();
         List<SnSpecInstructionsDTO> travelerReportInstructionList = new ArrayList<>();
@@ -2786,7 +2789,7 @@ public class WorkOrderService {
         return requestDTO;
     }
 
-    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) {
+    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) throws IOException, SQLException {
         logger.error("TWJ-8760: Starting  prepareInstructionListForTravelerReport ");
         List<SnSpecInstructionsDTO> specInstructionsDTOList = new ArrayList<>();
         List<SFEInstructionDTO> sfeInstructionList = sfeInstructionData.getInstructionData();
@@ -2800,6 +2803,11 @@ public class WorkOrderService {
                     customElementResponse, 0, "workOrderTravelerReport", sfeInstructionDTO.getSnSpecInstructionsPk());
 
             specInstruction.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
+            if (sfeInstructionDTO.getAttatchment() != null) {
+                List<AttachmentResponseDTO> visibleAttachmentsList = new ArrayList<>();
+                visibleAttachmentsList.add(sfeInstructionDTO.getAttatchment());
+                specInstruction.setVisibleAttachments(prepareVisibleAttachments(visibleAttachmentsList));
+            }
             specInstructionsDTOList.add(specInstruction);
         }
         logger.error("TWJ-8760: End of prepareInstructionListForTravelerReport " + specInstructionsDTOList);
@@ -3479,5 +3487,17 @@ public class WorkOrderService {
             operationNotesSubDTOList.add(operationNotesSubDTO);
             detailReport.setOperationNotesList(operationNotesSubDTOList);
         }
+    }
+
+    /// Currently, visible attachment only covers images
+    public List<BufferedImage> prepareVisibleAttachments(List<AttachmentResponseDTO> visibleAttachmentsList) throws IOException, SQLException {
+        /// prepare / convert visible attachments list from byte[] to buffered image for report
+        List<BufferedImage> bufferedImageOfVisibleAttachmentList = new ArrayList<>();
+        for (AttachmentResponseDTO visibleAttachment : visibleAttachmentsList) {
+            InputStream inputStream = new ByteArrayInputStream(visibleAttachment.getAttachment());
+            BufferedImage bufferedImage = ImageIO.read(inputStream);
+            bufferedImageOfVisibleAttachmentList.add(bufferedImage);
+        }
+        return bufferedImageOfVisibleAttachmentList;
     }
 }
