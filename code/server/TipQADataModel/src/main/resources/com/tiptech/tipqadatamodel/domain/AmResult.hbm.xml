@@ -131,7 +131,7 @@
       <column length="20" name="PART_GROUP"/>
     </property>
     <property name="commCode" type="string">
-      <column length="20" name="COMM_CODE"/>
+      <column length="81" name="COMM_CODE"/>
     </property>
   </class>
 

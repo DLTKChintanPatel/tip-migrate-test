@@ -720,7 +720,7 @@
       <column length="8" name="DEFAULT_INTERNAL_CONTACT2"/>
     </property>
     <property name="includeDpmoCalc" type="string">
-      <column length="1" name="INCLUDE_DPMO_CALC"/>
+      <column length="1" name="INCLUDE_DPMO_CALC" default="'F'"/>
     </property>
     <property name="lockParentVNumberFld" type="string">
       <column length="1" name="LOCK_PARENT_V_NUMBER_FLD" default="'F'">

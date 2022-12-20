@@ -43,12 +43,12 @@
 			</column>
 		</property>
 		<property name="xLabel" type="string">
-			<column name="X_LABEL" length="80">
+			<column name="X_LABEL" length="80" default="'Time'">
 				<comment>Label to show at x axis</comment>
 			</column>
 		</property>
 		<property name="yLabel" type="string">
-			<column name="Y_LABEL" length="80">
+			<column name="Y_LABEL" length="80" default="'Value'">
 				<comment>Label to show at y axis</comment>
 			</column>
 		</property>

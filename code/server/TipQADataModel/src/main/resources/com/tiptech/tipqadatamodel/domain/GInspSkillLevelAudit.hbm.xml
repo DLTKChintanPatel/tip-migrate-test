@@ -212,7 +212,7 @@
       <column name="G_INSP_SKILL_LEVEL_PK" precision="10" scale="0"/>
     </property>
     <property name="allowSupervisorOverride" type="string">
-      <column length="1" name="ALLOW_SUPERVISOR_OVERRIDE" not-null="true" default="T">
+      <column length="1" name="ALLOW_SUPERVISOR_OVERRIDE" not-null="true" default="'T'">
         <comment>Allow user to override skill level</comment>
       </column>
     </property>
@@ -220,7 +220,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_INSP_SKILL_LEVEL_AUDIT_PK" ON "G_INSP_SKILL_LEVEL_AUDIT" ("G_INSP_SKILL_LEVEL_AUDIT_PK") 
+      CREATE UNIQUE INDEX "G_INSP_SKILL_LEVEL_AUDIT_PK" ON "G_INSP_SKILL_LEVEL_AUDIT" ("G_INSP_SKILL_LEVEL_AUDIT_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -228,7 +228,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "GINSPSKILLLEVEL_AUDIT01" ON "G_INSP_SKILL_LEVEL_AUDIT" ("SKILL_LEVEL", "BUSINESS_UNIT", "REVISION") 
+      CREATE UNIQUE INDEX "GINSPSKILLLEVEL_AUDIT01" ON "G_INSP_SKILL_LEVEL_AUDIT" ("SKILL_LEVEL", "BUSINESS_UNIT", "REVISION")
     </create>
     <drop></drop>
   </database-object>
@@ -236,7 +236,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "GINSPSKILLLEVEL_AUDIT02" ON "G_INSP_SKILL_LEVEL_AUDIT" ("SKILL_LEVEL", "BUSINESS_UNIT") 
+      CREATE INDEX "GINSPSKILLLEVEL_AUDIT02" ON "G_INSP_SKILL_LEVEL_AUDIT" ("SKILL_LEVEL", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -245,7 +245,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "G_INSP_SKILL_LEVEL_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "G_INSP_SKILL_LEVEL_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -254,12 +254,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "G_INSP_SKILL_LEVEL_AUDIT_TRG" 
+
+        CREATE OR REPLACE TRIGGER "G_INSP_SKILL_LEVEL_AUDIT_TRG"
       BEFORE INSERT ON G_INSP_SKILL_LEVEL_AUDIT
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.G_INSP_SKILL_LEVEL_AUDIT_PK IS NULL) OR (NEW.G_INSP_SKILL_LEVEL_AUDIT_PK &lt; 1)) BEGIN
-        :NEW.G_INSP_SKILL_LEVEL_AUDIT_PK := G_INSP_SKILL_LEVEL_AUDIT_SEQ.NEXTVAL; 
+        :NEW.G_INSP_SKILL_LEVEL_AUDIT_PK := G_INSP_SKILL_LEVEL_AUDIT_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>

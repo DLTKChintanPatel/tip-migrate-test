@@ -23,7 +23,7 @@
             </column>
         </property>
         <property name="timeZoneId" type="string">
-            <column name="TIME_ZONE_ID" not-null="true" length="35">
+            <column name="TIME_ZONE_ID" not-null="true" length="35" default="'UTC'">
                 <comment>Time zone of current business Unit</comment>
             </column>
         </property>

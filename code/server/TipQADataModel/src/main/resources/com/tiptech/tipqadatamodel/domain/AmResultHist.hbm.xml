@@ -126,6 +126,17 @@
     <property name="instAttachmentGrp" type="long">
       <column name="INST_ATTACHMENT_GRP" not-null="true" precision="10" scale="0"/>
     </property>
+    <property name="processCode" type="string">
+      <column length="20" name="PROCESS_CODE"/>
+    </property>
+    <property name="partGroup" type="string">
+      <column length="20" name="PART_GROUP">
+        <comment>Part Group: A user-defined grouping for multiple part numbers to facilitate inspection planning and/or reporting.</comment>
+      </column>
+    </property>
+    <property name="commCode" type="string">
+      <column length="81" name="COMM_CODE"/>
+    </property>
   </class>
 
   <database-object>

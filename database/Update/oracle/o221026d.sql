@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   BusinessUnit varchar2(3 char);
   zNextId NUMBER;
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
    
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
@@ -48,7 +50,8 @@ BEGIN
                 INSERT INTO Z_NEXT_ID (BUSINESS_UNIT , FIELD_NAME , TABLE_NAME , NEXT_ID )
                     VALUES(BusinessUnit, 'LOG_ID_FOR_EACH_RUN', 'G_AGENT_LOG', max_id);
                     zNextId := 1; 
-                END;	  
+                END;
+               WHEN table_not_exists THEN NULL;
             END;
 	   END LOOP; 
 	   CLOSE business_unit_cursor; 
