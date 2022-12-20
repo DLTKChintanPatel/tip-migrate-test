@@ -1,4 +1,4 @@
-// LINT_TAG 5BCE9741FC3C8D082C723A4CFF4C80ED0A878D22145137AE7CEA350CDF1D3CFE
+// LINT_TAG 4386E1C7A359131A884D4A85F67484CE4BBDE4C7770F1E23ABB30D403E3A875
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -131,10 +131,6 @@ class NonconformanceController extends ComponentController {
         this.initModals();
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
         this.setUserEditAccessForSfe(this, shopfloorexecutiondomain);
-
-        if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-        }
     }
 
     getUserHasEditAccess(thisScope) {
@@ -5606,44 +5602,6 @@ class NonconformanceController extends ComponentController {
 
     isDisabledFromSFE() {
         return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
-    }
-
-    loadSfeQuery(workOrder) {
-        if (this.domain.sfeWorkOrder != workOrder) {
-            this.domain.sfeWorkOrder = workOrder;
-            let params = {};
-            let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
-                    {
-                        "columnValue":    121,
-                        "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                    },
-                    {
-                        "columnValue":    132,
-                        "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
-                    }
-                ]
-            };
-            let crit = [ tempCondition ];
-
-            params.queryType = "NC";
-            let q = {
-                "conditions": crit
-            };
-            params.conditions = JSON.stringify(q);
-            params.ignoreSupplierRestriction = true;
-            params.includeFailChain = true;
-
-            this.domain.setNcList({});
-            this.domain.currentGridResults = [];
-            this.domain.query = params;
-        }
-        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
-        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BC09A6CEE302D154BF5D0F797B2608EE23C8613EBE5BBBEF2138C44591083F11
+// LINT_TAG F819C021DC48EDA3881841E7C1350B816110A6DB1D06D05BC98DA605E50B49B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -253,7 +253,7 @@ class ServerLogMaintenanceController extends ComponentController {
         this.serverLogMaintenanceService.getServerLogsForEmail(params).then((data)=>{
             if (data.message == "NO_LOGS_FOUND_FOR_VARIED_REASONS" && data.failedModuleList.length > 0) {
                 let warnMessage = this.getVariMessage(data.message) + "\n"
-                    + this.getVariMessage("FAILED_MODULE_LIST").replace("%1%", data.failedModuleList.join(", "));
+                    + this.getVariMessage("LIST_OF_MODULES_WITH_NO_LOGS").replace("%1%", data.failedModuleList.join(", "));
 
                 this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (moduleLogLevelList.length > data.failedModuleList.length) {
