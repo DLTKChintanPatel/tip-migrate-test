@@ -1,4 +1,4 @@
-// LINT_TAG 1FC6B7A1C33CB5ACB7AA9376F4AA7FEEDD01C675F882B89642E85C4E2CD05642
+// LINT_TAG 5513FCE544B50325D91F28F77E1ACCEDB3B034AA0AAD4037A9BD206DFF837C7C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -278,7 +278,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data;
-        this.dataObject.isTraceBySerialNumber = data.traceBySerialNumber == "T";
+        this.dataObject.isTraceBySerialNumber = this.domain.workOrderSerializable;
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
         this.loadSerials();
@@ -904,7 +904,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk,
             "project":                 this.dataObject.gWorkOrders.project,
         };
-        
     }
     isNeedsFailChain() {
         return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain());
