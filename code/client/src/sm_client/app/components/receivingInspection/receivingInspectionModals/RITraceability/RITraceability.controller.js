@@ -1,4 +1,4 @@
-// LINT_TAG 1996739D9FAF0383495D2906EC1914308B1934362A0AB86D72F71609DEF3271A
+// LINT_TAG 6ED6427879F478618090EF9559D4203ADCF25C9A3FEB97B5A383E1262D755458
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -38,11 +38,12 @@ class RITraceabilityController extends ReceivingInspectionController {
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber) {
+                    let hostOrderNumber = !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null;
                     let newTrace = {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": shipment.hostOrderNumber,
+                        "hostOrderNumber": hostOrderNumber,
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
                     this.riTraceGridData.push(newTrace);

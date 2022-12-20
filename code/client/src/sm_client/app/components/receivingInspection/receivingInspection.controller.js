@@ -1,4 +1,4 @@
-// LINT_TAG 46B0329485D825CE3CC636699488351A146C0EDACBD612FE5B1C9E3336372A1F
+// LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -911,7 +911,8 @@ class ReceivingInspectionController extends ComponentController {
     updateHostOrderNumber(transactList) {
         let hostNumberByQty = {};
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
-            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
+            !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost)) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
