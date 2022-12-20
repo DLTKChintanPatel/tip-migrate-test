@@ -1,4 +1,4 @@
-// LINT_TAG 9760884E2CAE5E997E56679D8CAE3572FDEF79469E4F9E620453A90FB3F325E4
+// LINT_TAG 983DAD66D15710A7598798F8152A4BA970B205E27490F8DA24216804B51F5BF6
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -199,7 +199,7 @@ public class TestInspectSaveService {
         boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
                 || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())
                 || (requestDTO.isIsPass() && requestDTO.getRetestInsp() && !testInspectDAO.isNcLinkedSnTestInsp(requestDTO.getBusinessUnit(), 
-                                                        requestDTO.getSelectedSerials().get(0), 
+                                                        !isNull(requestDTO.getSelectedSerials()) && !requestDTO.getSelectedSerials().isEmpty() ? requestDTO.getSelectedSerials().get(0) : null,
                                                         requestDTO.getPartNumber(), 
                                                         requestDTO.getWorkOrder(), 
                                                         requestDTO.getOperationCode(), 
