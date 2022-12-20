@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 14/12/2022
+       date: 12/20/2022
    versions: 10.0.0.17
       issue: TWJ-8732
        desc: Modify default values for columns in a few tables.
@@ -15,7 +15,7 @@ DECLARE @ex int
 DECLARE @ex2 int
 DECLARE @cname  NVARCHAR(128);
 DECLARE @iname  NVARCHAR(128);
-select @filename = 'm221214b'
+select @filename = 'm221220c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 0

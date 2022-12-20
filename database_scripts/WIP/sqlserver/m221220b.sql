@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 14/12/2022
+   date: 12/20/2022
    versions: 10.0.0.17
    issue: TWJ-8732
    desc:  Adding default values for columns of a few tables.
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm221214a'
+select @filename = 'm221220b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

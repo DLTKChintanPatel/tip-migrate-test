@@ -1,15 +1,15 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
+   Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 12/17/2022
+   date: 12/20/2022
    versions: 10.0.0.17
    issue: TWJ-8732
    desc: Incease column size of INVENTORY_ITEM_NUMBER in TCM_TRANSACTION
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm221208z'
+select @filename = 'm221220a'
 DECLARE @res int
 DECLARE @ex int
 

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 14/12/2022
+       date: 12/20/2022
    versions: 10.0.0.17
       issue: TWJ-8732
        desc: Add default values in columns of a few tables.
@@ -16,7 +16,7 @@ DECLARE
   column_not_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o221214a';
+  filename := 'o221220b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 0 then
     Begin
