@@ -868,7 +868,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
-                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined") {
+                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" &&  element.assetInputType != "undefined") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "specificInstructions";
