@@ -1,4 +1,4 @@
-// LINT_TAG 2959601FDA50DA8A26B86A96D8EC1831086AF01906A6E6A96ED162BEB533A624
+// LINT_TAG 47A56D7B5B87F2D7EA7C803E4CAC9F45E689DF561F3BDE64F13B18323C61E1F1
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
@@ -198,7 +198,9 @@ public class TestInspectDAO extends BaseDAO{
         sb.append("select count(*) ");
         sb.append("from SN_TRANS_HIST ");
         sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        sb.append("  and (SERIALNUM = :SERIALNUM) ");
+        if (!isNull(serialNum) && !serialNum.isEmpty()) {
+            sb.append("  and (SERIALNUM = :SERIALNUM) ");
+        }
         sb.append("  and (PART_NUMBER = :PART_NUMBER) ");
         sb.append("  and (WORK_ORDER = :WORK_ORDER) ");
         sb.append("  and (OPERATION = :OPERATION) ");
@@ -210,7 +212,9 @@ public class TestInspectDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("SERIALNUM", serialNum);
+        if (!isNull(serialNum) && !serialNum.isEmpty()) {
+            query.setParameter("SERIALNUM", serialNum);
+        }
         query.setParameter("PART_NUMBER", partNumber);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION", operation);

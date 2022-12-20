@@ -1,4 +1,4 @@
-// LINT_TAG CAA3B4F1CF927003D7C166D1CDF04B20AB93523515BC6C0A6A3B125B7BC97D50
+// LINT_TAG 22F7718E4B3972FACD7B8654FFC838C38790B95AD49C65860A61864FC9AC6D7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4658,11 +4658,12 @@ public class InterfaceToTipQaDataService {
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
 
                         // Send Email for Inspection Operation Step
-                        GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                        GWorkOrderOperationSteps nextOpStep = shopFloorService.checkAndGetOpStepForCallBoardIncrement(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
                                 woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
 
-                        dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit());
+                        dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                                woOpStep.getStepOrder(), woOpStep.getStepOrderSub());
 
                         if (!isNull(nextOpStep)) {
                             shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);

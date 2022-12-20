@@ -1,4 +1,4 @@
-// LINT_TAG 9760884E2CAE5E997E56679D8CAE3572FDEF79469E4F9E620453A90FB3F325E4
+// LINT_TAG 18955C21EBF4AADD53B406BFDFD1F5C69C890C8FF2E0C9F6F8B313AEA129AC56
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
@@ -199,7 +200,7 @@ public class TestInspectSaveService {
         boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
                 || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())
                 || (requestDTO.isIsPass() && requestDTO.getRetestInsp() && !testInspectDAO.isNcLinkedSnTestInsp(requestDTO.getBusinessUnit(), 
-                                                        requestDTO.getSelectedSerials().get(0), 
+                                                        !isListNullOrEmpty(requestDTO.getSelectedSerials()) ? requestDTO.getSelectedSerials().get(0) : null,
                                                         requestDTO.getPartNumber(), 
                                                         requestDTO.getWorkOrder(), 
                                                         requestDTO.getOperationCode(), 
