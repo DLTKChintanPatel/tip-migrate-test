@@ -23,7 +23,7 @@
       <column name="R_STATUS" length="1" not-null="true" default = "'A'"/>
     </property>
     <property name="transType" type="string">
-      <column name="TRANS_TYPE" length="1" not-null="true"/>
+      <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
     </property>
     <property name="workOrder" type="string">
       <column name="WORK_ORDER" length="50"/>

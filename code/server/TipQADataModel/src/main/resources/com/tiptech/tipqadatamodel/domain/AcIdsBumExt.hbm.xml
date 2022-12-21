@@ -38,7 +38,7 @@
           </column>
       </property>
       <property name="dmViewerOnly" type="string">
-          <column length="1" name="DM_VIEWER_ONLY" not-null="true">
+          <column length="1" name="DM_VIEWER_ONLY" not-null="true" default="'F'">
               <comment>Creates user who can only view dm viewer</comment>
           </column>
       </property>
