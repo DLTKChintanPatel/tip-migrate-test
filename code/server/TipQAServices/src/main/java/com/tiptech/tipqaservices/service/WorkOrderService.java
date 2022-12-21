@@ -138,6 +138,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -2708,6 +2709,8 @@ public class WorkOrderService {
 
             List<SFEInstructionDTO> sfeInstructions = new ArrayList<>();
             if(request.isIncludeInstructions()) {
+
+                logger.debug("TWJ-8825: Started Fetching Instruction Text");
                 SpecificInstructionReportAndDataDTO resp = getInstructionListForTravelerReport(detailReport, workOrder, businessUnit);
                 List<SnSpecInstructionsDTO> instructionList = resp.getTravelerReportInstructionList();
                 addBreakToSpecInstructionsHtmlText(instructionList);
@@ -3448,13 +3451,19 @@ public class WorkOrderService {
 
         return instruction;
     }
+
     private void addBreakToSpecInstructionsHtmlText(List<SnSpecInstructionsDTO>instructionList){
         for(SnSpecInstructionsDTO instruction: instructionList){
         logger.error("TWJ-8760: Starting  addBreakToSpecInstructionsHtmlText ");
             List<SpecificInstructionEditorDTO> specInstructionEditorDTO = instruction.getSpecInstructionEditorDTO();
             for(SpecificInstructionEditorDTO specInstruction : specInstructionEditorDTO) {
                 String text = specInstruction.getText();
+                logger.debug("TWJ-8825: Spec Inst text before adding breaks: \n" + text + "\n\n");
                 String modifiedText =  StringHelper.replaceUnsupportedHtmlTagsInJasper(text);
+                logger.debug("TWJ-8825: Spec Inst text after adding breaks: \n" + modifiedText + "\n\n");
+                logger.debug("TWJ-8825: Does spec inst has image: \n" + !isNull(specInstruction.getImage()) + "\n\n");
+                logger.debug("TWJ-8825: Does spec inst has html table: \n" + !isNull(specInstruction.getHtmlTable()) + "\n\n");
+                logger.debug("TWJ-8825: Does spec inst has dataSegment: \n" + ListUtils.isListNullOrEmpty(specInstruction.getDataSegmentTypesDTO()) + "\n\n");
                 specInstruction.setText(modifiedText);
             }
 
