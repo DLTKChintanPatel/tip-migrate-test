@@ -11,6 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
+DECLARE @ex1 int
 select @filename = 'm211124j'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
@@ -26,10 +27,14 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-    SET @ex = dbo.indexExists('G_AGENT_LOG_HEADER', 'G_AGENT_LOG_HEADER001');
-    IF @ex < 1
+    SET @ex1 = dbo.tableExists('G_AGENT_LOG_HEADER');
+    IF @ex1 = 1
     BEGIN
+        SET @ex = dbo.indexExists('G_AGENT_LOG_HEADER', 'G_AGENT_LOG_HEADER001');
+        IF @ex < 1
+        BEGIN
         CREATE INDEX G_AGENT_LOG_HEADER001 ON G_AGENT_LOG_HEADER (SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT);
+        END
     END;
 
     SET @ex = dbo.indexExists('G_AUDIT', 'G_AUDIT002');

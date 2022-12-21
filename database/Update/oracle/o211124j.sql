@@ -13,6 +13,9 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+   
 BEGIN
   filename := 'o211124j';
   res := update_begin_step(filename, '10.0.0.16');
@@ -32,6 +35,8 @@ BEGIN
       execute immediate 'CREATE INDEX G_AGENT_LOG_HEADER001 ON G_AGENT_LOG_HEADER (SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT)';
     EXCEPTION
       WHEN object_exists THEN
+      NULL;
+      WHEN table_not_exists THEN
       NULL;
     END;
 	
