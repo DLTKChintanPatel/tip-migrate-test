@@ -3261,8 +3261,8 @@
                 <h5 class="modal-title text-left pull-left">{{vm.vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                 <div class="pull-right">
                     <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
-                    ng-disabled="!vm.domain.selectedGroupManagementWoTabListingRow.startLoginId || !vm.disableSetWorkingQuantity()" 
-                    ng-hide="vm.userData.businessUnitObj.allowClockMultipleOp != 'T'"
+                    ng-disabled="!vm.domain.selectedGroupManagementWoTabListingRow.startLoginId || !vm.disableSetWorkingQuantity() || vm.domain.serializedGroup" 
+                    ng-hide="vm.userData.businessUnitObj.allowClockMultipleOp != 'T' || !vm.inGroupManagementWoTab"
                     ng-attr-title="{{vm.vari[0].CLOCK_ON}}"
                     ng-click="vm.initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></button>
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.groupManagementCancelClicked()">{{vm.vari[0].CANCEL}}</button>

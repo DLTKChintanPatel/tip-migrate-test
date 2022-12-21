@@ -1,4 +1,4 @@
-// LINT_TAG F85854F4C7B778E6D001606B3E16D4F0AFFA797548F22DE2A960A7EA2F849C83
+// LINT_TAG 7694569139BAF8B352416833D7BFB972BA8D0AD2A107838E674C3E212D2973DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16787,6 +16787,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.showGroupManagementFooter = false;
         this.goToGroupManagementWorkOrderTab(this.domain.preserveGroupManageWoTabRowSelection);
         this.domain.preserveGroupManageWoTabRowSelection = false;
+        this.inGroupManagementWoTab = true;
     }
 
     setGroupInfo() {
@@ -16820,6 +16821,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         }
         this.domain.showGroupManagementFooter = false;
+        this.inGroupManagementWoTab = false;
         // this.populateGroupListing(this.domain.selectedGroupOperationListRows);
     }
 
