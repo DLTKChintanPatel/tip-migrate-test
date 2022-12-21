@@ -1,4 +1,4 @@
-// LINT_TAG EE67C602D25A6E626EEADD33222FFDBA4C42E8F717D482650033982C6E2CEEC9
+// LINT_TAG 2D9261950D9136A3CEA62556BC49C003CF3C49BF78178A469FB328E3AC13B313
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -164,6 +164,7 @@ import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockStateForMultipleStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataApiRequestDTO;
@@ -182,6 +183,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchWithSerialRelationDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
@@ -281,6 +283,8 @@ import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockAPIResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockOnWOStepOrderStepOrderSub;
+import com.tiptech.tipqaservices.dto.SFEClockStateForMultipleStepResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
@@ -309,6 +313,7 @@ import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeMultipleClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityBatchCreateInfoDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
@@ -2266,6 +2271,16 @@ public class ShopFloorService {
 
         List<SfeClockApiDTO> sfeClockList = sfeClockDAO.getSfeClockApiData(req);
         response.setSfeClockList( sfeClockList );
+        return response;
+    }
+
+    public SfeMultipleClockOnOffResponseDTO saveDataWhenMultipleClockOnClockOffRecord(SaveMultipleDataClockOnClockOffRequestDTO req) throws Exception {
+        SfeMultipleClockOnOffResponseDTO response = new SfeMultipleClockOnOffResponseDTO();
+        List<SfeClockOnOffResponseDTO> sfeClockOnOffDataList= new ArrayList<>();
+        for( SaveDataClockOnClockOffRequestDTO clockOnClockOffData : req.getMultipleClockOnClockOffDataList()) {
+            sfeClockOnOffDataList.add(saveDataWhenClockOnClockOffRecord(clockOnClockOffData));
+        }
+        response.setSfeClockMultipleOnOffDataList(sfeClockOnOffDataList);
         return response;
     }
 
@@ -6616,12 +6631,13 @@ public class ShopFloorService {
         }
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
 
-        List<SfeClockSubDTO> sfeClockList = null;
-
-        if (busUnit != null && "T".equals(busUnit.getAllowClockMultipleOp())) {
-            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), null, null, null, null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId());
-        } else {
-            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId());
+        List<SfeClockSubDTO> sfeClockList = new ArrayList<>();
+        for(SFEClockOnWOStepOrderStepOrderSub object : req.getWorkOrderStepOrderStepOrderSubList()) {
+            if (busUnit != null && "T".equals(busUnit.getAllowClockMultipleOp())) {
+                sfeClockList.addAll(sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), object.getWorkOrder(), null, null, null, null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId()) );
+            } else {
+                sfeClockList.addAll(sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), object.getWorkOrder(), req.getOperationCode(), object.getStepOrder(), object.getStepOrderSub(), null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId()) );
+            }
         }
 
         if(!sfeClockList.isEmpty()) {
@@ -7124,6 +7140,7 @@ public class ShopFloorService {
                             batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());
                             batchDto.setTemplateRouteRevUsed(workOrderData.getTemplateRouteRevUsed());
+                            batchDto.setHostOrganization(workOrderData.getHostOrganization());
                             batchDto.setOpenNcCount(workOrderDAO.getOpenNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));
                             batchDto.setClosedNcCount(workOrderDAO.getClosedNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
@@ -9035,6 +9052,17 @@ public class ShopFloorService {
             }
         }
         return null;
+    }
+
+    public SFEClockStateForMultipleStepResponseDTO getClockStateForMultipleStep(SFEClockStateForMultipleStepRequestDTO req) {
+        SFEClockStateForMultipleStepResponseDTO response = new SFEClockStateForMultipleStepResponseDTO();
+        List<SFEClockDTO> sfeClockStateList = new ArrayList<>();
+        for( SFEClockRequestDTO sfeClockData : req.getSfeClockMultipleStep()) {
+            SFEClockDTO clockState = getClockState(sfeClockData);
+            sfeClockStateList.add(clockState);
+        }
+        response.setSfeClockStateForMultipleStepList(sfeClockStateList);
+        return response;
     }
 }
 

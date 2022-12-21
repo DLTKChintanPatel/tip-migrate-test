@@ -1,4 +1,4 @@
-// LINT_TAG 8DBFDED48B575481997C86AE4E21DFEE4A8ED572867264C486602AD3F859A1B9
+// LINT_TAG 47E8E9A735219C9B4CD11A02A578010F1D7C0A0E0F1DAB0E990245C25A29065B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockedInDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockStateForMultipleStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
@@ -46,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
@@ -61,7 +64,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
-import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BatchInformationForWorkOrdersRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
@@ -92,6 +94,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockStateForMultipleStepResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
@@ -111,6 +114,7 @@ import com.tiptech.tipqaservices.dto.SfeBatchLockRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeMultipleClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupDeleteRequestDTO;
@@ -418,6 +422,20 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Unexpected exception: " + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveMultipleClockOnClockOffRecord", method = RequestMethod.PUT)
+    public @ResponseBody
+    SfeMultipleClockOnOffResponseDTO saveMultipleClockOnClockOffRecord(@RequestBody SaveMultipleDataClockOnClockOffRequestDTO req) {
+        SfeMultipleClockOnOffResponseDTO response = null;
+        try {
+            response = shopFloorService.saveDataWhenMultipleClockOnClockOffRecord(req);
+        } catch (Exception e) {
+            response = new SfeMultipleClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Unexpected exception: " + e.getMessage());
         }
@@ -1733,5 +1751,19 @@ public class ShopFloorController {
             operationCodeResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return operationCodeResponseDTO;
+    }
+
+    @RequestMapping(value = "sf/getClockStateForMultipleStep", method = RequestMethod.PUT)
+    public @ResponseBody
+    SFEClockStateForMultipleStepResponseDTO getClockStateForMultipleStep(@RequestBody SFEClockStateForMultipleStepRequestDTO req) {
+        SFEClockStateForMultipleStepResponseDTO response = null;
+        try {
+            response = shopFloorService.getClockStateForMultipleStep(req);
+        } catch (Exception e) {
+            response = new SFEClockStateForMultipleStepResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 }

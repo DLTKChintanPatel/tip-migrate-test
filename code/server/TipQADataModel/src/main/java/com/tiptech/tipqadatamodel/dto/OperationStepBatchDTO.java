@@ -1,4 +1,4 @@
-// LINT_TAG 9788593CF30E9AA0940BD1D018A938C079FAB6D4FAFD3793DF03411DB2D1CB90
+// LINT_TAG 7449174035E0AB24D23E9828EDF2A2C3FE53E8D87F59E8D0D180C1E4EE7F8D6B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -48,6 +48,9 @@ public class OperationStepBatchDTO {
     private String reworkStep;
     private long gworkOrderOperStepsPk;
     private Long GOperationHistPk;
+    private String workCenter;
+    private String deptCode;
+    private String fromHost;
 
     //Group related fields
     private long sfeWorkOrderGroupsPk;
@@ -79,6 +82,7 @@ public class OperationStepBatchDTO {
     private String templateRouterCodeUsed;
     private Long templateRouteRevUsed;
     private Long templateRouteNumberUsed;
+    private String hostOrganization;
 
 
 
@@ -603,5 +607,37 @@ public class OperationStepBatchDTO {
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+
+    public void setDeptCode(String deptCode) {
+        this.deptCode = deptCode;
+    }
+
+    public String getFromHost() {
+        return fromHost;
+    }
+
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
     }
 }
