@@ -1,4 +1,4 @@
-// LINT_TAG 1A6DD3FD2A4C05EC44EA79FFF40D66AD80BFB4C39B969B49A8B134978ED1213F
+// LINT_TAG 85614E697C9E5EC3A59D00921837317274765DBEB7D27FD26BB8C4612BCF3229
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4553,6 +4553,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    saveMultipleClockOnClockOffData(params) {
+        return this.doPut('sf/saveMultipleClockOnClockOffRecord', params);
     }
 
     saveMultiClockOffRecords(params) {
@@ -11267,6 +11271,10 @@ class DataService {
 
     deleteServerLogEmailAttachments(params, hideLoadPanel) {
         return this.doPut('deleteServerLogEmailAttachments', params, hideLoadPanel);
+    }
+
+    getClockStateForMultipleStep(params) {
+        return this.doPut("sf/getClockStateForMultipleStep", params);
     }
 
     static factory($q, $http, restService) {
