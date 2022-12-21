@@ -1,4 +1,4 @@
-// LINT_TAG F649A16AD83FC07C7520E81AC1CD718A34A54A56F0843191D1ADCEFC34BB3755
+// LINT_TAG C40D3566194C866784FD5802744DC80E9D123D869147219E32ABA09B823776AE
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -166,7 +166,13 @@ class ServerLogMaintenanceService {
             "module":    lang.OUTBOUND_INTERFACE_LOGS,
             "moduleKey": lang.OUTBOUND_AGENT_LOGS,
             "logButton": ""
-        } ];
+        },
+        {
+            "module":    lang.COMMON_LOGS,
+            "moduleKey": lang.COMMON_LOGS,
+            "logButton": ""
+        }
+        ];
     }
 
     static factory(dataService) {

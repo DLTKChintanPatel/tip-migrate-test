@@ -1,4 +1,4 @@
-// LINT_TAG 47C22756A458951E121ACCB25293B53CD38F95CAA8B821DFFF6D92725F2C3C88
+// LINT_TAG 693C6AA45B4B49A7383E5C5506E99A77DB2AA54BE5CE79C7EF3FB331BA46A9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,7 @@ class TransactionInAndOutWarningController {
         $('#transactionInAndOutWarningId').on('shown.bs.modal', function () {
             $(document).off('focusin.modal');
         });
+        this.allowContinue = false;
         this.transactionInAndOutWarningListGridConfig = this.getTransactionInAndOutWarningListGridConfig();
         this.transactionInAndOutWarningListGridData = [];
     }
@@ -45,6 +46,9 @@ class TransactionInAndOutWarningController {
             if (!e.data.takeConfirmation) {
                 e.cancel = true;
             }
+            //check all rows for allowing continue. Ok button will be disabled if not all rows are marked continue
+            let uncheckedrows = this.transactionInAndOutWarningListGridData.filter(row => row.continue == false);
+            uncheckedrows.length > 0 ? this.allowContinue = false : this.allowContinue = true;
         };
         return gridConfig;
     }
@@ -106,6 +110,7 @@ export function openTransactionInAndOutWarningModal(pageScope, invalidInventoryL
     parentScope = pageScope;
     if (thisScope) {
         thisScope.transactionInAndOutWarningListGridData = invalidInventoryList ? invalidInventoryList : [];
+        thisScope.allowContinue = false;
     }
     angular.element('#transactionInAndOutWarningId').modal('show');
 }

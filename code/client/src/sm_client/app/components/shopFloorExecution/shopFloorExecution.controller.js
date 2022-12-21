@@ -1,4 +1,4 @@
-// LINT_TAG A2BD1E644E3D5B31418F90FC05E47353E6857587BC0861CCC62CF01AB41EFE31
+// LINT_TAG C83405A451C53CE09C50175AE98760D4A39A9F2E17C6D119A0E22C5512513C2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -194,6 +194,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.inventoryCheckCalledInternally = false;
         this.lowerLevelIdToElementMap = {};
         this.multiSelectedStepsForOperations = [];
+        this.completedSteps = [];
         this.isValidationNeededOnStepSelectionChanged = true;
         this.domain.isMultipleOperationStepSelected = false;
         if (this.vari) {
@@ -343,7 +344,7 @@ class ShopFloorExecutionController extends ComponentController {
         //Auto focus input field when page opens
         angular.element('#qeInput').focus();
 
-        this.operationNotes = null;
+        this.domain.operationNotes = null;
         this.operationAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "G",
@@ -9812,7 +9813,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { "data": data.message });
                     } else {
-                        this.operationNotes = data;
+                        this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         this.isOperationNotesEdited = false;
                         this.addRedBorderToShopDataButton();
@@ -9845,7 +9846,7 @@ class ShopFloorExecutionController extends ComponentController {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
                 "stepSn":                 operationStepObj.stepSn,
-                "text":                   this.operationNotes.text,
+                "text":                   this.domain.operationNotes.text,
                 "stepOrderAttachmentGrp": operationStepObj.stepOrderAttachmentGrp,
                 "businessUnit":           this.userData.businessUnit
             };
@@ -9855,7 +9856,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { "data": data.message });
                     } else {
-                        this.operationNotes = data;
+                        this.domain.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
                         let failedOpList = this.getIncompleteOperationsList(groupManagementInfo, true);
@@ -10782,7 +10783,8 @@ class ShopFloorExecutionController extends ComponentController {
     isIncompletePriorStepOrder(operationStep, operationStepList, completeAll) {
         let stepNotComplete = false;
         if (completeAll) {
-            stepNotComplete = (operationStep.operationStatus != "C");
+            stepNotComplete = (operationStep.operationStatus != "C") &&
+                !this.completedSteps.some(step => step.stepOrder == operationStep.stepOrder && step.stepOrderSub == operationStep.stepOrderSub);
         } else {
             stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
         }
@@ -21713,7 +21715,7 @@ class ShopFloorExecutionController extends ComponentController {
         // }
         // let opRecord = this.domain.opGridResults[this.domain.opResIndex];
         // return opRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text)
-        return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
+        return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.domain.operationNotes) && !this.isNullOrEmpty(this.domain.operationNotes.text);
     }
 
     clearLocalStorage () {
@@ -22091,6 +22093,7 @@ class ShopFloorExecutionController extends ComponentController {
     async completeMultipleSteps() {
         this.prepareSelectedStepsForCompletion();
         let completedSteps = 0;
+        this.completedSteps = [];
         for (let step of this.multiSelectedStepsForOperations) {
             let hasSkill = await this.setCurrentOperation(step, this);
             if (!hasSkill) {
@@ -22104,10 +22107,12 @@ class ShopFloorExecutionController extends ComponentController {
                 break;
             } else {
                 completedSteps++;
+                this.completedSteps.push(step);
             }
         }
         this.domain.completingMultipleSteps = false;
         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() => this.advanceOperation());
+        this.completedSteps = [];
     }
 
     prepareSelectedStepsForCompletion() {
@@ -22115,7 +22120,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataGrid) {
             this.multiSelectedStepsForOperations = dataGrid.getSelectedRowsData();
             this.multiSelectedStepsForOperations.sort((step1, step2) => {
-                return parseInt(step1.stepOrder) - parseInt(step2.stepOrder) || parseInt(step1.stepOrderSub) - parseInt(step2.stepOrderSub);
+                return this.compareStepOrders(step1, step2);
             });
         } else {
             this.multiSelectedStepsForOperations = [];
@@ -22144,6 +22149,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getWarningMessageForInvalidStepSelection(selectedRows) {
+        selectedRows.sort((step1, step2) => {
+            return this.compareStepOrders(step1, step2);
+        });
         let completedOrStartedAlternateGrpMap = [];
         for (let step of this.domain.originalOperationGridData) {
             if (step.altOperation == 'Y' && (step.operationStatus == 'C' || step.operationStatus == 'S')) {
@@ -22161,7 +22169,14 @@ class ShopFloorExecutionController extends ComponentController {
             selectedAlternateGrpMap[step.alternateGrp] = step.stepOrder;
         }
         let validSelectedStepCnt = 0;
-        for (let step of this.domain.originalOperationGridData) {
+        let filteredOriginalList = this.domain.originalOperationGridData.filter(row => {
+            if (parseInt(row.stepOrder) > parseInt(selectedRows[0].stepOrder)) {
+                return true;
+            } else if (parseInt(row.stepOrder) == parseInt(selectedRows[0].stepOrder)) {
+                return parseInt(row.stepOrderSub) >= parseInt(selectedRows[0].stepOrderSub);
+            }
+        });
+        for (let step of filteredOriginalList) {
             let isSelected = selectedRows.map(row => row.stepSn).includes(step.stepSn);
             let readonlyOpStep = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' &&
                 (this.domain.selectedWorkOrderData.holdStepOrder < step.stepOrder ||
@@ -22186,6 +22201,16 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return (validSelectedStepCnt == selectedRows.length) ? "" : "STEP_CANNOT_BE_SELECTED_OR_DESELECTED_FOR_COMPLETION";
+    }
+
+    compareStepOrders(step1, step2) {
+        if (parseInt(step1.stepOrder) > parseInt(step2.stepOrder)) {
+            return true;
+        } else if (parseInt(step1.stepOrder) == parseInt(step2.stepOrder)) {
+            return parseInt(step1.stepOrderSub) > parseInt(step2.stepOrderSub);
+        } else {
+            return false;
+        }
     }
 
     showWarningForInvalidStepSelection(selectedOrDeselectedStep, warningMessage) {

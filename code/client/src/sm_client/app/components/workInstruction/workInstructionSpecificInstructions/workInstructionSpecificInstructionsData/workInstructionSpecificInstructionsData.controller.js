@@ -1059,6 +1059,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     updateRecordsToElementsRelation() {
         var elements = document.getElementsByClassName("customElement");
+        $log.info("elements ===>", elements);
         let elementIds = [];
         let elementList = [];
         for (var i = 0; i < elements.length; i++) {
@@ -1070,7 +1071,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
-                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined") {
+                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" && element.assetInputType != "undefined")  {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "specificInstructions";
