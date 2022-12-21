@@ -1,4 +1,4 @@
-// LINT_TAG 54726A0E1BB2E02D03A6B6359943C458B2ECF8F3419762DCE4851F7DB2FBB303
+// LINT_TAG 5DD53B18AA08FF9F20C85727A6658C25D3C65D93F747ABB8322531F56DDBD66F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -148,7 +148,7 @@ class WOOpStepRelController extends MasterDataController {
                     'processCode',
                     'toolNum',
                     'skillLevel',
-                    'stepOrderSub'
+                    'mfgPercentageCmplt'
                 ];
                 datagrid.beginUpdate();
                 for (let column of columns) {
@@ -1010,7 +1010,7 @@ class WOOpStepRelController extends MasterDataController {
                         self.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "mfgPercentageCmplt") {
-                    e.editorOptions.onValueChanged = function (args) {
+                    e.editorOptions.onValueChanged = (args) => {
                         $log.info('onValueChanged', args);
                         if (!self.opRecordedEdited) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -1019,6 +1019,7 @@ class WOOpStepRelController extends MasterDataController {
                         self.domain.recordEdited = true;
                         self.opRecordedEdited = true;
                     };
+                    e.editorOptions.format = "#0";
                 }
             }
         };
