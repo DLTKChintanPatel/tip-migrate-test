@@ -1,4 +1,4 @@
-// LINT_TAG F62EE361B2D7D18DB261423E57F9748D144A290E1A9C9EE4831BF6BDFF49A64B
+// LINT_TAG 88FC779B0689F5CFD52767E256319C8F4C17FC6C00AD1DEAB18F92BB99A338C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -400,7 +400,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
-            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder) {
+            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.stateParams.fromModule !== "IP") {
                 // Creating new NC from ShopFloor
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
@@ -5448,7 +5448,7 @@ class NcIdentificationController extends NonconformanceController {
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
         }
-        if (this.stateParams.fromModule == "IP" && modlink) {
+        if ((this.stateParams.fromModule == "IP") && modlink) {
             this.ncRecord.ncPn = this.ncRecord.ncPn ? this.ncRecord.ncPn : rec.partNumber;
             this.ncRecord.ncPnDesc = this.ncRecord.ncPnDesc ? this.ncRecord.ncPnDesc : rec.partDesc;
             this.ncRecord.planner = this.ncRecord.planner ? this.ncRecord.planner : rec.partPlanner;
@@ -5461,7 +5461,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.partFamily = this.ncRecord.partFamily ? this.ncRecord.partFamily : rec.partFamily;
             this.ncRecord.mslLevel = this.ncRecord.mslLevel ? this.ncRecord.mslLevel : rec.mslLevel;
             this.ncRecord.unitOfMeasure = this.ncRecord.unitOfMeasure ? this.ncRecord.unitOfMeasure : rec.unitOfMeasure;
-            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.productGroup;
+            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.prodGroup;
             this.ncRecord.productSubgroup = this.ncRecord.productSubgroup ? this.ncRecord.productSubgroup : rec.productSubgroup;
             this.ncRecord.ncEndItemSn = this.ncRecord.ncEndItemSn ? this.ncRecord.ncEndItemSn : rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;

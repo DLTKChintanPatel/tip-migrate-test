@@ -1,4 +1,4 @@
-// LINT_TAG 2FB750BF71AB4FD1F83DC0BCFA769ED5399281062B8C60A5D0C317E4E72B4F26
+// LINT_TAG 1A6DD3FD2A4C05EC44EA79FFF40D66AD80BFB4C39B969B49A8B134978ED1213F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11251,6 +11251,22 @@ class DataService {
 
     getModuleLicenseUsageData() {
         return this.doPut("getModuleLicenseUsageData");
+    }
+
+    getServerLogs(params) {
+        return this.doPut('getServerLogs', params);
+    }
+
+    getServerLogsForEmail(params) {
+        return this.doPut('getServerLogsForEmail',  params);
+    }
+
+    sendServerLogEmail(params) {
+        return this.doPut('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params, hideLoadPanel) {
+        return this.doPut('deleteServerLogEmailAttachments', params, hideLoadPanel);
     }
 
     getClockStateForMultipleStep(params) {

@@ -375,7 +375,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
             let data = [];
             let param = {
-                "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
+                "ncTaskPlanTemplateLowPk": this.selectedTaskCode.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
                 "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
                 "businessUnit":            this.userData.businessUnit,
                 "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
@@ -427,6 +427,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         gridConfig.columns = self.ncTaskPlanTemplateResultService.getListGridColumns(this.vari[0], this.taskPlanTypeList);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": '!vm.domain.screenIsViewOnly',
@@ -694,6 +697,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.multiSelectTaskCodeFindForm = false;
         openNcTaskCodeFindForm(this, false);
     }
+    
 
     ncTaskCodeFindFormGridClickOK(data) {
         angular.element('#taskCodeQuery').modal('hide');

@@ -1,4 +1,4 @@
-// LINT_TAG CE1F723E93065F40E47A1AD400AA96D41D07CDE28A8637CC864778B9210804DC
+// LINT_TAG F6BE59BA4B1C5525F1BCCB675CDCA129C648AEEEB4EB4262D736FC95EF202CA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -56,6 +56,12 @@ class SfeListController extends ShopFloorExecutionController {
                 self.springlogout();
             }
         });
+
+        let queryParams = lodash.get($stateParams, "data.params", null);
+        // Previous grid data needs to be cleared when $stateParams has new query
+        if (queryParams) {
+            this.domain.clearInfoWo();
+        }
         this.vari = this.dataService.returnLanguage();
         if (this.vari) {
             this.conditionOperatorList = [

@@ -1,4 +1,4 @@
-// LINT_TAG 7A61C61463206D9463A0C51735E49098521D8FC8BE672960B9FC08D091A72479
+// LINT_TAG 4347E6EAE2BB32FFDB6D9AB43EC8440AE7BE912F5771AEC28894E023841D85E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,7 +7,6 @@ import { openNonconformanceFindForm } from '../nonconformanceFindForm/nonconform
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import lodash from 'lodash';
-import e from 'express';
 
 var parentScope = {};
 var scthis;
@@ -319,7 +318,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiOn() {
         $log.info("sfeClockMultiOn");
-        if (this.timeChargeType == 'L' && !this.validateLessSerialOnSelectedWorkOrderBeforeClockingOn() && !this.fromGroupManagement) {
+        if (this.timeChargeType == 'L' && !this.validateLessSerialOnSelectedWorkOrderBeforeClockingOn()) {
             return;
         }
         if (this.checkAuthenticationMulti()) {
@@ -333,50 +332,31 @@ class SFEClockController extends ComponentController {
             .find(timeEntry => timeEntry.loginid == this.loginid && (timeEntry.transactType == 'I' || timeEntry.modified)
                 && newRecord.workOrder == timeEntry.workOrder && newRecord.stepOrder == timeEntry.stepOrder && newRecord.stepOrderSub == timeEntry.stepOrderSub);
         if (existingRecord) {
-            if (!this.fromGroupManagement) {
-                this.messageDialogBoxService
-                    .show(this.getVariMessage('ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+            this.messageDialogBoxService
+                .show(this.getVariMessage('ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;
     }
 
-    getNewClockRec(currentDateTime, wORelatedData, stepOrderRealtedData) {
-        let newRecord = this.newClockRec(currentDateTime, wORelatedData, stepOrderRealtedData);
+    insertNewClockedInRecordInGrid(currentDateTime) {
+        let newRecord = this.newClockRec(currentDateTime);
         newRecord.modified = true;
         newRecord.loginid = this.loginid;
         newRecord.onFlag = true;
-        return newRecord;
-    }
-
-    validateNewClockDataAndAddToGrid(newRecord) {
+        if (this.isForExternalDataSend) {
+            newRecord.timeChargeType = this.timeChargeType;
+            if (this.timeChargeType == "L") {
+                let nullableColumns = [ "stepOrder", "stepOrderSub" ];
+                nullableColumns.forEach(column => newRecord[column] = newRecord[column] == 0 ? null : newRecord[column]);
+            } else {
+                this.clearFieldsForNonLaborChargeType(newRecord);
+            }
+        }
         if (this.validateClockMultiOn(newRecord)) {
             this.sfeClockGridData.push(newRecord);
             this.sfeClockGridOldData.push(newRecord);
             this.confirmButtonDisabled = false;
-        }
-    }
-
-    insertNewClockedInRecordInGrid(currentDateTime) {
-        if (this.fromGroupManagement) {
-            let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
-            for ( let i = 0; i < groupManagementGridData.length; i++ ) {
-                let newRecord = this.getNewClockRec(currentDateTime, groupManagementGridData[i], groupManagementGridData[i]);
-                this.validateNewClockDataAndAddToGrid(newRecord);
-            }
-        } else {
-            let newRecord = this.getNewClockRec(currentDateTime, this.sfeDomain.selectedWorkOrderData, this.sfeDomain.currentOperationInfo.woOperationStepRecord);
-            if (this.isForExternalDataSend) {
-                newRecord.timeChargeType = this.timeChargeType;
-                if (this.timeChargeType == "L") {
-                    let nullableColumns = [ "stepOrder", "stepOrderSub" ];
-                    nullableColumns.forEach(column => newRecord[column] = newRecord[column] == 0 ? null : newRecord[column]);
-                } else {
-                    this.clearFieldsForNonLaborChargeType(newRecord);
-                }
-            }
-            this.validateNewClockDataAndAddToGrid(newRecord);
         }
     }
 
@@ -530,70 +510,13 @@ class SFEClockController extends ComponentController {
             return false;
         }
         if (clockInDataList.length) {
-            if (!this.fromGroupManagement) {
-                const noError = await this.getState(true, true);
-                if (noError) {
-                    this.sfeMultiClockProcessInternalClockInBeforeSave(clockInDataList);
-                }
-                return false;
-            } else {
-                let stepListToGetClockState = [];
-                let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
-                for ( let i = 0 ; i < groupManagementGridData.length; i++ ) {
-                    if (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T' && groupManagementGridData[i].fromHost != 'T') {
-                        let warningMessage = this.vari[0].COULD_NOT_CLOCK_ONTO_NON_HOST_STEP + '\n'
-                                        + this.vari[0].OPERATION + ': ' + groupManagementGridData[i].operationCode + '\n'
-                                        + this.vari[0].STEP + ': ' + groupManagementGridData[i].stepOrder + '\n'
-                                        + this.vari[0].SUBSTEP + ': ' + groupManagementGridData[i].stepOrderSub + '\n' + this.vari[0].SKIP_CLOCK_ON;
-
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        stepListToGetClockState.push(groupManagementGridData[i]);
-                    }
-                }
-                const noError = await this.getClockStateForAllRow(stepListToGetClockState);
-                if (noError) {
-                    let stepListToClockIn = [];
-                    for (let i = 0; i < stepListToGetClockState.length; i++ ) {
-                        //check which step is already clocked in, for that step show PREVENT-AG-0002 message, otherwise add to stepListToClockIn list to clock on
-                    }
-                    //call clock in method
-                    return false;
-                }
+            const noError = await this.getState(true, true);
+            if (noError) {
+                this.sfeMultiClockProcessInternalClockInBeforeSave(clockInDataList);
             }
+            return false;
         }
         return true;
-    }
-
-    getClockStateForAllRow(stepListToGetClockState) {
-        let paramsList = [];
-        for ( let i = 0; i < stepListToGetClockState.length; i++ ) {
-            let object =  {};
-            object.loginId = this.userId;
-            object.businessUnit = this.userData.businessUnit;
-            object.workOrder = stepListToGetClockState[i].workOrder;
-            object.operationCode = stepListToGetClockState[i].operationCode;
-            object.stepOrder = stepListToGetClockState[i].stepOrder ? stepListToGetClockState[i].stepOrder : 0;
-            object.stepOrderSub = stepListToGetClockState[i].stepOrderSub ? stepListToGetClockState[i].stepOrderSub : null;
-            paramsList.push(object);
-        }
-        let param = {
-            "sfeClockMultipleStep": paramsList
-        };
-
-        let self = this;
-        return this.dataService.getClockStateForMultipleStep(param).then(data => {
-            $log.info('getClockState: ', data);
-            if (data.data.message) {
-                self.warningMessage = self.getVariMessage(data.data.message);
-                self.failOnWarn = true;
-                angular.element('#sfeClockWarning').modal('show');
-                return false;
-            } else {
-                self.multipleStepClockState = data.data.sfeClockStateForMultipleStepList;
-                return true;
-            }
-        });
     }
 
     sfeMultiCLockSaveForInternalSingleClockIn(sfeClock) {
@@ -846,23 +769,23 @@ class SFEClockController extends ComponentController {
         this.setFocusToBarcodeInput("barCodeInputSfeClockOnModal");
     }
 
-    newClockRec(currentDateTime, wORelatedData, stepOrderRealtedData) {
+    newClockRec(currentDateTime) {
         let sfeClock = {
             "clockSn":        0,
             "loginid":        this.userId,
-            "workOrder":      wORelatedData ? wORelatedData.workOrder : null,
-            "operationCode":  stepOrderRealtedData ? stepOrderRealtedData.operationCode : null,
+            "workOrder":      lodash.get(this, "sfeDomain.selectedWorkOrderData.workOrder", null),
+            "operationCode":  lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode", null),
             "timeChargeType": "L",
-            "orgId":          wORelatedData ? wORelatedData.hostOrganization : null,
+            "orgId":          lodash.get(this, "sfeDomain.selectedWorkOrderData.hostOrganization", null),
             "transactType":   "I",
-            "stepOrder":      stepOrderRealtedData ? stepOrderRealtedData.stepOrder : 0,
-            "stepOrderSub":   stepOrderRealtedData ? stepOrderRealtedData.stepOrderSub : 0,
-            "workCenter":     stepOrderRealtedData ? stepOrderRealtedData.workCenter : null,
+            "stepOrder":      lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder", 0),
+            "stepOrderSub":   lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub", 0),
+            "workCenter":     lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter", null),
             "clockInOutTime": currentDateTime ? currentDateTime : null,
             "businessUnit":   this.userData.businessUnit,
             "laborType":      this.isNullOrEmptyZeroAsNotNull(this.laborType) ? "REG" : this.laborType,
             "rejectDocument": this.ncNumber,
-            "deptNum":        stepOrderRealtedData ? stepOrderRealtedData.deptCode : null,
+            "deptNum":        lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.deptCode", null)
         };
         return sfeClock;
     }
@@ -885,7 +808,7 @@ class SFEClockController extends ComponentController {
     serverClockOn() {
         $log.info("serverClockOn");
         if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode) {
-            let sfeClock = this.newClockRec(null, this.sfeDomain.selectedWorkOrderData, this.sfeDomain.currentOperationInfo.woOperationStepRecord);
+            let sfeClock = this.newClockRec();
 
             let gWorkOrderStep = {
                 "workOrder":       this.sfeDomain.selectedWorkOrderData.workOrder,
@@ -1377,22 +1300,14 @@ class SFEClockController extends ComponentController {
                         });
                 }
             } else {
-                // let params = {
-                //     "businessUnit":              this.userData.businessUnit,
-                //     "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
-                //     "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
-                //     "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                //     "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
-                //     "allowViewAllWorkOrderTime": this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
-                //     "loginId":                   this.userData.loginId
-                // };
-
                 let params = {
-                    "workOrderStepOrderStepOrderSubList": this.getWOstepOrderStepOrderSubList(),
-                    "businessUnit":                       this.userData.businessUnit,
-                    "allowViewAllWorkOrderTime":          this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
-                    "loginId":                            this.userData.loginId,
-                    "operationCode":                      this.fromGroupManagement ? this.sfeDomain.groupManagementWoGridData[0].operationCode : this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "businessUnit":              this.userData.businessUnit,
+                    "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
+                    "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                    "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
+                    "allowViewAllWorkOrderTime": this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
+                    "loginId":                   this.userData.loginId
                 };
 
                 let self = this;
@@ -1802,29 +1717,6 @@ class SFEClockController extends ComponentController {
         return (self.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
         && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
     }
-
-    getWOstepOrderStepOrderSubList() {
-        let paramsList = [];
-        if (this.fromGroupManagement) {
-            let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
-            for ( let index = 0; index < groupManagementGridData.length; index++ ) {
-                let obj = {
-                    "workOrder":    groupManagementGridData[index].workOrder,
-                    "stepOrder":    groupManagementGridData[index].stepOrder ? groupManagementGridData[index].stepOrder : 0,
-                    "stepOrderSub": groupManagementGridData[index].stepOrderSub ? groupManagementGridData[index].stepOrderSub : null,
-                };
-                paramsList.push(obj);
-            }
-        } else {
-            let obj = {
-                "workOrder":    this.sfeDomain.selectedWorkOrderData.workOrder,
-                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                "stepOrderSub": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
-            };
-            paramsList.push(obj);
-        }
-        return paramsList;
-    }
 }
 
 export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
@@ -1893,7 +1785,6 @@ export function runMultiClock(pageScope, isForExternalDataSend, fromAppHeader) {
     } else {
         scthis.fromAppHeader = false;
     }
-    scthis.fromGroupManagement = parentScope.clockOnFromGroupManagement;
     return scthis.clockMulti(isForExternalDataSend);
 }
 

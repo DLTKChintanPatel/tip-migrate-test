@@ -1,4 +1,4 @@
-// LINT_TAG A9B66F1ED01D84228F24DB9AA8F663562F0084C274222DCAE4D44C36C1EB67C
+// LINT_TAG 279651BF51B573F0505C820FE0F98DD31A1570695CFC5D28EC09981AFB69CFE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -556,6 +556,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "maxlength":               8,
                 "helpdoc_key":             "RESPONSIBLE_USER"
             }
         ];
@@ -1927,21 +1928,21 @@ class ncDiscrepancyController extends NonconformanceController {
             }
 
             //TWJ-8783 issue: NC qty with more than two decimal points are not processing
-            //NP: changed the way quantities were being compared 
+            //NP: changed the way quantities were being compared
             //reference taken from https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
             //similar code change in ncClosure.controller.js
             let epsilon = Number.EPSILON;
             let qtyDifference = Math.abs(nclinesQtyTotal - this.ncRecord.ncQtyNc);
             let largestQty = Math.max(Math.abs(nclinesQtyTotal), Math.abs(this.ncRecord.ncQtyNc));
-            
-            if(qtyDifference <= largestQty * epsilon){
+
+            if (qtyDifference <= largestQty * epsilon) {
                 deferred.resolve( [] );
-            }else{
+            } else {
                 this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
-               deferred.reject( "qty not valid" );
+                deferred.reject( "qty not valid" );
             }
 
-           // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
+            // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
             // if ( nclinesQtyTotal < this.ncRecord.ncQtyNc ) {
             //     this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
             //     deferred.reject( "qty not valid" );
@@ -2839,21 +2840,26 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         if ( this.scope.currentNumber > -1 ) {
-            this.ncData.nclines.splice( this.scope.currentNumber, 1 );
-            if ( this.scope.currentNumber > 0 ) {
-                this.scope.currentNumber--;
-            }
-            this.ncLineItem = this.getNCLine( this.scope.currentNumber );
-            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-            this.domain.currentSelectedLine = "";
-            this.loadCustomElementsData(this.ncLineItem.ncLetter);
-            this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
-            this.checkModifyNcline();
-            this.updateViews();
-            this.saveData(false, false);
-            this.serialAssignGridData = [];
-            this.getAllocatedBasedOnLetter();
-            this.enableDisableFields();
+            this.messageDialogBoxService.show("YOU_ARE_DELETING_AN_ITEM_FROM_THIS_NONCONFORMANCE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.ncData.nclines.splice( this.scope.currentNumber, 1 );
+                        if ( this.scope.currentNumber > 0 ) {
+                            this.scope.currentNumber--;
+                        }
+                        this.ncLineItem = this.getNCLine( this.scope.currentNumber );
+                        this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                        this.domain.currentSelectedLine = "";
+                        this.loadCustomElementsData(this.ncLineItem.ncLetter);
+                        this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
+                        this.checkModifyNcline();
+                        this.updateViews();
+                        this.saveData(false, false);
+                        this.serialAssignGridData = [];
+                        this.getAllocatedBasedOnLetter();
+                        this.enableDisableFields();
+                    }
+                });
         }
     }
 

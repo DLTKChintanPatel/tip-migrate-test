@@ -1,4 +1,4 @@
-// LINT_TAG B5C1F2511E5A344AFE35649ACB3A570F86E6AFB5B806EF34722D9C063C4C15F8
+// LINT_TAG 6ED6427879F478618090EF9559D4203ADCF25C9A3FEB97B5A383E1262D755458
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -38,11 +38,12 @@ class RITraceabilityController extends ReceivingInspectionController {
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber) {
+                    let hostOrderNumber = !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null;
                     let newTrace = {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": shipment.hostOrderNumber,
+                        "hostOrderNumber": hostOrderNumber,
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
                     this.riTraceGridData.push(newTrace);
@@ -522,7 +523,20 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O') || (this.currentSelectedTrace && this.currentSelectedTrace.hostOrderNumber);
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        let selectedRows = this.isNullOrUndefined(dataGrid) ? [] : dataGrid.getSelectedRowsData();
+        if (this.isNullOrUndefined(selectedRows) || selectedRows.length < 1) {
+            return true;
+        }
+
+        let cantDelet = false;
+        for (let row of selectedRows) {
+            cantDelet = this.isSerialized() || (row && row.action && row.action != 'O') || (row && row.hostOrderNumber);
+            if (cantDelet) {
+                break;
+            }
+        }
+        return cantDelet;
     }
 
     isRIFromHostAndTracedByInventory() {

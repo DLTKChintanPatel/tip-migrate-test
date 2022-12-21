@@ -1,4 +1,4 @@
-// LINT_TAG CDE61EE8473A063B7137785C7CB888624D1EE75104758178E818F50D4BAD87BC
+// LINT_TAG 5513FCE544B50325D91F28F77E1ACCEDB3B034AA0AAD4037A9BD206DFF837C7C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -278,7 +278,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data;
-        this.dataObject.isTraceBySerialNumber = data.traceBySerialNumber == "T";
+        this.dataObject.isTraceBySerialNumber = this.domain.workOrderSerializable;
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
         this.loadSerials();
@@ -355,6 +355,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.dataObject = this.domain.currentTestInspection.dataObject;
             this.dataObject.ncsn = this.entryStateParams.ncsn;
             this.ncCreationDone = true;
+            this.doTestInspectComplete();
         }
     }
 
@@ -775,7 +776,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "stepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
             "subStepOrder":      this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "lineNumber":        0,
-            "releaseNumber":     0
+            "releaseNumber":     0,
+            "project":           this.dataObject.gWorkOrders.project,
         };
         //if (this.isSerialized){
         setTimeout(() => {
@@ -899,7 +901,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":              lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
-            "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
+            "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk,
+            "project":                 this.dataObject.gWorkOrders.project,
         };
     }
     isNeedsFailChain() {
