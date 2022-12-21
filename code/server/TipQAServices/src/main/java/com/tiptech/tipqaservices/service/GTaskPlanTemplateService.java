@@ -245,17 +245,17 @@ public class GTaskPlanTemplateService {
                     }
                 }
                 
-                GTaskPlanTemplateLowerDetailsDTO duplicateLower = gTaskPlanTemplateDAO.getSingleGTaskPlanTemplateLower(
-                        lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList);
-                if(!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert()) && duplicateLower != null) {
-                    response.setIsDuplicate(true);
-                    response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
-                    continue;
-                } else if (!"T".equals(relation.getIsUpdating()) && (!(req.isIsNew() || req.isMultipleInsert())) && duplicateLower != null && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
-                    response.setIsDuplicate(true);
-                    response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
-                    continue;
-                }
+//                GTaskPlanTemplateLowerDetailsDTO duplicateLower = gTaskPlanTemplateDAO.getSingleGTaskPlanTemplateLower(
+//                        lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList);
+//                if(!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert()) && duplicateLower != null) {
+//                    response.setIsDuplicate(true);
+//                    response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+//                    continue;
+//                } else if (!"T".equals(relation.getIsUpdating()) && (!(req.isIsNew() || req.isMultipleInsert())) && duplicateLower != null && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
+//                    response.setIsDuplicate(true);
+//                    response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+//                    continue;
+//                }
                 if(!isNullorEmpty(lowerRecord.getAssignTo())){
                    validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(lowerRecord.getAssignTo());
                     if(!isNullorEmpty(validationResp.getMessage())){

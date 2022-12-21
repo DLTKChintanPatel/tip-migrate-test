@@ -1,4 +1,4 @@
-// LINT_TAG F911C58A6246D0CA034F711B96F5F02D3201DFE76CD75BDB44611752C17F2738
+// LINT_TAG 8943E1316B7BA64D79C7395B6A1F1D6F5C3658FAF38A7EF3387B712F69CCE2EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -401,7 +401,8 @@ public final class StringHelper {
                 .replaceAll("(<div>)+","<br>")
                 .replace("</div>","")
                 .replace("<p>","<br>")
-                .replace("</p>","");
+                .replace("</p>","")
+                .replaceAll("<p .*?>","<br>");
     }
     
     public static String filterMemoTextForPdf(String memoHtml) {

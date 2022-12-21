@@ -1,4 +1,4 @@
-// LINT_TAG 9786CD257C0D72780A86A76187DC2D35C5F83B5EEE23027294E5B3D1CDAFB9E
+// LINT_TAG DC14E9F814AB84FCF0BA07CF5DB1AB0A4F2F301B0CFCF03E9106F4D2F344E61F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,7 +423,10 @@ public class DMDocumentService {
         } else {
             filteredDmRecords = dmRecordsWithPartNumbers;
         }
-
+        if(req.getFromDmViewer()){
+            responseList = filteredDmRecords;
+            return responseList;
+        }
         // adding if none of (dmsn, bu) records is excluded by checking count
         for (DmDocumentResultDTO dmRecord : filteredDmRecords) {
             Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
@@ -1194,7 +1197,7 @@ public class DMDocumentService {
             response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
             return response;
         }
-        String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
+        String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings()  || isNull(req.isFromDmEvaluation()));
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
             return response;

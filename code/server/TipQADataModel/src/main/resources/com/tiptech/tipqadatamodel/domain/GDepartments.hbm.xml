@@ -38,7 +38,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
+      <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
       <column name="HOST_LAST_IMPORT_DATE" length="8"/>
@@ -63,7 +63,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_DEPARTMENTS_PK" ON "G_DEPARTMENTS" ("G_DEPARTMENTS_PK") 
+      CREATE UNIQUE INDEX "G_DEPARTMENTS_PK" ON "G_DEPARTMENTS" ("G_DEPARTMENTS_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -71,7 +71,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_DEPARTMENTS001" ON "G_DEPARTMENTS" ("DEPT_NUMBER", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "G_DEPARTMENTS001" ON "G_DEPARTMENTS" ("DEPT_NUMBER", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -80,7 +80,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "G_DEPARTMENTS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "G_DEPARTMENTS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -89,12 +89,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "G_DEPARTMENTS_TRG" 
+
+        CREATE OR REPLACE TRIGGER "G_DEPARTMENTS_TRG"
       BEFORE INSERT ON G_DEPARTMENTS
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.G_DEPARTMENTS_PK IS NULL) OR (NEW.G_DEPARTMENTS_PK &lt; 1)) BEGIN
-        :NEW.G_DEPARTMENTS_PK := G_DEPARTMENTS_SEQ.NEXTVAL; 
+        :NEW.G_DEPARTMENTS_PK := G_DEPARTMENTS_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>

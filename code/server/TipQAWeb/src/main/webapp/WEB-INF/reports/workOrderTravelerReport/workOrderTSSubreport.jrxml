@@ -16,7 +16,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="28" splitType="Immediate">
+		<band height="28" splitType="Stretch">
 			<staticText>
 				<reportElement x="34" y="0" width="144" height="20" uuid="7f4a1723-650d-477e-bf52-9fc2adcfa285"/>
 				<textElement>

@@ -1,4 +1,4 @@
-// LINT_TAG 5A532D78762308DCDC34FD303BB30AEA649CB110CD5EDAB9C61BC6ECD64F9D55
+// LINT_TAG 9320D76DBAF64020888DDF4E14F436BEBC4B3E9E1BB083289835412F354D8E59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -831,7 +831,7 @@ public class TCMInventoryMasterService {
                          if(rTrans == null) {
                              rTrans = riTransList.get(0);
                          }
-                         if(rTrans.getHostOrderNumber() == null) {
+                         if (rTrans.getHostOrderNumber() == null && !isNullorEmpty(riRecord.getTraceFromHost())) {
                              rTrans.setHostOrderNumber(getHostOrderNumberForRiTransact(rTrans));
                          }
 
@@ -905,7 +905,9 @@ public class TCMInventoryMasterService {
         riTransact.setDateTransact(isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate);
         riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
         riTransact.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
-        riTransact.setHostOrderNumber(getHostOrderNumberForNewRiTransact(riRecord));
+        if (!isNullorEmpty(riRecord.getTraceFromHost())) {
+            riTransact.setHostOrderNumber(getHostOrderNumberForNewRiTransact(riRecord));
+        }
         riTransact = riTransactDAO.saveRiTransactRec(riTransact);
         riRecord.setIsLotSerial("T");
         riRecord.setWhoModified(userInfo.getLoginId());
@@ -1044,6 +1046,9 @@ public class TCMInventoryMasterService {
                 if (req.getInventoryItemNumber().equals(riTransact.getInventoryItemNumber())
                         && "O".equals(riTransact.getAction())) {
                     riTransact.setInventoryItemNumber(null);
+                    if (isNullorEmpty(receiverDTO.getRiRecord().getTraceFromHost())) {
+                        riTransact.setHostOrderNumber(null);
+                    }
                     riTransact.setShelfLifeExpire(null);
                     riTransact.setWhoResp(userInfo.getLoginId());
                     riTransactDAO.saveRiTransact(riTransact);

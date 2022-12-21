@@ -42,7 +42,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="30" splitType="Stretch">
+		<band height="30" splitType="Immediate">
 			<printWhenExpression><![CDATA[$F{fieldLabelAndValueList} != null && $F{fieldLabelAndValueList}.size() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" uuid="ca25a9b3-f98f-4029-935d-92ff397ec91b"/>
@@ -50,7 +50,7 @@
 				<subreportExpression><![CDATA["TextNumericDropdowDateTimeFieldTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{textboxValueAndAttachmentList} != null && $F{textboxValueAndAttachmentList}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -59,7 +59,7 @@
 				<subreportExpression><![CDATA["TextBoxAndAttachmentTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{checkboxAndSectionHeaderList} != null && $F{checkboxAndSectionHeaderList}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -68,7 +68,7 @@
 				<subreportExpression><![CDATA["CheckboxAndSectionTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{spcDataEntryList} != null && $F{spcDataEntryList}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -79,7 +79,7 @@
 				<subreportExpression><![CDATA["SpcDataEntryTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{radioSelectList} != null && $F{radioSelectList}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -90,7 +90,7 @@
 				<subreportExpression><![CDATA["RadioSelectTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{timeDurationList} != null && $F{timeDurationList}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -101,7 +101,7 @@
 				<subreportExpression><![CDATA["TimeDurationTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{customDataCalList} != null && $F{customDataCalList}.size() > 0]]></printWhenExpression>
 			<subreport>
@@ -112,7 +112,7 @@
 				<subreportExpression><![CDATA["CustomDataCalculationTypeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{timeLapseEventList} != null && $F{timeLapseEventList}.size() > 0]]></printWhenExpression>
 			<subreport>

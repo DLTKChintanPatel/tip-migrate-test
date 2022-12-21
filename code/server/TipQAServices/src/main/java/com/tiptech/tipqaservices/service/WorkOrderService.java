@@ -1,4 +1,4 @@
-// LINT_TAG 5DDB47B5498179E99466BC2EF9CA4C562FC004CB26207F5F02257C83A93D7186
+// LINT_TAG E5CF705098B831447D4585C6D72620176466EC69210C5BC62E5289FE327C3A1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,6 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -203,11 +202,15 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -380,6 +383,9 @@ public class WorkOrderService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private DashboardService dashboardService;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -1045,7 +1051,9 @@ public class WorkOrderService {
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
-                        gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
+                        if(request.isFromSfeWorkInstructionScreen()) {
+                            gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
+                        }
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
@@ -1067,6 +1075,9 @@ public class WorkOrderService {
                             cloneSpecificInstruction(workOrderNew, op, request, businessUnits, newInstructionSnAndBu);
                         }
                     }
+                }
+                if ("CMP".equals(workOrderNew.getWorkOrderStatus())) {
+                    dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
                 }
             }
 
@@ -1280,6 +1291,7 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+        dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }
@@ -1694,14 +1706,18 @@ public class WorkOrderService {
                 dto.setOperationDesc(op.getOperationDesc());
             }
 
-//            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
-//                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit(),
-                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
-
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);
-            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(wo.getPlanNumber(), wo.getPlanRevision(), wo.getWorkOrder(),
+                    snSetup.getSubstWorkOrder(), wo.getPartNumber(), snSetup.getSubstPartNumber(), businessUnitList, item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub(), item.getChangeEventNum(), false);
+            if ( instructionList.isEmpty() ) {
+                instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(wo.getPlanNumber(), wo.getPlanRevision(), wo.getWorkOrder(),
+                        snSetup.getSubstWorkOrder(), wo.getPartNumber(), snSetup.getSubstPartNumber(), businessUnitList, item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub(), item.getChangeEventNum(), true);
+            }
+
+//            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+//            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(wo.getPlanNumber(), wo.getPlanRevision(), businessUnitList);
+//            List<SnSpecInstructionsExt> finalInstructionsExt = instructionsExt;
+//            instructionList = instructionList.stream().filter(inst -> finalInstructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
 
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
 
@@ -1836,7 +1852,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -1860,7 +1876,9 @@ public class WorkOrderService {
 
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
-        GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
+        if(gWorkOrders == null) {
+            gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
+        }
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
 
@@ -2731,7 +2749,7 @@ public class WorkOrderService {
         return resultList;
     }
 
-    public SpecificInstructionReportAndDataDTO getInstructionListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException {
+    public SpecificInstructionReportAndDataDTO getInstructionListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException, IOException {
         logger.error("TWJ-8760: Starting getInstructionListForTravelerReport ");
         SpecificInstructionReportAndDataDTO response = new SpecificInstructionReportAndDataDTO();
         List<SnSpecInstructionsDTO> travelerReportInstructionList = new ArrayList<>();
@@ -2771,7 +2789,7 @@ public class WorkOrderService {
         return requestDTO;
     }
 
-    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) {
+    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) throws IOException, SQLException {
         logger.error("TWJ-8760: Starting  prepareInstructionListForTravelerReport ");
         List<SnSpecInstructionsDTO> specInstructionsDTOList = new ArrayList<>();
         List<SFEInstructionDTO> sfeInstructionList = sfeInstructionData.getInstructionData();
@@ -2785,6 +2803,11 @@ public class WorkOrderService {
                     customElementResponse, 0, "workOrderTravelerReport", sfeInstructionDTO.getSnSpecInstructionsPk());
 
             specInstruction.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
+            if (sfeInstructionDTO.getAttatchment() != null) {
+                List<AttachmentResponseDTO> visibleAttachmentsList = new ArrayList<>();
+                visibleAttachmentsList.add(sfeInstructionDTO.getAttatchment());
+                specInstruction.setVisibleAttachments(prepareVisibleAttachments(visibleAttachmentsList));
+            }
             specInstructionsDTOList.add(specInstruction);
         }
         logger.error("TWJ-8760: End of prepareInstructionListForTravelerReport " + specInstructionsDTOList);
@@ -3243,16 +3266,25 @@ public class WorkOrderService {
         }
         Long planNumber = usePlanNumberOfOperation ? origOperation.getPlanNumber(): step.getPlanNumber();
         Long planRevision = usePlanNumberOfOperation ? origOperation.getPlanRevision(): step.getPlanRevision();
-        if (planNumber == 0 && planRevision == 0) {
+        long planNumberOfWorkOrderOfFromStep = 0;
+        long planRevisionOfWorkOrderOfFromStep = 0;
+        if (fromWorkOrder && planNumber == 0 && planRevision == 0) {
+            GWorkOrders workOrderOfFromStep = workOrderDAO.getGWorkOrder(step.getWorkOrder(), step.getBusinessUnit());
+            if (workOrderOfFromStep != null) {
+                planNumberOfWorkOrderOfFromStep = workOrderOfFromStep.getPlanNumber();
+                planRevisionOfWorkOrderOfFromStep = workOrderOfFromStep.getPlanRevision();
+            }
+        }
+        if (planNumber == 0 && planRevision == 0 && planNumberOfWorkOrderOfFromStep == 0 && planRevisionOfWorkOrderOfFromStep == 0) {
             return true;
         }
         List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
-                planNumber,
-                planRevision,
+                planNumber == 0 ? planNumberOfWorkOrderOfFromStep : planNumber,
+                planRevision == 0 ? planRevisionOfWorkOrderOfFromStep: planRevision,
                 businessUnitList,
                 step.getOperationCode(),
                 null,
-                step.getPlanNumber() == 0L || usePlanNumberOfOperation,
+                (step.getPlanNumber() == 0L || usePlanNumberOfOperation) && !fromWorkOrder,
                 stepOrder,
                 stepOrderSub,
                 step.getPlanNumber() == 0L || usePlanNumberOfOperation,
@@ -3318,6 +3350,8 @@ public class WorkOrderService {
                 dataSegments.add(spec);
             }
 
+            long planNumberForInstruction = planNumber == 0 ? workOrder.getPlanNumber() : planNumber;
+            long planRevisionForInstruction = planRevision == 0 ? workOrder.getPlanRevision() : planRevision;
             instruction.setOperationCode(step.getOperationCode());
             instruction.setSpecInstSn(zNextIdStepSN.getNextId());
             if (hasTimeLapseEventDataSegment) {
@@ -3325,8 +3359,8 @@ public class WorkOrderService {
             }
             instruction.setSnSpecInstructionsPk(0);
             instruction.setSpecInstRev(1);
-            instruction.setPlanNumber(planNumber);
-            instruction.setPlanRevision(planRevision);
+            instruction.setPlanNumber(planNumberForInstruction);
+            instruction.setPlanRevision(planRevisionForInstruction);
             instruction.setPlanApprovalStatus("NEW");
             instruction.setRecordChanged("F");
             instruction.setWhoModified(userInfo.getLoginId());
@@ -3453,5 +3487,17 @@ public class WorkOrderService {
             operationNotesSubDTOList.add(operationNotesSubDTO);
             detailReport.setOperationNotesList(operationNotesSubDTOList);
         }
+    }
+
+    /// Currently, visible attachment only covers images
+    public List<BufferedImage> prepareVisibleAttachments(List<AttachmentResponseDTO> visibleAttachmentsList) throws IOException, SQLException {
+        /// prepare / convert visible attachments list from byte[] to buffered image for report
+        List<BufferedImage> bufferedImageOfVisibleAttachmentList = new ArrayList<>();
+        for (AttachmentResponseDTO visibleAttachment : visibleAttachmentsList) {
+            InputStream inputStream = new ByteArrayInputStream(visibleAttachment.getAttachment());
+            BufferedImage bufferedImage = ImageIO.read(inputStream);
+            bufferedImageOfVisibleAttachmentList.add(bufferedImage);
+        }
+        return bufferedImageOfVisibleAttachmentList;
     }
 }

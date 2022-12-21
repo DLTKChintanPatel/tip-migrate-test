@@ -1287,7 +1287,11 @@ public class ReportService {
                             labelValuePairDTOList.add(labelValuePairDTO);
                         }
                     }
-               }
+               }else if(assetType.toLowerCase().equals("undefined")){
+                    LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(), "");
+                    labelValuePairDTOList.add(labelValuePairDTO);
+
+                }
                dataSegmentTypeReportDTO.setFieldLabelAndValueList(labelValuePairDTOList);
             }
         } catch (Exception ex) {

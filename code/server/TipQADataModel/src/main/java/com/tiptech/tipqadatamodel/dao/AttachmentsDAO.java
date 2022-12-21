@@ -1465,6 +1465,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             responseDTO.setAtSn(newAtSn);
             responseDTO.setAtRev(newAtRev);
+            responseDTO.setBusinessUnit(aRequest.getBusinessUnit());
         } else {
             responseDTO.setMessage("Failure: Insert " + critTableName);
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

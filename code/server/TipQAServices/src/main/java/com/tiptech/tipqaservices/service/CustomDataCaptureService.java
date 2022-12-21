@@ -1,4 +1,4 @@
-// LINT_TAG B04666E37F6BD873AD28F210FB821245C87247EC89F7DAAADE349074BD461E5F
+// LINT_TAG 14D37C3F0F2A47B8D016536DF8FD2EA6DC8B619C043FB1C9A66137D60A3A6535
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -302,8 +302,6 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
-
-    final static Logger logger = LogManager.getLogger(CustomDataCaptureService.class);
 
     public class AttributeClass {
 
@@ -832,7 +830,7 @@ public class CustomDataCaptureService {
     }
 
     public GetCustomElementsInBatchResponseDTO getCustomElementsInBatch(GetCustomElementsInBatchRequestDTO request) throws SQLException {
-        logger.error("TWJ-8760: Starting getCustomElementsInBatch  ");
+        LOGGER.error("TWJ-8760: Starting getCustomElementsInBatch  ");
         GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
@@ -843,12 +841,12 @@ public class CustomDataCaptureService {
             }
         }
         response.setResponseDTOList(responseDTOS);
-        logger.error("TWJ-8760: End of getCustomElementsInBatch " + response);
+        LOGGER.error("TWJ-8760: End of getCustomElementsInBatch " + response);
         return response;
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
-        logger.error("TWJ-8760: Starting getElementsByCustomRecord  ");
+        LOGGER.error("TWJ-8760: Starting getElementsByCustomRecord  ");
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
@@ -964,7 +962,7 @@ public class CustomDataCaptureService {
         response.setgUiRecordsToElements(recordsToElements);
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
-        logger.error("TWJ-8760: End of getElementsByCustomRecord ");
+        LOGGER.error("TWJ-8760: End of getElementsByCustomRecord ");
         return response;
     }
 
@@ -1126,7 +1124,7 @@ public class CustomDataCaptureService {
 
 
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
-        logger.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
+        LOGGER.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
         List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, request.getrStatus());
@@ -1135,7 +1133,7 @@ public class CustomDataCaptureService {
             response.setAssetCustomData(availableRecordAssetData);
         }
         response.setCustomElementsData(savedData);
-        logger.error("TWJ-8760: End of getSnCustomElementsDataAll ");
+        LOGGER.error("TWJ-8760: End of getSnCustomElementsDataAll ");
         return response;
     }
 
@@ -1338,13 +1336,16 @@ public class CustomDataCaptureService {
 
     public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        LOGGER.error("TWJ-8833: sn custom data with batch record save is started ");
         boolean success = true;
         SfeBatchRecords batchRecord = null;
         SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
         if(batchRecordDTO != null) {
+            LOGGER.error("TWJ-8833: batch record save is started ");
             batchRecord = updateOrSaveBatchRecordOnCustomDataSave(batchRecordDTO, req.isWorkOrderSerializable(), false, now, whoModified);
+            LOGGER.error("TWJ-8833: batch record save is completed ");
         }
 
         if(req.getGroupRecord() != null) {
@@ -1396,16 +1397,19 @@ public class CustomDataCaptureService {
         List<SfeBatchToSerialNums> reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
         batchRecord.setWhoModified(whoModified);
         batchRecord.setDateModified(now);
+        LOGGER.error("TWJ-8833: batchRecords to be saved: " + batchRecord.toString());
         List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
         if(batchRecord.getSfeBatchRecordsPk() != 0) {
             isNew = false;
             batchRecord.setRevision(batchRecord.getRevision()+1);
+            LOGGER.error("TWJ-8833: batch record is not new therefore the revision being incremented to " + batchRecord.getRevision());
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
                 relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);
+            LOGGER.error("TWJ-8833: batch record is new therefore the revision being set to " + batchRecord.getRevision());
             if(isWorkOrderSerializable && reqSerialNums != null && reqSerialNums.size() > 0) {
                 updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, whoModified, now, relationsToSave);
             }
@@ -1413,11 +1417,16 @@ public class CustomDataCaptureService {
         //Check if SFE Batch Records Hist Exists for the new Revision record
         SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
         if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+            LOGGER.error("TWJ-8833: Bad history record with greater revision being found which is: ");
+            LOGGER.error("TWJ-8833: " + histRecord.toString());
             batchRecord.setRevision(histRecord.getRevision()+1);
+            LOGGER.error("TWJ-8833: Revision of current batch has been incremented dut to bad history record. New revision is: " + batchRecord.getRevision());
         }
 
         OpTimeLapseBatchRel newTimeLapseBatchRel = getUpdatedTimeLapseBatchRelOnCustomElementUpdate(batchRecordDTO, batchRecord, now);
+        LOGGER.error("TWJ-8833: Actual batch update dao call being started");
         shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
+        LOGGER.error("TWJ-8833: Actual batch update dao call ended");
         return batchRecord;
     }
 

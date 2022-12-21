@@ -259,7 +259,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " RI_PLANNING_REQUIRED,\n" +
                 " PART_REVISION_CTRLD,\n" +
                 " HOST_ORGANIZATION ,\n" +
-                " TRACE_BY_SHELF_LIFE from ");
+                " TRACE_BY_SHELF_LIFE,\n" +
+                " DFLT_LOCATION_ACCEPT from ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!agentOptions.companyID.isEmpty()) {
@@ -1937,7 +1938,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             sql.append(" AND WAREHOUSE IN :warehouseFilter ");
         }
-        sql.append(" AND TRANSACTION_QUANTITY <> 0 ");
 
         try {
             session = sessionFactoryDeltek.openSession();
