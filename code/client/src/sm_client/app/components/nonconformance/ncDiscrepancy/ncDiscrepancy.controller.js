@@ -1,4 +1,4 @@
-// LINT_TAG B9194C5CD90CE81BE1C381396971EF1713DF91D2FA9E308C93F5FD2AAA5B0221
+// LINT_TAG 279651BF51B573F0505C820FE0F98DD31A1570695CFC5D28EC09981AFB69CFE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2840,21 +2840,26 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         if ( this.scope.currentNumber > -1 ) {
-            this.ncData.nclines.splice( this.scope.currentNumber, 1 );
-            if ( this.scope.currentNumber > 0 ) {
-                this.scope.currentNumber--;
-            }
-            this.ncLineItem = this.getNCLine( this.scope.currentNumber );
-            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-            this.domain.currentSelectedLine = "";
-            this.loadCustomElementsData(this.ncLineItem.ncLetter);
-            this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
-            this.checkModifyNcline();
-            this.updateViews();
-            this.saveData(false, false);
-            this.serialAssignGridData = [];
-            this.getAllocatedBasedOnLetter();
-            this.enableDisableFields();
+            this.messageDialogBoxService.show("YOU_ARE_DELETING_AN_ITEM_FROM_THIS_NONCONFORMANCE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.ncData.nclines.splice( this.scope.currentNumber, 1 );
+                        if ( this.scope.currentNumber > 0 ) {
+                            this.scope.currentNumber--;
+                        }
+                        this.ncLineItem = this.getNCLine( this.scope.currentNumber );
+                        this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                        this.domain.currentSelectedLine = "";
+                        this.loadCustomElementsData(this.ncLineItem.ncLetter);
+                        this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
+                        this.checkModifyNcline();
+                        this.updateViews();
+                        this.saveData(false, false);
+                        this.serialAssignGridData = [];
+                        this.getAllocatedBasedOnLetter();
+                        this.enableDisableFields();
+                    }
+                });
         }
     }
 
