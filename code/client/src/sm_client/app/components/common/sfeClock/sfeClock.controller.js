@@ -1,4 +1,4 @@
-// LINT_TAG D3B7CBB14151A094CC3C0E9A840C51FFCB9ED55503FDC571E7DBE454466E4957
+// LINT_TAG 5D7AE1A6E00B48700DB065850270D367676C01C24E05C2FD7FAB96E4581B4663
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -486,7 +486,8 @@ class SFEClockController extends ComponentController {
         let params = {
             "externalClockInDataList":  externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
-            "businessUnit":             this.userData.businessUnit
+            "businessUnit":             this.userData.businessUnit,
+            "loginAuthenticated":       this.loginAuthenticated
         };
         return this.dataService.externalClockInOut(params).then(result => {
             let reload = true;
@@ -743,6 +744,9 @@ class SFEClockController extends ComponentController {
                 const message = responses.map(r => r.message).reduce((previous, current) => current == null ? previous : current,
                     null);
                 if (clockedOnOperationStatus) {
+                    if (parentScope.startOperationIfNotStarted) {
+                        parentScope.startOperationIfNotStarted();
+                    }
                     this.updateSelectedOperationStatus(clockedOnOperationStatus);
                 }
                 if (message) {
