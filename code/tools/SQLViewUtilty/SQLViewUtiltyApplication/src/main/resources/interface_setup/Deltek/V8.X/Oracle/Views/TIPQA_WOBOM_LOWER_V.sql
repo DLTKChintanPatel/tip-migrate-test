@@ -1,6 +1,7 @@
 -- Work Order Lower BOM --
 create or replace force view <TIPQAWEBVIEW>.TIPQA_WOBOM_LOWER_V as
 select
+	 [TIPQA_VIEW_CP_VERSION] 	as TIPQA_VIEW_VERSION,
 	 MR.COMP_LN_NO				as LL_ORDER
 	,MR.COMP_PART_ID			as LL_PART_NUMBER
 	,MR.COMP_PART_RVSN_ID		as LL_PART_REV

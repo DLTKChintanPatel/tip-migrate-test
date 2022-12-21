@@ -2,6 +2,7 @@
 -- With Misc Part option loading as a Part Number --
 create or replace view TIPQA_RECEIVER_V as
 select 
+   [TIPQA_VIEW_CP_VERSION] as TIPQA_VIEW_VERSION,
    RCT.TIME_STAMP as RECPT_HDR_TIME_STAMP, 
    RL.TIME_STAMP as RECPT_LN_TIME_STAMP, 
    PL.TIME_STAMP as PO_LN_TIME_STAMP, 

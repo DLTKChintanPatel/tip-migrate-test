@@ -1,4 +1,4 @@
-// LINT_TAG FD03E0D77524E02233ACAC81883C0FBC887D69E23B2630FFFF235145B00538CD
+// LINT_TAG 9ADAE274E01E57280F633BCE27A4A1AED7AC0EB212F2ED4147E0C2C00FF974D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,7 +73,7 @@ public class AgentScheduleExecutor implements Runnable {
         this.interfaceDAO = interfaceDAO;
         try{
             if(!alreadyInitialized) {
-                interfaceDAO.initializeAgentStatus(InetAddress.getLocalHost().getHostName());
+                interfaceDAO.initializeAgent(InetAddress.getLocalHost().getHostName());
                 alreadyInitialized = true;
             }
         } catch (Exception e) {
@@ -112,6 +112,7 @@ public class AgentScheduleExecutor implements Runnable {
 
         if (Objects.isNull(agents) || agents.isEmpty()) {
             logger.log(Level.DEBUG, "The number of agents to run is 0 or NULL");
+            clearThreadMap();
             return;
         }
         AgentScheduleDTO scheduleInfo = null;
@@ -227,12 +228,24 @@ public class AgentScheduleExecutor implements Runnable {
                     logger.error("Exception Occured in AgentScheduleExecutor: Schedule Info --> "+scheduleInfo +", Agent Info --> "+agent, e);
                 } 
         }
-        for(String agentsOfScheduleScope: threadMap.keySet()) {
-            if(!listOfAgentsToBeProcessed.contains(agentsOfScheduleScope)) {
-                threadMap.get(agentsOfScheduleScope).cancel(true);
-                threadMap.remove(agentsOfScheduleScope);
+        if(threadMap != null && !threadMap.isEmpty()) {
+            for (String agentsOfScheduleScope : threadMap.keySet()) {
+                if (!listOfAgentsToBeProcessed.contains(agentsOfScheduleScope)) {
+                    threadMap.get(agentsOfScheduleScope).cancel(true);
+                    threadMap.remove(agentsOfScheduleScope);
+                }
             }
         }
+    }
 
+    private void clearThreadMap() {
+        if(threadMap == null || threadMap.isEmpty()) {
+            return;
+        }
+        for (String agentInThreadMap : threadMap.keySet()) {
+            threadMap.get(agentInThreadMap).cancel(true);
+            threadMap.remove(agentInThreadMap);
+        }
+        return;
     }
 }
