@@ -1,4 +1,4 @@
-// LINT_TAG 4E89284552A24238CA2B8193EF05405880920401E130821BD60DA2C564D7CF72
+// LINT_TAG EA6B35D3D06F016CC5752F0DB27E4C177B42D3FAFA13FEF76D7A7DEC0A186035
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -431,16 +431,6 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         this.domain.preventionMessageForLessSerialInWoThenRequired = this.getVariMessage("THE_NUMBER_OF_SERIAL_NUMBERS_ASSIGNED_IS_LESS_THAN_THE_WORK_ORDER_QUANTITY");
-        this.defaultPartialCompletionModal();
-    }
-
-    defaultPartialCompletionModal() {
-        this.orderOperationQty = 0;
-        this.currentCmpltQty = 0;
-        this.openQty = 0;
-        this.enterQtyToCmplt = 0;
-        this.currentPctCmplt = 0;
-        this.updatePctCmplt = 0;
     }
 
     initializeSfeHeaderInfo() {
@@ -2570,9 +2560,9 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
             angular.element("#supervisorOverride").modal("show");
         } else if (this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO) {
-            angular.element("#nonSerializedCompletionModal").modal("show");
+            this.showPartialCompleteModal();
         } else if (this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)) {
-            angular.element("#nonSerializedCompletionModal").modal("show");
+            this.showPartialCompleteModal();
         } else if (this.warningMessage == this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1)) {
             angular.element('#qeInput').focus();
             this.setQuickQueryEntry(false);
@@ -5531,6 +5521,12 @@ class ShopFloorExecutionController extends ComponentController {
                 let completableBatches = this.domain.batchList.filter(x => {
                     return x.status == 'O' && x.quantity > 0;
                 });
+                this.openQty = 0;
+                this.domain.batchList.forEach(x => {
+                    if (x.status == 'O' && x.quantity > 0) {
+                        this.openQty += x.quantity;
+                    }
+                });
                 if (completableBatches.length > 0) {
                     this.domain.currentSelectedBatch = {};
                     this.setCurrentBatchSerialNumbers();
@@ -5566,12 +5562,30 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")) {
             this.getWitnessTransQuantity();
-            angular.element("#nonSerializedCompletionModal").modal("show");
+            this.showPartialCompleteModal();
         } else if (!completeAll) {
-            angular.element("#nonSerializedCompletionModal").modal("show");
+            this.showPartialCompleteModal();
         } else {
             this.completionQty = workOrderQty - mfgQty;
-            //angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
+        }
+    }
+
+    showPartialCompleteModal() {
+        this.orderOperationQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
+        this.currentCmpltQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
+        this.openQty = this.orderOperationQty - this.currentCmpltQty;
+        this.updatePctCmplt = null;
+        angular.element("#partialCompletionModal").modal("show");
+    }
+
+    checkUpdatePctCompleteChng() {
+        if (this.openQty > 0 && this.updatePctCmplt == 100) {
+            let warnMessage = this.getVariMessage("YOU_HAVE_SET_PCT_COMPLETE_TO_100_DO_YOU_WISH_TO_COMPLETE_REMAINING_OPEN_QTY");
+            this.domain.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.completionQty = this.openQty;
+                }
+            });
         }
     }
 
@@ -5615,7 +5629,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
         } else {
-            angular.element("#nonSerializedCompletionModal").modal("hide");
+            angular.element("#partialCompletionModal").modal("hide");
         }
     }
 
@@ -5656,7 +5670,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "overrideBy":                 operationInfoObj.hasBeenOverridden ? operationInfoObj.hasBeenOverridden : "",
                 "overrideComment":            operationInfoObj.overrideComments ? operationInfoObj.overrideComments : "",
                 "overrideAttachmentGrp":      operationInfoObj.overrideAttachmentGrp ? operationInfoObj.overrideAttachmentGrp : 0,
-                'isStepReversedFromComplete': operationStepObj.isStepReversedFromComplete
+                'isStepReversedFromComplete': operationStepObj.isStepReversedFromComplete,
+                "mfgPercentageCmplt":         this.completionQty == this.openQty ? 100 : this.updatePctCmplt
             };
             this.initiateCheckForToolUsage(groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
                 this.checkForTimeLapseWarning(true, false, completeAll, groupManagementInfo).then(() =>{

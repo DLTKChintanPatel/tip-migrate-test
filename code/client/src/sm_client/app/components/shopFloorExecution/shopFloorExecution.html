@@ -1538,25 +1538,25 @@
                     <div class="col-md-3 col-sm-6">
                         <div>
                             <label >{{vm.vari[0].ORDER_OPERATION_QTY}}</label>
-                            <input type="text" validate-number readonly class="form-control" ng-model="vm.orderOperationQty">
+                            <input type="text" readonly class="form-control" ng-model="vm.orderOperationQty">
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div>
                             <label >{{vm.vari[0].CURRENT_COMPLETION_QTY}}</label>
-                            <input type="text" validate-number readonly class="form-control" ng-model="vm.currentCmpltQty">
+                            <input type="text" readonly class="form-control" ng-model="vm.currentCmpltQty">
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div>
                             <label >{{vm.vari[0].OPEN_QUANTITY}}</label>
-                            <input type="text" validate-number readonly class="form-control" ng-model="vm.openQty">
+                            <input type="text" readonly class="form-control" ng-model="vm.openQty">
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div>
                             <label >{{vm.vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.enterQtyToCmplt">
+                            <input type="text" validate-number class="form-control" ng-model="vm.completionQty">
                         </div>
                     </div>
                 </div>
@@ -1565,13 +1565,15 @@
                     <div class="col-md-3 col-sm-6">
                         <div>
                             <label >{{vm.vari[0].CURRENT_PERCENT_COMPLETE}}</label>
-                            <input type="text" validate-number readonly class="form-control" ng-model="vm.currentPctCmplt">
+                            <input type="text" readonly class="form-control" 
+                            ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div>
                             <label >{{vm.vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.updatePctCmplt">
+                            <input type="text" validate-number min="0" max="100" class="form-control" 
+                            ng-blur="vm.checkUpdatePctCompleteChng()" ng-model="vm.updatePctCmplt">
                         </div>
                     </div>
                 </div>
