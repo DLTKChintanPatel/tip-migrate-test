@@ -1,4 +1,4 @@
-// LINT_TAG 5D7AE1A6E00B48700DB065850270D367676C01C24E05C2FD7FAB96E4581B4663
+// LINT_TAG D60ACE5EC44EE69838DBF4F02391BA6C422358CB08B01FC6C13C56BE2D498E63
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -585,11 +585,17 @@ class SFEClockController extends ComponentController {
         return true;
     }
 
-    areStepsEqual(firstStep, secondStep) {
+    areStepsEqual(firstStep, secondStep, ignoreBusinessUnit = false) {
         return firstStep.workOrder === secondStep.workOrder && firstStep.operationCode === secondStep.operationCode
             && (firstStep.stepOrder ? firstStep.stepOrder : 0) === (secondStep.stepOrder ? secondStep.stepOrder : 0)
             && (firstStep.stepOrderSub ? firstStep.stepOrderSub : null) === (secondStep.stepOrderSub ? secondStep.stepOrderSub : null)
-            && firstStep.businessUnit === secondStep.businessUnit;
+            && (ignoreBusinessUnit || firstStep.businessUnit === secondStep.businessUnit);
+    }
+
+    checkStepsEqualWithoutBuOpCode(firstStep, secondStep) {
+        return firstStep.workOrder === secondStep.workOrder
+            && (firstStep.stepOrder ? firstStep.stepOrder : 0) === (secondStep.stepOrder ? secondStep.stepOrder : 0)
+            && (firstStep.stepOrderSub ? firstStep.stepOrderSub : null) === (secondStep.stepOrderSub ? secondStep.stepOrderSub : null);
     }
 
     getClockStateForAllRow(stepListToGetClockState) {
@@ -1912,12 +1918,15 @@ class SFEClockController extends ComponentController {
         if (this.fromGroupManagement) {
             let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
             for ( let index = 0; index < groupManagementGridData.length; index++ ) {
-                let obj = {
-                    "workOrder":    groupManagementGridData[index].workOrder,
-                    "stepOrder":    groupManagementGridData[index].stepOrder ? groupManagementGridData[index].stepOrder : 0,
-                    "stepOrderSub": groupManagementGridData[index].stepOrderSub ? groupManagementGridData[index].stepOrderSub : null,
-                };
-                paramsList.push(obj);
+                let alreadyInserted = paramsList.some(param => this.checkStepsEqualWithoutBuOpCode(groupManagementGridData[index], param, true));
+                if (!alreadyInserted) {
+                    let obj = {
+                        "workOrder":    groupManagementGridData[index].workOrder,
+                        "stepOrder":    groupManagementGridData[index].stepOrder ? groupManagementGridData[index].stepOrder : 0,
+                        "stepOrderSub": groupManagementGridData[index].stepOrderSub ? groupManagementGridData[index].stepOrderSub : null,
+                    };
+                    paramsList.push(obj);
+                }
             }
         } else {
             let obj = {
