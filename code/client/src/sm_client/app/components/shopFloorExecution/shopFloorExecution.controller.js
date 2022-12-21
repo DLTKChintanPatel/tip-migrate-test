@@ -1,4 +1,4 @@
-// LINT_TAG EA6B35D3D06F016CC5752F0DB27E4C177B42D3FAFA13FEF76D7A7DEC0A186035
+// LINT_TAG 20331916B4FD7E771C2A5F2ABA89BCF3F553AD7F4CA65B1B5F1432E500DF5147
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19754,6 +19754,9 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.reversedOperationStatus;
                         if (data.reversedOperationStatus == "S") {
                             this.domain.currentOperationInfo.woOperationStepRecord.isStepReversedFromComplete = "T";
+                        }
+                        if (data.reversedOperationStatus == "W") {
+                            this.domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt = 0;
                         }
                         let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer) ;
                         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
