@@ -2898,7 +2898,18 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-    initiateMultiClock() {
+    initiateClockFromGroupManagement() {
+        let warningMessage = this.getVariMessage("CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
+        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.initiateMultiClock(true);
+                }
+            });
+    }
+
+    initiateMultiClock(fromGroupManagement) {
+        this.clockOnFromGroupManagement = fromGroupManagement;
         this.domain.clockMode = "multiOn";
         this.takeActionOnClockSelection();
     }
@@ -2957,9 +2968,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.takeActionOnClockSelection();
     }
 
-    clockOff(fromGroupManagement) {
+    clockOff(fromGroupManagement, groupManagementInfo) {
         let self = this;
-        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement).then(result => {
+        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
                 if (result.userId == self.userData.loginId) {
@@ -5781,7 +5792,23 @@ class ShopFloorExecutionController extends ComponentController {
                     this.setWorkOrderToWIPIfStatusIsREL(groupManagementInfo);
                 }
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                    this.getUserPreference().then(() => {
+                        if (this.ClockOffCompletingSFEOP) {
+                            this.getClockState().then(() => {
+                                if (this.clockOnActive && data.data.isStepComplete == true) {
+                                    this.domain.offClockOffWarn = true;
+                                    this.clockOff(!this.objectIsEmpty(groupManagementInfo), groupManagementInfo).then(() => {
+                                        this.domain.offClockOffWarn = false;
+                                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                                    });
+                                } else {
+                                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                                }
+                            });
+                        } else {
+                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                        }
+                    });
                     return;
                 }
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -16763,6 +16790,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.showGroupManagementFooter = false;
         this.goToGroupManagementWorkOrderTab(this.domain.preserveGroupManageWoTabRowSelection);
         this.domain.preserveGroupManageWoTabRowSelection = false;
+        this.inGroupManagementWoTab = true;
     }
 
     setGroupInfo() {
@@ -16796,6 +16824,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         }
         this.domain.showGroupManagementFooter = false;
+        this.inGroupManagementWoTab = false;
         // this.populateGroupListing(this.domain.selectedGroupOperationListRows);
     }
 
