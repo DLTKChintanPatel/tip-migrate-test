@@ -1,4 +1,4 @@
-// LINT_TAG 1C4CAB9545901DDA5FF7741031ACC686A8439F94DC5E9FE364D457A0E2688A00
+// LINT_TAG DAC4B315569C9B34D27A85A5A457AF21FB1B302A2D684AD1F271B265EC42B3C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -353,7 +353,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
         sql.append("       G_OPERATION_HIST_PK, \n");
-        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sql.append("       MFG_PCT_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -434,7 +435,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
         sql.append("       G_OPERATION_HIST_PK, \n");
-        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sql.append("       MFG_PCT_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN IN ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -533,7 +535,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
         sql.append("       G_OPERATION_HIST_PK, \n");
-        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sql.append("       MFG_PCT_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -1597,24 +1600,24 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append(" UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n");
         switch (updateField) {
             case "OPERATION_STATUS":
-                sql.append("  OPERATION_STATUS = :operationStatus \n");
+                sql.append("  OPERATION_STATUS = :operationStatus ");
+                if("W".equals(request.getOperationStatus())) {
+                    sql.append(", MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                }
+                sql.append(" \n");
                 break;
             case "QTY_MFG":
                 sql.append("  QTY_MFG = :mfgQty \n");
                 break;
             case "QTY_AND_STATUS":
                 sql.append("  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus");
-                if("C".equals(request.getOperationStatus()) && !isNullorEmpty(request.getLaunchExternalType()) && "N".equals(request.getLaunchExternalType())) {
-                    sql.append(", MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                if(!isNull(request.getMfgPercentageCmplt())) {
+                    sql.append(",  MFG_PCT_COMPLETE = :mfgPercentageCmplt");
                 }
                 sql.append(" \n");
                 break;
             case "STATUS_AND_REVERSED_COMPLETE":
-                sql.append("  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus");
-                if("S".equals(request.getOperationStatus())) {
-                    sql.append(", MFG_PCT_COMPLETE = :mfgPercentageCmplt");
-                }
-                sql.append(" \n");
+                sql.append("  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus \n");
                 break;
             default:
                 break;
@@ -1642,6 +1645,9 @@ public class WorkOrderDAO extends BaseDAO {
         switch (updateField) {
             case "OPERATION_STATUS":
                 query.setParameter("operationStatus", request.getOperationStatus());
+                if("W".equals(request.getOperationStatus())) {
+                    query.setParameter("mfgPercentageCmplt", 0L);
+                }
                 break;
             case "QTY_MFG":
                 query.setParameter("mfgQty", request.getMfgQty());
@@ -1649,16 +1655,13 @@ public class WorkOrderDAO extends BaseDAO {
             case "QTY_AND_STATUS":
                 query.setParameter("mfgQty", request.getMfgQty());
                 query.setParameter("operationStatus", request.getOperationStatus());
-                if("C".equals(request.getOperationStatus()) && !isNullorEmpty(request.getLaunchExternalType()) && "N".equals(request.getLaunchExternalType())) {
+                if(!isNull(request.getMfgPercentageCmplt())) {
                     query.setParameter("mfgPercentageCmplt", request.getMfgPercentageCmplt());
                 }
                 break;
             case "STATUS_AND_REVERSED_COMPLETE":
                 query.setParameter("isStepReversedFromComplete", request.getIsStepReversedFromComplete());
                 query.setParameter("operationStatus", request.getOperationStatus());
-                if("S".equals(request.getOperationStatus())) {
-                    query.setParameter("mfgPercentageCmplt", 0L);
-                }
                 break;
             default:
                 break;
@@ -3606,7 +3609,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
-        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sb.append(" (  SELECT MAX (STEP_SN) \n ");

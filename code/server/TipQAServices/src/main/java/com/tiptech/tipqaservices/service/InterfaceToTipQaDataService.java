@@ -1,4 +1,4 @@
-// LINT_TAG 22F7718E4B3972FACD7B8654FFC838C38790B95AD49C65860A61864FC9AC6D7B
+// LINT_TAG F21AC46170412E4A180EBE3F131B64346FBB23C366B7F0C27A9176F0EEB0C0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3422,7 +3422,7 @@ public class InterfaceToTipQaDataService {
                 gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
             }
 
-            if(null == gWoOpSteps.getMfgPercentageCmplt() && newOpStepsRecord) {
+            if(isNull(gWoOpSteps.getMfgPercentageCmplt()) && newOpStepsRecord) {
                 gWoOpSteps.setMfgPercentageCmplt(0L);
             }
 

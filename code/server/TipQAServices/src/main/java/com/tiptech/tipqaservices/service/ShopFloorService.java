@@ -1,4 +1,4 @@
-// LINT_TAG EE67C602D25A6E626EEADD33222FFDBA4C42E8F717D482650033982C6E2CEEC9
+// LINT_TAG ADF19FF6FD58ADC57A0440DA723596792252D8B6833FFF444DAE1401DFE12C67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7608,7 +7608,6 @@ public class ShopFloorService {
         } else if ("C".equals(req.getOperationStatus())) {
             req.setOperationStatus("S");
             req.setIsStepReversedFromComplete("T");
-            req.setMfgPercentageCmplt(0L);
         } else {
             req.setOperationStatus("W");
         }

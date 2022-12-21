@@ -1,4 +1,4 @@
-// LINT_TAG E5CF705098B831447D4585C6D72620176466EC69210C5BC62E5289FE327C3A1D
+// LINT_TAG E4E8A8FDA6F279101389AC5B2F1E5E6FDC0D567A769DACBB66525D56F86759DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1047,6 +1047,9 @@ public class WorkOrderService {
                             op.setTotalRunHours(workOrderNew.getOrderQty().multiply(op.getOperationHours()));
                         } else {
                             op.setTotalRunHours(BigDecimal.ZERO);
+                        }
+                        if(isNull(op.getMfgPercentageCmplt())) {
+                            op.setMfgPercentageCmplt(0L);
                         }
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
