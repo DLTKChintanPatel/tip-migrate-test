@@ -1,4 +1,4 @@
-// LINT_TAG 1C1162C28E53A0203F0CBA96C49BEB6DB4E3652E6A70412588D8506B516715DF
+// LINT_TAG 47E8E9A735219C9B4CD11A02A578010F1D7C0A0E0F1DAB0E990245C25A29065B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
@@ -113,6 +114,7 @@ import com.tiptech.tipqaservices.dto.SfeBatchLockRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeMultipleClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupDeleteRequestDTO;
@@ -420,6 +422,20 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Unexpected exception: " + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveMultipleClockOnClockOffRecord", method = RequestMethod.PUT)
+    public @ResponseBody
+    SfeMultipleClockOnOffResponseDTO saveMultipleClockOnClockOffRecord(@RequestBody SaveMultipleDataClockOnClockOffRequestDTO req) {
+        SfeMultipleClockOnOffResponseDTO response = null;
+        try {
+            response = shopFloorService.saveDataWhenMultipleClockOnClockOffRecord(req);
+        } catch (Exception e) {
+            response = new SfeMultipleClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Unexpected exception: " + e.getMessage());
         }
