@@ -1,4 +1,4 @@
-// LINT_TAG BE4DBC4AF3510F366881D62F701726077DC63C9E6927AF05B0ACEA20A6946E6D
+// LINT_TAG 1301C46BB98D9C40E2A16CC6A94909F1081DD9358A472324CBDB16F25681DE2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -554,37 +554,60 @@ public class InterfaceDAO extends BaseDAO {
         return response;
     }
 
-    public void initializeAgentStatus(String agentServer) {
+    public void initializeAgent( String agentServer) {
         try {
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append(" UPDATE G_AGENT_STATUS_V SET AGENT_STATUS = \n" +
-                    "CASE \n" +
-                    "\tWHEN AGENT_STATUS = :RunOnce THEN :Stopped \n" +
-                    "\tWHEN AGENT_STATUS = :Running THEN :Active \n" +
-                    "END\n" +
-                    "WHERE AGENT_STATUS IN(:RunOnce, :Running) " +
-                    "AND AGENT_STATUS_PK IN ( select DISTINCT  STATUS.AGENT_STATUS_PK from G_AGENT_STATUS_V STATUS join G_BUSINESS_UNIT_EXT EXT_BU ON STATUS.BUSINESS_UNIT  = EXT_BU.BUSINESS_UNIT  and EXT_BU.BUSINESS_UNIT_REV =(\n" +
-                    " select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT INNER_EX where INNER_EX.BUSINESS_UNIT = STATUS.BUSINESS_UNIT ) and EXT_BU.AGENT_SERVER = :agentServer) \t");
-
-            Session session = sessionFactory.getCurrentSession();
-
-            logger.log(Level.DEBUG, "The query to update the agent status is : "+sql.toString());
-            SQLQuery query = session.createSQLQuery(sql.toString());
-
-            query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
-            query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
-            query.setParameter("Stopped", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-            query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            query.setParameter("agentServer", agentServer);
-            query.executeUpdate();
-
-        } catch(Exception e) {
-            logger.error("InterfaceDAO.initializeAgentStatus Exception: " , e);
+            initializeAgentStatus(agentServer);
+            selfHealAgents(agentServer);
+        } catch (Exception ex) {
+            logger.error("InterfaceDAO.initializeAgent Exception: " , ex);
         }
     }
 
+    public void selfHealAgents(String agentServer) throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        Date currentDate = dateUtils.getDateTime();
+        sql.append(" UPDATE G_AGENT_STATUS_V SET NEXT_START_TIME = \n" +
+                ":currentDate \n" +
+                "WHERE AGENT_STATUS = :Active " +
+                " AND (NEXT_START_TIME IS NULL OR NEXT_START_TIME = '') " +
+                "AND AGENT_STATUS_PK IN ( select DISTINCT  STATUS.AGENT_STATUS_PK from G_AGENT_STATUS_V STATUS join G_BUSINESS_UNIT_EXT EXT_BU ON STATUS.BUSINESS_UNIT  = EXT_BU.BUSINESS_UNIT  and EXT_BU.BUSINESS_UNIT_REV =(\n" +
+                " select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT INNER_EX where INNER_EX.BUSINESS_UNIT = STATUS.BUSINESS_UNIT ) and EXT_BU.AGENT_SERVER = :agentServer) \t");
 
+        Session session = sessionFactory.getCurrentSession();
+
+        logger.log(Level.DEBUG, "The query to update the agent status is : "+sql.toString());
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+        query.setParameter("currentDate", currentDate);
+        query.setParameter("agentServer", agentServer);
+        query.executeUpdate();
+    }
+
+    public void initializeAgentStatus(String agentServer) throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" UPDATE G_AGENT_STATUS_V SET AGENT_STATUS = \n" +
+                "CASE \n" +
+                "\tWHEN AGENT_STATUS = :RunOnce THEN :Stopped \n" +
+                "\tWHEN AGENT_STATUS = :Running THEN :Active \n" +
+                "END\n" +
+                "WHERE AGENT_STATUS IN(:RunOnce, :Running) " +
+                "AND AGENT_STATUS_PK IN ( select DISTINCT  STATUS.AGENT_STATUS_PK from G_AGENT_STATUS_V STATUS join G_BUSINESS_UNIT_EXT EXT_BU ON STATUS.BUSINESS_UNIT  = EXT_BU.BUSINESS_UNIT  and EXT_BU.BUSINESS_UNIT_REV =(\n" +
+                " select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT INNER_EX where INNER_EX.BUSINESS_UNIT = STATUS.BUSINESS_UNIT ) and EXT_BU.AGENT_SERVER = :agentServer) \t");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        logger.log(Level.DEBUG, "The query to update the agent status is : "+sql.toString());
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
+        query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+        query.setParameter("Stopped", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
+        query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+        query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+        query.setParameter("agentServer", agentServer);
+        query.executeUpdate();
+    }
     public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer, Long agentStatusPk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList<>();
 

@@ -32,6 +32,7 @@ public class VersionInfoService {
         response.setClientGitHash(info.get("ClientGitHash"));
         response.setCiBuildNumber(info.get("CIBuildNumber"));
         response.setCanonicalHostName(InetAddress.getLocalHost().getCanonicalHostName());
+        response.setCostpointViewVersion(info.get("Costpoint-View-Version"));
         return response;
     }
 }

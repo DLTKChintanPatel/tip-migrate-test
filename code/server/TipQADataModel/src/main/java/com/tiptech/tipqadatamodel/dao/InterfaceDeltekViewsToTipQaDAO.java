@@ -31,6 +31,7 @@ import javax.annotation.PreDestroy;
 import javax.servlet.ServletContext;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1954,4 +1955,42 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         return result;
     }
 
+    public Boolean isViewVersionMatch(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                      String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
+        Boolean isViewVersionMatched = true;
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql = appendLastRun(sql);
+        Session session = null;
+        List<String> hostRecords;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+                String lastRanString = dateFormatter.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            } else {
+                query.setParameter("lastRan", lastRan);
+            }
+            hostRecords = query.list();
+            if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
+                String viewVersion =  hostRecords.get(0);
+                    if (viewVersion.equals(mainfestViewVersion)) {
+                        isViewVersionMatched =true;
+                    } else {
+                        isViewVersionMatched = false;
+                    }
+            }
+            return isViewVersionMatched;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
 }
