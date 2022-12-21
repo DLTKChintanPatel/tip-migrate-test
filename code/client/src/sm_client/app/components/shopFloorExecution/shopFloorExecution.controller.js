@@ -11065,8 +11065,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     initModals () {
         $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "minHeight": 800, "handles": 'e' });
-        $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
-    }
+        $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });  
+        $('#sfeWoBOMGrid').find('.modal-content').draggable({ "handle": '.modal-header, .modal-footer' });
+    }   
 
     getBomPartRevisionGrid ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
