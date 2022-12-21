@@ -3261,10 +3261,10 @@
                 <h5 class="modal-title text-left pull-left">{{vm.vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                 <div class="pull-right">
                     <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
-                    ng-disabled="!vm.domain.selectedGroupManagementWoTabListingRow.startLoginId" 
+                    ng-disabled="!vm.domain.selectedGroupManagementWoTabListingRow.startLoginId || !vm.disableSetWorkingQuantity()" 
                     ng-hide="vm.userData.businessUnitObj.allowClockMultipleOp != 'T'"
                     ng-attr-title="{{vm.vari[0].CLOCK_ON}}"
-                    ng-click="vm.initiateMultiClock('fromGroupManagement')"> <span class="glyphicon glyphicon-time"></button>
+                    ng-click="vm.initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></button>
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.groupManagementCancelClicked()">{{vm.vari[0].CANCEL}}</button>
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.groupManagementOkClick()">{{vm.vari[0].OK}}</button>
                     <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.toggleBetweenFullScreenAndModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
