@@ -1,4 +1,4 @@
-// LINT_TAG 7694569139BAF8B352416833D7BFB972BA8D0AD2A107838E674C3E212D2973DA
+// LINT_TAG C83405A451C53CE09C50175AE98760D4A39A9F2E17C6D119A0E22C5512513C2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -194,6 +194,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.inventoryCheckCalledInternally = false;
         this.lowerLevelIdToElementMap = {};
         this.multiSelectedStepsForOperations = [];
+        this.completedSteps = [];
         this.isValidationNeededOnStepSelectionChanged = true;
         this.domain.isMultipleOperationStepSelected = false;
         if (this.vari) {
@@ -10809,7 +10810,8 @@ class ShopFloorExecutionController extends ComponentController {
     isIncompletePriorStepOrder(operationStep, operationStepList, completeAll) {
         let stepNotComplete = false;
         if (completeAll) {
-            stepNotComplete = (operationStep.operationStatus != "C");
+            stepNotComplete = (operationStep.operationStatus != "C") &&
+                !this.completedSteps.some(step => step.stepOrder == operationStep.stepOrder && step.stepOrderSub == operationStep.stepOrderSub);
         } else {
             stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
         }
@@ -22120,6 +22122,7 @@ class ShopFloorExecutionController extends ComponentController {
     async completeMultipleSteps() {
         this.prepareSelectedStepsForCompletion();
         let completedSteps = 0;
+        this.completedSteps = [];
         for (let step of this.multiSelectedStepsForOperations) {
             let hasSkill = await this.setCurrentOperation(step, this);
             if (!hasSkill) {
@@ -22133,10 +22136,12 @@ class ShopFloorExecutionController extends ComponentController {
                 break;
             } else {
                 completedSteps++;
+                this.completedSteps.push(step);
             }
         }
         this.domain.completingMultipleSteps = false;
         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() => this.advanceOperation());
+        this.completedSteps = [];
     }
 
     prepareSelectedStepsForCompletion() {
