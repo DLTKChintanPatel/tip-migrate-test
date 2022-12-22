@@ -1,4 +1,4 @@
-// LINT_TAG B98458782E0F8380D0882217934FB8A5A681FEC57518CCFF460A0DED816973F5
+// LINT_TAG C64C591968F86DEA3A009E5301C3492AE2F9F6A4A647B763C0015C0359346DC7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5400,6 +5400,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             this.storeTempSNsForPartialCompleteModal();
+            this.allocateSerialNumbers();
         } else {
             this.allocateSerialNumbers();
         }
@@ -5655,7 +5656,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    completePartialModalClickOK(completeAll, groupManagementInfo) {
+    completePartialModalClickOK(completeAll, groupManagementInfo, isFromPartialComplete = false) {
         if (this.isStepAlreadyReversedFromComplete) {
             this.validateAlreadyCompletedAndReversedStep(null, completeAll, groupManagementInfo);
             if (this.objectIsEmpty(groupManagementInfo)) {
@@ -5672,6 +5673,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.setCurrentBatchSerialNumbers(groupManagementInfo);
         this.validatePreReleaseMaterial(null, completeAll, groupManagementInfo).then(() => {
+            this.isFromPartialComplete = isFromPartialComplete;
             this.validateCompletionQty(this.completionQty, groupManagementInfo).then(() => {
                 //success
                 if (this.objectIsEmpty(groupManagementInfo)) {
@@ -14780,7 +14782,9 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
-            this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
+            if (!this.isFromPartialComplete) {
+                this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
+            }
         }
     }
 
@@ -22371,11 +22375,6 @@ class ShopFloorExecutionController extends ComponentController {
         warningMessage = warningMessage.replace("%1%", selectedOrDeselectedStep.stepOrder);
         warningMessage = warningMessage.replace("%2%", selectedOrDeselectedStep.stepOrderSub);
         this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    }
-
-    clickCompletePartialButton() {
-        this.isFromPartialComplete = true;
-        this.completions(false);
     }
 }
 
