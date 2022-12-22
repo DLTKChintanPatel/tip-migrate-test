@@ -1,4 +1,4 @@
-// LINT_TAG 9BAC3642BA2D53ABF45A788DAA7CA60388E87EA2AD82D3AA2BCAB5DBE2B500
+// LINT_TAG B98458782E0F8380D0882217934FB8A5A681FEC57518CCFF460A0DED816973F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1750,7 +1750,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
             let params = this.getWoOpStepListParams(selectedWorkOrderData);
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
-                this.performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification, reselect, afterCompletion);
+                this.performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification, reselect, afterCompletion, deferred);
             });
         } else {
             this.setOriginalOperationGridData();
@@ -1762,10 +1762,9 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise;
     }
 
-    performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion) {
+    performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion, deferred) {
         let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
         $log.info("loadWoOperationsList: ", data);
-        let deferred = this.$q.defer();
         self.setOriginalOperationGridData();
         self.domain.opGridResults = [];
         self.setSfeOperationQuickGridData();
@@ -1826,7 +1825,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.workOrderActionItemList = data.data.actionItemList;
             this.addRedBorderToShopDataButton();
         }
-        deferred.resolve();
+        if (deferred) {
+            deferred.resolve();
+        }
         $log.info("loadWoOperationsList resolved");
     }
 
@@ -5699,7 +5700,7 @@ class ShopFloorExecutionController extends ComponentController {
                     };
                     let self = this;
                     this.dataService.updateWoOperationStepMfgPctUpdate(params).then((data)=>{
-                        this.performOpStepListUpdate(self, data);
+                        this.performOpStepListUpdate(self, data, this.domain.selectedWorkOrderData, false, false, true);
                     });
                 }
             });
