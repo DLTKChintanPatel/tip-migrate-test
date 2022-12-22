@@ -1,4 +1,4 @@
-// LINT_TAG DAC4B315569C9B34D27A85A5A457AF21FB1B302A2D684AD1F271B265EC42B3C8
+// LINT_TAG 1BDE701C84986E6B991F959E64BB19D189264611F4F214AB34B1191A32FF1155
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1619,6 +1619,9 @@ public class WorkOrderDAO extends BaseDAO {
             case "STATUS_AND_REVERSED_COMPLETE":
                 sql.append("  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus \n");
                 break;
+            case "MFG_PCT":
+                sql.append("  MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                break;
             default:
                 break;
         }
@@ -1663,6 +1666,8 @@ public class WorkOrderDAO extends BaseDAO {
                 query.setParameter("isStepReversedFromComplete", request.getIsStepReversedFromComplete());
                 query.setParameter("operationStatus", request.getOperationStatus());
                 break;
+            case "MFG_PCT":
+                query.setParameter("mfgPercentageCmplt", request.getMfgPercentageCmplt());
             default:
                 break;
         }
@@ -1697,6 +1702,15 @@ public class WorkOrderDAO extends BaseDAO {
         } else {
             logger.error("TCS-2246: Work order operation step update failed");
         }
+        return success;
+    }
+
+    public boolean updateMfgPctForWOOpStep(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
+        boolean success = false;
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        success = updateGWorkOrderOperationStep("MFG_PCT", request, session);
         return success;
     }
 

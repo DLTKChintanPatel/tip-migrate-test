@@ -1,4 +1,4 @@
-// LINT_TAG 2D9261950D9136A3CEA62556BC49C003CF3C49BF78178A469FB328E3AC13B313
+// LINT_TAG CBA06572AA8D5288A3F9C4E412995A7596DF7D213012D651DD76D7BC6D8E13F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -340,6 +340,7 @@ import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO
 import com.tiptech.tipqaservices.dto.WitnessCompletionResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
@@ -4451,6 +4452,16 @@ public class ShopFloorService {
 
         }
         return response;
+    }
+
+    public WorkOrderOperationsListResponseDTO performWoOpStepUpdates(WoOperationStepUpdateRequestDTO request) throws Exception{
+        boolean success = workOrderDAO.updateMfgPctForWOOpStep(request.getWorkOrderOperationStep(), null);
+        if(!success) {
+            throw new Exception("OPERATION_STEP_UPDATE_FAILED");
+        } else {
+            WorkOrderOperationsListResponseDTO response = workOrderService.getWorkOrderOperationsList(request.getWorkOrderOperationRequest());
+            return response;
+        }
     }
 
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response, List<WorkOrderOperationsResponseDTO> operationList,
