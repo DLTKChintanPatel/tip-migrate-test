@@ -118,12 +118,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -605,6 +601,8 @@ public class NonconformanceDAO extends BaseDAO {
             if (lineC != null) {
                 deleteNclineC(session, lineC);
             }
+
+            logger.error("nclineHist Delete: " + ncl.getNcsn() + " Stack Trace: " + Arrays.toString(Thread.currentThread().getStackTrace()));
 
             session.delete(ncl);
             //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
