@@ -1,4 +1,4 @@
-// LINT_TAG 93610623599CC75C0F7881FAB804C7745A877367F4459DC3F2C89CA394890039
+// LINT_TAG 85B3DB99119A3C53496166ABC970274B37C2B642BA05FBFB879FC0CA59A47DDB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -60,6 +60,8 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private String operator;
     private Long GOperationHistPk;
     private String isStepReversedFromComplete;
+
+    private Long mfgPercentageCmplt;
 
     private BigDecimal totalRunHours;
 
@@ -152,6 +154,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.changeEventNum = queryResponse[43] == null ? 0L : ((BigDecimal) queryResponse[43]).longValue();
         this.GOperationHistPk = queryResponse[44] == null ? null : ((BigDecimal) queryResponse[44]).longValue();
         this.isStepReversedFromComplete = (String) queryResponse[45];
+        this.mfgPercentageCmplt = queryResponse[46] == null ? Long.valueOf(0L) : ((BigDecimal) queryResponse[46]).longValue() ;
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
@@ -620,6 +623,14 @@ public class GWorkOrderOperationSteps extends DomainBase {
 
     public void setTotalRunHours(BigDecimal totalRunHours) {
         this.totalRunHours = totalRunHours;
+    }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 
     @Override

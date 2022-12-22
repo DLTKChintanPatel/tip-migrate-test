@@ -1,4 +1,4 @@
-// LINT_TAG 47E8E9A735219C9B4CD11A02A578010F1D7C0A0E0F1DAB0E990245C25A29065B
+// LINT_TAG 8D8BC2D72B3A9D982D057479B6B3F767C9399C09FC619D2822FCC840172E1BE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -132,6 +133,7 @@ import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO
 import com.tiptech.tipqaservices.dto.WitnessCompletionResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
@@ -1763,6 +1765,21 @@ public class ShopFloorController {
             response = new SFEClockStateForMultipleStepResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/updateWoOperationStepMfgPctUpdate", method = RequestMethod.PUT)
+    public WorkOrderOperationsListResponseDTO updateWoOperationStepMfgPctUpdate(@RequestBody WoOperationStepUpdateRequestDTO req) {
+        WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
+        try {
+            response = shopFloorService.performWoOpStepUpdates(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error("Request Object Causing Error: " + req.toString());
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderOperationsListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
