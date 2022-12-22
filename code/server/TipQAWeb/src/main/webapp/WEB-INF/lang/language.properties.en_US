@@ -11613,3 +11613,4 @@ ENTER_QUANTITY_TO_COMPLETE = Enter Quantity to Complete
 CURRENT_PERCENT_COMPLETE = Current Percent Complete
 UPDATE_PERCENT_COMPLETE = Update Percent Complete
 YOU_HAVE_SET_PCT_COMPLETE_TO_100_DO_YOU_WISH_TO_COMPLETE_REMAINING_OPEN_QTY = You have set the Percent complete to 100%. Do you wish to complete the remaining open quantity?
+SELECT_SERIAL_NUMBERS_TO_COMPLETE = Select Serial Numbers to Complete
