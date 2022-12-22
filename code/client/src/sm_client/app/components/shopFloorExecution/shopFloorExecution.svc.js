@@ -1,4 +1,4 @@
-// LINT_TAG B30151049B27AB60F7D821C914122FB00E360D94F40C20628CCBF8C8473D462A
+// LINT_TAG 1874E6C0492D2C8E115FE6E29C562551938A37B347C61BF783729709C6338663
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -396,7 +396,15 @@ class ShopFloorExecutionService {
                 "caption":      lang.TOTAL_RUN_HOURS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'mfgPercentageCmplt',
+                "caption":      lang.MFG_PERCENTAGE_COMPLETE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
+
         ];
         return columns;
     }

@@ -1397,7 +1397,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="vm.serialNumberCompletionModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.allocateSerialNumbers()">{{vm.vari[0].OK}}</button>
+                <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.callAllocateSerialNumbers()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -1522,6 +1522,72 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.completePartialModalClickOK(false)">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width: 80em">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].PARTIAL_COMPLETION_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].ORDER_OPERATION_QTY}}</label>
+                            <input type="text" readonly class="form-control" ng-model="vm.orderOperationQty">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].CURRENT_COMPLETION_QTY}}</label>
+                            <input type="text" readonly class="form-control" ng-model="vm.currentCmpltQty">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].OPEN_QUANTITY}}</label>
+                            <input type="text" readonly class="form-control" ng-model="vm.openQty">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div ng-if="!vm.domain.workOrderSerializable">
+                            <label >{{vm.vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
+                            <input type="text" validate-number class="form-control" ng-model="vm.completionQty">
+                        </div>
+                        <div ng-if="vm.domain.workOrderSerializable">
+                            <label >{{vm.vari[0].SELECT_SERIAL_NUMBERS_TO_COMPLETE}}</label>
+                            <button type="button" class="btn btn-sm btn-default" ng-click="vm.openSelectSerialModal(null, true)">
+                                {{vm.vari[0].SERIAL_NUMBERS}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].CURRENT_PERCENT_COMPLETE}}</label>
+                            <input type="text" readonly class="form-control" 
+                            ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div>
+                            <label >{{vm.vari[0].UPDATE_PERCENT_COMPLETE}}</label>
+                            <input type="text" validate-number min="0" max="100"  
+                            onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" 
+                            ng-blur="vm.checkUpdatePctCompleteChng()" ng-model="vm.updatePctCmplt">
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="vm.clearPartialCompleteModalFlags()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.completePartialModalClickOK(false, null, true)">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -2727,6 +2793,18 @@
                         <div class = "col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].WO_QUANTITY}}</label>
                             <input type="text" id="label" class="form-control" ng-model="vm.orderQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="col-md-6">
+                                <label >{{vm.vari[0].CURRENT_PERCENT_COMPLETE}}</label>
+                                <input type="text" readonly class="form-control" 
+                                ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
+                            </div>
+                            <div class="col-md-6">
+                                <label >{{vm.vari[0].UPDATE_PERCENT_COMPLETE}}</label>
+                                <input type="text" validate-number min="0" max="100" class="form-control" ng-model="vm.updatePctCmplt"
+                                onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+                            </div>
                         </div>
                     </div>
                 </div>
