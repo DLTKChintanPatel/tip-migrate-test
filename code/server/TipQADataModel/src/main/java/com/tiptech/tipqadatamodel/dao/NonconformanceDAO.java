@@ -609,6 +609,7 @@ public class NonconformanceDAO extends BaseDAO {
             session.delete(ncl);
             //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
             BeanUtils.copyProperties(ncl, nclineHist);
+            nclineHist.setNdate(utilDAO.getCurrentUTCDate());
             nclineHist.setIsLetterDeleted("T");
             nclineHist.setRevision(ncl.getRevision() + 1);
             session.save(nclineHist);
