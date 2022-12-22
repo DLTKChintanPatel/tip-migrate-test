@@ -1,15 +1,15 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
+   Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 12/02/2022
+   date: 12/22/2022
    versions: 10.0.0.17
-   issue: TWJ-8736
-   desc: Add new column PURCHASING_UOM in STG_RECEIVER table
+   issue: TWJ-8457
+   desc: Add column MFG_PCT_COMPLETE in G_WORK_ORDER_OPERATION_STEPS table
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm221202c'
+select @filename = 'm221222a'
 DECLARE @res int
 
 DECLARE @ex int
