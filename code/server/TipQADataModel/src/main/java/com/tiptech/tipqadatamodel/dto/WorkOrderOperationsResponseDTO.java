@@ -1,4 +1,4 @@
-// LINT_TAG 79872CEC0D64F82AD0D6ECFDA00AECD12117F2DF2B4EF9DCE8C06ADF93D99C5F
+// LINT_TAG BBAA3EF4AFB87622CEF3394A56E11ED55E5AA179ED0E0EE4BF916E48A94A3B38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ public class WorkOrderOperationsResponseDTO {
     private String isStepReversedFromComplete;
 
     private BigDecimal totalRunHours;
+    private Long mfgPercentageCmplt;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -188,6 +189,7 @@ public class WorkOrderOperationsResponseDTO {
         this.operator = (String) element[61];
         this.isStepReversedFromComplete = (String) element[62];
         this.totalRunHours = (BigDecimal) element[63];
+        this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -821,6 +823,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setTotalRunHours(BigDecimal totalRunHours) {
         this.totalRunHours = totalRunHours;
+    }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 
     @Override

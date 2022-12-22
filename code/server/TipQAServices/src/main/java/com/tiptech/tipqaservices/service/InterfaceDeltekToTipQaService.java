@@ -637,18 +637,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
                     // To check view version
-                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-                    String warPath = context.getRealPath("");
-                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-                    if (versionInfoResponse.getCostpointViewVersion() != null) {
-                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
-                                partLastRan, agentInfo, manifestViewVersion);
-                        if (!viewVersionMatch) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master View: " + viewName + "TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-                            return false;
-                        }
-                    }
+//                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                    String warPath = context.getRealPath("");
+//                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                    if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
+//                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
+//                                partLastRan, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatch) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master View: " + viewName + "TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                            return false;
+//                        }
+//                    }
 
                     List<Object[]> hostItemMasters = interfaceDeltekToTipQaDAO.getHostItemMasters(sessionFactoryDel, agentOptions, viewName,
                             itemLastRan, partLastRan, cstLastRan, agentInfo);
@@ -2361,18 +2361,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     // To check view version
-                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-                    String warPath = context.getRealPath("");
-                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-                    if (versionInfoResponse.getCostpointViewVersion() != null) {
-                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
-                                poLineTimeStamp, agentInfo, manifestViewVersion);
-                        if (!viewVersionMatch) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View:  " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-                            return false;
-                        }
-                    }
+//                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                    String warPath = context.getRealPath("");
+//                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                    if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
+//                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
+//                                poLineTimeStamp, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatch) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View:  " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                            return false;
+//                        }
+//                    }
 
                     //Under TQ-1788, it was instructued to use multiple timestamp and we are saving all timestamp as well
                     //this behavior is common to some other agent as well where view does not have last update field
@@ -2934,18 +2934,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                    }
 
                    // To check view version
-                   VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-                   String warPath = context.getRealPath("");
-                   versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-                   if (versionInfoResponse.getCostpointViewVersion() != null) {
-                       String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-                       Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
-                               lastRan, agentInfo, manifestViewVersion);
-                       if (!viewVersionMatch) {
-                           agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-                           return false;
-                       }
-                   }
+//                   VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                   String warPath = context.getRealPath("");
+//                   versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                   if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                       String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
+//                       Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
+//                               lastRan, agentInfo, manifestViewVersion);
+//                       if (!viewVersionMatch) {
+//                           agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                           return false;
+//                       }
+//                   }
 
                    List<Object[]> hostReceivers = interfaceDeltekToTipQaDAO.getHostReceivers(sessionFactoryDel, agentOptions,
                            viewName, lastRan, startDate, poLineTypes, agentInfo);
@@ -3272,18 +3272,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 lastRan = hostDateObj.getDateModified();
 
                 // To check view version
-                VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-                String warPath = context.getRealPath("");
-                versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-                if (versionInfoResponse.getCostpointViewVersion() != null) {
-                    String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-                    Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDeltek, agentOptions, viewName,
-                            lastRan, agentInfo, manifestViewVersion);
-                    if (!viewVersionMatch) {
-                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-                        return false;
-                    }
-                }
+//                VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                String warPath = context.getRealPath("");
+//                versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                    String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
+//                    Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDeltek, agentOptions, viewName,
+//                            lastRan, agentInfo, manifestViewVersion);
+//                    if (!viewVersionMatch) {
+//                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                        return false;
+//                    }
+//                }
 
                 List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions,
                         sessionFactoryDeltek, agentInfo);
@@ -3662,18 +3662,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     // To check view version
-                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-                    String warPath = context.getRealPath("");
-                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-                    if (versionInfoResponse.getCostpointViewVersion() != null) {
-                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDeltek, agentOptions, viewName,
-                                lastRan, agentInfo, manifestViewVersion);
-                        if (!viewVersionMatch) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inventory View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-                            return false;
-                        }
-                    }
+//                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                    String warPath = context.getRealPath("");
+//                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                    if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
+//                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDeltek, agentOptions, viewName,
+//                                lastRan, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatch) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inventory View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                            return false;
+//                        }
+//                    }
 
                     List<Object[]> inventoryTransactions = interfaceDeltekToTipQaDAO.getInventoryData(viewName, lastRan, agentOptions,
                             sessionFactoryDeltek, agentInfo);

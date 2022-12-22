@@ -1,4 +1,4 @@
-// LINT_TAG 22388500A51D0BD0C4B4313E526BAD756CC1711AE00F55C91BDC731C2FF54D45
+// LINT_TAG E98B6A9EF9862C9724C4C4F7DA6B5F51775F15C3BB1474D028E3021AD237D679
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,8 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private String altOperation;
     private String fromHost;
     private String isStepReversedFromComplete;
+    private Long mfgPercentageCmplt;
+    private String launchExternalType;
     
     public String getWorkOrder() {
         return workOrder;
@@ -235,6 +237,22 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     public String getIsStepReversedFromComplete() { return isStepReversedFromComplete; }
 
     public void setIsStepReversedFromComplete(String stepReversedFromComplete) { isStepReversedFromComplete = stepReversedFromComplete; }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
+    }
 
     @Override
     public String toString() {
