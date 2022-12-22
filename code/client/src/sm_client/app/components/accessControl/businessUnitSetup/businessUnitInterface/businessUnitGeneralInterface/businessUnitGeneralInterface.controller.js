@@ -1,4 +1,4 @@
-// LINT_TAG 56A7B60981BCA679BFC37B8BDDFE8CF14D819F2FBE61F96F5951420090BCE00C
+// LINT_TAG 66CE63305B998C4C4B39741A52B4C6F70102E85D1586616F10C00D68E88C9E8E
 'use strict';
 import lodash from 'lodash';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -57,7 +57,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.getSrCategoryList();
         this.getIpTypeCodeList();
         this.getModuleSetupData();
-        this.getCostpointViewVersion();
     }
 
     listAllowedMRPTypes(editMRP) {
@@ -359,6 +358,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.changeInterfaceConfigurationLabel(query.mrpType, query.mrpVersion);
         this.geMrpVersions();
         this.getMrpTypes(query.mrpType);
+        this.getCostpointViewVersion();
         angular.element("#interfaceProfileModal").modal("show");
     }
 
