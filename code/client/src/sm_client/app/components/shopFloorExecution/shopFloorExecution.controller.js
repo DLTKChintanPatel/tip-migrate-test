@@ -1,4 +1,4 @@
-// LINT_TAG D3668D3A722ED01C870CDE56FAAD194CA20AC30A8F357BA6B10BBED1A16E146E
+// LINT_TAG 9BAC3642BA2D53ABF45A788DAA7CA60388E87EA2AD82D3AA2BCAB5DBE2B500
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1750,7 +1750,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
             let params = this.getWoOpStepListParams(selectedWorkOrderData);
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
-                this.performOpStepListUpdate(self, data);
+                this.performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification, reselect, afterCompletion);
             });
         } else {
             this.setOriginalOperationGridData();
@@ -1762,9 +1762,10 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise;
     }
 
-    performOpStepListUpdate(self, data) {
+    performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion) {
         let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
         $log.info("loadWoOperationsList: ", data);
+        let deferred = this.$q.defer();
         self.setOriginalOperationGridData();
         self.domain.opGridResults = [];
         self.setSfeOperationQuickGridData();
@@ -1802,10 +1803,16 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info("broadcast LOAD_OPERATIONS");
 
             let workOrderRefreshed = false;
-            if (this.domain.prevWo && this.domain.prevWo == selectedWorkOrderData.workOrder) {
+            // if (this.domain.prevWo && this.domain.prevWo == selectedWorkOrderData.workOrder) {
+            //     workOrderRefreshed = true;
+            // } else {
+            //     this.domain.prevWo = selectedWorkOrderData.workOrder;
+            // }
+
+            if (this.domain.prevWo && selectedWorkOrderData && this.domain.prevWo == selectedWorkOrderData.workOrder) {
                 workOrderRefreshed = true;
             } else {
-                this.domain.prevWo = selectedWorkOrderData.workOrder;
+                this.domain.prevWo = selectedWorkOrderData ? selectedWorkOrderData.workOrder : null;
             }
 
             if (this.stepOrderChangeNotification) {
@@ -5708,7 +5715,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearPartialCompleteModalFlags();
     }
 
-    prepareWorkOrderOperationStepParams() {
+    prepareWorkOrderOperationStepParams(groupManagementInfo) {
         let workOrderObj;
         let operationStepObj;
         let operationInfoObj;
@@ -22363,6 +22370,11 @@ class ShopFloorExecutionController extends ComponentController {
         warningMessage = warningMessage.replace("%1%", selectedOrDeselectedStep.stepOrder);
         warningMessage = warningMessage.replace("%2%", selectedOrDeselectedStep.stepOrderSub);
         this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    clickCompletePartialButton() {
+        this.isFromPartialComplete = true;
+        this.completions(false);
     }
 }
 
