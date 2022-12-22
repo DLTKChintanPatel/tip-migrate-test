@@ -1,4 +1,4 @@
-// LINT_TAG D60ACE5EC44EE69838DBF4F02391BA6C422358CB08B01FC6C13C56BE2D498E63
+// LINT_TAG C1F440E0670B59BD9820D3FDEA8AC08171EBCB165B3663E37BFE2803D43C9086
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -892,13 +892,11 @@ class SFEClockController extends ComponentController {
                 } else {
                     this.loginAuthenticated = data.loginId;
                     let params = {
-                        "businessUnit":              this.userData.businessUnit,
-                        "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
-                        "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
-                        "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                        "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
-                        "allowViewAllWorkOrderTime": this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
-                        "loginId":                   this.loginAuthenticated
+                        "workOrderStepOrderStepOrderSubList": this.getWOstepOrderStepOrderSubList(),
+                        "businessUnit":                       this.userData.businessUnit,
+                        "operationCode":                      this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
+                        "allowViewAllWorkOrderTime":          this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
+                        "loginId":                            this.loginAuthenticated
                     };
 
                     let self = this;
