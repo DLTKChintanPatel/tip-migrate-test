@@ -1,4 +1,4 @@
-// LINT_TAG 85614E697C9E5EC3A59D00921837317274765DBEB7D27FD26BB8C4612BCF3229
+// LINT_TAG 5A22DC260478FE56D6C5242BCDF874CEF0B16012500A8C073A570C069CE70F4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11275,6 +11275,10 @@ class DataService {
 
     getClockStateForMultipleStep(params) {
         return this.doPut("sf/getClockStateForMultipleStep", params);
+    }
+
+    updateWoOperationStepMfgPctUpdate(params) {
+        return this.doPut("sf/updateWoOperationStepMfgPctUpdate", params);
     }
 
     static factory($q, $http, restService) {

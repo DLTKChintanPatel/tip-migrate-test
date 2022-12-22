@@ -1,4 +1,4 @@
-// LINT_TAG 67FA8E10F6149E6003AB4CAEB62D30A370DD592444641CE7FD58EE9FA62DDCF8
+// LINT_TAG D3668D3A722ED01C870CDE56FAAD194CA20AC30A8F357BA6B10BBED1A16E146E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1729,81 +1729,28 @@ class ShopFloorExecutionController extends ComponentController {
         return this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData) ? changeEventNum - 1 : changeEventNum;
     }
 
+    getWoOpStepListParams(selectedWorkOrderData) {
+        return {
+            "workOrder":              selectedWorkOrderData.workOrder,
+            "routeRev":               selectedWorkOrderData.routeRev,
+            "businessUnit":           selectedWorkOrderData.businessUnit,
+            "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
+            "partNumber":             selectedWorkOrderData.partNumber,
+            "planNumber":             selectedWorkOrderData.planNumber,
+            "planRevision":           selectedWorkOrderData.planRevision,
+            "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
+            "changeEventNumber":      ((selectedWorkOrderData.changeEventNum && selectedWorkOrderData.changeEventNum > 0) ? (selectedWorkOrderData.changeEventNum - 1) : 0)
+        };
+    }
+
     loadWoOperationsList(selectedWorkOrderData, thisScope, fromNotification, reselect = true, afterCompletion = false) {
         var deferred = this.$q.defer();
         $log.info("loadWoOperationsList");
         let self = thisScope;
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
-            let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
-            let params = {
-                "workOrder":              selectedWorkOrderData.workOrder,
-                "routeRev":               selectedWorkOrderData.routeRev,
-                "businessUnit":           selectedWorkOrderData.businessUnit,
-                "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
-                "partNumber":             selectedWorkOrderData.partNumber,
-                "planNumber":             selectedWorkOrderData.planNumber,
-                "planRevision":           selectedWorkOrderData.planRevision,
-                "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
-                "changeEventNumber":      ((selectedWorkOrderData.changeEventNum && selectedWorkOrderData.changeEventNum > 0) ? (selectedWorkOrderData.changeEventNum - 1) : 0)
-            };
+            let params = this.getWoOpStepListParams(selectedWorkOrderData);
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
-                $log.info("loadWoOperationsList: ", data);
-                self.setOriginalOperationGridData();
-                self.domain.opGridResults = [];
-                self.setSfeOperationQuickGridData();
-                if (data.data.message) {
-                    self.warningMessage = data.data.message;
-                    self.openWarningModel();
-                } else {
-                    self.setOriginalOperationGridData(data.data.workOrderOperationsList);
-                    self.domain.opGridResults = data.data.workOrderOperationsList;
-                    self.allShopToolsGridData = data.data.sfeToolUsage ? data.data.sfeToolUsage : [];
-                    self.critReqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
-                    self.setSfeOperationQuickGridData(self.domain.originalOperationGridData ? self.domain.originalOperationGridData : []);
-                    if (reselect) {
-                        let alreadySelectedOperation = self.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
-                        if (alreadySelectedOperation) {
-                            self.setCurrentOperation(alreadySelectedOperation, self);
-                        } else {
-                            self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
-                        }
-                    }
-                    self.domain.opMapSource = new DevExpress.data.DataSource({
-                        "store":    self.domain.originalOperationGridData,
-                        "paginate": false
-                    });
-                    if (reselect) {
-                        self.domain.opResIndex = self.domain.opGridResults.indexOf(self.domain.currentOperationInfo.woOperationStepRecord);
-                        $log.info("opResIndex: " + self.domain.opResIndex);
-                    }
-                    if (!self.domain.opGridConfig) {
-                        self.domain.opGridConfig = self.opListGetGridConfig();
-                    }
-                    if (!afterCompletion) {
-                        self.scope.$broadcast('LOAD_OPERATIONS');
-                    }
-                    $log.info("broadcast LOAD_OPERATIONS");
-
-                    let workOrderRefreshed = false;
-                    if (this.domain.prevWo && this.domain.prevWo == selectedWorkOrderData.workOrder) {
-                        workOrderRefreshed = true;
-                    } else {
-                        this.domain.prevWo = selectedWorkOrderData.workOrder;
-                    }
-
-                    if (this.stepOrderChangeNotification) {
-                        this.refreshSfeOperationQuickGrid();
-                    }
-                    // operationListModifiedNotApproved is only populated when work order in change event and only usage was to show warning
-                    // But as per current requirement only change event warning needs to be shown when in change event mode
-                    // So the usage of operationListModifiedNotApproved is now obsolete and thats why commenting all the codes
-                    // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
-                    this.processWorkOrderChangeEventInformationForWorkOrder(selectedWorkOrderData, data.data.stepsThatAreChangedInApprovedChangeEvent, fromNotification);
-                    this.domain.workOrderActionItemList = data.data.actionItemList;
-                    this.addRedBorderToShopDataButton();
-                }
-                deferred.resolve();
-                $log.info("loadWoOperationsList resolved");
+                this.performOpStepListUpdate(self, data);
             });
         } else {
             this.setOriginalOperationGridData();
@@ -1813,6 +1760,67 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise;
+    }
+
+    performOpStepListUpdate(self, data) {
+        let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        $log.info("loadWoOperationsList: ", data);
+        self.setOriginalOperationGridData();
+        self.domain.opGridResults = [];
+        self.setSfeOperationQuickGridData();
+        if (data.data.message) {
+            self.warningMessage = data.data.message;
+            self.openWarningModel();
+        } else {
+            self.setOriginalOperationGridData(data.data.workOrderOperationsList);
+            self.domain.opGridResults = data.data.workOrderOperationsList;
+            self.allShopToolsGridData = data.data.sfeToolUsage ? data.data.sfeToolUsage : [];
+            self.critReqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
+            self.setSfeOperationQuickGridData(self.domain.originalOperationGridData ? self.domain.originalOperationGridData : []);
+            if (reselect) {
+                let alreadySelectedOperation = self.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
+                if (alreadySelectedOperation) {
+                    self.setCurrentOperation(alreadySelectedOperation, self);
+                } else {
+                    self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
+                }
+            }
+            self.domain.opMapSource = new DevExpress.data.DataSource({
+                "store":    self.domain.originalOperationGridData,
+                "paginate": false
+            });
+            if (reselect) {
+                self.domain.opResIndex = self.domain.opGridResults.indexOf(self.domain.currentOperationInfo.woOperationStepRecord);
+                $log.info("opResIndex: " + self.domain.opResIndex);
+            }
+            if (!self.domain.opGridConfig) {
+                self.domain.opGridConfig = self.opListGetGridConfig();
+            }
+            if (!afterCompletion) {
+                self.scope.$broadcast('LOAD_OPERATIONS');
+            }
+            $log.info("broadcast LOAD_OPERATIONS");
+
+            let workOrderRefreshed = false;
+            if (this.domain.prevWo && this.domain.prevWo == selectedWorkOrderData.workOrder) {
+                workOrderRefreshed = true;
+            } else {
+                this.domain.prevWo = selectedWorkOrderData.workOrder;
+            }
+
+            if (this.stepOrderChangeNotification) {
+                this.refreshSfeOperationQuickGrid();
+            }
+            // operationListModifiedNotApproved is only populated when work order in change event and only usage was to show warning
+            // But as per current requirement only change event warning needs to be shown when in change event mode
+            // So the usage of operationListModifiedNotApproved is now obsolete and thats why commenting all the codes
+            // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
+            this.processWorkOrderChangeEventInformationForWorkOrder(selectedWorkOrderData, data.data.stepsThatAreChangedInApprovedChangeEvent, fromNotification);
+            this.domain.workOrderActionItemList = data.data.actionItemList;
+            this.addRedBorderToShopDataButton();
+        }
+        deferred.resolve();
+        $log.info("loadWoOperationsList resolved");
     }
 
     processWorkOrderChangeEventInformationForWorkOrder(workOrderData, stepsThatAreChangedInApprovedChangeEvent, fromNotification) {
@@ -5672,61 +5680,79 @@ class ShopFloorExecutionController extends ComponentController {
                     this.selectSerialModalClickOk(null, this.selectedOps);
                     this.hideCompletePartialModal();
                 }
-            }, () => {
+            }, (continueOpStepUpdate) => {
                 //fail
+                if (continueOpStepUpdate) {
+                    this.hideCompletePartialModal();
+                    let woOpStepParams = this.prepareWorkOrderOperationStepParams(groupManagementInfo);
+                    let workOrderOperationParams = this.getWoOpStepListParams(this.domain.selectedWorkOrderData);
+                    let params = {
+                        "workOrderOperationStep":    woOpStepParams,
+                        "workOrderOperationRequest": workOrderOperationParams
+                    };
+                    let self = this;
+                    this.dataService.updateWoOperationStepMfgPctUpdate(params).then((data)=>{
+                        this.performOpStepListUpdate(self, data);
+                    });
+                }
             });
         });
     }
 
     hideCompletePartialModal() {
-        this.clearPartialCompleteModalFlags();
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
         } else {
             angular.element("#partialCompletionModal").modal("hide");
         }
+        this.clearPartialCompleteModalFlags();
+    }
+
+    prepareWorkOrderOperationStepParams() {
+        let workOrderObj;
+        let operationStepObj;
+        let operationInfoObj;
+        if (this.objectIsEmpty(groupManagementInfo)) {
+            workOrderObj = this.domain.selectedWorkOrderData;
+            operationStepObj = this.domain.currentOperationInfo.woOperationStepRecord;
+            operationInfoObj = this.domain.currentOperationInfo;
+        } else {
+            workOrderObj = groupManagementInfo;
+            operationStepObj = groupManagementInfo;
+            operationInfoObj = groupManagementInfo;
+        }
+
+        let workOrderOperationStep = {
+            "workOrder":                  workOrderObj.workOrder,
+            "operationCode":              operationStepObj.operationCode,
+            "whoModifiedStep":            this.userData.loginId,
+            "stepOrder":                  operationStepObj.stepOrder,
+            "stepOrderSub":               operationStepObj.stepOrderSub,
+            "businessUnit":               operationStepObj.businessUnit,
+            "routeRev":                   operationStepObj.routeRev,
+            "partNumber":                 workOrderObj.partNumber,
+            "partRevision":               workOrderObj.partRevision,
+            "dateCodeQuantity":           this.completionQty,
+            "hostOrganization":           workOrderObj.hostOrganization,
+            "storedUID":                  workOrderObj.storedUID ? workOrderObj.storedUID : "",
+            "concatenatedUID":            workOrderObj.concatenatedUid ? workOrderObj.concatenatedUid : "",
+            "heatCode":                   workOrderObj.heatCode ? workOrderObj.heatCode : "",
+            "dateCode":                   workOrderObj.dateCode ? workOrderObj.dateCode : "",
+            "lotCode":                    workOrderObj.lotCode ? workOrderObj.lotCode : "",
+            "traceCode":                  workOrderObj.traceCode ? workOrderObj.traceCode : "",
+            "overrideBy":                 operationInfoObj.hasBeenOverridden ? operationInfoObj.hasBeenOverridden : "",
+            "overrideComment":            operationInfoObj.overrideComments ? operationInfoObj.overrideComments : "",
+            "overrideAttachmentGrp":      operationInfoObj.overrideAttachmentGrp ? operationInfoObj.overrideAttachmentGrp : 0,
+            'isStepReversedFromComplete': operationStepObj.isStepReversedFromComplete,
+            "mfgPercentageCmplt":         this.completionQty == this.openQty ? 100 : this.updatePctCmplt
+        };
+        return workOrderOperationStep;
     }
 
     //completion call
     updateCompletionQuantities(serialNumberList, completeAll, groupManagementInfo) {
         this.initiateTraceabilityValidateion(serialNumberList, groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
-            let workOrderObj;
-            let operationStepObj;
-            let operationInfoObj;
-            if (this.objectIsEmpty(groupManagementInfo)) {
-                workOrderObj = this.domain.selectedWorkOrderData;
-                operationStepObj = this.domain.currentOperationInfo.woOperationStepRecord;
-                operationInfoObj = this.domain.currentOperationInfo;
-            } else {
-                workOrderObj = groupManagementInfo;
-                operationStepObj = groupManagementInfo;
-                operationInfoObj = groupManagementInfo;
-            }
-
-            let workOrderOperationStep = {
-                "workOrder":                  workOrderObj.workOrder,
-                "operationCode":              operationStepObj.operationCode,
-                "whoModifiedStep":            this.userData.loginId,
-                "stepOrder":                  operationStepObj.stepOrder,
-                "stepOrderSub":               operationStepObj.stepOrderSub,
-                "businessUnit":               operationStepObj.businessUnit,
-                "routeRev":                   operationStepObj.routeRev,
-                "partNumber":                 workOrderObj.partNumber,
-                "partRevision":               workOrderObj.partRevision,
-                "dateCodeQuantity":           this.completionQty,
-                "hostOrganization":           workOrderObj.hostOrganization,
-                "storedUID":                  workOrderObj.storedUID ? workOrderObj.storedUID : "",
-                "concatenatedUID":            workOrderObj.concatenatedUid ? workOrderObj.concatenatedUid : "",
-                "heatCode":                   workOrderObj.heatCode ? workOrderObj.heatCode : "",
-                "dateCode":                   workOrderObj.dateCode ? workOrderObj.dateCode : "",
-                "lotCode":                    workOrderObj.lotCode ? workOrderObj.lotCode : "",
-                "traceCode":                  workOrderObj.traceCode ? workOrderObj.traceCode : "",
-                "overrideBy":                 operationInfoObj.hasBeenOverridden ? operationInfoObj.hasBeenOverridden : "",
-                "overrideComment":            operationInfoObj.overrideComments ? operationInfoObj.overrideComments : "",
-                "overrideAttachmentGrp":      operationInfoObj.overrideAttachmentGrp ? operationInfoObj.overrideAttachmentGrp : 0,
-                'isStepReversedFromComplete': operationStepObj.isStepReversedFromComplete,
-                "mfgPercentageCmplt":         this.completionQty == this.openQty ? 100 : this.updatePctCmplt
-            };
+            let workOrderOperationStep = this.prepareWorkOrderOperationStepParams(groupManagementInfo);
             this.initiateCheckForToolUsage(groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
                 this.checkForTimeLapseWarning(true, false, completeAll, groupManagementInfo).then(() =>{
                     this.validateCustomElementData(serialNumberList, this.completionQty, completeAll, groupManagementInfo).then(() => {
@@ -5988,7 +6014,9 @@ class ShopFloorExecutionController extends ComponentController {
         let qtyMfg = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : groupManagementInfo.qtyMfg;
         let launchExternalType = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.launchExternalType : groupManagementInfo.launchExternalType;
         let reqSfeWitness = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness : groupManagementInfo.reqSfeWitness;
-        if (!completionQty || completionQty <= 0) {
+        if (this.isFromPartialComplete && (!completionQty || completionQty <= 0)) {
+            deferred.reject(true);
+        } else if (!completionQty || completionQty <= 0) {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
             if (!this.objectIsEmpty(groupManagementInfo)) {
