@@ -1,4 +1,4 @@
-// LINT_TAG 6B2C7BAE25B1D13F967A77697BD8CB24318D34AFA91FB76FBA7F9BF5700CD21B
+// LINT_TAG D5D4AD304F02FE4AB6F4E318E35BF00AD4A39A23CEEFE24C6FB1108959704012
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2164,6 +2164,11 @@ public class SnProcDAO extends BaseDAO {
                             }
                         }
                          
+                    } else if (testInspectList.size() > 0) {
+                        GWorkOrders wo = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+                        if (wo != null && wo.getOrderQty().compareTo(BigDecimal.ONE) == 0) {
+                            aRequest.setReinspect(true);
+                        }
                     }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface,
                             "T".equals(gBusinessUnit.getActivateOutSnAssignments()), workOrder);

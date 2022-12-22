@@ -1,4 +1,4 @@
-// LINT_TAG 1333549A3D3AD84CCAA51DB4D3CAC2E861789B8CF43A1A46FB43CD448296E1A0
+// LINT_TAG D5C0D833369E3B5575D785AB0A5B1E77A6EE806BFA218B45D2310ABE01E3E1FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3026,6 +3026,7 @@ public class WorkOrderService {
                                     if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
                                         customData = customElementDataList.getCustomElementsData().stream().
                                                 filter(element -> element.getElementId() == customElement.getElementId()
+                                                        && element.getScreenName().equals(customElement.getScreenName())
                                                         && batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
                                     }
 
