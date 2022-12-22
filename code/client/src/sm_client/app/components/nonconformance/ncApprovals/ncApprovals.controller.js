@@ -1,4 +1,4 @@
-// LINT_TAG 106DF1A4CD5E930FE6E5AB9B05FD84B31E09054C6ABCC62E93630D9460E2FD33
+// LINT_TAG 6D78D22510A6B0F3FA7F70DFE1FC7C2FEBA880278418B2C96A613A9C9813877D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -259,12 +259,6 @@ class NcApprovalsController extends NonconformanceController {
             if ( ( this.ncPwAdmin.alwApprGroupAdd == "T" ) || ( this.ncData.recordAlreadyLocked ) ) {
                 this.initDragging( e.element, this );
             }
-
-            if ( this.ncApprovalsGridData ) {
-                if ( this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA" ) {
-                    this.process(this.stateParams.canAutoProcess);
-                }
-            }
         };
         gridConfig.forceIsoDateParsing = false;
         gridConfig.onRowPrepared = ( e ) => {
@@ -294,6 +288,11 @@ class NcApprovalsController extends NonconformanceController {
                     this.ncApprovalsGridData = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.ncApprovalsGridData );
                     this.changeSelection(this.ncApprovalsGridData);
+                    if ( this.ncApprovalsGridData ) {
+                        if ( this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA" ) {
+                            this.process(this.stateParams.canAutoProcess);
+                        }
+                    }
                 }
             } );
     }

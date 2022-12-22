@@ -57,6 +57,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.getSrCategoryList();
         this.getIpTypeCodeList();
         this.getModuleSetupData();
+        this.getCostpointViewVersion();
     }
 
     listAllowedMRPTypes(editMRP) {
@@ -692,6 +693,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.geMrpVersions();
         this.changeInterfaceConfigurationLabel(this.queryData.mrpType, this.queryData.mrpVersion);
         this.setInterfaceProfileDefaultValues(this.queryData.mrpType, this.queryData.mrpVersion);
+        this.getCostpointViewVersion();
     }
 
     onMrpVersionChange() {
@@ -841,6 +843,19 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     cancelAgentAdministration() {
         this.agentAdministrationUpdated = false;
         angular.element("#agentAdministrationModal").modal("hide");
+    }
+
+    getCostpointViewVersion() {
+        if (this.queryData.mrpType == 'DELTEK') {
+            this.dataService.getVersionInfo().then(data => {
+                if (data.data.message) {
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.costpointViewVersion = lodash.get(data, "data.costpointViewVersion", null);
+                }
+            });
+        }
     }
 }
 

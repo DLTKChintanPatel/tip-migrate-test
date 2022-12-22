@@ -1,4 +1,4 @@
-// LINT_TAG 20331916B4FD7E771C2A5F2ABA89BCF3F553AD7F4CA65B1B5F1432E500DF5147
+// LINT_TAG C83405A451C53CE09C50175AE98760D4A39A9F2E17C6D119A0E22C5512513C2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -194,6 +194,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.inventoryCheckCalledInternally = false;
         this.lowerLevelIdToElementMap = {};
         this.multiSelectedStepsForOperations = [];
+        this.completedSteps = [];
         this.isValidationNeededOnStepSelectionChanged = true;
         this.domain.isMultipleOperationStepSelected = false;
         if (this.vari) {
@@ -2897,7 +2898,18 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-    initiateMultiClock() {
+    initiateClockFromGroupManagement() {
+        let warningMessage = this.getVariMessage("CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
+        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.initiateMultiClock(true);
+                }
+            });
+    }
+
+    initiateMultiClock(fromGroupManagement) {
+        this.clockOnFromGroupManagement = fromGroupManagement;
         this.domain.clockMode = "multiOn";
         this.takeActionOnClockSelection();
     }
@@ -2956,9 +2968,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.takeActionOnClockSelection();
     }
 
-    clockOff(fromGroupManagement) {
+    clockOff(fromGroupManagement, groupManagementInfo) {
         let self = this;
-        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement).then(result => {
+        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
                 if (result.userId == self.userData.loginId) {
@@ -5812,7 +5824,23 @@ class ShopFloorExecutionController extends ComponentController {
                     this.setWorkOrderToWIPIfStatusIsREL(groupManagementInfo);
                 }
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                    this.getUserPreference().then(() => {
+                        if (this.ClockOffCompletingSFEOP) {
+                            this.getClockState().then(() => {
+                                if (this.clockOnActive && data.data.isStepComplete == true) {
+                                    this.domain.offClockOffWarn = true;
+                                    this.clockOff(!this.objectIsEmpty(groupManagementInfo), groupManagementInfo).then(() => {
+                                        this.domain.offClockOffWarn = false;
+                                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                                    });
+                                } else {
+                                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                                }
+                            });
+                        } else {
+                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
+                        }
+                    });
                     return;
                 }
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -10814,7 +10842,8 @@ class ShopFloorExecutionController extends ComponentController {
     isIncompletePriorStepOrder(operationStep, operationStepList, completeAll) {
         let stepNotComplete = false;
         if (completeAll) {
-            stepNotComplete = (operationStep.operationStatus != "C");
+            stepNotComplete = (operationStep.operationStatus != "C") &&
+                !this.completedSteps.some(step => step.stepOrder == operationStep.stepOrder && step.stepOrderSub == operationStep.stepOrderSub);
         } else {
             stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
         }
@@ -11095,8 +11124,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     initModals () {
         $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "minHeight": 800, "handles": 'e' });
-        $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
-    }
+        $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });  
+        $('#sfeWoBOMGrid').find('.modal-content').draggable({ "handle": '.modal-header, .modal-footer' });
+    }   
 
     getBomPartRevisionGrid ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -16792,6 +16822,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.showGroupManagementFooter = false;
         this.goToGroupManagementWorkOrderTab(this.domain.preserveGroupManageWoTabRowSelection);
         this.domain.preserveGroupManageWoTabRowSelection = false;
+        this.inGroupManagementWoTab = true;
     }
 
     setGroupInfo() {
@@ -16825,6 +16856,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         }
         this.domain.showGroupManagementFooter = false;
+        this.inGroupManagementWoTab = false;
         // this.populateGroupListing(this.domain.selectedGroupOperationListRows);
     }
 
@@ -22126,6 +22158,7 @@ class ShopFloorExecutionController extends ComponentController {
     async completeMultipleSteps() {
         this.prepareSelectedStepsForCompletion();
         let completedSteps = 0;
+        this.completedSteps = [];
         for (let step of this.multiSelectedStepsForOperations) {
             let hasSkill = await this.setCurrentOperation(step, this);
             if (!hasSkill) {
@@ -22139,10 +22172,12 @@ class ShopFloorExecutionController extends ComponentController {
                 break;
             } else {
                 completedSteps++;
+                this.completedSteps.push(step);
             }
         }
         this.domain.completingMultipleSteps = false;
         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false, true).then(() => this.advanceOperation());
+        this.completedSteps = [];
     }
 
     prepareSelectedStepsForCompletion() {
