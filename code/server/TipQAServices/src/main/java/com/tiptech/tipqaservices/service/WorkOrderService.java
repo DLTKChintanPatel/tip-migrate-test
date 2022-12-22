@@ -1,4 +1,4 @@
-// LINT_TAG E5CF705098B831447D4585C6D72620176466EC69210C5BC62E5289FE327C3A1D
+// LINT_TAG CF7C90A5755EEECE68A3C2338CC03006A597272033532B08D7DE62627500E301
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1239,21 +1239,13 @@ public class WorkOrderService {
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
+                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps, new String[]{ "GWorkOrderOperStepsPk", "stepSn", "groupId" });
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setOperationStatus("W");
-                if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
-                    gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
-                }
-                if(gWorkOrderOperationSteps.getQtyScrap() == null) {
-                    gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
-                }
-                if(gWorkOrderOperationSteps.getQtyNcr() == null) {
-                    gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
-                }
-                if(gWorkOrderOperationSteps.getQtyMfg() == null) {
-                    gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
-                }
+                gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
+                gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
+                gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+                gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
                     gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
                 } else {
@@ -1263,7 +1255,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
             }
         }
     }
