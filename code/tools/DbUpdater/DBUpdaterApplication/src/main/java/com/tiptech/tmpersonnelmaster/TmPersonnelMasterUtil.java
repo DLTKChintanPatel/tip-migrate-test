@@ -1,4 +1,4 @@
-// LINT_TAG 82C6A9AC21D245242462093217A821A84704DF333C88638EDCD83D38AA449DBC
+// LINT_TAG A5DDA5BCECD655C6F3DC40824B9A6AE6C1C4771642014D221C6AB888F559B2EC
 package com.tiptech.tmpersonnelmaster;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
@@ -34,15 +34,51 @@ public class TmPersonnelMasterUtil {
     private StringBuilder getDuplicatePersonnelIdCntSql() {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("Select Distinct\n");
-        sql.append("tp2.CNT\n");
+        sql.append("tp2.CNT,\n");
+        sql.append("tp2.NULL_CNT\n");
         sql.append(getDuplicatePersonnelIdSql());
         return sql;
     }
 
     public StringBuilder getAllDuplicatePersonnelIdDetailsSql() {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("Select Distinct tp.*\n");
+        sql.append(getTmPersonnelSelects());
         sql.append(getDuplicatePersonnelIdSql());
+        return sql;
+    }
+
+    public StringBuilder getTmPersonnelSelects() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("Select Distinct \n");
+        sql.append("tp.ASSESSED_BY, \n");
+        sql.append("tp.DATE_ASSESSED, \n");
+        sql.append("tp.DATE_ASSIGNED, \n");
+        sql.append("tp.DATE_HIRED, \n");
+        sql.append("tp.DATE_MODIFIED, \n");
+        sql.append("tp.DEV_PLAN_CREATED, \n");
+        sql.append("tp.EMAIL, \n");
+        sql.append("tp.FIRSTNAME, \n");
+        sql.append("tp.FIRST_INITIAL, \n");
+        sql.append("tp.HOST_LAST_IMPORT_DATE, \n");
+        sql.append("tp.HOST_MRP_TYPE, \n");
+        sql.append("tp.HOST_ORGANIZATION, \n");
+        sql.append("tp.INSP_STAMP_ID, \n");
+        sql.append("tp.LASTNAME, \n");
+        sql.append("tp.LOGINID, \n");
+        sql.append("tp.NEXT_ASSESSMENT_DATE, \n");
+        sql.append("tp.PERSONNEL_CLASS, \n");
+        sql.append("tp.PERSONNEL_ID, \n");
+        sql.append("tp.PERSONNEL_TYPE, \n");
+        sql.append("tp.PHONE, \n");
+        sql.append("tp.PHONE_EXTENSION, \n");
+        sql.append("tp.PISN, \n");
+        sql.append("tp.REVISION, \n");
+        sql.append("tp.R_STATUS, \n");
+        sql.append("tp.TM_PERSONNEL_PK, \n");
+        sql.append("tp.VALID_DL, \n");
+        sql.append("tp.WHO_MODIFIED, \n");
+        sql.append("tp.WORK_CENTER \n");
+
         return sql;
     }
 
@@ -50,11 +86,13 @@ public class TmPersonnelMasterUtil {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("    from TM_PERSONNEL tp\n");
         sql.append("    join\n");
-        sql.append("    ( Select PERSONNEL_ID, count(PERSONNEL_ID) CNT\n");
+        sql.append("    ( Select PERSONNEL_ID, count(PERSONNEL_ID) CNT,\n");
+        sql.append("    SUM(CASE WHEN PERSONNEL_ID IS NULL THEN 1 ELSE 0 END) AS NULL_CNT\n");
         sql.append("    from\n");
         sql.append("    TM_PERSONNEL group by PERSONNEL_ID ) tp2\n");
         sql.append("    On\n");
-        sql.append("    tp.PERSONNEL_ID = tp2.PERSONNEL_ID and tp2.CNT > 1\n");
+        sql.append("    (tp.PERSONNEL_ID = tp2.PERSONNEL_ID and tp2.CNT > 1)\n");
+        sql.append("    or (tp.PERSONNEL_ID IS NULL and tp2.NULL_CNT > 1)\n");
         return sql;
     }
 

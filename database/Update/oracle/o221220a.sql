@@ -29,7 +29,7 @@ BEGIN
       -- ----------------------------------------------------------------------
       
        BEGIN
-			execute immediate 'ALTER TABLE TCM_TRANSACTION MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(101 CHAR) NOT NULL';
+			execute immediate 'ALTER TABLE TCM_TRANSACTION MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(101 CHAR)';
 		EXCEPTION
 		  WHEN column_not_exists THEN NULL;
 		END;
