@@ -201,6 +201,12 @@
       </column>
     </property>
 
+    <property name="mfgPercentageCmplt" type="java.lang.Long">
+      <column name="MFG_PCT_COMPLETE" precision="3" scale="0"  default="0">
+        <comment>Field is used for reporting purposes for supervisors to track daily (or shift) progress if the order steps, or substeps require several days or shifts worth of effort.</comment>
+      </column>
+    </property>
+
   </class>
 
   <database-object>

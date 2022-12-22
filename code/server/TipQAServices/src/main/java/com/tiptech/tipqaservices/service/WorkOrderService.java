@@ -1049,6 +1049,9 @@ public class WorkOrderService {
                         } else {
                             op.setTotalRunHours(BigDecimal.ZERO);
                         }
+                        if(isNull(op.getMfgPercentageCmplt())) {
+                            op.setMfgPercentageCmplt(0L);
+                        }
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
@@ -1246,6 +1249,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
                 gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
                 gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
                     gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
                 } else {

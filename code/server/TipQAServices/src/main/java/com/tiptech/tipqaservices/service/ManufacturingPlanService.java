@@ -1,4 +1,4 @@
-// LINT_TAG 64FCA72691C86208A092147BBAE33EB7577A38D8B8151520F773883AC8935A7F
+// LINT_TAG F7173AB015E840B28549F93C63EA48FAD357B9767E54E33D99F601DAF6C46C16
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4555,6 +4555,9 @@ public class ManufacturingPlanService {
             }
             if(newStep.getQtyMfg() == null) {
                 newStep.setQtyMfg(BigDecimal.ZERO);
+            }
+            if(isNull(newStep.getMfgPercentageCmplt())) {
+                newStep.setMfgPercentageCmplt(0L);
             }
 
             Long stepOrder = 0L;
