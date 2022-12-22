@@ -1,4 +1,4 @@
-// LINT_TAG 7099A60777A83086985676DD92224629C68D143CDD923136102CC1F4D88B4C34
+// LINT_TAG 35E96FEA13C4152125E802E6467576D3926CD29B973F018B8316C02607E565DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -101,6 +101,11 @@ class DashboardController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('USER_DATA_CHANGED_DUE_TO_BU_CHANGE', (event) =>{
+            this.userData = this.dataService.getUser().getUserData();
+            this.refreshQueries();
+        } );
 
         Globalize.addCultureInfo("en", {
             "messages": {
