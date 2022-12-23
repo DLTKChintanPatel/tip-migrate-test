@@ -1,4 +1,4 @@
-// LINT_TAG F21AC46170412E4A180EBE3F131B64346FBB23C366B7F0C27A9176F0EEB0C0D
+// LINT_TAG 3F522A38FC95F01B150C3D49DFA5152F789B6BE3305DD08FED17C3231E76BA76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7795,24 +7795,17 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord())) && !isNullorEmpty(stgPersonnel.getPersonnelId())) {
                     //Should be T or B - Update TM Personnel
-                    //TM Personnel UPDATE Begins
-                    TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    } else {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginIdLowercase,
-                                stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(stgPersonnel.getPersonnelId());
+                    if (tmPersonnel == null) {
+                        tmPersonnel = new TmPersonnel();
                     }
-
-                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && (isIntegratingActiveDirectory(agentInfo) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()))) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    }
-
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
                     if(newRecord) {
                         tmPersonnel.setLoginid(loginIdLowercase);
                         tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
                     }
+
+                    //TM Personnel UPDATE Begins
                     uniqueIdentifier = "Personnel Id " + tmPersonnel.getPersonnelId();
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
 

@@ -11614,3 +11614,4 @@ CURRENT_PERCENT_COMPLETE = Current Percent Complete
 UPDATE_PERCENT_COMPLETE = Update Percent Complete
 YOU_HAVE_SET_PCT_COMPLETE_TO_100_DO_YOU_WISH_TO_COMPLETE_REMAINING_OPEN_QTY = You have set the Percent complete to 100%. Do you wish to complete the remaining open quantity?
 SELECT_SERIAL_NUMBERS_TO_COMPLETE = Select Serial Numbers to Complete
+DUPLICATE_PERSONNEL_ID_EXISTS=A Duplicate Personnel Id already exists in the Database. Please re-enter.

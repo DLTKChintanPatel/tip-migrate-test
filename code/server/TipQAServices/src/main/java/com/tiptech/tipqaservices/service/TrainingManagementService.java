@@ -1,4 +1,4 @@
-// LINT_TAG BDCA86E4843A2B598B45309274A1035BC65D36F628198964B014109FBD14F60B
+// LINT_TAG BF434422E418A0039B4220A02156B630AA6A4EA61B0CFFAD04DA3793CA1B85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1784,6 +1784,14 @@ public class TrainingManagementService {
 
         if(isNullorEmpty(tmPersonnelDTO.getInstructor())) {
             tmPersonnelDTO.setInstructor("F");
+        }
+
+        TmPersonnel tmPersonnelByPersonnelId = tmPersonnelDAO.getTmPersonnelByPersonnelId(tmPersonnelDTO.getPersonnelId());
+
+        if (tmPersonnelByPersonnelId != null
+                && (request.isIsNew() || tmPersonnelByPersonnelId.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+                response.setMessage("DUPLICATE_PERSONNEL_ID_EXISTS");
+                return response;
         }
 
         TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());
