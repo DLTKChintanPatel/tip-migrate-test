@@ -8309,7 +8309,7 @@ public class ShopFloorService {
             ExternalClockData alreadyClockedInData = sfeClockDAO.getExternalClockedInData(data.getLoginid(), data.getBusinessUnit(),
                     data.getWorkOrder(), data.getStepOrder(), relatedToStep ? immediateOperationStepFromHost.getStepOrderSub(): null, data.getTimeChargeType());
 
-            ExternalClockData clockOut = prepareClockoutExternalClockDataToSave(data, businessUnitObj);
+            ExternalClockData clockOut = prepareClockoutExternalClockDataToSave(data, businessUnitObj, false);
             clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
             if(relatedToStep) {
                 clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
@@ -8990,7 +8990,7 @@ public class ShopFloorService {
         return errorMessage;
     }
 
-    public ExternalClockData prepareClockoutExternalClockDataToSave(ExternalClockData extClockData, GBusinessUnit buObj) {
+    public ExternalClockData prepareClockoutExternalClockDataToSave(ExternalClockData extClockData, GBusinessUnit buObj, boolean fromCron) {
         ExternalClockData externalClockDataToSave = new ExternalClockData();
         PropertyHelper.copyProperties(extClockData, externalClockDataToSave);
         externalClockDataToSave.setExternalClockDataPk(0);
@@ -9000,7 +9000,12 @@ public class ShopFloorService {
             externalClockDataToSave.setEventOffline("F");
         }
         externalClockDataToSave.setTransactType("O");
-        externalClockDataToSave.setrStatus("A");
+        if(fromCron) {
+            externalClockDataToSave.setrStatus("I");
+            externalClockDataToSave.setClockedOut("T");
+        } else {
+            externalClockDataToSave.setrStatus("A");
+        }
         externalClockDataToSave.setIsLocked("F");
         return externalClockDataToSave;
     }
