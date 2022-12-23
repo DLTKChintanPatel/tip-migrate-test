@@ -1,4 +1,4 @@
-// LINT_TAG C1F440E0670B59BD9820D3FDEA8AC08171EBCB165B3663E37BFE2803D43C9086
+// LINT_TAG 4C0E9E0A13555F54F346CC75E2C99CA2A3FC1BE93E212F237BF29A8F68451564
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1173,7 +1173,7 @@ class SFEClockController extends ComponentController {
 
     refreshMultiClockState() {
         this.confirmButtonDisabled = true;
-        if (parentScope && parentScope.refreshMultiClockState) {
+        if (parentScope && parentScope.refreshMultiClockState && !this.fromGroupManagement) {
             parentScope.refreshMultiClockState();
         }
     }
@@ -1514,16 +1514,57 @@ class SFEClockController extends ComponentController {
                         };
                         this.deferred.resolve(val);
                     } else {
-                        self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
-                        self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
-                        self.openMultiClockModal();
-                        let gridInstance = getGridInstance(this.sfeClockGridContainer);
-                        gridInstance.refresh();
+                        if (this.fromGroupManagement) {
+                            if (this.checkAllStepsAreClockdIn(params, data.sfeClockData)) {
+                                this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                            } else {
+                                let warningMessage = this.getVariMessage("CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                                        } else {
+                                            let val = {
+                                                "userId":    null,
+                                                "message":   null,
+                                                "clockedOn": false
+                                            };
+                                            this.deferred.resolve(val);
+                                        }
+                                    });
+                            }
+                        } else {
+                            this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                        }
                     }
                 });
             }
         }
         return this.deferred.promise;
+    }
+
+    checkAllStepsAreClockdIn(fromParams, clockedInStepList) {
+        clockedInStepList = clockedInStepList ? clockedInStepList : [];
+        let allStepsAreClockdIn = true;
+        fromParams.workOrderStepOrderStepOrderSubList.forEach(data => {
+            data.operationCode = fromParams.operationCode;
+            data.businessUnit = fromParams.businessUnit;
+            let isStepClockedIn = clockedInStepList.find(item => {
+                return this.areStepsEqual(data, item);
+            });
+            if (!isStepClockedIn) {
+                allStepsAreClockdIn = false;
+            }
+        });
+        return allStepsAreClockdIn;
+    }
+
+    setDataToClockGridAndOpenMultiClockModal(sfeClockData) {
+        this.sfeClockGridData = sfeClockData ? sfeClockData : [];
+        this.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
+        this.openMultiClockModal();
+        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+        gridInstance.refresh();
     }
 
     setDefaultTimeChargeTypeForSfeClock(sfeClockGridData) {
@@ -1980,6 +2021,7 @@ export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
 
     if (fromGroupManagement) {
         //there is no requirement for clock on group managemnent
+        scthis.fromGroupManagement = false;
         return Promise.resolve(defaultResolveObj);
     }
     parentScope = pageScope;

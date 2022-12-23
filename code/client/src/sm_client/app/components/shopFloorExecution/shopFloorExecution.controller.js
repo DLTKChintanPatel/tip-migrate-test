@@ -1,4 +1,4 @@
-// LINT_TAG C64C591968F86DEA3A009E5301C3492AE2F9F6A4A647B763C0015C0359346DC7
+// LINT_TAG F5EA254761D1E42C6E3B1695DE4216BDDC4ADD6DB924E9DFF4A83DD0C3547257
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2915,13 +2915,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initiateClockFromGroupManagement() {
-        let warningMessage = this.getVariMessage("CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
-        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.initiateMultiClock(true);
-                }
-            });
+        this.initiateMultiClock(true);
     }
 
     initiateMultiClock(fromGroupManagement) {
@@ -17882,6 +17876,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.groupManagementWoTabListingSelectedIdx = -1;
         this.domain.serializedGroup = false;
         this.readOnlyShopDataOperationNotes = false;
+        this.clockOnFromGroupManagement = false;
     }
 
     disableCreateGroupByUsingSelectedRecords() {
