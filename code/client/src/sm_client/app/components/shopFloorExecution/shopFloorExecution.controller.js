@@ -1,4 +1,4 @@
-// LINT_TAG F5EA254761D1E42C6E3B1695DE4216BDDC4ADD6DB924E9DFF4A83DD0C3547257
+// LINT_TAG 1FBB6D550AEFBD0B4A82ECEA86B52FB5D9875339B42AE1F69870D7F0B81E07B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5633,17 +5633,21 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkUpdatePctCompleteChng() {
+        let self = this;
         if (this.openQty > 0 && this.updatePctCmplt == 100) {
             let warnMessage = this.getVariMessage("YOU_HAVE_SET_PCT_COMPLETE_TO_100_DO_YOU_WISH_TO_COMPLETE_REMAINING_OPEN_QTY");
             this.domain.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    if (this.workOrderSerializable) {
-                        let serialNumbers = lodash.get(this, 'domain.serialNumbers', [])
-                            .filter(serial => !this.doesSerialHaveScrapStatus(serial));
-                        this.hideCompletePartialModal();
-                        this.domain.serialNumbersClickOK(null, serialNumbers);
+                    if (self.domain.workOrderSerializable) {
+                        let serialNumbers = lodash.get(self, 'domain.serialNumbers', []);
+                        if (!serialNumbers || !serialNumbers.length) {
+                            serialNumbers = lodash.get(self, 'domain.notCompletedSerials', []);
+                        }
+                        serialNumbers =  serialNumbers.filter(serial => !self.doesSerialHaveScrapStatus(serial));
+                        self.hideCompletePartialModal();
+                        self.selectSerialModalClickOk(null, serialNumbers);
                     } else {
-                        this.completionQty = this.openQty;
+                        self.completionQty = self.openQty;
                     }
                 }
             });
@@ -14776,7 +14780,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
-            if (!this.isFromPartialComplete) {
+            if (!this.isFromPartialComplete || (this.updatePctCmplt == 100)) {
                 this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
             }
         }
