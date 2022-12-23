@@ -9003,6 +9003,7 @@ public class ShopFloorService {
         if(fromCron) {
             externalClockDataToSave.setrStatus("I");
             externalClockDataToSave.setClockedOut("T");
+            externalClockDataToSave.setRevisedBy("SYSTEM");
         } else {
             externalClockDataToSave.setrStatus("A");
         }
