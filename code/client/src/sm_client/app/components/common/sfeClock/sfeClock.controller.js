@@ -7,7 +7,6 @@ import { openNonconformanceFindForm } from '../nonconformanceFindForm/nonconform
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import lodash from 'lodash';
-import { async } from 'q';
 
 var parentScope = {};
 var scthis;
@@ -562,35 +561,39 @@ class SFEClockController extends ComponentController {
                     stepListToGetClockState.push(groupManagementGridData[i]);
                 }
             }
-            this.getClockStateForAllRow(stepListToGetClockState).then(async noError =>{
-                if (noError) {
-                    let stepListToClockIn = [];
-                    for (let i = 0; i < stepListToGetClockState.length; i++ ) {
-                        let alreadyHaveClockedInRecord = false;
-                        lodash.forEach(this.multipleStepClockState, row => {
-                            if (this.areStepsEqual(row.clock, stepListToGetClockState[i]) && row.clock.transactType === 'I') {
-                                alreadyHaveClockedInRecord = true;
-                            }
-                        });
-                        if (alreadyHaveClockedInRecord) {
-                            const errorMessage = await this.messageDialogBoxService.show(this.couldNotClockOntoAlreadyClockedInStep(stepListToGetClockState[i]), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            if (errorMessage) {
-                                continue;
-                            }
-                        } else {
-                            stepListToClockIn.push(lodash.find(this.selectedStepInSfeClockModalGrid, data => {
-                                return this.areStepsEqual(data, stepListToGetClockState[i]);
-                            }));
-                        }
-                    }
-                    if (stepListToClockIn.length) {
-                        this.sfeClockInFromGroupManagement(stepListToClockIn, stepListToGetClockState);
-                    }
-                }
-            });
+            const noError = await this.getClockStateForAllRow(stepListToGetClockState);
+            if (noError) {
+                let stepListToClockIn = [];
+                this.onlyProcessNotClockedInSteps(stepListToGetClockState, stepListToClockIn);
+            }
             return false;
         }
         return true;
+    }
+
+    onlyProcessNotClockedInSteps(stepListToGetClockState, stepListToClockIn, index = 0) {
+        let alreadyHaveClockedInRecord = false;
+        if (index == stepListToGetClockState.length) {
+            if (stepListToClockIn.length) {
+                this.sfeClockInFromGroupManagement(stepListToClockIn, stepListToGetClockState);
+            }
+            return;
+        }
+        lodash.forEach(this.multipleStepClockState, row => {
+            if (this.areStepsEqual(row.clock, stepListToGetClockState[index]) && row.clock.transactType === 'I') {
+                alreadyHaveClockedInRecord = true;
+            }
+        });
+        if (alreadyHaveClockedInRecord) {
+            this.messageDialogBoxService.show(this.couldNotClockOntoAlreadyClockedInStep(stepListToGetClockState[index]), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.onlyProcessNotClockedInSteps(stepListToGetClockState, stepListToClockIn, index + 1);
+            });
+        } else {
+            stepListToClockIn.push(lodash.find(this.selectedStepInSfeClockModalGrid, data => {
+                return this.areStepsEqual(data, stepListToGetClockState[index]);
+            }));
+            this.onlyProcessNotClockedInSteps(stepListToGetClockState, stepListToClockIn, index + 1);
+        }
     }
 
     areStepsEqual(firstStep, secondStep, ignoreBusinessUnit = false) {
@@ -610,7 +613,7 @@ class SFEClockController extends ComponentController {
         let paramsList = [];
         for ( let i = 0; i < stepListToGetClockState.length; i++ ) {
             let object =  {};
-            object.loginId = this.userId;
+            object.loginId = this.userData.loginId;
             object.businessUnit = this.userData.businessUnit;
             object.workOrder = stepListToGetClockState[i].workOrder;
             object.operationCode = stepListToGetClockState[i].operationCode;
