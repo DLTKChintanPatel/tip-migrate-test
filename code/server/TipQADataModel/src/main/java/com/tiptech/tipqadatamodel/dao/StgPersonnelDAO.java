@@ -1,7 +1,7 @@
-// LINT_TAG 838C5C76DBE3CCFEC67BF116BA3D3F3E62E7521C58A6BDF8A3BFE999501C5B02
+// LINT_TAG FBE91FDDF87DD47A78ADDE84CA0A77FAA49BF0959318B8236B2E6730B93AC33F
 package com.tiptech.tipqadatamodel.dao;
+
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
@@ -23,7 +23,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 @Repository(value = "StgPersonnelDAO")
 
@@ -104,33 +103,5 @@ public class StgPersonnelDAO extends BaseDAO{
         cr.add(Restrictions.in("transType", transType));
         List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();
         return  stgPersonnelList;
-    }
-
-    public TmPersonnel getTmPersonnel(String loginid, String personnelId) throws Exception{
-        List<QueryCondition> conditions = new ArrayList();
-        if(loginid != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
-        } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
-        }
-        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
-        TmPersonnel tmPersonnel = (TmPersonnel) querySingle(TmPersonnel.class, conditions);
-        if(Objects.isNull(tmPersonnel)) {
-            tmPersonnel = new TmPersonnel();
-            tmPersonnel.setRStatus("A");
-        }
-        return tmPersonnel;
-    }
-
-    public TmPersonnel getTmPersonnelByPersonnelIdAndMrpType(String mrpType, String personnelId) {
-        List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.EQ, "hostMrpType", mrpType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
-        TmPersonnel tmPersonnel = (TmPersonnel) querySingle(TmPersonnel.class, conditions);
-        if(Objects.isNull(tmPersonnel)) {
-            tmPersonnel = new TmPersonnel();
-            tmPersonnel.setRStatus("A");
-        }
-        return tmPersonnel;
     }
 }

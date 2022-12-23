@@ -7792,24 +7792,17 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord())) && !isNullorEmpty(stgPersonnel.getPersonnelId())) {
                     //Should be T or B - Update TM Personnel
-                    //TM Personnel UPDATE Begins
-                    TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    } else {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginIdLowercase,
-                                stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(stgPersonnel.getPersonnelId());
+                    if (tmPersonnel == null) {
+                        tmPersonnel = new TmPersonnel();
                     }
-
-                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && (isIntegratingActiveDirectory(agentInfo) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()))) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    }
-
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
                     if(newRecord) {
                         tmPersonnel.setLoginid(loginIdLowercase);
                         tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
                     }
+
+                    //TM Personnel UPDATE Begins
                     uniqueIdentifier = "Personnel Id " + tmPersonnel.getPersonnelId();
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
 
