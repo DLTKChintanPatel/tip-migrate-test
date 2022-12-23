@@ -1,4 +1,4 @@
-// LINT_TAG F21AC46170412E4A180EBE3F131B64346FBB23C366B7F0C27A9176F0EEB0C0D
+// LINT_TAG 1179BE2B1AA28062A34D7EDF0BD6E4020FF5168938BAA01BDBF54255B7F729E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3376,12 +3376,6 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
-                if(!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                    gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrder.getOrderQty()));
-                } else {
-                    gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
-                }
-
                 if (isMfgPlanWOUpdating) {
                     updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
                 }
@@ -3421,6 +3415,7 @@ public class InterfaceToTipQaDataService {
             if (null != gWoOpSteps.getAltOperation()) {
                 gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
             }
+            workOrderDAO.updateOperationStepTotalRunHours(gWoOpSteps, gWorkOrder);
 
             if(isNull(gWoOpSteps.getMfgPercentageCmplt()) && newOpStepsRecord) {
                 gWoOpSteps.setMfgPercentageCmplt(0L);
@@ -3890,6 +3885,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if (!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -3919,6 +3915,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
