@@ -1,4 +1,4 @@
-// LINT_TAG 5513FCE544B50325D91F28F77E1ACCEDB3B034AA0AAD4037A9BD206DFF837C7C
+// LINT_TAG 755B8A5166AF065C645CEFC99851EFE48CAA9980393CAC69EDFB3D71A80D77D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -792,6 +792,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // }
     }
     createNC() {
+        if (!this.checkRemainingOpenQuantity(false)) {
+            return;
+        }
         let params = this.setBaseParams();
 
         this.service.validateTestInspect(params).then(validRtn => {
@@ -964,7 +967,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     //Return if validation for custom elements fails
         //     return;
         // }
-        if (this.priorStepOrdersIncomplete()) {
+        if (!this.checkRemainingOpenQuantity(this.isRetest) || this.priorStepOrdersIncomplete()) {
             return;
         }
 
@@ -2490,6 +2493,22 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.timeout(() => {
             this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
         }, 0);
+    }
+
+    checkRemainingOpenQuantity(isRetest) {
+        let transactedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted +
+                            this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap +
+                            this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
+        let remainingQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - transactedQty;
+        if (this.dataObject.inspQty > remainingQty && !isRetest) {
+            let warningMessage = this.getVariMessage("INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY");
+            warningMessage = warningMessage.replace("%1%", this.dataObject.inspQty);
+            warningMessage = warningMessage.replace("%2%", remainingQty);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else {
+            return true;
+        }
     }
 }
 
