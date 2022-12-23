@@ -261,7 +261,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " PART_REVISION_CTRLD,\n" +
                 " HOST_ORGANIZATION ,\n" +
                 " TRACE_BY_SHELF_LIFE,\n" +
-                " DFLT_LOCATION_ACCEPT from ");
+                " DFLT_LOCATION_ACCEPT,\n" +
+                " TIPQA_VIEW_VERSION from ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!agentOptions.companyID.isEmpty()) {
@@ -351,7 +352,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                columns += "R_STATUS,";
                columns += "SUPERVISOR,";
                columns += "DEPT_NUM,";
-               columns += "ORG_ID";         //19
+               columns += "ORG_ID,";         //19
+                columns += "TIPQA_VIEW_VERSION";
         return columns;
     }
 
@@ -1259,7 +1261,8 @@ String appendLastRunForPoLineItem(Date poLineTimeStamp, Date hrdNoteTimeStamp, D
         columns += " MFG_PART_NUMBER, ";
         columns += " SUPPLIER_PART_NUMBER, ";
         columns += " WHSE_ID, ";
-        columns += " SITE_CODE ";
+        columns += " SITE_CODE, ";
+        columns += " TIPQA_VIEW_VERSION ";
         return columns;
     }
 public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, Date hrdNoteTimeStamp, Date lnNoteTimeStamp,
@@ -1311,7 +1314,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " PO_LINE, ";
         columns += " RELEASE_NUM, ";
         columns += " CLAUSE_CODE, ";
-        columns += " HOST_ORGANIZATION ";
+        columns += " HOST_ORGANIZATION, ";
+        columns += " TIPQA_VIEW_VERSION ";
 
         return columns;
     }
@@ -1322,7 +1326,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " CLAUSE_TEXT, ";
         columns += " R_STATUS, ";
         columns += " HOST_ORGANIZATION, ";
-        columns += " HOST_LAST_MODIFIED_DATE ";
+        columns += " HOST_LAST_MODIFIED_DATE, ";
+        columns += " TIPQA_VIEW_VERSION ";
 
         return columns;
     }
@@ -1411,7 +1416,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append("    CONTRACT, \n");
         sql.append("    PRIORITY_RATING, \n");
         sql.append("    HOST_ORGANIZATION, \n");
-        sql.append("    PROJECT_DESC \n");
+        sql.append("    PROJECT_DESC, \n");
+        sql.append("    TIPQA_VIEW_VERSION \n");
         sql.append("FROM ").append(viewName).append(" \n");
         sql.append("WHERE HOST_ORGANIZATION IN (:hostOrganizationFilter) \n");
 
@@ -1502,7 +1508,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "PTI_UOM_CONV_METHOD, " +
                 "PTI_INV_UOM_CONV_ROUNDING, " +
                 "WHSE_ID, " +
-                "ORG_ID from ");
+                "ORG_ID, " +
+                "TIPQA_VIEW_VERSION from ");
         sql.append(viewName);
         sql.append(" WHERE 1 = 1  ");
         if(poLineTypes != null && poLineTypes.length > 0 && !"".equals(poLineTypes[0])) {
@@ -1928,7 +1935,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "SUB_INV, " +                   // 25
                 "COM_STOCK_INV, " +             // 26
                 "COMMON_STOCK_FL, " +           // 27
-                "MRP_OP " +                     // 28
+                "MRP_OP, " +                     // 28
+                "TIPQA_VIEW_VERSION " +        // 29
                 "FROM ");
         sql.append(viewName);
         sql.append(" WHERE ");
@@ -1955,6 +1963,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         return result;
     }
 
+    // method to check view version in views with TIME_STAMP column in view
     public Boolean isViewVersionMatch(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
                                       String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
         Boolean isViewVersionMatched = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 84CF052CB8F976DD3280E8DA432CA16CFDACCC77A403D1D1F12C337E4EE65E98
+// LINT_TAG 570283F43EA45E198B83F4510B33ECB25D0B18FED7F59480E5AEAEFE801A93A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -4036,5 +4036,15 @@ public class WorkOrderDAO extends BaseDAO {
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
         List<GWorkOrdersAudit> gWorkOrdersAuditList = queryList(GWorkOrdersAudit.class, conditions, orders, 1);
         return (gWorkOrdersAuditList.isEmpty() || gWorkOrdersAuditList.get(0) == null ? null: gWorkOrdersAuditList.get(0));
+    }
+
+    public void updateOperationStepTotalRunHours(GWorkOrderOperationSteps gWoOpSteps, GWorkOrders gWorkOrders) {
+        if("W".equals(gWoOpSteps.getOperationStatus()) || "A".equals(gWoOpSteps.getOperationStatus()) ) {
+            if (!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrders.getOrderQty()));
+            } else {
+                gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 26DD624E8977DC9E73F1DF212759E15902AF304DE91808FE43656DDC93222F7C
+// LINT_TAG 81D4DC12F6B000F2F74D2689A4B26B40C99EBBEAB0C5207C81B9DBD526F2EE77
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -230,7 +230,7 @@ public class TestInspectValidateService {
                 }
             }
             //check it's a Non serialized and the param is on
-            if("F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())) {
+            if(itemMaster != null && "F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())) {
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
                 WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), businessUnits, record.getRouteRev(), false);
                 int prevInspQty = 0;
