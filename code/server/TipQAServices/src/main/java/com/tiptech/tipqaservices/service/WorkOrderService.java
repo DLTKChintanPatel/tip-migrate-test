@@ -1,4 +1,4 @@
-// LINT_TAG D5C0D833369E3B5575D785AB0A5B1E77A6EE806BFA218B45D2310ABE01E3E1FD
+// LINT_TAG F99DD816A82D761684BF22413AA3B6E851247E4D5F9E5DA20C19BAA0E5269854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1044,11 +1044,6 @@ public class WorkOrderService {
                         if(op.getQtyMfg() == null) {
                             op.setQtyMfg(BigDecimal.ZERO);
                         }
-                        if(!isNull(op.getOperationHours()) && op.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                            op.setTotalRunHours(workOrderNew.getOrderQty().multiply(op.getOperationHours()));
-                        } else {
-                            op.setTotalRunHours(BigDecimal.ZERO);
-                        }
                         if(isNull(op.getMfgPercentageCmplt())) {
                             op.setMfgPercentageCmplt(0L);
                         }
@@ -1059,6 +1054,7 @@ public class WorkOrderService {
                             gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         }
                         gWorkOrderOperationSteps.setStepSn(0L);
+                        workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrderNew);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
                             List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
@@ -1227,15 +1223,11 @@ public class WorkOrderService {
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
-                } else {
-                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
-                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if(!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -1250,15 +1242,11 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
                 gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
-                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
-                } else {
-                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
-                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
             }
         }
