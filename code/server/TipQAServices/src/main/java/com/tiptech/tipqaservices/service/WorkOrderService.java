@@ -1,4 +1,4 @@
-// LINT_TAG D5C0D833369E3B5575D785AB0A5B1E77A6EE806BFA218B45D2310ABE01E3E1FD
+// LINT_TAG D4E2B886701316E41286696FF464BA55DE7AB9E7806C4D4D94641856F622FCA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1227,15 +1227,11 @@ public class WorkOrderService {
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
-                } else {
-                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
-                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if(!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -1250,15 +1246,11 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
                 gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
-                if(!isNull(gWorkOrderOperationSteps.getOperationHours()) && gWorkOrderOperationSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                    gWorkOrderOperationSteps.setTotalRunHours(workOrder.getOrderQty().multiply(gWorkOrderOperationSteps.getOperationHours()));
-                } else {
-                    gWorkOrderOperationSteps.setTotalRunHours(BigDecimal.ZERO);
-                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
             }
         }
