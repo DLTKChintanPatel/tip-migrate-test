@@ -1578,7 +1578,7 @@
                         <div>
                             <label >{{vm.vari[0].UPDATE_PERCENT_COMPLETE}}</label>
                             <input type="text" validate-number min="0" max="100"  
-                            onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" 
+                            ng-keypress="vm.limitKeyPress($event)" class="form-control" 
                             ng-blur="vm.checkUpdatePctCompleteChng()" ng-model="vm.updatePctCmplt">
                         </div>
                     </div>
@@ -2803,7 +2803,7 @@
                             <div class="col-md-6">
                                 <label >{{vm.vari[0].UPDATE_PERCENT_COMPLETE}}</label>
                                 <input type="text" validate-number min="0" max="100" class="form-control" ng-model="vm.updatePctCmplt"
-                                onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+                                ng-keypress="vm.limitKeyPress($event)">
                             </div>
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG B9FCA614F53F5C646138F4ECD42AE1216B902FA83EC0C519DB37131CA90161C9
+// LINT_TAG 1D60850AD0BFB936CE2DABDE990A44B9615604B25CEF357864E156A0E91606B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22387,6 +22387,12 @@ class ShopFloorExecutionController extends ComponentController {
         warningMessage = warningMessage.replace("%1%", selectedOrDeselectedStep.stepOrder);
         warningMessage = warningMessage.replace("%2%", selectedOrDeselectedStep.stepOrderSub);
         this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    limitKeyPress(event) {
+        if (event.charCode < 48 || event.charCode > 57) {
+            event.preventDefault();
+        }
     }
 }
 
