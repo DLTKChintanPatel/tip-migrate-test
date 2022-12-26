@@ -1,4 +1,4 @@
-// LINT_TAG 63543001F961E1C17D09954EDD42EA267038DD3233AFB931788216C15D779E3C
+// LINT_TAG 1391BD9AEF21F57103700EA280CCC4047CAD7F3C64C9E0E4376FEA319D485C87
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -576,6 +576,8 @@ class SFEClockController extends ComponentController {
         if (index == stepListToGetClockState.length) {
             if (stepListToClockIn.length) {
                 this.sfeClockInFromGroupManagement(stepListToClockIn, stepListToGetClockState);
+            } else {
+                angular.element('#sfeClockMultiModal').modal('hide');
             }
             return;
         }
@@ -590,21 +592,21 @@ class SFEClockController extends ComponentController {
             });
         } else {
             stepListToClockIn.push(lodash.find(this.selectedStepInSfeClockModalGrid, data => {
-                return this.areStepsEqual(data, stepListToGetClockState[index]);
+                return this.areStepsEqual(data, stepListToGetClockState[index]) && data.modified && data.onFlag && data.timeChargeType === 'L';
             }));
             this.onlyProcessNotClockedInSteps(stepListToGetClockState, stepListToClockIn, index + 1);
         }
     }
 
     areStepsEqual(firstStep, secondStep, ignoreBusinessUnit = false) {
-        return firstStep.workOrder === secondStep.workOrder && firstStep.operationCode === secondStep.operationCode
+        return firstStep && secondStep && firstStep.workOrder === secondStep.workOrder && firstStep.operationCode === secondStep.operationCode
             && (firstStep.stepOrder ? firstStep.stepOrder : 0) === (secondStep.stepOrder ? secondStep.stepOrder : 0)
             && (firstStep.stepOrderSub ? firstStep.stepOrderSub : null) === (secondStep.stepOrderSub ? secondStep.stepOrderSub : null)
             && (ignoreBusinessUnit || firstStep.businessUnit === secondStep.businessUnit);
     }
 
     checkStepsEqualWithoutBuOpCode(firstStep, secondStep) {
-        return firstStep.workOrder === secondStep.workOrder
+        return firstStep && secondStep && firstStep.workOrder === secondStep.workOrder
             && (firstStep.stepOrder ? firstStep.stepOrder : 0) === (secondStep.stepOrder ? secondStep.stepOrder : 0)
             && (firstStep.stepOrderSub ? firstStep.stepOrderSub : null) === (secondStep.stepOrderSub ? secondStep.stepOrderSub : null);
     }
@@ -672,14 +674,16 @@ class SFEClockController extends ComponentController {
         let paramsList = [];
         for ( let i = 0; i < selectedRowGroupManagementDataList.length; i++ ) {
             let sfeClock = clockInDataList.find(item => {
-                return this.areStepsEqual(item, selectedRowGroupManagementDataList[i]);
+                return this.areStepsEqual(item, selectedRowGroupManagementDataList[i]) && item.modified && item.onFlag && item.timeChargeType === 'L';
             });
-            let params = {
-                "sfeClock":           sfeClock,
-                "gWorkOrderStep":     this.getGWorkOrderStepForRequest(selectedRowGroupManagementDataList[i], selectedRowGroupManagementDataList[i]),
-                "loginAuthenticated": this.loginAuthenticated
-            };
-            paramsList.push(params);
+            if (sfeClock) {
+                let params = {
+                    "sfeClock":           sfeClock,
+                    "gWorkOrderStep":     this.getGWorkOrderStepForRequest(selectedRowGroupManagementDataList[i], selectedRowGroupManagementDataList[i]),
+                    "loginAuthenticated": this.loginAuthenticated
+                };
+                paramsList.push(params);
+            }
         }
         let params = {
             "multipleClockOnClockOffDataList": paramsList
@@ -1525,11 +1529,28 @@ class SFEClockController extends ComponentController {
                         };
                         this.deferred.resolve(val);
                     } else {
-                        self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
-                        self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
-                        self.openMultiClockModal();
-                        let gridInstance = getGridInstance(this.sfeClockGridContainer);
-                        gridInstance.refresh();
+                        if (this.fromGroupManagement) {
+                            if (this.checkAllStepsAreClockdIn(params, data.sfeClockData)) {
+                                this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                            } else {
+                                let warningMessage = this.getVariMessage("CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                                        } else {
+                                            let val = {
+                                                "userId":    null,
+                                                "message":   null,
+                                                "clockedOn": false
+                                            };
+                                            this.deferred.resolve(val);
+                                        }
+                                    });
+                            }
+                        } else {
+                            this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                        }
                     }
                 });
             }
@@ -1543,6 +1564,30 @@ class SFEClockController extends ComponentController {
                 clockData.timeChargeType = 'L';
             });
         }
+    }
+
+    checkAllStepsAreClockdIn(fromParams, clockedInStepList) {
+        clockedInStepList = clockedInStepList ? clockedInStepList : [];
+        let allStepsAreClockdIn = true;
+        fromParams.workOrderStepOrderStepOrderSubList.forEach(data => {
+            data.operationCode = fromParams.operationCode;
+            data.businessUnit = fromParams.businessUnit;
+            let isStepClockedIn = clockedInStepList.find(item => {
+                return this.areStepsEqual(data, item);
+            });
+            if (!isStepClockedIn) {
+                allStepsAreClockdIn = false;
+            }
+        });
+        return allStepsAreClockdIn;
+    }
+
+    setDataToClockGridAndOpenMultiClockModal(sfeClockData) {
+        this.sfeClockGridData = sfeClockData ? sfeClockData : [];
+        this.setDefaultTimeChargeTypeForSfeClock(this.sfeClockGridData);
+        this.openMultiClockModal();
+        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+        gridInstance.refresh();
     }
 
     clockOn(multiFlag) {

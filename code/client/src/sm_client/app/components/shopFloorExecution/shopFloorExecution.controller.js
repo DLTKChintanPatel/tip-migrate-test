@@ -1,4 +1,4 @@
-// LINT_TAG 1FBB6D550AEFBD0B4A82ECEA86B52FB5D9875339B42AE1F69870D7F0B81E07B8
+// LINT_TAG B9FCA614F53F5C646138F4ECD42AE1216B902FA83EC0C519DB37131CA90161C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -873,7 +873,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.headerPartNumber = '';
     }
 
-    getClockState(alternateId) {
+    getClockState(alternateId, specificStepData) {
         let self = this;
         if (alternateId) {
             let params = {
@@ -890,24 +890,37 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         } else {
-            this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
-                $log.info('getClockState: ', data);
-                if (data.data.message) {
-                    self.warningMessage = data.data.message;
-                    angular.element('#sfeWarningMess').modal('show');
-                } else {
-                    let sfeClockState = data.data.clock;
-                    if (sfeClockState && sfeClockState.transactType == 'O') {
-                        this.domain.assignedSerialNumbers = [];
-                        this.clockOnActive = false;
-                    }
-                    if (sfeClockState && sfeClockState.transactType == 'I') {
-                        this.clockOnActive = true;
-                    }
-                }
-            });
+            let params =  {};
+            if (!this.objectIsEmpty(specificStepData)) {
+                params.loginId = this.userData.loginId;
+                params.businessUnit = this.userData.businessUnit;
+                params.workOrder = specificStepData.workOrder;
+                params.operationCode = specificStepData.operationCode;
+                params.stepOrder = specificStepData.stepOrder ? specificStepData.stepOrder : 0;
+                params.stepOrderSub = specificStepData.stepOrderSub ? specificStepData.stepOrderSub : 0;
+            }
+            this.clockStatePromise = this.actuallyGetSfeClockState(params);
         }
         return this.clockStatePromise;
+    }
+
+    actuallyGetSfeClockState(params) {
+        return this.dataService.getSfeClockState(params).then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = data.data.message;
+                angular.element('#sfeWarningMess').modal('show');
+            } else {
+                let sfeClockState = data.data.clock;
+                if (sfeClockState && sfeClockState.transactType == 'O') {
+                    this.domain.assignedSerialNumbers = [];
+                    this.clockOnActive = false;
+                }
+                if (sfeClockState && sfeClockState.transactType == 'I') {
+                    this.clockOnActive = true;
+                }
+            }
+        });
     }
 
     setWorkOrderToWIPIfStatusIsREL(groupManagementInfo) {
@@ -5902,7 +5915,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (!this.objectIsEmpty(groupManagementInfo)) {
                     this.getUserPreference().then(() => {
                         if (this.ClockOffCompletingSFEOP) {
-                            this.getClockState().then(() => {
+                            this.getClockState(false, groupManagementInfo).then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo), groupManagementInfo).then(() => {
@@ -20754,7 +20767,7 @@ class ShopFloorExecutionController extends ComponentController {
             if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
                 || this.domain.multipleOperationClockOnWarningGridData.length > 1
                 || (this.domain.multipleOperationClockOnWarningGridData.length == 1
-                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
+                    && (this.clockOnFromGroupManagement || !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0])))) {
                 openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
             } else {
                 this.sfeClockMultiOpCheckOverMethod(fromStateChange);
@@ -20781,7 +20794,7 @@ class ShopFloorExecutionController extends ComponentController {
     performMultiClockAfterMultiOpClockModal(clockedOffRecords) {
         let alreadyClockedOffDomainRow = null;
         let selectedDomainRow = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
-        if (selectedDomainRow != null && clockedOffRecords != null && clockedOffRecords.length != 0) {
+        if (!this.clockOnFromGroupManagement && selectedDomainRow != null && clockedOffRecords != null && clockedOffRecords.length != 0) {
             alreadyClockedOffDomainRow = clockedOffRecords.find(row => row.workOrder == selectedDomainRow.workOrder
                 && row.stepOrder == selectedDomainRow.stepOrder && row.stepOrderSub == selectedDomainRow.stepOrderSub);
         }
