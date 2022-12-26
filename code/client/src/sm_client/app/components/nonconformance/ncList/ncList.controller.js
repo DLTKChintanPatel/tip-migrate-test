@@ -1,4 +1,4 @@
-// LINT_TAG 5EE43906BF11933B6D33E23462B9016238155D9D56B4EEB282DBF77F17082B69
+// LINT_TAG DBD9EDE83B1A11D9FBE66331C66727C56069CEC3FED97640935D92C7D3C72B1C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -921,7 +921,7 @@ class NcListController extends NonconformanceController {
             params.ignoreSupplierRestriction = true;
             params.includeFailChain = true;
 
-            this.domain.setNcList({});
+            this.domain.setNcList([]);
             this.domain.currentGridResults = [];
             this.domain.query = params;
         }
