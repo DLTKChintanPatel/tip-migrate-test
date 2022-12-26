@@ -1,4 +1,4 @@
-// LINT_TAG CBA06572AA8D5288A3F9C4E412995A7596DF7D213012D651DD76D7BC6D8E13F8
+// LINT_TAG E8E2C71DCF51857114BA65BE30C41B307BDA73C26E00C95AE88CFFE051ABF35E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5965,6 +5965,7 @@ public class ShopFloorService {
                     operationStepDb.setStepOrderMtsn(0);
                     operationStepDb.setStepOrderAttachmentGrp(0);
                     operationStepDb.setOperationStatus("W");
+                    operationStepDb.setMfgPercentageCmplt(0L);
                     saveObjectList.add(operationStepDb);
 
                     WoOpStepResultDTO respStep = new WoOpStepResultDTO();

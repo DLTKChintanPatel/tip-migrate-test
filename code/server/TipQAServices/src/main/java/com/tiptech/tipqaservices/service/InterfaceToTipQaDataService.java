@@ -1,4 +1,4 @@
-// LINT_TAG 1179BE2B1AA28062A34D7EDF0BD6E4020FF5168938BAA01BDBF54255B7F729E4
+// LINT_TAG 46BA0D37B369810F84A6924C213A93D0D6ECBFBC739DEA315C4C6D8454E88516
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3417,10 +3417,6 @@ public class InterfaceToTipQaDataService {
             }
             workOrderDAO.updateOperationStepTotalRunHours(gWoOpSteps, gWorkOrder);
 
-            if(isNull(gWoOpSteps.getMfgPercentageCmplt()) && newOpStepsRecord) {
-                gWoOpSteps.setMfgPercentageCmplt(0L);
-            }
-
             GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnits, businessUnit, false);
             if (gOperation == null) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3881,6 +3877,8 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                // GRouteOperationSteps does not have MfgPercentageCmplt field
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
@@ -3911,6 +3909,7 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
