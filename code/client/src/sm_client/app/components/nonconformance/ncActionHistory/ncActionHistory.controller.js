@@ -1,4 +1,4 @@
-// LINT_TAG 9D66CCA86B0AEE07153935BEE6D2FE6F8CF164F7A03C4AFDA6CCB5C4127E9005
+// LINT_TAG DB427A4319401815F83EA4BAE88862BADC33D4AD48E78920CB2A36303D9B27D8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -266,7 +266,7 @@ class NcActionHistoryController extends NonconformanceController {
         switch ( eventType ) {
             case "stateChange": {
                 // Done button is enabled and User is not allowed to change state without clicking the Done button.
-                if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+                if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRec && this.ncRec.ncsn
                     && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
                     if (event) {
                         event.preventDefault();
