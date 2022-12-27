@@ -1,4 +1,4 @@
-// LINT_TAG 88FC779B0689F5CFD52767E256319C8F4C17FC6C00AD1DEAB18F92BB99A338C9
+// LINT_TAG 34BC2ADD35069D02597A7EC591CD308A4F52F28674A14B1F8C1D988FA2CF6631
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5374,6 +5374,14 @@ class NcIdentificationController extends NonconformanceController {
             switch (eventType) {
                 case "stateChange": {
                     if (event) {
+                        // Done button is enabled and User is not allowed to change state without clicking the Done button.
+                        if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+                            && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
+                            event.preventDefault();
+                            let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            break;
+                        }
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();

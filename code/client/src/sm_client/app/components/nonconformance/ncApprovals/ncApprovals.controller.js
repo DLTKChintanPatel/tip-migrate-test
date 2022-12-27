@@ -1,4 +1,4 @@
-// LINT_TAG 6D78D22510A6B0F3FA7F70DFE1FC7C2FEBA880278418B2C96A613A9C9813877D
+// LINT_TAG 6A092DA3FE3803AB16D45EE5F5693BD8BF21D136BD4A86C697FD43F816BD43B2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1176,6 +1176,14 @@ class NcApprovalsController extends NonconformanceController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
+                // Done button is enabled and User is not allowed to change state without clicking the Done button.
+                if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+                    && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
+                    eventType.preventDefault();
+                    let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();

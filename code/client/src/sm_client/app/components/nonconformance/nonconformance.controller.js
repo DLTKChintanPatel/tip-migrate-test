@@ -1,4 +1,4 @@
-// LINT_TAG 1878F255F48E436E99EEDCB4C1509CFA8B30A74FDBF6A80004BB104CAFFA7F2A
+// LINT_TAG 7126D1872BC5CF2683619E0DFC8C175348027D5BD6330AD5E489C79E12235B73
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -101,6 +101,7 @@ class NonconformanceController extends ComponentController {
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
+        this.domain.isDoneButtonClicked = false;
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -2285,6 +2286,10 @@ class NonconformanceController extends ComponentController {
     }
 
     onDoneClick() {
+        this.domain.isDoneButtonClicked = true;
+        if (this.domain.externalDomain) {
+            this.domain.externalDomain.preventOpStepSelectionChange = false;
+        }
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
             let params = {};
@@ -5604,6 +5609,16 @@ class NonconformanceController extends ComponentController {
 
     isDisabledFromSFE() {
         return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+    }
+
+    invalidGoingToStateForSFETestInspection() {
+        return this.domain.isShopFloorNc
+        && (!super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance") || super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance.sfenclist"));
+    }
+
+    invalidGoingToStateForSNTestInspection() {
+        return this.domain.stateToReturn == "app.testinspect.testinspectcreate"
+        && (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist"));
     }
 }
 
