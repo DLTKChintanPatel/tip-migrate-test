@@ -1,4 +1,4 @@
-// LINT_TAG 7126D1872BC5CF2683619E0DFC8C175348027D5BD6330AD5E489C79E12235B73
+// LINT_TAG 8E3EBB716A123173CDEA3CD58AB3B6832C26505EC6D50B956E444CB47D68E967
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2288,7 +2288,7 @@ class NonconformanceController extends ComponentController {
     onDoneClick() {
         this.domain.isDoneButtonClicked = true;
         if (this.domain.externalDomain) {
-            this.domain.externalDomain.preventOpStepSelectionChange = false;
+            this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
         }
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {

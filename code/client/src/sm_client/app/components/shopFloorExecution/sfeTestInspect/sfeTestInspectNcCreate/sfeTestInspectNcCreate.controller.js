@@ -1,4 +1,4 @@
-// LINT_TAG 98E958A4259A8225DBBD8612A339CE17DB96812506A8CD12FFC52CFD83E42D61
+// LINT_TAG F29ABAA8B5A4BB9A4FC970A8A936E1455654C45569A2AC3F5627B7C9CEB82735
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -358,7 +358,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                                 this.warningMessage = ncData.message;
                                 angular.element('#warningMess').modal('show');
                             } else {
-                                this.domain.preventOpStepSelectionChange = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
+                                this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
                                 this.scope.$emit("UPDATE_STEP_NC_STATUS");
