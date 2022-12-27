@@ -1,4 +1,4 @@
-// LINT_TAG 1D60850AD0BFB936CE2DABDE990A44B9615604B25CEF357864E156A0E91606B
+// LINT_TAG 2C6ECD181FDE6DC1506DFF2AFA43275D63EB160CA2A37964F6214EBC0985A4B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4369,6 +4369,16 @@ class ShopFloorExecutionController extends ComponentController {
                         e.rowElement.addClass('tip-red-background');
                     }
                 }
+            }
+        };
+
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            if (this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress) {
+                e.event.stopImmediatePropagation();
+                let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
             }
         };
 

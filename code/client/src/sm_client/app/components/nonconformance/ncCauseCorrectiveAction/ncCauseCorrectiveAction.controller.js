@@ -1,4 +1,4 @@
-// LINT_TAG BB2B602C4DE8CFE4501242A4FE1D5008C0351E3135AF6DBE28967716D1647581
+// LINT_TAG 97A3CC1C0B33F9D4E66BF673D162C9BAA82A324D2B6A9D133C6DED5D04A34FE0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1428,6 +1428,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             switch ( eventType ) {
                 case "stateChange": {
                     if (event) {
+                        // Done button is enabled and User is not allowed to change state without clicking the Done button.
+                        if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+                            && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
+                            event.preventDefault();
+                            let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            break;
+                        }
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
