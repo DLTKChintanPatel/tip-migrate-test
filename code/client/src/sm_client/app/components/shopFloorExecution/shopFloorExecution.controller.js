@@ -1,4 +1,4 @@
-// LINT_TAG 2867ABB2FB4CC973F72CBF87942E08D5D1DB8760858A42C7915ECC99C2D5036A
+// LINT_TAG 2C6ECD181FDE6DC1506DFF2AFA43275D63EB160CA2A37964F6214EBC0985A4B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4326,12 +4326,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (!this.domain.preventOpStepSelectionChange) {
-                let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
-                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                e.cancel = true;
-                return;
-            }
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
             if (!this.domain.customElementsUpdated) {
                 this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
@@ -4342,10 +4336,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (!this.domain.preventOpStepSelectionChange) {
-                    e.cancel = true;
-                    return;
-                }
                 if (this.domain.customElementsUpdated) {
                     e.cancel = true;
                     e.component.selectRowsByIndexes(this.domain.opResIndex);
@@ -4379,6 +4369,16 @@ class ShopFloorExecutionController extends ComponentController {
                         e.rowElement.addClass('tip-red-background');
                     }
                 }
+            }
+        };
+
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            if (this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress) {
+                e.event.stopImmediatePropagation();
+                let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
             }
         };
 
