@@ -645,13 +645,13 @@ public class SfeClockDAO extends BaseDAO {
     }
 
     public List<ExternalClockData> getClockedInExternalClockDataForLaborDataCron(String loginId, String businessUnit, Date clockoutTime) {
+        // Removed R Status from Query because we do not care if the record was sent to Deltek or Not
         StringBuilder sql = new StringBuilder( 1048 );
         sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
         sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
         sql.append(" AND ecd.LOGINID = :loginId \n");
         sql.append(" AND ecd.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" AND ecd.CLOCK_IN_OUT_TIME < :clockoutTime \n");
-        sql.append(" AND ecd.R_STATUS = 'A' \n");
         sql.append(" AND ecd.EXTERNAL_CLOCK_DATA_PK IN ( \n");
         sql.append(" SELECT MAX(EXTERNAL_CLOCK_DATA_PK) FROM EXTERNAL_CLOCK_DATA ecd2 \n");
         sql.append(" 	WHERE ecd.LOGINID = ecd2.LOGINID  \n");
@@ -722,5 +722,29 @@ public class SfeClockDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SfeClock.class);
         return (List<SfeClock>) query.getResultList();
+    }
+
+    public List<ExternalClockData> getCurrentClockedInExternalClockDataForLaborDataCron() {
+        StringBuilder sql = new StringBuilder( 1048 );
+        sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
+        sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
+        sql.append(" AND ecd.EXTERNAL_CLOCK_DATA_PK IN ( \n");
+        sql.append(" SELECT MAX(EXTERNAL_CLOCK_DATA_PK) FROM EXTERNAL_CLOCK_DATA ecd2 \n");
+        sql.append(" 	WHERE ecd.LOGINID = ecd2.LOGINID  \n");
+        sql.append(" 	AND ecd.BUSINESS_UNIT = ecd2.BUSINESS_UNIT  \n");
+        sql.append(" 	AND ecd.WORK_ORDER = ecd2.WORK_ORDER  \n");
+        sql.append(" 	AND (ecd.OPERATION_CODE = ecd2.OPERATION_CODE OR ecd.OPERATION_CODE IS NULL)  \n");
+        sql.append(" 	AND ecd.STEP_ORDER = ecd2.STEP_ORDER  \n");
+        sql.append(" 	AND ecd.STEP_ORDER_SUB = ecd2.STEP_ORDER_SUB  \n");
+        sql.append(" 	GROUP BY LOGINID, BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB )\n");
+        sql.append(" ORDER BY ecd.EXTERNAL_CLOCK_DATA_PK \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ExternalClockData.class);
+
+        List<ExternalClockData> externalClockDataList = query.list();
+        return externalClockDataList;
     }
 }

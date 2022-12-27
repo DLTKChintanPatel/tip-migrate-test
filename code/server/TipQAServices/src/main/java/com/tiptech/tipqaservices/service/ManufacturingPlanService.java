@@ -1,4 +1,4 @@
-// LINT_TAG F7173AB015E840B28549F93C63EA48FAD357B9767E54E33D99F601DAF6C46C16
+// LINT_TAG A67DB3623134C1547F34D17B4E3694A050F8E585E42F3490AB19F888AFB75AE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2054,6 +2054,7 @@ public class ManufacturingPlanService {
                         }
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
+                        workOrderOperationSteps.setMfgPercentageCmplt(0L);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -2588,6 +2589,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
+                    workOrderOperationSteps.setMfgPercentageCmplt(0L);
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -3758,6 +3760,7 @@ public class ManufacturingPlanService {
                         }
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
+                        workOrderOperationSteps.setMfgPercentageCmplt(0L);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -4481,6 +4484,7 @@ public class ManufacturingPlanService {
             for (GRouteOperationSteps addStep : addsteps) {
                 GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
                 copyProperties(addStep, newStep);
+                newStep.setMfgPercentageCmplt(0L);
                 stepListToCopy.add(newStep);
             }
         } else {
@@ -4613,6 +4617,7 @@ public class ManufacturingPlanService {
                 }
             }
 
+            newStep.setMfgPercentageCmplt(0L);
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 

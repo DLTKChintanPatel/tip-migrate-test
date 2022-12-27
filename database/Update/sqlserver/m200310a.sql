@@ -54,11 +54,25 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	UPDATE G_WORK_ORDERS SET WORK_ORDER_REVISION = ROUTE_REV WHERE WORK_ORDER_REVISION IS NULL;
-	ALTER TABLE G_WORK_ORDERS ADD DEFAULT(1) FOR WORK_ORDER_REVISION;
+
+	IF NOT EXISTS (SELECT * FROM sys.all_columns c
+	JOIN sys.tables t ON t.object_id = c.object_id
+    JOIN sys.default_constraints d ON c.default_object_id = d.object_id
+    WHERE t.name = 'G_WORK_ORDERS' AND c.name = 'WORK_ORDER_REVISION')
+    BEGIN
+		ALTER TABLE G_WORK_ORDERS ADD DEFAULT(1) FOR WORK_ORDER_REVISION;
+	END
 	
 	UPDATE G_WORK_ORDERS_AUDIT SET WORK_ORDER_REVISION = ROUTE_REV WHERE WORK_ORDER_REVISION IS NULL;
 	ALTER TABLE G_WORK_ORDERS_AUDIT ALTER COLUMN WORK_ORDER_REVISION NUMERIC(10, 0) NOT NULL;
-	ALTER TABLE G_WORK_ORDERS_AUDIT ADD DEFAULT(1) FOR WORK_ORDER_REVISION;
+	
+	IF NOT EXISTS (SELECT * FROM sys.all_columns c
+	JOIN sys.tables t ON t.object_id = c.object_id
+    JOIN sys.default_constraints d ON c.default_object_id = d.object_id
+    WHERE t.name = 'G_WORK_ORDERS_AUDIT' AND c.name = 'WORK_ORDER_REVISION')
+    BEGIN
+		ALTER TABLE G_WORK_ORDERS_AUDIT ADD DEFAULT(1) FOR WORK_ORDER_REVISION;
+	END
 	
 	set @ex = dbo.indexExists('G_WORK_ORDERS_AUDIT', 'G_WORK_ORDERS_AUDIT001');
 	if @ex > 0
@@ -77,13 +91,5 @@ Begin
   execute update_end_step @p_update_filename = @filename;
 end
 go
-
-
-
-
-
-
-
-
 
 

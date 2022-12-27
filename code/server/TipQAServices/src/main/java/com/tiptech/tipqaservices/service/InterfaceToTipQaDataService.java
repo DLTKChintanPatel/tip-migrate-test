@@ -1,4 +1,4 @@
-// LINT_TAG F21AC46170412E4A180EBE3F131B64346FBB23C366B7F0C27A9176F0EEB0C0D
+// LINT_TAG 46BA0D37B369810F84A6924C213A93D0D6ECBFBC739DEA315C4C6D8454E88516
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3376,12 +3376,6 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
-                if(!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
-                    gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrder.getOrderQty()));
-                } else {
-                    gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
-                }
-
                 if (isMfgPlanWOUpdating) {
                     updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
                 }
@@ -3421,10 +3415,7 @@ public class InterfaceToTipQaDataService {
             if (null != gWoOpSteps.getAltOperation()) {
                 gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
             }
-
-            if(isNull(gWoOpSteps.getMfgPercentageCmplt()) && newOpStepsRecord) {
-                gWoOpSteps.setMfgPercentageCmplt(0L);
-            }
+            workOrderDAO.updateOperationStepTotalRunHours(gWoOpSteps, gWorkOrder);
 
             GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnits, businessUnit, false);
             if (gOperation == null) {
@@ -3886,10 +3877,13 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                // GRouteOperationSteps does not have MfgPercentageCmplt field
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if (!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -3915,10 +3909,12 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
@@ -7795,24 +7791,17 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord())) && !isNullorEmpty(stgPersonnel.getPersonnelId())) {
                     //Should be T or B - Update TM Personnel
-                    //TM Personnel UPDATE Begins
-                    TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    } else {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginIdLowercase,
-                                stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(stgPersonnel.getPersonnelId());
+                    if (tmPersonnel == null) {
+                        tmPersonnel = new TmPersonnel();
                     }
-
-                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && (isIntegratingActiveDirectory(agentInfo) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()))) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    }
-
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
                     if(newRecord) {
                         tmPersonnel.setLoginid(loginIdLowercase);
                         tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
                     }
+
+                    //TM Personnel UPDATE Begins
                     uniqueIdentifier = "Personnel Id " + tmPersonnel.getPersonnelId();
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
 

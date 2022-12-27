@@ -3339,7 +3339,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         agentInfo, logId);
                 shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
             }
-            this.clockOutUsersClockInBeforeThreshold(agentInfo);
+            this.clockOutUsersClockInBeforeThreshold(agentInfo, businessUnitObj);
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
@@ -3349,7 +3349,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
 
-    public void clockOutUsersClockInBeforeThreshold(AgentInfoDTO agentInfo) throws Exception {
+    public void clockOutUsersClockInBeforeThreshold(AgentInfoDTO agentInfo, GBusinessUnit businessUnitObj) throws Exception {
         int autoCleanupThreshold = 24;
         if (!isNull(agentInfo.getAgentOptions()) && agentInfo.getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold != null) {
             autoCleanupThreshold = agentInfo.getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold.intValue();
@@ -3368,6 +3368,23 @@ public class InterfaceCronsService extends InterfaceERPService {
                 sfeClockDAO.saveSfeClockRecord(newSfeClock);
             }
         }
+        // Also add inactive external clock record
+        List<ExternalClockData> externalClockDataList = sfeClockDAO.getCurrentClockedInExternalClockDataForLaborDataCron();
+        for (ExternalClockData externalClockData : externalClockDataList) {
+            if (tresholdDate.after(externalClockData.getClockInOutTime())) {
+                ExternalClockData externalClockDataToSave = shopFloorService.prepareClockoutExternalClockDataToSave(externalClockData,
+                        businessUnitObj, true);
+                externalClockDataToSave.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                //Added to clock out the pair in record (according to design the pair records should match
+                externalClockData.setClockedOut("T");
+                externalClockData.setrStatus("I");
+                sfeClockDAO.saveOrUpdate(externalClockData);
+                sfeClockDAO.saveOrUpdate(externalClockDataToSave);
+            }
+        }
+
+
+
     }
 
     public List<UserIdAndClockoutTimeDTO> getUserIdAndClockOutListingFromApiResponse(Document responseDocument,  GHostTableDates hostDate) throws ParseException {
@@ -3515,7 +3532,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         for (ExternalClockData externalClockData : externalClockDataList) {
             ExternalClockData externalClockDataToSave = shopFloorService.prepareClockoutExternalClockDataToSave(externalClockData,
-                    businessUnitObj);
+                    businessUnitObj, true);
             externalClockDataToSave.setClockInOutTime(userClockoutDTO.getClockOutTime());
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Processing External Clock Data" +
@@ -3524,6 +3541,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                             " Operation Code: " + externalClockData.getOperationCode() +
                             " Step Order: " + externalClockData.getStepOrder() +
                             " Sub Step Order: " + externalClockData.getStepOrderSub(), logs);
+            //Added to clock out the pair in record (according to design the pair records should match
+            externalClockData.setClockedOut("T");
+            externalClockData.setrStatus("I");
+            sfeClockDAO.saveOrUpdate(externalClockData);
             sfeClockDAO.saveOrUpdate(externalClockDataToSave);
         }
     }

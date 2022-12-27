@@ -613,7 +613,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append(" 	TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
-        sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("    TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ");
         sql.append(" 	TCM_TRANSACTION.WORK_ORDER, ");
         sql.append("    TCM_INVENTORY.PO_NUMBER, ");
         sql.append("    TCM_INVENTORY.PO_LINE, ");
