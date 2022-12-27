@@ -1,4 +1,4 @@
-// LINT_TAG 8E3EBB716A123173CDEA3CD58AB3B6832C26505EC6D50B956E444CB47D68E967
+// LINT_TAG 862CE114DA90E8342AB712C920CA161F2D2C7CF2F4FC9256C350D6A9296DA195
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -959,6 +959,7 @@ class NonconformanceController extends ComponentController {
                 .then(data => {
                     if (!data.data.message || data.data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
+                        this.dataService.setNcData(data.data);
                         this.domain.ncTypeObject = data.data.ncTypeObject;
                         this.setHeaderInfo(data.data.ncRecord, scope);
                         this.clearSelectedLetterAndLine();

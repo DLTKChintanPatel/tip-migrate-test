@@ -1,4 +1,4 @@
-// LINT_TAG D4EA1580AC526F023CDDBBFFE1A889DE88248737087046D10C15BA7811DDB103
+// LINT_TAG E369C7351044294D260FADCE56563C96193BA8500A1EF9DDEC9B2DBEB6E8EBCD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -88,6 +88,10 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.setSiStateData( this.siState );
             this.domain.setSelectedListRow( this.dataService.getNcData().ncRecord );
             this.domain.selectedListRow.isNcViewOnly = false;
+            let foundNCRecord = this.domain.currentGridResults.find(item => item.ncsn == this.dataService.getNcData().ncRecord.ncsn);
+            if (!foundNCRecord) {
+                this.domain.currentGridResults.push(lodash.cloneDeep(this.dataService.getNcData().ncRecord));
+            }
         } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.$state.previousState.name == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData( this.$stateParams.ncData );
             let ncType = lodash.get(this.$stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
