@@ -1,4 +1,4 @@
-// LINT_TAG 755B8A5166AF065C645CEFC99851EFE48CAA9980393CAC69EDFB3D71A80D77D
+// LINT_TAG E64CE1093635557F6BDF7B5DAECA452E7019491AA2D64D82C454265EBC14F811
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -792,7 +792,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // }
     }
     createNC() {
-        if (!this.checkRemainingOpenQuantity(false)) {
+        if (!this.checkRemainingOpenQuantity()) {
             return;
         }
         let params = this.setBaseParams();
@@ -967,7 +967,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     //Return if validation for custom elements fails
         //     return;
         // }
-        if (!this.checkRemainingOpenQuantity(this.isRetest) || this.priorStepOrdersIncomplete()) {
+        if (!this.checkRemainingOpenQuantity() || this.priorStepOrdersIncomplete()) {
             return;
         }
 
@@ -2495,12 +2495,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }, 0);
     }
 
-    checkRemainingOpenQuantity(isRetest) {
+    checkRemainingOpenQuantity() {
         let transactedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted +
                             this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap +
                             this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
         let remainingQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - transactedQty;
-        if (this.dataObject.inspQty > remainingQty && !isRetest) {
+        if (this.dataObject.inspQty > remainingQty) {
             let warningMessage = this.getVariMessage("INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY");
             warningMessage = warningMessage.replace("%1%", this.dataObject.inspQty);
             warningMessage = warningMessage.replace("%2%", remainingQty);
