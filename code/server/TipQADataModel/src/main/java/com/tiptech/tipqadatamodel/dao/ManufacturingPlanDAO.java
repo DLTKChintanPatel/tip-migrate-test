@@ -1,25 +1,8 @@
 // LINT_TAG 3922AC8466FBD8444599BA0A6B41A75FEAF01C20849F1ACCE7CBA2B315C5A2EE
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
-import com.tiptech.tipqadatamodel.domain.GOperationHist;
-import com.tiptech.tipqadatamodel.domain.GPlanAppr;
-import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -73,6 +56,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private CustomElementDAO customElementDao;
     
     public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, String radio, int limit) {
         StringBuilder sql = new StringBuilder(4096);
@@ -1640,6 +1626,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             predicates.add(builder.equal(root.get("specInstSn"), specInstSn));
             predicates.add(builder.equal(root.get("RStatus"), "I"));
 
+
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             criteria.orderBy(builder.desc(root.get("specInstRev")));
 
@@ -1649,20 +1636,63 @@ public class ManufacturingPlanDAO extends BaseDAO{
             SnSpecInstructions oldSnSpecInstructionRecord = query.uniqueResult();
 
             if(!isNull(oldSnSpecInstructionRecord)) {
-                SnSpecInstructions newSnSpecInstructionRecord = new SnSpecInstructions();
-                copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
-                newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
-                newSnSpecInstructionRecord.setRStatus("A");
-                newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
-                newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
-                session.save(newSnSpecInstructionRecord);
-                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
-                        oldSnSpecInstructionRecord.getSpecInstRev(),
-                        businessUnit);
-                SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
-                copyProperties(oldExt, newExt);
-                copyProperties(newSnSpecInstructionRecord, newExt);
-                session.save(newExt);
+
+              SnSpecInstructions newSnSpecInstructionRecord = new SnSpecInstructions();
+              copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
+              newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
+              newSnSpecInstructionRecord.setRStatus("A");
+              newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
+              newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
+              session.save(newSnSpecInstructionRecord);
+              SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
+                       oldSnSpecInstructionRecord.getSpecInstRev(),
+                      businessUnit);
+              SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
+              copyProperties(oldExt, newExt);
+              String[] ignoreProperties = {"planNumber" , "planRevision"};
+              copyProperties(newSnSpecInstructionRecord, newExt , ignoreProperties);
+              session.save(newExt);
+                //Also set paln number and revision in snSpecInstructions from old one??
+                //Here get gui custom record using the moduleFK (property of GUI custom data ) which is snSpecInstructionsPk and update that
+
+
+                GUiCustomRecords latestCustomRecord = null;
+
+                if (session != null) {
+                    latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(session, oldSnSpecInstructionRecord.getSnSpecInstructionsPk(), oldSnSpecInstructionRecord.getSpecInstRev(), "SNS");
+                } else {
+                    latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(oldSnSpecInstructionRecord.getSnSpecInstructionsPk(), oldSnSpecInstructionRecord.getSpecInstRev(), "SNS");
+                }
+
+                List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
+                if(latestCustomRecord != null){
+                    GUiCustomRecords newCustomRecord = new GUiCustomRecords();
+                    copyProperties(latestCustomRecord,newCustomRecord);
+                    newCustomRecord.setModuleFk(newSnSpecInstructionRecord.getSnSpecInstructionsPk());
+                    newCustomRecord.setModuleRev(newSnSpecInstructionRecord.getSpecInstRev());
+                    session.save(newCustomRecord);
+
+                    if(session != null) {
+                        recordsToElementsRel = customElementDao.getElementsByCustomRecord(session, latestCustomRecord.getGUiCustomRecordsPk(), "specificInstructions");
+                    } else {
+                        recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk(), "specificInstructions");
+                    }
+
+                    if(recordsToElementsRel != null && recordsToElementsRel.size() > 0 && newCustomRecord != null){
+                        for(GUiRecordsToElements gRecordsToElements : recordsToElementsRel){
+                            if(gRecordsToElements != null){
+                                GUiRecordsToElements newGUiRecordsToElements = new GUiRecordsToElements();
+                                copyProperties(gRecordsToElements, newGUiRecordsToElements);
+                                newGUiRecordsToElements.setGUiCustomRecordsPk(newCustomRecord.getGUiCustomRecordsPk());
+                                session.save(newGUiRecordsToElements);
+                            }
+                        }
+
+                    }
+
+                }
+
+              
             }
         }
         return response;
