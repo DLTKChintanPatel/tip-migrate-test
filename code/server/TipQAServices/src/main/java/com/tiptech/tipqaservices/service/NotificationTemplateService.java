@@ -1664,7 +1664,7 @@ public class NotificationTemplateService {
         } else {
             acIdsBum = businessUnitDAO.getAcIdsBum(currentLogin, businessUnit);
         }
-        if (acIdsBum != null && !isNullorEmpty(acIdsBum.getSupervisor())) {
+        if (acIdsBum != null && !isNullorEmpty(acIdsBum.getSupervisor()) && !((escLevelLimit > 0) && level == escLevelLimit)) {
             return updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
                     nameByLogin, sendCC, level + 1, moduleName);
         } else {
