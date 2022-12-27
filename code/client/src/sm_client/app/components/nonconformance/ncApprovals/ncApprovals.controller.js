@@ -1,4 +1,4 @@
-// LINT_TAG 6A092DA3FE3803AB16D45EE5F5693BD8BF21D136BD4A86C697FD43F816BD43B2
+// LINT_TAG 5274F762C7B942FAD63057704414BD18845A01046FB7835DB2EA2F918F1BB66F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1171,7 +1171,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ApprPassword = null;
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -1179,7 +1179,9 @@ class NcApprovalsController extends NonconformanceController {
                 // Done button is enabled and User is not allowed to change state without clicking the Done button.
                 if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
                     && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
-                    eventType.preventDefault();
+                    if (event) {
+                        event.preventDefault();
+                    }
                     let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
