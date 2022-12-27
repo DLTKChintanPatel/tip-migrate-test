@@ -1,4 +1,4 @@
-// LINT_TAG 3A5A8E007FD7060BB3F219F760C32D9B5C99BA907332B5B2499CE8C89A18B29B
+// LINT_TAG 3753F7974B1C3CCF78BE6D5DFAD1F76E50C8D1965A8EAADB8FEFFA7C32D8ED0A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
@@ -240,6 +241,8 @@ public class SnProcService {
 
     public BigDecimal quantityToAddOrRemove(String workOrder, String operation, Long stepOrder, Long stepOrderSub, List<String> serialNumList, String businessUnit, Boolean isPass) throws Exception{
         
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        boolean isMultiQtyWo = (gWorkOrder != null && gWorkOrder.getOrderQty().compareTo(BigDecimal.ONE) > 0);
         BigDecimal quantityToUpdate = new BigDecimal(BigInteger.ZERO);
         if(null == serialNumList  || serialNumList.isEmpty() ){// non serialzed
             SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistNonSerialized(workOrder, operation, stepOrder, stepOrderSub, businessUnit);
@@ -250,11 +253,19 @@ public class SnProcService {
                 } else {
                     if ((snTransHist.getRetestInsp() == null || snTransHist.getRetestInsp().equalsIgnoreCase("F")) 
                             && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))) {
-                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                        if (isMultiQtyWo) {
+                            quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+                        } else {
+                            quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                        }
                     } else if ((snTransHist.getRetestInsp() != null && snTransHist.getRetestInsp().equalsIgnoreCase("T")) 
                             && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))) {
                         //When passing re inspection which is previously passed, don't do anything
-                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                        if (isMultiQtyWo) {
+                            quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+                        } else {
+                            quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                        }
                     } else if ((snTransHist.getRetestInsp() != null && snTransHist.getRetestInsp().equalsIgnoreCase("T")) 
                             && (snTransHist.getDefectnum() != null && !snTransHist.getDefectnum().equals("0"))) {
                         //When passing re inspection which is previously failed, increment accepted qty by 1

@@ -1,4 +1,4 @@
-// LINT_TAG 81D4DC12F6B000F2F74D2689A4B26B40C99EBBEAB0C5207C81B9DBD526F2EE77
+// LINT_TAG C30D2A4CD4036885335FF27E55D1F33D61676F905A40A7C973F3EF7EC9324589
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -23,26 +23,28 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
-import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
+import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 
 @Service(value = "TestInspectValidateService")
 @Scope("singleton")
@@ -107,7 +109,7 @@ public class TestInspectValidateService {
         // ToDo: Add Exclusion: not implementing this yet
         // If OperationCode > '' and BU.InterfaceType = 'DELTEK' and ActivateOutboundIpInspect then ...
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
-        if(requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
+        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
             message.append("This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.\n");
             response.setAskToContinue(true);
