@@ -1,0 +1,147 @@
+<!-- --ignore-html-conversion -->
+<!-- manufacturer Find Form -->
+<div class="modal" #massReassCommModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{ massCommentHeader }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <button type="button" class="btn btn-sm btn-default" attr.title="{{defaultAllAssignedToLbl}}" (click)="defaultAssignBtnClick()" >{{ lang.DEFAULT_ALL_ASSIGNED_TO }}</button>
+                    </div>
+                    <div class="col-sm-3 has-feedback">
+                        <input type="text" class="input-sm form-control" [(ngModel)]="defaultAssignedTo" (ngModelChange)="defaultReassChanged()">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="defaultAssignToFfOpen()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid-angular #documentsListGrid
+                            [gridContainer]="documentsListContainer"
+                            [gridConfig]="documentsListGridConfig"
+                            [results]="documentsListData"
+                            [lang]="lang"
+                            [templates]="[
+                                {templateName: 'ncWhoRespViewTemplate', template: ncWhoRespViewTemplate},
+                                {templateName: 'ncWhoRespEditTemplate', template: ncWhoRespEditTemplate},
+                                {templateName: 'caWhoRespViewTemplate', template: caWhoRespViewTemplate},
+                                {templateName: 'caWhoRespEditTemplate', template: caWhoRespEditTemplate},
+                            ]"
+                            >
+                        </tip-grid-angular>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label >{{moduleDescLable }}</label>
+                        <dx-html-editor #descTextEditor
+                            [(value)]="descText"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label for="description">{{lang.ACTION_HISTORY_COMMENTS }}</label>
+                        <dx-html-editor #actionHistTextEditor
+                            [(value)]="actionHistText"
+                        ></dx-html-editor>
+                    </div>
+                </div>  
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <button type="button" class="btn btn-sm btn-default" attr.title="{{clearCommentLbl}}" (click)="clearComments()" >{{ lang.CLEAR_COMMENT }}</button>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio" [(ngModel)]="tagType" value="I"> <label>{{ lang.USE_INSERT_TAG }}</label>                
+                     </div>
+                     <div class="col-sm-3">
+                        <input type="radio" [(ngModel)]="tagType" value="U"> <label>{{ lang.USE_UPDATE_TAG }}</label>                
+                     </div>
+                    <div class="col-sm-4">
+                        <button type="button" class="btn btn-sm btn-default" attr.title="{{lang.OK}}" (click)="performMassUpdate()" >{{lang.OK }}</button>
+                        <button type="button" ng class="btn btn-sm btn-default" data-dismiss="modal" attr.title="{{lang.CANCEL}}" (mousedown)="cancelMassReassComm()" >{{lang.CANCEL }}</button>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #ncWhoRespViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.ncWhoResp}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #caWhoRespViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.caWhoResp}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #ncWhoRespEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.ncWhoResp" [maxLength]="8" 
+            (onValueChanged)="onWhoRespChanged($event)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #caWhoRespEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.caWhoResp" [maxLength]="8" 
+            (onValueChanged)="onWhoRespChanged($event)">
+        </dx-text-box> 
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<!-- approval ids model -->
+<div class="modal2" #approvalLoginIds tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang.FIND_LOGIN_ID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <tip-grid-angular #approvalLoginIdsListGrid
+                        [gridContainer]="approvalLoginIdsListGridContainer"
+                        [gridConfig]="approvalLoginIdsListGridConfig"
+                        [results]="approvalLoginIdsListGridData"
+                        [lang]="lang"
+                        >
+                    </tip-grid-angular>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{lang.CANCEL }}" ><div class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-primary"  attr.title="{{lang.OK }}" (click)="approvalLoginIdsOkClick()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-reassignee-find-form 
+    [lang]="lang"
+    [parentScope]="thisScope"
+    [fromModuleScreen]="fromModuleScreen"
+    (onReassign)="setAssignToValue($event)"
+>
+</tip-reassignee-find-form>
+
+
+
+    
+    

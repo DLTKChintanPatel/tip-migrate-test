@@ -17,7 +17,7 @@ import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModel
 
 export class ModelNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GModelNumber[]>();
+    @Output() onOkClicked= new EventEmitter<ModelNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: ModelNumberFindFormType;
     userData: any;
@@ -125,3 +125,5 @@ type ModelNumberFindFormType = {
     modelNumber?: string;
     modelDesc?: string;
 }
+
+export type ModelNumberFindFormEvent = GModelNumber[];

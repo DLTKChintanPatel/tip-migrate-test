@@ -1,0 +1,31 @@
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from '@angular/forms';
+import { UIRouterModule } from "@uirouter/angular";
+import { caTypeRelationsState } from "./caTypeRelations.state";
+import { CaTypeRelations } from "./caTypeRelations.component";
+import { CaTypeRelApprovalGroupModule } from "./caTypeRelApprovalGroup/caTypeRelApprovalGroup.module";
+import { CaTypeRelCategoryCodeModule } from "./caTypeRelCategoryCode/caTypeRelCategoryCode.module";
+import { CaTypeRelCauseCodeModule } from "./caTypeRelCauseCode/caTypeRelCauseCode.module";
+import { CaTypeRelCorrectiveActionModule } from "./caTypeRelCorrectiveAction/caTypeRelCorrectiveAction.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    CaTypeRelApprovalGroupModule,
+    CaTypeRelCategoryCodeModule,
+    CaTypeRelCauseCodeModule,
+    CaTypeRelCorrectiveActionModule,
+    UIRouterModule.forChild({
+      states: [
+        caTypeRelationsState
+      ]
+    }),
+  ],
+  declarations: [ CaTypeRelations ],
+  entryComponents: []
+})
+class CaTypeRelationsModule { }
+
+export { CaTypeRelationsModule };

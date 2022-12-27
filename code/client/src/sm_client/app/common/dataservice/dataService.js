@@ -47,6 +47,14 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
+        
+        this.nonconformSavedData = {
+            "childNcCreating":  false,
+            "tempNcData":       {},
+            "previousState":    null,
+            "tempNcType":       null
+
+        }
     }
 
     deleteFilesFromDirectory () {
@@ -9542,10 +9550,6 @@ class DataService {
 
     validateAssetNumberOrFamily(params) {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
-    }
-
-    getNcTraceableHistory(params) {
-        return this.doPut('nc/getTraceableHistory', params);
     }
 
     emailReport(params) {

@@ -1,12 +1,12 @@
 import { CustomDataDTO } from '../dto/customDataDTO.model';
-export interface NcSQMListDTO {
+export class NcSQMListDTO {
     siteCode?: string;
     ncNumber?: string;
     ncType?: string;
     ncStatus?: string;
     ncPartNumber?: string;
-    ncDateCreated?: string;
-    ncDateClosed?: string;
+    ncDateCreated?: string|Date;
+    ncDateClosed?: string|Date;
     ncSummary?: string;
     ncPo?: string;
     ncLn?: number;

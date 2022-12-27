@@ -1,5 +1,6 @@
 
 export interface NcKeyDataDTO {
+    index: number;
     fromHost?: boolean;
     ncsn?: number;
     serialNum?: string;

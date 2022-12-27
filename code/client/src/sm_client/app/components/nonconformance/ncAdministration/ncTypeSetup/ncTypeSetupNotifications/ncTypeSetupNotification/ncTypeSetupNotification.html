@@ -1,32 +1,33 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.ncType.notiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '72a8d1e92b725113c715b3e27aa77f5f723ff52e5e2324dbc6dfeeca261b0a10:0')" />
-                    <span ng-click="vm.openNotificationTemplateFindForm()"
-                        ng-hide="vm.screenIsViewOnly"
+                    <input id="notificationTemplate" type="text" class="form-control" [(ngModel)]="domain.ncType.notiTempltReassigned"
+                        (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate()"
+                        (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '72a8d1e92b725113c715b3e27aa77f5f723ff52e5e2324dbc6dfeeca261b0a10:0')" />
+                    <span (click)="openNotificationTemplateFindForm()"
+                        *ngIf="!screenIsViewOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}">
-                        <input type="checkbox" ng-model="vm.domain.ncType.useEmailForNc"
+                    <label attr.title="{{vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}">
+                        <input type="checkbox" [(ngModel)]="domain.ncType.useEmailForNc"
                         ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS, 'Send_Email_with_NC_reassignments', '72a8d1e92b725113c715b3e27aa77f5f723ff52e5e2324dbc6dfeeca261b0a10:1')" />
-                        {{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}
+                        [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                        (focus)="helpModalListener(vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS, 'Send_Email_with_NC_reassignments', '72a8d1e92b725113c715b3e27aa77f5f723ff52e5e2324dbc6dfeeca261b0a10:1')" />
+                        {{vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}
                     </label>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>

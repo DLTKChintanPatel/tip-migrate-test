@@ -1,80 +1,69 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-offset-5 col-md-2">
-            <label ng-focus="vm.helpModalListener(vm.vari[0].MUST_COMPLETE, 'Must_Complete', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:0')" >{{ vm.vari[0].MUST_COMPLETE }}</label>
+            <label (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:0')" >{{ vari[0].MUST_COMPLETE }}</label>
         </div>
         <div class="col-md-2">
-            <label ng-focus="vm.helpModalListener(vm.vari[0].AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ vm.vari[0].AUTO_DISPLAY }}</label>
+            <label (focus)="helpModalListener(vari[0].AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ vari[0].AUTO_DISPLAY }}</label>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vm.vari[0].PREDISPOSITION }}</label>
+            <label>{{ vari[0].PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typePrePopup"
-            ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWPD" ng-change="vm.popupModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" ></select>
+            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePrePopup"(ngModelChange)="popupModified()"
+            (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+            <option *ngFor="let option of popupListforWPD" [value]="option.dllFormSn">{{option.formDesc}}</option>
+            </select>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
-            <label>{{vm.vari[0].PREDISPOSITION}}</label>
+            <input type="checkbox" [(ngModel)]="domain.ncType.frcCmpltPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+            (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+            <label>{{vari[0].PREDISPOSITION}}</label>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+            <input type="checkbox" [(ngModel)]="domain.ncType.frcDsplyPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+            (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vm.vari[0].DISPOSITION }}</label>
+            <label>{{ vari[0].DISPOSITION }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typeDisPopup"
-            ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWD" ng-change="vm.popupModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" ></select>
+            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeDisPopup" (ngModelChange)="popupModified()"
+            (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+                <option *ngFor="let option of popupListforWD" [value]="option.dllFormSn">{{option.formDesc}}</option>
+            </select>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltDisPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeDisPopup == 0" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+            <input type="checkbox" [(ngModel)]="domain.ncType.frcCmpltDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()"
+            (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyDisPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeDisPopup == 0" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+            <input type="checkbox" [(ngModel)]="domain.ncType.frcDsplyDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()"
+            (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vm.vari[0].CLOSURE }}</label>
+            <label>{{ vari[0].CLOSURE }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typeClsPopup"
-            ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWD" ng-change="vm.popupModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" ></select>
+            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeClsPopup" (ngModelChange)="popupModified()"
+            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+                <option *ngFor="let option of popupListforWD" [value]="option.dllFormSn">{{option.formDesc}}</option>
+            </select>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltClsPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeClsPopup == 0" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+            <input type="checkbox" [(ngModel)]="domain.ncType.frcCmpltClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()"
+            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyClsPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeClsPopup == 0" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
-        </div>
-    </div>
-</div>
-
-
-<!-- Warning Modal -->
-<div class="modal" id="warningMessNcTypePopup" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
+            <input type="checkbox" [(ngModel)]="domain.ncType.frcDsplyClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()"
+            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
     </div>
 </div>

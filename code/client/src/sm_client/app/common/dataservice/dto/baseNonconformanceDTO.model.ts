@@ -17,8 +17,8 @@ export interface BaseNonconformanceDTO extends BaseDTO {
     ncPnRev?: string;
     workOrder?: string;
     operationCode?: string;
-    stepOrder?: string;
-    stepOrderSub?: string;
+    stepOrder?: string | number;
+    stepOrderSub?: string | number;
     ncDrawRev?: string;
     ncDrawNum?: string;
     ncLotQty?: number;

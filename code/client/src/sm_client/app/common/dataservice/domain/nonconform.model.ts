@@ -1,6 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 
-export interface Nonconform extends BaseInterface {
+export interface Nonconform {
     nonconformPk?: number;
     ncsn?: number;
     ncPn?: string;
@@ -18,7 +18,7 @@ export interface Nonconform extends BaseInterface {
     ncQtyNc?: number;
     ncLotQty?: number;
     ncQtyInsp?: number;
-    ncDateCreat?: string;
+    ncDateCreat?: string|Date;
     ncPo?: string;
     ncLn?: number;
     ncRecNum?: string;
@@ -54,7 +54,7 @@ export interface Nonconform extends BaseInterface {
     operationCode?: string;
     manufacturer?: string;
     modLinkBroken?: string;
-    dueDate?: string;
+    dueDate?: string|Date;
     popupComplete?: string;
     nextEscDate?: string;
     lastEscLoginid?: string;

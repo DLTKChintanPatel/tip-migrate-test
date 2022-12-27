@@ -1,5 +1,5 @@
-import { DomainBase } from '../domain/domainBase.model';
-export interface NcTaskPlanTemplateLower extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface NcTaskPlanTemplateLower extends BaseInterface {
     ncTaskPlanTemplateLowPk?: number;
     templateLlsn?: number;
     businessUnit?: string;

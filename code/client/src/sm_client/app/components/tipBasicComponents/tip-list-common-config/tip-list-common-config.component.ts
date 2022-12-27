@@ -11,13 +11,13 @@ export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;
   @Input() lang: any;
   @Input() container: string;
-  @Input() listType: "grid" | "tree";
+  @Input() listType: "grid" | "tree" | "pivot";
 
   typeSpecificLangKeys:any = {};
   constructor() { }
 
   ngOnInit(): void {
-    if(this.listType === "grid") {
+    if(this.listType !== "tree") {
       this.typeSpecificLangKeys = {
         SAVE_CONFIG_AS: "SAVE_GRID_CONFIG_AS"
       }

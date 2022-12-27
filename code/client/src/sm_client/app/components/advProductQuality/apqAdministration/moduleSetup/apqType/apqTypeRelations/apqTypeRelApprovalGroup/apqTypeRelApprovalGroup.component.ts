@@ -41,7 +41,6 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
     gridConfig: TipGridConfig<ApqTypeApprGroupRelDTO>;
     gridContainer: string;
     gridContainerGenericName: string;
-    isAddingApprovalGroupRelation: boolean;
     parentScope: ApqTypeRelApprovalGroup;
     @ViewChild("apqTypeRelApprovalGroupGrid") dataGrid: GridComponent;
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
@@ -65,7 +64,6 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
-        this.isAddingApprovalGroupRelation = true;
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "APQ_TYPE_RECORD_CHANGED", () => {
@@ -192,7 +190,6 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
 
     openGridApprovalGroupFindForm(index) {
         this.selectMultipleRelation = false;
-        this.isAddingApprovalGroupRelation = true;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             this.reassigneeFindForm.showPersonApprovalFindForm(this.selectMultipleRelation);
         }
@@ -200,7 +197,6 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
-        this.isAddingApprovalGroupRelation = true;
         this.reassigneeFindForm.showPersonApprovalFindForm(this.selectMultipleRelation);
     }
 

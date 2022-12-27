@@ -19,7 +19,7 @@ type EmailClassParamsType = { emailClass: "AmProcessReportDTO", emailParams: AmP
   | { emailClass: "NcReportRequestDTO", emailParams: NcReportRequestDTO }
   | { emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: ReceivingInspectionRecordRequestDTO }
 
-type EmailDataType = {
+export type EmailDataType = {
   emailTo?: string,
   emailCc?: string,
   emailSubject?: string,

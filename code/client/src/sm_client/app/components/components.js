@@ -2,7 +2,7 @@
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
-import './nonconformance/nonconformance';
+import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
@@ -19,7 +19,7 @@ import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
-import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
+// import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './transfer/transfer';
@@ -166,7 +166,7 @@ import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/r
 import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
-import fmeReports from './failureModeEffects/fmeReports/fmeReports';
+//import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
@@ -185,9 +185,8 @@ import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 
 export default angular.module('app.components', [
-    'app.nonconformance',
     'app.complainthandling',
-    'app.nctypesetup',
+    // 'app.nctypesetup',
     //'app.contracttoprogramrelation',
     //'app.defectlocationtodefectrelation',
     // 'app.processtodefectrelation',
@@ -354,7 +353,7 @@ export default angular.module('app.components', [
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
-    fmeReports.name,
+    //fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,
     // detectionControl.name,

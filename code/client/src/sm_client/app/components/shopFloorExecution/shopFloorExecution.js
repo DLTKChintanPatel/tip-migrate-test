@@ -20,7 +20,7 @@ import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm'
 import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterControlForm';
 import sfeTransactions from './sfeTransactions/sfeTransactions';
-import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
+// import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
 import sfeOrderStatus from './sfeOrderStatus/sfeOrderStatus';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
@@ -50,7 +50,7 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'partnumberfindform',
     'operationfindform',
     itemMasterControlForm.name,
-    sfeNonconformance.name,
+    // sfeNonconformance.name,
     sfeTransactions.name,
     sfeIpInspect.name,
     sfeOrderStatus.name,

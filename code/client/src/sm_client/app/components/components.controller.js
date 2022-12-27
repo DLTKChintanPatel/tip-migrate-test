@@ -2085,32 +2085,6 @@ class ComponentController {
         return keyValuePair;
     }
 
-    getSerialsFromFile () {
-        return this.$q((resolve, reject) => {
-            let getSerialsFromFileElem = document.createElement("INPUT");
-            getSerialsFromFileElem.setAttribute('type', 'file');
-            getSerialsFromFileElem.setAttribute('accept', '.txt,.TXT');
-            getSerialsFromFileElem.addEventListener('change', (evt) => {
-                getSerialsFromFileElem.remove();
-                let fileRef = evt.target.files[0];
-                if (fileRef) {
-                    if ((fileRef.name.indexOf('.txt') == fileRef.name.length - 4) || (fileRef.name.indexOf('.TXT') == fileRef.name.length - 4)) {
-                        let reader = new FileReader();
-                        reader.onload = (evt1) => {
-                            resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
-                        };
-                        reader.readAsText(fileRef, 'utf-8');
-                    } else {
-                        reject(this.getVariMessage('PLEASE_SELECT_A_TXT_FILE'));
-                    }
-                } else {
-                    resolve([]);
-                }
-            }, false);
-            getSerialsFromFileElem.click();
-        });
-    }
-
     // FOR SFE
     buildfailedOpCode(currRec) {
         let rec = {
@@ -2597,45 +2571,6 @@ class ComponentController {
         return letterLine.substring(this.letterOfLetterLine(letterLine).length, letterLine.length);
     }
 
-    // Sort objects by letter, such that A-Z come before AA-ZZ
-    sortByLetter (objects, func) {
-        let compareLetterLines = (a, b) => {
-            let letterA = this.letterOfLetterLine(func(a));
-            let letterB = this.letterOfLetterLine(func(b));
-            if (letterA < letterB) {
-                return -1;
-            } else if (letterA > letterB) {
-                return 1;
-            } else {
-                let lineA = this.lineOfLetterLine(func(a));
-                let lineB = this.lineOfLetterLine(func(b));
-                if (lineA && lineB) {
-                    if (parseInt(lineA, 10) < parseInt(lineB, 10)) {
-                        return -1;
-                    } else {
-                        return 1;
-                    }
-                } else {
-                    return 0;
-                }
-            }
-        };
-        let shortLetters = [];
-        let longLetters = [];
-        if (objects) {
-            objects.forEach(item => {
-                if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
-                    longLetters.push(item);
-                } else {
-                    shortLetters.push(item);
-                }
-            });
-        }
-        shortLetters.sort(compareLetterLines);
-        longLetters.sort(compareLetterLines);
-        return shortLetters.concat(longLetters);
-    }
-
     updateRecordLockWithNewSession(moduleCode, lockSn, {
         updateMethod,
         messageDialogBoxService
@@ -2899,30 +2834,6 @@ class ComponentController {
         timeout(() => {
             dataGrid.editCell(indexOfTheRow, cellName);
         }, 0);
-    }
-
-    getCollapsiblePanelState(messageDialogBoxService, collapsibleDivId, genericName) {
-        this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
-            if (data.message) {
-                messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let ldata = JSON.parse(data.ldata);
-                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
-                    $(collapsibleDivId).collapse('show');
-                } else {
-                    $(collapsibleDivId).collapse('hide');
-                }
-            }
-        });
-    }
-
-    collapsiblePanelStateChanged(collapsibleDivId, genericName) {
-        let panelLastStateWasExpanded = $(collapsibleDivId).is(":visible");
-        if ( panelLastStateWasExpanded ) {
-            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
-        } else {
-            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
-        }
     }
 
     commonLogoutEventListener() {

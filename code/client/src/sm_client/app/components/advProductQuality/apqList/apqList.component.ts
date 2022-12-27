@@ -17,7 +17,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
-import { QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -36,8 +36,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     filter: any;
     sortOptions: any;
     autoload: boolean;
-    addCol: {showTaskPlanningDetail?: any};
-    queryArg: any;
+    addCol: {[key: string]: QueryBuilderField;}
+    queryArg: QueryBuilderConfig;
     apqListGridConfig: TipGridConfig<ApqListResultDTO>;
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
@@ -69,11 +69,12 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
         $log.info("autoload: ", this.autoload);
 
-        this.addCol = {};
-        this.addCol.showTaskPlanningDetail = {
-            "display": true,
-            "label":   'SHOW_TASK_PLANNING_DETAIL',
-            "val":     this.domain.showTaskPlanningDetail
+        this.addCol = {
+            "showTaskPlanningDetail": {
+                "display": true,
+                "label":   'SHOW_TASK_PLANNING_DETAIL',
+                "val":     this.domain.showTaskPlanningDetail
+            }
         };
 
         this.queryArg = {

@@ -617,7 +617,9 @@ class Enums {
         this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
         this.NC_TRACEABLE_HISTORY_GRID_CONTAINER = "ncTraceableHistoryGridContainer";
         this.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME = "ncTraceableHistoryGenericName";
-
+        this.CA_TYPE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeSetupCaTypeRelationGridContainer";
+        this.CA_TYPE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeSetupCaTypeRelationGenericName";
+        
         // NC Pivot Grid
         this.NC_LIST_PIVOT_CONTAINER = 'ncListPivotContainer';
         this.NC_LIST_PIVOT_GENERIC_NAME = 'ncListPivotGenericName';

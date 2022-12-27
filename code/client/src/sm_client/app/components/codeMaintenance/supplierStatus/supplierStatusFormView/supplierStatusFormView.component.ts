@@ -15,7 +15,6 @@ import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreat
 import {CodeUpdateRequestDTO} from "../../../../common/dataservice/dto/codeUpdateRequestDTO.model";
 import {SupplierStatusCodeUpdateRequestDTO} from "../../../../common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
 import {SupplierStatusCreateRequestDTO} from "../../../../common/dataservice/dto/supplierStatusCreateRequestDTO.model";
-import warehouse from "../../warehouse/warehouse";
 import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({

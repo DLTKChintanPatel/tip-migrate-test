@@ -22,6 +22,7 @@ import { ProgramFindFormComponent } from '../programFindForm/programFindForm.com
 import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
 import { FindFormCorrectiveActionRequestDTO } from '../../../../common/dataservice/dto/findFormCorrectiveActionRequestDTO.model';
+import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 
 @Component({
   selector: 'tip-corrective-action-find-form',
@@ -30,14 +31,14 @@ import { FindFormCorrectiveActionRequestDTO } from '../../../../common/dataservi
 
 export class CorrectiveActionFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CorrectiveActionFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<Correct> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
@@ -374,17 +375,20 @@ export class CorrectiveActionFindFormComponent implements OnInit {
         this.findFormComponent.showFindForm();
     }
 
-    showFindForm(type?: any, multiSelect?: boolean) {
+    showFindForm(type?: string, ncType?: string, multiSelect?: boolean) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.ncTypeToLimitTo = type;
+        this.ncTypeToLimitTo = ncType;
+        this.moduleType = type;
     }
 
     isOkDisable() {
         return !(this.gridInfo?.gridData?.length > 0);
     }
 }
+
+export type CorrectiveActionFindFormEvent = Correct[];
 
 type FindFormDataType = {
     caNumber?: string;

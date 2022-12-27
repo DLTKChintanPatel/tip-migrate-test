@@ -14,12 +14,14 @@
     [hoverStateEnabled]="gridConfig.hoverStateEnabled"
     [rowAlternationEnabled]="gridConfig.rowAlternationEnabled"
     [wordWrapEnabled]="gridConfig.wordWrapEnabled"
+    [showBorders]="gridConfig.showBorders"
     (onCellClick)="gridConfig.onCellClick && gridConfig.onCellClick($event)"
     (onContextMenuPreparing)="gridConfig.onContextMenuPreparing && gridConfig.onContextMenuPreparing($event)"
     (onContentReady)="gridConfig.onContentReady && gridConfig.onContentReady($event)"
     (onEditorPreparing)="gridConfig.onEditorPreparing && gridConfig.onEditorPreparing($event)"
     (onEditingStart)="gridConfig.onEditingStart && gridConfig.onEditingStart($event)"
     (onExporting)="gridConfig.onExporting && gridConfig.onExporting($event)"
+    (onExported)="gridConfig.onExported && gridConfig.onExported($event)"
     (onInitNewRow)="gridConfig.onInitNewRow && gridConfig.onInitNewRow($event)"
     (onRowClick)="gridConfig.onRowClick && gridConfig.onRowClick($event)"
     (onRowInserted)="gridConfig.onRowInserted && gridConfig.onRowInserted($event)"
@@ -30,6 +32,7 @@
     (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)">
     (onRowPrepared)="gridConfig.onRowPrepared && gridConfig.onRowPrepared($event)"
     (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
+    (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
@@ -61,9 +64,9 @@
     </dxo-sorting>
 
     <dxo-selection *ngIf="gridConfig.selection" [mode]="gridConfig.selection.mode" 
-        [allowSelectAll]="gridConfig.selection.allowSelectAll" 
-        [selectAllMode]="gridConfig.selection.selectAllMode"
-        [showCheckBoxesMode]="gridConfig.selection.showCheckBoxesMode">
+        [allowSelectAll]="getAllowSelectAll()" 
+        [selectAllMode]="getSelectAllMode()"
+        [showCheckBoxesMode]="getShowCheckBoxesMode()">
     </dxo-selection>
 
     <dxo-paging *ngIf="gridConfig.paging" [enabled]="gridConfig.paging.enabled">

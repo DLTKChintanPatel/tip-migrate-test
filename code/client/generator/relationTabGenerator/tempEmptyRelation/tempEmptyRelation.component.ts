@@ -5,9 +5,9 @@ import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TempEmptyRelationService } from './temp./tempEmptyRelation.service';
-import { TempEmptyParentService } from '../../tempEmptyParent.service';
-import { TempEmptyParentDomain } from '../../tempEmptyParent.domain';
+import { TempEmptyRelationService } from './tempEmptyRelation.service';
+import { TempEmptyParentService } from '../tempEmptyParent.service';
+import { TempEmptyParentDomain } from '../tempEmptyParent.domain';
 // Module Specific common controler that extends BaseComponentController can be used
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -59,6 +59,11 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
+        
         this.subscribeToEventQueueService(this.domain, "TEMP_EMPTY_PARENT_RECORD_CHANGED", () => {
             this.loadGridData();
             this.setEditingAccess();
@@ -67,6 +72,7 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
@@ -88,7 +94,6 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type": this.domain.currentSelectedRecord.type,

@@ -1,0 +1,40 @@
+
+export interface NcTypeExtHist {
+    ncTypeHistPk?: number;
+    ncTypePk?: number;
+    typeRev?: number;
+    businessUnit?: string;
+    typeCode?: string;
+    lockCommodity?: string;
+    commodityValidate?: string;
+    endusePartModelValidate?: string;
+    lockPartFam?: string;
+    gtCommRefValidate?: string;
+    lockProdGroup?: string;
+    lockProdSubgroup?: string;
+    lockNcReleaseNum?: string;
+    lockStepOrder?: string;
+    lockSubstepOrder?: string;
+    lockNcEndItemSn?: string;
+    forceDefectLoc?: string;
+    notiTempltWarnUser?: string;
+    notiTempltEscalation?: string;
+    notiTempltAssigned?: string;
+    notiTempltApproved?: string;
+    notiTempltTaskCompleted?: string;
+    useEmailForNc?: string;
+    useEmailForApproved?: string;
+    useEmailForTaskCompleted?: string;
+    notiTempltReassigned?: string;
+    lockPnRevFldGen?: string;
+    editDateDueWoReverse?: string;
+    appliesToSfeIp?: string;
+    appliesToSfeSn?: string;
+    appliesToShopFloor?: string;
+    autoCloseBelowExtendedCost?: number;
+    editCustomerWoReverse?: string;
+    ownerValidate?: string;
+    discrepancyDesc?: string;
+    dispositionDesc?: string;
+    editOwnerWoReverse?: string;
+}
