@@ -1,4 +1,4 @@
-// LINT_TAG 72807B9817B5DA29AE485182995E655B538277E60E504C0AE1C02BD6E73A0F62
+// LINT_TAG B809B1344B53FB76AB5EEC98E04DEBC5E9CBB5F007543A6D37BD8855AB4AD585
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -292,7 +292,10 @@ public class DatabaseConnection {
                 connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
             }
             String[] splittedConnectionUrl = connectionUrl.split(":");
-            serverName = "//" + splittedConnectionUrl[3].substring(1)+":" + splittedConnectionUrl[4];
+            serverName = "//" + splittedConnectionUrl[3].substring(1);
+            if (splittedConnectionUrl.length >= 5) {
+                serverName += ":" + splittedConnectionUrl[4];
+            }
             if(splittedConnectionUrl.length == 6) {
                 serverName+= "/" + splittedConnectionUrl[5];
             }
