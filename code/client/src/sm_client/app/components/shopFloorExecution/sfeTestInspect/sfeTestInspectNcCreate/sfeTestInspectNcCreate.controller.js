@@ -1,4 +1,4 @@
-// LINT_TAG F29ABAA8B5A4BB9A4FC970A8A936E1455654C45569A2AC3F5627B7C9CEB82735
+// LINT_TAG 3ED2A8165B3FD7AF019D30006686193DEF50EDAFA2B24C8564A92126F7E498DA
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -94,7 +94,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             "supplier":        defectData.supplier,
             "siteCode":        defectData.siteCode,
             "serial":          null,
-            "lineQty":         1
+            "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
         };
         if (this.serialNums && this.serialNums.length > 0) {
             for (var i = 0; i < this.serialNums.length; i++) {
