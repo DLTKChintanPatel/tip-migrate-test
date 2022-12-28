@@ -1337,14 +1337,27 @@ public class NotificationTemplateService {
             if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(caRecord.getBusinessUnit());
-            //businessUnitList.add(caRecord.getBusinessUnit());
+
+            //first we need to try to get the notification template from the current business unit
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(caRecord.getBusinessUnit());
 
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "CA", businessUnitList);
+            //if we didn't find the template in the current business unit, include the parent business unit in the search
+            if (isNull(notificationTemplateDb)) {
+                businessUnitList = businessUnitService.getBusinessUnitList(caRecord.getBusinessUnit());
+                notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                        templateDescription, "CA", businessUnitList);
+            }
+
             GNotificationTemplate notificationTemplate = new GNotificationTemplate();
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+                //we are using the template business unit to determine where to write the email cron log
+                //as we want the log to be in the business unit we are running in and the template may be
+                //from a parent business unit, we need to set the business unit back to the current business unit
+                notificationTemplate.setBusinessUnit(caRecord.getBusinessUnit());
             } else {
                 notificationTemplate = null;
             }
