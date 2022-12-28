@@ -1,4 +1,4 @@
-// LINT_TAG 2C6ECD181FDE6DC1506DFF2AFA43275D63EB160CA2A37964F6214EBC0985A4B1
+// LINT_TAG 761B1BE4D60B813CF7C1FEABFD8E4F898E162E0ABC19DB0AB381FEA5C42E9B84
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5667,8 +5667,8 @@ class ShopFloorExecutionController extends ComponentController {
                             serialNumbers = lodash.get(self, 'domain.notCompletedSerials', []);
                         }
                         serialNumbers =  serialNumbers.filter(serial => !self.doesSerialHaveScrapStatus(serial));
-                        self.hideCompletePartialModal();
                         self.selectSerialModalClickOk(null, serialNumbers);
+                        self.hideCompletePartialModal();
                     } else {
                         self.completionQty = self.openQty;
                     }
@@ -5722,8 +5722,8 @@ class ShopFloorExecutionController extends ComponentController {
                         "workOrderOperationRequest": workOrderOperationParams
                     };
                     let self = this;
-                    this.dataService.updateWoOperationStepMfgPctUpdate(params).then((data)=>{
-                        this.performOpStepListUpdate(self, data, this.domain.selectedWorkOrderData, false, false, true);
+                    this.dataService.updateWoOperationStepMfgPctUpdate(params).then((data) => {
+                        self.performOpStepListUpdate(self, data, self.domain.selectedWorkOrderData, false, true);
                     });
                 }
             });
@@ -14779,13 +14779,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectSerialModalClickOk(groupManagementInfo, selectedOps) {
-        var selectedOpts = this.objectIsEmpty(selectedOps) ? $('#assignedSerial option') : selectedOps;
         let serialNumberList = [];
-        if (selectedOpts && selectedOpts.length > 0) {
-            for (let i = 0; i < selectedOpts.length; i++) {
-                serialNumberList.push(selectedOpts[i].value);
+        if (this.objectIsEmpty(selectedOps)) {
+            let selectedOpts = $('#assignedSerial option');
+            if (selectedOpts && selectedOpts.length > 0) {
+                for (let i = 0; i < selectedOpts.length; i++) {
+                    serialNumberList.push(selectedOpts[i].value);
+                }
             }
+        } else {
+            serialNumberList = selectedOps;
         }
+        
         this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
         if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
             || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
