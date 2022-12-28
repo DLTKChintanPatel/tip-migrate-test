@@ -1,8 +1,27 @@
 // LINT_TAG 3922AC8466FBD8444599BA0A6B41A75FEAF01C20849F1ACCE7CBA2B315C5A2EE
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
+import com.tiptech.tipqadatamodel.domain.GPlanAppr;
+import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1652,8 +1671,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
               String[] ignoreProperties = {"planNumber" , "planRevision"};
               copyProperties(newSnSpecInstructionRecord, newExt , ignoreProperties);
               session.save(newExt);
-                //Also set paln number and revision in snSpecInstructions from old one??
-                //Here get gui custom record using the moduleFK (property of GUI custom data ) which is snSpecInstructionsPk and update that
+              //Here get gui custom record using the moduleFK (property of GUI custom data ) which is snSpecInstructionsPk and update that
 
 
                 GUiCustomRecords latestCustomRecord = null;
