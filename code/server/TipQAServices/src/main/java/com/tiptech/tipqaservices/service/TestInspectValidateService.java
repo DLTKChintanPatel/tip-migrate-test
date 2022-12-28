@@ -1,4 +1,4 @@
-// LINT_TAG EF54B348A4B5D05095BF1369682BCCBEB672E23D79959870A0D3E462B0947CC9
+// LINT_TAG C30D2A4CD4036885335FF27E55D1F33D61676F905A40A7C973F3EF7EC9324589
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -202,10 +202,15 @@ public class TestInspectValidateService {
                     gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
                 }
             }
-            if(("T".equals(gOperation.getReqToolUsage())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
+            if(("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
                 message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). \n");
-                isSuccessful = false;
-                response.setToolsValidationFail(true);
+                if("P".equals(snSetup.getToolNumbersEntered())) {
+                    isSuccessful = false;
+                    response.setToolsValidationFail(true);
+                } else {
+                    response.setAskToContinue(true);
+                    response.setToolsValidationFail(true);
+                }
             }
         }
 
