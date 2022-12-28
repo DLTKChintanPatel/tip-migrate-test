@@ -1,4 +1,4 @@
-// LINT_TAG 761B1BE4D60B813CF7C1FEABFD8E4F898E162E0ABC19DB0AB381FEA5C42E9B84
+// LINT_TAG 1251F68F66CFA3E4080E7E7EC1960B3C48034D1C7C4883EB65E6EC10A9506267
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4907,6 +4907,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 } else if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.pieceLevelDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
                                     this.completePartialModalOpen();
                                 } else {
+                                    this.completionQty = null;
                                     this.showPartialCompleteModal();
                                 }
                             }
@@ -5672,6 +5673,8 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         self.completionQty = self.openQty;
                     }
+                } else {
+                    self.updatePctCmplt = null;
                 }
             });
         }
@@ -14790,7 +14793,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             serialNumberList = selectedOps;
         }
-        
+
         this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
         if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
             || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
@@ -22408,6 +22411,10 @@ class ShopFloorExecutionController extends ComponentController {
         if (event.charCode < 48 || event.charCode > 57) {
             event.preventDefault();
         }
+    }
+
+    isPartialCompleteDisallowed() {
+        return this.isNullOrEmpty(this.updatePctCmplt) && this.isNullOrEmpty(this.completionQty);
     }
 }
 
