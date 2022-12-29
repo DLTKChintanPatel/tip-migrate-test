@@ -1,4 +1,4 @@
-// LINT_TAG E8E2C71DCF51857114BA65BE30C41B307BDA73C26E00C95AE88CFFE051ABF35E
+// LINT_TAG 351B998969707E354D6B85E1AA9F073855B71C1BB464519616A5CB164B0D2924
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8127,7 +8127,7 @@ public class ShopFloorService {
     }
 
     public boolean isEligibleForPerformingReverseFunction(TestInspectListRequestDTO req) throws Throwable {
-        if (req.getQtyMfg().compareTo(BigDecimal.ZERO) > 0) {
+        if (req.getQtyMfg() != null && req.getQtyMfg().compareTo(BigDecimal.ZERO) > 0) {
             return false;
         }
         //Fetch Associated nonconformance records
