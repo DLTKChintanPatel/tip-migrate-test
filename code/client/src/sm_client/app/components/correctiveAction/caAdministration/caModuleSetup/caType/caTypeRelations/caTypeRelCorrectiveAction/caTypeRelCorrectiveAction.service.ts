@@ -35,13 +35,7 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
                 dataField: 'correctCode',
                 caption: lang.CORRECTIVE_ACTION_CODE,
                 cellTemplate: "correctCodeViewTemplate",
-                editCellTemplate: "correctCodeEditTemplate",
-                validationRules: [
-                    {
-                        "type": "required",
-                        "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                editCellTemplate: "correctCodeEditTemplate"
             },
             {
                 alignment: 'center',

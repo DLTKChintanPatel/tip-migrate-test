@@ -75,7 +75,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     }
     
     openDefectLocationFindForm() {
-        this.defectLocationFindFormComponent.showFindForm(false);
+        this.defectLocationFindFormComponent.showFindForm("NC",false);
     }
 
     defectLocationFindFormOkClicked(rows) {
