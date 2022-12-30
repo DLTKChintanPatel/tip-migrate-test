@@ -1,4 +1,4 @@
-// LINT_TAG 399138A29CA6C45D04893F4127B47D8A427630BCBC6A0961BCAF19C130D67266
+// LINT_TAG D075023C129713A0ED99484E8A928D6BA7DCBBFB3BB0E6FB3E8FBC005D7BC42C
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -356,7 +356,7 @@ class SfeListController extends ShopFloorExecutionController {
                     if ( lastSelectedRow != currentSelectedRow) {
                         e.component.selectRowsByIndexes(lastSelectedRow);
                         self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                        super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
+                        super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, currentSelectedRow);
                     }
                 }
 
@@ -373,12 +373,10 @@ class SfeListController extends ShopFloorExecutionController {
                             if (self.domain.showGroupOperationList) {
                                 self.deselectFilteredOutRows();
                             }
-                            if (!self.firstLoad) {
+                            if (!self.sfeRowData || (self.domain.current && self.domain.current.gridData && self.domain.current.gridData.indexOf(self.sfeRowData) < 0 )) {
                                 self.domain.current.recordIndex = 0;
                                 // self.setRecord((self.domain.getCurrentGridResults()[self.domain.current.recordIndex]), self.parentScope);
                                 //self.changeSelectedRow();
-                            } else {
-                                self.firstLoad = false;
                             }
                         });
                 }
@@ -469,7 +467,8 @@ class SfeListController extends ShopFloorExecutionController {
                     console.log('double');
                     if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         let rowData = e.key;
-                        let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        let dataIndex = self.domain.current.gridData.indexOf(rowData);
+                        let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, dataIndex);
                         promise1.then(result => {
                             // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
                             if (result != true) {
@@ -483,7 +482,8 @@ class SfeListController extends ShopFloorExecutionController {
                         if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                             let rowData = e.key;
                             // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
-                            self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                            let dataIndex = self.domain.current.gridData.indexOf(rowData);
+                            self.setSelectedWorkOrderData(rowData, self.parentScope, true, dataIndex);
                         }
                     }, 350);
                 }
