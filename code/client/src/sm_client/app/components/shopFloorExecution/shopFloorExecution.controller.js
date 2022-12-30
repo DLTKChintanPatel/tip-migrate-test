@@ -1,4 +1,4 @@
-// LINT_TAG 9A73629BD2F69DC432989050C86F2D31816E237E795FBB7998CEC9F731F00008
+// LINT_TAG 5FA7A61ED2D5D1C3B9C635266D814EF57B3C57C20B7A6A726204F14A2DB12DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14710,7 +14710,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openSelectSerialModal(groupManagementInfo, isFromPartialComplete) {
-        let buildSerialNumberList = isFromPartialComplete && !this.isFromPartialComplete;
+        let buildSerialNumberList = (isFromPartialComplete && !this.isFromPartialComplete) || !isFromPartialComplete;
         this.isFromPartialComplete = isFromPartialComplete;
         if (buildSerialNumberList) {
             this.domain.serialNumbers = [];
