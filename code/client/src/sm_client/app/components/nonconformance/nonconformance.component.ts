@@ -157,7 +157,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     deselecting: boolean;
     splitToSingle: string;
     isWorkflowReadOnly: boolean;
-    originalNCDrawerView: TipQaUiElement[];
+    originalNCDrawerView: TipQaUiElement[] = [];
     ncDiscDesc: string;
     ncDispInst: string;
     ncLetterListGridData: NcLineDDTO[];

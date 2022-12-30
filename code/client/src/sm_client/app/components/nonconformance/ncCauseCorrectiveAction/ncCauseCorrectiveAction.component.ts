@@ -73,7 +73,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	screenPerm: boolean;
 	hasDependency: boolean = true;
 	dataLoading: boolean;
-	generalView: TipQaUiElement[];
+	generalView: TipQaUiElement[] = [];
 	ncDomainData: ExtendedNonconformanceDTO;
 	ncLineItemOrig: NcLineItem;
 	isStatusViewOnly: boolean;
