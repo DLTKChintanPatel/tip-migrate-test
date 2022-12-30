@@ -1,4 +1,4 @@
-// LINT_TAG F6BE59BA4B1C5525F1BCCB675CDCA129C648AEEEB4EB4262D736FC95EF202CA
+// LINT_TAG 399138A29CA6C45D04893F4127B47D8A427630BCBC6A0961BCAF19C130D67266
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -450,19 +450,6 @@ class SfeListController extends ShopFloorExecutionController {
                             self.domain.selectedWorkOrderData = angular.copy(e.currentSelectedRowKeys[0]);
                             e.component.selectRows(self.domain.selectedWorkOrderData);
                         }
-                    } else {
-                        self.doesWorkOrderHaveBatch(e.selectedRowsData[0]).then(res => {
-                            if (res) {
-                                self.domain.messageDialogBoxService.show(self.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        self.domain.selectedWoRows = e.selectedRowsData;
-                                        self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
-                                    } else {
-                                        self.dontViewGroupRecords(e.selectedRowsData[0]);
-                                    }
-                                });
-                            }
-                        });
                     }
                 }
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 1251F68F66CFA3E4080E7E7EC1960B3C48034D1C7C4883EB65E6EC10A9506267
+// LINT_TAG 9A73629BD2F69DC432989050C86F2D31816E237E795FBB7998CEC9F731F00008
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -255,7 +255,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.domain.showGroupManagementFooter = false;
             self.domain.currentGroupManagementModalState = "fullScreen";
             self.toggleBetweenFullScreenAndModal();
-            this.readOnlyShopDataOperationNotes = true;
+            self.readOnlyShopDataOperationNotes = true;
             angular.element('#sfeGroupManagement').modal('show');
             self.timeout(function() {
                 angular.element('#gmListing').trigger('click');
@@ -1608,6 +1608,18 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                     });
                 });
+            });
+            self.doesWorkOrderHaveBatch(rowData).then(res => {
+                if (res) {
+                    self.domain.messageDialogBoxService.show(self.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            self.domain.selectedWoRows = [ rowData ];
+                            self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
+                        } else {
+                            self.dontViewGroupRecords(rowData);
+                        }
+                    });
+                }
             });
         } else {
             self.domain.disableWOButtons = true;
@@ -6430,24 +6442,8 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 index = this.domain.current.recordIndex + indexMove;
             }
-            if (!this.$state.current.name.includes("app.shopfloorexecution.sfelist")) {
-                let rowData = this.domain.current.gridResults[index];
-                this.setSelectedWorkOrderData(rowData, this, false, index);
-                this.doesWorkOrderHaveBatch(rowData).then(res => {
-                    if (res) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                let woRows = [];
-                                woRows.push(rowData);
-                                this.domain.selectedWoRows = woRows;
-                                this.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
-                            } else {
-                                this.dontViewGroupRecords(rowData);
-                            }
-                        });
-                    }
-                });
-            }
+            let rowData = this.domain.current.gridResults[index];
+            this.setSelectedWorkOrderData(rowData, this, false, index);
         }
     }
 
