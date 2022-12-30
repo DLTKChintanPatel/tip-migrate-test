@@ -1,4 +1,4 @@
-// LINT_TAG 64B4DA058C25304A77F062BE69E3B87A4A48459A35073FBDB595613C0D18A798
+// LINT_TAG 3945D6467BD7DB0C13FDE255BC2049FE85160B6A3D9FCFAF88D3681E50E56E79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -438,7 +438,7 @@ public class DMDocumentDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
         }
-        if (!"T".equals(req.getIsForAttachmentBar())) {
+        if (!"T".equals(req.getIsForAttachmentBar()) && !req.getFromDmViewer()) {
             sql.append("inner join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         } else {
             sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
@@ -525,6 +525,19 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
+
+        if ( (dmPwAdmin == null
+                || "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() )
+                || "F".equals(req.getIsObsoleteDocument()))
+                && "T".equals(req.getIsDocSuperseded())) {
+
+            sql.append("  ((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' ))  AND \n");
+        }
+
+        if ("T".equals(req.getIsObsoleteDocument()) && "T".equals(req.getIsDocSuperseded())){
+            sql.append("  (((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' )) OR D.dm_status IN ('OBS','VD')) AND \n");
+        }
+
         if ("T".equals(req.getIsForAttachmentBar()) || req.getFromDmViewer() || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
