@@ -10,6 +10,8 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
 
+//possible moudleTypes (CA, IP, NC, RI, SFE)
+
 @Component({
   selector: 'tip-defect-location-find-form',
   templateUrl: './defectLocationFindForm.html'
@@ -112,8 +114,9 @@ export class DefectLocationFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(type?: string, multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
+        this.moduleType = type;
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

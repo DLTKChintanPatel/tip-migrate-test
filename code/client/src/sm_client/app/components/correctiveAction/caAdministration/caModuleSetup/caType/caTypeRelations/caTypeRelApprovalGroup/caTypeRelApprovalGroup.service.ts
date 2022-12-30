@@ -35,13 +35,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "dataField": 'groupId',
                 "caption": lang.APPROVAL_GROUP,
                 "cellTemplate": "groupIdViewTemplate",
-                "editCellTemplate": "groupIdEditTemplate",
-                "validationRules": [
-                    {
-                        "type": "required",
-                        "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                "editCellTemplate": "groupIdEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -63,13 +57,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "allowEditing": false,
                 "cssClass": 'readonly',
                 "cellTemplate": "locateCodeViewTemplate",
-                "editCellTemplate": "locateCodeEditTemplate",
-                "validationRules": [
-                    {
-                        "type": "required",
-                        "message": lang.ENTER_VALID_LOCATION_CODE
-                    },
-                ]
+                "editCellTemplate": "locateCodeEditTemplate"
             },
             {
                 "alignment": 'center',

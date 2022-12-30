@@ -27,7 +27,6 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 
 	domain: CaTypeDomain;
 	relationService: CaTypeRelCauseCodeService;
-	fromModule: string;
 	selectedRelationIndex: number;
 	selectedRelation: CaTypeCauseCdRelDTO;
 	selectedRelationOriginalData: CaTypeCauseCdRelDTO;
@@ -56,7 +55,6 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 	ngOnInit(): void {
 		super.onInit();
 		this.parentScope = this;
-		this.fromModule = "CA_APPROVALS_NO_DEFAULT";
 		this.gridData = [];
 		this.selectedRelation = {};
 		this.gridContainer = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER;
@@ -128,16 +126,10 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 		gridConfig.onCellClick = (e) => {
 			if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
 				this.disableDeleteButton = true;
-				e.component.columnOption("groupId", "allowEditing", false);
-				e.component.columnOption("asmntOrder", "allowEditing", false);
-				e.component.columnOption("asmntOrder", "cssClass", "readOnly");
-				e.component.columnOption("locateCode", "allowEditing", false);
+				e.component.columnOption("causeCode", "allowEditing", false);
 			} else {
 				this.disableDeleteButton = false;
-				e.component.columnOption("groupId", "allowEditing", true);
-				e.component.columnOption("asmntOrder", "allowEditing", true);
-				e.component.columnOption("asmntOrder", "cssClass", "");
-				e.component.columnOption("locateCode", "allowEditing", true);
+				e.component.columnOption("causeCode", "allowEditing", true);
 			}
 			if (this.domain.relationDataEdited == false) {
 				if (e.data) {

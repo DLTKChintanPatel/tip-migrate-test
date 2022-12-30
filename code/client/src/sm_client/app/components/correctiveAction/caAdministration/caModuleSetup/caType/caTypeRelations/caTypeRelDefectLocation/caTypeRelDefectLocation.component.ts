@@ -155,13 +155,13 @@ export class CaTypeRelDefectLocation extends CaTypeCommonController implements O
     openGridDefectLocationFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            this.defectLocationFindFormComponent.showFindForm(this.selectMultipleRelation);
+            this.defectLocationFindFormComponent.showFindForm("CA", this.selectMultipleRelation);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
-        this.defectLocationFindFormComponent.showFindForm(this.selectMultipleRelation);
+        this.defectLocationFindFormComponent.showFindForm("CA", this.selectMultipleRelation);
     }
 
     defectLocationGridClickOK(selectedRows) {

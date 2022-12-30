@@ -1092,7 +1092,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             super.ncDataWasSaved();
                             if (this.domain.isShopFloorNc) {
                                 this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                                //TODO Migration Need to test if it works
+                                //TODO Migration Need to test if it works after sfe is done
                                 this.tipSharedService.rootScope.$broadcast('UPDATE_STEP_NC_STATUS');
                             } else {
                                 if (this.stateParams.isCreateFromOtherMod) {
@@ -2658,12 +2658,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         //enable disable custom data elements based on isLocked param
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
-                    if (this.lookUpUIElementById.get(key).isLocked == true) {
-                        this.lookUpUIElementById.get(key).isReadOnly = true;
-                        if (this.lookUpUIElementById.get(key).attachmentSettings) {
-                            this.lookUpUIElementById.get(key).attachmentSettings.isViewOnly = true;
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    if (value.isLocked == true) {
+                        value.isReadOnly = true;
+                        if (value.attachmentSettings) {
+                            value.attachmentSettings.isViewOnly = true;
                         }
                     }
                 }
@@ -5099,6 +5099,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (supplierRowData[0] && supplierRowData[0].siteCode) {
             this.ncRecord.siteCode = supplierRowData[0].siteCode;
         }
+        this.supplierEditUpdated();
     }
 
     changeState(): void {
