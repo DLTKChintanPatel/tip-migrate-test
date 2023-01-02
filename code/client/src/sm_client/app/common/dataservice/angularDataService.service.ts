@@ -1186,11 +1186,6 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
-import { ConditionalFormatListRequestDTO } from './dto/conditionalFormatListRequestDTO.model';
-import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResultDTO.model';
-import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
-import { ConditionalFormatDeleteRequestDTO } from './dto/conditionalFormatDeleteRequestDTO.model';
-import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4966,23 +4961,6 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
-    }
-
-    // Conditional Format
-    getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
-        return this.doPut<ConditionalFormatListResultDTO>('condformat/getList', params);
-    }
-
-    deleteConditionalFormat(params: ConditionalFormatDeleteRequestDTO) {
-        return this.doPut<ConditionalFormatListResultDTO>('condformat/delete', params);
-    }
-    
-    saveConditionalFormat(params: ConditionalFormatSaveRequestDTO) {
-        return this.doPut<ConditionalFormatListResultDTO>('condformat/save', params);
-    }
-
-    getConditionalFormatSetup(params: ConditionalFormatListRequestDTO) {
-        return this.doPut<ConditionalFormatSetupResultDTO>('condformat/getSetup', params);
     }
 }
 
