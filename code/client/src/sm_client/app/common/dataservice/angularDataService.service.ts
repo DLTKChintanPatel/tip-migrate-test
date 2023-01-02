@@ -1186,6 +1186,7 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { TmCourseTemplateResponseDTO } from './dto/tmCourseTemplateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4961,6 +4962,10 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    queryTmCourseTemplate(params: QueryRequestDTO) {
+        return this.doPut<TmCourseTemplateResponseDTO>('tm/queryCourseTemplate', params);
     }
 }
 
