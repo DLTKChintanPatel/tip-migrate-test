@@ -69,6 +69,7 @@ export class NcReportsCommonController extends BaseComponentController {
 
     downloadReport() {
         hideModal('#downloadCommentsModel');
+        this.domain.downloadParams.fields.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         this.domain.tipDownloadFileComponent
             .downloadFileFromServer(this.domain.downloadParams);
     }

@@ -8,6 +8,7 @@ import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.modu
 import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";
 import { NcReports }  from './ncReports.component';
 import { ncReportsState } from './ncReports.state';
+import { NcReportsAgingModule } from "./ncReportsAging/ncReportsAging.module";
 import { NcReportsHistoryModule } from "./ncReportsHistory/ncReportsHistory.module";
 import { NcReportsListingModule } from "./ncReportsListing/ncReportsListing.module";
 import { NcReportsParetoModule } from "./ncReportsPareto/ncReportsPareto.module";
@@ -22,6 +23,7 @@ import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncW
     NcNcToChRelationModule,
     NcReportsParetoModule,
     NcReportsHistoryModule,
+    NcReportsAgingModule,
     NcDailyActivityLogModule,
     FormsModule,
     CommonModule,
