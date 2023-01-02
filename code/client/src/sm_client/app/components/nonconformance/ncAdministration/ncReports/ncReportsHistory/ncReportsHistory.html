@@ -29,13 +29,29 @@
                             </div> -->
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
-                                <input type="date" class="form-control" [(ngModel)]="record.dateCreatedFrom"
-                                (focus)="helpModalListener(vari[0].FROM, 'Date_Created', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:1')" >
+                                <tip-date-field
+                                    class-name="form-control"
+                                    class="margin-btn-rows"
+                                    min="1900-01-01"
+                                    max="9999-12-31"
+                                    [showMessageInModal]="true"
+                                    [(value)]="record.dateCreatedFrom"
+                                    [elementTitle]="vari[0].FROM"
+                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Created', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:1')">
+                                </tip-date-field>
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
-                                <input type="date" class="form-control" [(ngModel)]="record.dateCreatedTo"
-                                (focus)="helpModalListener(vari[0].TO, 'Date_Created', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:2')" >
+                                <tip-date-field
+                                    class-name="form-control"
+                                    class="margin-btn-rows"
+                                    min="1900-01-01"
+                                    max="9999-12-31"
+                                    [showMessageInModal]="true"
+                                    [(value)]="record.dateCreatedTo"
+                                    [elementTitle]="vari[0].TO"
+                                    (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Created', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:2')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </fieldset>

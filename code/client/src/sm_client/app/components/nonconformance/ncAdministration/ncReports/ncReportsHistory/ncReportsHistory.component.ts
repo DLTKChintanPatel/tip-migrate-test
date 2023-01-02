@@ -13,26 +13,26 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
-import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ReceiverFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncHistoryReportRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
 	selector: 'nc-reports-history',
@@ -345,7 +345,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         })
     }
 
-    locationFindFormGridClickOK(data) {
+    locationFindFormGridClickOK(data : LocationFindFormEvent) {
         this.record.ncLocation = data[0].locateCode;
     }
 
@@ -356,7 +356,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    partNumberFindFormGridClickOK ( rowData ) {
+    partNumberFindFormGridClickOK ( rowData : PartNumberFindFormEvent) {
         if (rowData && rowData[0].partNumber) {
             this.record.ncPn = rowData[0].partNumber;
         }
@@ -369,7 +369,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    programFindFormGridClickOK ( selectedRow ) {
+    programFindFormGridClickOK ( selectedRow : ProgramFindFormEvent) {
         this.record.ncProgramcode = selectedRow[0].programCode;
     }
 
@@ -380,7 +380,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    factoryFindFormGridClickOK ( selectedRow ) {
+    factoryFindFormGridClickOK ( selectedRow : FactoryFindFormEvent) {
         this.record.ncFactoryCode = selectedRow[0].factoryCode;
     }
 
@@ -391,7 +391,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    projectFindFormGridClickOK ( selectedRow ) {
+    projectFindFormGridClickOK ( selectedRow : ProjectFindFormEvent) {
         this.record.ncProject = selectedRow[0].project;
         this.record.ncContract = selectedRow[0].contract;
         this.record.ncPriority = selectedRow[0].priorityRating;
@@ -404,7 +404,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    contractFindFormGridClickOK ( selectedRow ) {
+    contractFindFormGridClickOK ( selectedRow : ContractFindFormEvent ) {
         this.record.ncContract = selectedRow[0].contract;
     }
 
@@ -415,7 +415,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    commodityFindFormGridClickOK ( selectedRow ) {
+    commodityFindFormGridClickOK ( selectedRow : CommodityFindFormEvent) {
         this.record.ncCommodity = selectedRow[0].commRefNum;
     }
 
@@ -426,8 +426,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    receiverFindFormGridClickOK ( selectedRow ) {
-        this.record.ncRecNum = selectedRow ? selectedRow.receiverNum : "";
+    receiverFindFormGridClickOK ( selectedRow : ReceiverFindFormEvent) {
+        this.record.ncRecNum = selectedRow ? selectedRow[0].receiverNum : "";
     }
 
     openDepartmentFindForm () {
@@ -437,7 +437,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    departmentFindFormGridClickOK ( selectedRow ) {
+    departmentFindFormGridClickOK ( selectedRow : DepartmentFindFormEvent) {
         this.record.ncDeptResp = selectedRow[0].deptNumber;
     }
 
@@ -448,7 +448,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    poNumberFindFormGridClickOK ( selectedRow ) {
+    poNumberFindFormGridClickOK ( selectedRow : PoNumberFindFormEvent) {
         this.record.ncPo = selectedRow[0].poNumber;
     }
 
@@ -459,8 +459,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    supplierFindFormGridClickOK ( selectedRow ) {
-        this.record.ncSupplier = selectedRow.supplierNumber;
+    supplierFindFormGridClickOK ( selectedRow : SupplierFindFormEvent) {
+        this.record.ncSupplier = selectedRow[0].supplierNumber;
     }
 
     openCustomerFindForm () {
@@ -470,7 +470,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    customerFindFormGridClickOK ( selectedRow ) {
+    customerFindFormGridClickOK ( selectedRow : CustomerFindFormEvent ) {
         this.record.customerNumber = selectedRow[0].customer;
     }
 
@@ -481,8 +481,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    selectWorkOrderFind ( selectedRow ) {
-        this.record.workOrder = selectedRow.workOrder;
+    selectWorkOrderFind ( selectedRow : WorkOrderFindFormEvent ) {
+        this.record.workOrder = selectedRow[0].workOrder;
     }
 
     openWorkCenterFindForm () {
@@ -492,8 +492,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    workCenterFindFormGridClickOK ( selectedRow ) {
-        this.record.workCenter = selectedRow.workCenter;
+    workCenterFindFormGridClickOK ( selectedRow : WorkCenterFindFormEvent) {
+        this.record.workCenter = selectedRow[0].workCenter;
     }
 
     openDefectLocationFindForm () {
@@ -503,8 +503,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    defectLocationFindFormGridClickOK ( selectedRow ) {
-        this.record.lineDefectLocation = selectedRow.defectLocation;
+    defectLocationFindFormGridClickOK ( selectedRow : DefectLocationFindFormEvent ) {
+        this.record.lineDefectLocation = selectedRow[0].defectLocation;
     }
 
 
@@ -519,7 +519,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         });
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) {
+    loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent) {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.record.whoModified = selectedRowsData[0].loginId;
         }
