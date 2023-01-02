@@ -668,6 +668,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NC_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "ncTaskTemplateUpperListGenericName",
   NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
   NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
+
+   //Commodity to Common Relation
+   IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer",
+   IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName",
+   IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer",
+   IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

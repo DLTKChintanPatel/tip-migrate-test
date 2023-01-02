@@ -1182,6 +1182,9 @@ import { CreateMultiNcDTO } from './dto/createMultiNcDTO.model';
 import { ProcessCodeListDTO } from './dto/processCodeListDTO.model';
 import { NcWorkflowHoldStatusRequestDTO } from './dto/ncWorkflowHoldStatusRequestDTO.model';
 import { NcWorkflowHoldStatusResponseDTO } from './dto/ncWorkflowHoldStatusResponseDTO.model';
+import { IpCommodityToCommonCritRequestDTO } from './dto/ipCommodityToCommonCritRequestDTO.model';
+import { IpCommodityToCommonCritListRequestDTO } from './dto/ipCommodityToCommonCritListRequestDTO.model';
+import { IpCommodityCodeToCommonCriteriaResponseListDTO } from './dto/ipCommodityCodeToCommonCriteriaResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4945,6 +4948,23 @@ export class AngularDataService {
 
     checkSerialsForNcHoldStatusWorkflow(params: NcWorkflowHoldStatusRequestDTO) {
         return this.doPut<NcWorkflowHoldStatusResponseDTO>('nc/checkSerialsForNcHoldStatusWorkflow', params).pipe(map(response => response.body));
+    }
+
+    saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+        return this.doPut<BaseDTO>('createOrUpdateIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
+    }
+
+    saveMultipleIpCommToCommonCriteria(params: IpCommodityToCommonCritListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));   
+    }
+
+    getIpCommodityToCommonCriteriaList(params: IpCommodityToCommonCritRequestDTO) {
+        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));   
+
+    }
+
+    deleteIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+        return this.doPut<BaseDTO>('deleteIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 }
 
