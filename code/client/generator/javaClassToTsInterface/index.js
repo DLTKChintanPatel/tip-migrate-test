@@ -361,6 +361,7 @@ const typeMap = {
     'Boolean': 'boolean',
     'boolean': 'boolean',
     'Object': 'any',
+    'Integer': 'number'
 }
 
 function isListType(type) {

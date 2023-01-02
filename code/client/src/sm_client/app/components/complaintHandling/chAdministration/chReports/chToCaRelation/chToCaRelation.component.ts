@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChToCaRelationService } from "./chToCaRelation.service";

@@ -60,7 +60,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     startLabelEdit($event: Event) {
         if (this.element.labelEditEnabled && this.element.localizationService) {
             if (this.editableLabelElement.nativeElement) {
-                let labelElement : HTMLLabelElement = this.editableLabelElement.nativeElement;
+                let labelElement = $(this.editableLabelElement.nativeElement);
                 this.sortableParent = labelElement.closest('.tip-ui-sortable-container');
                 if (this.sortableParent && this.sortableParent.sortable) {
                     this.sortableParent.sortable('disable');

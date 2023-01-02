@@ -97,15 +97,15 @@ else:
         
         if (parentDomainName != ""):
             data = data.replace(getModuleName(emptyParentDomain), getModuleName(parentDomainName))
-            data = data.replace(getTitle(emptyParentDomain), getTitle(parentDomainName))
+            data = data.replace((emptyParentDomain), (parentDomainName))
 
         if (parentServiceName != ""):
             data = data.replace(getModuleName(emptyParentService), getModuleName(parentServiceName))
-            data = data.replace(getTitle(emptyParentService), getTitle(parentServiceName))
+            data = data.replace((emptyParentService), (parentServiceName))
         
         if (dataClass != ""):
             data = data.replace(getModuleName(emptyDataClass), getModuleName(dataClass))
-            data = data.replace(getTitle(emptyDataClass), getTitle(dataClass))
+            data = data.replace((emptyDataClass), (dataClass))
         
         fileIn.close()
         fileOut = open(toPath, "wt")

@@ -23,7 +23,7 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
-    @Output() onCancelClicked = new EventEmitter<any>();
+    @Output() onCancelClicked = new EventEmitter();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;

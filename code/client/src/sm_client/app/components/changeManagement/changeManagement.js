@@ -1,4 +1,4 @@
-// LINT_TAG 8186A8A4025A38BAE14BED53C526788A58654F63E48B1D84AC1E47CD700F7308
+// LINT_TAG D5F566F143C81387D2C69A25209DAA5BC080728CE788649558937DA865275A3A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,7 +23,7 @@ import correctiveActionFindForm from '../common/correctiveActionFindForm/correct
 import complaintFindForm from '../common/complaintFindForm/complaintFindForm';
 import changeManagementFindForm from '../common/changeManagementFindForm/changeManagementFindForm';
 import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
-import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate';
+// import cmNotificationTemplate fro./cmAdministration/cmModuleSetup/cmNotificationTemplate1/cmNotificationTemplateate';
 import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 import cmSubscription from './cmSubscription/cmSubscription';
 
@@ -45,7 +45,7 @@ let changeManagement = angular.module('app.changemanagement', [
     cmActionHistory.name,
     cmProcessing.name,
     cmApprovals.name,
-    cmNotificationTemplate.name,
+    // cmNotificationTemplate.name,
     cmTaskPlan.name,
     cmClosure.name,
 ])

@@ -15,6 +15,8 @@ export class TempEmptyParentDomain extends EventQueueService<TempEmptyParentDoma
     businessUnit: string;
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
+    readOnly: boolean;
+    recordEdited: boolean;
     
     constructor() {
         super();

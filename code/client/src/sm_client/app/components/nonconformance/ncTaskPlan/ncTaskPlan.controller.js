@@ -383,7 +383,6 @@ class NcTaskPlanController extends NonconformanceController {
             // dataGrid.saveEditData().then( () => {
             //     this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
             // } );
-            // this.isRowUpdated = true;
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }

@@ -1159,7 +1159,7 @@ class NcIdentificationController extends NonconformanceController {
                         ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
                         (typeof element.minimum === 'number' && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] < element.minimum))
                     )))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -1175,7 +1175,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.focusId = element.id;
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 

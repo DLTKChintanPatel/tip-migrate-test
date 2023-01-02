@@ -103,3 +103,8 @@ Install jspm and gulp modules:
 jspm registry config github  (user: tipqa  pass: Tiptech123)
 jspm i
 npm install
+############################# TESSERACT INFO STARTS #############################
+
+
+
+############################# TESSERACT INFO ENDS #############################

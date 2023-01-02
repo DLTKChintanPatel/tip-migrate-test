@@ -3,7 +3,7 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
-import { FindFormTextAttachmentModule } from "../FindForm/findFormTextAttachment/findFormTextAttachment.module";
+import { FindFormTextAttachmentModule } from "../findForm/findFormTextAttachment/findFormTextAttachment.module";
 import { MemoTextFindFormComponent } from "./memoTextFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 

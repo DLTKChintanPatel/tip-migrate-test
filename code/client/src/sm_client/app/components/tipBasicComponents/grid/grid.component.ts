@@ -79,7 +79,7 @@ export class GridComponent implements OnInit{
         },
         "rowAlternationEnabled": true,
         "selection":             {
-            "mode": 'single'
+            "mode": 'single',
         },
         "paging": {
             "enabled": false
@@ -248,6 +248,19 @@ export class GridComponent implements OnInit{
           this.getGridInstance().editCell(indexOfTheRow, cellName);
       }, 0);
   }
+
+  getAllowSelectAll(): string|boolean {
+    return this.gridConfig.selection.mode == 'single' ? null : this.gridConfig.selection.allowSelectAll ? this.gridConfig.selection.allowSelectAll : 'true';
+  }
+
+  getShowCheckBoxesMode(): string {
+    return this.gridConfig.selection.mode == 'single' ? null : this.gridConfig.selection.showCheckBoxesMode ? this.gridConfig.selection.showCheckBoxesMode : 'always';
+  }
+
+  getSelectAllMode(): string {
+    return this.gridConfig.selection.mode == 'single' ? null : this.gridConfig.selection.selectAllMode ? this.gridConfig.selection.selectAllMode : 'allPages';
+  }
+
   static getCellElement(e: ColumnEditCellTemplateData) {
     return (e as any).cellTemplate as HTMLElement;
   }

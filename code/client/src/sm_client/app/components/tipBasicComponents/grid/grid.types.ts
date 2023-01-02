@@ -4,7 +4,7 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, 
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent, 
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, 
-    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent } from "devextreme/ui/data_grid";
+    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent, RowValidatingEvent, ExportedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0]
@@ -20,6 +20,8 @@ export type ColumnChooser = {
 export type EditingConfig = {
     mode?: DxoEditingComponent["mode"]
     allowUpdating?: DxoEditingComponent["allowUpdating"]
+    allowAdding?: DxoEditingComponent["allowAdding"]
+    allowDeleting?: DxoEditingComponent["allowDeleting"]
 }
 
 export type ExportConfig = {
@@ -82,18 +84,20 @@ export type TipGridConfig<TRowData> = {
     cacheEnabled?: DxDataGridComponent["cacheEnabled"];
     columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
     columnResizingMode?: DxDataGridComponent["columnResizingMode"];
-    customizeColumns?: (columns: Array<DxGridColumn<TRowData>>) => any;
+    customizeColumns?: (columns: Array<DxGridColumn<TRowData>>, refreshColumnOnly?: boolean) => any;
 	focusedRowEnabled?: DxDataGridComponent["focusedRowEnabled"];
     hoverStateEnabled?: DxDataGridComponent["hoverStateEnabled"];
     height?: DxDataGridComponent["height"];
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
+    showBorders?: DxDataGridComponent["showBorders"];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
     onEditorPreparing?: ($event: EditorPreparingEvent) => any;
 	onEditingStart?: ($event: EditingStartEvent) => any;
     onExporting?: ($event: ExportingEvent) => any; 
+    onExported?: ($event: ExportedEvent) => any; 
 	onInitNewRow?: ($event: InitNewRowEvent) => any;
 	onKeyDown?: ($event: KeyDownEvent) => any;
     onRowClick?: ($event: RowClickEvent) => any;
@@ -105,6 +109,7 @@ export type TipGridConfig<TRowData> = {
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
 	onRowPrepared?: ($event: RowPreparedEvent) => any;
 	onCellPrepared?: ($event: CellPreparedEvent) => any;
+	onRowValidating?: ($event: RowValidatingEvent) => any;
     
     // Other types
     columnChooser?: ColumnChooser,
@@ -121,4 +126,9 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
+}
+
+export type TipGridDropdownDTO = {
+    "key": string,
+    "value": string
 }

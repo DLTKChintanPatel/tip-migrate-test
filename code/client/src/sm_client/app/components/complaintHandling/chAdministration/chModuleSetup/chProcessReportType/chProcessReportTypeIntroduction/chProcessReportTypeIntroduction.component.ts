@@ -71,8 +71,8 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
         if (this.domain.record && !this.domain.record.pageHeaderTextUpdated) {
             this.loadChProcessReportTypeMemoText('headerText', this.domain.record.pageHeaderMtsn);
         }
-        if (this.domain.record && !this.domain.record.introTextUpdated) {
-            this.loadChProcessReportTypeMemoText('introText', this.domain.record.introMtsn);
+        if (this.domain.record && !this.domain.record.introductionTextUpdated) {
+            this.loadChProcessReportTypeMemoText('introductionText', this.domain.record.introductionMtsn);
         }
     }
 
@@ -84,7 +84,7 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.introTextEdit();
+                    this.introductionTextEdit();
                 }
             });
         };
@@ -122,14 +122,14 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
             "id":            "pageIntro",
             "isReadOnly":    this.isFieldReadOnly(),
             "dataSource":    this.domain.record,
-            "bindValue":     'introText',
-            "ngChangeEvent": this.introTextEdit.bind(this),
+            "bindValue":     'introductionText',
+            "ngChangeEvent": this.introductionTextEdit.bind(this),
         };
         this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
     }
 
-    introTextEdit() {
-        this.domain.record.introTextUpdated = true;
+    introductionTextEdit() {
+        this.domain.record.introductionTextUpdated = true;
         this.domain.recordIsEdited();
     }
 

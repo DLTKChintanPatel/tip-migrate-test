@@ -12,7 +12,7 @@ export class LazyLoadedChildHelper<T> {
     }
 
     componentSetter(e: T) {
-        if(e && this.component != e) {
+        if(e && this.component != e && this.contentResolveFn) {
             this.contentResolveFn(e);
             this.contentResolveFn = null;
         } else if (!e) {

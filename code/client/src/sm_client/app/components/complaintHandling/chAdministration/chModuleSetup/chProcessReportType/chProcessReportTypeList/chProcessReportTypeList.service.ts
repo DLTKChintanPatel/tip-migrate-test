@@ -11,10 +11,8 @@ import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservic
 })
 
 export class ChProcessReportTypeListService {
-    angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getChProcessReportList(params: ChProcessReportListRequestDTO) {

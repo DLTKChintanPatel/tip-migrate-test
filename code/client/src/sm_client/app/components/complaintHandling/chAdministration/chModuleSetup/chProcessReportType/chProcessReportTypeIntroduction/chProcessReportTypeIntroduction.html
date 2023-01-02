@@ -9,7 +9,7 @@
                         <div class="col-sm-2 text-right">
                             <label>{{vari[0].SHOW_HEADER}}</label>
                             <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
-                                   (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:0')" />
+                                   (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:0')" />
                         </div>
                         <div class="col-sm-9">
                             <dx-html-editor #headerHtmlEditor
@@ -34,7 +34,7 @@
                         </div>
                         <div class="col-sm-9 text-left">
                             <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
-                                   (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:1')" />
+                                   (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:1')" />
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -42,9 +42,9 @@
                             <label>{{vari[0].TITLE}}</label>
                         </div>
                         <div class="col-sm-9 text-left">
-                            <input type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
+                            <input type="text" maxlength="225" class="form-control"  [(ngModel)]="domain.record.reportTitle"
                                    (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                                   (focus)="helpModalListener(vari[0].TITLE, 'Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:2')" >
+                                   (focus)="helpModalListener(vari[0].TITLE, 'Title', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:2')" >
                         </div>
                     </div>
                 </fieldset>
@@ -60,7 +60,7 @@
                         </div>
                         <div class="col-sm-9 text-left">
                             <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
-                                   (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:3')" />
+                                   (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:3')" />
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -68,9 +68,9 @@
                             <label>{{vari[0].ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-sm-9 text-left">
-                            <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention"
+                            <input type="text" maxlength="225" class="form-control" [(ngModel)]="domain.record.attention"
                                    (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                                   (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:4')" >
+                                   (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:4')" >
                         </div>
                     </div>
                 </fieldset>
@@ -83,12 +83,12 @@
                     <div class="row">
                         <div class="col-sm-2 text-right">
                             <label>{{vari[0].SHOW_INTRODUCTION_APP}}</label>
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
-                                   (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:5')" />
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroduction"
+                                   (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:5')" />
                         </div>
                         <div class="col-sm-9">
                             <dx-html-editor #introHtmlEditor
-                                            [(value)]="domain.record.introText"
+                                            [(value)]="domain.record.introductionText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>
                         </div>

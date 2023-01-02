@@ -22,6 +22,9 @@ import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/t
 import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
+import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
+import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -62,7 +65,7 @@ class BaseComponentController {
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[];
-    supplierRestrictionObj: any;
+    supplierRestrictionObj: SupplierRestrictionObj;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -425,11 +428,11 @@ class BaseComponentController {
         this.removeOrAddListeners(true);
     }
 
-    loadUILayout(params, disableCache?) {
+    loadUILayout(params: LoadLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => result.body);
     }
 
-    saveUILayout(params) {
+    saveUILayout(params: SaveLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
 
@@ -820,18 +823,10 @@ class BaseComponentController {
     /** Convert C300000454 into 454 */
     /**
      *
-     * @deprecated move to a util or own component
+     * @deprecated Use StringUtils.getSnFromNumber() instead.
      */
     getSnFromNumber( documentNumber ) {
-        if (documentNumber) {
-            //Remove the type
-            var snWithoutType = documentNumber.substring(2);
-            //Remove the zeros
-            let documentSn = parseInt(snWithoutType);
-            return documentSn;
-        } else {
-            return null;
-        }
+        throw Error("This is a deprecated Method. Use StringUtils.getSnFromNumber() instead.");
     }
 
     parseValueFromBarcodeString(barCodeString) {
@@ -926,7 +921,7 @@ class BaseComponentController {
     // in this case, if user does not have access to none of the menu items, then the application will mark that as unauthorized
     // if the user has access to either of the menu, then user should still see the screen
     // Reference: TWJ-1047
-    validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg) {
+    validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg?: string) {
         let unAuthorizedMenus = menuItems.filter(key => lodash.get(this, `userData.menuAccessMap[${key}].accessType`, 'N') == 'N');
         if (unAuthorizedMenus.length == menuItems.length) {
             this.navigateToUnAuthorizedState(errorMsg);
@@ -935,7 +930,7 @@ class BaseComponentController {
         return true;
     }
 
-    validateUnAuthorizedAccess(menuItem, errorMsg) {
+    validateUnAuthorizedAccess(menuItem: string, errorMsg?: string) {
         let accessType = this.userData && this.userData.menuAccessMap[menuItem]
             ? this.userData.menuAccessMap[menuItem].accessType : "N";
         if (accessType == "N") {
@@ -984,7 +979,7 @@ class BaseComponentController {
         }
     }
 
-    isNewFilterOrSortApplied(previousFilter, newFilter, previousSortOption, newSortOption) {
+    isNewFilterOrSortApplied(previousFilter: any, newFilter: any, previousSortOption: any, newSortOption: any): boolean {
         if (!previousFilter && !newFilter) { // why? because, lodash says null != undefined
             newFilter = null;
             previousFilter = null;
@@ -1006,65 +1001,10 @@ class BaseComponentController {
 
     /**
      *
-     * @deprecated create a util and move these code there, once moved please mention the usage in this jsdoc
+     * @deprecated Use GridHelper.getAdditionalGridColumns() instead.
      */
-    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope) {
-        if (!fieldsToIgnore) {
-            fieldsToIgnore = [];
-        }
-
-        let addon;
-        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
-            addon = gridDataList[0].additionalFields;
-        }
-
-        if (!addon) {
-            return gridColumns;
-        }
-
-        let state = dataGrid.state();
-
-        for (let i = 0; i < addon.length; i++) {
-            if (fieldsToIgnore.includes(addon[i].displayName)) {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display =  this && this.getVariMessage(addon[i].displayName) ? this.getVariMessage(addon[i].displayName) : this.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            gridColumns.push(column);
-        }
-
-        dataGrid.option("columns", gridColumns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            if (fieldsToIgnore.includes(addon[i].displayName)) {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        return gridColumns;
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope?) {
+        throw Error("This is a deprecated Method. Use GridHelper.getAdditionalGridColumns() instead.");
     }
 
     /**
@@ -1115,7 +1055,7 @@ class BaseComponentController {
      *
      * @deprecated Should create a angular service and use that instead; after creating the attachment service please update this comment with the new service and its usage
      */
-    async copyAttachmentFromSourceModuleToDestModule(srcModule: AttachmentModuleName, srcBusinessUnit: string, srcAttachmentGroup: number, destModule: AttachmentModuleName, destBusinessUnit: string) {
+    async copyAttachmentFromSourceModuleToDestModule(srcModule?: AttachmentModuleName, srcBusinessUnit?: string, srcAttachmentGroup?: number, destModule?: AttachmentModuleName, destBusinessUnit?: string) {
         if ( srcModule && destModule && srcAttachmentGroup && srcBusinessUnit && destBusinessUnit ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {} as any,
@@ -1189,7 +1129,7 @@ class BaseComponentController {
         });
     }
 
-    getSupplierRestrictionInformation() {
+    getSupplierRestrictionInformation(): SupplierRestrictionObj {
         this.supplierRestrictionObj = {};
         if (!this.userData) {
             return this.supplierRestrictionObj;
@@ -1213,11 +1153,8 @@ class BaseComponentController {
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
-        if(!self) {
-            self = this;
-        }
-        return getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
+    getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+        return getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
     }
 
     isMessageTypeInfo(message, messageType) {
@@ -1313,6 +1250,30 @@ class BaseComponentController {
      */
     setFocusOnAParticularCellOfGrid() {
         throw Error("The method should not be used. Instead use setFocusOnAParticularCellOfGrid api of GridComponent.")
+    }
+
+    getCollapsiblePanelState(collapsibleDivId: string, genericName: string) {
+        this.tipSharedService.angularDataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                    ($(collapsibleDivId) as any).collapse('show');
+                } else {
+                    ($(collapsibleDivId) as any).collapse('hide');
+                }
+            }
+        });
+    }
+
+    collapsiblePanelStateChanged(collapsibleDivId: string, genericName: string) {
+        let panelLastStateWasExpanded = ($(collapsibleDivId) as any).is(":visible");
+        if ( panelLastStateWasExpanded ) {
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+        } else {
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
     }
 }
 

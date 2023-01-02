@@ -64,8 +64,8 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
     }
 
     loadChProcessReportIntroductionMemoText() {
-        if (this.domain.record && !this.domain.record.closeTextUpdated) {
-            this.loadChProcessReportTypeMemoText('closeText', this.domain.record.closeMtsn);
+        if (this.domain.record && !this.domain.record.closingTextUpdated) {
+            this.loadChProcessReportTypeMemoText('closingText', this.domain.record.closingMtsn);
         }
         if (this.domain.record && !this.domain.record.pageFooterTextUpdated) {
             this.loadChProcessReportTypeMemoText('footerText', this.domain.record.pageFooterMtsn);
@@ -80,7 +80,7 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.closeTextEdit();
+                    this.closingTextEdit();
                 }
             });
         };
@@ -103,15 +103,15 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
     }
 
     openZoomMemoClosing( ) {
-        let closeTextElement : ZoomElementDataType = {
+        let closingTextElement : ZoomElementDataType = {
             "id":            "pageHeader",
             "isReadOnly":    this.isFieldReadOnly(),
             "dataSource":    this.domain.record,
-            "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit.bind(this),
+            "bindValue":     'closingText',
+            "ngChangeEvent": this.closingTextEdit.bind(this),
         };
 
-        this.closeZoomMemoFormComponent.openZoomMemoForm( closeTextElement );
+        this.closeZoomMemoFormComponent.openZoomMemoForm( closingTextElement );
     }
 
     openZoomMemoFooter( ) {
@@ -126,8 +126,8 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );
     }
 
-    closeTextEdit() {
-        this.domain.record.closeTextUpdated = true;
+    closingTextEdit() {
+        this.domain.record.closingTextUpdated = true;
         this.domain.recordIsEdited();
     }
 

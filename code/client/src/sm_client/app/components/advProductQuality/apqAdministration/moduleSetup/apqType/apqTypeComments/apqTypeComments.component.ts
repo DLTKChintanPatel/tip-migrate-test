@@ -11,9 +11,7 @@ import { UIRouter } from '@uirouter/angular';
 import ApqTypeCommonController from '../apqTypeCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
 
 @Component({
 	selector: 'apq-type-comments',
@@ -25,7 +23,6 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
     domain: ApqTypeDomain;
     dataService: DataService;
     @ViewChild("apqTypeCommentsEditor") apqTypeCommentsEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("apqTypeCommentsAttachments") apqTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
     apqTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
 

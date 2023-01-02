@@ -84,17 +84,17 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "introText":
-                this.domain.record.introTextUpdated = false;
-                this.domain.record.introText = memoText;
+            case "introductionText":
+                this.domain.record.introductionTextUpdated = false;
+                this.domain.record.introductionText = memoText;
                 break;
             case "headerText":
                 this.domain.record.pageHeaderTextUpdated = false;
                 this.domain.record.pageHeaderText = memoText;
                 break;
-            case "closeText":
-                this.domain.record.closeTextUpdated = false;
-                this.domain.record.closeText = memoText;
+            case "closingText":
+                this.domain.record.closingTextUpdated = false;
+                this.domain.record.closingText = memoText;
                 break;
             case "footerText":
                 this.domain.record.pageFooterTextUpdated = false;

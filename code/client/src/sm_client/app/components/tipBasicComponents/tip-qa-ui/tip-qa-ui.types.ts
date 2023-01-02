@@ -5,14 +5,15 @@ import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
+export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
-    id?: number | string;
+    id?: TipQaUiElementId;
     elementId?: number | string;
     guiElementsPk?: number;
     elementType?: string;
     isVisible?: boolean;
-    isRequired?: boolean;
+    isRequired?: boolean | string;
     displayLabelID?: string;
     label?: string;
     drawRedBorder?: boolean;
@@ -33,10 +34,10 @@ export type TipQaUiElement = {
     canDelete?: boolean;
     isDownload?: boolean;
     showSearch?: boolean;
-    isLocked?: boolean;
+    isLocked?: boolean | string;
     isValidationIconDisabled?: boolean;
     forceRequired?: boolean;
-    canFlowOver?: boolean;
+    canFlowOver?: boolean | string;
     isFlowOverIconDisabled?: boolean;
     appliesToSi?: boolean; 
     isAppliesToSiIconVisible?: boolean; 
@@ -55,7 +56,7 @@ export type TipQaUiElement = {
     updateElement?: boolean; 
     isRequiredCheckboxDisabled?: boolean; 
     isImportant?: boolean; 
-    mruCapable?: boolean; 
+    mruCapable?: boolean | string; 
     moduleName?: string; 
     moduleFk?: number; 
     moduleRev?: number; 
@@ -134,7 +135,7 @@ export type TipQaUiElement = {
     messageType?: string;
     revision?: number;
     whoModified?: string;
-    dateModified?: Date;
+    dateModified?: Date|string;
     businessUnit?: string;
     defaultValue?: any;
     defaultValue2?: any;
@@ -170,6 +171,16 @@ export type TipQaUiElement = {
     stopDateFieldChangeEvent?: TipQaUiDateChangeEvent;
     isCustomElement?: boolean;
     memoTextOriginal?: any; // for custom element
+    carryForwardData?: boolean | string;
+    orignalIsLocked?: boolean | string;
+    orignalCanFlowOver?: boolean | string;
+    startStampClickEventName?: string;
+    minLimitTc?: any;
+    maxLimitTc?: any;
+    textMtsn?: number;
+    isAssociatedAddDeleteEnable?: boolean;
+    isHidden?: boolean;
+    dataSourceName?: string;
 }
 
 export type TipQaDropDownSelectOptions = {

@@ -1,1 +1,15 @@
 <!-- Add HTML here -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid-angular 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig" 
+                [results]="domain.originalGridData"
+                [lang]= "vari[0]"
+                [stateGenericName]="gridGenericName"
+                [gridHelper]="gridHelper">
+            </tip-grid-angular>     
+        </div>
+    </div>
+</div>

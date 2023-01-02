@@ -18,7 +18,7 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 export class StockRoomLocFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<StockRoomLocFindFormEvent[]>();
+    @Output() onOkClicked= new EventEmitter<StockRoomLocFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;

@@ -22,7 +22,7 @@ import { AdvProductQualityCommonController } from '../advProductQualityCommon.co
 import { ApqTypeDomain } from '../apqAdministration/moduleSetup/apqType/apqType.domain';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -112,6 +112,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             this.setLanguageFromUiConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.apqTypeDomain, "APQ_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
         this.domain.currentTab = this.name;
     }
 
@@ -139,7 +144,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.setupAttachBars( this.closureAttachSettings );
     }
 
-    saveClosureAttachments (attachmentGrp: number): void {
+    saveClosureAttachments (attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.apqRecord.closureAttachmentGrp = attachmentGrp;
         this.apqRecord.isClosureAttachmentRevised = 'T';
         this.dataModified();

@@ -115,3 +115,6 @@ type FindFormDataType = {
     dmTypeCode?: string;
     typeDesc?: string;
 }
+
+
+export type dmTypeFindFormEvent = DmType[];

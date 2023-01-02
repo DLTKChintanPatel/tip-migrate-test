@@ -19,7 +19,7 @@ import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-fil
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { ApqSubscriptionComponent, ApqSubscriptionParentInfo } from "./apqSubscription/apqSubscription.component";
+import { ApqSubscriptionComponent } from "./apq-subscription/apq-subscription.component";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { ApqProcessStatusRequestDTO } from "../../common/dataservice/dto/apqProcessStatusRequestDTO.model";
 import { ApqReverseRequestDTO } from "../../common/dataservice/dto/apqReverseRequestDTO.model";
@@ -119,12 +119,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
-            this.updateTaskPlanData();
-        });
-        this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
-            this.processToNextStatus();
-        });
+        if (!this.uiRouter.globals.current.name.includes("uiconfig")) {
+            this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
+                this.updateTaskPlanData();
+            });
+            this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
+                this.processToNextStatus();
+            });
+        }
         this.getApqAuxiliaryData();
     }
 
@@ -555,18 +557,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     openSubscriptionPrompt() {
-        let params: ApqSubscriptionParentInfo = {
-            "apqsn": this.domain.getApqRecord().apqsn,
-            "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
-            "supplier": this.domain.getApqRecord().apqSupplier,
-            "siteCode": this.domain.getApqRecord().siteCode,
-            "supplierRestricted": this.domain.supplierRestrictionObj.supplierRestricted
-        };
         this.apqSubscriptionComponent.loadComponent()
             .then(element => {
-                element.openApqSubscriptionPrompt(params);
-            })
+                element.openApqSubscriptionPrompt(
+                    this.domain.getApqRecord(),
+                    this.domain.apqPwadmin,
+                    this.domain.supplierRestrictionObj.supplierRestricted
+                );
+            });
     }
 
     getApqRecordToRead() {
@@ -595,7 +593,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                     this.reassignFindFormSettings = {
                         fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
                         approvalOnly: false,

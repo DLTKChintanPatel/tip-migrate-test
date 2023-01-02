@@ -1,6 +1,7 @@
 import { DomainBase } from '../domain/domainBase.model';
 import { CaTypeExt } from '../domain/caTypeExt.model';
-export interface CaType extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface CaType extends DomainBase, BaseInterface {
     caTypePk?: number;
     type?: string;
     typeRev?: number;

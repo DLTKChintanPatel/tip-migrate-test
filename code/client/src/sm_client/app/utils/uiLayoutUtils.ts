@@ -3,6 +3,7 @@ import lodash from 'lodash'
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import $log from 'hlog';
 
 class UiLayoutUtils {
     setScreenViewOnly(allSections: TipQaUiElement[][]): void {
@@ -139,7 +140,7 @@ class UiLayoutUtils {
         let missingElementInSavedLayout = new Array();
         for (let i = 0; i < defaultLayoutTemp.length; i++) {
             //Before adding into missing array, need to check if element is present in other sections
-            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]) {
+            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is newly added in current section which is not available in saved layout
                 missingElementInSavedLayout.push(defaultLayoutTemp[i]);
             }
@@ -147,14 +148,14 @@ class UiLayoutUtils {
         //Case 2 - This case is handled automaticaly
         //Case 3
         for (let i = 0; i < savedLayoutIds.length; i++) {
-            if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]]) {
+            if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements.get(savedLayoutIds[i]) && allDefaultElements.get(savedLayoutIds[i])) {
                 //It means element is moved from other section to current section
-                mergedLayout.push(lodash.clone(allDefaultElements[savedLayoutIds[i]]));
+                mergedLayout.push(lodash.clone(allDefaultElements.get(savedLayoutIds[i])));
             }
         }
         //Case 4
         for (let i = 0; i < defaultLayoutTemp.length; i++) {
-            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements[defaultLayoutTemp[i]]) {
+            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is moved to other section
                 for (let j = 0; j < mergedLayout.length; j++) {
                     if (defaultLayoutTemp[i] == mergedLayout[j].id) {
@@ -257,6 +258,40 @@ class UiLayoutUtils {
     getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent>, elementId: (string|number)): TipAttachmentBarComponent {
         let elementComponent = elementComponentList.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
         return elementComponent ? elementComponent.getAttachmentBarComponent() : null;
+    }
+
+    bindDataSourceToAllUiElements(allElements: TipQaUiElement[][], scope: any): void {
+        allElements.forEach(elementList => this.bindDataSourceToUiElementList(elementList, scope));
+    }
+
+    bindDataSourceToUiElementList(elements: TipQaUiElement[], scope: any): void {
+        elements.forEach(element => this.bindDataSourceToUiElement(element, scope));
+    }
+
+    /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue.
+     * This allows the "data" of the field to be seen and edited (bound).
+     */
+    bindDataSourceToUiElement(element: TipQaUiElement, scope: any): void {
+        let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName, scope);
+        if (dataSource) {
+            element.dataSource = dataSource;
+        } else {
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+        }
+    }
+
+    /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
+    getMultiPartObjectFromThis(referenceString, scope: any): any {
+        let obj = scope;
+        if (referenceString) {
+            let names = referenceString.split(".");
+            names.forEach(name => {
+                obj = obj[name];
+            });
+        } else {
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
+        }
+        return obj;
     }
 }
 

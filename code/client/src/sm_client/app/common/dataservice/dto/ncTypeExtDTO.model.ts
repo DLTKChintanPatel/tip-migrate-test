@@ -364,6 +364,7 @@ export interface NcTypeExtDTO extends BaseDTO {
     suppressMrpDispUpdates?: string;
     validateOnSubassyAppliesTo?: string;
     editDateDueWoReverse?: string;
+    editReportableOnDispTab?: string;
     // ext only field
     lockCommodity?: string;
     lockPnRevFldGen?: string;

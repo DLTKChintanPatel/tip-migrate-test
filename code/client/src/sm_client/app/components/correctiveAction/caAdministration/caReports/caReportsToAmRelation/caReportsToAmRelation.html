@@ -63,11 +63,11 @@
 
 <!-- Find Form -->
 <tip-location-find-form 
-    [lang]="vari[0]" (onOkClicked)="locationFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.location" (onOkClicked)="locationFindFormOkClicked($event)">
 </tip-location-find-form>
 
 <tip-part-number-find-form 
-    [lang]="vari[0]" (onOkClicked)="partFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.partNumber" (onOkClicked)="partFindFormOkClicked($event)">
 </tip-part-number-find-form>
 
 <tip-download-file [vari]="vari"></tip-download-file>

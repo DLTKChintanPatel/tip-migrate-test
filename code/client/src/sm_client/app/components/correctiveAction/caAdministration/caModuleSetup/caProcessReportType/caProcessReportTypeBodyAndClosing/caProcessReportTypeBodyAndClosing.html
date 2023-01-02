@@ -1,85 +1,93 @@
 <div id="reporting" class="white-bk">
-    <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
+    <fieldset [disabled]="isFieldReadOnly()">
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].DETAIL}}</legend>
+                <legend class="scheduler-border">{{vari[0].DETAIL}}</legend>
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="row equal-margin">
                             <div class="col-sm-4"></div>
                             <div class="col-sm-3 text-center">
-                                {{vm.vari[0].IF_DATA_EXISTS}}
+                                {{vari[0].IF_DATA_EXISTS}}
                             </div>
                             <div class="col-sm-4 text-center">
-                                {{vm.vari[0].IF_NO_DATA_EXISTS}}
+                                {{vari[0].IF_NO_DATA_EXISTS}}
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vm.vari[0].SHOW_DISCREPANCY}}
+                                {{vari[0].SHOW_DISCREPANCY}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showDiscrepancy" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DISCREPANCY, 'Show_Discrepancy', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')"  />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showDiscrepancy"
+                                       (focus)="helpModalListener(vari[0].SHOW_DISCREPANCY, 'Show_Discrepancy', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')" />
                             </div>
                             <div class="col-sm-4 text-center">
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vm.vari[0].SHOW_APPROVALS}}
+                                {{vari[0].SHOW_APPROVALS}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showApprovals" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showApprovals"
+                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" />
                             </div>
                             <div class="col-sm-4 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWa" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankWa"
+                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vm.vari[0].SHOW_CLOSURE}}
+                                {{vari[0].SHOW_CLOSURE}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosure" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showClosure"
+                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" />
                             </div>
                             <div class="col-sm-4 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWcl" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankWcl"
+                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vm.vari[0].SHOW_CAUSE_CA}}
+                                {{vari[0].SHOW_CAUSE_CA}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showCauseCa" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showCauseCa"
+                                       (focus)="helpModalListener(vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" />
                             </div>
                             <div class="col-sm-4 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWca" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankWca"
+                                       (focus)="helpModalListener(vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vm.vari[0].SHOW_FOLLOW_UP}}
+                                {{vari[0].SHOW_FOLLOW_UP}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showFollowup" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOLLOW_UP, 'Show_FollowUp', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showFollowup"
+                                       (focus)="helpModalListener(vari[0].SHOW_FOLLOW_UP, 'Show_FollowUp', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vm.vari[0].SHOW_ACTION_HISTORY}}
+                                {{vari[0].SHOW_ACTION_HISTORY}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showActionHist" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showActionHist"
+                                       (focus)="helpModalListener(vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-4 text-center" style="margin-top: 100px !important;">
-                        <label>{{vm.vari[0].SHOW_PART_COST}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showPartCost"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" />
+                        <label>{{vari[0].SHOW_PART_COST}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showPartCost"
+                               (focus)="helpModalListener(vari[0].SHOW_PART_COST, 'Show_Part_Cost', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" />
                     </div>
                 </div>
             </fieldset>
@@ -88,45 +96,42 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].AUTHOR}}</legend>
+                <legend class="scheduler-border">{{vari[0].AUTHOR}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
+                        <label>{{vari[0].SHOW_AUTHOR_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showAuthor"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthor"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].AUTHOR}}</label>
+                        <label>{{vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.author"
-                        ng-change="vm.dataModified()" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:11')" >
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.record.author" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_TITLE}}</label>
+                        <label>{{vari[0].SHOW_TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showAuthTile"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:12')" />
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthTile"
+                               (focus)="helpModalListener(vari[0].SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].TITLE}}</label>
+                        <label>{{vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.dataModified()"
-                        ng-disabled="vm.domain.isScreenReadOnly" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:13')" >
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.record.authTitle"
+                               (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].TITLE, 'Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" >
                     </div>
                 </div>
             </fieldset>
@@ -135,19 +140,21 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
+                <legend class="scheduler-border">{{vari[0].CLOSING}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_CLOSING}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showCloseMtsn"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:14')" />
+                        <label>{{vari[0].SHOW_CLOSING}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showCloseMtsn"
+                               (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
                     </div>
                     <div class="col-sm-9">
-                        <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
+                        <dx-html-editor #closeHtmlEditor
+                                        [(value)]="domain.record.closeText"
+                                        [readOnly]="isFieldReadOnly()"
+                        ></dx-html-editor>
                     </div>
                     <div class="col-sm-1">
-                        <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        <label (click)="openZoomMemoClosing()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </div>
                 </div>
             </fieldset>
@@ -156,19 +163,21 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
+                <legend class="scheduler-border">{{vari[0].REPORT_FOOTER}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_FOOTER}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.addPageFooter"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:15')" />
+                        <label>{{vari[0].SHOW_FOOTER}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageFooter"
+                               (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:11')" />
                     </div>
                     <div class="col-sm-9">
-                        <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>
+                        <dx-html-editor #footerHtmlEditor
+                                        [(value)]="domain.record.pageFooterText"
+                                        [readOnly]="isFieldReadOnly()"
+                        ></dx-html-editor>
                     </div>
                     <div class="col-sm-1">
-                        <label ng-click="vm.openZoomMemo1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        <label (click)="openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </div>
                 </div>
             </fieldset>
@@ -176,4 +185,4 @@
     </div>
 </fieldset>
 </div>
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>

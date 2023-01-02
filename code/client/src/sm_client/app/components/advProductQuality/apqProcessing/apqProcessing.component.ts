@@ -127,6 +127,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
         });
+
+        this.subscribeToEventQueueService(this.apqTypeDomain, "APQ_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
     }
 
     ngOnDestroy(): void {

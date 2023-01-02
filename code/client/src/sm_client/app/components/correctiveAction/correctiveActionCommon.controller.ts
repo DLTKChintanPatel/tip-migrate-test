@@ -1,0 +1,923 @@
+import { UIRouter } from "@uirouter/core";
+import lodash from "lodash";
+import $log from 'hlog'
+import DataService from "../../common/dataservice/dataService";
+import { NotificationService } from "../../common/notification/notification.svc";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { CaProcessHeaderInfo, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
+import { CorrectiveActionService } from "./correctiveAction.svc";
+import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateDetailedToDate } from "../../utils/dateUtils";
+import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+import { CaCustomData } from "../../common/dataservice/domain/caCustomData.model";
+
+export class CorrectiveActionCommonController extends BaseComponentController {
+    focusId: string;
+    isFromCaUIConfig: boolean;
+    lookUpUIElementById: Map<string | number, TipQaUiElement>;
+    adminDrawerView: any[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    customElementData: any;
+    goingToStateWithoutSaving: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
+    customDataDivArray: any[];
+    popupView: any;
+    isStatusViewOnly: boolean;
+    saveCustomDataFromOtherModule: boolean;
+    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+        public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
+        super(name, dataService, uiRouter, domain, tipSharedService);
+
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAfrmCaType416.accessType') == 'E';
+    }
+
+    onInit(): void {
+        super.onInit();
+    }
+
+    // makeScreenViewOnly() {
+    //     this.resetEditFlags();
+    //     this.domain.setIsApqRecordViewOnly(true);
+    //     this.domain.dispatchEvent("MAKE_SCREEN_VIEW_ONLY");
+    // }
+
+    setScreenViewOnly(value: boolean) {
+        // this is a placeholder, this child class should implement this
+    }
+
+    updateCaType(self: any) {
+        // this is a placeholder method, the child class should implement this method
+    }
+
+    setCurrentRecord(record?: CAListResultDTO) {
+        this.domain.setHeaderInfo( record );
+        if (record != this.domain.getSelectedListRow()) {
+            if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+                this.unlockCa(this.domain.selectedListRow.casn, false, false );
+            }
+        }
+        this.domain.setSelectedListRow(record);
+        this.domain.setCaRecord({});
+        this.domain.setCaType({});
+        this.getCaData(record)
+            .then(data => {
+                if (data?.caResults && (!data.message || data.messageType === 'INFO')) {
+                    this.updateDomainData(data);
+                    this.domain.clearPreviousStateData();
+                    this.domain.dispatchEvent('CA_RECORD_CHANGED');
+                    this.setCaTypeAllowEdit(this);
+                }
+            });
+    }
+
+    getCaData(record?: CAListResultDTO) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplierNumber": userData.restrictSupplier,
+            "siteCode": record?.siteCode,
+            "businessUnit": userData.businessUnit,
+            "casn": record?.casn,
+            "typeRev": record?.typeRev,
+            "caType": record?.caType,
+            "loginId": userData.loginId,
+            "isCaViewOnly": record?.isCaViewOnly
+        };
+        return firstValueFrom(this.correctiveActionService.getCaRecord(request));
+    }
+
+    updateDomainData(caData) {
+        this.formatDatesUX(caData.caResults);
+        // this.domain.setDomainData( data, scope );
+        this.domain.setCaData(caData);
+        this.domain.setHeaderInfo(caData.caResults);
+    }
+
+    setCaTypeAllowEdit(self: any) {
+        this.domain.relatedCaTypeAllowsEdit = this.getCaTypeAllowEdit(self);
+    }
+
+    getCaTypeAllowEdit(self: any) {
+        return (!self.domain.getCaRecord() || !self.domain.getCaRecord()?.caType
+            || self.userData.allowDenyMap.CATypesEdit.includes(self.domain.getCaRecord()?.caType));
+    }
+
+    showWarningMessage(msgKey: string) {
+        return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showMessageBox(message: string, option) {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
+
+    formatDatesUX(caRecord) {
+        if (caRecord) {
+            caRecord.caActionBy = caRecord.caActionBy ? frmtDateToDate(caRecord.caActionBy) : null;
+            caRecord.caDateCreat = caRecord.caDateCreat ? frmtDateToDate(caRecord.caDateCreat) : null;
+            caRecord.caDateEff = caRecord.caDateEff ? frmtDateToDate(caRecord.caDateEff) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? frmtDateToDate(caRecord.caDateReq) : null;
+            caRecord.caDAnswer = caRecord.caDAnswer ? frmtDateToDate(caRecord.caDAnswer) : null;
+            caRecord.caEffectivity = caRecord.caEffectivity ? frmtDateToDate(caRecord.caEffectivity) : null;
+            caRecord.caExtension = caRecord.caExtension ? frmtDateToDate(caRecord.caExtension) : null;
+            caRecord.caFlwActionDue = caRecord.caFlwActionDue ? frmtDateToDate(caRecord.caFlwActionDue) : null;
+            caRecord.caFlwDate = caRecord.caFlwDate ? frmtDateToDate(caRecord.caFlwDate) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? frmtDateToDate(caRecord.customerDueDate) : null;
+            caRecord.dateEffectVerified = caRecord.dateEffectVerified ? frmtDateToDate(caRecord.dateEffectVerified) : null;
+            caRecord.dateIdentified = caRecord.dateIdentified ? frmtDateToDate(caRecord.dateIdentified) : null;
+            caRecord.dateModified = caRecord.dateModified ? frmtDateToDate(caRecord.dateModified) : null;
+            caRecord.datePcaVerified = caRecord.datePcaVerified ? frmtDateToDate(caRecord.datePcaVerified) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? frmtDateToDate(caRecord.dateResponseReceived) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? frmtDateToDate(caRecord.dateSubmitToCust) : null;
+            caRecord.flwDateModified = caRecord.flwDateModified ? frmtDateToDate(caRecord.flwDateModified) : null;
+            caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? frmtDateToDate(caRecord.dateEffectivenessDue) : null;
+        }
+    }
+
+    formatDatesDB(caRecord) {
+        if (caRecord) {
+            caRecord.caActionBy = caRecord.caActionBy ? dateToFrmtDate(caRecord.caActionBy) : null;
+            caRecord.caDateCreat = caRecord.caDateCreat ? dateToFrmtDateDetailedWithoutAmPm(caRecord.caDateCreat) : null;
+            caRecord.caDateEff = caRecord.caDateEff ? dateToFrmtDate(caRecord.caDateEff) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? dateToFrmtDate(caRecord.caDateReq) : null;
+            caRecord.caDAnswer = caRecord.caDAnswer ? dateToFrmtDate(caRecord.caDAnswer) : null;
+            caRecord.caEffectivity = caRecord.caEffectivity ? dateToFrmtDate(caRecord.caEffectivity) : null;
+            caRecord.caExtension = caRecord.caExtension ? dateToFrmtDate(caRecord.caExtension) : null;
+            caRecord.caFlwActionDue = caRecord.caFlwActionDue ? dateToFrmtDate(caRecord.caFlwActionDue) : null;
+            caRecord.caFlwDate = caRecord.caFlwDate ? dateToFrmtDate(caRecord.caFlwDate) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? dateToFrmtDate(caRecord.customerDueDate) : null;
+            caRecord.dateEffectVerified = caRecord.dateEffectVerified ? dateToFrmtDate(caRecord.dateEffectVerified) : null;
+            caRecord.dateIdentified = caRecord.dateIdentified ? dateToFrmtDate(caRecord.dateIdentified) : null;
+            caRecord.dateModified = caRecord.dateModified ? dateToFrmtDateDetailedWithoutAmPm(caRecord.dateModified) : null;
+            caRecord.datePcaVerified = caRecord.datePcaVerified ? dateToFrmtDate(caRecord.datePcaVerified) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? dateToFrmtDate(caRecord.dateResponseReceived) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? dateToFrmtDate(caRecord.dateSubmitToCust) : null;
+            caRecord.flwDateModified = caRecord.flwDateModified ? dateToFrmtDateDetailedWithoutAmPm(caRecord.flwDateModified) : null;
+            caRecord.nextEscDate = caRecord.nextEscDate ? dateToFrmtDate(caRecord.nextEscDate) : null;
+            caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? dateToFrmtDate(caRecord.dateEffectivenessDue) : null;
+        }
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements() {
+        if (this.domain.getCaType()) {
+            let params = {
+                "moduleFk": this.domain.getCaType()?.caTypePk,
+                "moduleRev": this.domain.getCaType()?.typeRev,
+                "moduleSn": this.domain.getCaRecord() ? this.domain.getCaRecord()?.casn : "",
+                "businessUnit": this.domain.getCaRecord() ? this.domain.getCaRecord()?.businessUnit : this.userData.businessUnit,
+                "moduleName": "CA",
+                "screenName": this.name
+            };
+            // this.customDataCaptureView = [];
+            this.customElementData = {};
+            if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                return this.dataService.getAllCustomElements(params).then(result => {
+                    let data = result.data;
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.showWarningMessage(this.warningMessage);
+                    } else {
+                        this.customDataDivArray = [];
+                        if (data.elements && data.elements.length > 0) {
+                            this.hasCustomElement = true;
+                            this.isCustomElementUpdated = false;
+                            for (let i = 0; i < data.elements.length; i++) {
+                                data.elements[i].isCustomElement = true;
+                                this.prepareElementToDisplay(data.elements[i]);
+                                if (data.elements[i].carryForwardData) {
+                                    this.popupView = this.popupView ? this.popupView : [];
+                                    this.popupView.push(data.elements[i]);
+                                } else {
+                                    this.adminDrawerView.push(data.elements[i]);
+                                }
+                                this.customDataDivArray.push(data.elements[i].id);
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    /**Get custom element data from DB */
+    loadCustomElementsData(caLetter) {
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+
+        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.casn && elementIdList.length > 0) {
+            let params = {
+                "elementId": elementIdList,
+                "casn": this.domain.getCaRecord()?.casn,
+                "screenName": this.name,
+                "caLetter": caLetter,
+                "businessUnit": this.domain.getCaRecord()?.businessUnit
+            };
+            /** Clear the custom data element values before loading them from DB and setting them. */
+            this.clearCustomDataElementValues(elementIdList);
+            return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
+                data = data.data;
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.showWarningMessage(this.warningMessage);
+                } else {
+                    if (data.customElementsData) {
+                        this.assignCustomDataToElement(data.customElementsData, false, caLetter);
+                    }
+                }
+            });
+        } else {
+            //if we have an CA record and an elementIdList without an casn, we are creating a record
+            //Call clearCustomDataElementValues to populate the custom data elements with their default values.
+            if (this.domain.getCaRecord() && elementIdList.length > 0) {
+                this.clearCustomDataElementValues(elementIdList);
+            }
+        }
+    }
+    
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList?: any) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key in this.lookUpUIElementById) {
+                if (elementIdList[i] == this.lookUpUIElementById[key].elementId) {
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.customElementData[elementIdList[i]] = "";
+                            if (this.lookUpUIElementById[key].attachmentSettings) {
+                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            }
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement(dataFromDb: CaCustomData[], validationOnly: any, caLetter?: string, moduleName?: AttachmentModuleName, isfromOtherModule?: boolean) {
+        let customElementData = validationOnly ? {} : this.customElementData;
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                if (caLetter && caLetter != dataFromDb[i].caLetter) {
+                    continue;
+                }
+                for (let key in this.lookUpUIElementById) {
+                    if (dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId) {
+                        switch (this.lookUpUIElementById[key].elementType) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if (dataFromDb[i].textMtsn) {
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                                this.lookUpUIElementById[key].memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal =lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                            });
+                                        }
+                                    }
+                                } else {
+                                    customElementData[dataFromDb[i].elementId] = "";
+                                }
+                                if (dataFromDb[i].attachmentGrp) {
+                                    if (!validationOnly) {
+                                        if (isfromOtherModule) {
+                                            
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "CA", this.userData.businessUnit).then(data => {
+                                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                                });
+                                        } else {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
+                                    }
+                                }
+                                break;
+                            case 'number':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp':
+                                customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
+                                break;
+                            case 'timeControlled':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
+                                customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+        return customElementData;
+    }
+
+    // loadCustomElementsDataForValidation ( caLines ) {
+    //     var deferred = this.$q.defer();
+    //     var promiseList = [];
+    //     let elementIdList = [];
+    //     if (this.lookUpUIElementById) {
+    //         for (var key in this.lookUpUIElementById) {
+    //             if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+    //                 elementIdList.push(this.lookUpUIElementById[key].elementId);
+    //             }
+    //         }
+    //     }
+    //     this.customElementDataByLetter = {};
+    //     for ( let i = 0; i < caLines.length;i++ ) {
+    //         let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
+    //         promiseList.push( promise );
+    //     }
+
+    //     Promise.all( promiseList ).then( function () {
+    //         deferred.resolve( [] );
+    //     } );
+    //     return deferred.promise;
+    // }
+
+    // loadCustomElementDataForLine ( lineIndex, elementIdList, caLines, caLetter ) {
+    //     var deferred = this.$q.defer();
+    //     if ( lineIndex > -1 && caLines.length > lineIndex && elementIdList.length > 0 ) {
+    //         let promise1 = this.getCustomElementsDataByLetterForValidation( elementIdList, caLetter );
+    //         Promise.all( [ promise1 ] ).then( function () {
+    //             deferred.resolve( [] );
+    //         } );
+    //     } else {
+    //         deferred.resolve( [] );
+    //     }
+    //     return deferred.promise;
+    // }
+
+    /**Get custom element data from DB */
+    // getCustomElementsDataByLetterForValidation(elementIdList, caLetter) {
+    //     //No need to call if there are no custom elements in screen
+    //     if (this.domain.getCaRecord() && this.domain.getCaRecord()?.casn && elementIdList.length > 0) {
+    //         let params = {
+    //             "elementId": elementIdList,
+    //             "casn": this.domain.getCaRecord()?.casn,
+    //             "screenName": this.name,
+    //             "caLetter": caLetter,
+    //             "businessUnit": this.domain.getCaRecord()?.businessUnit
+    //         };
+    //         return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
+    //             data = data.data;
+    //             let message = data.message;
+    //             if (message) {
+    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //                 showModal('#warningMessCa');
+    //             } else {
+    //                 if (data.customElementsData) {
+    //                     let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
+    //                     this.customElementDataByLetter[caLetter] = lodash.cloneDeep(customElementData);
+    //                 }
+    //             }
+    //         });
+    //     }
+    // }
+
+    /**Save custom element data in DB*/
+    saveCustomElementsData(caLetter: any) {
+        let dataToSave = this.createCustomElementDataDto();
+        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.casn) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "casn": this.domain.getCaRecord()?.casn,
+                "screenName": this.name,
+                "caLetter": caLetter
+            };
+            this.dataService.saveCustomElementDataForCa(params).then(data => {
+                data = data.data;
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.showWarningMessage(this.warningMessage);
+                }
+                return Promise.resolve([]);
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn( mtsn?: number ) {
+        let caParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'CA',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( caParams ).then( data => {
+            if ( data.data ) {
+                return data.data;
+            }
+        } );
+    }
+
+    // Return memotext for mtsn from other modules
+    getMemoTextByMtsnFromOtheModule(mtsn?: number, moduleName?: string) {
+        let caParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": moduleName,
+            "rStatus": 'A',
+            "mtsn": mtsn
+        };
+        return this.dataService.getMemoText(caParams).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElementDataDto() {
+        let customElementDataDTO: CustomElementDataDTO[] = [];
+        if (this.customElementData) {
+            //TODO: Time duration element for CA
+            for (let key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.customElementData[newKey] = "";
+                }
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for (let key in this.customElementData) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let data: any = {};
+                    data.elementId = key;
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+                    if (!data.carryForwardData || data.carryForwardData == "F") {
+                        data.carryForwardData = false;
+                    } else if (data.carryForwardData == "T") {
+                        data.carryForwardData = true;
+                    }
+                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if ((data.memoText != this.lookUpUIElementById[key].memoTextOriginal) || this.saveCustomDataFromOtherModule) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number(this.customElementData[key]);
+                            break;
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimewithstamp':
+                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push(data);
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(elementToView: TipQaUiElement, isFieldReadOnly = false) {
+        elementToView.id = elementToView.elementId;
+        elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+
+        if (this.name == "caIdentification") {
+            elementToView.isLocked = elementToView.isLocked === "T" ? true : false;
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value for isLocked and canFlowOver
+            elementToView.orignalIsLocked = lodash.cloneDeep(elementToView.isLocked);
+            elementToView.orignalCanFlowOver = lodash.cloneDeep(elementToView.canFlowOver);
+        }
+        if (this.isFromCaUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateCaType(this);
+            };
+        }
+        if (this.name == "caIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+            elementToView.isLockIconVisible = true;
+        }
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.domain.getCaRecord()) || isFieldReadOnly;
+        elementToView.isReadOnly = isReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim().length > 0 ? element.trim() : element;
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
+            }
+        }
+        // elementToView.dataSourceName = 'customElementData';
+        // elementToView.ngChangeEventName = "dataModified";
+        // elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSource = this.customElementData;
+        elementToView.ngChangeEvent = this.tipUiDataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
+            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+        }
+    }
+
+    /**Save screen to custom elements relation in database */
+    updateRecordsToElementsRelation() {
+        let elementSpecData: ElementSpecificDataDTO[] = [];
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                let spec: ElementSpecificDataDTO = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        let moduleFk = this.domain.getCaType() ? this.domain.getCaType()?.caTypePk : 0;
+        let moduleRev = this.domain.getCaType() ? this.domain.getCaType()?.typeRev : 0;
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params: EnableCustomDataCaptureRequestDTO = {
+                "enableDataCapture": true,
+                "moduleFk": moduleFk,
+                "moduleRev": moduleRev,
+                "moduleName": "CA",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.updateRecordsToElementsRelation(params).then(result => {
+                let message = result.data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.showWarningMessage(this.warningMessage);
+                } else {
+                    //
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
+    }
+
+    tipUiDataModified() {
+        // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
+        this.dataModified();
+    }
+
+    dataModified(lockRecord = true) {
+    }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    getAttachmentSettings(isReadOnly: boolean) {
+        let attachmentSetting = {
+            "isViewOnly": isReadOnly,
+            "moduleType": "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    unlockCa(casn?: number, cleanup?: any, hideLoadPanel?: boolean) {
+        if (casn != 0) {
+            let params: RecordLockingRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "lockSN": casn,
+                "moduleCode": "CA"
+            };
+            this.dataService.unlockCa(params, cleanup, hideLoadPanel);
+            this.domain.setSelectedViewOnlyStatus(true);
+            this.setReassignButton();
+            this.updateLockStatus(0, false);
+        }
+    }
+
+    lockCa(casn: number) {
+        if (casn) {
+            let params: RecordLockingRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "lockSN": casn,
+            };
+
+            return this.dataService.lockCa(params).then(result => {
+                if (result && result.data && result.data.lockStatus) {
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.data.lockStatus);
+                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.setSelectedViewOnlyStatus(false);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("CA", casn).then(() => {
+                                        return result.data.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                                return result.data.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(casn, false);
+                        }
+                    } else {
+                        this.updateLockStatus(0, true);
+                        this.domain.setSelectedViewOnlyStatus(true);
+                    }
+                    return result.data.lockStatus;
+                }
+                return null;
+            });
+        }
+    }
+
+    setReassignButton() {
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+            this.name.indexOf('calist') == -1 &&
+            this.domain.getCaRecord() &&
+            this.domain.getCaRecord()?.casn > 0 &&
+            (!this.domain.getCaRecord()?.isCaViewOnly || this.domain.getCaRecord()?.isCaViewOnly == false) &&
+            this.domain.getCaRecord()?.caStatus != 'CLS' && this.domain.getCaRecord()?.caStatus != 'VD' &&
+            !this.domain.lockedByOther &&
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
+            && ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T")
+                ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true)
+            && this.domain.relatedCaTypeAllowsEdit);
+    }
+
+    updateLockStatus(lockSn: number, lockByOther: any) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number) {
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
+    }
+
+    checkRecordLockStatus(lockSn: number) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "CA"
+        };
+        return this.dataService.recordLockStatus(params).then(result => {
+            if (result && result.data) {
+                if (result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.data);
+                    this.updateLockStatus(0, true);
+                } else if (result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("CA", lockSn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
+            }
+
+            return null;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if (data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = generateRecordLockInfoMessage(this.vari, data);
+            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.lockedByOther = true;
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
+                "handleLockInSameSession": () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
+        }
+    }
+
+    resetEditFlags() {
+        this.domain.setIsCaCreating(false);
+        this.domain.setIsCaUpdating(false);
+    }
+
+    navigateToIdentification () {
+        this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
+    }
+
+    navigateToIdentificationTab ( caRecord ) {
+        this.domain.setHeaderInfo( caRecord );
+        this.navigateToIdentification();
+    }
+
+    isEditingRecord() {
+        return (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating());
+    }
+
+    navigateToIdentificationCreate () {
+        if (this.uiRouter.globals.current.name.includes('app.correctiveaction.caidentification')) {
+			this.domain.dispatchEvent( 'CA_RECORD_CREATE' );
+        } else {
+            this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
+        }
+    }
+
+    isGoingToIdentificationToCreate(goingToState) {
+        return goingToState.includes("app.correctiveaction.caidentification") && this.domain.getIsCaCreating();
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                const goingToState = transitionInfo.goingToState
+                if (transitionInfo) {
+                    if (!this.isFromCaUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
+                        this.goingToStateWithoutSaving = goingToState;
+                        doLogout = false;
+                        this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
+                        return false;
+                    }
+                }
+                super.cleanup(eventType, transitionInfo);
+                $log.info("goingtostate=", goingToState);
+
+                if ((!goingToState.includes("app.correctiveaction") || goingToState.includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn && this.domain.selectedListRow.casn > 0) {
+                    this.unlockCa(this.domain.selectedListRow.casn);
+                    this.domain.setCaReturnState(null);
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                    doLogout = false;
+                    break;
+            case "unloadHandler":
+                break;
+            case "tip:logout":
+                super.cleanup();
+                if ((!transitionInfo?.goingToState.includes("app.correctiveaction") || transitionInfo?.goingToState.includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn && this.domain.selectedListRow.casn > 0) {
+                    this.unlockCa(this.domain.selectedListRow.casn);
+                    this.domain.setCaReturnState(null);
+                }
+                doLogout = false;
+                break;
+        }
+        return true;
+    }
+
+}

@@ -22,6 +22,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STANDARD_TEXT_GRID_CONTAINER = "standardTextGridContainer",
   STANDARD_TEXT_GRID_GENERIC_NAME = "standardTextGridGenericName",
 
+  // MD > Warehouse
+  WAREHOUSE_LIST_GRID_CONTAINER = "warehouseListGridContainer",
+  WAREHOUSE_LIST_GRID_GENERIC_NAME = "warehouseListGridGenericName",
+
   // CH > Letter Type
   CH_LETTER_TYPE_LIST_GRID_CONTAINER = "chLetterTypeGridContainer",
   CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME = "chLetterTypeGridGenericName", 
@@ -644,6 +648,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName",
   DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer",
   DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName",
+
+  //CA Process Report Type
+  CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer",
+  CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName",
+
+  //NC Process Report Type
+  NC_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "ncProcessReportTypeListGridContainer",
+  NC_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "ncProcessReportTypeListGridGenericName",
+
+  // Task Plan Template
+  CA_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "caTaskTemplateUpperListGridContainer",
+  CA_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "caTaskTemplateUpperListGenericName",
+  CA_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "caTaskTemplateLowerListGridContainer",
+  CA_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "caTaskTemplateLowerListGenericName",
+
+  // Task Plan Template
+  NC_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "ncTaskTemplateUpperListGridContainer",
+  NC_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "ncTaskTemplateUpperListGenericName",
+  NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
+  NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

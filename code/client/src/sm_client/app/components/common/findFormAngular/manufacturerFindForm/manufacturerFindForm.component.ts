@@ -17,7 +17,7 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
 
 export class ManufacturerFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GManufacturer[]>();
+    @Output() onOkClicked= new EventEmitter<ManufacturerFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: ManufacturerFindFormType;
     userData: any;
@@ -211,6 +211,8 @@ export class ManufacturerFindFormComponent implements OnInit {
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 }
+
+export type ManufacturerFindFormEvent = GManufacturer[];
 
 type ManufacturerFindFormType = {
     manufacturer?: string;

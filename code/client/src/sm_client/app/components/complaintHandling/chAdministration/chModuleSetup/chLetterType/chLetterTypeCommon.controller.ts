@@ -5,6 +5,7 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChLetterTypeDomain } from "./chLetterType.domain";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 export class ChLetterTypeCommonController extends BaseComponentController {
     domain: ChLetterTypeDomain;
@@ -38,7 +39,7 @@ export class ChLetterTypeCommonController extends BaseComponentController {
     isFieldReadOnly() {
         return this.domain.screenReadOnly ||
             (this.domain.newRecord == false &&
-                (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+                (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
@@ -48,10 +49,17 @@ export class ChLetterTypeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
     }
 
+    buttonValueChanged(data) {
+        if(data.event) {
+            this.domain.recordEdited = true;
+        }
+    }
+
     convertStringToBoolean(data) {
         this.checkBoxes.forEach(checkBox => {
             data[checkBox] = data[checkBox] == 'T' ? true : false;
         });
         return data;
     }
+    
 }

@@ -1,104 +1,90 @@
+<!-- --ignore-html-conversion -->
 <div class="row">
     <div class="col-xs-12">
 		<fieldset class="scheduler-border">
-			<legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TYPE_INTEGRATION}}">{{vm.vari[0].TYPE_INTEGRATION}}</legend>
+			<legend class="scheduler-border" attr.title="{{vari[0].TYPE_INTEGRATION}}">{{vari[0].TYPE_INTEGRATION}}</legend>
 			<div>
-				<input type="checkbox" id="appliesToCh" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToCh" ng-change="vm.domain.setEditedNcType('appliesToCh', vm.domain.ncType.appliesToCh);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_CH, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:0')"/>
-				<label>{{vm.vari[0].GENERATE_FROM_CH}}</label>
+				<input type="checkbox" id="appliesToCh" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToCh" (ngModelChange)="domain.setEditedNcType('appliesToCh', domain.ncType.appliesToCh);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_CH, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:0')"/>
+				<label>{{vari[0].GENERATE_FROM_CH}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToDm" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToDm" ng-change="vm.domain.setEditedNcType('appliesToDm', vm.domain.ncType.appliesToDm);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_DM, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:1')"/>
-				<label>{{vm.vari[0].GENERATE_FROM_DM}}</label>
+				<input type="checkbox" id="appliesToDm" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToDm" (ngModelChange)="domain.setEditedNcType('appliesToDm', domain.ncType.appliesToDm);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_DM, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:1')"/>
+				<label>{{vari[0].GENERATE_FROM_DM}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToGt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToGt" ng-change="vm.domain.setEditedNcType('appliesToGt', vm.domain.ncType.appliesToGt);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_GT, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:2')" />
-				<label>{{vm.vari[0].GENERATE_FROM_GT}}</label>
+				<input type="checkbox" id="appliesToGt" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToGt" (ngModelChange)="domain.setEditedNcType('appliesToGt', domain.ncType.appliesToGt);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_GT, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:2')" />
+				<label>{{vari[0].GENERATE_FROM_GT}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToIp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-				ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrClass != 'P'"
-				ng-model="vm.domain.ncType.appliesToIp" ng-change="vm.domain.setEditedNcType('appliesToIp', vm.domain.ncType.appliesToIp);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_IP, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:3')" />
-				<label>{{vm.vari[0].GENERATE_FROM_IP}}</label>
+				<input type="checkbox" id="appliesToIp" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+				[disabled]="screenIsViewOnly || domain.ncType.typeSrClass != 'P'"
+				[(ngModel)]="domain.ncType.appliesToIp" (ngModelChange)="domain.setEditedNcType('appliesToIp', domain.ncType.appliesToIp);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_IP, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:3')" />
+				<label>{{vari[0].GENERATE_FROM_IP}}</label>
 				<ul style="list-style: none;">
-					<input type="checkbox" id="appliesToSfeIp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-					ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrClass != 'P' || vm.domain.ncType.appliesToIp == 'F'"
-					ng-model="vm.domain.ncType.appliesToSfeIp" ng-change="vm.domain.setEditedNcType('appliesToSfeIp', vm.domain.ncType.appliesToSfeIp);"
-					ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_SFE_IP, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:4')" />
-					<label>{{vm.vari[0].GENERATE_FROM_SFE_IP}}</label>
+					<input type="checkbox" id="appliesToSfeIp" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+					[disabled]="screenIsViewOnly || domain.ncType.typeSrClass != 'P' || domain.ncType.appliesToIp == 'F'"
+					[(ngModel)]="domain.ncType.appliesToSfeIp" (ngModelChange)="domain.setEditedNcType('appliesToSfeIp', domain.ncType.appliesToSfeIp);"
+					(focus)="helpModalListener(vari[0].GENERATE_FROM_SFE_IP, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:4')" />
+					<label>{{vari[0].GENERATE_FROM_SFE_IP}}</label>
 				</ul>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToNc" ng-change="vm.domain.setEditedNcType('appliesToNc', vm.domain.ncType.appliesToNc);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_NC, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:5')" />
-				<label>{{vm.vari[0].GENERATE_FROM_NC}}</label>
+				<input type="checkbox" id="appliesToNc" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToNc" (ngModelChange)="domain.setEditedNcType('appliesToNc', domain.ncType.appliesToNc);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_NC, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:5')" />
+				<label>{{vari[0].GENERATE_FROM_NC}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToRi" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-				ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrClass != 'R'"
-				ng-model="vm.domain.ncType.appliesToRi" ng-change="vm.domain.setEditedNcType('appliesToRi', vm.domain.ncType.appliesToRi);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_RI, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:6')" />
-				<label>{{vm.vari[0].GENERATE_FROM_RI}}</label>
+				<input type="checkbox" id="appliesToRi" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+				[disabled]="screenIsViewOnly || domain.ncType.typeSrClass != 'R'"
+				[(ngModel)]="domain.ncType.appliesToRi" (ngModelChange)="domain.setEditedNcType('appliesToRi', domain.ncType.appliesToRi);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_RI, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:6')" />
+				<label>{{vari[0].GENERATE_FROM_RI}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToSn" ng-change="vm.domain.setEditedNcType('appliesToSn', vm.domain.ncType.appliesToSn);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_SN, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:7')" />
-				<label>{{vm.vari[0].GENERATE_FROM_SN}}</label>
+				<input type="checkbox" id="appliesToSn" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToSn" (ngModelChange)="domain.setEditedNcType('appliesToSn', domain.ncType.appliesToSn);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_SN, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:7')" />
+				<label>{{vari[0].GENERATE_FROM_SN}}</label>
 				<ul style="list-style: none;">
-					<input type="checkbox" id="appliesToSfeSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-					ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.appliesToSn == 'F'"
-					ng-model="vm.domain.ncType.appliesToSfeSn" ng-change="vm.domain.setEditedNcType('appliesToSfeSn', vm.domain.ncType.appliesToSfeSn);"
-					ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_SFE_SN, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:8')"/>
-					<label>{{vm.vari[0].GENERATE_FROM_SFE_SN}}</label>
+					<input type="checkbox" id="appliesToSfeSn" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+					[disabled]="screenIsViewOnly || domain.ncType.appliesToSn == 'F'"
+					[(ngModel)]="domain.ncType.appliesToSfeSn" (ngModelChange)="domain.setEditedNcType('appliesToSfeSn', domain.ncType.appliesToSfeSn);"
+					(focus)="helpModalListener(vari[0].GENERATE_FROM_SFE_SN, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:8')"/>
+					<label>{{vari[0].GENERATE_FROM_SFE_SN}}</label>
 				</ul>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToSpc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToSpc" ng-change="vm.domain.setEditedNcType('appliesToSpc', vm.domain.ncType.appliesToSpc);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_SPC, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:9')" />
-				<label>{{vm.vari[0].GENERATE_FROM_SPC}}</label>
+				<input type="checkbox" id="appliesToSpc" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToSpc" (ngModelChange)="domain.setEditedNcType('appliesToSpc', domain.ncType.appliesToSpc);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_SPC, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:9')" />
+				<label>{{vari[0].GENERATE_FROM_SPC}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToExternal" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToExternal" ng-change="vm.domain.setEditedNcType('appliesToExternal', vm.domain.ncType.appliesToExternal);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_EXTERNAL, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:10')" />
-				<label>{{vm.vari[0].GENERATE_FROM_EXTERNAL}}</label>
+				<input type="checkbox" id="appliesToExternal" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToExternal" (ngModelChange)="domain.setEditedNcType('appliesToExternal', domain.ncType.appliesToExternal);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_EXTERNAL, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:10')" />
+				<label>{{vari[0].GENERATE_FROM_EXTERNAL}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToPs" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToPs" ng-change="vm.domain.setEditedNcType('appliesToPs', vm.domain.ncType.appliesToPs);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_PORTAL, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:11')" />
-				<label>{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
+				<input type="checkbox" id="appliesToPs" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToPs" (ngModelChange)="domain.setEditedNcType('appliesToPs', domain.ncType.appliesToPs);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_PORTAL, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:11')" />
+				<label>{{vari[0].GENERATE_FROM_PORTAL}}</label>
 			</div>
 			<div>
-				<input type="checkbox" id="appliesToShopFloor" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-				ng-model="vm.domain.ncType.appliesToShopFloor" ng-change="vm.domain.setEditedNcType('appliesToShopFloor', vm.domain.ncType.appliesToShopFloor);"
-				ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_SHOP_FLOOR, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:12')" />
-				<label>{{vm.vari[0].GENERATE_FROM_SHOP_FLOOR}}</label>
+				<input type="checkbox" id="appliesToShopFloor" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+				[(ngModel)]="domain.ncType.appliesToShopFloor" (ngModelChange)="domain.setEditedNcType('appliesToShopFloor', domain.ncType.appliesToShopFloor);"
+				(focus)="helpModalListener(vari[0].GENERATE_FROM_SHOP_FLOOR, 'Type_Integration', 'ae1e870404a090657b4a4fb3f76c4cc5fa332821b2164cbbd87dff4995465f07:12')" />
+				<label>{{vari[0].GENERATE_FROM_SHOP_FLOOR}}</label>
 			</div>
 		</fieldset>
-    </div>
-</div>
-
-
-<!-- Warning Modal -->
-<div class="modal" id="moduleIntegrationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
     </div>
 </div>

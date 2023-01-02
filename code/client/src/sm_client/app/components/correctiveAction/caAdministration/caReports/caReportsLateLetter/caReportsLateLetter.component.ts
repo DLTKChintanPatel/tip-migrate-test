@@ -20,6 +20,7 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/ap
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { CaLateLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caLateLetterRequestDTO.model';
+import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 
 
 @Component({
@@ -27,6 +28,17 @@ import { CaLateLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     templateUrl: './caReportsLateLetter.html'
   })
 export class CaReportsLateLetter extends CaReportsCommonController implements OnInit, OnDestroy{
+    findFormLoaded: {
+        location?: boolean;
+        partNumber?: boolean;
+        program?: boolean;
+        factory?: boolean;
+        project?: boolean;
+        contract?: boolean;
+        poNumber?: boolean;
+        supplier?: boolean;
+        reassignee?: boolean;
+    } = {};
     caReportsLateLetterService: CaReportsLateLetterService;
     dataService: DataService;
     vari: any[];
@@ -41,16 +53,65 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     assignedToMRUValues: string [];
     projectMRUValues: string [];
     programCodeMRUValues: string [];
+
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
-    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
-    @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
-    @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
-    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
-    
+
+    locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(LocationFindFormComponent) set  locationFindFormInit(element: LocationFindFormComponent) {
+        if (element && this.findFormLoaded.location) {
+            this.locationFindFormComponent = element;
+            this.openLocationFindForm();
+        }
+    }
+    partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) set  partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        if (element && this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent = element;
+            this.openPartFind();
+        }
+    }
+    programFindFormComponent: ProgramFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) set  programFindFormInit(element: ProgramFindFormComponent) {
+        if (element && this.findFormLoaded.program) {
+            this.programFindFormComponent = element;
+            this.openProgramFindForm();
+        }
+    }
+    factoryFindFormComponent: FactoryFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) set  factoryFindFormInit(element: FactoryFindFormComponent) {
+        if (element && this.findFormLoaded.factory) {
+            this.factoryFindFormComponent = element;
+            this.openFactoryFindForm();
+        }
+    }
+    projectFindFormComponent: ProjectFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) set  projectFindFormInit(element: ProjectFindFormComponent) {
+        if (element && this.findFormLoaded.project) {
+            this.projectFindFormComponent = element;
+            this.openProjectFindForm();
+        }
+    }
+    contractFindFormComponent: ContractFindFormComponent;
+    @ViewChild(ContractFindFormComponent) set  contractFindFormInit(element: ContractFindFormComponent) {
+        if (element && this.findFormLoaded.contract) {
+            this.contractFindFormComponent = element;
+            this.openContractFindForm();
+        }
+    }
+    supplierFindFormComponent: SupplierFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) set  supplierFindFormInit(element: SupplierFindFormComponent) {
+        if (element && this.findFormLoaded.supplier) {
+            this.supplierFindFormComponent = element;
+            this.openSupplierFindForm();
+        }
+    }
+    reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) set  reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
+        if (element && this.findFormLoaded.reassignee) {
+            this.reassigneeFindFormComponent = element;
+            this.openPersonApprovalGroupFindForm();
+        }
+    }    
 	
     constructor(caReportsLateLetterService: CaReportsLateLetterService, dataService: DataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -172,8 +233,12 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openLocationFindForm() {
-        let findFormParams = {'moduleType': "CA"};
-        this.locationFindFormComponent.showFindForm(findFormParams);
+        if (this.findFormLoaded.location) {
+            let findFormParams = {'moduleType': "CA"};
+            this.locationFindFormComponent.showFindForm(findFormParams);
+        } else {
+            this.findFormLoaded.location = true;
+        }
     }
 
     locationFindFormOkClicked(selectedRows: LocationFindFormEvent) {
@@ -183,7 +248,11 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.showFindForm();
+        if (this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.partNumber = true;
+        }
     }
 
     partFindFormOkClicked (selectedRows: PartNumberFindFormEvent) {
@@ -193,7 +262,11 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.showFindForm();
+        if (this.findFormLoaded.program) {
+            this.programFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.program = true;
+        }
     }
 
     programFindFormOkClicked (selectedRows: ProgramFindFormEvent) {
@@ -203,7 +276,11 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openFactoryFindForm () {
-        this.factoryFindFormComponent.showFindForm();
+        if (this.findFormLoaded.factory) {
+            this.factoryFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.factory = true;
+        }
     }
 
     factoryFindFormOkClicked (selectedRows: FactoryFindFormEvent) {
@@ -213,7 +290,11 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openProjectFindForm () {
-        this.projectFindFormComponent.showFindForm();
+        if (this.findFormLoaded.project) {
+            this.projectFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.project = true;
+        }
     }
 
     projectFindFormOkClicked (selectedRows: ProjectFindFormEvent) {
@@ -225,7 +306,11 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openContractFindForm () {
-        this.contractFindFormComponent.showFindForm();
+        if (this.findFormLoaded.contract) {
+            this.contractFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.contract = true;
+        }
     }
 
     contractFindFormOkClicked (selectedRows: ContractFindFormEvent) {
@@ -235,7 +320,11 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openSupplierFindForm () {
-        this.supplierFindFormComponent.showFindForm();
+        if (this.findFormLoaded.supplier) {
+            this.supplierFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.supplier = true;
+        }
     }
 
     supplierFindFormOkClicked (selectedRows: SupplierFindFormEvent) {
@@ -246,10 +335,14 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     openPersonApprovalGroupFindForm() {
-        this.reassigneeFindFormComponent.showPersonApprovalFindForm();
+        if (this.findFormLoaded.reassignee) {
+            this.reassigneeFindFormComponent.showPersonApprovalFindForm();
+        } else {
+            this.findFormLoaded.reassignee = true;
+        }
     }
 
-    approvalGroupFindFormGridClickOK(selectedRows) {
+    approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO) {
         if (selectedRows && selectedRows[0]) {
             if (selectedRows[0].apprGrp || selectedRows[0].description) {
                 this.record.caWhoResp = selectedRows[0].apprGrp;

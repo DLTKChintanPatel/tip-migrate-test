@@ -861,6 +861,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRowsByIndexes([e.rowIndex]);
                 let apqTaskCodeRowData = e.data;
                 this.apqTaskCodeAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
             }

@@ -36,6 +36,20 @@ import { CaResponsePendingService } from './caResponsePending.service';
     templateUrl: './caResponsePending.html'
   })
 export class CaResponsePending extends CaReportsCommonController implements OnInit, OnDestroy{
+    findFormLoaded: {
+        location?: boolean;
+        partNumber?: boolean;
+        program?: boolean;
+        factory?: boolean;
+        project?: boolean;
+        contract?: boolean;
+        commodity?: boolean;
+        poNumber?: boolean;
+        supplier?: boolean;
+        customer?: boolean;
+        workCenter?: boolean;
+        reassignee?: boolean;
+    } = {};
     domain: CaReportsDomain;
     caNumberMRUValues: string[];
     partNumberMRUValues: string[];
@@ -53,19 +67,91 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     caTypes: string[];
     record: QueryValues;
 
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
-    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
-    @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
-    @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
-    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
-    @ViewChild(CommodityFindFormComponent) commodityFindFormComponent: CommodityFindFormComponent;
-    @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
-    @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
-    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(LocationFindFormComponent) set  locationFindFormInit(element: LocationFindFormComponent) {
+        if (element && this.findFormLoaded.location) {
+            this.locationFindFormComponent = element;
+            this.openLocationFindForm();
+        }
+    }
+    partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) set  partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        if (element && this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent = element;
+            this.openPartFind();
+        }
+    }
+    programFindFormComponent: ProgramFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) set  programFindFormInit(element: ProgramFindFormComponent) {
+        if (element && this.findFormLoaded.program) {
+            this.programFindFormComponent = element;
+            this.openProgramFindForm();
+        }
+    }
+    factoryFindFormComponent: FactoryFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) set  factoryFindFormInit(element: FactoryFindFormComponent) {
+        if (element && this.findFormLoaded.factory) {
+            this.factoryFindFormComponent = element;
+            this.openFactoryFindForm();
+        }
+    }
+    projectFindFormComponent: ProjectFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) set  projectFindFormInit(element: ProjectFindFormComponent) {
+        if (element && this.findFormLoaded.project) {
+            this.projectFindFormComponent = element;
+            this.openProjectFindForm();
+        }
+    }
+    contractFindFormComponent: ContractFindFormComponent;
+    @ViewChild(ContractFindFormComponent) set  contractFindFormInit(element: ContractFindFormComponent) {
+        if (element && this.findFormLoaded.contract) {
+            this.contractFindFormComponent = element;
+            this.openContractFindForm();
+        }
+    }
+    commodityFindFormComponent: CommodityFindFormComponent;
+    @ViewChild(CommodityFindFormComponent) set  commodityFindFormInit(element: CommodityFindFormComponent) {
+        if (element && this.findFormLoaded.commodity) {
+            this.commodityFindFormComponent = element;
+            this.openCommodityFindForm();
+        }
+    }
+    poNumberFindFormComponent: PoNumberFindFormComponent;
+    @ViewChild(PoNumberFindFormComponent) set  poNumberFindFormInit(element: PoNumberFindFormComponent) {
+        if (element && this.findFormLoaded.poNumber) {
+            this.poNumberFindFormComponent = element;
+            this.openPoNumberFindForm();
+        }
+    }
+    supplierFindFormComponent: SupplierFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) set  supplierFindFormInit(element: SupplierFindFormComponent) {
+        if (element && this.findFormLoaded.supplier) {
+            this.supplierFindFormComponent = element;
+            this.openSupplierFindForm();
+        }
+    }
+    customerFindFormComponent: CustomerFindFormComponent;
+    @ViewChild(CustomerFindFormComponent) set  customerFindFormInit(element: CustomerFindFormComponent) {
+        if (element && this.findFormLoaded.customer) {
+            this.customerFindFormComponent = element;
+            this.openCustomerFindForm();
+        }
+    }
+    workCenterFindFormComponent: WorkCenterFindFormComponent;
+    @ViewChild(WorkCenterFindFormComponent) set  workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        if (element && this.findFormLoaded.workCenter) {
+            this.workCenterFindFormComponent = element;
+            this.openWorkCenterFindForm();
+        }
+    }
+    reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) set  reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
+        if (element && this.findFormLoaded.reassignee) {
+            this.reassigneeFindFormComponent = element;
+            this.openPersonApprovalGroupFindForm();
+        }
+    }
+
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     
@@ -243,8 +329,12 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openLocationFindForm() {
-        let findFormParams = {'moduleType': "CA"};
-        this.locationFindFormComponent.showFindForm(findFormParams);
+        if (this.findFormLoaded.location) {
+            let findFormParams = {'moduleType': "CA"};
+            this.locationFindFormComponent.showFindForm(findFormParams);
+        } else {
+            this.findFormLoaded.location = true;
+        }
     }
 
     locationFindFormOkClicked(selectedRows: LocationFindFormEvent) {
@@ -254,7 +344,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.showFindForm();
+        if (this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.partNumber = true;
+        }
     }
 
     partFindFormOkClicked ( rowData: PartNumberFindFormEvent) {
@@ -264,7 +358,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.showFindForm();
+        if (this.findFormLoaded.program) {
+            this.programFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.program = true;
+        }
     }
 
     programFindFormOkClicked (selectedRows: ProgramFindFormEvent) {
@@ -274,7 +372,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openFactoryFindForm () {
-        this.factoryFindFormComponent.showFindForm();
+        if (this.findFormLoaded.factory) {
+            this.factoryFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.factory = true;
+        }
     }
 
     factoryFindFormOkClicked (selectedRows: FactoryFindFormEvent) {
@@ -284,7 +386,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openProjectFindForm () {
-        this.projectFindFormComponent.showFindForm();
+        if (this.findFormLoaded.project) {
+            this.projectFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.project = true;
+        }
     }
 
     projectFindFormOkClicked (selectedRows: ProjectFindFormEvent) {
@@ -296,7 +402,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openContractFindForm () {
-        this.contractFindFormComponent.showFindForm();
+        if (this.findFormLoaded.contract) {
+            this.contractFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.contract = true;
+        }
     }
 
     contractFindFormOkClicked (selectedRows: ContractFindFormEvent) {
@@ -306,7 +416,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.showFindForm();
+        if (this.findFormLoaded.commodity) {
+            this.commodityFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.commodity = true;
+        }
     }
 
     commodityFindFormOkClicked (selectedRows: CommodityFindFormEvent) {
@@ -315,18 +429,12 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         }
     }
 
-    openDepartmentFindForm() {
-        this.departmentFindFormComponent.showFindForm();
-    }
-
-    departmentFindFormOkClicked(selectedRow: DepartmentFindFormEvent) {
-        if (selectedRow && selectedRow[0] && selectedRow[0].deptNumber) {
-            this.record.caDeptResp = selectedRow[0].deptNumber;
-        }
-    }
-
     openPoNumberFindForm () {
-        this.poNumberFindFormComponent.showFindForm();
+        if (this.findFormLoaded.poNumber) {
+            this.poNumberFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.poNumber = true;
+        }
     }
 
     poNumberFindFormOkClicked (selectedRows: PoNumberFindFormEvent) {
@@ -336,7 +444,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openSupplierFindForm () {
-        this.supplierFindFormComponent.showFindForm();
+        if (this.findFormLoaded.supplier) {
+            this.supplierFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.supplier = true;
+        }
     }
 
     supplierFindFormOkClicked (selectedRows: SupplierFindFormEvent) {
@@ -346,7 +458,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openCustomerFindForm () {
-        this.customerFindFormComponent.showFindForm();
+        if (this.findFormLoaded.customer) {
+            this.customerFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.customer = true;
+        }
     }
 
     customerFindFormOkClicked (selectedRows: CustomerFindFormEvent) {
@@ -356,7 +472,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openWorkCenterFindForm () {
-        this.workCenterFindFormComponent.showFindForm();
+        if (this.findFormLoaded.workCenter) {
+            this.workCenterFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.workCenter = true;
+        }
     }
 
     workCenterFindFormOkClicked (selectedRows: WorkCenterFindFormEvent) {
@@ -366,7 +486,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     openPersonApprovalGroupFindForm() {
-        this.reassigneeFindFormComponent.showPersonApprovalFindForm();
+        if (this.findFormLoaded.reassignee) {
+            this.reassigneeFindFormComponent.showPersonApprovalFindForm();
+        } else {
+            this.findFormLoaded.reassignee = true;
+        }
     }
 
     approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO) {

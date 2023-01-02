@@ -18,14 +18,22 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
     templateUrl: './caReportsToChRelation.html'
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{
+    findFormLoaded: {
+        location?: boolean;
+    } = {};
     partNumberMRUValues: string[];
     record: QueryValues;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
+
+    locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        if(element && this.findFormLoaded.location) {
+            this.locationFindFormComponent = element;
+            this.openLocationFindForm;
+        }
+    }
     
-    
-	
     constructor(private caReportsToChRelationService: CaReportsToChRelationService, dataService: DataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService, caReportsService: CaReportsService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -78,8 +86,12 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     }
 
     openLocationFindForm() {
-        let findFormParams = {'moduleType': "CA"};
-        this.locationFindFormComponent.showFindForm(findFormParams);
+        if (this.findFormLoaded.location) {
+            let findFormParams = {'moduleType': "CA"};
+            this.locationFindFormComponent.showFindForm(findFormParams);
+        } else {
+            this.findFormLoaded.location = true;
+        }
     }
 
     locationFindFormOkClicked(data: LocationFindFormEvent) {

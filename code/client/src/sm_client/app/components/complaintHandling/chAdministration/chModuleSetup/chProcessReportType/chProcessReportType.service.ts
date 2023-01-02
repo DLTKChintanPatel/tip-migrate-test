@@ -10,10 +10,8 @@ import { ChProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/da
 })
 
 export class ChProcessReportTypeService {
-  angularDataService: AngularDataService;
 
-  constructor(angularDataService: AngularDataService) {
-    this.angularDataService = angularDataService;
+  constructor(private angularDataService: AngularDataService) {
   }
 
   updateSaveChProcessReport(params: ChProcessReportUpdateSaveRequestDTO) {
