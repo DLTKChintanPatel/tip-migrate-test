@@ -224,14 +224,14 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled]="record.paretoOption != 'N' || record.reportStyle =='C' " [(ngModel)]="record.reportOption" value="S"
+                                <input type="radio" [disabled]="record.paretoOption != 'N' || record.reportStyle =='C' " [(ngModel)]="record.reportOption" value="S" name="reportOption"
                                 (focus)="helpModalListener(vari[0].SUMMARY, 'Summary', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:18')" />
                                 <label>{{vari[0].SUMMARY}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled]="record.paretoOption != 'N' || record.reportStyle =='C' " [(ngModel)]="record.reportOption" value="D"
+                                <input type="radio" [disabled]="record.paretoOption != 'N' || record.reportStyle =='C' " [(ngModel)]="record.reportOption" name="reportOption" value="D"
                                 (focus)="helpModalListener(vari[0].DETAIL, 'Detail', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:19')" />
                                 <label>{{vari[0].DETAIL}}</label>
                             </div>
@@ -243,14 +243,14 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].REPORT_STYLE}}">{{vari[0].REPORT_STYLE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.reportStyle"  value="R"
+                                <input type="radio" [(ngModel)]="record.reportStyle"  name="reportStyle" value="R"
                                 (focus)="helpModalListener(vari[0].VIEW_REPORT, 'Report_Option', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:20')"/>
                                 <label>{{vari[0].VIEW_REPORT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.reportStyle" (ngModelChange)="record.reportStyle == 'C' ? record.reportOption = 'S' : null"  value="C"
+                                <input type="radio" [(ngModel)]="record.reportStyle" name="reportStyle" (ngModelChange)="record.reportStyle == 'C' ? record.reportOption = 'S' : null"  value="C"
                                 (focus)="helpModalListener(vari[0].VIEW_CHART, 'Report_Option', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:21')" />
                                 <label>{{vari[0].VIEW_CHART}}</label>
                             </div>
@@ -262,28 +262,28 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].PARETO_OPTION}}">{{vari[0].PARETO_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.paretoOption" value="N"
+                                <input type="radio" [(ngModel)]="record.paretoOption" name="paretoOption" value="N"
                                 (focus)="helpModalListener(vari[0].PARETO_OPTION, 'Report_Option', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:22')" />
                                 <label>{{vari[0].NONCONFORMANCE_COUNT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.paretoOption" value="Q"
+                                <input type="radio" [(ngModel)]="record.paretoOption" name="paretoOption" value="Q"
                                 (focus)="helpModalListener(vari[0].QUANTITY_NONCONFORMING, 'Report_Option', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:23')" />
                                 <label>{{vari[0].QUANTITY_NONCONFORMING }}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.paretoOption" value="D"
+                                <input type="radio" [(ngModel)]="record.paretoOption" name="paretoOption" value="D"
                                 (focus)="helpModalListener(vari[0].DEFECT_QUANTITY, 'Report_Option', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:24')" />
                                 <label>{{vari[0].DEFECT_QUANTITY }}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.paretoOption" value="C"
+                                <input type="radio" [(ngModel)]="record.paretoOption" name="paretoOption" value="C"
                                 (focus)="helpModalListener(vari[0].COST_OF_QUANTITY, 'Report_Option', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:25')" />
                                 <label>{{vari[0].COST_OF_QUANTITY }}</label>
                             </div>
@@ -299,35 +299,35 @@
                             <div class="col-md-4">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="partNumber"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="partNumber"
                                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:26')"/>
                                         <label>{{vari[0].PART_NUMBER }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="supplier"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="supplier"
                                         (focus)="helpModalListener(vari[0].SUPPLIER, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:27')" />
                                         <label>{{vari[0].SUPPLIER }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="causeCode"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="causeCode"
                                         (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:28')" />
                                         <label>{{vari[0].CAUSE_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="dispositionCode"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="dispositionCode"
                                         (focus)="helpModalListener(vari[0].DISPOSITION_CODE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:29')" />
                                         <label>{{vari[0].DISPOSITION_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="ncType"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="ncType"
                                         (focus)="helpModalListener(vari[0].NC_TYPE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:30')" />
                                         <label>{{vari[0].NC_TYPE }}</label>
                                     </div>
@@ -336,28 +336,28 @@
                             <div class="col-md-4">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="factoryCode"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="factoryCode"
                                         (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:31')" />
                                         <label>{{vari[0].FACTORY_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="defectCode"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="defectCode"
                                         (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:32')" />
                                         <label>{{vari[0].DEFECT_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="project" 
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="project" 
                                         (focus)="helpModalListener(vari[0].PROJECT, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:33')" />
                                         <label>{{vari[0].PROJECT }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="contract"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="contract"
                                         (focus)="helpModalListener(vari[0].CONTRACT, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:34')" />
                                         <label>{{vari[0].CONTRACT }}</label>
                                     </div>
@@ -366,28 +366,28 @@
                             <div class="col-md-4">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="workCenter"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="workCenter"
                                         (focus)="helpModalListener(vari[0].WORK_CENTER, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:35')" />
                                         <label>{{vari[0].WORK_CENTER }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="processCode"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="processCode"
                                         (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:36')" />
                                         <label>{{vari[0].PROCESS_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="defectLocation"
+                                        <input type="radio" [(ngModel)]="record.groupBy" name="groupBy" value="defectLocation"
                                         (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:37')" />
                                         <label>{{vari[0].DEFECT_LOCATION }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" rad [(ngModel)]="record.groupBy" value="locationCode"
+                                        <input type="radio" rad [(ngModel)]="record.groupBy" name="groupBy" value="locationCode"
                                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Group_By', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:38')" />
                                         <label>{{vari[0].LOCATION_CODE }}</label>
                                     </div>
