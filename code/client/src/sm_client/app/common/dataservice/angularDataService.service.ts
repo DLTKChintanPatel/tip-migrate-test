@@ -4966,9 +4966,5 @@ export class AngularDataService {
     getNcTypesForReport(params: BaseRequestDTO ) {
         return this.doPut<NcTypesForReportResponseDTO>("nc/getNcTypesForReport", params);
     }
-
-    getNcTypeList(params: NcTypeRequestDTO) {
-        return this.doPut<NcTypeListResponseDTO>('nc/getNcTypes', params);
-    }
 }
 

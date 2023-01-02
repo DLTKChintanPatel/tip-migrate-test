@@ -1,4 +1,4 @@
-// LINT_TAG 2DE821F1FAAFB04417B8A2B83430FFB02579F07B89DF50E4E6A475EAF4EA2EA2
+// LINT_TAG 72B0ADD0780D98BB5EF57102A44342CE79FA990725C2F9D9BC8F03B0B0827249
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,6 @@ import openPersonApprovalGroupModals from '../../../common/reassigneeFindForm/re
 let dmtypeapprovalgroup = angular.module( 'dmtypeapprovalgroup', [
     'ui.router',
     'ui.bootstrap',
-    'dispositioncodefindform',
     'locationfindform',
     'reassigneefindform', openLoginIdFindForms.name, openPersonApprovalGroupModals.name
 ] )
