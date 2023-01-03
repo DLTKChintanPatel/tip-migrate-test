@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 
@@ -31,7 +31,6 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_clien
 import lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncHistoryReportRequestDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { NcReportsAgingService } from './ncReportsAging.service';
 
@@ -143,7 +142,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         super("ncReportsAging", ncReportsAgingService,dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.ncReportsAgingService = ncReportsAgingService;

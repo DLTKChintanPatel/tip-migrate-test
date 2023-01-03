@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { NcReportsCommonController} from './ncReportsCommon.controller';
 import { NcReportsDomain } from './ncReports.domain';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+
 
 
 @Component({

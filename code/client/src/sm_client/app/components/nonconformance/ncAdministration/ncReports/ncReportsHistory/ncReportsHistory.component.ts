@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 
@@ -142,7 +142,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         super("ncReportsHistory", ncReportsHistoryService, dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.ncReportsHistoryService = ncReportsHistoryService;
@@ -197,7 +197,6 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 
     triggerReport() {
         let dateDifference = this.validateDateRange(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(dateDifference);
         if (dateDifference >= 0) {
             this.chooseDownloadReportType();
         } else {
@@ -273,7 +272,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
             "ncStatus":             status,
             "groupBy":              this.record.groupBy,
             "includeInactiveTypes": this.record.includeInactive,
-            "isReportTypePDF":      this.record.reportType.value == "EXCEL" ? false : true,
+            "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false : true,
             "showSqlQuery":         this.record.showSqlQuery,
             "businessUnit":         this.userData.businessUnit,
             "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
@@ -319,7 +318,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.record.groupBy = "partNumber";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
-        this.record.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
