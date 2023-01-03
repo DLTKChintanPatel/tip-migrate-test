@@ -34,7 +34,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
 
     constructor(commodityToCommonRelationQueryService: CommodityToCommonRelationQueryService, dataService: DataService, 
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonQuery", dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        super("commodityToCommonQuery", null, dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
         
         this.commodityToCommonQueryService = commodityToCommonRelationQueryService;
         this.dataService = dataService;

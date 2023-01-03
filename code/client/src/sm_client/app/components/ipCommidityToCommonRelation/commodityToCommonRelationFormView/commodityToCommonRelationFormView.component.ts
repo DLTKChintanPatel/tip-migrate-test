@@ -22,6 +22,7 @@ import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dat
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { CommodityToCommonRelationService } from '../commodityToCommonRelation.service';
 
 @Component({
     selector: 'commodity-to-common-relation-form-view',
@@ -57,8 +58,8 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, dataService: DataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonRelationFormView", dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        uiRouter: UIRouter, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
+        super("commodityToCommonRelationFormView", commodityToCommonRelationService, dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;
         this.domain = commodityToCommonRelationDomain;
         this.dataService = dataService;
@@ -69,9 +70,9 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     ngOnInit(): void {
         super.onInit();
         this.activate();
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+        this.subscribeToEventQueueService(this.domain, "COMMODITY_RECORD_CHANGED", () => {
             this.activate();
-            this.loadData();
+            this.refreshData();
         });
     }
 
@@ -83,54 +84,41 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         this.selectedRelation = {};
         this.selectedRelationCopy = {};
         this.ipCommodityToCommonCriteriaGridData = [];
+        this.readOnly =  this.domain.isViewOnly() || (objectIsEmpty(this.domain.currentSelectedRecord)) || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     ngAfterViewInit() {
-        this.loadIpCommodityCommonCriteriaList().then(success => {
-            if(success) {
-                this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
-                this.gridListConfig = this.commodityToCommonCriteriaSetGridConfig();
-            }
-        })
+        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.gridListConfig = this.commodityToCommonCriteriaSetGridConfig();
+        this.loadData();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    loadData () {
-        this.loadIpCommodityCommonCriteriaList().then(success => {
+    loadData() {
+
+        this.loadIpCommodityCommonCriteriaListFromDb().then(success => {
             if(success) {
+                this.ipCommodityToCommonCriteriaGridData = this.domain.commodityToCriteriaData;
                 this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[0];
                 this.dataGrid.getGridInstance().refresh();
+                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
-        });
+        })
     }
 
-    loadIpCommodityCommonCriteriaList () {
-        if ( this.domain.currentSelectedRecord ) {
-            let params = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.queryData.usingChildren
-            };
-            return firstValueFrom(this.commodityToCommonCriteriaService.getIpCommodityToCommonCriteriaList( params )).then( data =>{
-                if ( data.message ) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-                    return false;
-                } else {
-                    this.ipCommodityToCommonCriteriaGridData = [];
-                    if ( data.ipCommodityToCommonCriteriaList ) {
-                        this.ipCommodityToCommonCriteriaGridData = data.ipCommodityToCommonCriteriaList;
-                    }
-                    
-                    this.disableDeleteForIpCriteriaRel = data.ipCommodityToCommonCriteriaList.length > 0;
-                    this.dataGrid.getGridInstance().refresh();
-                    return true;
-                }
-            } );
+    refreshData () {
+        this.ipCommodityToCommonCriteriaGridData = this.domain.commodityToCriteriaData;
+        if(lodash.size(this.ipCommodityToCommonCriteriaGridConfig) > 0) {
+            this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[0];
+            this.dataGrid.getGridInstance().refresh();
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
     }
+
+   
 
     commodityToCommonCriteriaSetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
@@ -290,7 +278,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                     }
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
-                    this.loadIpCommodityCommonCriteriaList();
+                    this.loadData();
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                     
                 } else {
@@ -325,7 +313,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                  let warningMessage = data.message;
                  this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 } else {
-                    this.loadIpCommodityCommonCriteriaList();
+                    this.loadData();
                 }
             });
     }

@@ -9,6 +9,7 @@ import {CommodityToCommonRelationService} from './commodityToCommonRelation.serv
 import {IpCommodityToCommonRelationDomain} from './commodityToCommonRelation.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { IpCommodityToCommonRelationController } from './ipCommodityToCommonRelationController';
+import { DOMAIN_EVENT_TYPES } from '../common/enums-angular';
 
 @Component({
 	selector: 'commodity-to-common-relation',
@@ -25,7 +26,7 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
     constructor(commodityToCommonRelationService: CommodityToCommonRelationService, dataService: DataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonRelation", dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        super("commodityToCommonRelation", commodityToCommonRelationService, dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
 
         this.domain = commodityToCommonRelationDomain;
         this.dataService = dataService;
@@ -38,6 +39,9 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.loadIpCommodityCommonCriteriaList();
+        })
     }
 
     ngOnDestroy(): void {
