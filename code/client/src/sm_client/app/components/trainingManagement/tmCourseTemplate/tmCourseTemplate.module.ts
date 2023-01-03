@@ -4,6 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { TmCourseTemplate } from "./tmCourseTemplate.component";
 import { tmCourseTemplateState } from "./tmCourseTemplate.state";
 import { TmCourseTemplateListModule } from "./tmCourseTemplateList/tmCourseTemplateList.module";
+import { TmCourseTemplateCourseModule } from "./tmCourseTemplateCourse/tmCourseTemplateCourse.module";
 
 @NgModule({
     imports: [
@@ -13,7 +14,8 @@ import { TmCourseTemplateListModule } from "./tmCourseTemplateList/tmCourseTempl
                 tmCourseTemplateState
             ]
         }),
-        TmCourseTemplateListModule
+        TmCourseTemplateListModule,
+        TmCourseTemplateCourseModule,
     ],
     declarations: [TmCourseTemplate],
     entryComponents: []
