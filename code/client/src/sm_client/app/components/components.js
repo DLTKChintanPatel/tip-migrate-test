@@ -1,4 +1,4 @@
-// LINT_TAG 22002F9548821F4E221A7D7628A306A403711D916054879FBEEF7BD7C63BA24E
+// LINT_TAG C3700CBF66C189E2D4F5A246D9CAAF97C8E41DBD0ABF648EF2B3D0F1B930CA96
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -142,7 +142,6 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
-import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
@@ -347,7 +346,6 @@ export default angular.module('app.components', [
     rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
-    lotCertificationLetter.name,
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
