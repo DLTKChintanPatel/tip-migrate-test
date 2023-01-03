@@ -1186,6 +1186,9 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
+import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
+import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4961,6 +4964,14 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    getNcTypesForReport(params: BaseRequestDTO ) {
+        return this.doPut<NcTypesForReportResponseDTO>("nc/getNcTypesForReport", params);
+    }
+
+    getRiRecord(params: RiRecordRequestDTO ) {
+        return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
     }
 }
 
