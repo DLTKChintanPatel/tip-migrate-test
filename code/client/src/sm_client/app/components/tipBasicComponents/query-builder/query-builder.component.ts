@@ -1831,7 +1831,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findFormModuleType = this.queryBuilderConfig.queryType.startsWith("SFE") ? "SFE" : ["IP", "CA", "NC", "RI"].find(type => type === this.queryBuilderConfig.queryType);
         this.findFormLoad["defectLocation"] = true;
         setTimeout( () => {
-            this.defectLocationFindFormComponent.showFindForm(this.findElementMulti);
+            this.defectLocationFindFormComponent.showFindForm(this.findFormModuleType, this.findElementMulti);
         });
     }
 

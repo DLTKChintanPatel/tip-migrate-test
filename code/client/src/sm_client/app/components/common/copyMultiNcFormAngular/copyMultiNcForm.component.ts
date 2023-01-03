@@ -136,6 +136,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     savedDataWarningMsgs: string[];
     yesnoChoice: string;
     cmnfCurrentLines: any;
+    typeCodeValue: string;
     purchasingDetailsData: PurchasingDetailReceipt[];
     operationFindFormParams: any;
     @ViewChild('copyMultiNcModal') copyMultiNcModal: ElementRef;
@@ -248,6 +249,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.redBorder = {};
         this.newNc.isCopy = false;
         this.typeCode = {};
+        this.typeCodeValue = "";
         this.operationFindFormParams = {};
 
         this.cmnfSelectedRow = null;
@@ -362,12 +364,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.idDisplayMap.set("workOrder", "WORK_ORDER");
     }
 
-    lookupTypeCode(tc) {
+    lookupTypeCode(tc: string) {
         let tempType = this.typeCodeList.find((e) => {
             return e.typeCode == tc;
         });
         if (tempType && tempType != this.typeCode) {
             this.typeCode = tempType;
+            this.typeCodeValue = this.typeCode.typeCode;
             $("#ncType").val(this.typeCode.typeCode);
             $("#ncTypeRev").val(this.typeCode.typeRev);
 
@@ -396,6 +399,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     ncTypeChanged() {
+        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue)
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();

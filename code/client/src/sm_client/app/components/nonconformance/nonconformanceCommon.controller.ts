@@ -176,7 +176,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     customElementDataByLetter: Map<string, any>;
     validData: boolean;
     focusId: string
-    originalNCDrawerView: TipQaUiElement[];
+    originalNCDrawerView: TipQaUiElement[] = [];
 	ncTypeListGridContainer: string;
     ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
 	ncTypeListGridData: NcTypeExtDTO[] = [];
@@ -779,10 +779,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId =  parseInt(key);
                     data.carryForwardData =  ((this.lookUpUIElementById &&
-                        this.lookUpUIElementById.has(key)) ? tfToBoolean(this.lookUpUIElementById.get(key).carryForwardData) : null);
+                        this.lookUpUIElementById.has(key)) ? tfToBoolean(this.lookUpUIElementById.get(data.elementId).carryForwardData) : null);
                     //(elementToView.carryForwardData == "T") ? true : false;
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -795,12 +795,12 @@ export class NonconformanceCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if ((data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal && !this.customElementMemoUpdating 
-                                    && (!this.lookUpUIElementById.get(key).textMtsn || 'memoTextOriginal' in this.lookUpUIElementById.get(key))) || this.saveCustomDataFromOtherModule) {
+                            if ((data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal && !this.customElementMemoUpdating 
+                                    && (!this.lookUpUIElementById.get(data.elementId).textMtsn || 'memoTextOriginal' in this.lookUpUIElementById.get(data.elementId))) || this.saveCustomDataFromOtherModule) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -1017,9 +1017,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     loadCustomElementsData(ncLetter?: string, ncLine?: number): Promise<void> {
         let elementIdList: number[] = [];
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById.get(key).elementId as number);
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId as number);
                 }
             }
         }
@@ -1058,9 +1058,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList: number[]): void {
         for (let i = 0; i < elementIdList.length; i++) {
-            for (let key in this.lookUpUIElementById) {
-                if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+            for (let value of this.lookUpUIElementById.values()) {
+                if (elementIdList[i] == value.elementId) {
+                    switch (value.elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -1072,8 +1072,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                         case 'attachmentbarWithTextarea':
 
                             this.customElementData[elementIdList[i]] = "";
-                            if (this.lookUpUIElementById.get(key).attachmentSettings) {
-                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = 0;
+                            if (value.attachmentSettings) {
+                                value.attachmentSettings.attachmentGrp = 0;
                             }
                             break;
                         case 'number':
@@ -1102,9 +1102,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         let customElementData = validationOnly ? {} : this.customElementData;
         if (!listNullOrEmpty(dataFromDb)) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key in this.lookUpUIElementById) {
-                    if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
-                        switch (this.lookUpUIElementById.get(key).elementType) {
+                for (let value of this.lookUpUIElementById.values()) {
+                    if (dataFromDb[i].elementId == value.elementId) {
+                        switch (value.elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -1121,32 +1121,32 @@ export class NonconformanceCommonController extends BaseComponentController {
                                         this.customElementMemoUpdating = true;
                                         if (isfromOtherModule) {
                                             this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
-                                                this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                                value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.customElementMemoUpdating = false;
                                             });
                                         } else {
                                             this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                                 customElementData[dataFromDb[i].elementId] = data.text;
-                                                this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                                value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 this.customElementMemoUpdating = false;
                                             });
                                         }
-                                        this.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
+                                        value.textMtsn = dataFromDb[i].textMtsn;
                                     }
                                 } else {
                                     customElementData[dataFromDb[i].elementId] = "";
-                                    this.lookUpUIElementById.get(key).memoTextOriginal = "";
+                                    value.memoTextOriginal = "";
                                 }
-                                if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById.get(key).attachmentSettings) {
+                                if (dataFromDb[i].attachmentGrp && value.attachmentSettings) {
                                     if ( !validationOnly ) {
                                         if (isfromOtherModule) {
                                             this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                                 "NC", this.userData.businessUnit).then(data => {
-                                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = data;
+                                                value.attachmentSettings.attachmentGrp = data;
                                             });
                                         } else {
-                                            this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                            value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                         }
                                     }
                                 }
@@ -1222,9 +1222,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         var promiseList = [];
         let elementIdList = [];
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId);
                 }
             }
         }
@@ -1301,13 +1301,13 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById.get(element).isCustomElement) {
+        for (let value of this.lookUpUIElementById.values()) {
+            if (value.isCustomElement) {
                 let spec: ElementSpecificDataDTO = {};
-                spec.elementId = (this.lookUpUIElementById.get(element).elementId) as number;
-                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
-                spec.isLocked = this.lookUpUIElementById.get(element).isLocked ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
+                spec.elementId = (value.elementId) as number;
+                spec.isRequired = value.isRequired ? "T" : "F";
+                spec.isLocked = value.isLocked ? "T" : "F";
+                spec.canFlowOver = value.canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1347,19 +1347,19 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.originalNCDrawerView.push(drawerRecord);
         });
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById.get(key).isCustomElement) {
-                    if (this.lookUpUIElementById.get(key).isRequired != this.lookUpUIElementById.get(key).forceRequired) {
-                        this.lookUpUIElementById.get(key).isRequired = this.lookUpUIElementById.get(key).forceRequired;
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
                         this.isCustomElementUpdated = true;
                     }
                     if ( this.name == "ncIdentification") {
-                        if (this.lookUpUIElementById.get(key).orignalIsLocked != this.lookUpUIElementById.get(key).isLocked) {
-                            this.lookUpUIElementById.get(key).orignalIsLocked = this.lookUpUIElementById.get(key).isLocked;
+                        if (value.orignalIsLocked != value.isLocked) {
+                            value.orignalIsLocked = value.isLocked;
                             this.isCustomElementUpdated = true;
                         }
-                        if (this.lookUpUIElementById.get(key).orignalCanFlowOver != this.lookUpUIElementById.get(key).canFlowOver) {
-                            this.lookUpUIElementById.get(key).orignalCanFlowOver = this.lookUpUIElementById.get(key).canFlowOver;
+                        if (value.orignalCanFlowOver != value.canFlowOver) {
+                            value.orignalCanFlowOver = value.canFlowOver;
                             this.isCustomElementUpdated = true;
                         }
                     }
@@ -1542,6 +1542,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             },
             "update": () => {
                 if (this.receiving) {
+                    console.log("RECEIVING");
                     view.map((i)=> {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
@@ -1902,11 +1903,11 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
-                    this.lookUpUIElementById.get(key).isReadOnly = isReadOnly;
-                    if (this.lookUpUIElementById.get(key).elementType == 'attachmentbarWithTextarea') {
-                        this.lookUpUIElementById.get(key).attachmentSettings.isViewOnly = isReadOnly;
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    value.isReadOnly = isReadOnly;
+                    if (value.elementType == 'attachmentbarWithTextarea') {
+                        value.attachmentSettings.isViewOnly = isReadOnly;
                     }
                 }
             }

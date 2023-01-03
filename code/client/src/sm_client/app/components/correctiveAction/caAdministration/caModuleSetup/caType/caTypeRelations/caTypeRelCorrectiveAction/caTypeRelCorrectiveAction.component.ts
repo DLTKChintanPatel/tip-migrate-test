@@ -27,7 +27,6 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 
 	domain: CaTypeDomain;
 	relationService: CaTypeRelCorrectiveActionService;
-	fromModule: string;
 	selectedRelationIndex: number;
 	selectedRelation: CaTypeCorrectCdRelDTO;
 	selectedRelationOriginalData: CaTypeCorrectCdRelDTO;
@@ -56,7 +55,6 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	ngOnInit(): void {
 		super.onInit();
 		this.parentScope = this;
-		this.fromModule = "CA_APPROVALS_NO_DEFAULT";
 		this.gridData = [];
 		this.selectedRelation = {};
 		this.gridContainer = "caTypeRelCorrectiveAction";
@@ -127,16 +125,10 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 		gridConfig.onCellClick = (e) => {
 			if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
 				this.disableDeleteButton = true;
-				e.component.columnOption("groupId", "allowEditing", false);
-				e.component.columnOption("asmntOrder", "allowEditing", false);
-				e.component.columnOption("asmntOrder", "cssClass", "readOnly");
-				e.component.columnOption("locateCode", "allowEditing", false);
+				e.component.columnOption("correctCode", "allowEditing", false);
 			} else {
 				this.disableDeleteButton = false;
-				e.component.columnOption("groupId", "allowEditing", true);
-				e.component.columnOption("asmntOrder", "allowEditing", true);
-				e.component.columnOption("asmntOrder", "cssClass", "");
-				e.component.columnOption("locateCode", "allowEditing", true);
+				e.component.columnOption("correctCode", "allowEditing", true);
 			}
 			if (this.domain.relationDataEdited == false) {
 				if (e.data) {

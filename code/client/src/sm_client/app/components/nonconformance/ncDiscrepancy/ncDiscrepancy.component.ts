@@ -200,9 +200,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     sortableOptionsStandardView: TipUiSortableOptions;
 	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
 	isStatusViewOnly: boolean;
-	generalView: TipQaUiElement[];
-	standardView: TipQaUiElement[];
-	subAssyView: TipQaUiElement[];
+	generalView: TipQaUiElement[] = [];
+	standardView: TipQaUiElement[] = [];
+	subAssyView: TipQaUiElement[] = [];
     inactiveDefectCode: GDefectCodes;
     ncLineItemOrig: NcLineItem;
     userCanEdit: boolean;
@@ -222,7 +222,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     autoAssignSerial: boolean;
     causeCommentsModel: string;
     caCommentsModel: string;
-    originalNCDrawerView: TipQaUiElement[];
     traceGridConfig: TipGridConfig<NcSerialDiscrepancy>;
     assignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
     isPopup75ModalReadOnly: boolean;

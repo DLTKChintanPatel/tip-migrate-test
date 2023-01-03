@@ -79,8 +79,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
-	generalView: TipQaUiElement[];
-	standardView: TipQaUiElement[];
+	generalView: TipQaUiElement[] = [];
+	standardView: TipQaUiElement[] = [];
 
     standardClosureGridContainer: string = 'standardClosureGridContainer';
     serialAssignGridContainer: string = 'serialAssignGridContainer';

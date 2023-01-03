@@ -172,10 +172,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     sortableOptionsPopupView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsChildView: TipUiSortableOptions;
-	generalView: TipQaUiElement[];
-	standardView: TipQaUiElement[];
-	subAssyView: TipQaUiElement[];
-	childView: TipQaUiElement[];
+	generalView: TipQaUiElement[] = [];
+	standardView: TipQaUiElement[] = [];
+	subAssyView: TipQaUiElement[] = [];
+	childView: TipQaUiElement[] = [];
 
 	stateName: string;
 	processClick: boolean = false;

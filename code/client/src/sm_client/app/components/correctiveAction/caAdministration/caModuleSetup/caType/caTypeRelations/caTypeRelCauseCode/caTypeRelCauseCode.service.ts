@@ -35,13 +35,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
                 dataField: 'causeCode',
                 caption: lang.CAUSE_CODE,
                 cellTemplate: "causeCodeViewTemplate",
-                editCellTemplate: "causeCodeEditTemplate",
-                validationRules: [
-                    {
-                        "type": "required",
-                        "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                editCellTemplate: "causeCodeEditTemplate"
             },
             {
                 alignment: 'center',

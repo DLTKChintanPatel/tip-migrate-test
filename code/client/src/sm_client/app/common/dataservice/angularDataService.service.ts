@@ -1182,6 +1182,10 @@ import { CreateMultiNcDTO } from './dto/createMultiNcDTO.model';
 import { ProcessCodeListDTO } from './dto/processCodeListDTO.model';
 import { NcWorkflowHoldStatusRequestDTO } from './dto/ncWorkflowHoldStatusRequestDTO.model';
 import { NcWorkflowHoldStatusResponseDTO } from './dto/ncWorkflowHoldStatusResponseDTO.model';
+import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListResponseDTO.model';
+import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
+import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
+import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
 import { IpCommodityToCommonCritRequestDTO } from './dto/ipCommodityToCommonCritRequestDTO.model';
 import { IpCommodityToCommonCritListRequestDTO } from './dto/ipCommodityToCommonCritListRequestDTO.model';
 import { IpCommodityCodeToCommonCriteriaResponseListDTO } from './dto/ipCommodityCodeToCommonCriteriaResponseListDTO.model';
@@ -4950,7 +4954,18 @@ export class AngularDataService {
         return this.doPut<NcWorkflowHoldStatusResponseDTO>('nc/checkSerialsForNcHoldStatusWorkflow', params).pipe(map(response => response.body));
     }
 
-    saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+    getCaTypeDefectLocRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeDefectLocRelListResponseDTO>('ca/getCaTypeDefectLocRelList', params);
+    }
+
+    updateSaveCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeDefectLocRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeDefectLocRelRecord', params);
+    }
+
+    deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+ saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
         return this.doPut<BaseDTO>('createOrUpdateIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
