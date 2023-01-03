@@ -33,6 +33,78 @@ export class CommodityToCommonCriteriaService {
         return this.angularDataService.getIpCommodityToCommonCriteriaList(params);
     }
 
+    // getListGridColumns(lang: Map<string, string>) {
+    //     let columns:TipGridColumn[] = [
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'critCode',
+    //             "caption":   lang['COMMON_CRITERIA_CODE'],
+    //             "cellTemplate": "commonCriteriaViewTemplate",
+    //             "editCellTemplate": "commonCriteriaEditTemplate",
+    //             "allowEditing": true,
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'description',
+    //             "caption":   lang['DESCRIPTION'],
+    //             "allowEditing": false
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'critCodeOrder',
+    //             "allowEditing": true,
+    //             "caption":      lang['DISPLAY_ORDER'],
+    //             "cellTemplate": "displayOrderViewTemplate",
+    //             "editCellTemplate": "displayOrderEditTemplate",
+    //             "dataType": "number"
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'operationCode',
+    //             "allowEditing": true,
+    //             "caption":      lang['OPERATION_CODE'],
+    //             "cellTemplate": "operationCodeViewTemplate",
+    //             "editCellTemplate": "operationCodeEditTemplate"
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'warehouse',
+    //             "caption":   lang['WAREHOUSE'],
+    //             "cellTemplate": "wareHouseViewTemplate",
+    //             "editCellTemplate": "wareHouseEditTemplate",
+    //             "allowEditing": true,
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'revisedBy',
+    //             "caption":   lang['REVISED_BY'],
+    //             "allowEditing": false
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'dateRevised',
+    //             "dataType":  'date',
+    //             "caption":   lang['DATE_REVISED'],
+    //             "allowEditing": false
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'originatingBusinessUnit',
+    //             "caption":   lang['ORIGINATING_BUSINESS_UNIT'],
+    //             "allowEditing": false
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'businessUnit',
+    //             "caption":   lang['BUSINESS_UNIT'],
+    //             "allowEditing": false
+    //         },
+    //     ];
+    //     return columns;
+    // }
+
+
+
     getListGridColumns(lang: Map<string, string>) {
         let columns:TipGridColumn[] = [
             {
@@ -52,11 +124,10 @@ export class CommodityToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'critCodeOrder',
-                "allowEditing": true,
+                // "allowEditing": true,
                 "caption":      lang['DISPLAY_ORDER'],
                 "cellTemplate": "displayOrderViewTemplate",
                 "editCellTemplate": "displayOrderEditTemplate",
-                "dataType": "number"
             },
             {
                 "alignment":    'center',
@@ -72,7 +143,7 @@ export class CommodityToCommonCriteriaService {
                 "caption":   lang['WAREHOUSE'],
                 "cellTemplate": "wareHouseViewTemplate",
                 "editCellTemplate": "wareHouseEditTemplate",
-                "allowEditing": true,
+                // "allowEditing": true,
             },
             {
                 "alignment": 'center',
