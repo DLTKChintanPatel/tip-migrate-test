@@ -1186,6 +1186,14 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { RepairOrderUpdateRequestDTO } from './dto/repairOrderUpdateRequestDTO.model';
+import { RepairOrderUpdateResponseDTO } from './dto/repairOrderUpdateResponseDTO.model';
+import { RepairOrderListRequestDTO } from './dto/repairOrderListRequestDTO.model';
+import { RepairOrderListResponseDTO } from './dto/repairOrderListResponseDTO.model';
+import { RepairOrderCloseCheckRequestDTO } from './dto/repairOrderCloseCheckRequestDTO.model';
+import { RepairOrderCloseCheckResponseDTO } from './dto/repairOrderCloseCheckResponseDTO.model';
+import { WorkOrderRepairNumListRequestDTO } from './dto/workOrderRepairNumListRequestDTO.model';
+import { WorkOrderRepairNumListResponseDTO } from './dto/workOrderRepairNumListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4961,6 +4969,22 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
+        return this.doPut<RepairOrderUpdateResponseDTO>("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params: RepairOrderListRequestDTO) {
+        return this.doPut<RepairOrderListResponseDTO>("cm/getRepairOrderList", params);
+    }
+
+    checkRepairOrderClose(params: RepairOrderCloseCheckRequestDTO) {
+        return this.doPut<RepairOrderCloseCheckResponseDTO>('cm/checkRepairOrderClose', params);
+    }
+
+    getWorkOrderRepairNumList(params: WorkOrderRepairNumListRequestDTO) {
+        return this.doPut<WorkOrderRepairNumListResponseDTO>("cm/getWorkOrderRepairNumList", params);
     }
 }
 

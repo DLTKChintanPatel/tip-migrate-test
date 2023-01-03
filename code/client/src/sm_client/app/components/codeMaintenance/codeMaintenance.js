@@ -1,4 +1,4 @@
-// LINT_TAG 28D16215285FEF19CBD248587338C82BAA2BDB9EE7195B3CA4FE283FB608EB91
+// LINT_TAG B09F57418F02ED01A264D552CEB100364B1FDEDB3B4CBA0DC7E68E422A9EE3A4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -44,7 +44,6 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
-import repairOrder from './repairOrder/repairOrder';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 // import assetFamily from './assetFamily/assetFamily';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
@@ -78,7 +77,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleMethodToSampleSize.name,
     // environment.name,
     // customerType.name,
-    repairOrder.name,
     // mdTaskCode.name,
     // productGroup.name,
     popupCodeSetup.name,
