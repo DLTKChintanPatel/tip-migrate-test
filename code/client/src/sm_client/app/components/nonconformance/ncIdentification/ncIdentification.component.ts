@@ -832,6 +832,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         try {
             JSON.parse(str);
         } catch (e) {
+            console.log(e);
             return false;
         }
         return true;
