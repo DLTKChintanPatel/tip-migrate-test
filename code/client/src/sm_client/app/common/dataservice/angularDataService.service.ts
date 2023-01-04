@@ -1186,6 +1186,9 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
+import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
+import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
 import { AgentsInfoRequestDTO } from './dto/agentsInfoRequestDTO.model';
 import { AgentInfoListResponseDTO } from './dto/agentInfoListResponseDTO.model';
 import { UpdateAgentStatusViewRequestDTO } from './dto/updateAgentStatusViewRequestDTO.model';
@@ -4971,6 +4974,14 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
     }
 
+    getNcTypesForReport(params: BaseRequestDTO ) {
+        return this.doPut<NcTypesForReportResponseDTO>("nc/getNcTypesForReport", params);
+    }
+
+    getRiRecord(params: RiRecordRequestDTO ) {
+        return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
+    }
+
     getAgentDetail(params: AgentsInfoRequestDTO) {
         return this.doPut<AgentInfoListResponseDTO>('interface/getAgentDetail', params);
     }
@@ -4992,6 +5003,7 @@ export class AngularDataService {
     }
 
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
-        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    }
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
+    }
 }
 

@@ -20,7 +20,6 @@ import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCu
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
-import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -143,7 +142,6 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
-import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
@@ -232,7 +230,6 @@ export default angular.module('app.components', [
     'app.approvalgroup',
     'app.workinstruction',
     'app.itemmaster',
-    'app.ncreports',
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
@@ -349,7 +346,6 @@ export default angular.module('app.components', [
     rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
-    lotCertificationLetter.name,
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
