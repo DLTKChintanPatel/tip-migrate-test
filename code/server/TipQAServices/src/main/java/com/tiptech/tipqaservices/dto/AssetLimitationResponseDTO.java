@@ -1,4 +1,4 @@
-// LINT_TAG 4092436DA60A3E3284466F8F632A990AAA85C9FF9C83B6B83CA91159F9ED7ACA
+// LINT_TAG DAEE1D3A4DFEBD6330C6AB75FBCCBF414E0B11B0F92154DE485FA5DF44934C09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,7 +24,8 @@ public class AssetLimitationResponseDTO extends BaseDTO {
     private String toolLimitationCode;
      private String toolLimitationDesc;
      private String businessUnit;
-     private String status;
+     @JsonProperty("rstatus")
+     private String rstatus;
      private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -90,12 +92,11 @@ public class AssetLimitationResponseDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
-
 }

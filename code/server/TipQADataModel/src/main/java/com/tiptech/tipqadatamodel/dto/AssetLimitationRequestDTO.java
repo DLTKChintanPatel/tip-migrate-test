@@ -1,10 +1,12 @@
-// LINT_TAG FB72717E77CF5FA49A63AE8E8D2E5D38A83D23EDE7B864D8FE66746A4660279B
+// LINT_TAG AB82C12AFB76D460C6B6F4B874A265649DE5985BB0B8749281E23CC11F072CE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
@@ -15,7 +17,8 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
     public String toolLimitationCode;
     public String toolLimitationDesc;
     public String businessUnit;
-    public String status;
+    @JsonProperty("rstatus")
+    public String rstatus;
     public boolean isNew;
 
     public String getToolLimitationCode() {
@@ -42,12 +45,12 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
 
     public boolean isIsNew() {
@@ -62,7 +65,7 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
 
     @Override
     public String toString() {
-        return "AssetLimitationRequestDTO{" + "toolLimitationCode=" + toolLimitationCode + ", toolLimitationDesc=" + toolLimitationDesc + ", businessUnit=" + businessUnit + ", status=" + status + ", isNew=" + isNew + '}';
+        return "AssetLimitationRequestDTO{" + "toolLimitationCode=" + toolLimitationCode + ", toolLimitationDesc=" + toolLimitationDesc + ", businessUnit=" + businessUnit + ", status=" + rstatus+ ", isNew=" + isNew + '}';
     }
 
 }

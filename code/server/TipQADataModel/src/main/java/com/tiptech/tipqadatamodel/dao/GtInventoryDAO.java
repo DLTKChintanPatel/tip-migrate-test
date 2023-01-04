@@ -1,4 +1,4 @@
-// LINT_TAG 97FBAC695CCB68E78459AC0D367DB8572260F17C5F882370AE2ACFB2A0C04831
+// LINT_TAG 62992596C6BA7DCEED6C5C81B79DA059C803D86858EDCA4E2FA648B294B1FA76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -54,7 +55,8 @@ public class GtInventoryDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "qtyOnHand", qtyOnHand));
         }
         if (!isNull(lastActivity)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "lastActivity", lastActivity));
+            conditions.add(new QueryCondition(ConditionType.GE, "lastActivity", lastActivity));
+            conditions.add(new QueryCondition(ConditionType.LT, "lastActivity", DateUtils.addDay(lastActivity, 1) ));
         }
         if (!isNull(reorderQty)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "reorderQty", reorderQty));
@@ -252,7 +254,7 @@ public class GtInventoryDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-        for (Object item[] : queryResponse) {
+        for (Object[] item : queryResponse) {
             assetInventoryDTO asset = new assetInventoryDTO(item, req.getToolOptions());
             response.add(asset);
         }

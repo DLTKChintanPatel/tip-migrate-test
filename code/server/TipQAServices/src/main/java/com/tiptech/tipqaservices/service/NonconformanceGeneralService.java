@@ -1,4 +1,4 @@
-// LINT_TAG DF7254C5B9D7A14EFADFE649FB043055353C1305011A1D4369545BCDC8CA00E8
+// LINT_TAG 65C18FFDA2A060FA38F6D102AB6E9EF473569A35F2383839241FCFCD399118AD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -539,6 +539,8 @@ public class NonconformanceGeneralService extends BaseDAO {
                 if (request.getOldRecordKey() != 0) {
                     nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getOldRecordKey());
                 }
+                request.getTaskPlanTemplateLowerData().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                request.getTaskPlanTemplateLowerData().get(i).setWhoModified(userInfo.getLoginId());
                 NcTaskPlanTemplateLower ncTaskPlanTemplateLower = new NcTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), ncTaskPlanTemplateLower);
                 ncTaskPlanTemplateLower.setOrigBusinessUnit(ncTaskCodeData.getBusinessUnit());
@@ -590,6 +592,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             obj.setTemplateUlsn(ncTaskPlanTemplateUpperNext.getNextId());
         }
         obj.setDateModified(dateUtils.getCurrentUTCDate());
+        obj.setWhoModified(userInfo.getLoginId());
         nonconformanceGeneralDAO.saveTaskPlanUpperData(obj);
         TemplateNameListRequestDTO res = new TemplateNameListRequestDTO();
         res.setTemplateName(request.getLastQueriedTemplateName());
@@ -663,10 +666,11 @@ public class NonconformanceGeneralService extends BaseDAO {
                         break;
                     }
                     rel.setOrigBusinessUnit(factoryCodeData.getBusinessUnit());
+                    rel.setDateModified(dateUtils.getCurrentUTCDate());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_FACTORY_CODE");
-                    break;
+                    return response;
                 }
             }
             if(isNullorEmpty(response.getMessage())) {
@@ -767,6 +771,8 @@ public class NonconformanceGeneralService extends BaseDAO {
                         break;
                     }
                     rel.setOrigBusinessUnit(defectCodeData.getBusinessUnit());
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setDateModified(dateUtils.getCurrentUTCDate());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_DEFECT_CODE");
@@ -1071,6 +1077,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         break;
                     }
                     rel.setOrigBusinessUnit(projectCodeData.getBusinessUnit());
+                    rel.setDateModified(dateUtils.getCurrentUTCDate());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_PROJECT_CODE");

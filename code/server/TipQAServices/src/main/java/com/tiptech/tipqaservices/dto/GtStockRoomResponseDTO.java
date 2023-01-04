@@ -1,4 +1,4 @@
-// LINT_TAG 84B194A24C416F819FF18B0F11C3263E7B551FF255A25F2E9FA9E28CC0FDA1FF
+// LINT_TAG F654BD57C2DF4E3AB54A2A98D19D7CC1EB5F6F293E40217F2511BC5EE7383E67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,7 @@ public class GtStockRoomResponseDTO  extends BaseDTO{
      private String stockRoomDesc;
      private String empNumScanOnly;
      private String businessUnit;
-     private String status;
+     private String RStatus;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -78,12 +78,12 @@ public class GtStockRoomResponseDTO  extends BaseDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
     
     

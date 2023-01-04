@@ -1,4 +1,4 @@
-// LINT_TAG 3341B3498A68AF7F73C8BDF382D3EE48A906B986782A8B107F85126BBD58C512
+// LINT_TAG F225B7800F9F1D709EC0812A588F40FFBD8E97369D37D07FE2F15F7567B01F6C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -379,6 +379,7 @@ public class NcTypeHistDTO {
     private String binLocationValidate;
     private String suppressMrpDispUpdates;
     private String validateOnSubassyAppliesTo;
+    private String editReportableOnDispTab;
     // from ext
     private String lockCommodity;
     private String lockPnRevFldGen;

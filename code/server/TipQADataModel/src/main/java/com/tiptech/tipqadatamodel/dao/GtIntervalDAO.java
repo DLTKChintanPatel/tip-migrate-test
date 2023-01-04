@@ -1,4 +1,4 @@
-// LINT_TAG 3E209D0162B978D478D2A2BCD4B487D0624E9D57358D1340762248991274BFDB
+// LINT_TAG 744ACD1BC3B8FD2186B2075CCE95BA4A8F0F7C477E5B18B28391941DDCD82072
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,8 +66,8 @@ public class GtIntervalDAO {
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-         if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+         if(!StringHelper.isNullorEmpty(req.getRstatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRstatus()));
         }
         
         List<GtInterval> list = cr.list();

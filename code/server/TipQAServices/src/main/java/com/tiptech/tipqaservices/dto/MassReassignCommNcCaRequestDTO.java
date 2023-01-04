@@ -15,7 +15,7 @@ public class MassReassignCommNcCaRequestDTO {
     private List<MassReassCommNcCaRequestObj> recordsToBeUpdated;
     private String moduleDescText;
     private String actionHistText;
-    private String moduelType;
+    private String moduleType;
     private String tagType;
     private String businessUnit;
 
@@ -43,12 +43,12 @@ public class MassReassignCommNcCaRequestDTO {
         this.actionHistText = actionHistText;
     }
 
-    public String getModuelType() {
-        return moduelType;
+    public String getModuleType() {
+        return moduleType;
     }
 
-    public void setModuelType(String moduelType) {
-        this.moduelType = moduelType;
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
     }
 
     public String getTagType() {

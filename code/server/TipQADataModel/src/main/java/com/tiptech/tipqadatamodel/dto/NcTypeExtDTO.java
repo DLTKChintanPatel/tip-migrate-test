@@ -1,4 +1,4 @@
-// LINT_TAG B606446456DF7B59DB97564C22B7921D43E8A0B4E64698EFF78CC6F43EEB9344
+// LINT_TAG 37EB0A3AA621C0057F5BE2E2ACC25B53F5049EF16D8B6D447F76553A5AAFC364
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -380,6 +380,7 @@ public class NcTypeExtDTO {
     private String suppressMrpDispUpdates;//360
     private String validateOnSubassyAppliesTo;
     private String editDateDueWoReverse;
+    private String editReportableOnDispTab;
     // ext only fields
     private String lockCommodity;
     private String lockPnRevFldGen;

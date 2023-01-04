@@ -1,7 +1,8 @@
-// LINT_TAG A3816C67E418DC46CDD6EEDDB75636A4C63E7EBBBDA4B2E4D3121DCF4D9BD083
+// LINT_TAG D202EC6ADEC5A76CEBD5FEB9860987E0FE59D4AF82898E7540256D22F654C001
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -21,6 +22,7 @@ public class ChCostWorkType  extends DomainBase {
     private String costWorkType;
     private String businessUnit;
     private String costWorkTypeDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)

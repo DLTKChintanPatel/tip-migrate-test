@@ -1,4 +1,4 @@
-// LINT_TAG EBD7D78FF7770FD2486380E9926A9E6CD023DEDDE9009A584C1F1076887C7DDC
+// LINT_TAG 5582F37F0B83F08AADD0D62AE8F73DEEC5D97CAFFA10FA0A80C238BC6B29A7F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
     private String forceFailChain;
     private String forceNcCreation;
     private String useForExcessiveDelidding;
-    private String useForEscessiveRework;
+    private String useForExcessiveRework;
     private String forceCompDetails;
     private String assembly;
     private String componentDefect;
@@ -95,12 +95,12 @@ public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
         this.useForExcessiveDelidding = useForExcessiveDelidding;
     }
 
-    public String getUseForEscessiveRework() {
-        return useForEscessiveRework;
+    public String getUseForExcessiveRework() {
+        return useForExcessiveRework;
     }
 
-    public void setUseForEscessiveRework(String useForEscessiveRework) {
-        this.useForEscessiveRework = useForEscessiveRework;
+    public void setUseForExcessiveRework(String useForExcessiveRework) {
+        this.useForExcessiveRework = useForExcessiveRework;
     }
 
     public String getForceCompDetails() {

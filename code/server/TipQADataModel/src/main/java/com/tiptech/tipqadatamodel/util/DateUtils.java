@@ -1,4 +1,4 @@
-// LINT_TAG 4B269F06125FFCFCF80B5A43AA6F052519FEB340A69705E59401752D8473F909
+// LINT_TAG 92279F59F734C1CB3AA573E1E74BE90728506633A9574A6A9F3E08C61AF4DB7
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -869,6 +869,12 @@ public class DateUtils {
         DateFormat dateFormat = new SimpleDateFormat(pattern);
         String strDate = dateFormat.format(date);
         return strDate;
+    }
+
+    public String convertDateToString(Date calenderDate, String format) {
+        SimpleDateFormat convertedFormat = new SimpleDateFormat(format);
+        String convertedDateString = convertedFormat.format(calenderDate);
+        return convertedDateString;
     }
 }
 

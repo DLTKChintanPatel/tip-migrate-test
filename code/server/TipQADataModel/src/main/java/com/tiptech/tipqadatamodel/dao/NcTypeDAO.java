@@ -1,4 +1,4 @@
-// LINT_TAG 23638861FA65F1AA7F8C4F34249D3DDEA9D064DDF7E22DC16D4BD31ACE6E82FE
+// LINT_TAG 969B00389249990E2C22009BAF84407C52001BDB97A078DFF7869723B88DB5A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
-import com.tiptech.tipqadatamodel.dto.caRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;

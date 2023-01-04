@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
  *
  * @author rs
  */
-public class caRelationDTO {
+public class CaRelationDTO {
     private String type;
     private String typeDesc;
     private String businessUnit;

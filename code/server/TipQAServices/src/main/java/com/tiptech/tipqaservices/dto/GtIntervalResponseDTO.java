@@ -1,4 +1,4 @@
-// LINT_TAG E94E842AEFE6F6ABCAFFB9B575ACE533F63F83B5CC702B491F09412B01190B62
+// LINT_TAG 39A4DF209CFA8D2F9D4FF8124ABCC2915E58C023787DE7B0BDBBDAFC7B1C94B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -25,7 +26,8 @@ public class GtIntervalResponseDTO extends BaseDTO {
      private String intervalDesc;
      private String alwInterQtyCheckInUpdate;
      private String alwInterQtyPmUpdate;
-     private String status;
+     @JsonProperty("rstatus")
+     private String rstatus;
     private String businessUnit;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -80,12 +82,12 @@ public class GtIntervalResponseDTO extends BaseDTO {
         this.alwInterQtyPmUpdate = alwInterQtyPmUpdate;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
 
     public String getBusinessUnit() {

@@ -1,4 +1,4 @@
-// LINT_TAG F8ED9355EEDD619ADD13BB673CC458170182D758C82A6A00FF2470EFED6FAA3A
+// LINT_TAG B0F61F265677C2AFC58B7FD64ABB9DB3966AF1B28C328F7D5F293564E27373CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,7 +24,8 @@ public class GtFedSupplyClassResponseDTO extends BaseDTO{
     private String fedSupplyClass;
      private String fedSupplyClassDesc;
      private String businessUnit;
-     private String status;
+     @JsonProperty("rstatus")
+     private String rstatus;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -69,13 +71,11 @@ public class GtFedSupplyClassResponseDTO extends BaseDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
-     
-     
 }

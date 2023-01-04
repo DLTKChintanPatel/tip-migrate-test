@@ -1,4 +1,4 @@
-// LINT_TAG 9D065960D69F3A72C2AB420DBC45EAF2C554B980F6B6E9FB6F1A1AC75101C2B9
+// LINT_TAG 2505376401B8E11E1B0C758AB20070874CDF32848DD36746680255A9FA39BF94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
@@ -207,7 +207,7 @@ public class NcTypeController {
     }
     
     @RequestMapping(value = "nc/updateNcTypeCaRelation", method = RequestMethod.PUT)
-    public @ResponseBody NcTypeCaRelationResponseDTO updateNcTypeCaRelation(@RequestBody updateNcTypeCaRelationRequestDTO request){
+    public @ResponseBody NcTypeCaRelationResponseDTO updateNcTypeCaRelation(@RequestBody UpdateNcTypeCaRelationRequestDTO request){
         NcTypeCaRelationResponseDTO response = null;
         try {
             response = ncTypeService.updateNcTypeCaRelation(request);

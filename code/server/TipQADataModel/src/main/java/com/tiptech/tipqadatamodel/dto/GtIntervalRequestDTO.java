@@ -1,10 +1,12 @@
-// LINT_TAG 3E5F1FC6ED263D44CE99C3FD958FDBA9965A7D925F4AE338DC55023283D3A193
+// LINT_TAG DB70F36BEF7056EC2AB5E27C242275C99E68260EFDF6B507B78C1864D2C95343
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
@@ -17,7 +19,8 @@ public class GtIntervalRequestDTO extends BaseRequestDTO {
      private String alwInterQtyCheckInUpdate;
      private String alwInterQtyPmUpdate;
      private String businessUnit;
-     private String status;
+    @JsonProperty("rstatus")
+     private String rstatus;
      private boolean isNew;
 
     public String getIntervalType() {
@@ -60,15 +63,22 @@ public class GtIntervalRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
 
-    
+    public boolean isNew() {
+        return isNew;
+    }
+
+    public void setNew(boolean aNew) {
+        isNew = aNew;
+    }
+
     public boolean isIsNew() {
         return isNew;
     }

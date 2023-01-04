@@ -1,4 +1,4 @@
-// LINT_TAG CB801E0A5E8EA0A293BD0274E1D278EBBFDE719776292E02D2E59F68D20F5F8E
+// LINT_TAG D2A479D874720242CF8AF0D8E550A2ED14F9DF9EAFABD9A67216C26B0CA86895
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3301,8 +3301,11 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaTaskPlanDTO> responseList = new ArrayList<>();
         List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
         List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCorrect().getCasn(), null);
+        Correct correct = request.getCorrect();
+        correct.setWhoModified(utilService.getCurrentLoginId());
+        correct.setDateModified(dateUtils.getCurrentUTCDate());
 
-        boolean isSuccess = correctiveActionDAO.updateCaRecord(request.getCorrect());
+        boolean isSuccess = correctiveActionDAO.updateCaRecord(correct);
         if (isSuccess) {
             copyProperties(request, req);
             req.setSelectedCaType(request.getCaType());
@@ -3549,6 +3552,8 @@ public class CorrectiveActionService extends BaseDAO {
 //                if (request.getOldRecordKey() != 0) {
 //                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
 //                }
+                request.getTaskPlanTemplateLowerData().get(i).setWhoModified(userInfo.getLoginId());
+                request.getTaskPlanTemplateLowerData().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
                 caTaskPlanTemplateLower.setOrigBusinessUnit(caCodeData.getBusinessUnit());
@@ -3601,6 +3606,8 @@ public class CorrectiveActionService extends BaseDAO {
                 return response;
             }
         }
+        request.setDateModified(dateUtils.getCurrentUTCDate());
+        request.setWhoModified(userInfo.getLoginId());
         copyProperties(request, obj);
         if (obj.getTemplateUlsn() == 0) {
             caTaskPlanTemplateUpperNext = getNext("CA_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");

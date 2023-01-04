@@ -1,4 +1,4 @@
-// LINT_TAG 528B6DEC4148F55837F7FA9277801774CBB46CC67271B20D637463C42BE29AAB
+// LINT_TAG 7D81A8BED6E8AB7818D103695422D306D7DF819D1BC2B62347E99299F1802E1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,8 +52,8 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        if (!StringHelper.isNullorEmpty(req.getRstatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRstatus()));
         }
         cr.addOrder(Order.asc("fedSupplyClass"));
         List<GtFedSupplyClass> list = cr.list();

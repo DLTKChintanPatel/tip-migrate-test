@@ -1,4 +1,4 @@
-// LINT_TAG 6329040BD45D69696FD3B804E679BCB844B565B81D68369A1B5184B04A8109F8
+// LINT_TAG B2F5FD6022542FBE7055FB9592F2D5F7FD3E52815F2D435576DEBD410FF7DEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3567,7 +3567,7 @@ public class CommonCodeMaintService {
             AssetLimitationResponseDTO assetLimitationResponseDTO = new AssetLimitationResponseDTO();
             assetLimitationResponseDTO.setToolLimitationCode(tl.getToolLimitationCode());
             assetLimitationResponseDTO.setToolLimitationDesc(tl.getToolLimitationDesc());
-            assetLimitationResponseDTO.setStatus(tl.getRStatus());
+            assetLimitationResponseDTO.setRstatus(tl.getRStatus());
             assetLimitationResponseDTO.setDateRevised(tl.getDateRevised());
             assetLimitationResponseDTO.setRevisedBy(tl.getRevisedBy());
             assetLimitationResponseDTO.setBusinessUnit(tl.getBusinessUnit());
@@ -3601,7 +3601,7 @@ public class CommonCodeMaintService {
         GtToolLimitations gtToolLimitations;
 
         if(req.isIsNew()) {
-            gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getStatus());
+            gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getRstatus());
             gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
             gtToolLimitations.setRevisedBy(userInfo.getLoginId());
             gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
@@ -3614,7 +3614,7 @@ public class CommonCodeMaintService {
             gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
-        response.setStatus(gtToolLimitations.getRStatus());
+        response.setRstatus(gtToolLimitations.getRStatus());
         response.setBusinessUnit(gtToolLimitations.getBusinessUnit());
         response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
         response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
@@ -3627,7 +3627,7 @@ public class CommonCodeMaintService {
     public AssetLimitationResponseDTO deleteAssetLimitation(AssetLimitationRequestDTO req) throws Exception {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
         
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRstatus())) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtToolLimitations.class,
                     "toolLimitationCode",
@@ -3648,7 +3648,7 @@ public class CommonCodeMaintService {
         if(gtToolLimitations != null) {
             gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
             gtToolLimitations.setRevisedBy(userInfo.getLoginId());
-            gtToolLimitations.setRStatus(req.getStatus());
+            gtToolLimitations.setRStatus(req.getRstatus());
             gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
         } else {
             // msg
@@ -3898,7 +3898,7 @@ public class CommonCodeMaintService {
             GtStockRoomResponseDTO gtStockRoomResponseDTO = new GtStockRoomResponseDTO();
             gtStockRoomResponseDTO.setStockRoom(sr.getStockRoom());
             gtStockRoomResponseDTO.setStockRoomDesc(sr.getStockRoomDesc());
-            gtStockRoomResponseDTO.setStatus(sr.getRStatus());
+            gtStockRoomResponseDTO.setRStatus(sr.getRStatus());
             gtStockRoomResponseDTO.setBusinessUnit(sr.getBusinessUnit());
             GtStockRoomExt ext = gtStockRoomDAO.getStockRoomExt(sr.getStockRoom(), req.getBusinessUnit(), businessUnits);
             if(ext != null) {
@@ -3935,7 +3935,7 @@ public class CommonCodeMaintService {
         GtStockRoom gtStockRoom;
         if (req.isIsNew()) {
             gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
-                    req.getBusinessUnit(), req.getStatus());
+                    req.getBusinessUnit(), req.getRStatus());
             dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
         } else {
             gtStockRoom = codeMaintenanceUtilDAO.querySingleCode(
@@ -3948,7 +3948,7 @@ public class CommonCodeMaintService {
             dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
         }
         copyProperties(dto, response);
-        response.setStatus(dto.getRStatus());
+        response.setRStatus(dto.getRStatus());
         
         return response;
     }
@@ -3956,7 +3956,7 @@ public class CommonCodeMaintService {
     public GtStockRoomResponseDTO deleteStockRoom(GtStockRoomRequestDTO req) throws Exception {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
 
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRStatus())) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtStockRoom.class,
                     "stockRoom",
@@ -3983,7 +3983,7 @@ public class CommonCodeMaintService {
         /* if (gtStockRoom != null) {
          * gtStockRoomDAO.deleteStockRoom(gtStockRoom); } return response; */
         if(gtStockRoom != null) {
-            gtStockRoom.setRStatus(req.getStatus());
+            gtStockRoom.setRStatus(req.getRStatus());
             gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
             GtStockRoomExt ext = new GtStockRoomExt(gtStockRoom.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), gtStockRoom.getBusinessUnit());
             gtStockRoomDAO.saveOrUpdate(ext);
@@ -4007,7 +4007,7 @@ public class CommonCodeMaintService {
             gtLocationResponseDTO.setLocationDesc(sr.getLocationDesc());
             gtLocationResponseDTO.setStockRoom(sr.getStockRoom());
             gtLocationResponseDTO.setGtype(sr.getGtype());
-            gtLocationResponseDTO.setStatus(sr.getRStatus());
+            gtLocationResponseDTO.setRStatus(sr.getRStatus());
             gtLocationResponseDTO.setPrimaryGtLocationContact(sr.getPrimaryGtLocationContact());
             gtLocationResponseDTO.setSecondaryGtLocationContact(sr.getSecondaryGtLocationContact());
             gtLocationResponseDTO.setAlternateGtLocationContact(sr.getAlternateGtLocationContact());
@@ -4053,7 +4053,7 @@ public class CommonCodeMaintService {
         if (req.isIsNew()) {
             gtLocation = new GtLocation();
             BeanUtils.copyProperties(req, gtLocation);
-            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setRStatus(req.getRStatus());
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
@@ -4061,13 +4061,13 @@ public class CommonCodeMaintService {
             gtLocation= gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
             String[] ignoreProps = {"gtLocationPk"};
             BeanUtils.copyProperties(req, gtLocation, ignoreProps);
-            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setRStatus(req.getRStatus());
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
         }
         BeanUtils.copyProperties(gtLocation, response);
-        response.setStatus(gtLocation.getRStatus());
+        response.setRStatus(gtLocation.getRStatus());
         
         return response;
     }
@@ -4075,7 +4075,7 @@ public class CommonCodeMaintService {
     public GtLocationResponseDTO deleteStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
 
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRStatus())) {
             Map<String, String> propertyMap  = new HashMap<String, String>();
             propertyMap.put("location", req.getLocation());
             propertyMap.put("gtype", req.getGtype());
@@ -4100,7 +4100,7 @@ public class CommonCodeMaintService {
         if(gtLocation != null) {
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());
-            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setRStatus(req.getRStatus());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
         }
         return response;
@@ -4460,7 +4460,7 @@ public class CommonCodeMaintService {
             gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
             gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
             gtIntervalResponseDTO.setAlwInterQtyPmUpdate(iv.getAlwInterQtyPmUpdate());
-            gtIntervalResponseDTO.setStatus(iv.getRStatus());
+            gtIntervalResponseDTO.setRstatus(iv.getRStatus());
             gtIntervalResponseDTO.setBusinessUnit(iv.getBusinessUnit());
             gtIntervalResponseDTO.setDateRevised(iv.getDateRevised());
             gtIntervalResponseDTO.setRevisedBy(iv.getRevisedBy());
@@ -4494,7 +4494,7 @@ public class CommonCodeMaintService {
         if(req.isIsNew()) {
             gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
                     req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
-                    req.getBusinessUnit(), req.getStatus());
+                    req.getBusinessUnit(), req.getRstatus());
             if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
                 gtInterval.setAlwInterQtyCheckInUpdate("F");
             }
@@ -4532,7 +4532,7 @@ public class CommonCodeMaintService {
     public GtIntervalResponseDTO deleteIntervalType(GtIntervalRequestDTO req) throws Exception {
         GtIntervalResponseDTO response = new GtIntervalResponseDTO();
         
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRstatus())) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtInterval.class,
                     "intervalType",
@@ -4559,7 +4559,7 @@ public class CommonCodeMaintService {
         if(gtInterval != null) {
             gtInterval.setRevisedBy(userInfo.getLoginId());
             gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
-            gtInterval.setRStatus(req.getStatus());
+            gtInterval.setRStatus(req.getRstatus());
             gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, false);
         }
         return response;
@@ -4579,7 +4579,7 @@ public class CommonCodeMaintService {
             GtFedSupplyClassResponseDTO gtFedSupplyClassResponseDTO = new GtFedSupplyClassResponseDTO();
             gtFedSupplyClassResponseDTO.setFedSupplyClass(fc.getFedSupplyClass());
             gtFedSupplyClassResponseDTO.setFedSupplyClassDesc(fc.getFedSupplyClassDesc());
-            gtFedSupplyClassResponseDTO.setStatus(fc.getRStatus());
+            gtFedSupplyClassResponseDTO.setRstatus(fc.getRStatus());
             gtFedSupplyClassResponseDTO.setBusinessUnit(fc.getBusinessUnit());
             gtFedSupplyClassResponseDTO.setDateRevised(fc.getDateRevised());
             gtFedSupplyClassResponseDTO.setRevisedBy(fc.getRevisedBy());
@@ -4611,7 +4611,7 @@ public class CommonCodeMaintService {
 
         GtFedSupplyClass gtFedSupplyClass;
         if (req.isIsNew()) {
-            gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getStatus());
+            gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getRstatus());
             gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
             gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
             gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
@@ -4625,12 +4625,13 @@ public class CommonCodeMaintService {
             gtFedSupplyClass.setFedSupplyClassDesc(req.getFedSupplyClassDesc());
             gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
             gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
+            gtFedSupplyClass.setRStatus(req.getRstatus());
             gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
         }
         response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
         response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
         response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-        response.setStatus(gtFedSupplyClass.getRStatus());
+        response.setRstatus(gtFedSupplyClass.getRStatus());
         response.setRevisedBy(gtFedSupplyClass.getRevisedBy());
         response.setDateRevised(gtFedSupplyClass.getDateRevised());
         
@@ -4640,7 +4641,7 @@ public class CommonCodeMaintService {
     public GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(GtFedSupplyClassRequestDTO req) throws Exception {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
         
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRstatus())) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtFedSupplyClass.class,
                     "fedSupplyClass",
@@ -4667,7 +4668,7 @@ public class CommonCodeMaintService {
         if(gtFedSupplyClass != null) {
             gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
             gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
-            gtFedSupplyClass.setRStatus(req.getStatus());
+            gtFedSupplyClass.setRStatus(req.getRstatus());
             gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
         }
         return response;
@@ -5033,7 +5034,7 @@ public class CommonCodeMaintService {
             GtToolFamilyResponseDTO gtToolFamilyResponseDTO = new GtToolFamilyResponseDTO();
 
             gtToolFamilyResponseDTO.setToolFamily(gtToolFam.getToolFamily());
-            gtToolFamilyResponseDTO.setStatus(gtToolFam.getRStatus());
+            gtToolFamilyResponseDTO.setRStatus(gtToolFam.getRStatus());
             gtToolFamilyResponseDTO.setBusinessUnit(gtToolFam.getBusinessUnit());
             gtToolFamilyResponseDTO.setToolFamilyDesc(gtToolFam.getToolFamilyDesc());
             gtToolFamilyResponseDTO.setRevision(gtToolFam.getRevision());
@@ -5098,11 +5099,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolFamily gtToolFamily = null;
 
-        if(req.getStatus().equals("I")) {
+        if(req.getRStatus().equals("I")) {
             gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "I", businessUnits);
             gtToolFamily.setRStatus("A");
 
-        } else if(req.getStatus().equals("A")) {
+        } else if(req.getRStatus().equals("A")) {
             long associationCount = gtMasterDAO.getGtMasterAssociatedWithToolFamily(req.getToolFamily());
             if (associationCount > 0) {
                 response.setMessage("CANNOT_DELETE_ASSET_FAMILY");
@@ -8405,7 +8406,7 @@ public class CommonCodeMaintService {
 
     public MassReassCommNcCaReesponseDTO performMassReassCommForNcCa(MassReassignCommNcCaRequestDTO request) throws Exception {
         MassReassCommNcCaReesponseDTO response = new MassReassCommNcCaReesponseDTO();
-        switch(request.getModuelType()){
+        switch(request.getModuleType()){
             case "NC":
                 nonconformanceService.performMassReassCommForNc(request, response);
                 break;

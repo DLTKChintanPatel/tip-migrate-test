@@ -1,8 +1,9 @@
-// LINT_TAG 5A387B083C917EDA9111A051EE8CCBB817A67091140F4228D118B51A335E5D25
+// LINT_TAG 365A5CCBE995960DEB237DB0C88FE8231B0F527F305AAF56FCE9165784F4CA48
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -40,6 +41,7 @@ public class TmCourseTemplates  extends DomainBase {
      private Long ctMtsn;
      private long attachmentGrp;
      private String businessUnit;
+    @JsonProperty("RStatus")
      private String RStatus;
      private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)

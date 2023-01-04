@@ -1,4 +1,4 @@
-// LINT_TAG BA62AAD138FB2B57FD1208720D8604B72F4A781BF9146894B15D1213BF9AB3FB
+// LINT_TAG 26C435DA58646E494B33FF8B2332AD7E08053DC3D4C495014BB8AE7090ED5180
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,7 @@ public class GtToolFamilyResponseDTO extends BaseDTO {
      @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
-     private String status;
+     private String RStatus;
      private String activateFreqAdj;
      private String reqCalAdjustment;
      private Date gtCronRunDate;
@@ -128,12 +128,12 @@ public class GtToolFamilyResponseDTO extends BaseDTO {
         this.whoModified = whoModified;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
     

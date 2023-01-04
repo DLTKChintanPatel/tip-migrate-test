@@ -1,3 +1,4 @@
+// LINT_TAG A35F2AD4132EEB6CA5578729FEF5B786A94E883FFAFC9090AF61523DBC86A6E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +25,7 @@ public class GtToolFamilyRequestDTO extends BaseRequestDTO{
      private Long maxFreq;
      private Date dateModified;
      private String whoModified;
-     private String status;
+     private String RStatus;
      private String activateFreqAdj;
      private String reqCalAdjustment;
      private Date gtCronRunDate;
@@ -119,12 +120,12 @@ public class GtToolFamilyRequestDTO extends BaseRequestDTO{
         this.whoModified = whoModified;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
     

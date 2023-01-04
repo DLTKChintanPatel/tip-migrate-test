@@ -1,4 +1,4 @@
-// LINT_TAG A112ABE7EC76C5616E30752BE3844ACD4DB25B130B8EC71F0548C8118392C207
+// LINT_TAG 734C2FDAB94C59C60C239438F47F02A61EE5EE99F182FBDDC17E7CA329CE9EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -433,7 +433,7 @@ public class NcTypeService {
         return isRelationExist;
     }
     
-    public NcTypeCaRelationResponseDTO updateNcTypeCaRelation(updateNcTypeCaRelationRequestDTO req) throws Exception{
+    public NcTypeCaRelationResponseDTO updateNcTypeCaRelation(UpdateNcTypeCaRelationRequestDTO req) throws Exception{
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         //List<String> caTypes = new ArrayList<>();
         Set<String> caTypes = new HashSet(); 
