@@ -1,0 +1,173 @@
+// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
+'use strict';
+
+import { Injectable } from '@angular/core';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { FmeRecord } from '../../../common/dataservice/domain/FmeRecord.model';
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+
+export type FmeEscalationDomainEventTypes = DomainEventTypes;
+
+@Injectable({
+  providedIn: 'root',
+})
+export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeRecord, FmeEscalationDomainEventTypes> {
+    currentRecordIndex: number;
+    currentGridResults: (FmeRecord) [];
+    recordEdited: boolean;
+    currentSelectedRecord: FmeRecord;
+    originalGridData: (FmeRecord) [];
+    newRecord: boolean;
+    queryData: QueryType;
+    queriedData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+
+    constructor () {
+        super();
+        this.buIndependent = false;
+        this.menuAccessKey = 'FMEfrmFmeEscalation1108';
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.fmeescalation", "RESULT");
+        this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    }
+
+    clear () {
+        this.queryData = {
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+        };
+        this.queriedData = {};
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.originalGridData = [];
+        this.currentGridResults = [];
+        this.currentSelectedRecord = {};
+        this.currentRecordIndex = -1;
+    
+    }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+
+    getCurrentGridResults() {
+        return this.currentGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: FmeRecord[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentGridResults(currentGridResults: FmeRecord[]) {
+        this.currentGridResults = currentGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: FmeRecord) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
+
+    isBuIndependent() {
+        return this.buIndependent;
+    }
+
+    getMenuAccessKey() {
+        return this.menuAccessKey;
+    }
+
+    getTabInfoList() {
+        return this.tabInfoList;
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
+    getNewRecord(userData: any) {
+        return {
+            "whoModified": userData.loginId
+        };
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
+
+    isViewOnly() {
+        return this.viewOnly;
+    }
+
+    setRecordEdited(recordEdited: boolean) {
+        this.recordEdited = recordEdited;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
+    }
+
+    clearQueryData(){
+        this.queryData = {};
+
+    }
+
+}
+
+
+interface QueryType {
+    fmeType?: string[];
+    fmeNumber?: string;
+    nextEscDate?: Date;
+    selectedStatus?: string[];
+}

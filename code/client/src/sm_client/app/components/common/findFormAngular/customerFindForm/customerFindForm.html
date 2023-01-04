@@ -1,0 +1,81 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CUSTOMER}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCustomers()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="customerGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCustomers()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.CUSTOMER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/>
+                <datalist id="customerNumberMRUList">
+                    <option  *ngFor="let mruData of customerNumberMRUValues" [value]="mruData"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.CUSTOMER_NAME}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.customerName"  name="none" autocomplete="off"/>
+            </div>
+        </div>     
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.CUSTOMER_NAME2}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.customerName2"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.CITY}}</label>
+            </div>
+            <div class="col-sm-5">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.city"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.STATE}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.state"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.COUNTRY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.country"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.HOST_ADDRESS_ID}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.hostAddressId" name="none"
+                    autocomplete="off" />
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickCustomerOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="customerGridClickCancel()"
+            (onOkClicked)="clickCustomerOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

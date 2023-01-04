@@ -1,20 +1,23 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_apqvoidform" style="margin-bottom: 100px">
     <div id="APQVoidFormParentId" class="white-bk">
         <div>
             <div class="row">   
                 <div class="col-md-12 col-sm-12">
                     <div class="pull-right flex-box">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="runQuery()">{{vari[0].QUERY}}</button>
                     </div>
                 </div>
             </div>
-            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+             <div class="tipitem margin-betn-divs"> 
+                <div *ngFor="let element of criticalView; let i = index">
+                    <div [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': criticalView[i].isVisible}" >
+                        <tip-qa-ui [element]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
-                <div style="clear: both;"></div>
-            </div>
+                <div style="clear: both;"></div> 
+             </div> 
         </div>
     </div>
 </div>

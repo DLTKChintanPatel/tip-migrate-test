@@ -5,7 +5,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import grid from '../../grid/grid';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import cmTaskPlanComponent from './cmTaskPlan.component.js';
 import cmTaskPlanService from './cmTaskPlan.svc';
 import zoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';

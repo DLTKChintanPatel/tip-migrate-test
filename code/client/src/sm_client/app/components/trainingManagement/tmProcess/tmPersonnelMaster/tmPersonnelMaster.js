@@ -13,7 +13,7 @@ import personnelMaster from './personnelMaster/personnelMaster';
 import tmPersonnelMasterDomain from './tmPersonnelMaster.domain';
 import personnelToSkillRelPrompt from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt';
 import Grid from '../../../grid/grid';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import 'angular-ui-sortable';
 
 let tmPersonnelMaster = angular.module('app.tmpersonnelmaster', [

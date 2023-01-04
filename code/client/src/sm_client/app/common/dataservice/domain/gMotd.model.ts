@@ -1,0 +1,32 @@
+import { DomainBase } from '../domain/domainBase.model';
+import { GMotdExt } from '../domain/gMotdExt.model';
+export interface GMotd extends DomainBase {
+    gmotdPk?: number;
+    motdSn?: number;
+    motdTitle?: string;
+    motdMtsn?: number;
+    expireDate?: string;
+    readEveryLogin?: string;
+    appliesToAc?: string;
+    appliesToCa?: string;
+    appliesToGt?: string;
+    appliesToIp?: string;
+    appliesToNc?: string;
+    appliesToRi?: string;
+    appliesToSn?: string;
+    appliesToSpc?: string;
+    appliesToSr?: string;
+    appliesToAm?: string;
+    businessUnit?: string;
+    appliesToCh?: string;
+    appliesToTm?: string;
+    attachmentGrp?: number;
+    appliesToDm?: string;
+    appliesToDmv?: string;
+    dmvUnrestricted?: string;
+    appliesToSpr?: string;
+    appliesToSfe?: string;
+    gMotdExt?: GMotdExt;
+    motdCommentText?: string;
+    commentsUpdated?: boolean;
+}

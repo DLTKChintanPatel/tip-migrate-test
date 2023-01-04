@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './caTaskPlanTemplateFindForm.html!text';
+import template from './caTaskPlanTemplateFindForm.html-modified.js';
 import controller from './caTaskPlanTemplateFindForm.controller';
 
 let caTaskPlanTemplateFindFormComponent = function(){

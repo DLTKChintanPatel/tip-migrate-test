@@ -1,40 +1,38 @@
-<div role="tabpanel" class="tab-pane active" id="tab_ncvoidform" style="margin-bottom: 100px">
-    <div id="NcVoidFormParentId" class="white-bk">
-        <div>
-            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="tipitem margin-betn-divs">
+        <div class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" *ngFor="let element of criticalView; let i = index">
+            <tip-qa-ui [(element)]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
         </div>
+        <div style="clear: both;"></div>
     </div>
-</div>
     
-<!-- General warning model -->
-<div class="modal2" id="warningMessNcVoidQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+</tip-code-maintenance-query>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tip-work-order-find-form
+    [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickedOk($event)">
+</tip-work-order-find-form>
 
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tip-part-number-find-form
+    [lang]="vari[0]" (onOkClicked)="partNumberFindFormClickedOk($event)">
+</tip-part-number-find-form>
 
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tip-commodity-find-form
+    [lang]="vari[0]" (onOkClicked)="commodityFindFormClickedOk($event)">
+</tip-commodity-find-form>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tip-supplier-find-form
+    [lang]="vari[0]" (onOkClicked)="supplierFindFormClickedOk($event)">
+</tip-supplier-find-form>
 
-<tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>
+<tip-receiver-find-form
+    [lang]="vari[0]" (onOkClicked)="receiverFindFormClickedOk($event)">
+</tip-receiver-find-form>
 
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<tip-reassignee-find-form
+    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP">
+</tip-reassignee-find-form>

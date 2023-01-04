@@ -10,7 +10,7 @@ import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.c
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';

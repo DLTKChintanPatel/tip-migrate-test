@@ -1,29 +1,30 @@
-<div id="reporting" class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-3">
-                    <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
-                    <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.customerType" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:0')" />
+                    <label>{{vari[0].CUSTOMER_TYPE}}</label>
+                    <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.customerType" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.customerTypeDesc" autocomplete="off"  name="none"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:1')" />
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.customerTypeDesc" autocomplete="off"  name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:1')" />
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <dx-check-box [(value)]="domain.queryData.usingChildren" [visible]="showChildBUCheckBox()" text="{{vari[0].INCLUDE_CHILD_BU}}"></dx-check-box>
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                    <dx-check-box [(value)]="domain.queryData.active" text="{{vari[0].ACTIVE}}"></dx-check-box>
                 </label>
-                <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

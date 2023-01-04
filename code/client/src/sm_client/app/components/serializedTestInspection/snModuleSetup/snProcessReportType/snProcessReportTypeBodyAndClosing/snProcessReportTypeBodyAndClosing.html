@@ -1,0 +1,21 @@
+<div id="body" class=" white-bk" style="padding:20px">
+    <fieldset [disabled]="isFieldReadOnly()">
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-2">
+                <label>{{vari[0].SHOW_FOOTER}}</label>
+                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageFooter"
+                       (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'be6a9358dec60af5bd9e297754184e190adfbdb4116b92e2aa1b6c3609a4235b:0')" />
+            </div>
+            <div class="col-md-9 col-sm-9">
+                <dx-html-editor #footerHtmlEditor
+                                [(value)]="domain.record.bodyText"
+                                [readOnly]="isFieldReadOnly()"
+                ></dx-html-editor>
+            </div>
+            <div class="col-md-1">
+                <label (click)="openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+            </div>
+        </div>
+</fieldset>
+</div>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>

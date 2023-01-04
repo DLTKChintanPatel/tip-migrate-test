@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+            <span *ngIf="!domain.isBuIndependent() && showChildBUCheckBox()">
+                <dx-check-box  [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}} class="dx-check-box-font-fix"
+                               (focus)="helpModalListener(vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:1')"></dx-check-box>
+            </span>
+                <button class="btn btn-md btn-primary" (click)="domain.clearQueryData()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div queryFields class="row">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].PROCESS_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.processCode" capitalize="true" name="none" autocomplete="off" maxlength="20"
+                           (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:0')" >
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.description" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:2')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

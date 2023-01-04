@@ -1,0 +1,36 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_BIN_LOCATION}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findBinLocs()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="binLocationClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findBinLocs()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="BinLocation">{{lang.BIN_LOCATION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" [(ngModel)]="findFormData.binLocationCode"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="BinLocationDesc">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.binLocationCodeDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && binLocationClickOk()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="binLocationClickCancel()"
+            (onOkClicked)="binLocationClickOk()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

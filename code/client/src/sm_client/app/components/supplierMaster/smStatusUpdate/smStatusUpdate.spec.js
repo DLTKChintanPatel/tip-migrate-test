@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smStatusUpdate from './smStatusUpdate';
 import SmStatusUpdateController from './smStatusUpdate.controller';
 import smStatusUpdateComponent from './smStatusUpdate.component';
-import SmStatusUpdateTemplate from './smStatusUpdate.html!text';
+import SmStatusUpdateTemplate from './smStatusUpdate.html-modified.js';
 
 describe('smStatusUpdate', ()=>{
 	let $rootScope,

@@ -1,166 +1,166 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
-    <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
-    <div class="row">
-        <div class="col-sm-9">
-            <div class="row equal-margin">
-                <div class="col-sm-3 text-right">
-                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+    <fieldset [disabled]="isFieldReadOnly()">
+        <div class="row">
+            <div class="col-sm-9">
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.record.caRptType" [disabled]="!domain.newRecord"
+                               (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:0')" >
+                    </div>
                 </div>
-                <div class="col-sm-8">
-                    <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.caRptType" ng-disabled="!vm.domain.newRecord"
-                    ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:0')" >
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].REPORT_SETUP_ORDER}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.caRptTypeOrder"
+                               (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                               (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:1')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" [(ngModel)]="domain.record.businessUnit" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:2')" >
+                    </div>
                 </div>
             </div>
-            <div class="row equal-margin">
-                <div class="col-sm-3 text-right">
-                    <label>{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
-                </div>
-                <div class="col-sm-8">
-                    <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caRptTypeOrder"
-                    ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:1')" >
-                </div>
+            <div class="col-sm-3">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>
+                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.caRptIntExt" value="I" id="I" name="caRptIntExt"
+                                       (focus)="helpModalListener(vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:3')" />
+                                {{vari[0].INTERNAL}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>
+                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.caRptIntExt" value="N" id="N" name="caRptIntExt"
+                                       (focus)="helpModalListener(vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:4')" />
+                                {{vari[0].EXTERNAL}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
-            <div class="row equal-margin">
-                <div class="col-sm-3 text-right">
-                    <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                </div>
-                <div class="col-sm-8">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:2')" >
-                </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].BLANK_LINES}}</legend>
+                    <div class="row">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].IN_HEADER}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.record.dfltLinesHeader"
+                                   (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                                   (focus)="helpModalListener(vari[0].IN_HEADER, 'In_Header', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:5')" >
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].IN_BODY}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.dfltLinesBody"
+                                   (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                                   (focus)="helpModalListener(vari[0].IN_BODY, 'In_Body', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:6')" >
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].IN_FOOTER}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.dfltLinesFooter"
+                                   (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                                   (focus)="helpModalListener(vari[0].IN_FOOTER, 'In_Footer', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:7')" >
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
-        <div class="col-sm-3">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.caRptIntExt" value="I"
-                            id="I" ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:3')"/>
-                            {{vm.vari[0].INTERNAL}}
-                        </label>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.caRptIntExt" value="N"
-                            id="N" ng-focus="vm.helpModalListener(vm.vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:4')"/>
-                            {{vm.vari[0].EXTERNAL}}
-                        </label>
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].BLANK_LINES}}</legend>
-                <div class="row">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_HEADER}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader"
-                        ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:5')" >
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_BODY}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesBody"
-                        ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:6')" >
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_FOOTER}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" validate-number class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter"
-                        ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:7')" >
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].EMAIL_MASS_CAS_TO_SUPPLIER}}</legend>
-                <div class="row">
-                    <div class="col-sm-9">
-                        <div class="row equal-margin">
-                            <div class="col-sm-8 col-sm-offset-2">
-                                <label>{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.caEnableSupEmailDest"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:8')" />
-                            </div>
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-2 text-right">
-                                <label>{{vm.vari[0].HEADER}}</label>
-                            </div>
-                            <div class="col-sm-8">
-                                <input type="text" maxlength="255" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caHeaderMessage"
-                                ng-change="vm.dataModified()" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:9')" >
-                            </div>
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-2 text-right">
-                                <label>{{vm.vari[0].SUBJECT}}</label>
-                            </div>
-                            <div class="col-sm-8">
-                                <input type="text" maxlength="255" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caHeaderSubject"
-                                ng-change="vm.dataModified()" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SUBJECT, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:10')" >
-                            </div>
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-2 text-right">
-                                <label>{{vm.vari[0].FROM}}</label>
-                            </div>
-                            <div class="col-sm-8">
-                                <input type="text" maxlength="255" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caHeaderFrom"
-                                ng-change="vm.dataModified()" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:11')" >
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].EMAIL_TO}}</legend>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <label>
-                                        <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.massEmailSelection" value="Q" id="Q"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:12')" />
-                                            {{vm.vari[0].QUALITY_CONTACT}}
-                                    </label>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].EMAIL_MASS_CAS_TO_SUPPLIER}}</legend>
+                    <div class="row">
+                        <div class="col-sm-9">
+                            <div class="row equal-margin">
+                                <div class="col-sm-8 col-sm-offset-2">
+                                    <label>{{vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.caEnableSupEmailDest"
+                                           (focus)="helpModalListener(vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:8')" />
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <label>
-                                        <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.massEmailSelection" value="R" id="R"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].RATING_LETTER_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:13')" />
-                                            {{vm.vari[0].RATING_LETTER_CONTACT}}
-                                    </label>
+                            <div class="row equal-margin">
+                                <div class="col-sm-2 text-right">
+                                    <label>{{vari[0].HEADER}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.record.caHeaderMessage"
+                                           (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].HEADER, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:9')" >
                                 </div>
                             </div>
-                        </fieldset>
+                            <div class="row equal-margin">
+                                <div class="col-sm-2 text-right">
+                                    <label>{{vari[0].SUBJECT}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.record.caHeaderSubject"
+                                           (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].SUBJECT, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:10')" >
+                                </div>
+                            </div>
+                            <div class="row equal-margin">
+                                <div class="col-sm-2 text-right">
+                                    <label>{{vari[0].FROM}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.record.caHeaderFrom"
+                                           (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].FROM, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:11')" >
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{vari[0].EMAIL_TO}}</legend>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label>
+                                            <input type="radio" (ngModelChange)="domain.recordIsEdited()"
+                                                   [(ngModel)]="domain.record.massEmailSelection" value="Q" id="Q" name="massEmailSelection"
+                                                   (focus)="helpModalListener(vari[0].QUALITY_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:12')" />
+                                            {{vari[0].QUALITY_CONTACT}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label>
+                                            <input type="radio" (ngModelChange)="domain.recordIsEdited()"
+                                                   [(ngModel)]="domain.record.massEmailSelection" value="R" id="R" name="massEmailSelection"
+                                                   (focus)="helpModalListener(vari[0].RATING_LETTER_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:13')" />
+                                            {{vari[0].RATING_LETTER_CONTACT}}
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
                     </div>
-                </div>
-            </fieldset>
+                </fieldset>
+            </div>
         </div>
-    </div>
-</fieldset> 
+    </fieldset>
 </div>

@@ -1,7 +1,7 @@
 // LINT_TAG 23016F93AF4E9DAB5B18EB3BE997024436D1F2D26AACD9DBBDA5F1208D38C45
 'use strict';
 import $log from 'hlog';
-import CharManagementController from '../CharManagement.controller';
+import CharManagementController from '../charManagement.controller';
 import panzoom from 'panzoom';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
@@ -18,6 +18,7 @@ import lodash from 'lodash';
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
         super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        let self = this;
         $log.info("CharManagementFormViewController");
         this.scope = $scope;
         this.charManagementFormViewService = charManagementFormViewService;
@@ -40,7 +41,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs(self);
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
         this.partNumPartRevGridData = [];
-        let self = this;
         this.gridcanedit = true;
         this.pdfWidth = 0;
         this.pdfHeight = 0;
@@ -714,7 +714,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.domain.tesseractWorker.recognize(bufferCanvas.toDataURL())
             .then(({ "data": { text } }) => {
                 if (text && self.detectingHighestSegments) {
-                    self.updateHigestSeg(self, text);
+                    self.updateHighestSeg(self, text);
                 } else if (text && (!self.autoScanOngoing || text.length > 2) && this.detectionParams.x) {
                     self.postDetection(text);
                 } else {
@@ -2815,7 +2815,7 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    updateHigestSeg(self, text) {
+    updateHighestSeg(self, text) {
         text = text.replace("|", "").replace("\n", "").replace(" ", "");
         if (text.length == 1) {
             let val = text[0];

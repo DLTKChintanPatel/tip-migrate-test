@@ -5,7 +5,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import uiConfigDmParentDocument from './dmTypeUiConfigDmParentDocument/dmTypeUiConfigDmParentDocument';
-import template from './dmTypeUiConfig.html!text';
+import template from './dmTypeUiConfig.html-modified.js';
 import controller from '../dmTypeState.controller';
 import languageOptions from "../../../common/languageOptions/languageOptions";
 

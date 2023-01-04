@@ -7,7 +7,7 @@ import amTypeEscalationComponent from './amTypeEscalation.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 let amTypeEscalationModule = angular.module('app.amtype.amtypeescalation', [
 	'ui.router', 'ui.bootstrap'

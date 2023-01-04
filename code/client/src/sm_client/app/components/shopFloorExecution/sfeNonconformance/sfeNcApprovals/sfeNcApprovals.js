@@ -5,13 +5,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 import ncApprovalsService from '../../../nonconformance/ncApprovals/ncApprovals.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncApprovals/ncApprovals.controller';
-import template from '../../../nonconformance/ncApprovals/ncApprovals.html!text';
+import template from '../../../nonconformance/ncApprovals/ncApprovals.html-modified.js';
 
 let ncApprovalsComponent = function() {
     return {

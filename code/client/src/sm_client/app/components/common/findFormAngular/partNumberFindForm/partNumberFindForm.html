@@ -1,0 +1,145 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" modalTitle="{{lang.FIND_PART_NUMBER}}">
+
+    <div query (keyup)="$event.keyCode == 13 && findPartNumbers()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="partNumberGridClickCancel()"
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPartNumbers()">
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" list="partNumberMRUList"
+                    [(ngModel)]="findFormData.partNumber" capitalize="true" name="partNumber" autocomplete="off" />
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let mruData of partNumberMRUValues" [value]="mruData"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.partDesc" name="partDesc"
+                    autocomplete="off" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.PART_GROUP}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.partGroup" capitalize="true"
+                    name="partGroup" autocomplete="off" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.COMMODITY_CODE}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" list="commodityCodeMRUList"
+                    [(ngModel)]="findFormData.commodityCode" capitalize="true" name="commodityCode"
+                    autocomplete="off" />
+                <datalist id="commodityCodeMRUList">
+                    <option *ngFor="let mruData of commodityCodeMRUValues" [value]="mruData"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-4">
+                <label>{{lang.RI_PLANNING}}</label>
+            </div>
+            <div class="col-sm-8">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.itemMake"
+                            name="itemMake"></dx-check-box>
+                        <label>{{lang.MAKE}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <dx-check-box [(value)]="findFormData.inspRequired" name="inspRequired"></dx-check-box>
+                        <label>{{lang.INSPECTION_REQUIRED}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.itemBuy"
+                            name="itemBuy"></dx-check-box>
+                        <label>{{lang.BUY}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <dx-check-box [(value)]="findFormData.riPlanningRequired" name="riPlanningRequired">
+                        </dx-check-box>
+                        <label>{{lang.RI_PLANNING_REQUIRED}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-4">
+                <label>{{lang.ITEM_TYPE}}</label>
+            </div>
+            <div class="col-sm-8">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <label><input type="radio" [(ngModel)]="findFormData.itemType" value="E" />
+                            {{lang.ENGINEERING}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><input type="radio" [(ngModel)]="findFormData.itemType" value="M" />
+                            {{lang.MANUFACTURING}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <label><input type="radio" [(ngModel)]="findFormData.itemType" value="P" />
+                            {{lang.PHANTOM}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.ROUTE_CODE}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.routeCode" capitalize="true"
+                    name="routeCode" autocomplete="off" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.traceBySerialNumber"
+                    [disabled]="disableTraceBySerialNumber" name="traceBySerialNumber"></dx-check-box>
+                <label>{{lang.TRACE_BY_SERIAL_NUMBER}}</label>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.intervalControlledItem"
+                    [disabled]="disableIntervalControlledItem" name="intervalControlledItem"></dx-check-box>
+                <label>{{lang.INTERVAL_CONTROLLED_ITEM}}</label>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.availableForMtbf"
+                    [disabled]="disableAvailableForMtbf" name="availableForMtbf"></dx-check-box>
+                <label>{{lang.AVAILABLE_FOR_MTBF_REPORTING}}</label>
+            </div>
+        </div>
+        <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickPartNumberOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()"
+            (onCancelClicked)="partNumberGridClickCancel()" (onOkClicked)="clickPartNumberOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

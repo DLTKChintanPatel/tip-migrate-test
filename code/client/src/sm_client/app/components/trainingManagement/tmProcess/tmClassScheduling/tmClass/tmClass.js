@@ -5,9 +5,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import tmClassSchedulingComponent from './tmClass.component';
 import tmClassService from './tmClass.svc';
-import skillLevelFindForm from '../../../../common/skillLevelFindForm/skillLevelFindForm';
-import courseTemplateFindForm from '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
-import personnelIdFindForm from '../../../../common/personnelIdFindForm/personnelIdFindForm';
+import '../../../../common/skillLevelFindForm/skillLevelFindForm';
+import '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
+import '../../../../common/personnelIdFindForm/personnelIdFindForm';
 import messageDialogboxService from '../../../../../components/messageDialogBox/messageDialogBox';
 
 let tmClass = angular.module('tmClass', [

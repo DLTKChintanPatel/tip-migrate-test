@@ -1,0 +1,90 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ManufacturerSiteService} from './manufacturerSite.service';
+import {ManufacturerSiteDomain} from './manufacturerSite.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import {ManufacturerSiteUpdateRequestDTO} from "../../../common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
+import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
+
+@Component({
+	selector: 'manufacturer-site',
+    templateUrl: './manufacturerSite.html'
+  })
+export class ManufacturerSite extends BaseComponentController implements OnInit, OnDestroy{
+    manufacturerSiteService: ManufacturerSiteService;
+    dataService: DataService;
+    vari: any[];
+    domain: ManufacturerSiteDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(manufacturerSiteService: ManufacturerSiteService, dataService: DataService,
+        manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("manufacturerSite", dataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+
+        this.domain = manufacturerSiteDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.manufacturerSiteService = manufacturerSiteService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params : ManufacturerSiteUpdateRequestDTO = {
+            "isNew":                false,
+            "manufacturerSite": {
+                ...this.domain.currentSelectedRecord,
+                "rstatus" : isReactivating ? "A" : "I"
+            },
+            "businessUnit":        this.userData.businessUnit,
+            "isReactivating":      isReactivating
+        };
+        this.manufacturerSiteService.deleteReactiveManufacturerSite( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+}

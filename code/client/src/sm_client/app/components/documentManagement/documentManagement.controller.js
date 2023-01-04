@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 class documentManagementController extends ComponentController {
     constructor ( name, dataService, documentManagementdomain, documentManagementservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, $http ) {

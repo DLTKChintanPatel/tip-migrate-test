@@ -1,5 +1,5 @@
 'use strict';
-import template from './auditManagementModule.html!text';
+import template from './auditManagementModule.html-modified.js';
 import controller from './auditManagementModule.controller';
 
 let auditManagementModuleComponent = function(){

@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_PREVENTION_CONTROL}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findPreventionControl()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="preventionControlGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPreventionControl()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="PreventionControl">{{lang.PREVENTION_CONTROL}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" list="preventionControlMRUList" [(ngModel)]="findFormData.preventionControl"  name="none" autocomplete="off"/>
+                <datalist id="detectionControlMRUList">
+                    <option *ngFor="let preventionControlMRUData of preventionControlMRUValues" [value]="preventionControlMRUData"></option>
+                </datalist>
+            </div>
+        </div> 
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && preventionControlGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="preventionControlGridClickCancel()" 
+            (onOkClicked)="preventionControlGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

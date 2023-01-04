@@ -1,61 +1,10 @@
-<div class="white-bk">
-        <div class="row margin-btn-rows">
-            <div class="col-md-4 col-sm-4">
-                <h4>{{ vm.vari[0].DISPOSITION_CODE}}</h4>
-            </div>
-            <div class="col-md-8 col-sm-8">
-                <div class="pull-right">
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                    <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.openReactivateConfirmModal()"> {{ vm.vari[0].REACTIVATE }} </i></button>                  
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="print-view-container">
-        <div class="Header-drawable-wrapper">
-            <ul class="nav nav-tabs" role="tablist">
-                <li role="presentation" ui-sref-active="active">
-                    <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.dispositioncode.dispositioncodequery" aria-controls="tab_disposition"
-                        role="tab">
-                        {{vm.vari[0].QUERY}}
-                    </a>
-                </li>
-                <li role="presentation" ui-sref-active="active">
-                    <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.dispositioncode.dispositioncodelist" aria-controls="tab_disposition"
-                        role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-                <li role="presentation" ui-sref-active="active">
-                    <a id="tab_7" ng-attr-title="{{vm.vari[0].DISPOdispositioncode}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.dispositioncode.dispositioncodeformview" aria-controls="tab_disposition"
-                        role="tab">
-                        {{vm.vari[0].DISPOSITION_CODE}}
-                    </a>
-                </li>
-            </ul>
-            <ui-view></ui-view>
-        </div>
-    </div>
+<tip-code-maintenance titleLabel="DISPOSITION_CODE" [lang]="vari[0]" [domain]="domain">
     
-    
-    <!-- CM Delete Warning -->
-    <div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [statusFieldName]="'RStatus'"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

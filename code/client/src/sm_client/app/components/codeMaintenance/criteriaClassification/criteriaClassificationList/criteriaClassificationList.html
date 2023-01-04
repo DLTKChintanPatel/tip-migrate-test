@@ -1,18 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class='col-sm-12'>
-            <tipgrid 
-                gridcontainer="vm.criteriaClassificationGridContainer"
-                gridconfig="vm.criteriaClassificationGridConfig"
-                results="vm.domain.originalGridData"
-                stategenericname="vm.criteriaClassificationGridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.criteriaClassificationGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+        <div class='col-xs-12'>
+            <tip-grid-angular 
+                [gridContainer]="criteriaClassificationGridContainer"
+                [gridConfig]="criteriaClassificationGridConfig"
+                [results]="domain.originalGridData"
+                [stateGenericName]="criteriaClassificationListGridGenericName"
+                [gridHelper]="criteriaClassificationGridHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>

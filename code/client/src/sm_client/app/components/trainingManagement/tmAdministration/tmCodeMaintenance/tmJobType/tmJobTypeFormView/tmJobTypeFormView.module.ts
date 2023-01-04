@@ -1,0 +1,24 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { tmJobTypeFormViewState } from './tmJobTypeFormView.state';
+import {TmJobTypeFormView } from './tmJobTypeFormView.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+
+@NgModule({
+  imports: [
+    FormsModule,
+    DxCheckBoxModule,
+    TipAttributeDirectivesModule,
+    UIRouterModule.forChild({
+      states: [
+        tmJobTypeFormViewState
+      ]
+    }),
+  ],
+  declarations: [TmJobTypeFormView]
+})
+class TmJobTypeFormViewModule { }
+
+export { TmJobTypeFormViewModule };

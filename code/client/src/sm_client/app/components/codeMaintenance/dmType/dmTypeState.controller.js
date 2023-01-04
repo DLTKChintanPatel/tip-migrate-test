@@ -1,7 +1,7 @@
 // LINT_TAG B8D4D5433C79599D9621FE2C928E908608F6B5A426F28BF77467A8F52750A309
 'use strict';
 import $log from 'hlog';
-import DMTypeController from './dmtype.controller';
+import DMTypeController from './dmType.controller';
 import LocalizationService from "../../../common/localizationService/localizationService";
 
 //Place any required functionality for dmtype state in DMTypeController, not here.

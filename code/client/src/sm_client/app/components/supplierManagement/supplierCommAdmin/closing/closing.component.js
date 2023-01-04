@@ -1,5 +1,5 @@
 'use strict';
-import template from './closing.html!text';
+import template from './closing.html-modified.js';
 import controller from './closing.controller';
 
 let closingComponent = function(){

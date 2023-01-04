@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import riResultService from '../../../../receivingInspection/receivingInspectionResult/traceableResult/traceableResult.svc';
 import controller from '../../../../receivingInspection/receivingInspectionResult/traceableResult/traceableResult.controller';
-import template from '../../../../receivingInspection/receivingInspectionResult/traceableResult/traceableResult.html!text';
+import template from '../../../../receivingInspection/receivingInspectionResult/traceableResult/traceableResult.html-modified.js';
 
 let riSetupUiConfigTraceableResultComponent = function () {
     return {

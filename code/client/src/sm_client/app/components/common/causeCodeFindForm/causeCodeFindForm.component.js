@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './causeCodeFindForm.html!text';
+import template from './causeCodeFindForm.html-modified.js';
 import controller from './causeCodeFindForm.controller';
 
 let causeCodeFindFormComponent = function(){

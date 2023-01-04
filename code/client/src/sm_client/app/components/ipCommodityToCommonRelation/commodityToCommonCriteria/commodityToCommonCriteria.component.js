@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './commodityToCommonCriteria.html!text';
+import template from './commodityToCommonCriteria.html-modified.js';
 import controller from './commodityToCommonCriteria.controller';
 
 let commodityToCommonCriteriaComponent = function(){

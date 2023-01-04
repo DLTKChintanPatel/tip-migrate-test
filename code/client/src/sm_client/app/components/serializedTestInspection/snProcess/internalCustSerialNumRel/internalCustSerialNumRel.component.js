@@ -1,6 +1,6 @@
 // LINT_TAG 7BA741E692861C88AD1DBABC1FF97AE4B3FFD074F509F944BC160766406D1B06
 'use strict';
-import template from './internalCustSerialNumRel.html!text';
+import template from './internalCustSerialNumRel.html-modified.js';
 import controller from './internalCustSerialNumRelState.controller';
 
 let internalCustSerialNumRelComponent = function(){

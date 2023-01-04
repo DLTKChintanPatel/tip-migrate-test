@@ -1,0 +1,201 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
+    <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
+        <div class="row margin-btn-rows">   
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;"  attr.title={{vari[0].SPECIFIC_CRIT_CODE}}>{{vari[0].COMMON_CRITERIA_CODE }}</label>
+                <input type="text" id="critCode" [disabled]="readOnly || !domain.newRecord" [(ngModel)]="record.critCode" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true"
+                ngClass="{'required-field': element.drawRedBorder}" name="critCode" autocomplete="off" maxlength="20"
+                (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:0')" />
+            </div>
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DESCRIPTION}}>{{vari[0].DESCRIPTION }}</label>
+                <input type="text" [(ngModel)]="record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                ngClass="{'required-field': element.drawRedBorder}" autocomplete="off"  name="none" maxlength="30"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:1')" />
+            </div>
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].SKILL_LEVEL}}>{{ vari[0].SKILL_LEVEL }}</label><span  class="required">*</span>
+                <div class="row no-gutters">
+                    <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
+                        <select   (ngModelChange)="skillLevelChanged($event)"  [ngModel]="record.skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        [disabled]="readOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:2')" >
+                        <option *ngFor="let skillLevel of skillLevelElementArrayList" [value]="skillLevel" >{{skillLevel}}</option>
+                    </select>
+                        <option value=""></option>
+                    </div>
+                    <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7" style="height:5px">
+                        <input type="text" class="form-control" [(ngModel)]="skillLevelDesc" [disabled]="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:3')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">   
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DISPLAY_ORDER}}>{{vari[0].DISPLAY_ORDER }}</label>
+                <input type="text" validateNumber [(ngModel)]="record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                onKeyPress="if(this.value.length==10) return false;" ngClass="{'required-field': drawRedBorder}"
+                (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:4')" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].BUSINESS_UNIT}}>{{vari[0].BUSINESS_UNIT }}</label>
+                <input type="text" [(ngModel)]="record.businessUnit" class="form-control" readonly  name="none" autocomplete="off" tabindex="32000"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:5')" />
+            </div>
+            <div class="col-md-3">
+                <div style="margin-top:14px">
+                    <label>
+                        <input type="checkbox" 
+                            [(ngModel)]="record.passFailRequired" 
+                            tipTrueFalseValue
+                            trueValue="T"
+                            falseValue="F"
+                            (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [disabled]="readOnly"
+                            (focus)="helpModalListener(vari[0].PASS_OR_FAIL_REQUIRED, 'Pass_Fail_CB', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:6')" 
+                        > 
+                        {{vari[0].PASS_OR_FAIL_REQUIRED}}
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6" style="height:58px;">
+                        <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="isRequired" class="required">*</span>
+                        <tip-attachment-bar #dmAttachment
+                        [vari]="vari"
+                        [(settings)]="dmTemplateAttachmentSettings"
+                        (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
+                    ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DATE_REVISED}}>{{vari[0].DATE_REVISED }}</label>
+                <input type="text" [(ngModel)]="critDate" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32001" readonly
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:8')" />                
+            </div>
+            <div class="col-sm-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].REVISED_BY}}>{{vari[0].REVISED_BY }}</label>
+                <input type="text" [(ngModel)]="record.whoModified" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32002" readonly name="none"
+                autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:9')" />                
+            </div>
+            <div class="col-sm-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].REVISION}}>{{vari[0].REVISION }}</label>
+                <input type="text" [(ngModel)]="record.critRev" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32003" readonly name="none"
+                autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:10')" />                
+            </div>
+            <div class="col-sm-3">
+                <button class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].VIEW_HISTORY }}</button>
+            </div>
+        </div>
+        
+        <div class="row margin-btn-rows">
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{ vari[0].SCORING }}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MINIMUM}}>{{vari[0].MINIMUM }}</label>
+                            <input type="text" validateNumber [(ngModel)]="record.minScore" [disabled]="readOnly"
+                                   class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
+                                   (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:11')" />
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MAXIMUM}}>{{vari[0].MAXIMUM }}</label>
+                            <input type="text" validateNumber [(ngModel)]="record.maxScore" [disabled]="readOnly"
+                                   class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
+                                   (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:12')" />
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].WEIGHT}}>{{vari[0].WEIGHT }}</label>
+                            <input type="text" validateNumber [(ngModel)]="record.weight" [disabled]="readOnly"
+                                   class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
+                                   (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:13')" />
+                        </div>
+                    </div>       
+                </div>
+            </div>
+        </div>
+        <div class="margin-btn-rows">
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
+                    <span  class="required">*</span>
+                    <span class="pull-right">
+                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                            <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
+                            <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+                        </button>
+                    </span>
+                    <dx-html-editor #commentsHtmlEditor
+                    [(value)]="domain.memoText"
+                    [readOnly]="readOnly"
+                    (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+                ></dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" style="height:24px;">
+                    <tip-attachment-bar #commentsAttachment
+                    [vari]="vari"
+                    [(settings)]="instructionAttachSettings"
+                    (saveAttachmentGrp)="instAttachmentSaveEvent($event)"
+                ></tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+  
+</tip-code-maintenance-form-view>
+
+
+<!-- Audit Trail Modal -->
+<div  #auditTrailModal class="modal" id="amCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].COMMON_CRITERIA_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid-angular 
+                            [gridContainer]="gridInfo.gridContainer"
+                            [gridConfig]="gridInfo.gridConfig"
+                            [results]="gridInfo.gridData"
+                            [lang]="lang">
+                        </tip-grid-angular>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <dx-html-editor #auditCommentsHtmlEditor
+                        [(value)]="auditMemoText"
+                        [readOnly]="true"
+                        (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+                    ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-attachment-bar #auditTrailAttachment
+                        [vari]="vari"
+                        [(settings)]="instructionAttachSettings"
+                    ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

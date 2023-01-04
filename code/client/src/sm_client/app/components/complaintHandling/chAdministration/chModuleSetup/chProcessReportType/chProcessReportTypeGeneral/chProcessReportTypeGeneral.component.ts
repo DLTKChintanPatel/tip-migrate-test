@@ -1,0 +1,46 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { UIRouter } from '@uirouter/angular';
+import { ChProcessReportTypeGeneralService } from './chProcessReportTypeGeneral.service';
+import { ChProcessReportTypeDomain } from '../chProcessReportType.domain';
+import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import DataService from "../../../../../../common/dataservice/dataService";
+import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
+
+@Component({
+    selector: 'ch-process-report-type-general',
+    templateUrl: './chProcessReportTypeGeneral.html'
+})
+export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonController implements OnInit, OnDestroy {
+    chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService;
+    domain: ChProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: any;
+    vari: any[];
+
+    constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, dataService: DataService,
+                chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("chProcessReportTypeGeneral", dataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+
+        this.chProcessReportTypeGeneralService = chProcessReportTypeGeneralService;
+        this.domain = chProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

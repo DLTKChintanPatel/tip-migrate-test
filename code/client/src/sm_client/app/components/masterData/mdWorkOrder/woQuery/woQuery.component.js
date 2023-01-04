@@ -1,5 +1,5 @@
 'use strict';
-import template from './woQuery.html!text';
+import template from './woQuery.html-modified.js';
 import controller from './woQuery.controller';
 
 let woQueryComponent = function(){

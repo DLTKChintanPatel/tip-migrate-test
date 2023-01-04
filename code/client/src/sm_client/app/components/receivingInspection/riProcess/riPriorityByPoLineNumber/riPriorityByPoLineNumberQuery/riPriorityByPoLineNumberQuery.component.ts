@@ -1,0 +1,100 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
+import {RiPriorityByPoLineNumberDomain} from '../riPriorityByPoLineNumber.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { RiPriorityListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityListRequestDTO.model';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+
+@Component({
+	selector: 'ri-priority-by-po-line-number-query',
+	templateUrl: './riPriorityByPoLineNumberQuery.html'
+  })
+export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
+    riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: RiPriorityByPoLineNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
+
+    poNumberMRUValues?: string[];
+    priorityComboList?: string[];
+    constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, dataService: DataService, 
+        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("riPriorityByPoLineNumberQuery", dataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        
+        this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;
+        this.dataService = dataService;
+        this.domain = riPriorityByPoLineNumberDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openPoNumberFindForm() {
+        this.poNumberFindFormComponent.showFindForm();
+    }
+
+    poNumberFindFormClickOk(data) {
+        this.domain.queryData.poNumber = data[0].poNumber;
+    }
+
+    queryData(){
+        if (this.domain.queryData.poNumber) {
+            this.dataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
+        }
+
+        let params : RiPriorityListRequestDTO = {
+            poNumber:             this.domain.queryData.poNumber,
+            lineNumber:           this.domain.queryData.lineNumber,
+            inspPriority:         this.domain.queryData.inspPriority,
+            businessUnit:         this.userData.businessUnit,
+            onlyWithPoLineNumber: true
+        };
+        this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
+            .subscribe( data => {
+                if ( data?.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.riPriorityList.map(row => {
+                        this.convertDataForUI(row);
+                        return row;
+                    });
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+    convertDataForUI(item) {
+        item.clearDateText = item.clearDate;
+        item.clearDate = new Date(item.clearDate);
+    }
+}

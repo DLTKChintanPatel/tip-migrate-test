@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './operationUpdateForm.html!text';
+import template from './operationUpdateForm.html-modified.js';
 import controller from './operationUpdateForm.controller';
 
 let operationUpdateFormComponent = function () {

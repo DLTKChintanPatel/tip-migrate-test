@@ -1,14 +1,14 @@
-// LINT_TAG A863184AEB038AFA75F235F1D636DBB6806C010548002374D8C3DC955131A237
+// LINT_TAG 3795E8CF370FDE8A72623A3822BD9845550BF5B47296FCF0D376CD1E0CFE6251
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import template from './attachmentBar.html!text';
+import template from './attachmentBar.html-modified.js';
 //import controller from './attachmentBar.controller';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
@@ -115,6 +115,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         scope.hasAttachments = ( newValue.length > 0 );
     } );
 
+    thisScope.isDriveLink = (attachment) => {
+        return attachment && attachment.filename && attachment.filename.substring(1, 3) === ':\\';
+    };
     thisScope.doUploadSavedFiles = () => {
         return $q((resolve, reject) => {
             $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(updated => {

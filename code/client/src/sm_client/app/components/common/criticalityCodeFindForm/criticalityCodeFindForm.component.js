@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './criticalityCodeFindForm.html!text';
+import template from './criticalityCodeFindForm.html-modified.js';
 import controller from './criticalityCodeFindForm.controller';
 
 let criticalityCodeFindFormComponent = function(){

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './poDelivery.html!text';
+import template from './poDelivery.html-modified.js';
 import controller from './poDelivery.controller';
 
 let poDeliveryComponent = function(){

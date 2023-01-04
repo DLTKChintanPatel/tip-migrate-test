@@ -6,7 +6,7 @@ import 'angular-mocks';
 import ThreeMonth from './threeMonth'
 import ThreeMonthController from './threeMonth.controller';
 import ThreeMonthComponent from './threeMonth.component';
-import ThreeMonthTemplate from './threeMonth.html!text';
+import ThreeMonthTemplate from './threeMonth.html-modified.js';
 
 describe('ThreeMonth', ()=>{
 	let $rootScope,

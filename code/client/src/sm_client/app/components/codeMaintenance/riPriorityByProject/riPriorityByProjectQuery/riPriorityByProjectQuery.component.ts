@@ -1,0 +1,112 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { RiPriorityByProjectQueryService } from './riPriorityByProjectQuery.service';
+import {RiPriorityByProjectDomain} from '../riPriorityByProject.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog';
+import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { ProjectFindFormComponent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+
+
+
+@Component({
+	selector: 'ri-priority-by-project-query',
+	templateUrl: './riPriorityByProjectQuery.html'
+  })
+export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
+    riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: RiPriorityByProjectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    projectMRUValues: string[];
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
+
+
+    constructor(riPriorityByProjectQueryService: RiPriorityByProjectQueryService, dataService: DataService, 
+        riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("riPriorityByProjectQuery", dataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        
+        this.riPriorityByProjectQueryService = riPriorityByProjectQueryService;
+        this.dataService = dataService;
+        this.domain = riPriorityByProjectDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    convertDataForUI(item) {
+        item.clearDateText = dateToFrmtDateYyyyMmDd(item.clearDate);
+    }
+
+    updateMRUs () {
+        if (this.domain.queryData.project) {
+            this.dataService.addMRUEntry('projectMRU', this.domain.queryData.project);
+        }
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        let params = {
+            "project":         this.domain.queryData.project,
+            "inspPriority":    this.domain.queryData.inspPriority,
+            "businessUnit":    this.userData.businessUnit,
+            "onlyWithProject": true
+        };
+        this.updateMRUs();
+        this.riPriorityByProjectQueryService.getRiPriorityList( params )
+            .subscribe( data => {
+                $log.info( 'riPriorityList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.riPriorityList.map(row => {
+                        this.convertDataForUI(row);
+                        return row;
+                    });
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.setOriginalGridData(modifiedData);
+                    this.domain.setCurrentGridResults(modifiedData);
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+    openProjectFindForm() {
+       this.projectFindFormComponent.showFindForm();
+    }
+
+    projectFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.queryData.project = selectedRows[0].project;
+            this.domain.queryData.contract = selectedRows[0].contract;
+            this.domain.queryData.priority = selectedRows[0].priorityRating;
+        }
+       
+    }
+
+}

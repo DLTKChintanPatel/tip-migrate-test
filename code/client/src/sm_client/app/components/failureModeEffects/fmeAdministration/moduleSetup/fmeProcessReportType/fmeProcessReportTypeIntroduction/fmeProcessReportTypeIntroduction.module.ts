@@ -1,0 +1,28 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { fmeProcessReportTypeIntroductionState } from './fmeProcessReportTypeIntroduction.state';
+import { FmeProcessReportTypeIntroduction } from './fmeProcessReportTypeIntroduction.component';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {DxHtmlEditorModule} from "devextreme-angular";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                fmeProcessReportTypeIntroductionState
+            ]
+        }),
+        TipZoomMemoFormModule,
+        DxHtmlEditorModule,
+    ],
+  declarations: [FmeProcessReportTypeIntroduction]
+})
+class FmeProcessReportTypeIntroductionModule { }
+
+export { FmeProcessReportTypeIntroductionModule };

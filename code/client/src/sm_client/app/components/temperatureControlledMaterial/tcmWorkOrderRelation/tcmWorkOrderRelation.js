@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 import tcmWorkOrderRelationComponent from './tcmWorkOrderRelation.component';

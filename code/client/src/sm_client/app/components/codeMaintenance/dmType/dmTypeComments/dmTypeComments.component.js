@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './dmTypeComments.html!text';
+import template from './dmTypeComments.html-modified.js';
 import controller from './dmTypeComments.controller';
 
 let dmTypeCommentsComponent = function(){

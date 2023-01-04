@@ -1,25 +1,19 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-12 col-sm-12">
-            <div class="pull-right flex-box">
-                <div class="active-box">
-                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')" ></div>
-                    <label> {{vm.vari[0].ACTIVE}}</label>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-4 col-sm-6">
+                <div class="equal-margin form-group">
+                    <label class="wrap-lablel" style="width:170px;">{{vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
+                    <input type="text" class="form-control" maxlength="50" [(ngModel)]="domain.queryData.potentialAreasOfImpact" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].POTENTIAL_AREAS_OF_IMPACT, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" >
                 </div>
-                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" ng-click="vm.queryData()">{{ vm.vari[0].OK }}</button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-6">
-            <div class="equal-margin form-group">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].POTENTIAL_AREAS_OF_IMPACT}}">{{vm.vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
-                <input type="text" class="form-control" maxlength="50" ng-model="vm.domain.queryData.potentialAreasOfImpact" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].POTENTIAL_AREAS_OF_IMPACT, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" >
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

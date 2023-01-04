@@ -7,7 +7,7 @@ import dataSegmentComponent from './dataSegment.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import dataSegmentService from './dataSegment.svc';
 import dataSegmentQuery from './dataSegmentQuery/dataSegmentQuery';
 import dataSegmentList from './dataSegmentList/dataSegmentList';

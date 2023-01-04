@@ -1,61 +1,52 @@
-<div class="white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}" ng-mouseenter="vm.openHelpInfo('Industrial_Security_Classification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}</label>
-                <span class="required" ng-show="vm.domain.newRecord">*</span>
-                <input type="text" maxlength="20" id="industrialSecClass" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.industrialSecClass" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="industrialSecClass" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION, 'Industrial_Security_Classification')" > 
-            </div>
-        </div>
-    </div>
-    <fieldset ng-disabled="!vm.domain.newRecord && (!vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.length == 0 || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.viewOnly" ng-model="vm.record.industrialSecClassDesc" ng-change="vm.domain.recordIsEdited()"
-                    id="industrialSecClassDesc" name="industrialSecClassDesc" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:1')" >
+                    <label class="wrap-lablel">{{vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="20" id="industrialSecClass" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.status == 'I' || domain.newRecord != true" class="form-control" 
+                    [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.industrialSecClass" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="industrialSecClass" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION, 'Industrial_Security_Classification')" > 
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:2')" >
+        <fieldset [disabled]="!domain.newRecord && (!domain.currentSelectedRecord || domain.currentSelectedRecord?.status == 'I' || domain.currentSelectedRecord?.businessUnit != userData?.businessUnit)">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="record.industrialSecClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        id="industrialSecClassDesc" name="industrialSecClassDesc" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:1')" >
+                    </div>
                 </div>
             </div>
-        </div> 
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:3')" >
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:2')" >
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:4')" >
+            </div> 
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:3')" >
+                    </div>
                 </div>
-            </div>
-        </div>      
-    </fieldset>
-</div>
-
-<div class="modal" id="warningMessIndustrialSecurityClassificationFormView" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="warningMessOkClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:4')" >
+                    </div>
+                </div>
+            </div>      
+        </fieldset>
     </div>
-</div>
+</tip-code-maintenance-form-view>

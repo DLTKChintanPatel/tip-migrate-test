@@ -1,0 +1,33 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+
+import { AmAuditTypeQueryModule } from "./amAuditTypeQuery/amAuditTypeQuery.module";
+import { AmAuditTypeListModule } from './amAuditTypeList/amAuditTypeList.module';
+import { AmAuditTypeToCommonCritModule } from "./amAuditTypeToCommonCrit/amAuditTypeToCommonCrit.module";
+import { AmAuditTypeToCommonRelation }  from './amAuditTypeToCommonRelation.component';
+import { amAuditTypeToCommonRelationState } from './amAuditTypeToCommonRelation.state';
+import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+@NgModule({
+  imports: [
+    CommonModule,
+    UIRouterModule.forChild({
+      states: [
+        amAuditTypeToCommonRelationState
+      ]
+    }),
+    AmAuditTypeQueryModule,
+    AmAuditTypeListModule,
+    AmAuditTypeToCommonCritModule,
+    GenericCodeMaintenanceModule,
+    GenericCodeMaintenanceHeaderButtonRowModule,
+    GenericCodeMaintenanceTabsModule
+  ],
+  declarations: [ AmAuditTypeToCommonRelation ],
+  entryComponents: []
+})
+class AmAuditTypeToCommonRelationModule { }
+
+export { AmAuditTypeToCommonRelationModule };

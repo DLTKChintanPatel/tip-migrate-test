@@ -4,12 +4,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import specificCriteriaUsageService from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.svc';
 // merged in from .component.js
 import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.controller';
-import template from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.html!text';
+import template from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.html-modified.js';
 
 let specificCriteriaUsageComponent = function(){
 	return {

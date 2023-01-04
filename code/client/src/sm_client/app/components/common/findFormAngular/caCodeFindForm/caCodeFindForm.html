@@ -1,0 +1,81 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CORRECTIVE_ACTION_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCaCode()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="caCodeClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCaCode()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="CaCode">{{lang.CORRECTIVE_ACTION_CODE}}</label>
+            </div>
+            <!-- UNCOMMENT WHEN SOLUTION IS FOUND FOR NG-REPEAT I IMAGINE *ngFor="let mruData in correctCodeMRUValues"-->
+            <div class="col-sm-2 input-group add-on">
+                <input type="text" maxlength="3" class="form-control input-sm " list="correctCodeMRUList" [(ngModel)]="findFormData.correctCode" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="correctCodeMRUList">
+                    <option *ngFor="let mruData of correctCodeMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="CaCode">{{lang.CORRECTIVE_ACTION_CODE_DESC}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" maxlength="80" class="form-control input-sm " [(ngModel)]="findFormData.correctLongDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.APPLIES_TO_NC}}</label>
+                    <dx-check-box id="appliesToNcChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.ncTrace"></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.APPLIES_TO_CA}}</label>
+                    <dx-check-box id="appliesToCaChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.caTrace"></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.APPLIES_TO_CH}}</label>
+                    <dx-check-box id="appliesToChChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.chTrace"></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.APPLIES_TO_FRACAS}}</label>
+                    <dx-check-box id="appliesToFracasChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToFracas"></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.APPLIES_TO_SPR}}</label>
+                    <dx-check-box id="appliesToSprChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliestoSpr"></dx-check-box>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && caCodeClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="caCodeClickCancel()"
+            (onOkClicked)="caCodeClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

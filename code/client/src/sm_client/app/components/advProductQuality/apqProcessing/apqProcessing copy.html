@@ -1,0 +1,37 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="APQProcessingParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton" ng-click="vm.openTaskPlanning()" ng-disabled="vm.apqRecord.apqStatus != 'WP' && vm.domain.apqTaskPlanGridData.length == 0" ng-hide="vm.isFromUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                    ng-hide="!vm.isFromUIConfig || !vm.userData.isWebAdmin || !vm.apqTypeDomain || vm.apqTypeDomain.isScreenReadOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div>
+        </div>
+
+        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer"
+            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" 
+                ng-if="vm.isFromUIConfig || (vm.standardView && vm.standardView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView"
+                ng-if="vm.isFromUIConfig || (vm.riskAssessmentView && vm.riskAssessmentView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.riskAssessmentView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

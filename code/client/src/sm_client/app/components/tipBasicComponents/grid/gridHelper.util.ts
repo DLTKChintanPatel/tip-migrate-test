@@ -1,0 +1,132 @@
+
+import DataService from "../../../../../sm_client/app/common/dataservice/dataService";
+import dxDataGrid, { Column, ToolbarItem } from 'devextreme/ui/data_grid';
+import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
+import lodash from "lodash";
+import { TipGridColumn } from "./grid.types";
+import { GridComponent } from "./grid.component";
+import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
+
+export class GridHelper extends TipDxListHelper{
+    constructor(dataService: DataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
+        super(dataService, gridContainer, genericConfigName, gridInstance)
+    }
+    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey: any) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex ).then(() => {
+                    this.scrollToSelectedListRowStandard(dataGrid, rowKey);
+                })
+            } else {
+                this.scrollToSelectedListRowStandard(dataGrid);
+            }
+        }
+    }
+
+    static scrollToSelectedListRowStandard (dataGrid: dxDataGrid, rowKey?: any) {
+        if(!rowKey) {
+            rowKey = dataGrid.getSelectedRowKeys()[0]
+        }
+        dataGrid.navigateToRow(rowKey);
+    }
+
+    static isNewFilterOrSortApplied(previousFilter, newFilter, previousSortOption, newSortOption) {
+        if (!previousFilter && !newFilter) { // why? because, lodash says null != undefined
+            newFilter = null;
+            previousFilter = null;
+        }
+        if (!previousSortOption && !newSortOption) { // why? because, lodash says null != undefined
+            newSortOption = null;
+            previousSortOption = null;
+        }
+        let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
+        let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
+        return isFilterChanged || isSortChanged;
+    }
+    
+    static getAdditionalGridColumns(lang: Map<string, string>, dataGrid: dxDataGrid, gridDataList: any[], gridColumns: TipGridColumn[], fieldsToIgnore: string[]) {
+        if (!fieldsToIgnore) {
+            fieldsToIgnore = [];
+        }
+
+        let addon;
+        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
+            addon = gridDataList[0].additionalFields;
+        }
+
+        if (!addon) {
+            return gridColumns;
+        }
+
+        let state = dataGrid.state();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display =  this && lang[addon[i].displayName] ? lang[addon[i].displayName] : lang[addon[i].displayName];
+            let type: Column["dataType"] = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column: TipGridColumn = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            gridColumns.push(column);
+        }
+
+        dataGrid.option("columns", gridColumns as Column[]);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        return gridColumns;
+    }
+
+    static updateGridColumns(gridComponent: GridComponent, columns: TipGridColumn[]) {
+        let dataGrid = gridComponent.getGridInstance();
+        if (dataGrid) {
+            dataGrid.beginUpdate();
+            dataGrid.option('columns', columns as Column[]);
+            dataGrid.endUpdate();
+            dataGrid.refresh();
+            dataGrid.repaint();
+        }
+    }
+
+    static activatePivotGrid(lang: Map<string, string>, component?: TipPivotGridComponent): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang["PIVOT_GRID"],
+                "icon":    "toolbox",
+                "onClick": () => {
+                    component.showPivotGrid();
+                }
+            }
+        };
+    }
+}

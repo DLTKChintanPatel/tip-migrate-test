@@ -1,31 +1,28 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
-                </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].ASSET_FAMILY}}</label>
+                    <input type="text" maxlength="80" class="form-control input-sm" [(ngModel)]="domain.queryData.assetFamily" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'Asset_Family')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="120" class="form-control input-sm" [(ngModel)]="domain.queryData.assetFamilyDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4454b967f587c94e5b71658c4181fbb1b677eabaeea70d880719230ee013e023:0')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].ASSET_FAMILY}}</label>
-                <input type="text" maxlength="80" class="form-control input-sm" ng-model="vm.domain.queryData.assetFamily" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'Asset_Family')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control input-sm" ng-model="vm.domain.queryData.assetFamilyDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '4454b967f587c94e5b71658c4181fbb1b677eabaeea70d880719230ee013e023:0')" />
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

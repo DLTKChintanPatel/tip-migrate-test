@@ -1,24 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px; height: 100%;">
     <div class="row" style="height: 100%;">
         <div class='col-xs-2' style="height: 100%;">
-            <div style="align-self: flex-start"><label>{{vm.vari[0].CONFIDENCE_LOW}}</label></div>
+            <div style="align-self: flex-start"><label>{{vari[0].CONFIDENCE_LOW}}</label></div>
         </div>
         <div class='col-xs-10'>
-            <tipgrid 
-                gridcontainer="vm.sampleAdjustGridContainer"
-                gridconfig="vm.sampleAdjustGridConfig"
-                results="vm.domain.autoLevelListData"
-                stategenericname="vm.sampleAdjustListGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sampleAdjustGridContainer]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                lang="vm.vari[0]"
-                pagescope="vm">
-            </tipgrid>
+            <tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+            </tip-code-maintenance-list>
         </div>
         <div class='col-xs-2' style="height: 100%;">
-            <div style="align-self: flex-end"><label>{{vm.vari[0].CONFIDENCE_HIGH}}</label></div>
+            <div style="align-self: flex-end"><label>{{vari[0].CONFIDENCE_HIGH}}</label></div>
         </div>
     </div>
 </div>

@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" modalTitle="{{modalHeading}}">
+    <div query (keyup)="$event.keyCode == 13 && findExpiredSkillSearchData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="expiredSkillSearchGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findExpiredSkillSearchData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.SKILL_LEVEL}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" maxlength="10" [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off" readonly/>
+            </div>
+            <div class="col-sm-3">
+                <label >{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off" readonly/>
+            </div>
+            <div class="col-sm-3">
+                <label >{{lang.LOOK_AHEAD_DAYS}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" validate-number max="100" min="0" class="form-control input-sm" [(ngModel)]="findFormData.lookAheadDays"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && expiredSkillSearchFormGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="expiredSkillSearchGridClickCancel()"
+            (onOkClicked)="expiredSkillSearchFormGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

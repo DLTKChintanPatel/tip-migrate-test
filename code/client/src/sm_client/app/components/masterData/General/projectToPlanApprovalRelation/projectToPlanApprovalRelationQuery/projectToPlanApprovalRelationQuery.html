@@ -1,48 +1,61 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-4 col-lg-4">
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                    <input type="text" class="form-control input-sm" capitalize="true" ng-model="vm.domain.queryData.project"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:0')" >
-                    <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                    <input type="text" class="form-control input-sm" capitalize="true" ng-model="vm.domain.queryData.contract"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:1')" >
-                    <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 has-feedback">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
-                    <input type="text" class="form-control input-sm" capitalize="true" ng-model="vm.domain.queryData.priorityRating"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:2')" >
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.loginId"
-                    ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:3')" >
-                    <span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 has-feedback">
+                <label>{{vari[0].PROJECT}}</label>
+                <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.project"
+                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:0')" >
+                <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
         </div>
-        <div class="col-md-6 col-lg-6"></div>
-        <div class="col-md-2 col-lg-2">
-            <div class="row">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <button class="btn btn-primary btn-md" type="button" name="button"
-                    ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button"
-                    ng-click="vm.getQueryData()">{{vm.vari[0].OK}}</button>
+        <div class="row">
+            <div class="col-md-6 has-feedback">
+                <label>{{vari[0].CONTRACT}}</label>
+                <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.contract"
+                (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:1')" >
+                <span (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 has-feedback">
+                <label>{{vari[0].PRIORITY_RATING}}</label>
+                <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.priorityRating"
+                (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:2')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 has-feedback">
+                <label>{{vari[0].LOGIN_ID}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.loginId"
+                (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:3')" >
+                <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
+
+
+<tip-project-find-form [lang]="vari[0]" 
+    (onOkClicked)="projectFindFormOkClicked($event)">
+</tip-project-find-form>
+
+<tip-contract-find-form [lang]="vari[0]" 
+    (onOkClicked)="contractFindFormOkClicked($event)">
+</tip-contract-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" 
+    (onOkClicked)="loginIdFindFormOkClicked($event)">
+</tip-login-id-find-form>

@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import SfeClock from '../../common/sfeClock/sfeClock';
 import ncList from './sfeNcList/sfeNcList';
 import ncIdentification from './sfeNcIdentification/sfeNcIdentification';
@@ -19,10 +19,10 @@ import ncDisposition from './sfeNcDisposition/sfeNcDisposition';
 import ncTypeList from './sfeNcTypeList/sfeNcTypeList';
 import ncActionHistory from './sfeNcActionHistory/sfeNcActionHistory';
 import nonconformanceDomain from '../../nonconformance/nonconformance.domain';
-import nonconformanceService from '../../nonconformance/nonconformance.svc';
+// import nonconformanceService from '../../nonconformance/nonconformance.svc';
 import 'angular-ui-sortable';
-import template from './sfeNonconformance.html!text';
-import controller from '../../nonconformance/nonconformanceState.controller';
+import template from './sfeNonconformance.html-modified.js';
+// import controller from '../../nonconformance/nonconformanceState.controller';
 import ncWorkflowHoldStatusPrompt from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 let sfeNonconformanceComponent = function() {

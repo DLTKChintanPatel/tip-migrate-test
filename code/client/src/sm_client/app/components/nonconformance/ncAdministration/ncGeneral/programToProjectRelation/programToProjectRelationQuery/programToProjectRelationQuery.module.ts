@@ -1,0 +1,30 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { programToProjectRelationQueryState } from './programToProjectRelationQuery.state';
+import { ProgramToProjectRelationQuery } from './programToProjectRelationQuery.component';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { ProgramFindFormModule } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceQueryModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    ProgramFindFormModule,
+    UIRouterModule.forChild({
+      states: [
+        programToProjectRelationQueryState
+      ]
+    }),
+  ],
+  declarations: [ProgramToProjectRelationQuery]
+})
+class ProgramToProjectRelationQueryModule { }
+
+export { ProgramToProjectRelationQueryModule };

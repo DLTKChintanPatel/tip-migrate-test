@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './dmTypeList.html!text';
+import template from './dmTypeList.html-modified.js';
 import controller from './dmTypeList.controller';
 
 let dmTypeListComponent = function(){

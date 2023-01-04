@@ -1,0 +1,55 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].FME_NUMBER}}>{{vari[0].FME_NUMBER}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.fmenumber"
+                            readonly name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
+                        <label class="wrap-lablel" attr.title={{vari[0].STATUS}}>{{vari[0].STATUS}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.fmeStatus"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STATUS, 'Status_Code')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                        <input id="nextEscDate" type="date" class="form-control" [ngModel]="record.nextEscDate | date:'yyyy-MM-dd'" (ngModelChange)="record.nextEscDate=$event" (change)="codeMaintenanceFormViewComponent.valueChanged()" max="9999-01-01"
+                            [disabled]="readOnly" (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
+                        <label class="wrap-lablel" attr.title={{vari[0].LAST_ESC_ID}}>{{vari[0].LAST_ESC_ID}}</label>
+                        <div class="col-sm-12 input-group add-on has-feedback">
+                            <input id="lastEscLoginid" type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [disabled]="readOnly" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LAST_ESC_ID, 'Last_Escalation_ID')" >
+                            <span (click)="openLoginIdFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationId()"><i
+                                    class="glyphicon glyphicon-info-sign"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
+                        <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}}>{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+</tip-code-maintenance-form-view>
+
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

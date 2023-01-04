@@ -1,5 +1,5 @@
 'use strict';
-import template from './supplierCategory.html!text';
+import template from './supplierCategory.html-modified.js';
 import controller from './supplierCategory.controller';
 
 let supplierCategoryComponent = function(){

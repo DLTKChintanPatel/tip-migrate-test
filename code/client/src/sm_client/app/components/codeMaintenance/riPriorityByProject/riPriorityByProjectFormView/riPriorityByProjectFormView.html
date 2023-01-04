@@ -1,0 +1,89 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PRIORITY}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-3">
+                            <select [(ngModel)]="record.inspPriority" class="form-control" style="width: 100px;"
+                            [disabled]="!domain.newRecord" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:0')">
+                                <option  *ngFor="let priority of domain.priorityComboList">{{priority}}</option>
+                            </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PROJECT}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-3 has-feedback">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="projectMRUList" [(ngModel)]="record.project" [disabled]="readOnly || !domain.newRecord"
+                                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:1')" />
+                            <span (click)="openProjectFindForm()"  style="pointer-events: auto;cursor:pointer;"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="projectMRUList">
+                                <option *ngFor="let mruData of projectMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="date" class="form-control" [(ngModel)]="record.clearDateText" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.dateAdded" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:3')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4 ">
+                        <label class="pull-right">{{vari[0].ADDED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.addedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ADDED_BY, 'Added_By', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.editDate" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.editBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:6')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-form-view>
+
+<tip-project-find-form [lang]="vari[0]"  (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+

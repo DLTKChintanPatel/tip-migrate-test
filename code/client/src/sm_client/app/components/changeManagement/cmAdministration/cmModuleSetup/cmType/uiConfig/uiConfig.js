@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import uiConfigCmIdentification from './uiConfigCmIdentification/uiConfigCmIdentification';
 import uiConfigCmProcessing from './uiConfigCmProcessing/uiConfigCmProcessing';
 import uiConfigCmClosure from './uiConfigCmClosure/uiConfigCmClosure';
-import template from './uiConfig.html!text';
+import template from './uiConfig.html-modified.js';
 import controller from './uiConfig.controller';
 
 let cmTypeUiConfigComponent = function() {

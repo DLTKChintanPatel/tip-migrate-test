@@ -1,4 +1,4 @@
-// LINT_TAG 5A49A78DDAC54A474630421EFE05DF91EEA8D81E9AED94A85EF27F142337019F
+// LINT_TAG AECA539AF8EEEBFBF089F1FA5E2BE2EE4DD715B683D2C8909AC7449E01060A04
 /**
  * Base controller class
  */
@@ -11,6 +11,7 @@ import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
+import { environment } from "../../../environments/environment";
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -60,14 +61,6 @@ class ComponentController {
         }
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            console.log("STATECHANGE", fromState.name, toState.name);
-            $log.info("CAPTURED StateChange.");
-            self.leavingState = fromState.name;
-            self.goingToState = toState.name;
-            self.goingToStateParams = toParams;
-            self.buChanged = true;
-            var api = fromState.name !== "" ? "" : "login";
-            this.dataService.updateLoggedInUsers(api);
             this.cleanup("stateChange", event);
         });
 
@@ -117,9 +110,13 @@ class ComponentController {
             if (event.data === 'iframe_close') {
                 $log.info("CAPTURED iframe_close.");
                 if (this.cleanup("unloadHandler")) {
-                    this.logout(true);
+                    if (environment.production) {
+                        this.logout(true);
+                    }
                 } else {
-                    this.logout(false);
+                    if (environment.production) {
+                        this.logout(false);
+                    }
                 }
             }
         };
@@ -128,7 +125,9 @@ class ComponentController {
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
-                this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                if (environment.production) {
+                    this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                }
             }
         };
 
@@ -274,10 +273,10 @@ class ComponentController {
     }
 
     updateLang() {
-        MYSCOPE.get(this).$broadcast('UPDATE_LANG');
+        MYSCOPE.get(this).$root.$broadcast('UPDATE_LANG'); // firing from root scope
     }
     languageReady() {
-        MYSCOPE.get(this).$broadcast('LANGUAGE_READY');
+        MYSCOPE.get(this).$root.$broadcast('LANGUAGE_READY'); // firing from root scope
     }
 
     /**
@@ -1081,7 +1080,10 @@ class ComponentController {
             dataGrid.columnOption(columns[columnIndex].dataField, "visible", true);
         }
         let visibleColumns = dataGrid.getVisibleColumns();
-        dataGrid.option().customizeColumns(visibleColumns);
+        const customizeColumns = dataGrid.option().customizeColumns;
+        if (customizeColumns) {
+            customizeColumns(visibleColumns);
+        }
         dataGrid.option("columns", visibleColumns);
 
         dataGrid.endUpdate();
@@ -2179,32 +2181,6 @@ class ComponentController {
         return keyValuePair;
     }
 
-    getSerialsFromFile () {
-        return this.$q((resolve, reject) => {
-            let getSerialsFromFileElem = document.createElement("INPUT");
-            getSerialsFromFileElem.setAttribute('type', 'file');
-            getSerialsFromFileElem.setAttribute('accept', '.txt,.TXT');
-            getSerialsFromFileElem.addEventListener('change', (evt) => {
-                getSerialsFromFileElem.remove();
-                let fileRef = evt.target.files[0];
-                if (fileRef) {
-                    if ((fileRef.name.indexOf('.txt') == fileRef.name.length - 4) || (fileRef.name.indexOf('.TXT') == fileRef.name.length - 4)) {
-                        let reader = new FileReader();
-                        reader.onload = (evt1) => {
-                            resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
-                        };
-                        reader.readAsText(fileRef, 'utf-8');
-                    } else {
-                        reject(this.getVariMessage('PLEASE_SELECT_A_TXT_FILE'));
-                    }
-                } else {
-                    resolve([]);
-                }
-            }, false);
-            getSerialsFromFileElem.click();
-        });
-    }
-
     // FOR SFE
     buildfailedOpCode(currRec) {
         let rec = {
@@ -2691,45 +2667,6 @@ class ComponentController {
         return letterLine.substring(this.letterOfLetterLine(letterLine).length, letterLine.length);
     }
 
-    // Sort objects by letter, such that A-Z come before AA-ZZ
-    sortByLetter (objects, func) {
-        let compareLetterLines = (a, b) => {
-            let letterA = this.letterOfLetterLine(func(a));
-            let letterB = this.letterOfLetterLine(func(b));
-            if (letterA < letterB) {
-                return -1;
-            } else if (letterA > letterB) {
-                return 1;
-            } else {
-                let lineA = this.lineOfLetterLine(func(a));
-                let lineB = this.lineOfLetterLine(func(b));
-                if (lineA && lineB) {
-                    if (parseInt(lineA, 10) < parseInt(lineB, 10)) {
-                        return -1;
-                    } else {
-                        return 1;
-                    }
-                } else {
-                    return 0;
-                }
-            }
-        };
-        let shortLetters = [];
-        let longLetters = [];
-        if (objects) {
-            objects.forEach(item => {
-                if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
-                    longLetters.push(item);
-                } else {
-                    shortLetters.push(item);
-                }
-            });
-        }
-        shortLetters.sort(compareLetterLines);
-        longLetters.sort(compareLetterLines);
-        return shortLetters.concat(longLetters);
-    }
-
     updateRecordLockWithNewSession(moduleCode, lockSn, {
         updateMethod,
         messageDialogBoxService
@@ -2993,30 +2930,6 @@ class ComponentController {
         timeout(() => {
             dataGrid.editCell(indexOfTheRow, cellName);
         }, 0);
-    }
-
-    getCollapsiblePanelState(messageDialogBoxService, collapsibleDivId, genericName) {
-        this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
-            if (data.message) {
-                messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let ldata = JSON.parse(data.ldata);
-                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
-                    $(collapsibleDivId).collapse('show');
-                } else {
-                    $(collapsibleDivId).collapse('hide');
-                }
-            }
-        });
-    }
-
-    collapsiblePanelStateChanged(collapsibleDivId, genericName) {
-        let panelLastStateWasExpanded = $(collapsibleDivId).is(":visible");
-        if ( panelLastStateWasExpanded ) {
-            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
-        } else {
-            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
-        }
     }
 
     commonLogoutEventListener() {

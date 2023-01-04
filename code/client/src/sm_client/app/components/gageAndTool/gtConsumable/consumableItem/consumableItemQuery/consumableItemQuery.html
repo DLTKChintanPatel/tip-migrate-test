@@ -1,0 +1,64 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.queryData.itemNumber" autocomplete="off" capitalize="true" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="domain.queryData.itemDesc" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CATEGORY_CODE}}</label>
+                    <input type="text" maxlength="5" class="form-control input-sm" [(ngModel)]="domain.queryData.category" autocomplete="off" />
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openAssetCategoryFindForm()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].MANUFACTURER}}</label>
+                    <input type="text" maxlength="25" class="form-control input-sm" [(ngModel)]="domain.queryData.manufacturer" autocomplete="off" capitalize="true" />
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openManufacturerFindForm()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].COST}}</label>
+                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="domain.queryData.cost" oninput=" makeValidFloatingPointData(this,11,4)"   autocomplete="off" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-asset-category-find-form
+    [lang]="vari[0]" (onOkClicked)="assetCategoryFindFormClickOK($event)">
+</tip-asset-category-find-form>
+
+<tip-manufacturer-find-form 
+    [lang]="vari[0]" (onOkClicked)="manufacturerFindFormClickOK($event)">
+</tip-manufacturer-find-form>

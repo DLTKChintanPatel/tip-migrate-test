@@ -1,0 +1,71 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { ChPersonOrApprovalGroupListService } from './chPersonOrApprovalGroupList.service';
+import {ChPersonOrApprovalGroupDomain, ChPersonOrApprovalGroupDomainEventTypes, RecordType} from '../chPersonOrApprovalGroup.domain';
+import {UIRouter} from '@uirouter/angular';
+
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+
+@Component({
+	selector: 'ch-person-or-approval-group-list',
+	templateUrl: './chPersonOrApprovalGroupList.html'
+  })
+export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
+    domain: ChPersonOrApprovalGroupDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<RecordType> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService, dataService: DataService,
+        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("chPersonOrApprovalGroupList", dataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+
+        this.chPersonOrApprovalGroupListService = chPersonOrApprovalGroupListService;
+
+        // Add your grid container and generic name.
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_PERSON_OR_APPROVAL_GROUP_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_PERSON_OR_APPROVAL_GROUP_GRID_GENERIC_NAME;
+
+        this.domain = chPersonOrApprovalGroupDomain;
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RecordType, ChPersonOrApprovalGroupDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.chPersonOrApprovalGroupListService.getListGridColumns(this.vari[0], this.domain.queriedScreen), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+
+        this.gridInfo. gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!gridDoubleClick(e)) {
+                    this.domain.setCurrentSelectedRecord(e.data);
+                    this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().indexOf(e.data));
+                    this.codeMaintenanceListComponent.changeSelectedRow();
+                }
+            }
+        };
+
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './stepOrderFindForm.html!text';
+import template from './stepOrderFindForm.html-modified.js';
 import controller from './stepOrderFindForm.controller';
 
 let stepOrderFindFormComponent = function() {

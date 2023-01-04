@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<div #findFormElement class="modal" id="caStdTextsQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang.FIND_STANDARD_TEXT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div id="findCaStdTextsQueryResult" class="white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-8 form-inline">
+                            <label>{{lang.STANDARD_TEXT_CODE}}</label>
+                            <input type="text" size ="39" class="form-control" [(ngModel)]="currentStdTextCode" readonly name="none" autocomplete="off"/>
+                        </div>
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" (click)="clickCancel()">
+                                <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
+                            </button>
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickOK()" [disabled]="isOkDisable()">
+                                <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+                        </div>
+                        <div class="col-sm-6">
+                            <find-form-text-attachment [lang]="lang" [editorConfig]="editorConfig"
+                                                       [attachmentSettings]="caStdTextAttachmentSettings" [(memoText)]="caStdTextCommentsModel">
+                            </find-form-text-attachment>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

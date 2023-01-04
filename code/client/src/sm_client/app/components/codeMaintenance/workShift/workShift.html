@@ -1,25 +1,26 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].WORK_SHIFT}}</h4>
+            <h4>{{ vari[0].WORK_SHIFT}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn btn-primary" type="button" ng-click="vm.openFileConversion()" ng-attr-title="Test" ng-if="vm.showTest">
+                <!-- <button class="btn btn-primary" type="button" (click)="openFileConversion()" *ngIf="showTest">
                     <div class="fixed-length" style="width: 60px;">Test </div>
-                </button>
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                </button> -->
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.createNewWorkShift()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="createNewWorkShift()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'" ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>               
+                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord == null || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }} </button>               
             </div>
         </div>
     </div>
@@ -27,29 +28,32 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_workshift_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-label" ui-sref="app.codemaintenance.workshift.workshiftquery" aria-controls="tab_disposition"
+
+
+
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_workshift_query" class="inner_tab wrap-label" uiSref="app.codemaintenance.workshift.workshiftquery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_workshift_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-label" ui-sref="app.codemaintenance.workshift.workshiftlist" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_workshift_list" class="inner_tab wrap-label" uiSref="app.codemaintenance.workshift.workshiftlist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_workshift_form" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" class="inner_tab wrap-label" ui-sref="app.codemaintenance.workshift.workshiftformview" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_workshift_form" class="inner_tab wrap-label" uiSref="app.codemaintenance.workshift.workshiftformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].WORK_SHIFT}}
+                    {{vari[0].WORK_SHIFT}}
                 </a>
             </li>
         </ul>
         <ui-view></ui-view>
     </div>
 </div>
-<div class="modal" id="testConversion" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="testConversion" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:300px;width:400px;">
             <div class="modal-header text-center">
@@ -64,19 +68,19 @@
                             <label for="filePath">File Path</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" id="filePath" ng-model="vm.filePath" maxlength="255" autocomplete="off"/>
+                            <input type="text" id="filePath" ng-model="filePath" maxlength="255" autocomplete="off"/>
                         </div>
                     </div>
                     <div style="margin-top:10px" align="center">
-                        <button class="btn btn-primary" type="button" ng-click="vm.testFileConversion()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
-                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div>
+                        <button class="btn btn-primary" type="button" (click)="testFileConversion()">
+                            <div class="fixed-length" style="width: 60px;">{{vari[0].SUBMIT}} </div>
                         </button>
-                        <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                        <button class="btn btn-default" type="button" data-dismiss="modal" >
+                            <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                         </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</div> -->

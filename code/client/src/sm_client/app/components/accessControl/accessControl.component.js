@@ -1,5 +1,5 @@
 'use strict';
-import template from './accessControl.html!text';
+import template from './accessControl.html-modified.js';
 import controller from './accessControl.controller';
 
 let accessControlComponent = function(){

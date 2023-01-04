@@ -7,7 +7,7 @@ import shopFloorExecutionComponent from './shopFloorExecution.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import shopFloorExecutionService from './shopFloorExecution.svc';
 import sfeList from './sfeList/sfeList';
 import sfeOperations from './sfeOperations/sfeOperations';
@@ -20,7 +20,7 @@ import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm'
 import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterControlForm';
 import sfeTransactions from './sfeTransactions/sfeTransactions';
-import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
+// import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
 import sfeOrderStatus from './sfeOrderStatus/sfeOrderStatus';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
@@ -50,7 +50,7 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'partnumberfindform',
     'operationfindform',
     itemMasterControlForm.name,
-    sfeNonconformance.name,
+    // sfeNonconformance.name,
     sfeTransactions.name,
     sfeIpInspect.name,
     sfeOrderStatus.name,

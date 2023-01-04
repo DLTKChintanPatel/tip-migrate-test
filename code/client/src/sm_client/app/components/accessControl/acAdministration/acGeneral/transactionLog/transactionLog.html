@@ -1,28 +1,6 @@
-<div class="white-bk">
-    <div class="row ">
-        <div class="col-md-4">
-            <label>{{vm.vari[0].TRANSACTION_LOG}}</label>
-        </div>
-    </div>
-</div>
-<div class="Header-drawable-wrapper">
-    <div class="row">
-        <div class="col-md-12">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.transactionlog.transactionlogquery"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].QUERY}}
-                    </a>
-                </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.transactionlog.transactionloglist"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <ui-view></ui-view>
-</div>
+<tip-code-maintenance titleLabel="TRANSACTION_LOG" [lang]="vari[0]" [domain]="domain">
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

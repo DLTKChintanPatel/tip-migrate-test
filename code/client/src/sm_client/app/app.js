@@ -1,7 +1,7 @@
-// LINT_TAG E896B93197FAF2052FCBD0748AAAEFB02EBC923EE89C8F83E3ADE34643929847
+// LINT_TAG BC7A8FF4E8CD0B11A65732C556D1892CE35D127326CEFBA0ADD09C0FB91A606
 import angular from 'angular';
-import 'angular-ui-router';
-import 'gsklee/ngStorage';
+import 'angular-ui-bootstrap';
+import 'ngStorage';
 import $log from 'hlog';
 import AppComponent from './app.component';
 import Common from './common/common';
@@ -13,6 +13,10 @@ import helpForm from './components/common/modalHelpDoc/helpForm';
 import downloadFile from './components/common/downloadFile/downloadFile';
 import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock';
 import sfeClock from './components/common/sfeClock/sfeClock';
+import uiRouter from "@uirouter/angularjs";
+import { upgradeModule } from "@uirouter/angular-hybrid";
+import { downgradeComponent } from '@angular/upgrade/static';
+import { environment } from 'src/environments/environment';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -27,7 +31,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform', 'motdpopup',
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
@@ -35,7 +39,8 @@ let appModule = angular.module( 'app', [
     helpForm.name,
     downloadFile.name,
     sfeMultiOpClock.name,
-    sfeClock.name
+    sfeClock.name,
+    upgradeModule.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard
@@ -149,8 +154,8 @@ let appModule = angular.module( 'app', [
     .config( ( restServiceProvider ) => {
         //njp 8/2/2018 : Do not format following block. Build script specificaly search for this text and it will remove the base URL and leave it blank. Build script is not able to find formated text with whitespace.
         /* eslint-disable */
-        restServiceProvider.setBaseUrl('http://localhost:8080');
-        restServiceProvider.setApiPath('/TipQAWeb/');
+        restServiceProvider.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
+        restServiceProvider.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
         /* eslint-enable */
     } )
     .config( [ '$httpProvider', ConfigureHttpProvider ] )
@@ -226,6 +231,8 @@ let appModule = angular.module( 'app', [
         $rootScope.$on( '$stateChangeSuccess', function ( event, toState, toParams, fromState, fromParams, error ) {
             event.preventDefault();
             $state.previousState = fromState;
+            $rootScope.previousState = fromState.name;
+            $rootScope.currentState = toState.name;
             $log.info( 'Calling LAYOUT set link' );
             Layout.setAngularJsSidebarMenuActiveLink( 'match', null, $state ); // activate selected link in the sidebar menu
             //scroll to top.

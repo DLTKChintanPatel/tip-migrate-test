@@ -1,18 +1,24 @@
 <div class=" white-bk" style="padding:20px">
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].AUTHOR}}</legend>
+        <legend class="scheduler-border">{{vari[0].AUTHOR}}</legend>
         <div class="row">
             <div class="col-md-6">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].CH_SHOW_COMPLIMENTARY_CLOSE}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showComplimentaryClose" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close')" class="dx-check-box-font-fix"></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showComplimentaryClose"
+                    (focus)="helpModalListener(vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close')"
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].CH_SHOW_COMPLIMENTARY_CLOSE}}>
+                </dx-check-box>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
+                    <label>{{vari[0].COMPLIMENTARY_CLOSE}}</label>
                     <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off"
-                    ng-model="vm.domain.modifiedRecord.complimentaryClose" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:0')" />
-                    <datalist id="complimentaryClose" ng-focus="vm.helpModalListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:1')" >
+                    [(ngModel)]="domain.modifiedRecord.complimentaryClose" [disabled]="isFieldReadOnly()" (change)="valueChanged()"
+                    (focus)="helpModalListener(vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:0')" />
+                    <datalist id="complimentaryClose" (focus)="helpModalListener(vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:1')" >
                         <option value="Sincerely">Sincerely</option>
                         <option value="Respectfully">Respectfully</option>
                         <option value="Regards">Regards</option>
@@ -22,54 +28,86 @@
         </div>
         <div class="row">
             <div class="col-md-6">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].CH_SHOW_AUTHOR}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showAuthor" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR, 'Show_Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:2')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showAuthor"
+                    (focus)="helpModalListener(vari[0].SHOW_AUTHOR, 'Show_Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:2')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].CH_SHOW_AUTHOR}}>
+                </dx-check-box>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].AUTHOR}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.author" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:3')" />
+                    <label>{{vari[0].AUTHOR}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.author" [disabled]='isFieldReadOnly()'
+                        (change)="valueChanged()" maxlength='40'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUTHOR, 'Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:3')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_AUTHORS_TITLE}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showAuthorTitle" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:4')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showAuthorTitle"
+                    (focus)="helpModalListener(vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:4')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_AUTHORS_TITLE}}>
+                </dx-check-box>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].AUTHORS_TITLE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.authorTitle" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:5')" />
+                    <label>{{vari[0].AUTHORS_TITLE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.authorTitle" [disabled]='isFieldReadOnly()'
+                        (change)="valueChanged()" maxlength='60'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUTHORS_TITLE, 'Authors_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:5')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_SIGNATURE}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showSignature" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SIGNATURE, 'Show_Signature', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:6')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showSignature"
+                    (focus)="helpModalListener(vari[0].SHOW_SIGNATURE, 'Show_Signature', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:6')"
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_SIGNATURE}}>
+                </dx-check-box>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_INVESTIGATION_SUMMARY}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showInvestigationSummary" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INVESTIGATION_SUMMARY, 'Show_Investigation_Summary', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:7')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showInvestigationSummary"
+                    (focus)="helpModalListener(vari[0].SHOW_INVESTIGATION_SUMMARY, 'Show_Investigation_Summary', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:7')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_INVESTIGATION_SUMMARY}}>
+                </dx-check-box>
             </div>
         </div>
     </fieldset>
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
+        <legend class="scheduler-border">{{vari[0].CLOSING}}</legend>
         <div class="row">
             <div class="col-md-2">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_CLOSING}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showClosing" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:8')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showClosing"
+                    (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:8')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_CLOSING}}>
+                </dx-check-box>
             </div>
             <div class="col-md-10">
-                <div id="chClosingMtsnContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                <dx-html-editor #htmlEditor
+                    [(value)]="domain.modifiedClosingText">
+                </dx-html-editor>
             </div>
         </div>
     </fieldset>

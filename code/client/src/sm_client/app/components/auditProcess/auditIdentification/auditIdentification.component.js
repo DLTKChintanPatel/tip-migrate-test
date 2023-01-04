@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './auditIdentification.html!text';
+import template from './auditIdentification.html-modified.js';
 import controller from './auditIdentification.controller';
 
 let auditIdentificationComponent = function(){

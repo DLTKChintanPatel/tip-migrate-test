@@ -1,0 +1,61 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_WAREHOUSE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findWarehouse()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="warehouseGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findWarehouse()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="Warehouse">{{lang.WAREHOUSE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.warehouse"  name="none" autocomplete="off"/>
+            </div>
+        </div>  
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="Warehouse">{{lang.LOCATION_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.location"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="Warehouse">{{lang.COUNTRY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.country"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-1">
+                <dx-check-box id="reqBaanAutomation" [(ngModel)]="findFormData.reqBaanAutomation" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+            <div class="col-sm-11">
+                <label for="Warehouse">{{lang.AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}}</label>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-1">
+                <dx-check-box id="autoCompleteReceiver" [(ngModel)]="findFormData.autoCompleteReceiver" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+            <div class="col-sm-11">
+                <label for="Warehouse">{{lang.AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}}</label>
+            </div>
+        </div> 
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && warehouseGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="warehouseGridClickCancel()"
+            (onOkClicked)="warehouseGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

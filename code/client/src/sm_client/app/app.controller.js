@@ -1,4 +1,4 @@
-// LINT_TAG E9F61A216DC7C8F0D13C050210B606310558EC36C8D079D979829611DD28C57A
+// LINT_TAG AC62CEACE0FD66A8AE3022F0C14E4B1786E8F83A1E63521916910706E441C33F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -12,6 +12,7 @@ import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRow
 import { getTreeListInstance } from './components/treeList/treeList.controller';
 import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
 import { runMultiClock } from './components/common/sfeClock/sfeClock.controller';
+import { environment } from '../../environments/environment';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -347,6 +348,18 @@ class AppController extends ComponentController {
 
         $scope.$on('CHANGE_BUSINESS_UNIT_TO', function (event, data) {
             self.newBUSubmit(data.toBusinessUnit, data.navigateToState, data.navigateWithStateParams);
+        });
+
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            console.log("STATECHANGE", fromState.name, toState.name);
+            $log.info("CAPTURED StateChange.");
+            self.leavingState = fromState.name;
+            self.goingToState = toState.name;
+            self.goingToStateParams = toParams;
+            self.buChanged = true;
+            var api = fromState.name !== "" ? "" : "login";
+            this.dataService.updateLoggedInUsers(api);
+            this.cleanup("stateChange", event);
         });
 
         Layout.init();
@@ -3583,36 +3596,36 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmGInspSkillClass575'),
                                         "name":       lang.SKILL_CLASSIFICATION,
-                                        "url":        "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
-                                        "parentName": "app.trainingmanagement.tmskillclassification",
+                                        "url":        "app.codemaintenance.tmskillclassification.tmskillclassificationquery",
+                                        "parentName": "app.codemaintenance.tmskillclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmGInspSkillClass575 ? this.userData.menuAccessMap.TMfrmGInspSkillClass575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMSurveyFrequency575'),
                                         "name":       lang.SURVEY_FOLLOWUP_FREQUENCY,
-                                        "url":        "app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
-                                        "parentName": "app.trainingmanagement.tmsurveyfollowupfreq",
+                                        "url":        "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
+                                        "parentName": "app.codemaintenance.tmsurveyfollowupfreq",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSurveyFrequency575 ? this.userData.menuAccessMap.TMfrmTMSurveyFrequency575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingMethod575'),
                                         "name":       lang.TRAINING_METHOD,
-                                        "url":        "app.trainingmanagement.tmtrainingmethod.tmtrainingmethodquery",
-                                        "parentName": "app.trainingmanagement.tmtrainingmethod",
+                                        "url":        "app.codemaintenance.tmtrainingmethod.tmtrainingmethodquery",
+                                        "parentName": "app.codemaintenance.tmtrainingmethod",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingMethod575 ? this.userData.menuAccessMap.TMfrmTMTrainingMethod575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMRoomSetup575'),
                                         "name":       lang.TRAINING_ROOM_SETUP,
-                                        "url":        "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
-                                        "parentName": "app.trainingmanagement.tmroomsetup",
+                                        "url":        "app.codemaintenance.tmroomsetup.tmroomsetupquery",
+                                        "parentName": "app.codemaintenance.tmroomsetup",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMRoomSetup575 ? this.userData.menuAccessMap.TMfrmTMRoomSetup575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingType575'),
                                         "name":       lang.TRAINING_TYPE,
-                                        "url":        "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
-                                        "parentName": "app.trainingmanagement.tmtrainingtype",
+                                        "url":        "app.codemaintenance.tmtrainingtype.tmtrainingtypequery",
+                                        "parentName": "app.codemaintenance.tmtrainingtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingType575 ? this.userData.menuAccessMap.TMfrmTMTrainingType575.accessType : "N"
                                     },
                                 ]
@@ -4250,6 +4263,7 @@ class AppController extends ComponentController {
                                         "url":        "app.fmeescalation.fmeescalationquery",
                                         "parentName": "app.fmeescalation",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation')
+
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeVoid'),
@@ -5752,8 +5766,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
                                         "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-                                        "parentName": "app.mdriskassessmentlevel",
+                                        "url":        "app.codemaintenance.riskassessmentlevel.riskassessmentlevelquery",
+                                        "parentName": "app.codemaintenance.riskassessmentlevel",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
                                         "module":     "MD"
                                     },
@@ -6812,6 +6826,9 @@ class AppController extends ComponentController {
         let helpDocRoot = "../../tipqa-help";
         if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        if (!environment.production) {
+            helpDocRoot = environment.nonProductionHelpDocRoot;
         }
         window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
     }

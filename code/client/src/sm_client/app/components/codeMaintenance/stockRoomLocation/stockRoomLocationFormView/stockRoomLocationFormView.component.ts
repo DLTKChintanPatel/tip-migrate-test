@@ -1,0 +1,241 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { StockRoomLocationFormViewService } from './stockRoomLocationFormView.service';
+import { StockRoomLocationDomain } from '../stockRoomLocation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { GtTypeRequestDTO } from '../../../../common/dataservice/dto/gtTypeRequestDTO.model';
+import { GtStockRoomRequestDTO } from '../../../../common/dataservice/dto/gtStockRoomRequestDTO.model';
+import { GtStockRoomResponseDTO } from '../../../../common/dataservice/dto/gtStockRoomResponseDTO.model';
+import { GtType } from '../../../../common/dataservice/domain/gtType.model';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocationRequestDTO.model';
+
+@Component({
+    selector: 'stock-room-location-form-view',
+    templateUrl: './stockRoomLocationFormView.html'
+})
+export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
+    stockRoomLocationFormViewService: StockRoomLocationFormViewService;
+    dataService: DataService;
+    domain: StockRoomLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newStockRoomLocationRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
+
+    stockRoomObj: GtStockRoomResponseDTO;
+    toolTypeObj: GtType;
+    gtStockRoomList?: any;
+    toolTypeList?: any;
+
+    openedFindForm?: string;
+    constructor(stockRoomLocationFormViewService: StockRoomLocationFormViewService, dataService: DataService,
+        stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("stockRoomLocationFormView", dataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+
+        this.stockRoomLocationFormViewService = stockRoomLocationFormViewService;
+        this.domain = stockRoomLocationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+
+        this.activate();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => { 
+            this.stockRoomModified();
+            this.toolTypeModified();
+        })
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    activate() : void {
+        this.getStockRoomList();
+        this.getGtTypeList();
+    }
+
+    getStockRoomList() {
+        let request : GtStockRoomRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+        return this.stockRoomLocationFormViewService.listStockRoom(request)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gtStockRoomList = data?.gtStockRoomList;
+                    this.gtStockRoomList.sort((a, b) => (a.stockRoom > b.stockRoom) ? 1 : -1);
+                    this.stockRoomModified();
+                }
+            });
+    }
+
+    getGtTypeList() {
+        let request : GtTypeRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+        return this.stockRoomLocationFormViewService.getGTTypeList(request)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.toolTypeList = data?.gtTypeList;
+                    this.toolTypeList.sort((a, b) => (a.gtype > b.gtype) ? 1 : -1);
+                    this.toolTypeModified();
+                }
+            });
+    }
+
+    stockRoomModified() : void {
+        this.stockRoomObj = this.gtStockRoomList.find(t => t.stockRoom == this.record.stockRoom);
+        if(!this.stockRoomObj) {
+            this.stockRoomObj = {};
+            this.stockRoomObj.stockRoomDesc = "";
+        }
+    }
+
+    toolTypeModified() : void {
+        this.toolTypeObj = this.toolTypeList.find(t => t.gtype == this.record.gtype);
+        if(!this.toolTypeObj) {
+            this.toolTypeObj = {};
+            this.toolTypeObj.gtypeDesc = '';
+        }
+    }
+
+    getDate(date: Date) : string | null {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+
+    openLoginIdFindForm(from: string) : void {
+        switch(from) {
+            case 'primary':
+                this.openedFindForm = from;
+                break;
+            case 'secondary':
+                this.openedFindForm = from;
+                break;
+            case 'alternate':
+                this.openedFindForm = from;
+                break;
+            default:
+                $log.info('openLoginIdFindForm invalid input from: ' + from);
+                break;
+        }
+        this.loginIdFindForm.showFindForm();
+    }
+
+    loginIdFindFormClickOk(data) : void {
+        switch(this.openedFindForm) {
+            case 'primary':
+                this.record.primaryGtLocationContact = data[0].loginId;
+                break;
+            case 'secondary':
+                this.record.secondaryGtLocationContact = data[0].loginId;
+                break;
+            case 'alternate':
+                this.record.alternateGtLocationContact = data[0].loginId;
+                break;
+        }
+    }
+
+    validationCheck() {
+        if(this.record.location && this.record.location != '' &&
+            this.record.stockRoom && this.record.stockRoom != '' &&
+            this.record.gtype && this.record.gtype != '') {
+                return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            let params : GtLocationRequestDTO = {
+                isNew:                      this.domain.isNewRecord(),
+                location:                   this.record.location,
+                gtLocationPk:               this.record.gtLocationPk || 0,
+                locationDesc:               this.record.locationDesc,
+                stockRoom:                  this.record.stockRoom,
+                gtype:                      this.record.gtype,
+                rstatus:                     "A",
+                businessUnit:               this.userData.businessUnit,
+                primaryGtLocationContact:   this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined,
+                secondaryGtLocationContact: this.record.secondaryGtLocationContact ? this.record.secondaryGtLocationContact : undefined,
+                alternateGtLocationContact: this.record.alternateGtLocationContact ? this.record.alternateGtLocationContact : undefined,
+            };
+    
+            this.stockRoomLocationFormViewService.saveUpdateStockRoomLocation( params )
+                .subscribe( data => {
+                    $log.info( 'saveUpdateStockRoomLocation: ', data );
+                    if ( data?.message ) {
+                        this.warningMessage = this.vari[0][data.message] || data.message;
+                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(data);
+                        this.domain.clearFlags();
+                    }
+            });
+        }
+    }
+
+
+    /**
+    * The method that is used to filter the record which has been just saved from the grid lists.
+    * @param  record  the record which has been just saved
+    * @param  item  each item in gridList
+    * example for country code commented.
+    */
+    filterBy(record, item) {
+        return record.gtLocationPk == item.gtLocationPk;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

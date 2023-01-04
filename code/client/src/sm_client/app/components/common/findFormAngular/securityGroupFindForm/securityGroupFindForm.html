@@ -1,0 +1,45 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_SECURITY_GROUP}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{ lang.SECURITY_GROUP }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.securityGroup" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{ lang.DESCRIPTION }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.securityDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>  
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{ lang.LICENSED_FOR_VIEW_ONLY_ACCESS }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="dx-check-box" class="form-control input-sm " [(ngModel)]="findFormData.licForViewOnlyAccess"  name="none" />
+            </div>
+        </div>  
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

@@ -1,41 +1,41 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{vm.vari[0].REORDER_POINT}}</h4>
+            <h4>{{vari[0].REORDER_POINT}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="{{vm.vari[0].DOWNLOAD}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="{{vari[0].DOWNLOAD}}" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.downloadReport()">
+    <div class="row" (keyup)="onKeyUp($event)">
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONSUMABLE_ITEM_NUMBER}}">{{vm.vari[0].CONSUMABLE_ITEM_NUMBER}}</label>
-                    <input type="text" class="form-control" autocomplete="off" ng-model="vm.record.itemNumber" capitalize="true" ng-disabled="!vm.getEditAccess()">
-                    <span ng-if="vm.getEditAccess()" ng-click="vm.openConsumableInventoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <label class="wrap-lablel" attr.title="{{vari[0].CONSUMABLE_ITEM_NUMBER}}">{{vari[0].CONSUMABLE_ITEM_NUMBER}}</label>
+                    <input type="text" class="form-control" autocomplete="off" [(ngModel)]="record.itemNumber" capitalize="true" [disabled]="!getEditAccess()">
+                    <span *ngIf="getEditAccess()" (click)="openConsumableInventoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.gtype" capitalize="true" name="none" autocomplete="off" ng-disabled="!vm.getEditAccess()">
-                                <span ng-if="vm.getEditAccess()" ng-click="vm.openToolTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="record.gtype" capitalize="true" name="none" autocomplete="off" [disabled]="!getEditAccess()">
+                                <span *ngIf="getEditAccess()" (click)="openToolTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                                <input type="text" class="form-control" capitalize="true" maxlength="2" ng-model="vm.record.stockRoom" name="none" autocomplete="off" ng-disabled="!vm.getEditAccess()">
-                                <span ng-if="vm.getEditAccess()" ng-click="vm.openStockRoomFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                                <input type="text" class="form-control" capitalize="true" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" [disabled]="!getEditAccess()">
+                                <span *ngIf="getEditAccess()" (click)="openStockRoomFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="center bold-red">{{vm.vari[0].REMOVAL_FILTER_CAUSES_LONG_RUN_TIME}}</label>
+                                <label class="center bold-red">{{vari[0].REMOVAL_FILTER_CAUSES_LONG_RUN_TIME}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -46,6 +46,14 @@
 </div>
 
 <!-- Find Form -->
-<tiptooltypefindform lang="vm.vari[0]" pagescope="vm"></tiptooltypefindform>
-<tipstockroomfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomfindform>
-<tipconsumableinventoryfindform lang="vm.vari[0]" pagescope="vm"></tipconsumableinventoryfindform>
+<tip-tool-type-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.toolType" (onOkClicked)="toolTypeFindFormGridClickOK($event)">
+</tip-tool-type-find-form>
+<tip-stock-room-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.stockRoom" (onOkClicked)="stockRoomFindFormGridClickOK($event)">
+</tip-stock-room-find-form>
+<tip-consumable-inventory-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.consumableInventory" (onOkClicked)="consumableInventoryFindFormGridClickOK($event)">
+</tip-consumable-inventory-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

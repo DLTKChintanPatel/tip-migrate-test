@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './processToCommonQuery.html!text';
+import template from './processToCommonQuery.html-modified.js';
 import controller from './processToCommonQuery.controller';
 
 let processToCommonQueryComponent = function(){

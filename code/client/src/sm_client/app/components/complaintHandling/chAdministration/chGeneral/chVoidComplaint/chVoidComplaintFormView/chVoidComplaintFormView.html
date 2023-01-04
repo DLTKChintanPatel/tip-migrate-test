@@ -1,129 +1,138 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].CH_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.chnumber" ng-disabled='true'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:0')" />
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CH_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.chnumber" [disabled]='true'  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:0')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].SOURCE_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.sourceCode"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SOURCE_CODE, 'Source_Code', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:1')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CUSTOMER}}</label>
+                    <input type="text" class="form-control uppercase" [(ngModel)]="record.customerNumber"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:2')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CUSTOMER_TYPE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.customerType"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:3')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].PART_NUMBER}}</label>
+                    <input type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="record.partNumber"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:4')" />
+                        <datalist id="partNumberMRUList">
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                        </datalist>   
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].MODEL_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.productModelNum"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MODEL_NUMBER, 'Model_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:5')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].LOT_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.lotNumber"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:6')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].SERIAL_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.serialNum"
+                        [disabled]='true'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:7')"/>
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DATE_AWARE}}</label>
+                    <input type="date" class="form-control" [(ngModel)]="chDateAware"
+                        [disabled]='true' (focus)="helpModalListener(vari[0].DATE_AWARE, 'Date_Aware', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:8')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DATE_OF_INCIDENT}}</label>
+                    <input type="date" class="form-control" [(ngModel)]="dateOfIncident"
+                        [disabled]='true' (focus)="helpModalListener(vari[0].DATE_OF_INCIDENT, 'Date_Incident', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:9')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].NC_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.ncsn" [disabled]='true'  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:10')" />
+                </div>
+            </div>
+    
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CA_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.casn" [disabled]='true'  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:11')" />
+                </div>
             </div>
         </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].SOURCE_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.sourceCode"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_CODE, 'Source_Code', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:1')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].CUSTOMER}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.customerNumber"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:2')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerType"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:3')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:4')" />
-                    <datalist id="partNumberMRUList">
-                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
-                    </datalist>   
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].MODEL_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.productModelNum"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MODEL_NUMBER, 'Model_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:5')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LOT_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.lotNumber"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:6')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.serialNum"
-                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:7')"/>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DATE_AWARE}}</label>
-                <input type="date" class="form-control" ng-model="vm.domain.currentSelectedRecord.chDateAware"
-                    ng-disabled='true' ng-focus="vm.helpModalListener(vm.vari[0].DATE_AWARE, 'Date_Aware', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:8')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DATE_OF_INCIDENT}}</label>
-                <input type="date" class="form-control" ng-model="vm.domain.currentSelectedRecord. dateOfIncident"
-                    ng-disabled='true' ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_INCIDENT, 'Date_Incident', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:9')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].NC_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncsn" ng-disabled='true'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:10')" />
-            </div>
-        </div>
-
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].CA_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.casn" ng-disabled='true'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:11')" />
+        <div class="row">
+            <div class="col-md-4 col-sm-12" style="margin-top: 10px">
+                <button type="button" class="btn btn-primary" [disabled]="disableVoid()" (click)="clickVoidComplaint()">{{vari[0].VOID_COMPLAINT}}</button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-12" style="margin-top: 10px">
-            <button type="button" class="btn btn-primary" ng-disabled="vm.disableVoid()" ng-click="vm.clickVoidComplaint()">{{vm.vari[0].VOID_COMPLAINT}}</button>
-        </div>
-    </div>
-</div>
-<div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+</tip-code-maintenance-form-view>
+
+<div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1050">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VOID_COMMENTS_TITLE}}">
-                    <div>{{vm.vari[0].VOID_COMMENTS_TITLE}}</div>
+                <h5 class="modal-title " [attr.title]="vari[0].VOID_COMMENTS_TITLE">
+                    <div>{{vari[0].VOID_COMMENTS_TITLE}}</div>
                 </h5>
             </div>
             <div class="modal-body">
-                <textarea style="width:100%;" rows="15" id="voidComment" ng-model="vm.domain.currentSelectedRecord.voidComment"></textarea>
-                <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
-                </attachmentbar>
+                <textarea style="width:100%;" rows="15" id="voidComment" [(ngModel)]="record.voidComment"></textarea>
+                <!-- <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
+                </attachmentbar> -->
+                <tip-attachment-bar #attachmentsComponent
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings"
+                        (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)">
+                </tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.voidComplaint()">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div>
+                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="voidComplaint()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.voidComplaint()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" data-dismiss="modal" (click)="voidComplaint()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
         </div>

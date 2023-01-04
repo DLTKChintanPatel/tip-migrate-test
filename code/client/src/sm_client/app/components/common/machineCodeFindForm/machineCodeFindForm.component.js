@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './machineCodeFindForm.html!text';
+import template from './machineCodeFindForm.html-modified.js';
 import controller from './machineCodeFindForm.controller';
 
 let machineCodeFindFormComponent = function() {

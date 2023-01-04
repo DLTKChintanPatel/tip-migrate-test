@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './receivingDelivery.html!text';
+import template from './receivingDelivery.html-modified.js';
 import controller from './receivingDelivery.controller';
 
 let receivingDeliveryComponent = function(){

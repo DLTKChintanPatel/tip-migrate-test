@@ -1,4 +1,4 @@
-// LINT_TAG 18B02C3073F73D59D554618BF27CD1319869162446A0910F4AB67EE7DD68706C
+// LINT_TAG E2BF2E66808F851D02DBC0F2609715E6C3135B7F1DF95CCBEDEDD299E6BE1B5B
 'use strict';
 
 class Enums {
@@ -619,7 +619,9 @@ class Enums {
         this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
         this.NC_TRACEABLE_HISTORY_GRID_CONTAINER = "ncTraceableHistoryGridContainer";
         this.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME = "ncTraceableHistoryGenericName";
-
+        this.CA_TYPE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeSetupCaTypeRelationGridContainer";
+        this.CA_TYPE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeSetupCaTypeRelationGenericName";
+        
         // NC Pivot Grid
         this.NC_LIST_PIVOT_CONTAINER = 'ncListPivotContainer';
         this.NC_LIST_PIVOT_GENERIC_NAME = 'ncListPivotGenericName';
@@ -2218,6 +2220,13 @@ class Enums {
         // AC Ttile Occupation List
         this.TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer";
         this.TITLE_OCCUPATION_GRID_GENERIC_NAME = "titleOccupationGridGenericName";
+
+        // MD Risk Assessment Level grid
+        this.RISK_ASSESSMENT_GRID_CONTAINER = "riskAssessmentGridContainer";
+        this.RISK_ASSESSMENT_GRID_GENERIC_NAME = "riskAssessmentGridGenericName";
+
+        this.APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER = 'APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER';
+
 
         //Approval Group Supplier Access
         this.APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer";

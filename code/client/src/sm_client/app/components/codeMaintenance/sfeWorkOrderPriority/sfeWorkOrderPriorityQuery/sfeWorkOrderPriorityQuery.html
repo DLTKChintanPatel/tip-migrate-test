@@ -1,22 +1,19 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
-                </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()"  [showChildQueryCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].PRIORITY}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.priority" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', 'f484eb5b03f6aeeca4df8e969311b9a72656428e364f9259d64bac1df2e3a092:0')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].PRIORITY}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.priority" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', 'f484eb5b03f6aeeca4df8e969311b9a72656428e364f9259d64bac1df2e3a092:0')" />
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

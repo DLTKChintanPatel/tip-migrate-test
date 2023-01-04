@@ -1,4 +1,4 @@
-// LINT_TAG 1B7776E227DB8F442A7E3F39D373E46C00F14000CD5C94D24DEF3B84C4348A54
+// LINT_TAG B72F6D3AD12A6A63AEEEA7FCF99EE4241DEFC2E2F152BF77EAFABE5064BB061D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,7 +10,7 @@ import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openApqStatusPresentationModal } from "./apqTaskPlan/apqStatusPresentationModal/apqStatusPresentationModal.controller";
+// import { openApqStatusPresentationModal } from "./apqTaskPlan/apqStatusPresentationModal/apqStatusPresentationModal.controller";
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
@@ -1763,7 +1763,7 @@ class AdvProductQualityController extends ComponentController {
     }
 
     openPresentationModal() {
-        openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+        // openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
     }
 
     getApqReportTypeByBU() {

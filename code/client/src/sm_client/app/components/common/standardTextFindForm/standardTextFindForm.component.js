@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './standardTextFindForm.html!text';
+import template from './standardTextFindForm.html-modified.js';
 import controller from './standardTextFindForm.controller';
 
 let standardTextFindFormComponent = function () {

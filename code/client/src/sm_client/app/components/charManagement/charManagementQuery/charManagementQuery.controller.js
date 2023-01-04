@@ -1,7 +1,7 @@
 // LINT_TAG 5FD138E36A64DAEA521A925209740D3D45BB9B52FE6269F09C9960AD715EAC1D
 'use strict';
 import $log from 'hlog';
-import CharManagementController from '../CharManagement.controller';
+import CharManagementController from '../charManagement.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';

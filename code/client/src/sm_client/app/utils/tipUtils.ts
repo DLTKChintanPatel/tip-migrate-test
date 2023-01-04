@@ -1,0 +1,101 @@
+export function getVariMessage(vari, keyFori18nTranslation) {
+    /** Trim the key first and then
+     * if it exists in property file return value  else return key
+     **/
+    let translatedi18nPropertyValue = "";
+    if (keyFori18nTranslation) {
+        translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (vari[0][translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = vari[0][translatedi18nPropertyValue];
+        }
+    }
+    return translatedi18nPropertyValue;
+}
+
+export function getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+    let supplierParamObj: any = {};
+    if (!supplierRestricted) {
+        return supplierParamObj;
+    }
+    supplierParamObj.supplier = supplier;
+    supplierParamObj.siteCode = siteCode;
+    supplierParamObj.includeInternalContact = includeInternalContact;
+    supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
+    return supplierParamObj;
+}
+
+// FOR SFE
+export function buildfailedOpCode(currRec) {
+    let rec = {
+        "stepOrder":         currRec.stepOrder,
+        "stepOrderDesc":     currRec.stepOrderDesc,
+        "operationCode":     currRec.operationCode,
+        "operationCodeDesc": currRec.operationCodeDesc,
+        "stepOrderSub":      currRec.stepOrderSub,
+        "serialList":        []
+    };
+    return rec;
+}
+
+export function tfToBoolean(value: string|boolean): boolean {
+    return typeof value == "boolean" ? value : value === "T";
+}
+
+export function booleanToTf(value: string|boolean): string {
+    return typeof value == "boolean" ? (value ? "T" : "F" ): value;
+}
+
+// Sort objects by letter, such that A-Z come before AA-ZZ
+export function sortByLetter (objects: any[], func: Function) {
+    let compareLetterLines = (a: any, b: any) => {
+        let letterA = letterOfLetterLine(func(a));
+        let letterB = letterOfLetterLine(func(b));
+        if (letterA < letterB) {
+            return -1;
+        } else if (letterA > letterB) {
+            return 1;
+        } else {
+            let lineA = lineOfLetterLine(func(a));
+            let lineB = lineOfLetterLine(func(b));
+            if (lineA && lineB) {
+                if (parseInt(lineA, 10) < parseInt(lineB, 10)) {
+                    return -1;
+                } else {
+                    return 1;
+                }
+            } else {
+                return 0;
+            }
+        }
+    };
+    let shortLetters = [];
+    let longLetters = [];
+    if (objects) {
+        objects.forEach(item => {
+            if (func(item) && letterOfLetterLine(func(item)).length > 1) {
+                longLetters.push(item);
+            } else {
+                shortLetters.push(item);
+            }
+        });
+    }
+    shortLetters.sort(compareLetterLines);
+    longLetters.sort(compareLetterLines);
+    return shortLetters.concat(longLetters);
+}
+
+// Get the letter of a letter/line
+function letterOfLetterLine (letterLine: string) {
+    let letter = '';
+    for (let i = 0; i < letterLine.length; i++) {
+        if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
+            letter = letter + letterLine[i];
+        }
+    }
+    return letter;
+}
+
+// Get the line of a letter/line
+function lineOfLetterLine (letterLine: string) {
+    return letterLine.substring(letterOfLetterLine(letterLine).length, letterLine.length);
+}

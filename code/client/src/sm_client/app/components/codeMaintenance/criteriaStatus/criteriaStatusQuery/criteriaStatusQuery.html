@@ -1,29 +1,30 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+    <div class="row" (keyup)="$event.keyCode == 13 && queryData()">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                    <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:0')" />
+                    <label>{{vari[0].CRITERIA_STATUS}}</label>
+                    <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.statusCodeDesc" autocomplete="off" name="none"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:1')" />
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.statusCodeDesc" autocomplete="off" name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:1')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].STATUS_OPTIONS}}</legend>
+                        <legend class="scheduler-border">{{vari[0].STATUS_OPTIONS}}</legend>
                         <div class="row equal-margin">
-                            <div class="col-sm-1 col-sm-offset-8" ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}"><label>AM</label></div>
-                            <div class="col-sm-1" ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}"><label>GT</label></div>
-                            <div class="col-sm-1" ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" ><label>IP</label></div>
-                            <div class="col-sm-1" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}"><label>RI</label></div>
+                            <div class="col-sm-1 col-sm-offset-8"><label>AM</label></div>
+                            <div class="col-sm-1" ><label>GT</label></div>
+                            <div class="col-sm-1" ><label>IP</label></div>
+                            <div class="col-sm-1" ><label>RI</label></div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 col-sm-offset-8">
@@ -32,78 +33,98 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label>{{vm.vari[0].APPLIES_TO_MODULE}}</label>
+                                <label>{{vari[0].APPLIES_TO_MODULE}}</label>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox1" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAmValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:2')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAmValue" name="queryTabCheckBox1"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:2')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox2" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGtValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:3')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToGtValue" name="queryTabCheckBox2"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:3')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox3" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIpValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:4')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToIpValue" name="queryTabCheckBox3"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:4')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox4" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRiValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:5')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToRiValue" name="queryTabCheckBox4"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:5')">
+                                </dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label>{{vm.vari[0].IS_OPERATION_COMPLETE}}</label>
+                                <label>{{vari[0].IS_OPERATION_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox5" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.amCompleteValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:6')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.amCompleteValue" name="queryTabCheckBox5"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:6')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox6" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.gtCompleteValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:7')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.gtCompleteValue" name="queryTabCheckBox6"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:7')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox7" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.ipCompleteValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:8')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ipCompleteValue" name="queryTabCheckBox7"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:8')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox8" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.riCompleteValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:9')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.riCompleteValue" name="queryTabCheckBox8"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:9')">
+                                </dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label>{{vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
+                                <label>{{vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox9" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.excludeCriteriaReportsAmValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:10')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsAmValue" name="queryTabCheckBox9"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:10')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox10" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.excludeCriteriaReportsGtValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:11')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsGtValue" name="queryTabCheckBox10"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:11')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox11" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.excludeCriteriaReportsIpValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:12')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsIpValue" name="queryTabCheckBox11"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:12')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox12" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.excludeCriteriaReportsRiValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:13')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsRiValue" name="queryTabCheckBox12"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:13')">
+                                </dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label>{{vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
+                                <label>{{vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
                             </div>
                             <div class="col-sm-offset-2 col-sm-1">
-                                <div id="queryTabCheckBox13" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.suppressCriteriaMeasureIpValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:14')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.suppressCriteriaMeasureIpValue" name="queryTabCheckBox13"
+                                    (focus)="helpModalListener(vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:14')">
+                                </dx-check-box>
                             </div>
                             <div class="col-sm-1">
-                                <div id="queryTabCheckBox14" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.suppressCriteriaMeasureRiValue"
-                                class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:15')" ></div>
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.suppressCriteriaMeasureRiValue" name="queryTabCheckBox14"
+                                    (focus)="helpModalListener(vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:15')">
+                                </dx-check-box>
                             </div>
                         </div>
                     </fieldset>
@@ -112,12 +133,14 @@
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                </span>
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                    <dx-check-box [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

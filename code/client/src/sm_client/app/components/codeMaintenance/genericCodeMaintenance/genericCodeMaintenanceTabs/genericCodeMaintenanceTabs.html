@@ -1,0 +1,13 @@
+<!-- --ignore-html-conversion -->
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of tabInfoList; trackBy: trackTabBy">
+                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab">
+                    {{lang[tabInfo.title]}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

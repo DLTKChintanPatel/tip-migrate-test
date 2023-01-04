@@ -1,0 +1,100 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { UIRouter } from '@uirouter/angular';
+import { SnProcessReportTypeBodyAndClosingService } from './snProcessReportTypeBodyAndClosing.service';
+import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
+import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import DataService from "../../../../../common/dataservice/dataService";
+import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../utils/dxUtils/dxHtmlUtils";
+import {DxHtmlEditorComponent} from "devextreme-angular";
+import {
+    TipZoomMemoFormComponent,
+    ZoomElementDataType
+} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+
+@Component({
+    selector: 'sn-process-report-type-body-and-closing',
+    templateUrl: './snProcessReportTypeBodyAndClosing.html'
+})
+export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService;
+    dataService: DataService;
+    domain: SnProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+
+    @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
+    constructor(snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService, dataService: DataService,
+                snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("snProcessReportTypeBodyAndClosing", dataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+
+        this.snProcessReportTypeBodyAndClosingService = snProcessReportTypeBodyAndClosingService;
+        this.domain = snProcessReportTypeDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.loadSnProcessReportIntroductionMemoText();
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.loadSnProcessReportIntroductionMemoText();
+        });
+
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngAfterViewInit(): void {
+        this.getEditorConfigForFooter()
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadSnProcessReportIntroductionMemoText() {
+        if (this.domain.record && (this.domain.record.isTextRevised == null || this.domain.record.isTextRevised == 'F')) {
+            this.loadSnProcessReportTypeMemoText('footerText', this.domain.record.pageFooterMtsn);
+        }
+    }
+
+    getEditorConfigForFooter() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.pageFooterTextEdit();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.footerHtmlEditorComponent, editorConfig);
+    }
+
+    openZoomMemoFooter( ) {
+        let pageFooterElement : ZoomElementDataType= {
+            "id":            "footerText",
+            "isReadOnly":    this.isFieldReadOnly(),
+            "dataSource":    this.domain.record,
+            "bindValue":     'bodyText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+        };
+
+        this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );
+    }
+
+    pageFooterTextEdit() {
+        this.domain.record.isTextRevised = "T";
+        this.domain.recordIsEdited();
+    }
+}

@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].TRAINING_TYPE}} >{{vari[0].TRAINING_TYPE}}</label>
+                    <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.trainingType" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRAINING_TYPE, 'Training_Type', '63192f7e04e1e5de8b060653ac7a551750bb2c97b23ed3a1dad76f761c157a98:1')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.trainingTypeDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '63192f7e04e1e5de8b060653ac7a551750bb2c97b23ed3a1dad76f761c157a98:2')">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

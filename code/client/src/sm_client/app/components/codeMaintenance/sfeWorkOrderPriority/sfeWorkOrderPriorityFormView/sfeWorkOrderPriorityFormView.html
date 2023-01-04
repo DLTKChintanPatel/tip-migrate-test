@@ -1,31 +1,34 @@
-<div class=" white-bk" style="padding:20px">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].PRIORITY}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly || vm.record.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
-                    class="form-control" ng-model="vm.record.priority" ng-change="vm.valueChanged()" name="none"
-                    capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:0')" />
+                <label>{{vari[0].PRIORITY}}</label>
+                <input type="text" maxlength="20" [disabled]="readOnly || !domain.newRecord"
+                    class="form-control" [(ngModel)]="record.priority" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
+                    capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].PRIORITY_SEQ}}</label>
-                <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isScreenReadOnly || vm.record.rstatus == 'I'|| !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" class="form-control"
-                    ng-model="vm.record.prioritySequence" ng-change="vm.valueChanged()" name="none"
-                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:1')" />
+                <label>{{vari[0].PRIORITY_SEQ}}</label>
+                <input type="text" validateNumber maxlength="10" [disabled]="readOnly" class="form-control"
+                    [(ngModel)]="record.prioritySequence" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:1')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-change="vm.valueChanged()"
-                    readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:2')" />
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:2')" />
             </div>
         </div>
     </div>
-</div>
+    </div>
+</tip-code-maintenance-form-view>

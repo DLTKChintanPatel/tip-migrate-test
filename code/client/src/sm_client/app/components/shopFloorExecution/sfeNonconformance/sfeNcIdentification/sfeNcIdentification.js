@@ -6,14 +6,14 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ncIdentificationService from '../../../nonconformance/ncIdentification/ncIdentification.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
-import template from '../../../nonconformance/ncIdentification/ncIdentification.html!text';
+import template from '../../../nonconformance/ncIdentification/ncIdentification.html-modified.js';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import AlternatePartFindForm from '../../../common/alternatePartFindForm/alternatePartFindForm';
 import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';

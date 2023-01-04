@@ -10,7 +10,7 @@ import supplierCategoryUiConfigReportSetup from './supplierCategoryUiConfigRepor
 import supplierCategoryUiConfigSurveyResults from './supplierCategoryUiCongifSurveyResults/supplierCategoryUiCongifSurveyResults';
 import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating';
 
-import template from './supplierCategoryUiConfig.html!text';
+import template from './supplierCategoryUiConfig.html-modified.js';
 import controller from './supplierCategoryUiConfig.controller';
 // import controller from '../supplierCategory.controller';
 import languageOptions from "../../common/languageOptions/languageOptions";

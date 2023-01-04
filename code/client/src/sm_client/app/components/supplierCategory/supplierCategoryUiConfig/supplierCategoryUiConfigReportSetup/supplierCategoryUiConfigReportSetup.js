@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import smReportSetupService from '../../../supplierMaster/smReportSetup/smReportSetup.svc';
 import controller from '../../../supplierMaster/smReportSetup/smReportSetup.controller';
-import template from '../../../supplierMaster/smReportSetup/smReportSetup.html!text';
+import template from '../../../supplierMaster/smReportSetup/smReportSetup.html-modified.js';
 
 let supplierCategoryUiConfigReportSetupComponent = function() {
     return {

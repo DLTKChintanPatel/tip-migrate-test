@@ -1,11 +1,7 @@
-// LINT_TAG B94A209D667FD56541236CD04167EB0405AFBC8F5BD5EB0FEB7875FF21A85BAB
+// LINT_TAG 87CE0DAAC03A69A44E71B8E94EB7A4B7E03FAE78BB4CE79733E4A11E4F844A33
 'use strict';
 
-import template from './app.html!text';
-import 'bootstrap';
-// import 'bootstrap/css/bootstrap.css!';
-// import 'DevExpress/css/dx.common.css!';
-import './app.css!';
+import template from './app.html-modified.js';
 import controller from './app.controller';
 
 let appComponent = function() {

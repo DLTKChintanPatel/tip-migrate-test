@@ -1,0 +1,72 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { ManufacturerSiteQueryService } from './manufacturerSiteQuery.service';
+import {ManufacturerSiteDomain} from '../manufacturerSite.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import {ManufacturerSiteListRequestDTO} from "../../../../common/dataservice/dto/manufacturerSiteListRequestDTO.model";
+import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
+
+@Component({
+	selector: 'manufacturer-site-query',
+	templateUrl: './manufacturerSiteQuery.html'
+  })
+export class ManufacturerSiteQuery extends BaseComponentController implements OnInit, OnDestroy {
+    manufacturerSiteQueryService: ManufacturerSiteQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: ManufacturerSiteDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(manufacturerSiteQueryService: ManufacturerSiteQueryService, dataService: DataService, 
+        manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("manufacturerSiteQuery", dataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        
+        this.manufacturerSiteQueryService = manufacturerSiteQueryService;
+        this.dataService = dataService;
+        this.domain = manufacturerSiteDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : ManufacturerSiteListRequestDTO = {
+            "manufactureSite":     this.domain.queryData.manufactureSite,
+            "manufactureSiteDesc": this.domain.queryData.manufactureSiteDesc,
+            "rStatus":             this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
+        };
+        this.manufacturerSiteQueryService.getManufacturerSiteList( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.manufacturerSiteList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+}

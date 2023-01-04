@@ -1,5 +1,5 @@
 'use strict';
-import template from './smQualitativeAnalysis.html!text';
+import template from './smQualitativeAnalysis.html-modified.js';
 import controller from './smQualitativeAnalysis.controller';
 
 let smQAComponent = function(){

@@ -1,0 +1,124 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { DmEscalationFormViewService } from './dmEscalationFormView.service';
+import { DmEscalationDomain } from '../dmEscalation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
+import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+
+@Component({
+    selector: 'dm-escalation-form-view',
+    templateUrl: './dmEscalationFormView.html'
+})
+export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
+    dmEscalationFormViewService: DmEscalationFormViewService;
+    dataService: DataService;
+    domain: DmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newDmEscalationRecord: any;
+    record: DmDocument;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
+
+    constructor(dmEscalationFormViewService: DmEscalationFormViewService, dataService: DataService,
+        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("dmEscalationFormView", dataService, uiRouter, dmEscalationDomain, tipSharedService);
+
+        this.dmEscalationFormViewService = dmEscalationFormViewService;
+        this.domain = dmEscalationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    saveData() {
+        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
+        let params = {
+            "dmDocument":   this.record,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dmEscalationFormViewService.updateRecord(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.record = data.dmDocument;
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                this.domain.clearFlags();
+            }
+        });
+    }
+
+
+ 
+    filterBy(record: DmDocument, item: DmDocument) {
+        return item.dmsn == record.dmsn;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: DmDocument) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || this.record.businessUnit != this.userData.businessUnit;
+    }
+
+    drilldownEscalationId() {
+        $log.info("drilldownEscalationId");
+         this.infoDrilldown.viewInfoDrilldown(this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    findEscalationId() {
+        if (!this.readOnly) {
+            this.reassigneeFindFormComponent.openReassignModal();
+        }
+    }
+
+    approvalGroupFindFormGridClickOK(newApprover) {
+        this.record.lastEscLoginid = newApprover;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+}

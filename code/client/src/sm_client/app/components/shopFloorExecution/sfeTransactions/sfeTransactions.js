@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 // import sfeTransactionsComponent from './sfeTransactions.component';
 // import sfeTransactionsService from './sfeTransactions.svc';
 import sfeTraceableElementTransactionsList from './sfeTraceableElementTransactionsList/sfeTraceableElementTransactionsList';
@@ -13,7 +13,7 @@ import sfeTraceableElementTransactionsFormView from './sfeTraceableElementTransa
 import traceableElementTransactionsDomain from '../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.domain';
 import traceableElementTransactionsService from '../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.svc';
 import 'angular-ui-sortable';
-import template from './sfeTransactions.html!text';
+import template from './sfeTransactions.html-modified.js';
 import controller from '../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsState.controller';
 
 

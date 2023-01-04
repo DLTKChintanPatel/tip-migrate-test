@@ -1,5 +1,5 @@
 'use strict';
-import template from './dmType.html!text';
+import template from './dmType.html-modified.js';
 import controller from './dmTypeState.controller';
 
 let dmTypeComponent = function(){

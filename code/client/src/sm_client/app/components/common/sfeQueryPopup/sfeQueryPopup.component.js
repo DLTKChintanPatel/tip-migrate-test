@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './sfeQueryPopup.html!text';
+import template from './sfeQueryPopup.html-modified.js';
 import controller from './sfeQueryPopup.controller';
 
 let sfeQueryPopupComponent = function(){

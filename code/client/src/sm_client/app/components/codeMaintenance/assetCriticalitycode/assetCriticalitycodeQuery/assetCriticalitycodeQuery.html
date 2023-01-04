@@ -1,55 +1,29 @@
-<div class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:0')" ></div>                
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <!-- <button class="btn btn-md btn-primary" ng-click="alert();">{{vm.vari[0].OK}}</button> -->
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
 
-                 
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].ASSET_CRITICALITY_CODE}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.toolCriticalityCode"
+                        capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].TOOL_CRITICALITY_CODE, 'Criticality_Code', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:1')" />
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_CRITICALITY_CODE}}">{{vm.vari[0].ASSET_CRITICALITY_CODE}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.toolCriticalityCode"
-                    capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].TOOL_CRITICALITY_CODE, 'Criticality_Code', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:1')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.toolCriticalityDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:2')" />
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.toolCriticalityDesc"  autocomplete="off" name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:2')" />
+                </div>
             </div>
         </div>
     </div>
     
-</div>
-
-
-
-
-</div>
-
-<div class="modal" id="warningMesslistAssetCriticalityQuery" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+</tip-code-maintenance-query>

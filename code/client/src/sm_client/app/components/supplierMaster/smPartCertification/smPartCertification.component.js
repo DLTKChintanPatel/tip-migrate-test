@@ -1,5 +1,5 @@
 'use strict';
-import template from './smPartCertification.html!text';
+import template from './smPartCertification.html-modified.js';
 import controller from './smPartCertification.controller';
 
 let smPartCertification = function(){

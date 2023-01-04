@@ -1,43 +1,44 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
-  <div class="row equal-margin">
-      <div class="col-md-3 col-sm-12">
-          <label>{{vm.vari[0].PLANNING_TYPE}}</label>
-          <input type="text" maxlength="50" id="planningType" class="form-control" ng-change="vm.dataModified()" ng-model="vm.record.planningType"
-          ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"
-          ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_TYPE, 'PLANNING_TYPE', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:0')" />
-      </div>
-      <div class="col-md-3 col-sm-12">
-        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-        <input type="text" id="businessUnit" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
-        ng-change="vm.dataModified()" capitalize="true" readonly
-        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:1')" />
-        </div>
-  </div>
-  <div class="row equal-margin">
-      <div class="col-md-3 col-sm-12">
-          <label>{{vm.vari[0].DESCRIPTION}}</label>
-          <input type="text" maxlength="240" class="form-control" ng-change="vm.dataModified()" ng-model="vm.record.planningDesc" ng-disabled='vm.domain.isScreenReadOnly'
-          ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:2')" />
-      </div>
-      <div class="col-md-3 col-sm-12">
-        <label>{{vm.vari[0].REVISED_BY}}</label>
-        <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" readonly
-        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:3')" />
-      </div>
-  </div>
-  <div class="row equal-margin">
+    <div class="row equal-margin">
         <div class="col-md-3 col-sm-12">
-            <label>
-                <div></div>
-            </label>
-            <label>
-                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}, text: vm.vari[0].DEFAULT_FOR_NEW_MANUFACTURING_PLAN}" ng-change="vm.dataModified()" ng-model="vm.isDefault" class="dx-check-box-font-fix"></div>
-            </label>
+            <label>{{vari[0].PLANNING_TYPE}}</label>
+            <input type="text" maxlength="50" id="planningType" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="record.planningType"
+            [disabled]='domain.isScreenReadOnly || !domain.newRecord' (ngModelChange)="dataModified()" capitalize="true"
+            (focus)="helpModalListener(vari[0].PLANNING_TYPE, 'PLANNING_TYPE', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:0')" />
         </div>
         <div class="col-md-3 col-sm-12">
-          <label>{{vm.vari[0].DATE_REVISED}}</label>
-          <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" ng-disabled='true' ng-change="vm.dataModified()" readonly
-          ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:4')" />
+          <label>{{vari[0].BUSINESS_UNIT}}</label>
+          <input type="text" id="businessUnit" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='domain.isScreenReadOnly || !domain.newRecord'
+          (ngModelChange)="dataModified()" capitalize="true" readonly
+          (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:1')" />
+          </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-3 col-sm-12">
+            <label>{{vari[0].DESCRIPTION}}</label>
+            <input type="text" maxlength="240" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="record.planningDesc" [disabled]='domain.isScreenReadOnly'
+            (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:2')" />
         </div>
+        <div class="col-md-3 col-sm-12">
+          <label>{{vari[0].REVISED_BY}}</label>
+          <input type="text" class="form-control" [(ngModel)]="record.whoModified" [disabled]='domain.isScreenReadOnly' (ngModelChange)="dataModified()" readonly
+          (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:3')" />
+        </div>
+    </div>
+    <div class="row equal-margin">
+          <div class="col-md-3 col-sm-12">
+              <label>
+                  <div></div>
+              </label>
+            <label> {{vari[0].DEFAULT_FOR_NEW_MANUFACTURING_PLAN}} </label>
+            <input type="checkbox" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="isDefault">
+          </div>
+          <div class="col-md-3 col-sm-12">
+            <label>{{vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.dateModifiedValue" [disabled]='true' (ngModelChange)="dataModified()" readonly
+            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:4')" />
+          </div>
+    </div>
   </div>
-</div>
+  

@@ -1,0 +1,322 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.advproductauality.apqList">{{vm.vari[0].ADV_PRODUCT_QUALITY}}</a>
+        </li>
+    </ul>
+</div>
+<div>
+    <h4 class="row header-contents" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span class="left-menu-icon">
+                <img src="images/icons/adv_product_complaint.png" title="Adv Product Quality">
+            </span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].APQ_NUMBER}}">{{vm.vari[0].APQ_NUMBER}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.headerInfo.apqnumber}}">{{vm.domain.headerInfo.apqnumber}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.domain.headerInfo.apqStatus]}}">{{vm.domain.headerInfo.apqStatus}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.headerInfo.apqWhoResp}}">{{vm.domain.headerInfo.apqWhoResp}}</div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+        </div>
+        <div class="pull-right">
+            <button class="btn btn-primary" ng-disabled="vm.isEditingRecord()" ng-hide="!vm.isCurrentRecordLocked()" ng-attr-title="{{vm.getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="!vm.canCreateApqRecord()" ng-click="vm.createApqRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteApqRecord()" ng-click="vm.deleteApqRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelEnabled()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelEnabled()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-disabled="" ng-click="vm.showAuditTrail('APQ', vm.domain.apqData.apqRecord.apqsn)"><i class="fa fa-history"></i></button>
+            <button class="btn" title="Report" ng-disabled="!vm.allowPrintReport()" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        </div>
+    </h4>
+
+    <div>
+        <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <button class="btn btn-primary" type="button" name="button" ng-click="vm.reassignApqPrompt()" ng-disabled="!vm.canReassign()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseClicked()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.subscriptionEnabled() || !vm.domain.selectedApqListRow || vm.domain.getApqRecord().apqStatus == 'VD'" ng-click="vm.openSubscriptionPromp()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-primary" type="button" name="button" ng-click="vm.processToNextStatus()" ng-disabled="!vm.canProcessApqRecord()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-attr-title="{{vm.vari[0].CHART}}"
+                ng-disabled="!vm.domain.headerInfo.hasTaskPlan" ng-click="vm.openPresentationModal()">{{vm.vari[0].CHART}}
+            </button>
+        </div>
+    </div>
+
+    <div style="clear:both;">
+        <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.apqsn}}</span></p>
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.domain.headerInfo.revision}}</span></p>
+            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.headerInfo.apqRev}}</span></p>
+            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.headerInfo.apqStatus}}</span></p>
+            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.headerInfo.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateToFrmtDateDetailedCorrectHours(vm.domain.headerInfo.dateModified)}}</span></p>
+            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.headerInfo.apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
+            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.apqSupplier}}</span></p>
+            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.headerInfo.siteCode}}</span></p>
+            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.domain.headerInfo.businessUnit}}</span></p>
+        </div>
+    </div>
+
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="apqList" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+            <li id="apqIdentification" role="presentation" ui-sref-active="active" style="max-width:10em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqidentification" 
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].IDENTIFICATION}}
+                </a>
+            </li>
+            <li id="apqProcessing" role="presentation" ui-sref-active="active" style="max-width:10em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].PROCESSING}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqprocessing" 
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].PROCESSING}}
+                </a>
+            </li>
+            <li id="apqList" role="presentation" ui-sref-active="active" style="max-width:10em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqapprovals" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].APPROVALS}}
+                </a>
+            </li>
+            <li id="apqClosure" role="presentation" ui-sref-active="active" style="max-width:10em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqclosure" 
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].CLOSURE}}
+                </a>
+            </li>
+            <li id="apqActionHistory" role="presentation" ui-sref-active="active" style="max-width:11em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqactionhistory" 
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].ACTION_HISTORY}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+
+</div>
+
+<!-- typeSelect -->
+<div class="modal" id="apqTypeSelectId" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_APQ_TYPE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.apqTypeListGridContainer"
+                                    gridconfig="vm.apqTypeListGridConfig"
+                                    results="vm.apqTypeListGridData"
+                                    gridcanedit= "vm.apqListgridCanEdit",
+                                    stategenericname= "vm.apqTypeListConfigGenericName",
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.apqTypeListGridContainer]"
+                                    lang= "vm.vari[0]",
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.apqTypeSelectOKClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Model -->
+<div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_REVERSALS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].ADV_PRODUCT_QUALITY_RECORD).replace('%2%', vm.documentReversalApqStatus)}}</div>
+                <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <div id="documentReversalCommentsContainer" dx-html-editor="vm.getEditorConfigDocRev()"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.documentReversalClickRestore()" ng-show="vm.documentReversalAskComments">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.documentReversalClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audit Trail modal -->
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
+            </div>
+            <div class="modal-body">
+                {{vm.auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
+                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.vari[0][vm.auditTrailGridHeaders[$index]]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tipgrid
+                                        gridcontainer="vm.auditTrailGridContainers[$index]"
+                                        gridconfig="vm.auditTrailGridConfigs[$index]"
+                                        results="vm.auditTrailGridData[$index]"
+                                        gridcanedit="false">
+                                    </tipgrid>
+                                    <div class="col-md-12" ng-repeat="memo in vm.auditTrailMemoAttach[$index]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vm.vari[0][memo.caption]}}</label>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- APQ Process Print -->
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].APQ_PROCESS}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-disabled="(!vm.reportTypeList || vm.reportTypeList.length == 0) && vm.processReport.reportOption != 'listOfAllApq'"
+                    ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.apqReportOptionChanged()"
+                                    value="selectedCurApq" ng-disabled="!vm.domain.selectedApqListRow || !vm.domain.selectedApqListRow.apqsn"/>
+                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_APQ_RECORD}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.apqReportOptionChanged()" value="listOfAllApq"/>
+                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.apqReportOptionChanged()" value="allApqInCq"/>
+                                    <label>{{vm.vari[0].PRINT_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:5px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.apqReportOptionChanged()"
+                                    ng-disabled="!vm.domain.allSelectedApqListRows || vm.domain.allSelectedApqListRows.length <= 0" value="selectedApq"/>
+                                    <label>{{vm.vari[0].PRINT_SELECTED_APQ_RECORDS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row">
+                                <div class="col-sm-6" style="text-align: right;">
+                                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <select ng-disabled="vm.reportTypeDisable" class="form-control" ng-model="vm.processReport.reportType" ng-change="vm.apqProcessReportTypeChanged()" ng-options="x for x in vm.reportTypeList"></select>
+                                </div>
+                            </div>
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.printRelatedAttachments" ng-disabled="vm.printRelAttachDisable"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_TASK_PLANNING}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.includeTaskPlanning" ng-disabled="vm.taskPlanningDisable"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.headerImage"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipapqsubscription lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.subscriptionPrompt"></tipapqsubscription>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ></tipreassigneefindform>
+<!--This apq-status-presentation-modal directive has also been used in apqTaskPlan-->
+<apq-status-presentation-modal lang="vm.vari[0]"></apq-status-presentation-modal>

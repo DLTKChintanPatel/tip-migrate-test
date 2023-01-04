@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.STOCK_ROOM_LOCATION_FIND_FORM}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findStockRoomLocationCodes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="stockRoomLocationGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findStockRoomLocationCodes()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.STOCK_ROOM_LOCATION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.location" capitalize="true" name="location" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.locationDesc" name="locationDesc" autocomplete="off"/>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickStockRoomLocationOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="stockRoomLocationGridClickCancel()"
+            (onOkClicked)="clickStockRoomLocationOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

@@ -1,4 +1,4 @@
-// LINT_TAG 5A22DC260478FE56D6C5242BCDF874CEF0B16012500A8C073A570C069CE70F4
+// LINT_TAG 7F4DF5BD18B076B0A42CAA0BEC9886B3585805F2B7646CA25763097704E176AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,8 +47,14 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
+        
+        this.nonconformSavedData = {
+            "childNcCreating":  false,
+            "tempNcData":       {},
+            "previousState":    null,
+            "tempNcType":       null
 
-        this.serverIpAddress = 'http://localhost:8080';
+        }
     }
 
     deleteFilesFromDirectory () {
@@ -7530,7 +7536,7 @@ class DataService {
     }
 
     saveUpdateTmJobCode(params) {
-        return this.doPut('cm/updateSaveJobType', params);
+        return this.doPut('getTmJobTypeList', params);
     }
 
     getTmPersonnelClassList(params) {
@@ -9583,10 +9589,6 @@ class DataService {
 
     validateAssetNumberOrFamily(params) {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
-    }
-
-    getNcTraceableHistory(params) {
-        return this.doPut('nc/getTraceableHistory', params);
     }
 
     emailReport(params) {

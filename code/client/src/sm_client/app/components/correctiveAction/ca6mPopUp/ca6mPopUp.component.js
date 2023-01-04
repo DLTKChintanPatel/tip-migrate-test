@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './ca6mPopUp.html!text';
+import template from './ca6mPopUp.html-modified.js';
 import controller from './ca6mPopUp.controller';
 
 let ca6mPopUpComponent = function() {

@@ -1,0 +1,126 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { ChEscalationFormViewService } from './chEscalationFormView.service';
+import { ChEscalationDomain } from '../chEscalation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+
+@Component({
+    selector: 'ch-escalation-form-view',
+    templateUrl: './chEscalationFormView.html'
+})
+export class ChEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
+    chEscalationFormViewService: ChEscalationFormViewService;
+    dataService: DataService;
+    domain: ChEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newChEscalationRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+
+
+    constructor(chEscalationFormViewService: ChEscalationFormViewService, dataService: DataService,
+        chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("chEscalationFormView", dataService, uiRouter, chEscalationDomain, tipSharedService);
+
+        this.chEscalationFormViewService = chEscalationFormViewService;
+        this.domain = chEscalationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+
+    saveData() {
+        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDateObject);
+        let params = {
+            "escalation": {
+                ...this.record
+            },
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.chEscalationFormViewService.chEscalationUpdate(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.escalation) {
+                this.record = data.escalation;
+                this.record.nextEscDateObject = this.record.nextEscDate ? new Date(this.record.nextEscDate) : null;
+                
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                this.domain.clearFlags();
+            }
+        });
+       
+    }
+
+
+  
+    filterBy(record: ChIdentification, item: ChIdentification) {
+        return item.chsn == record.chsn;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    openLoginIdFindForm() {
+        if(!this.readOnly) {        
+            this.loginIdFindFormComponent.showFindForm();
+        }
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        this.record.lastEscLoginid = rows[0].loginId;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+}

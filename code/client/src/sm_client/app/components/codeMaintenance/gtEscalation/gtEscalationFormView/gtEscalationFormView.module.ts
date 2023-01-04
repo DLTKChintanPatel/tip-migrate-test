@@ -1,0 +1,36 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { gtEscalationFormViewState } from './gtEscalationFormView.state';
+import { GtEscalationFormView } from './gtEscalationFormView.component';
+import { DevExtremeModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
+@NgModule({
+  imports: [
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewModule,
+    CommonModule,
+    LoginIdFindFormModule,
+    TipInfoDrilldownModule,
+    TipDateFieldModule,
+    GridModule,
+    DevExtremeModule,
+    UIRouterModule.forChild({
+      states: [
+        gtEscalationFormViewState
+      ]
+    }),
+  ],
+  declarations: [GtEscalationFormView]
+})
+class GtEscalationFormViewModule { }
+
+export { GtEscalationFormViewModule };

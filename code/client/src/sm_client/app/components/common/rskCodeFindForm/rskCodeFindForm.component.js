@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './rskCodeFindForm.html!text';
+import template from './rskCodeFindForm.html-modified.js';
 import controller from './rskCodeFindForm.controller';
 
 let rskCodeFindFormComponent = function(){

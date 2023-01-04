@@ -1,18 +1,3 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-xs-12">
-            <tipgrid 
-                gridcontainer="vm.gridListContainer" 
-                gridconfig="vm.gridListConfig" 
-                results="vm.domain.projectList" 
-                stategenericname="vm.projectListGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]" 
-                lang="vm.vari[0]" 
-                securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick" 
-                deletestate="vm.onGridConfigDeleteClick" 
-                pagescope="vm">
-            </tipgrid>
-        </div>
-    </div>
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

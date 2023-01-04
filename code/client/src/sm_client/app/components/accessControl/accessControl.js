@@ -1,4 +1,4 @@
-// LINT_TAG F018376611F2942909579EDE4D7F0B5FDCE451541664F948FCF6C608D6C3F200
+// LINT_TAG 89448DCFA9B1F888E83D53C7CDD615E6703778EA081F66D8B636583624A8143D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,14 +6,14 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import accessControlComponent from './accessControl.component';
 import accessControlDomain from './accessControl.domain';
 import loginId from './loginId/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
 import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
 import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
-import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
+// import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
 import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import loggedInUsers from './acAdministration/acGeneral/loggedInUsers/loggedInUsers';
@@ -29,7 +29,7 @@ let accessControl = angular.module('app.accessControl', [
     businessUnitSetup.name,
     acSecurityGroup.name,
     globalProductParameters.name,
-    transactionLog.name,
+    // transactionLog.name,
     cloneData.name,
     loggedInUsers.name,
     importExportBuSettings.name,

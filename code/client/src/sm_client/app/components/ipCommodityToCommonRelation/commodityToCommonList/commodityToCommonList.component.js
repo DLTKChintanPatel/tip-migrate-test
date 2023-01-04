@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './commodityToCommonList.html!text';
+import template from './commodityToCommonList.html-modified.js';
 import controller from './commodityToCommonList.controller';
 
 let commodityToCommonListComponent = function(){

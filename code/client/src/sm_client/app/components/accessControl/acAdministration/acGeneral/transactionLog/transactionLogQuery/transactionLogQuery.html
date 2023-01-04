@@ -1,56 +1,56 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.getGTransactLogQuery()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <!-- <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label> {{vm.vari[0].ACTIVE}}</label> -->
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.getGTransactLogQuery()">{{vm.vari[0].OK}}</button>
-                <!-- <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button> -->
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_DATE}}">{{vm.vari[0].TRANSACTION_DATE}}</label><br><br>
-                <div class="row">
-                    <div class="col-md-6 col-sm-6">
-                            {{vm.vari[0].FROM}}
-                            <input type="date" class="form-control" ng-model="vm.queryData.fromDate" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')" />
-                        </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" [attr.title]="vari[0].TRANSACTION_DATE">{{vari[0].TRANSACTION_DATE}}</label><br><br>
+                    <div class="row">
                         <div class="col-md-6 col-sm-6">
-                                {{vm.vari[0].TO}}
-                    <input type="date" class="form-control" ng-model="vm.queryData.toDate" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')" />
+                                {{vari[0].FROM}}
+                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.fromDate" (focus)="helpModalListener(vari[0].FROM, 'From', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')" />
                             </div>
-                        </div>
-                
+                            <div class="col-md-6 col-sm-6">
+                                    {{vari[0].TO}}
+                        <input type="date" class="form-control" [(ngModel)]="domain.queryData.toDate" (focus)="helpModalListener(vari[0].TO, 'To', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')" />
+                                </div>
+                            </div>
                     
+                        
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" [attr.title]="vari[0].LOGIN_ID">{{vari[0].LOGIN_ID}}</label>
+                    <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.loginId"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:2')" ><span (click)="lookupAssignedTo()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                                        class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TRANSACTION_TYPE">{{vari[0].TRANSACTION_TYPE}}</label>
+                    <select class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="domain.queryData.userType" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
+                        <option *ngFor="let select of transactionType" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.loginId"
-                                   name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:2')" ><span ng-click="vm.lookupAssignedTo()"
-                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
-                                    class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
-                                </span>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}">{{vm.vari[0].TRANSACTION_TYPE
-                    }}</label>
-                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
-                    <option ng-repeat="select in vm.transactionType" value="{{select}}">{{select}}</option>
-                </select>
-            </div>
-        </div>
-    </div>
-    <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> 
-</div>
+    
+</tip-code-maintenance-query>
+
+<tip-login-id-find-form
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>

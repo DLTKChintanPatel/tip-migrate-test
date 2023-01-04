@@ -1,0 +1,27 @@
+import { Component, Inject, Input, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenanceCommon.controller';
+
+@Component({
+	selector: 'tip-code-maintenance',
+	templateUrl: './genericCodeMaintenance.html'
+})
+export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
+	@Input() titleLabel: string;
+    @Input() customTitleLabel: boolean = false;
+	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
+
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericFormView", dataService, uiRouter, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit(this.domain);
+        this.setAccess();
+    }
+
+}

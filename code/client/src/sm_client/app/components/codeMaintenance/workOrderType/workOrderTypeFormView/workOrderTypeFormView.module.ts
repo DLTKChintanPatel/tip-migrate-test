@@ -1,0 +1,24 @@
+import {NgModule} from "@angular/core";
+import {FormsModule} from "@angular/forms";
+import {CommonModule} from "@angular/common";
+import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {UIRouterModule} from "@uirouter/angular";
+import {WorkOrderTypeFormView} from "./workOrderTypeFormView.component";
+import {workOrderTypeFormViewState} from "./workOrderTypeFormView.state";
+
+@NgModule({
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                workOrderTypeFormViewState
+            ]
+        }),
+    ],
+    declarations: [WorkOrderTypeFormView]
+})
+class WorkOrderTypeFormViewModule { }
+
+export { WorkOrderTypeFormViewModule };

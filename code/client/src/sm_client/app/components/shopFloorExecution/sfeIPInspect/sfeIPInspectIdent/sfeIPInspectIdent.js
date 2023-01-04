@@ -6,10 +6,10 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipInspectIdentService from '../../../ipInspect/ipInspectIdent/ipInspectIdent.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import CommodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
@@ -30,7 +30,7 @@ import partCriticalityFindForm from '../../../common/partCriticalityFindForm/par
 import fracasIdentifierFindForm from '../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm';
 
 import controller from '../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
-import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html!text';
+import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html-modified.js';
 
 let ipInspectIdentComponent = function () {
     return {

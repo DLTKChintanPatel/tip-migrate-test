@@ -1,0 +1,36 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_COURSE_TEMPLATE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCourseTemplate()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="courseTemplateGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCourseTemplate()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CourseTemplate">{{lang.COURSE_ID}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.courseId" name="field" autocomplete="off"/>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CourseTemplate">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " ng-model="findFormData.courseDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>   
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && courseTemplateGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="courseTemplateGridClickCancel()"
+            (onOkClicked)="courseTemplateGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

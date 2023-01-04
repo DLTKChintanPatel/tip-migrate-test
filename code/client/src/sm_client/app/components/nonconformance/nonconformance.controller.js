@@ -14,7 +14,6 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
@@ -3328,7 +3327,7 @@ class NonconformanceController extends ComponentController {
         let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
         let customElementData = this.customElementDataByLetter[key];
         if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -3344,7 +3343,7 @@ class NonconformanceController extends ComponentController {
                 this.focusId = element.id;
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 
@@ -3671,8 +3670,8 @@ class NonconformanceController extends ComponentController {
     updateCustomElementValidations(self) {
         let tmpNCDrawerView = self.originalNCDrawerView;
         if (tmpNCDrawerView) {
-            let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
-            ncDrawerViewDiff.forEach(diffRecord => {
+            let NCDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
+            NCDrawerViewDiff.forEach(diffRecord => {
                 if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
                     self.isCustomElementUpdated = true;
                 }

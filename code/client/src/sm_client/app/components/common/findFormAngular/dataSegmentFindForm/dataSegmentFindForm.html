@@ -1,0 +1,111 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_DATA_SEGMENT}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findDataSegment()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="dataSegmentGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findDataSegment()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-md-10 col-sm-10">
+                <div class="equal-margin">
+                    <label>{{lang.SEGMENT_TYPE }}</label>
+                    <select class="form-control" [(ngModel)]="findFormData.segmentType">
+                        <option *ngFor="let segment of segmentTypeList" [value]="segment.id">{{segment.name}}</option>
+                    </select>
+                </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;">{{lang.SEGMENT_NAME}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.segmentName" maxlength="40" name="none" autocomplete="off">
+                </div>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{lang.APPLIES_TO}}</legend>
+                    <div class="row">
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToAM" [(ngModel)]="findFormData.appliesToAM" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.AM_MODULE }}" [disabled]="fromModule.AM"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToCA" [(ngModel)]="findFormData.appliesToCA" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.CA_MODULE }}" [disabled]="fromModule.CA"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToCH" [(ngModel)]="findFormData.appliesToCH" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.CH_MODULE }}" [disabled]="fromModule.CH"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToDM" [(ngModel)]="findFormData.appliesToDM" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.DM_MODULE }}" [disabled]="fromModule.DM"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToGT" [(ngModel)]="findFormData.appliesToGT" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.GT_MODULE }}" [disabled]="fromModule.GT"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="dataSegmentAppliesToIP" [(ngModel)]="findFormData.appliesToIP" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.IP_MODULE }}" [disabled]="fromModule.IP"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="dataSegmentAppliesToNC" [(ngModel)]="findFormData.appliesToNC" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.NC_MODULE }}" [disabled]="fromModule.NC"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToRI" [(ngModel)]="findFormData.appliesToRI" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.RI_MODULE }}" [disabled]="fromModule.RI"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToSR" [(ngModel)]="findFormData.appliesToSR" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.SR_MODULE }}" [disabled]="fromModule.SR"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToAPQ" [(ngModel)]="findFormData.appliesToAPQ" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.APQ_MODULE }}" [disabled]="fromModule.APQ"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToRSK" [(ngModel)]="findFormData.appliesToRSK" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.RSK_MODULE }}" [disabled]="fromModule.RSK"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToFME" [(ngModel)]="findFormData.appliesToFME" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.FME_MODULE }}" [disabled]="fromModule.FME"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToSN" [(ngModel)]="findFormData.appliesToSN" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.SN_MODULE }}" [disabled]="fromModule.SN"></dx-check-box>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <dx-check-box id="appliesToCM" [(ngModel)]="findFormData.appliesToCM" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.CM_MODULE }}" [disabled]="fromModule.CM"></dx-check-box>
+                        </div>
+                    </div>
+                    <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <dx-check-box id="appliesToFleetManagement" [(ngModel)]="findFormData.appliesToFleetManagement" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.FLEET_MANAGEMENT }}" [disabled]="fromModule.FleetManagement"></dx-check-box>
+                        </div>
+                    </div>
+                    <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
+                    <div class="row">
+                        <div class="col-sm-4 col-md-4">
+                            <dx-check-box id="appliesToOperation" [(ngModel)]="findFormData.appliesToOperation" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.OPERATION }}" [disabled]="fromModule.SpecificInstruction || fromModule.OperationCode || disableAppliesToOperation"></dx-check-box>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{lang.DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value="O"/>
+                            <label>{{lang.OPERATION}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value="P"/>
+                            <label>{{lang.PIECE}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value=""/>
+                            <label>{{lang.EITHER}}</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && dataSegmentGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="dataSegmentGridClickCancel()" 
+            (onOkClicked)="dataSegmentGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

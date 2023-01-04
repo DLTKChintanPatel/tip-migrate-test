@@ -6,7 +6,7 @@ import tmSetupComponent from './tmSetup.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import tmSetupService from './tmSetup.svc';
 import tmSetupList from './tmSetupList/tmSetupList';
 import tmSetupValidation from './tmSetupValidation/tmSetupValidation';

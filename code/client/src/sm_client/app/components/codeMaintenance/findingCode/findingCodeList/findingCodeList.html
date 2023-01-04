@@ -1,18 +1,16 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class='col-sm-12'>
-            <tipgrid 
-                gridcontainer="vm.findingCodeGridContainer"
-                gridconfig="vm.findingCodeGridConfig"
-                results="vm.domain.originalGridData"
-                stategenericname="vm.findingCodeGridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.findingCodeGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular 
+                [gridContainer]="findingCodeListGridContainer"
+                [gridConfig]="findingCodeListGridConfig"
+                [results]="originalGridData"
+                [stateGenericName]="findingCodeListGenericName"
+                [gridHelper]="findingCodeGridHelper"
+                [lang]="vari[0]">
+
+            </tip-grid-angular>
         </div>
     </div>
 </div>

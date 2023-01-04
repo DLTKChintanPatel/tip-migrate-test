@@ -1,0 +1,142 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" [modalClass]="'modal2'" modalTitle={{lang.FIND_OPERATION}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+
+        <div class="row">
+            <div class="pull-left">
+                <tip-find-form-save-query [lang]="lang" [findFormName]="'findForm'" (showOperationFindForm)="showFindForm()" [queryObjectVarName]="findForm" (OnSaveQueryChange)="saveQueryChange($event)"></tip-find-form-save-query>
+            </div>
+            <div class="pull-right">               
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+    </find-form-button-row>
+            </div>
+        </div>
+
+     
+      
+        <br>
+        <!--query fields html starts-->
+        <br>
+        <div class="row">
+            <div class="row col-sm-8 col-md-8">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>{{lang.OPERATION_CODE}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control input-sm" [(ngModel)]="findForm.operationCode" list="ocList" capitalize="true"  name="none" autocomplete="off"/>
+                        <datalist id="ocList">
+                            <option *ngFor="let ocData of ocMRU" value="{{ocData}}">
+                        </datalist>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>{{lang.DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control input-sm " [(ngModel)]="findForm.operationDesc" autocomplete="off"  name="none"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>{{lang.PLAN_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4 has-feedback">
+                        <input type="text" validate-number class="form-control input-sm " [disabled]="fixedPlanNumber" [(ngModel)]="findForm.planNumber" autocomplete="off" name="none" />
+                        <span
+                            (click)="openMfgPlanFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                            *ngIf="!fixedPlanNumber"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findForm.commonOperation"  class="dx-check-box-font-fix"></dx-check-box>
+                        <label>{{lang.COMMON_OPERATION}}</label>
+                    </div>
+                   
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>{{lang.OPERATION_METHOD}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <select [(ngModel)]="findForm.launchExternalType" class="form-control" >
+                            <option *ngFor="let temp of methodTypes" value="{{temp.id}}">
+                                {{temp.name}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <fieldset>
+                        <div class="col-sm-12">
+                            <div class="col-sm-3">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="reworkStep" [(value)]="findForm.reworkStep"  class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.REWORK_STEP}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="opControlInspection" [(value)]="findForm.opControlInspection"  class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.INSPECTION}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="opControlManufacturing" [(value)]="findForm.opControlManufacturing"  class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.MANUFACTURING}}</label>
+                            </div>
+                            <div class="col-sm-2">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="opControlOsp" [(value)]="findForm.opControlOsp"  class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.OSP}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row col-sm-4 col-md-4">
+                <div class="row">
+                    <fieldset>
+                        <legend class="scheduler-border" attr.title={{lang.APPLIES_TO_MODULE_OR_SCREEN}}>{{lang.APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="operationAppliesToIp" [disabled]="disableAllAppliesToFields" [(value)]="findForm.appliesToIp"  class="dx-check-box-font-fix"></dx-check-box>
+                                <label attr.title={{lang.INPROCESS_INSPECTION}} >{{lang.IP_MODULE}}</label>
+                            </div>
+                            <div class="row">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToRouting" [(value)]="findForm.appliesToRouting" [disabled]="disableAllAppliesToFields"   class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.SERIALIZED_TEST_INSPECTION}}</label>
+                            </div>
+                            <div class="row">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToTc" [(value)]="findForm.appliesToTc" [disabled]="disableAllAppliesToFields"   class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.TRACEABLE_CONFIGURATION}}</label>
+                            </div>
+                            <div class="row">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="operationAppliesToNc" [(value)]="findForm.appliesToNc" [disabled]="disableAllAppliesToFields" class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.NC_IDENTIFICATION}}</label>
+                            </div>
+                            <div class="row">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToMfg" [(value)]="findForm.appliesToMfg" [disabled]="disableAllAppliesToFields" class="dx-check-box-font-fix"></dx-check-box>
+                                <label>{{lang.MANUFACTURING}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>
+
+<tip-mfg-plan-find-form [lang]="lang"  (onOkClicked)="mfgPlanFindFormGridClickOK($event)"></tip-mfg-plan-find-form>

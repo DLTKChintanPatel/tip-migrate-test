@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ipInspectCreateUiService from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.svc';
 import controller from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.controller';
-import template from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.html!text';
+import template from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.html-modified.js';
 
 let ipInspectUiConfigCreateComponent = function() {
     return {

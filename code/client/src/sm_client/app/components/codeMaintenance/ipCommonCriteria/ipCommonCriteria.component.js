@@ -1,5 +1,5 @@
 'use strict';
-import template from './ipCommonCriteria.html!text';
+import template from './ipCommonCriteria.html-modified.js';
 import controller from './ipCommonCriteriaState.controller';
 
 let ipCommonCriteriaComponent = function(){

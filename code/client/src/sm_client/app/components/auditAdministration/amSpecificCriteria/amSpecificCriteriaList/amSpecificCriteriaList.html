@@ -1,21 +1,3 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div class="white-bk">
-        <div class="row">
-            <div class="col-sm-12">
-                <tipgrid 
-                    gridcontainer= "vm.amSpecificCriteriaListGridContainer" 
-                    gridconfig= "vm.amSpecificCriteriaListGridConfig" 
-                    results= "vm.amSpecificCriteriaList" 
-                    gridcanedit= "vm.gridCanEdit"
-                    stategenericname= "vm.amSpecificCriteriaListGenericName"
-                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.amSpecificCriteriaListGridContainer]" 
-                    lang= "vm.vari[0]"
-                    securitygroups= "vm.securityGroups"
-                    savestate= "vm.saveGridConfigOkClick"
-                    deletestate= "vm.onGridConfigDeleteClick"
-                    pagescope= "vm">
-                </tipgrid>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

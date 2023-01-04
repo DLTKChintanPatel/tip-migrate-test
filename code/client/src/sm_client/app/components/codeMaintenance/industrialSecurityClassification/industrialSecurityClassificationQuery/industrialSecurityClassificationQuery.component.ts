@@ -1,0 +1,66 @@
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { IndustrialSecurityClassificationQueryService } from './industrialSecurityClassificationQuery.service';
+import {IndustrialSecurityClassificationDomain} from '../industrialSecurityClassification.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'industrial-security-classification-query',
+	templateUrl: './industrialSecurityClassificationQuery.html'
+  })
+export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    vari: any[];
+    domain: IndustrialSecurityClassificationDomain;
+    uiRouter: UIRouter;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, dataService: DataService, 
+        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("industrialSecurityClassificationQuery", dataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        
+        this.dataService = dataService;
+        this.domain = industrialSecurityClassificationDomain;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        let params = {
+            "industrialSecClass":     this.domain.queryData.industrialSecClass,
+            "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
+            "status":                 this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":           this.userData.businessUnit,
+            "queryLbu":               this.domain.queryData.usingChildren
+        };
+        this.industrialSecurityClassificationQueryService.listIndustrialSecurityClassification(params)
+            .subscribe( data => {
+                $log.info( 'industrialSecurityClassificationList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtIndustrialSecClassList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+}

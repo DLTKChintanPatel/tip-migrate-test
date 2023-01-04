@@ -1,0 +1,72 @@
+// LINT_TAG 4A0EF17EFB6B72075A24638BE0BB020ADFE1403DC6D5225E246ACADCEB67053C
+'use strict';
+import { Injectable } from "@angular/core";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { UnlockRecordLockRequestDTO } from "../../../../common/dataservice/dto/unlockRecordLockRequestDTO.model";
+
+@Injectable({
+    providedIn: 'root',
+})
+
+export class RecordLockListService {
+    angularDataService: AngularDataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
+    }
+
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn> = [
+            {
+                alignment: 'center',
+                dataField: 'lockSn',
+                caption:   lang['SEQUENCE_NUMBER']
+            },
+            {
+                alignment: 'center',
+                dataField: 'lockValue',
+                caption:   lang['LOCK_VALUE']
+            },
+            {
+                alignment: 'center',
+                dataField: 'lockBy',
+                caption:   lang['LOCKED_BY']
+            },
+            {
+                alignment: 'center',
+                dataField: 'lockDateValue',
+                dataType:  'datetime',
+                format:    "MM/dd/yyyy hh:mm:ss a",
+                caption:   lang['DATE_LOCKED']
+            },
+            {
+                alignment: 'center',
+                dataField: 'moduleCode',
+                caption:   lang['MODULE']
+            },
+            {
+                alignment: 'center',
+                dataField: 'recordLocked',
+                caption:   lang['LOCK_STATUS']
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   lang['BUSINESS_UNIT']
+            },
+            {
+                alignment: 'center',
+                dataField: 'lockedForOffline',
+                caption:   lang['LOCKED_FOR_OFFLINE']
+            },
+
+        ];
+        return columns;
+    }
+
+    unlockRecordLocks(params: UnlockRecordLockRequestDTO) {
+        return this.angularDataService.unlockRecordLocks(params).pipe(
+            map(response => response.body))
+    }
+}

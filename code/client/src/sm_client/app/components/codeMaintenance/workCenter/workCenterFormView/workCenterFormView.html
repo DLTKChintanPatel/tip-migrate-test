@@ -1,13 +1,14 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" list="workCenterMRUList" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:0')" >
+                <label>{{vari[0].WORK_CENTER}}</label>
+                <input type="text" maxlength="30" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
+                class="form-control uppercase" list="workCenterMRUList" [(ngModel)]="record.workCenter" (click)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:0')" >
                 <datalist id="workCenterMRUList">
-                    <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                 </datalist>
             </div>
         </div>
@@ -15,19 +16,19 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="255" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
-                class="form-control" ng-model="vm.record.wcDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:1')" >
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="255" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                class="form-control" [(ngModel)]="record.wcDesc" (click)="domain.recordIsEdited()" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:2')" >
+                <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:2')" >
             </div>
         </div>
     </div>

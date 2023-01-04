@@ -4,12 +4,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ncListService from '../../../nonconformance/ncList/ncList.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncList/ncList.controller';
-import template from '../../../nonconformance/ncList/ncList.html!text';
+import template from '../../../nonconformance/ncList/ncList.html-modified.js';
 
 let ncListComponent = function(){
 	return {

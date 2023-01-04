@@ -5,7 +5,7 @@
 // import 'angular-sanitize';
 // import * as jQuery from 'jquery';
 // import * as Globalize from 'jquery/globalize';
-// import * as dx from 'DevExpress/dist/js/dx.all';
+// import * as dx from 'devextreme/dist/js/dx.all';
 // import Grid from '../../../grid/grid';
 // import specificCriteriaListComponent from './specificCriteriaList.component';
 // import specificCriteriaListService from './specificCriteriaList.svc';
@@ -34,12 +34,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import specificCriteriaListService from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.svc';
 // merged in from .component.js
 import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.controller';
-import template from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html!text';
+import template from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html-modified.js';
 
 let specificCriteriaListComponent = function(){
 	return {

@@ -1,0 +1,72 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { PreventionControlQueryService } from './preventionControlQuery.service';
+import {PreventionControlDomain} from '../preventionControl.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+
+@Component({
+	selector: 'prevention-control-query',
+	templateUrl: './preventionControlQuery.html'
+  })
+export class PreventionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
+    preventionControlQueryService: PreventionControlQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: PreventionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(preventionControlQueryService: PreventionControlQueryService, dataService: DataService, 
+        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("preventionControlQuery", dataService, uiRouter, preventionControlDomain, tipSharedService);
+        
+        this.preventionControlQueryService = preventionControlQueryService;
+        this.dataService = dataService;
+        this.domain = preventionControlDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData() {
+        if (this.domain.queryData.preventionControl) {
+            this.dataService.addMRUEntry('preventionControlMRU', this.domain.queryData.preventionControl);
+        }
+        let params = {
+            "preventionControl": this.domain.queryData.preventionControl,
+            "rStatus": this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.queryData.usingChildren
+        };
+        this.preventionControlQueryService.getPreventionControlList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.queryData.activeQuery = this.domain.queryData.active;
+                    this.domain.originalGridData = data?.preventionControlList;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+}

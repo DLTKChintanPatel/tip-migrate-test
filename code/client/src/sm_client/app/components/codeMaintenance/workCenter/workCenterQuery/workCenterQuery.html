@@ -1,24 +1,29 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <!-- <span *ngIf="!showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryData.usingChildren" text="{{ vari[0].INCLUDE_CHILD_BU }}" class="dx-check-box-font-fix"></dx-check-box>
+                </span> -->
+                <label>
+                    <dx-check-box [(value)]="domain.active" text="{{ vari[0].ACTIVE }}"
+                        (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:0')" >
+                    </dx-check-box>
+                </label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                <input type="text" maxlength="30" class="form-control uppercase" list="workCenterMRUList" ng-model="vm.domain.queryData.workCenter" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:1')" >
+                <label>{{vari[0].WORK_CENTER}}</label>
+                <input type="text" maxlength="30" class="form-control uppercase" list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:1')" >
                 <datalist id="workCenterMRUList">
-                    <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                 </datalist>
             </div>
         </div>
@@ -26,9 +31,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.queryData.wcDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:2')" >
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.wcDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:2')" >
             </div>
         </div>
     </div>

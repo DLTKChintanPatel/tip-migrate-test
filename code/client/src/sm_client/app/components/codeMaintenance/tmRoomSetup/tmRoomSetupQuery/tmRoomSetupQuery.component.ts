@@ -1,0 +1,76 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { TmRoomSetupQueryService } from './tmRoomSetupQuery.service';
+import {TmRoomSetupDomain} from '../tmRoomSetup.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog';
+
+
+@Component({
+	selector: 'tm-room-setup-query',
+	templateUrl: './tmRoomSetupQuery.html'
+  })
+export class TmRoomSetupQuery extends BaseComponentController implements OnInit, OnDestroy {
+    tmRoomSetupQueryService: TmRoomSetupQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: TmRoomSetupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(tmRoomSetupQueryService: TmRoomSetupQueryService, dataService: DataService, 
+        tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmRoomSetupQuery", dataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        
+        this.tmRoomSetupQueryService = tmRoomSetupQueryService;
+        this.dataService = dataService;
+        this.domain = tmRoomSetupDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'queryData' );
+        let params = {
+            "roomSetup":     this.domain.queryData.roomSetup,
+            "roomSetupDesc": this.domain.queryData.roomSetupDesc,
+            "rStatus":       this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.queryData.usingChildren
+        };
+        this.tmRoomSetupQueryService.getTmRoomSetupList( params )
+            .subscribe( data => {
+                $log.info( 'getTmRoomSetupList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.setOriginalGridData(data.roomSetupList);
+                    this.domain.setCurrentGridResults(data.roomSetupList);
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+}

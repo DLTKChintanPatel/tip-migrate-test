@@ -5,13 +5,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
 import caFollowUpService from '../../../../../caFollowUp/caFollowUp.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caFollowUp/caFollowUp.html!text';
+import template from '../../../../../caFollowUp/caFollowUp.html-modified.js';
 import controller from '../../../../../caFollowUp/caFollowUp.controller';
 
 let caTypeUiConfigCaFollowUpComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './auditList.html!text';
+import template from './auditList.html-modified.js';
 import controller from './auditList.controller';
 
 let auditListComponent = function(){

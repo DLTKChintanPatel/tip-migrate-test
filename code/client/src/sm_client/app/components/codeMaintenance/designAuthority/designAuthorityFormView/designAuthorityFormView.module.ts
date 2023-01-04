@@ -1,0 +1,24 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { designAuthorityFormViewState } from './designAuthorityFormView.state';
+import { DesignAuthorityFormView } from './designAuthorityFormView.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { FormsModule } from "@angular/forms";
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+ 
+@NgModule({
+  imports: [
+    DxCheckBoxModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    UIRouterModule.forChild({
+      states: [
+        designAuthorityFormViewState
+      ]
+    }),
+  ],
+  declarations: [DesignAuthorityFormView]
+})
+class DesignAuthorityFormViewModule { }
+ 
+export { DesignAuthorityFormViewModule };

@@ -1,68 +1,60 @@
-
+<!-- --ignore-html-conversion -->
 
 <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="this.relationDataEdit || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="this.relationDataEdit || screenIsViewOnly || !selectedRelationKey" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" 
-                ng-disabled="!vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)"
-                ng-click="vm.triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                [disabled]="!relationDataEdit || screenIsViewOnly"
+                (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" 
-                ng-disabled="!vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)"
-                ng-mousedown="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                [disabled]="!relationDataEdit || screenIsViewOnly"
+                (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
-            <tipgrid 
-            gridcontainer="vm.commodityCodeLoginIdRelationListGridContainer" 
-            gridconfig="vm.commodityCodeLoginIdRelationListGridConfig" 
-            results="vm.commodityCodeLoginIdRelationListData" 
-            gridcanedit="vm.gridcanedit"
-            stategenericname="vm.commodityCodeLoginIdRelationListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.commodityCodeLoginIdRelationListGridContainer]"
-            lang="vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm">
-        </tipgrid> 
+            <tip-grid-angular 
+            [gridContainer]="gridListContainer"
+            [gridConfig]="gridListConfig"
+            [results]="commodityCodeLoginIdRelationListData"
+            [stateGenericName]="gridListGenericName"
+            [gridHelper]="gridListHelper"
+            [templates]="[
+                {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
+            ]"
+            [lang]="vari[0]">
+        </tip-grid-angular>
         </div>
     </div>
 </div>
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.loginId}}
+        <i *ngIf="!screenIsViewONly"
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.loginId" [maxLength]="8" (onValueChanged)="onLoginIdValueChanged($event, options)" 
+            >
+        </dx-text-box>
+        <i *ngIf="!screenIsViewOnly"
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
 
 <!-- Reassign and Find Skill Level model -->
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)" ></tip-login-id-find-form>
 
-
-<!-- Warning Modal -->
-<div class="modal" id="commodityCodeLoginIdRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningModalOkClick()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmLogIdWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.triggerDeleteRelation()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>

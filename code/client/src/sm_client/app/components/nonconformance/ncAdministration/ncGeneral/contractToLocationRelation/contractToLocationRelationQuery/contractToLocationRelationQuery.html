@@ -1,41 +1,21 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.contract" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '3953ae65c055e82060de4334ddf1fbfffbebd27478c585594b343b24425c12af:0')" >
-                            <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearContract()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryContract()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryContract()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <!-- Add your query fields here -->    
+        <div class="row">
+            <div class="col-md-8 has-feedback">
+                <label class="wrap-lablel">{{vari[0].CONTRACT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.contract" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '3953ae65c055e82060de4334ddf1fbfffbebd27478c585594b343b24425c12af:0')" >
+                <span (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
 
-<!-- General contract Warning -->
-<div class="modal" id="generalContractWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormOkClicked($event)"></tip-contract-find-form>

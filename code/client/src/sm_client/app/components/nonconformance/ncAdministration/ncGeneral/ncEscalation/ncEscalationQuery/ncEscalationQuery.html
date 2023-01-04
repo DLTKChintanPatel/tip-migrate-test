@@ -1,83 +1,68 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
-            <div class="row">
-                <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-                </div>
-                <div class="row no-gutters col-sm-12 col-md-12">
-                    <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
-                        <select class="form-control" ng-model="vm.queryData.ncType" ng-options="option.typeCode as option.typeCode for option in vm.ncTypeList"
-                            ng-change="vm.NcTypeModified(vm.queryData.ncType)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:0')" ></select>
-                    </div>
-                    <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:1')" />
-                    </div>
-                </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
+                <label class="wrap-lablel">{{vari[0].NC_TYPE}}</label>
             </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" list="ncNumberMRUList" ng-model="vm.queryData.ncnumber" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCNUMBER, 'NC_Number', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:2')" >
-                    <datalist id="ncNumberMRUList">
-                        <option ng-repeat="ncNumberMRUData in vm.ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
-                    </datalist>
-                    <span ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+            <div class="row no-gutters col-sm-12 col-md-12">
+                <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
+                    <select class="form-control" [(ngModel)]="domain.queryData.ncType"
+                        (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:0')" >
+                        <option *ngFor="let item of domain.ncTypeList" [value]="item.typeCode">{{ item.typeCode }}</option>                        
+                    </select>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:3')" >
-                </div><br />
-            </div><br/>
-            <div class="row">
-                <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
-                    <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/>
-                    <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
-                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus"
-                    ng-focus="vm.helpModalListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:4')" >
-                        <option value="NEW">{{vm.vari[0].NC_STATUS_NEW}}</option>
-                        <option value="SPR">{{vm.vari[0].NC_STATUS_SPR}}</option>
-                        <option value="WCA">{{vm.vari[0].NC_STATUS_WCA}}</option>
-                        <option value="WPD">{{vm.vari[0].NC_STATUS_WPD}}</option>
-                        <option value="WD">{{vm.vari[0].NC_STATUS_WD}}</option>
-                        <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>
-                        <option value="WCL">{{vm.vari[0].NC_STATUS_WCL}}</option>
-                        <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
-                        <option value="VD">{{vm.vari[0].NC_STATUS_VD}}</option>
-                    </select><br/>
+                <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
+                    <input type="text" class="form-control" [ngModel]="domain.queryData.typeDesc" readonly  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:1')" />
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryNonconform()">{{vm.vari[0].OK}}</button>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <label class="wrap-lablel">{{vari[0].NCNUMBER}}</label>
+                <input type="text" class="form-control  has-feedback" list="ncNumberMRUList" [(ngModel)]="domain.queryData.ncnumber" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].NCNUMBER, 'NC_Number', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:2')" >
+                <datalist id="ncNumberMRUList">
+                    <option *ngFor="let ncNumberMRUData of ncNumberMRUValues" [value]="ncNumberMRUData"></option>
+                </datalist>
+                <span (click)="openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <label class="wrap-lablel">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDate"
+                (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:3')" >
+            </div><br />
+        </div><br/>
+        <div class="row">
+            <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
+                <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br/>
+                <button type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.allOpenStatusSelected ? this.vari[0].CLEAR : this.vari[0].ALL_OPEN}}</button><br/>
+                <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
+                (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:4')" >
+                    <option value="NEW">{{vari[0].NC_STATUS_NEW}}</option>
+                    <option value="SPR">{{vari[0].NC_STATUS_SPR}}</option>
+                    <option value="WCA">{{vari[0].NC_STATUS_WCA}}</option>
+                    <option value="WPD">{{vari[0].NC_STATUS_WPD}}</option>
+                    <option value="WD">{{vari[0].NC_STATUS_WD}}</option>
+                    <option value="WA">{{vari[0].NC_STATUS_WA}}</option>
+                    <option value="WCL">{{vari[0].NC_STATUS_WCL}}</option>
+                    <option value="CLS">{{vari[0].NC_STATUS_CLS}}</option>
+                    <option value="VD">{{vari[0].NC_STATUS_VD}}</option>
+                </select><br/>
             </div>
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
 
-<!-- General contract Warning -->
-<div class="modal" id="ncEscalationQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipnonconformancefindform lang="vm.vari[0]" pagescope="vm"></tipnonconformancefindform>
+<tip-nonconformance-find-form [lang]="vari[0]"  (onOkClicked)="findFormOkClicked($event)"></tip-nonconformance-find-form>

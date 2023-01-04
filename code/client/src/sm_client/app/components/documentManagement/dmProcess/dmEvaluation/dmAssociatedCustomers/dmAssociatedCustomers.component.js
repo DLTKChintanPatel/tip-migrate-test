@@ -1,6 +1,6 @@
 // LINT_TAG 88EFBD5E558A2AEC9E5A61DEA25FC5BF8237CD973BA2CAB3FA9EFDEAD29D3259
 'use strict';
-import template from './dmAssociatedCustomers.html!text';
+import template from './dmAssociatedCustomers.html-modified.js';
 import controller from './dmAssociatedCustomers.controller';
 
 let dmAssociatedCustomersComponent = function(){

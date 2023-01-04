@@ -1,0 +1,69 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CHANGE_MANAGEMENT}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findChangeManagement()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="changeManagementGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findChangeManagement()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="ChangeManagement">{{lang.CM_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase " maxlength="12" [(ngModel)]="findFormData.cmnumber"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="ChangeManagement">{{lang.SUMMARY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " maxlength="255" [(ngModel)]="findFormData.cmSummary" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="ChangeManagement">{{lang.CM_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase " maxlength="4" [(ngModel)]="findFormData.cmType" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="ChangeManagement">{{lang.CM_STYLE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " maxlength="50" [(ngModel)]="findFormData.cmStyle" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="ChangeManagement">{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " maxlength="50" [(ngModel)]="findFormData.partNumber" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="ChangeManagement">{{lang.SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " maxlength="30" [(ngModel)]="findFormData.cmSupplier" name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && changeManagementGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="changeManagementGridClickCancel()"
+            (onOkClicked)="changeManagementGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

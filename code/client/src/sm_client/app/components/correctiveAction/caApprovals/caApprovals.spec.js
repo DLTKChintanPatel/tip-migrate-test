@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caApprovals from './caApprovals';
 import CaApprovalsController from './caApprovals.controller';
 import caApprovalsComponent from './caApprovals.component';
-import CaApprovalsTemplate from './caApprovals.html!text';
+import CaApprovalsTemplate from './caApprovals.html-modified.js';
 
 describe('caApprovals', ()=>{
 

@@ -1,0 +1,75 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{ multiSelect ? lang.PLEASE_SELECT_TASK_CODES : lang.FIND_TASK_CODE }}">
+
+    <div query (keyup)="$event.keyCode == 13 && findDmTaskCode()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="dmTaskCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findDmTaskCode()" >
+        </find-form-button-row>
+        <br>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.TASK_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.dmTaskCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.taskDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <dx-check-box id="header" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.HEADER }}"
+                class="dx-check-box-font-fix" [(ngModel)]="findFormData.header"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-9 col-md-9 col-lg-9">
+                <div class="active-box">
+                    <dx-check-box *ngIf="fromDmModule" id="appliesToDmViewerfindFormData" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.APPLIES_TO_DM }}" [disabled]="fromDmModule"
+                        class="dx-check-box-font-fix" [(ngModel)]="findFormData.appliesToDM"></dx-check-box>
+                    <dx-check-box *ngIf="fromAPQModule" id="appliesToAPQViewerfindFormData" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.APPLIES_TO_APQ }}" [disabled]="fromAPQModule"
+                    class="dx-check-box-font-fix" [(ngModel)]="findFormData.appliesToAPQ"></dx-check-box>
+                    <dx-check-box *ngIf="fromCmModule" id="appliesToCmViewerfindFormData" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.APPLIES_TO_CM }}" [disabled]="fromCmModule"
+                        class="dx-check-box-font-fix" [(ngModel)]="findFormData.appliesToCM"></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-6">
+                <div class="equal-margin pl128">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{lang.TASK_COMPLETION}}</legend>
+                        <div class="col-md-12 col-sm-12">
+                            <div class="row" id="radioset">
+                                <div class="col-md-6 col-sm-6">
+                                    <input type="radio" id="radio1" name="radio" [(ngModel)]="findFormData.taskPlanCompletion" [disabled]="!fromDmModule"
+                                        value="A"><label for="radio1">{{lang.PRE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-6 col-sm-6">
+                                    <input type="radio" id="radio2" name="radio" [(ngModel)]="findFormData.taskPlanCompletion" [disabled]="!fromDmModule"
+                                        value="P"><label for="radio1">{{lang.POST_APPROVAL}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && dmTaskCodeGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="dmTaskCodeGridClickCancel()" 
+            (onOkClicked)="dmTaskCodeGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-text-attachment [lang]="lang" [editorConfig]="editorConfig"  
+            [attachmentSettings]="attachmentSettings" [(memoText)]="memoText">
+        </find-form-text-attachment>
+    </div>
+
+</find-form>

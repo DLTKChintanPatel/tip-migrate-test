@@ -1,0 +1,81 @@
+<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div>
+                <label ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:0')" > {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                <input type="text" maxlength="81" class="form-control" list="commodityCodeNumberMRUList" ng-model="vm.domain.queryData.commRefNum" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:1')" >
+                <datalist id="commodityCodeNumberMRUList">
+                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.commDesc" autocomplete="off"  name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:2')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <div class="input-group add-on">
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.loginId" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:3')" >
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID}}">{{vm.vari[0].CLAUSE_ID}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.clauseCode" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID, 'Clause_ID', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:4')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}">{{vm.vari[0].OPPORTUNITY_COUNT}}</label>
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.opportunityCount"
+                ng-focus="vm.helpModalListener(vm.vari[0].OPPORTUNITY_COUNT, 'Opportunity_Count', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:5')" >
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="warningMessCommodityCodeQuery" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

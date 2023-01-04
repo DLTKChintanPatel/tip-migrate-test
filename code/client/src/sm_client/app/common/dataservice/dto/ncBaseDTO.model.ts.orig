@@ -1,0 +1,27 @@
+<<<<<<< Updated upstream
+import { BaseDTO } from './baseDTO.model';
+
+export interface NcBaseDTO extends BaseDTO {
+    loginId?: string;
+    businessUnit?: string;
+    ncsn?: number;
+    ncType?: string;
+    message?: string;
+    modLinkFrom?: string;
+    disposition?: string;
+    ncLabelVersion?: number;
+=======
+
+
+export interface NcBaseDTO {
+      loginId?: string;
+      businessUnit?: string;
+      ncsn?: number;
+      ncType?: string;
+      message?:string ;
+      messageType?: any;
+      modLinkFrom?: string ;
+      disposition?: string;
+      ncLabelVersion?: number;
+>>>>>>> Stashed changes
+}

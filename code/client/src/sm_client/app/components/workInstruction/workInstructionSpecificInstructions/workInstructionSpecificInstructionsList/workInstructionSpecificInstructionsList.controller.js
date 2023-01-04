@@ -1,6 +1,6 @@
 // LINT_TAG 2230746715FA028C1476A2A3420471959583BDD6C7D9F3ABF59E4BC94E6A5B8E
 'use strict';
-import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
+import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../../grid/grid.controller';
 import $log from 'hlog';

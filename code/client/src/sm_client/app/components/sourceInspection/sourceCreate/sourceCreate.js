@@ -7,7 +7,7 @@ import sourceCreateComponent from './sourceCreate.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import 'angular-ui-sortable';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';

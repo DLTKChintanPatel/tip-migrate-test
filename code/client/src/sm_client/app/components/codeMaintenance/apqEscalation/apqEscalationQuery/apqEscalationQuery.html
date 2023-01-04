@@ -1,0 +1,54 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                <label class="wrap-lablel" attr.title={{vari[0].APQ_TYPE}}>{{vari[0].APQ_TYPE_CODE}}</label>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
+                <select multiple [(ngModel)]="domain.queryData.apqType" class="form-control"
+                (focus)="helpModalListener(vari[0].CRITICALITY_CODE, 'Criticality_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:2')"                              >
+                    <option [value]="apq.type" *ngFor="let apq of apqTypeList">{{apq.fullDesc}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <label class="wrap-lablel" attr.title={{vari[0].APQ_NUMBER}}>{{vari[0].APQ_NUMBER}}</label>
+                <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.apqNumber"  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].APQ_NUMBER, 'APQ_Number', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:1')" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                <tip-date-field type="date" class="form-control" [(value)]="domain.queryData.nextEscDate"
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    showMessageInModal="true"
+                    (onValueChanged)="domain.queryData.nextEscDate = $event"
+                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')" ></tip-date-field>
+            </div><br />
+        </div><br/>
+        <div class="row">
+            <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
+                <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br/>
+                <button type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{getButtonText()}}</button>
+                <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
+                (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:3')">
+                    <option value="NEW">{{vari[0].NEW_STATUS}}</option>
+                    <option value="WP">{{vari[0].WP_STATUS}}</option>
+                    <option value="WA">{{vari[0].NC_STATUS_WA}}</option>
+                    <option value="WCL">{{vari[0].WCL_WAITING_CLOSURE}}</option>
+                    <option value="CLS">{{vari[0].NC_STATUS_CLS}}</option>
+                    <option value="VD">{{vari[0].NC_STATUS_VD}}</option>
+                </select><br/>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

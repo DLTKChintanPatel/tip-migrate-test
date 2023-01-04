@@ -1,0 +1,30 @@
+import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
+export interface CaParetoRequestDTO extends BaseRequestDTO {
+    caType?: string[];
+    dateCreatedFrom?: string;
+    dateCreatedTo?: string;
+    caNumber?: string;
+    caPn?: string;
+    caCommodity?: string;
+    caLocation?: string;
+    caWhoResp?: string;
+    caDeptResp?: string;
+    caRecNum?: string;
+    caPo?: string;
+    caLn?: number;
+    caSupplier?: string;
+    caFactoryCode?: string;
+    customerNumber?: string;
+    caContract?: string;
+    caProject?: string;
+    caPriority?: string;
+    caProgramcode?: string;
+    workCenter?: string;
+    caStatus?: string[];
+    minPareto?: number;
+    paretoOption?: string;
+    groupBy?: string;
+    showBlank?: boolean;
+    dateTo?: string;
+    dateFrom?: string;
+}

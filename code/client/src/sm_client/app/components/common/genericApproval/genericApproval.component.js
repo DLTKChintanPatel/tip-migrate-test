@@ -1,6 +1,6 @@
 // LINT_TAG C30627A303650768BCF16391AECAC54521BD5A3A2769B796857279236DCA1CC0
 'use strict';
-import template from './genericApproval.html!text';
+import template from './genericApproval.html-modified.js';
 import controller from './genericApproval.controller';
 
 let gaApprovalsComponent = function() {

@@ -1,0 +1,12 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" [gridOnlyFindForm]="true"  modalTitle="{{lang.FIND_LOGIN_ID}}" >
+
+    <div gridOnly (keyup)="$event.keyCode == 13 && approvalIdsOkClick()">
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-button-row [lang]="lang" forTab="gridOnly" [isOkDisable]="isOkDisable()" 
+            (onCancelClicked)="approvalIdsCancelClick()" (onOkClicked)="approvalIdsOkClick()">
+        </find-form-button-row>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

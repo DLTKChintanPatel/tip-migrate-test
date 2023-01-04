@@ -1,54 +1,36 @@
-<div class="white-bk">
-    <div class="row">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_TYPE_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" class="form-control has-feedback" ng-model="vm.queryData.toolNum" capitalize="true" name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number')">
-                    <span ng-click="vm.openToolNumberFindForm()"
+                    <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
+                    <input type="text" class="form-control has-feedback" [(ngModel)]="domain.queryData.toolNum" name="none" capitalize="true" autocomplete="off"  
+                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')">
+                    <span (click)="openAssetNumberFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
-                        <input type="date" class="form-control" ng-model="vm.queryData.escCalibDate"  ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
-                    </div><br />
-                </div>
+                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                    <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
+                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.escCalibDate" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                </div><br />
+            </div>
 
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.queryData.escTransDate">
+                    <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
+                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.escTransDate" name="none">
                 </div><br />
-            </div><br />
-
-        </div>
-       
-        <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryGt()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
-</div>
-
-<!-- General contract Warning -->
-<div class="modal" id="gtEscalationQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-
-
+    
+</tip-code-maintenance-query>
+<tip-asset-number-find-form [lang]="vari[0]"  (onOkClicked)="findFormOkClicked($event)"></tip-asset-number-find-form>

@@ -1,0 +1,136 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import $log from 'hlog';
+import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
+import { ChLetterTypeDomain } from "../chLetterType.domain";
+import { ChLetterTypeIntroductionService } from "./chLetterTypeIntroduction.service";
+import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+
+@Component({
+    selector: 'ch-letter-type-introduction',
+    templateUrl: './chLetterTypeIntroduction.html',
+})
+
+export class ChLetterTypeIntroduction extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
+    chLetterTypeIntroductionService: ChLetterTypeIntroductionService;
+    dataService: DataService;
+    domain: ChLetterTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    memoLoading: boolean;
+    memoText: string;
+
+    @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
+
+    constructor(chLetterTypeIntroductionService: ChLetterTypeIntroductionService, dataService: DataService, chLetterTypeDomain: ChLetterTypeDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("chLetterTypeIntroduction", dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+        this.chLetterTypeIntroductionService = chLetterTypeIntroductionService;
+        this.dataService = dataService;
+        this.domain = chLetterTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+        
+        if (this.domain.loadIntroductionMemo) {
+            this.loadAllMemoText();
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.loadAllMemoText();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_DELETE", () => {
+            this.loadAllMemoText();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_CHANGES", () => {
+            this.loadAllMemoText();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    ngAfterViewInit() : void {
+        this.setEditorConfig();
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    if(!this.memoLoading) {
+                        this.valueChanged();
+                    }
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.htmlEditor, editorConfig);
+    }
+
+    loadAllMemoText() {
+        this.domain.loadIntroductionMemo = false;
+        this.loadMemoText(this.domain.modifiedRecord.introductionMtsn, 'modifiedIntroductionText', 'originalIntroductionText', this.domain.modifiedRecord.chLetterType);
+    }
+
+    loadMemoText(mtsn, modifiedName, originalName, chLetterType) {
+        this.getMemoText(mtsn).then(res => {
+            if (this.domain.modifiedRecord.chLetterType == chLetterType) {
+                setTimeout(() => {
+                    this.domain[modifiedName] = res;
+                    this.domain[originalName] = res;
+                }, 0);
+            }
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+        });
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.domain.currentSelectedRecord) {
+                let chMemoTextRequestDTO : MemoRequestDTO = {
+                    "moduleType":   "CH",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                };
+                if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {
+                    this.chLetterTypeIntroductionService.getMemoText(chMemoTextRequestDTO).subscribe(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
+    }
+}

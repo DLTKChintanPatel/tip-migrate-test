@@ -1,0 +1,42 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_DEFECT_LOCATION}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findDefectLocation()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findDefectLocation()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findDefectLocationQuery" class="tabcontent white-bk" style="display: block;">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="DefectLocation">{{lang.DEFECT_LOCATION}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm " list="defectLocationMRUList" [(ngModel)]="findFormData.defectLocation"  name="none" autocomplete="off" capitalize="true"/>
+                    <datalist id="defectLocationMRUList">
+                        <option *ngFor="let mruData of defectLocationMRUValues" [value]="mruData"></option>
+                    </datalist>
+                </div>
+            </div>  
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="DefectLocation">{{lang.DESCRIPTION}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  autocomplete="off"  name="none"/>
+                </div>
+            </div>          
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && defectLocationGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="defectLocationGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

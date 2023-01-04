@@ -1,36 +1,52 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-4">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
+                <legend class="scheduler-border">{{vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].NEW_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromNew" ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status')"></div>
+                        <label>{{vari[0].NEW_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromNew" 
+                        (focus)="helpModalListener(vari[0].NEW_ONLY, 'Allow_Void_From_Status')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WP_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWp" ng-focus="vm.helpModalListener(vm.vari[0].WP_ONLY, 'Allow_Void_From_Status')"></div>
+                        <label>{{vari[0].WP_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWp" 
+                        (focus)="helpModalListener(vari[0].WP_ONLY, 'Allow_Void_From_Status')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WA_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWa" ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status')"></div>
+                        <label>{{vari[0].WA_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWa" 
+                        (focus)="helpModalListener(vari[0].WA_ONLY, 'Allow_Void_From_Status')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WCL_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWcl" ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Allow_Void_From_Status')"></div>
+                        <label>{{vari[0].WCL_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWcl" 
+                        (focus)="helpModalListener(vari[0].WCL_ONLY, 'Allow_Void_From_Status')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].CLS_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromCls" ng-focus="vm.helpModalListener(vm.vari[0].CLS_ONLY, 'Allow_Void_From_Status')"></div>
+                        <label>{{vari[0].CLS_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromCls" 
+                        (focus)="helpModalListener(vari[0].CLS_ONLY, 'Allow_Void_From_Status')" />
                     </div>
                 </div>
             </fieldset>
@@ -39,29 +55,41 @@
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].REVISION}}</legend>
+                        <legend class="scheduler-border">{{vari[0].REVISION}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictCls" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing')" ></div>
+                                <label>{{vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictCls" 
+                                (focus)="helpModalListener(vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwRvrsFromCls" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_From_Close')" ></div>
+                                <label>{{vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwRvrsFromCls" 
+                                (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_From_Close')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.rvrsCmntPrmpt" ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></div>
+                                <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.rvrsCmntPrmpt'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReverseComment" ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment')" ></div>
+                                <label>{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReverseComment" 
+                                (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment')" />
                             </div>
                         </div>
                     </fieldset>
@@ -70,29 +98,39 @@
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].REASSIGNMENT}}</legend>
+                        <legend class="scheduler-border">{{vari[0].REASSIGNMENT}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmpt" ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></div>
+                                <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="reasCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmpt" 
+                                (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmpt'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignComment" ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_REASSIGNMENT, 'Force_Reversal_Reassignment')" ></div>
+                                <label>{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReassignComment" 
+                                (focus)="helpModalListener(vari[0].FORCE_REVERSAL_REASSIGNMENT, 'Force_Reversal_Reassignment')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.resetEscIfReassign" ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reassinging_Doc_Reset_Escalation')" ></div>
+                                <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.resetEscIfReassign" 
+                                (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reassinging_Doc_Reset_Escalation')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.limitReassignToAuthor" ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign')" ></div>
+                                <label>{{vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.limitReassignToAuthor" 
+                                (focus)="helpModalListener(vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign')" />
                             </div>
                         </div>
                     </fieldset>

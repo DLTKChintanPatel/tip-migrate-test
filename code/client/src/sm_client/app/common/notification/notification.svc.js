@@ -1,12 +1,13 @@
 // LINT_TAG 9DACD0575726E0B3C2FDD1EE324524CA4210437FB49631799C0F648282926C7D
 export var protocol = 'ws';
+import { environment } from 'src/environments/environment';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
 
 export class NotificationService {
     constructor() {
         let host = window.location.host;
-        host = host == 'localhost:3000' ? 'localhost:8080' : host;
+        host = environment.production ? host: 'localhost:8080';
         let fullPath = window.location.pathname;
         let pathPrefix = fullPath.substring(0, fullPath.indexOf("/TipQAWeb"));   //+CSCO+0075676763663A2F2F31302E302E312E313338++/TipQAWeb/views/index.spa.html#!/app/dashboard
         host = pathPrefix ? host + pathPrefix : host;

@@ -1,5 +1,5 @@
 'use strict';
-import template from './smAddress.html!text';
+import template from './smAddress.html-modified.js';
 import controller from './smAddress.controller';
 
 let smAddressComponent = function(){

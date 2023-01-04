@@ -1,0 +1,33 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_OPERATION}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findWorkOrderOperationSteps()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workOrderOperationStepsGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findWorkOrderOperationSteps()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.OPERATION_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="findFormData.operationCode" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="findFormData.operationDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>   
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && workOrderOperationStepsGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="workOrderOperationStepsGridClickCancel()" 
+            (onOkClicked)="workOrderOperationStepsGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

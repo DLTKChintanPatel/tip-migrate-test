@@ -1,5 +1,5 @@
 'use strict';
-import template from './ipInspectIdent.html!text';
+import template from './ipInspectIdent.html-modified.js';
 import controller from './ipInspectIdent.controller';
 
 let ipInspectIdentComponent = function(){

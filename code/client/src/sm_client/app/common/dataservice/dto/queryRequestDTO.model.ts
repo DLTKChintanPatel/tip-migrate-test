@@ -1,0 +1,38 @@
+import { RequestDTO } from '../dto/requestDTO.model';
+export interface QueryRequestDTO extends RequestDTO {
+    queryType?: string;
+    conditions?: string;
+    rStatus?: string;
+    showRouteOperations?: boolean;
+    ignoreSupplierRestriction?: boolean;
+    showLine?: boolean;
+    showTrace?: boolean;
+    limitToLevelOne?: boolean;
+    radioChoice?: string;
+    waitingInspection?: boolean;
+    startedInspection?: boolean;
+    completedInspection?: boolean;
+    waitingSourceInspection?: boolean;
+    startedSourceInspection?: boolean;
+    completedSourceInspection?: boolean;
+    skippable?: string;
+    type?: string;
+    location?: string;
+    status?: string;
+    strList?: string[];
+    stockRoom?: string;
+    toolType?: string;
+    businessUnit?: string;
+    containerOpened?: string;
+    showGroupOp?: string;
+    scheduledAssetsOnly?: boolean;
+    showTaskPlanningDetail?: boolean;
+    showDetail?: boolean;
+    isFromDashboard?: boolean;
+    loginId?: string;
+    approvalGroup?: string;
+    isActionItemQuery?: boolean;
+    isWitnessQuery?: boolean;
+    isInspectionQuery?: boolean;
+    supplierSiteCodeMap?: any;
+}

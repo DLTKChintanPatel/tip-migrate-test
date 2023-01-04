@@ -1,5 +1,5 @@
 'use strict';
-import template from './rskClosure.html!text';
+import template from './rskClosure.html-modified.js';
 import controller from './rskClosure.controller';
 
 let rskClosureComponent = function(){

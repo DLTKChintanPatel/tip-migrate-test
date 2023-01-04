@@ -1,0 +1,227 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CORRECTIVE_ACTION}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.CA_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="caNumberMRUList" [(ngModel)]="findFormData.caNumber" name="none" autocomplete="off"/>
+                <datalist id="caNumberMRUList">
+                    <option *ngFor="let mruData of caNumberMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="correctiveActionPartNumberMRUList" [(ngModel)]="findFormData.partNumber" name="none" autocomplete="off"/><span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <datalist id="correctiveActionPartNumberMRUList">
+                    <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.RECEIVER_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="receiverNumberMRUList" [(ngModel)]="findFormData.receiverNumber" name="none" autocomplete="off"/><span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <datalist id="receiverNumberMRUList">
+                    <option *ngFor="let mruData of receiverNumberMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.WORK_ORDER}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="workOrderMRUList" [(ngModel)]="findFormData.workOrder" name="none" autocomplete="off"/><span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <datalist id="workOrderMRUList">
+                    <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="correctiveActionSupplierMRUList" [(ngModel)]="findFormData.supplier" name="none" autocomplete="off"/><span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <datalist id="correctiveActionSupplierMRUList">
+                    <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.SUMMARY}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.summary"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.COMMODITY_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="caCommodityCodeMRUList" [(ngModel)]="findFormData.commodityCode" name="none" autocomplete="off"/><span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <datalist id="caCommodityCodeMRUList">
+                    <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.FACTORY_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.factoryCode" name="none" autocomplete="off"/><span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.LOCATION_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.locationCode" name="none" autocomplete="off"/><span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.CUSTOMER}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " list="customerMRUList" [(ngModel)]="findFormData.customer" name="none" autocomplete="off"/><span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <datalist id="customerMRUList">
+                    <option *ngFor="let mruData of customerMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.DATE_CREATED}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="date" class="form-control input-sm " capitalize="true" [(ngModel)]="findFormData.dateCreated" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.DATE_CLOSED}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="date" class="form-control input-sm " capitalize="true" [(ngModel)]="findFormData.dateClosed" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.DATE_MODIFIED}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="date" class="form-control input-sm " capitalize="true" [(ngModel)]="findFormData.dateModified" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.PROJECT}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.project" name="none" autocomplete="off"/><span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.PROGRAM_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.programCode" name="none" autocomplete="off"/><span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.PART_CRITICALITY_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partCriticalityCode" name="none" autocomplete="off"/><span (click)="openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CorrectiveAction">{{lang.PRODUCT_GROUP}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" maxlength="16" class="form-control input-sm " [(ngModel)]="findFormData.productGroup" name="none" autocomplete="off"/><span (click)="openProductGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
+
+<tip-part-number-find-form 
+    [lang]="lang" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-part-number-find-form>
+
+<tip-receiver-find-form 
+    [lang]="lang" (onOkClicked)="receiverFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-receiver-find-form>
+
+<tip-work-order-find-form 
+    [lang]="lang" (onOkClicked)="workOrderFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-work-order-find-form>
+
+<tip-supplier-find-form 
+    [lang]="lang" (onOkClicked)="supplierFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-supplier-find-form>
+
+<tip-commodity-find-form 
+    [lang]="lang" (onOkClicked)="commodityFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-commodity-find-form>
+
+<tip-factory-find-form 
+    [lang]="lang" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-factory-find-form>
+
+<tip-location-find-form 
+    [lang]="lang" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-location-find-form>
+
+<tip-customer-find-form 
+    [lang]="lang" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-customer-find-form>
+
+<tip-project-find-form 
+    [lang]="lang" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-project-find-form>
+
+<tip-program-find-form 
+    [lang]="lang" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-program-find-form>
+
+<tip-part-criticality-find-form 
+    [lang]="lang" (onOkClicked)="partCriticalityClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-part-criticality-find-form>
+
+<tip-product-group-find-form 
+    [lang]="lang" (onOkClicked)="productGroupFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-product-group-find-form>
+

@@ -1,43 +1,45 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].CH_TO_CA_RELATION_REPORT}}</h4>
+            <h4>{{ vari[0].CH_TO_CA_RELATION_REPORT}}</h4>
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" title="{{vm.vari[0].CLEAR}}" ng-click="vm.setupReport()">{{vm.vari[0].CLEAR}}</button>
-        <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button class="btn" attr.title={{vari[0].DOWNLOAD} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CH_NUMBER}}">{{vm.vari[0].CH_NUMBER}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].CH_NUMBER}}>{{vari[0].CH_NUMBER}}</label>
             </div>
             <div class="col-md-12">
-                <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" ng-model="vm.chNumber" ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number')" capitalize="true" name="none" autocomplete="off">
+                <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" [(ngModel)]="domain.chNumber" (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number')" capitalize="true" name="none" autocomplete="off">
                 <datalist id="chNumberMRUValues">
-                    <option ng-repeat="mruData in vm.chNumberMRUValues" value="{{mruData}}"></option>
+                    <option *ngFor="let mruData of chNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
             </div>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].LOCATION_CODE}}>{{vari[0].LOCATION_CODE}}</label>
             </div>
             <div class="col-md-12">
-                <input type="text" class="form-control" ng-model="vm.location" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code')" autocomplete="off" name="none" maxlength="60">
-                <span ng-click="vm.findLocation()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" [(ngModel)]="location" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code')" autocomplete="off" name="none" maxlength="60">
+                <span (click)="findLocation()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <input type="checkbox" ng-model="vm.showSql" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')" ng-change="vm.clickShowName()" ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                <input type="checkbox" [(ngModel)]="showSql" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')"  [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
+                <label class="wrap-lablel" attr.title={{vari[0].SHOW_SQL_QUERY_ON_REPORT}}>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>
     </div>
 </div>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+
+<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.location" [moduleType]="'CH'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>

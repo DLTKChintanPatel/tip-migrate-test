@@ -1,0 +1,474 @@
+// LINT_TAG 7AD01FEB9BE5F4EBCC22E3B22AE2AF702347920B8626C86834F6EEB0DF4FEE0E
+
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
+import { map } from 'rxjs/operators'; 
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import Enums from '../enums';
+import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroup.model';
+
+@Component({
+    selector: 'tip-mass-reass-comm-for-nc-ca',
+    templateUrl: './massReassCommForNcCa.html'
+  })
+export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
+    @Input() lang: any;
+    @Output() onCancelClicked = new EventEmitter<any[]>();
+    name: string;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    documentsListContainer: string;
+    userData: any;
+    vari: any;
+    documentsListData: any[];
+    documentsListGridConfig: TipGridConfig<any>;
+    massCommentHeader: string;
+    moduleDescLable : string;
+    defaultAllAssignedToLbl: string;
+    clearCommentLbl: string;
+    actionHistText: string;
+    descText: string;
+    defaultAssignedTo: string;
+    tagType : string;
+    moduleType : string;
+    isFromDefault: boolean;
+    doNotValidate: boolean;
+    approvalLoginIdsListGridContainer: string;
+    approvalLoginIdsListGridConfig: TipGridConfig<any>;
+    approvalLoginIdsListGridData: any[];
+    warningMessage: string;
+    enums: Enums;
+    gridKey: any;
+    thisScope: MassReassCommForNcCaComponent;
+    fromModuleScreen: string;
+    appGroup: GApprGroups;
+    assigneeRowData: any;
+    @ViewChild('massReassCommModal') massReassCommModal: ElementRef;
+    @ViewChild('approvalLoginIds') approvalLoginIds: ElementRef;
+    @ViewChild('documentsListGrid') documentsListGrid: GridComponent;
+    @ViewChild('approvalLoginIdsListGrid') approvalLoginIdsListGrid: GridComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    @ViewChild("descTextEditor") descTextEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("actionHistTextEditor") actionHistTextEditorComponent: DxHtmlEditorComponent;
+
+    constructor(public tipSharedService: TipSharedService) {
+
+    }
+
+    ngOnInit(): void {
+        this.thisScope = this;
+        this.fromModuleScreen = 'MASS_CA_NC_COMM';
+        this.name = 'massReassCommForNcCa';
+        this.dataService = this.tipSharedService.dataService;
+        this.angularDataService = this.tipSharedService.angularDataService;
+        this.documentsListContainer = 'documentsListContainer';
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.documentsListData = [];
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.enums = new Enums();
+    }
+    
+    ngAfterViewInit(): void {
+        this.initialize();
+        this.setEditorConfigForDesc();
+        this.setEditorConfigForHist();
+        let ids = [
+            this.massReassCommModal.nativeElement,
+            this.approvalLoginIds.nativeElement
+        ]
+        for (let id of ids) {
+            makeModalResizableAndDraggable(id);
+        }
+    }
+
+    initialize() {
+        this.documentsListGridConfig = this.getDocumentsListGridConfig();
+        this.massCommentHeader = this.moduleType === "NC" ? this.lang.NC_MASS_COMMENT_REASSIGN : this.lang.CA_MASS_COMMENT_REASSIGN;
+        this.moduleDescLable = this.moduleType === "NC" ? this.lang.NC_DESC : this.lang.CA_DESC;
+        this.defaultAllAssignedToLbl = this.lang.DEFAULT_ALL_ASSIGNED_TO;
+        this.clearCommentLbl = this.lang.CLEAR_COMMENT;
+        this.actionHistText = "";
+        this.descText = "";
+        this.defaultAssignedTo = "";
+        this.tagType = "I";
+    }
+
+    assignDeafultValueToRecords() {
+        if (this.defaultAssignedTo) {
+            this.documentsListData.forEach((elem) => {
+                if (this.moduleType == "NC") {
+                    elem.ncWhoResp = this.defaultAssignedTo;
+                } else {
+                    elem.caWhoResp = this.defaultAssignedTo;
+                }
+            });
+        }
+    }
+
+    getDocumentsListGridConfig() {
+        let self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.documentsListContainer);   //Load default config from Grid Component
+        gridConfig['columns'] = this.getDocumentsListGridColumns(this.lang);
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
+        gridConfig['height'] = 275;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let keys = this.documentsListGrid.getGridInstance().getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            let recIndex = this.documentsListData.indexOf(e.data);
+            e.component.selectRowsByIndexes([recIndex]);
+        };
+        
+        gridConfig.onRowUpdating = ( e ) => {
+            $log.info( 'onRowUpdating', e );
+            if ( ( this.moduleType == "NC" && ( e.oldData.ncWhoResp != e.newData.ncWhoResp ) && e.newData.ncWhoResp ) ||
+                ( this.moduleType == "CA" && ( e.oldData.caWhoResp != e.newData.caWhoResp ) && e.newData.caWhoResp )) {
+                let params = {
+                    "loginId":      this.moduleType == "NC" ? e.newData.ncWhoResp : e.newData.caWhoResp,
+                    "businessUnit": this.userData.businessUnit
+                };
+                firstValueFrom(this.angularDataService.validateAssignToData( params )).then( data =>{
+                    if ( data.message ) {
+                        if ( data.message.includes( "INVALID" ) ) {
+                            e.component.cancelEditData();
+                            this.warningMessage = this.lang.ENTER_VALID_LOGINID;
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.message.includes( "INVALID_APPR_GROUP" ) ) {
+                            e.component.cancelEditData();
+                            this.warningMessage = this.lang.ENTER_VALID_APPROVAL_GROUP;
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        return Promise.reject();
+                    } else {
+                        if (this.moduleType == "NC") {
+                            e.key.ncWhoResp = e.newData.ncWhoResp;
+                        } else if (this.moduleType == "CA") {
+                            e.key.caWhoResp = e.newData.caWhoResp;
+                        }
+                        return Promise.resolve();
+                    }
+                } );
+            } else {
+               return Promise.resolve();
+            }
+        };
+        return gridConfig;
+    }
+
+    getDocumentsListGridColumns(lang) {
+        let isFromNC = this.moduleType == "NC" ? true : false;
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":    'center',
+                "dataField":    isFromNC ? 'ncNumber' : 'caNumber',
+                "caption":      isFromNC ? lang.NC_NUMBER : lang.CA_NUMBER,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    isFromNC ? 'ncWhoResp' : 'caWhoResp',
+                "caption":      lang.ASSIGNED_TO,
+                "allowEditing": true,
+                "cellTemplate": isFromNC ? 'ncWhoRespViewTemplate': 'caWhoRespViewTemplate',
+                "editCellTemplate": isFromNC ? 'ncWhoRespEditTemplate' : 'caWhoRespEditTemplate',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    isFromNC ? 'ncStatus' : 'caStatus',
+                "caption":      lang.STATUS,
+                "allowEditing": false
+            }
+        ];
+
+        return columns;
+    }
+
+
+    onWhoRespChanged(e: ValueChangedEvent) {
+        if (this.moduleType == "NC") {
+            this.gridKey.ncWhoResp = e.value;
+        } else {
+            this.gridKey.caWhoResp = e.value;
+        }
+    }
+
+    defaultAssignToFfOpen() {
+        this.isFromDefault = true;
+        this.openPersonApprovalGroupFF();
+    }
+
+    //Find Form Start
+    openPersonApprovalGroupFF(index?) {
+        if (!this.isFromDefault) {
+            this.gridKey = this.documentsListGrid.getGridInstance().getKeyByRowIndex(index);
+        }
+        this.reassigneeFindForm.openReassignModal();
+    }
+
+    cancelReassignModal() {
+        this.isFromDefault = false;
+    }
+
+    setAssignToValue(reassignParams: ReassignParams) {
+        let assignedToValue = reassignParams.newWhoResp;
+        if (!this.isFromDefault) {
+            if (this.moduleType == "NC") {
+                this.gridKey.ncWhoResp = assignedToValue;
+            } else {
+                this.gridKey.caWhoResp = assignedToValue;
+            }
+        } else {
+            this.defaultAssignedTo = assignedToValue;
+            this.doNotValidate = true;
+        }
+        this.isFromDefault = false;
+    }
+
+    performMassUpdate() {
+        let params = {
+            "moduleDescText":     this.descText,
+            "actionHistText":     this.actionHistText,
+            "recordsToBeUpdated": this.documentsListData,
+            "moduleType":         this.moduleType,
+            "tagType":            this.tagType,
+            "businessUnit":       this.userData.businessUnit
+        };
+
+        this.angularDataService.perfromNcMassReassCommUpdate(params)
+            .pipe(map(response => response.body))
+            .subscribe(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.isSuccessful) {
+                    hideModal(this.massReassCommModal.nativeElement);
+                    this.warningMessage = this.lang.MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    cancelMassReassComm() {
+        this.onCancelClicked.emit();
+    }
+
+    clearComments() {
+        this.descText = "";
+        this.actionHistText = "";
+    }
+
+    defaultReassChanged() {
+        this.doNotValidate = false;
+    }
+
+    defaultAssignBtnClick() {
+        this.validateAssigneeWhenChanged();
+    }
+
+    validateAssigneeWhenChanged() {
+        if (!this.doNotValidate && this.defaultAssignedTo) {
+            let params = {
+                "loginId": this.defaultAssignedTo,
+            };
+            //check for mixed case, which is instant fail without the need for a server call.
+            let msg = this.isSingleCaseValid(this.defaultAssignedTo);
+            if (msg) {
+                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                return this.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                    if (data.message) {
+                        this.warningMessage = this.lang[data.message] || data.message;
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        $("#newAssigneeId").css("border-color", "");
+                        this.appGroup = data.appGroup;
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppLoginIds();
+                        } else {
+                            this.assignDeafultValueToRecords();
+                        }
+                    }
+                });
+            }
+        } else {
+            this.assignDeafultValueToRecords();
+        }
+    }
+
+    getAppLoginIds() {
+        let params = {
+            "approvalGroup": this.appGroup.approvalGroup,
+            "businessUnit":  this.userData.businessUnit,
+            // "module":        this.getModuleForScreenName(funcModule),
+            // "approval":      isApproval
+        };
+        this.angularDataService.getApprGroupsIds(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.lang[data.message] || data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.approvalGroupRelOverview && data.approvalGroupRelOverview.length > 0) {
+                    this.approvalLoginIdsListGridContainer = 'approvalLoginIdsListGridContainer';
+                    this.approvalLoginIdsListGridConfig = this.getApprovalLoginIdsListGridConfig();
+                    this.approvalLoginIdsListGridData = data.approvalGroupRelOverview;
+                    showModal(this.approvalLoginIds.nativeElement);
+                } else {
+                    this.warningMessage = this.lang["INVALID_APPROVAL_SETUP"] || "INVALID_APPROVAL_SETUP";
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    getApprovalLoginIdsListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.approvalLoginIdsListGridContainer); //Load default config from Grid Component
+        gridConfig.columns = [];
+        gridConfig.columns = this.getApprovalLoginIdsListGridColumns(this.lang);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = this.approvalLoginIdsListGrid.getGridInstance();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.assigneeRowData = e.component.getSelectedRowsData()[0];
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.assigneeRowData = e.data;
+            }
+        };
+        return gridConfig;
+    }
+
+    getApprovalLoginIdsListGridColumns(lang) {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption":   lang.PERSONNEL_TITLE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.TELEPHONE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.TELEPHONE_NUMBER_EXTENSION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    approvalLoginIdsOkClick() {
+        let dataGrid = this.approvalLoginIdsListGrid.getGridInstance();
+        let assigneeRowData = dataGrid.getSelectedRowsData()[0];
+        if (assigneeRowData) {
+            this.defaultAssignedTo = assigneeRowData.loginid;
+            this.assignDeafultValueToRecords();
+            this.doNotValidate = true;
+            hideModal(this.approvalLoginIds.nativeElement);
+        }
+    }
+
+    isSingleCaseValid(value) {
+        if (value == value.toUpperCase()) {
+            return null;
+        } else if (value == value.toLowerCase()) {
+            return null;
+        } else {
+            return this.lang.INVALID_MIXED;
+        }
+    }
+
+    setEditorConfigForDesc() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        editorConfig.bindingOptions = {
+            "value":    'descText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        setHtmlConfigToComponent(this.descTextEditorComponent, editorConfig);
+    }
+
+    setEditorConfigForHist() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        editorConfig.bindingOptions = {
+            "value":    'actionHistText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        setHtmlConfigToComponent(this.actionHistTextEditorComponent, editorConfig);
+    }
+
+    openMassReassCommForNcCa(moduleType, selectedRecs) {
+        showModal(this.massReassCommModal.nativeElement);
+        this.moduleType = moduleType;
+        this.documentsListData = selectedRecs || [];
+        this.initialize();
+    }
+}

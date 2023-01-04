@@ -4,7 +4,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import correctiveActionFindFormComponent from './correctiveActionFindForm.component';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
@@ -20,7 +20,7 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import PartCriticalityFindForm from '../../common/partCriticalityFindForm/partCriticalityFindForm';
 import ProductGroupFindForm from '../../common/productGroupFindForm/productGroupFindForm';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let correctiveActionFindFormModule = angular.module('correctiveactionfindform', [
     'ui.router',

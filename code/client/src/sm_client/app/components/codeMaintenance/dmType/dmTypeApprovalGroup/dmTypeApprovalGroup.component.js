@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './dmTypeApprovalGroup.html!text';
+import template from './dmTypeApprovalGroup.html-modified.js';
 import controller from './dmTypeApprovalGroup.controller';
 
 let dmTypeApprovalGroupComponent = function(){

@@ -5,12 +5,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import sfeListComponent from './sfeList.component';
 import sfeListService from './sfeList.svc';
-import SFEQueryPopup from '../../common/sfeQueryPopup/sfeQueryPopup';
-import ConditionFormat from '../../common/conditionFormat/conditionFormat';
+import '../../common/sfeQueryPopup/sfeQueryPopup';
+import '../../common/conditionFormat/conditionFormat';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 

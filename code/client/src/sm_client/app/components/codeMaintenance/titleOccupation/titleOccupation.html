@@ -1,23 +1,25 @@
+<!-- --ignore-html-conversion -->
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].TITLE_OCCUPATION}}</h4>
+            <h4>{{ vari[0].TITLE_OCCUPATION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8 text-right">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.createNewDisable || vm.readOnly " ng-click="vm.createNewTitleOccupation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.deleteDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord || vm.domain.currentSelectedTitleOccupationRecord.rstatus == 'I'||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.deleteData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" [disabled]="!allowNext()"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" *ngIf="!(domain?.currentSelectedTitleOccupationRecord?.rstatus == 'I')" [disabled]="domain.recordEdited || readOnly " (click)="createNewTitleOccupation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="domain.recordEdited || readOnly || !domain.currentSelectedTitleOccupationRecord || domain.currentSelectedTitleOccupationRecord.rstatus == 'I'||  domain.currentSelectedTitleOccupationRecord.businessUnit != userData.businessUnit" 
+                *ngIf="!(domain?.currentSelectedTitleOccupationRecord?.rstatus == 'I')" (click)="deleteData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" *ngIf="!(domain?.currentSelectedTitleOccupationRecord?.rstatus == 'I')" [disabled]="domain.saveDataDisable || readOnly || !domain.currentSelectedTitleOccupationRecord" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" *ngIf="!(domain?.currentSelectedTitleOccupationRecord?.rstatus == 'I')" [disabled]="domain.saveDataDisable || readOnly || !domain.currentSelectedTitleOccupationRecord" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button
                 class="btn btn-md btn-primary"
-                ng-hide="vm.domain.isActive"
-                ng-disabled="vm.domain.reactivateDisable || !vm.domain.currentSelectedTitleOccupationRecord  || vm.readOnly ||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit"
-                ng-click="vm.reactivateTitleOccupation()">{{vm.vari[0].REACTIVATE}}
+                *ngIf="domain?.currentSelectedTitleOccupationRecord?.rstatus == 'I'"
+                [disabled]="domain?.currentSelectedTitleOccupationRecord?.rstatus != 'I' || !domain.currentSelectedTitleOccupationRecord  || readOnly ||  domain.currentSelectedTitleOccupationRecord.businessUnit != userData.businessUnit"
+                (click)="reactivateTitleOccupation()">{{vari[0].REACTIVATE}}
             </button>
         </div>
     </div>
@@ -26,33 +28,24 @@
 <!-- Tabs -->
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.titleoccupation.titleoccupationquery"
+        <li id="query" role="presentation" uiSrefActive="active" style="max-width:6em">
+            <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.titleoccupation.titleoccupationquery"
                 aria-controls="" role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
         </li>
-        <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.titleoccupation.titleoccupationlist"
+        <li id="list" role="presentation" uiSrefActive="active" style="max-width:6em">
+            <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.titleoccupation.titleoccupationlist"
                 aria-controls="" role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
         </li>
-        <li id="titleoccupation" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.titleoccupation.titleoccupationdetails"
+        <li id="titleoccupation" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <a id="tab_2" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.titleoccupation.titleoccupationdetails"
                 aria-controls="" role="tab">
-                    {{vm.vari[0].TITLE_OCCUPATION}}
+                    {{vari[0].TITLE_OCCUPATION}}
                 </a>
         </li>
     </ul>
     <ui-view></ui-view>
 </div>
-
-<!-- Part Number -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
-
-<!-- Operation Code -->
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-
-<!-- Work Order -->
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>

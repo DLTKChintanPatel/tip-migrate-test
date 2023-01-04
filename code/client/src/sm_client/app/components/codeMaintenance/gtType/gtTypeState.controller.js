@@ -1,7 +1,7 @@
 // LINT_TAG D09F3DE1D8D8A9FB0C6938D28E228110749B6D1F771061BF0ACB27790D253187
 'use strict';
 import $log from 'hlog';
-import GTTypeController from './gttype.controller';
+import GTTypeController from './gtType.controller';
 import LocalizationService from '../../../common/localizationService/localizationService';
 
 //Place any required functionality for gttype state in GTTypeController, not here.

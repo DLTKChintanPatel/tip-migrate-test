@@ -1,0 +1,30 @@
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from "@angular/common";
+import { BrowserModule } from "@angular/platform-browser";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { DevExtremeModule, DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
+import { MassReassCommForNcCaComponent } from './massReassCommForNcCa.component';
+import { ReassigneeFindFormModule } from "../findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
+        GridModule,
+        DevExtremeModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        ReassigneeFindFormModule,
+    ],
+    declarations: [
+        MassReassCommForNcCaComponent
+    ],
+    exports: [
+        MassReassCommForNcCaComponent
+    ]
+})
+class MassReassCommForNcCaModule { }
+
+export { MassReassCommForNcCaModule };

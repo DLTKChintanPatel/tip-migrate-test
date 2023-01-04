@@ -1,40 +1,10 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].VOID_FME}} &nbsp;&nbsp; {{vm.domain.currentVoidRecord.fmeNumber}}</h4>
-        </div>
-        <div class="col-md-8 col-sm-8">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="fmeVoidQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.fmevoid.fmevoidquery" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="fmeVoidList" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.fmevoid.fmevoidlist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="fmeVoidForm" ng-attr-title="{{vm.vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" ui-sref="app.fmevoid.fmevoidform" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].FORM_VIEW}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+<tip-code-maintenance titleLabel="VOID_FME" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

@@ -1,0 +1,90 @@
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import {UIRouter} from '@uirouter/angular';
+import { GtEscalationQueryService } from './gtEscalationQuery.service';
+import {GtEscalationDomain} from '../gtEscalation.domain';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
+
+@Component({
+	selector: 'gt-escalation-query',
+	templateUrl: './gtEscalationQuery.html'
+  })
+export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    vari: any[];
+    domain: GtEscalationDomain;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+
+    constructor(private gtEscalationQueryService: GtEscalationQueryService, dataService: DataService, 
+        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("gtEscalationQuery", dataService, uiRouter, gtEscalationDomain, tipSharedService);
+        
+        this.dataService = dataService;
+        this.domain = gtEscalationDomain;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params: GtListEscalationRequestDTO = {
+            "gtype":        this.userData.gtData.gtype,
+            "stockRoom":    this.userData.gtData.stockRoom,
+            "toolNum":      this.domain.queryData.toolNum ? this.domain.queryData.toolNum : null,
+            "escCalibDate": this.domain.queryData.escCalibDate ? dateToFrmtDate(this.domain.queryData.escCalibDate) : null,
+            "escTransDate": this.domain.queryData.escTransDate ? dateToFrmtDate(this.domain.queryData.escTransDate) : null,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.gtEscalationQueryService.getGtEscalationResultList(params)
+            .subscribe( data => {
+                $log.info( 'gtEscalationList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtMasterResponseList;
+                    this.prepareDateFieldsForUi();
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+    prepareDateFieldsForUi() {
+        this.domain.originalGridData.forEach(record => {
+            this.domain.dateFields.forEach(dateField => {
+                record[dateField] = dateToFrmtDateYyyyMmDd(record[dateField]);
+            });
+        });
+    }
+
+    openAssetNumberFindForm() {
+        let gtData = {
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList
+        };
+        this.assetNumberFindFormComponent.showFindForm(false, gtData);
+     }
+     
+     findFormOkClicked(rows: AssetNumberFindFormResponseType) {
+        this.domain.queryData.toolNum = rows.selectedRows[0].toolNum;
+     }
+}

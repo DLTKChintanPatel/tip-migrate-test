@@ -1,0 +1,60 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { RiPriorityByProjectListService } from './riPriorityByProjectList.service';
+import {RiPriorityByProjectDomain, RiPriorityByProjectDomainEventTypes} from '../riPriorityByProject.domain';
+import {UIRouter} from '@uirouter/angular';
+
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+
+@Component({
+	selector: 'ri-priority-by-project-list',
+	templateUrl: './riPriorityByProjectList.html'
+  })
+export class RiPriorityByProjectList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    riPriorityByProjectListService: RiPriorityByProjectListService;
+    domain: RiPriorityByProjectDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<RiPriorityWithNamesDTO> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(riPriorityByProjectListService: RiPriorityByProjectListService, dataService: DataService,
+        riPriorityByProjectDomain: RiPriorityByProjectDomain, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("riPriorityByProjectList", dataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+
+        this.riPriorityByProjectListService = riPriorityByProjectListService;
+
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_PRIORITY_BY_PROJECT_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME;
+
+        this.domain = riPriorityByProjectDomain;
+        this.dataService = dataService;
+
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiPriorityWithNamesDTO, RiPriorityByProjectDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.riPriorityByProjectListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

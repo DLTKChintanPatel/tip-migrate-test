@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import template from './languageOptions.html!text';
+import template from './languageOptions.html-modified.js';
 import controller from './languageOptions.controller';
 
 let languageOptionsComponent = function () {

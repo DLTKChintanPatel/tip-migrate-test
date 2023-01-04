@@ -5,10 +5,10 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import TreeList from '../../../treeList/treeList';
-import tcManageIndentureService from '../../../traceableconfiguration/tcManageIndenture/tcManageIndenture.svc';
+import tcManageIndentureService from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.svc';
 import tcManageIndentureIp from './sfeTcManageIndentureIp/sfeTcManageIndentureIp';
 import tcManageIndentureNc from './sfeTcManageIndentureNc/sfeTcManageIndentureNc';
 import tcManageIndentureRi from './sfeTcManageIndentureRi/sfeTcManageIndentureRi';
@@ -17,8 +17,8 @@ import tcManageIndentureDm from './sfeTcManageIndentureDm/sfeTcManageIndentureDm
 import tcManageIndentureRouting from './sfeTcManageIndentureRouting/sfeTcManageIndentureRouting';
 import tcManageIndentureConfig from './sfeTcManageIndentureConfig/sfeTcManageIndentureConfig';
 
-import template from './sfeTcManageIndenture.html!text';
-import controller from '../../../traceableconfiguration/tcManageIndenture/tcManageIndenture.controller';
+import template from './sfeTcManageIndenture.html-modified.js';
+import controller from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.controller';
 
 import sfeTcDetail from '../sfeTcDetail/sfeTcDetail'
 

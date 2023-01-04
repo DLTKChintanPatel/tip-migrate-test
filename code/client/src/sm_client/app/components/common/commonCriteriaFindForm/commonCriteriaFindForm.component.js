@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './commonCriteriaFindForm.html!text';
+import template from './commonCriteriaFindForm.html-modified.js';
 import controller from './commonCriteriaFindForm.controller';
 
 let commonCriteriaFindFormComponent = function(){

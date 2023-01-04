@@ -1,0 +1,46 @@
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ApqVoidDomain} from './apqVoid.domain';
+import BaseComponentController from '../../baseComponent.controller';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+ 
+ 
+export class ApqVoidCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    apqVoidService: any;
+    domain: ApqVoidDomain;
+ 
+    constructor(name: string,apqVoidService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, apqVoidDomain, tipSharedService);
+        this.domain = apqVoidDomain;
+        this.apqVoidService = apqVoidService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+    setAccess() {
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.APQfrmApqVoid1079
+            && this.userData.menuAccessMap.APQfrmApqVoid1079.accessType != 'N') {
+            let access = this.userData.menuAccessMap.APQfrmApqVoid1079.accessType;
+            if (access == 'E') {
+                this.domain.readOnly = false;
+            } else if (access == 'V') {
+                this.domain.readOnly = true;
+            }
+        } else {
+            // access state error, you shouldn't have gotten here
+            this.domain.readOnly = true;
+            this.warningMessage = "You are not authorized to access APQ Void";
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+        }
+    }
+    navigateToPage(pageName, params, reloadPage) {
+        let pagePath = 'app.apqvoid.' + pageName;
+        if (reloadPage) {
+            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+        } else {
+            this.uiRouter.stateService.go(pagePath, params);
+        }
+    }
+}

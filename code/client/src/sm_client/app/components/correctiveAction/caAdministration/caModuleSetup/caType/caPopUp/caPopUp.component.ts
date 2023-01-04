@@ -1,0 +1,324 @@
+// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import CaTypeCommonController from '../caTypeCommonController';
+import { CaTypeService } from '../caType.service';
+import { CaTypeDomain } from '../caType.domain';
+import { CaTypeCaPopUpService } from './caPopUp.service';
+import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+
+
+@Component({
+	selector: 'ca-pop-up',
+	templateUrl: './capopup.html'
+  })
+export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
+    caTypeCaPopUpService: CaTypeCaPopUpService;
+    caTypeService: CaTypeService;
+    domain: CaTypeDomain;
+    dataService: DataService;
+    caSupplierRecoveryContainer: string;
+    ca6mPopUpGridContainer: string;
+	caSupplierRecoveryGenericName: string;
+	caSupplierRecoveryGridConfig: TipGridConfig<any>;
+    ca6mPopUpGridConfig: TipTreeListConfig<any>
+    identPopUps: popUpType[];
+    dispPopUps: popUpType[];
+    caCoPopUps: popUpType[];
+    flwPopUps: popUpType[];
+    vari: any;
+    remarksAttachmentSettings: TipAttachmentSettings;
+
+    @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+
+    constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caPopUp", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        this.caTypeCaPopUpService = caTypeCaPopUpService;
+        this.dataService = tipSharedService.dataService;
+        this.domain = caTypeDomain;
+        this.initAttachmentBars();
+        this.identPopUps = [
+            {
+                "value": 0,
+                "label": ""
+            }
+        ];
+        this.dispPopUps = [
+            {
+                "value": 0,
+                "label": ""
+            },
+            {
+                "value": 81,
+                "label": this.vari[0].CA_6M_POPUP
+            },
+            {
+                "value": 78,
+                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
+            }
+        ];
+        this.caCoPopUps = [
+            {
+                "value": 0,
+                "label": ""
+            },
+            {
+                "value": 81,
+                "label": this.vari[0].CA_6M_POPUP
+            },
+            {
+                "value": 78,
+                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
+            }
+        ];
+        this.flwPopUps = [
+            {
+                "value": 0,
+                "label": ""
+            },
+            {
+                "value": 81,
+                "label": this.vari[0].CA_6M_POPUP
+            }
+        ];
+        
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.ca6mPopUpGridContainer = 'ca6mPopUpGridContainer';
+        this.caSupplierRecoveryContainer = this.enums.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
+        this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
+        this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+		this.setEditorConfig()
+	}
+
+    setEditorConfig() {
+		let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+	}
+
+    initAttachmentBars() {
+		this.remarksAttachmentSettings =  {
+            "isViewOnly":          true,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+	}
+
+    clickPreviewPopUp(typePopup) {
+        if (typePopup != null && typePopup > 0) {
+            if (typePopup == 81) {
+                setTimeout(() => {
+                    showModal('#ca6mPopUpForm');
+                }, 0);
+            }
+            else if (typePopup == 78) {
+                setTimeout(() => {
+                    showModal('#caSupplierRecoveryPopUpForm');
+                }, 0);
+            }
+        }
+    }
+
+    clickCa6mPopUpOkFunction () {
+        hideModal('#ca6mPopUpForm');
+    }
+
+    getCa6mPopUpGridConfig() {
+        let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
+        treeListConfig.keyExpr = 'gDllCodesPk';
+        treeListConfig.columns = this.getCa6mPopUpGridColumns(this.vari[0]);
+        treeListConfig.parentIdExpr = 'parentPk';
+        return treeListConfig;
+    }
+
+    getCaSupplierRecoveryPopUpGridConfig() {
+        var self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.caSupplierRecoveryContainer);
+        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 250;
+        return gridConfig;
+    }
+
+
+    clickCaSupplierRecoveryPopUpOkFunction () {
+        hideModal('#caSupplierRecoveryPopUpForm');
+    }
+
+    getCa6mPopUpGridColumns(lang) {
+        let columns : Array<TipTreeListColumn> = [
+            {
+                "alignment": 'left',
+                "dataField": 'codeId',
+                "caption":   lang.CA_6M_POPUP_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'codeDesc',
+                "caption":   lang.DESCRIPTION
+            }
+        ];
+        return columns;
+    }
+
+    getCaSupplierRecoveryPopUpGridColumns(lang) {
+        let columns: Array<TipGridColumn> = [
+            {
+                "alignment": 'left',
+                "dataField": 'referenceDocument',
+                "caption":   lang.REFERENCE_DOCUMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'documentType',
+                "caption":   lang.DOCUMENT_TYPE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateAdded',
+                "dataType":     'date',
+                "caption":      lang.DATE_ADDED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'enteredBy',
+                "caption":      lang.ENTERED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'enteredByName',
+                "caption":      lang.ENTERED_BY_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'laborHours',
+                "dataType":  'number',
+                "caption":   lang.LABOR_HOURS,
+                "format":    {
+                    "type":      'fixedPoint',
+                    "precision": 1
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'laborRate',
+                "dataType":  'number',
+                "caption":   lang.LABOR_RATE,
+                "format":    {
+                    "type":      'fixedPoint',
+                    "precision": 2
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'laborCost',
+                "dataType":     'number',
+                "caption":      lang.LABOR_COST,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'otherCost',
+                "dataType":  'number',
+                "caption":   lang.OTHER_COST,
+                "format":    {
+                    "type":      'fixedPoint',
+                    "precision": 1
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'materialCost',
+                "dataType":  'number',
+                "caption":   lang.MATERIAL_COST,
+                "format":    {
+                    "type":      'fixedPoint',
+                    "precision": 1
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalCost',
+                "dataType":     'number',
+                "caption":      lang.TOTAL_COST,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'recoveryStatus',
+                "caption":   lang.RECOVERY_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'recoveredAmount',
+                "dataType":  'number',
+                "caption":   lang.RECOVERED_AMOUNT,
+                "format":    {
+                    "type":      'fixedPoint',
+                    "precision": 2
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processedBy',
+                "caption":   lang.PROCESSED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateProcessed',
+                "dataType":  'date',
+                "caption":   lang.DATE_PROCESSED
+            }
+        ];
+        return columns;
+    }
+
+}
+
+interface popUpType {
+    value?: number;
+    label?: string;
+}

@@ -1,0 +1,31 @@
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { UIRouter } from "@uirouter/angular";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import BaseComponentController from "../../baseComponent.controller";
+
+
+@Component({
+    selector: 'dm-notification-template',
+	templateUrl: './dmNotificationTemplate.html'
+})
+export class DmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
+
+    viewOnly: boolean;
+    moduleType: string;
+
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('dmNotificationScreen', dataService, uiRouter, null, tipSharedService );
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.validateUnAuthorizedAccess("DMfrmNotificationTemplate651", "NOT_AUTHORIZED");
+        this.viewOnly = !this.userData.menuAccessMap["DMfrmNotificationTemplate651"] || this.userData.menuAccessMap["DMfrmNotificationTemplate651"].accessType !== 'E';
+        this.moduleType = "DM";
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

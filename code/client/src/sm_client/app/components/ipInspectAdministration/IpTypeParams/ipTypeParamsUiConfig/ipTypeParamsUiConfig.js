@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ipTypeParamsUiConfigIdent from './ipTypeParamsUiConfigIdent/ipTypeParamsUiConfigIdent';
 import ipTypeParamsUiConfigCreate from './ipTypeParamsUiConfigCreate/ipTypeParamsUiConfigCreate';
-import template from './ipTypeParamsUiConfig.html!text';
+import template from './ipTypeParamsUiConfig.html-modified.js';
 import controller from '../ipTypeParamsState.controller';
 import languageOptions from "../../../common/languageOptions/languageOptions";
 

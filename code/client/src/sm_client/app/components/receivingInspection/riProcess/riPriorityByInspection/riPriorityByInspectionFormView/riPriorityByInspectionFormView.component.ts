@@ -1,0 +1,108 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { RiPriorityByInspectionFormViewService } from './riPriorityByInspectionFormView.service';
+import { RiPriorityByInspectionDomain } from '../riPriorityByInspection.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { RiRecordPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordPriorityUpdateRequestDTO.model';
+
+@Component({
+    selector: 'ri-priority-by-inspection-form-view',
+    templateUrl: './riPriorityByInspectionFormView.html'
+})
+export class RiPriorityByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
+    riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;
+    dataService: DataService;
+    domain: RiPriorityByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newRiPriorityByInspectionRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    inspPriorities?: string[] = [ '', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
+    constructor(riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService, dataService: DataService,
+        riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("riPriorityByInspectionFormView", dataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+
+        this.riPriorityByInspectionFormViewService = riPriorityByInspectionFormViewService;
+        this.domain = riPriorityByInspectionDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    saveData() {
+        let params : RiRecordPriorityUpdateRequestDTO = {
+            risn:         this.record.risn,
+            businessUnit: this.record.businessUnit,
+            inspPriority: this.record.inspPriority
+        };
+        this.riPriorityByInspectionFormViewService.updateRiRecordPriority(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.riPriorityByInsp, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(data.riPriorityByInsp);
+                this.domain.clearFlags();
+            }
+        });
+    }
+
+
+    /**
+    * The method that is used to filter the record which has been just saved from the grid lists.
+    * @param  record  the record which has been just saved
+    * @param  item  each item in gridList
+    * example for country code commented.
+    */
+    filterBy(record, item) {
+        return item.risn == record.risn;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

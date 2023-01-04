@@ -1,0 +1,199 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { DmVoidDocumentQueryService } from './dmVoidDocumentQuery.service';
+import {DmVoidDocumentDomain} from '../dmVoidDocument.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { DmTypeListRequestDTO } from '../../../../common/dataservice/dto/dmTypeListRequestDTO.model';
+import $log from 'hlog';
+
+import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { DmNumberFindFormComponent } from '../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
+import { DmCategoryFindFormComponent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
+import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
+
+@Component({
+	selector: 'dm-void-document-query',
+	templateUrl: './dmVoidDocumentQuery.html'
+  })
+export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
+    dmVoidDocumentQueryService: DmVoidDocumentQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: DmVoidDocumentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    assigned: string;
+    
+    dmNumberMRUValues: string[];
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
+    @ViewChild(DepartmentFindFormComponent) departmentFindForm: DepartmentFindFormComponent;
+    @ViewChild(DmNumberFindFormComponent) dmNumberFindForm: DmNumberFindFormComponent;
+    @ViewChild(DmCategoryFindFormComponent) dmCategoryFindForm: DmCategoryFindFormComponent;
+
+    constructor(dmVoidDocumentQueryService: DmVoidDocumentQueryService, dataService: DataService, 
+        dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("dmVoidDocumentQuery", dataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        
+        this.dmVoidDocumentQueryService = dmVoidDocumentQueryService;
+        this.dataService = dataService;
+        this.domain = dmVoidDocumentDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
+        if (!this.domain.dmTypeList || this.domain.dmTypeList.length == 0) {
+            this.getDmTypeList();
+        }
+        this.domain.toggleBtn = this.vari[0].CLEAR;
+        this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
+        this.domain.toggleBtns = [this.vari[0].CLEAR, this.vari[0].ALL_TYPE, this.vari[0].ALL_TYPE];
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
+            if (this.domain.queryData.dmsn) {
+                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
+            }
+            let params : GEscalationDocumentQueryRequestDTO = {
+                dmsn:                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                docTitle:            this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
+                filename:            this.domain.queryData.filename ? this.domain.queryData.filename : null,
+                dmCategory:          this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
+                deptNumber:          this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
+                docAuthor:           this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
+                owner:               this.domain.queryData.owner ? this.domain.queryData.owner : null,
+                whoResp:             this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
+                documentIdentifier:  this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
+                businessUnit:        this.userData.businessUnit,
+                dmStatusList:        this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
+                dmTypeList:          this.domain.queryData.selectedType ? this.domain.queryData.selectedType : [],
+                supplierSiteCodeMap: this.userData.supplierSiteCodeMap
+            };
+            this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params)
+                .subscribe(data => {
+                    $log.info('getDmVoidDocumentList: ', data);
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.originalGridData = data?.dmDocumentList;
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = {};
+                        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
+                });
+        } else {
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    getDmTypeList() {
+        let request : DmTypeListRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+        this.dmVoidDocumentQueryService.getDmTypeList(request)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.dmTypeCodeList = data.dmTypeList;
+                    this.domain.dmTypeList = data.dmTypeList.map(row => row.dmTypeCode);
+                }
+            });
+    }
+
+    selectAllOpenStatus() {
+        if (!this.domain.allOpenStatusSelected) {
+            this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
+            this.domain.allOpenStatusSelected = true;
+            this.domain.toggleBtn = this.vari[0].CLEAR;
+        } else {
+            this.domain.queryData.selectedStatus = [];
+            this.domain.toggleBtn = this.vari[0].ALL_OPEN;
+            this.domain.allOpenStatusSelected = false;
+        }
+    }
+
+    selectAllOpenType() {
+        if (!this.domain.allOpenTypeSelected) {
+            this.domain.queryData.selectedType = this.domain.dmTypeList.slice();
+            this.domain.allOpenTypeSelected = true;
+            this.domain.toggleBtn2 = this.vari[0].CLEAR;
+        } else {
+            this.domain.queryData.selectedType = [];
+            this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
+            this.domain.allOpenTypeSelected = false;
+        }
+    }
+
+    openDMNumberFindForm() {
+        this.dmNumberFindForm.showFindForm();
+    }
+
+    dmNumberFindFormClickOk(data) {
+        this.domain.queryData.dmsn = data[0].dmsn;
+    }
+
+    openReassignModal() {
+        this.reassigneeFindForm.showPersonApprovalFindForm();
+    }
+
+    approvalGroupFindFormGridClickOK(data) {
+        this.domain.queryData.whoResp = data;
+    }
+
+    openDMCategoryFindForm() {
+        this.dmCategoryFindForm.showFindForm();
+    }
+
+    dmCategoryFindFormClickOk(data) {
+        this.domain.queryData.dmCategory = data[0].dmCategory;
+    }
+
+    openDepartmentFindForm() {
+        this.departmentFindForm.showFindForm();
+    }
+
+    departmentFindFormClickOk(data) {   
+        this.domain.queryData.deptNumber = data[0].deptNumber;
+    }
+
+    lookupAssignedTo(assigned) {
+        this.assigned = assigned;
+        this.loginIdFindForm.showFindForm();
+    }
+
+    loginIdFindFormClickOk(data) {
+        if (this.assigned === 'docAuthor') {
+            this.domain.queryData.docAuthor = data[0].loginId;
+        } else if (this.assigned === 'owner') {
+            this.domain.queryData.owner = data[0].loginId;
+        }
+    }
+
+}

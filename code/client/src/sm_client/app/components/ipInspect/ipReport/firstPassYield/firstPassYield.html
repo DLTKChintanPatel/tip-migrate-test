@@ -1,12 +1,13 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{vm.vari[0].FIRST_PASS_YIELD}}</h4>
+            <h4>{{vari[0].FIRST_PASS_YIELD}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn" title="Download" ng-click="vm.runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" attr.title="{{vari[0].CLEAR}}" (click)="clearFields()">{{vari[0].CLEAR}}</button>
+                <button class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -15,15 +16,15 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_INSPECTION_COMPLETED}}">{{vm.vari[0].DATE_INSPECTION_COMPLETED}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].DATE_INSPECTION_COMPLETED}}">{{vari[0].DATE_INSPECTION_COMPLETED}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                <input type="date" class="form-control" ng-model="vm.params.fromDate">
+                                <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                <tip-date-field className="form-control" [(value)]="params.fromDate"></tip-date-field>
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                <input type="date" class="form-control" ng-model="vm.params.toDate">
+                                <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                <tip-date-field className="form-control" [(value)]="params.toDate"></tip-date-field>
                             </div>
                         </div>
                     </fieldset>
@@ -34,84 +35,84 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" class="form-control" list="workOrderMRUList" ng-model="vm.params.workOrder" capitalize="true" name="none" autocomplete="off">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                                <input type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="params.workOrder" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="workOrderMRUList">
-                                    <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                                    <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
                                 </datalist>
-                                <span ng-click="vm.workOrderFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openWorkOrderFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.params.partNumber" capitalize="true" name="none" autocomplete="off">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="params.partNumber" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="partNumberMRUList">
-                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
-                                <span ng-click="vm.partNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.operationCode" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="params.operationCode" capitalize="true" name="none" autocomplete="off">
+                                <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.factoryCode" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="params.factoryCode" capitalize="true" name="none" autocomplete="off">
+                                <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.params.workCenter" capitalize="true" name="none" autocomplete="off">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                                <input type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="params.workCenter" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="workCenterMRUList">
-                                    <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                                 </datalist>
-                                <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_COMMODITY_CODE}}">{{vm.vari[0].PART_COMMODITY_CODE}}</label>
-                                <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.params.commodityCode" capitalize="true" name="none" autocomplete="off">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PART_COMMODITY_CODE}}">{{vari[0].PART_COMMODITY_CODE}}</label>
+                                <input type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="params.commodityCode" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="commodityCodeMRUList">
-                                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                                    <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" [value]="commodityCodeMRUData"></option>
                                 </datalist>
-                                <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.partGroup" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].PART_GROUP}}">{{vari[0].PART_GROUP}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="params.partGroup" capitalize="true" name="none" autocomplete="off">
+                                <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.project" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="params.project" capitalize="true" name="none" autocomplete="off">
+                                <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.locationCode" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].LOCATION_CODE}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="params.locationCode" capitalize="true" name="none" autocomplete="off">
+                                <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.programCode" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROGRAM_CODE}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="params.programCode" capitalize="true" name="none" autocomplete="off">
+                                <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </fieldset>
@@ -122,51 +123,51 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="partNumber"/>
-                                        <label>{{vm.vari[0].PART_NUMBER }}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumber"/>
+                                        <label>{{vari[0].PART_NUMBER }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="partNumberOperation" />
-                                        <label>{{vm.vari[0].PART_NUMBER_OPERATION }}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumberOperation" />
+                                        <label>{{vari[0].PART_NUMBER_OPERATION }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="workCenter"/>
-                                        <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="workCenter"/>
+                                        <label>{{vari[0].WORK_CENTER}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="locationCode"/>
-                                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="locationCode"/>
+                                        <label>{{vari[0].LOCATION_CODE}}</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="factoryCode"/>
-                                        <label>{{vm.vari[0].FACTORY_CODE}}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="factoryCode"/>
+                                        <label>{{vari[0].FACTORY_CODE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="programCode"/>
-                                        <label>{{vm.vari[0].PROGRAM_CODE}}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="programCode"/>
+                                        <label>{{vari[0].PROGRAM_CODE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.groupBy" value="project"/>
-                                        <label>{{vm.vari[0].PROJECT}}</label>
+                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="project"/>
+                                        <label>{{vari[0].PROJECT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -179,33 +180,33 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUMMARY_YIELD_GROUPING}}">{{vm.vari[0].SUMMARY_YIELD_GROUPING}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].SUMMARY_YIELD_GROUPING}}">{{vari[0].SUMMARY_YIELD_GROUPING}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.yieldBy" value="none"/>
-                                        <label>{{vm.vari[0].NONE }}</label>
+                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="none"/>
+                                        <label>{{vari[0].NONE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.yieldBy" value="daily" />
-                                        <label>{{vm.vari[0].DAILY }}</label>
+                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="daily" />
+                                        <label>{{vari[0].DAILY }}</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.yieldBy" value="weekly"/>
-                                        <label>{{vm.vari[0].WEEKLY}}</label>
+                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="weekly"/>
+                                        <label>{{vari[0].WEEKLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.params.yieldBy" value="monthly"/>
-                                        <label>{{vm.vari[0].MONTHLY}}</label>
+                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="monthly"/>
+                                        <label>{{vari[0].MONTHLY}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -217,28 +218,13 @@
     </div>
 </div>
 
-<!-- General warning model -->
-<div class="modal2" id="warningMessCaListing" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Find Form -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
-<tipworkorderfindform  lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operation"></tipoperationfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factoryCode"></tipfactoryfindform>
-<tipworkcenterfindform pagescope="vm" lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenter"></tipworkcenterfindform>
-<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.commodityCode"></tipcommodityfindform>
-<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartgroupfindform"></tippartgroupfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.locationCode"></tiplocationfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.project"></tipprojectfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.programCode"></tipprogramfindform>
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickOK($event)"></tip-work-order-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" (onOkClicked)="operationFindFormClickOK($event)"></tip-operation-find-form>
+<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormClickOK($event)"></tip-factory-find-form>
+<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormClickOK($event)"></tip-work-center-find-form>
+<tip-commodity-find-form [lang]="vari[0]" (onOkClicked)="commodityFindFormClickOK($event)"></tip-commodity-find-form>
+<tip-part-group-find-form [lang]="vari[0]" (onOkClicked)="partGroupFindFormClickOK($event)"></tip-part-group-find-form>
+<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormClickOK($event)"></tip-location-find-form>
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormClickOK($event)"></tip-program-find-form>
+<tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormClickOK($event)"></tip-project-find-form>

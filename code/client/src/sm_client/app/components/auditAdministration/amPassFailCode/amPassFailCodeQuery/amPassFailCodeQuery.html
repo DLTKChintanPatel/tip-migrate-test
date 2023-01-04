@@ -1,42 +1,38 @@
-<div class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.runQuery()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.activeQuery"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:0')" ></div>                
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <!-- <button class="btn btn-md btn-primary" ng-click="alert();">{{vm.vari[0].OK}}</button> -->
-                <button class="btn btn-md btn-primary" ng-click="vm.runQuery()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].PASS_OR_FAIL_CODE}}</label>
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.pfCodeQuery"
+                        capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:1')" >
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL_CODE}}">{{vm.vari[0].PASS_OR_FAIL_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.pfCodeQuery"
-                    capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:1')" >
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.pfCodeDescQuery"  autocomplete="off" name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:2')" />
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.pfCodeDescQuery"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:2')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].STATUS}}</label>
-            <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery"  ng-options="x.id as x.name for x in vm.statusOptions" style="width:80px; display:inline-block"
-            ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Pass_Fail_Status', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:3')" >
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].STATUS}}</label>
+                <select class="form-control input-sm" [(ngModel)]="domain.queryData.pfCodeStatQuery" style="width:80px; display:inline-block"
+                (focus)="helpModalListener(vari[0].STATUS, 'Pass_Fail_Status', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:3')" >
+                <option *ngFor="let option of domain.statusOptions" [value]="option.id"> {{option.name}} </option>
             </select>
+            </div>
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>

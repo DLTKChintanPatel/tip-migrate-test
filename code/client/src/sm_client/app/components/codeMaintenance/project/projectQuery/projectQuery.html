@@ -1,14 +1,17 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && queryData()">
     <form>
         <div class="row">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box text={{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
                     <label>
-                        <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
+                        <dx-check-box  [(value)]="domain.active"
+                        (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')" ></dx-check-box>
+                        <label> {{vari[0].ACTIVE}}</label>
                     </label>
-                    <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                    <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                    <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -16,53 +19,54 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].PROJECT}}</label>
-                    <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.project" maxlength='50'  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:0')" />
+                    <label>{{vari[0].PROJECT}}</label>
+                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.project" maxlength='50'  name="domain.queryData.project" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:0')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].PROJECT_DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.projectDesc" maxlength='60'  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_DESCRIPTION, 'Description', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:1')"/>
+                    <label>{{vari[0].PROJECT_DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.projectDesc" maxlength='60'  name="domain.queryData.projectDesc" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROJECT_DESCRIPTION, 'Description', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:1')"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CONTRACT}}</label>
-                    <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.contract" maxlength='130'  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:2')" />
+                    <label>{{vari[0].CONTRACT}}</label>
+                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.contract" maxlength='130'  name="domain.queryData.contract" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:2')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].PRIORITY_RATING}}</label>
-                    <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.priorityRating" maxlength='30'  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:3')" />
+                    <label>{{vari[0].PRIORITY_RATING}}</label>
+                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.priorityRating" maxlength='30'  name="domain.queryData.priorityRating" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:3')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CONTRACT_TYPE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.contractType" ng-change="vm.valueChanged()"
-                    ng-options="option for option in vm.domain.contractCodeOptions"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_TYPE, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:4')" ></select>
+                    <label>{{vari[0].CONTRACT_TYPE}}</label>
+                    <select class="form-control" [(ngModel)]="domain.queryData.contractType" (ngModelChange)="valueChanged()"
+                        (focus)="helpModalListener(vari[0].CONTRACT_TYPE, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:4')" >
+                        <option *ngFor="let option of domain.contractCodeOptions"> {{option}} </option>
+                    </select>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div id="fracasTriState" dx-check-box='{value: null, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_FRACAS}'
-                    ng-model="vm.domain.queryData.appliesToFracas" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_To_Fracas')"></div>
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fracasTriState" [(value)]="domain.queryData.appliesToFracas" (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Applies_To_Fracas')"></dx-check-box>&nbsp;
+                <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
             </div>
         </div>
     </form>

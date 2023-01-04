@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import PivotGrid from '../../pivotGrid/pivotGrid'
 import auditListComponent from './auditList.component';
@@ -13,7 +13,7 @@ import auditListService from './auditList.svc';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditList = angular.module('auditList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','pivotgrid', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', PivotGrid.name, 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

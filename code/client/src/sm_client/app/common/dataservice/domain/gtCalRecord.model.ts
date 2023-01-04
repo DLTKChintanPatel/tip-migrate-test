@@ -1,0 +1,34 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface GtCalRecord extends DomainBase {
+    gtCalRecordPk?: number;
+    gtsn?: number;
+    toolNum?: string;
+    startDate?: string;
+    completeDate?: string;
+    calDueDate?: string;
+    nextCalDate?: string;
+    endLoginid?: string;
+    calComplete?: string;
+    certificateNum?: string;
+    ncsn?: number;
+    calPassFail?: string;
+    calRecordMtsn?: number;
+    calAdjReq?: string;
+    attachmentGrp?: number;
+    businessUnit?: string;
+    vnumber?: string;
+    startedBy?: string;
+    whoModified?: string;
+    dateModified?: string;
+    temperature?: number;
+    humidity?: number;
+    pmType?: string;
+    calType?: string;
+    pmComplete?: string;
+    calibrationCost?: number;
+    siteCode?: string;
+    commRefNum?: string;
+    hostLastImportDate?: string;
+    hostMrpType?: string;
+    hostOrganization?: string;
+}

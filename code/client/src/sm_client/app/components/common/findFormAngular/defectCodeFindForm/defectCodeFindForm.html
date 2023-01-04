@@ -1,0 +1,185 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_DEFECT_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.DEFECT_CODE}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm"
+                    [(ngModel)]="findFormData.defectCode" capitalize="true" name="defectCode" autocomplete="off" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.defLongDesc" name="defLongDesc"
+                    autocomplete="off" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <div class="">
+                    <label >{{lang.APPLIES_TO_FRACAS}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToFracas"
+                            name="defectCodeAppliesToFracas"></dx-check-box>
+            </div>
+            <div class="col-sm-offset-1 col-sm-4">
+                <div class="">
+                    <label >{{lang.APPLIES_TO_NC}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToNc" [disabled]="appliesToNcDisabled"
+                            name="defectCodeAppliesToNc"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <div class="">
+                    <label >{{lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.excludeFromDpm"
+                            name="excludeFromDpm"></dx-check-box>
+            </div>
+            <div class="col-sm-offset-1 col-sm-4">
+                <div class="">
+                    <label >{{lang.APPLIES_TO_IP}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToIp" [disabled]="appliesToIpDisabled"
+                            name="defectCodeAppliesToIp"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <div class="">
+                    <label >{{lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceFailChain" 
+                            name="defectCodeForceFailChain"></dx-check-box>
+            </div>
+            <div class="col-sm-offset-1 col-sm-4" *ngIf="userData.licenseInfo.fleetManagement">
+                <div class="">
+                    <label >{{lang.APPLIES_TO_MTBF_REPORTING}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1" *ngIf="userData.licenseInfo.fleetManagement">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToMtbfReporting" [disabled]="appliesToMtbfReportingDisabled"
+                            name="defectCodeAppliesToMtbfReporting"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <div class="">
+                    <label >{{lang.FORCE_NC_CREATION}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceNcCreation"
+                            name="forceNcCreation"></dx-check-box>
+            </div>
+            <div class="col-sm-offset-1 col-sm-4">
+                <div class="">
+                    <label >{{lang.APPLIES_TO_SN}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToSn" [disabled]="appliesToSnDisabled"
+                            name="appliesToSn"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <div class="">
+                    <label >{{lang.DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.useForEscessiveRework"
+                            name="useForEscessiveRework"></dx-check-box>
+            </div>
+            <div class="col-sm-offset-1 col-sm-4">
+                <div class="">
+                    <label >{{lang.APPLIES_TO_CH}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToCh" [disabled]="appliesToChDisabled"
+                            name="appliesToCh"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <div class="">
+                    <label >{{lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.useForExcessiveDelidding"
+                            name="useForExcessiveDelidding"></dx-check-box>
+            </div>
+            <div class="col-sm-offset-1 col-sm-4">
+                <div class="">
+                    <label >{{lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceCompDetails"
+                            name="forceCompDetails"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <label >{{lang.DEFECT_TYPE}}</label>
+                <div class="margin-btn-rows">
+                    <div style="margin-left: 50px">
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.componentDefect"
+                            name="componentDefect"></dx-check-box>
+                        <label style="margin-left: 10px" >{{lang.COMPONENT}}</label>
+                    </div>
+                </div> 
+                <div class="margin-btn-rows ">
+                    <div style="margin-left: 50px">
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.assembly"
+                            name="assembly"></dx-check-box>
+                        <label style="margin-left: 10px" >{{lang.ASSEMBLY}}</label> 
+                    </div>                                  
+                </div> 
+                <div class="margin-btn-rows">
+                    <div style="margin-left: 50px">
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.operErrorDefect"
+                            name="operErrorDefect"></dx-check-box>
+                        <label style="margin-left: 10px" >{{lang.OPERATOR}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './caStdTextsFindForm.html!text';
+import template from './caStdTextsFindForm.html-modified.js';
 import controller from './caStdTextsFindForm.controller';
 
 let caStdTextsFindFormComponent = function(){

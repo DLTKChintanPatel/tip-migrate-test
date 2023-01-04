@@ -1,44 +1,28 @@
-<div class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
         <div class="row">
-            <div class="col-md-12">
-                <div class="pull-right">
-                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '3cebc62adb4baaf0e6a0dd853a02721451b82e28ae704e9dd97e637e1dbb2616:0')" ></div>
-                    <label> {{vm.vari[0].ACTIVE}}</label>
-                    <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                    <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" attr.title="{{vari[0].FEDERAL_SUPPLY_CLASSIFICATION}}">{{vari[0].FEDERAL_SUPPLY_CLASSIFICATION}}</label>
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.fedSupplyClass" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].FEDERAL_SUPPLY_CLASSIFICATION, 'Federal_Supply_Classification', '3cebc62adb4baaf0e6a0dd853a02721451b82e28ae704e9dd97e637e1dbb2616:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FEDERAL_SUPPLY_CLASSIFICATION}}">{{vm.vari[0].FEDERAL_SUPPLY_CLASSIFICATION}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.fedSupplyClass" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].FEDERAL_SUPPLY_CLASSIFICATION, 'Federal_Supply_Classification', '3cebc62adb4baaf0e6a0dd853a02721451b82e28ae704e9dd97e637e1dbb2616:1')" >
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.fedSupplyClassDesc" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '3cebc62adb4baaf0e6a0dd853a02721451b82e28ae704e9dd97e637e1dbb2616:2')" >
+                    <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.fedSupplyClassDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '3cebc62adb4baaf0e6a0dd853a02721451b82e28ae704e9dd97e637e1dbb2616:2')" >
                 </div>
             </div>
         </div>
     </div>
-    <div class="modal" id="warningMesslistFederalSupplyClassificationQuery" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
+</tip-code-maintenance-query>

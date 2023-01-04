@@ -1,0 +1,87 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {FederalSupplyClassificationService} from './federalSupplyClassification.service';
+import {FederalSupplyClassificationDomain} from './federalSupplyClassification.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'federal-supply-classification',
+    templateUrl: './federalSupplyClassification.html'
+  })
+export class FederalSupplyClassification extends BaseComponentController implements OnInit, OnDestroy{
+    federalSupplyClassificationService: FederalSupplyClassificationService;
+    dataService: DataService;
+    vari: any[];
+    domain: FederalSupplyClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(federalSupplyClassificationService: FederalSupplyClassificationService, dataService: DataService,
+        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter,tipSharedService: TipSharedService) {
+        super("federalSupplyClassification", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+
+        this.domain = federalSupplyClassificationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.federalSupplyClassificationService = federalSupplyClassificationService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params = {
+            "isNew":              this.domain.newRecord,
+            "fedSupplyClass":     this.domain.currentSelectedRecord.fedSupplyClass,
+            "fedSupplyClassDesc": this.domain.currentSelectedRecord.fedSupplyClassDesc,
+            "businessUnit":       this.userData.businessUnit,
+            "rstatus":             isReactivating ? "A" : "I"
+        };
+
+
+        this.federalSupplyClassificationService.saveUpdateFederalSupplyClassification(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+            }
+        });
+    }
+}

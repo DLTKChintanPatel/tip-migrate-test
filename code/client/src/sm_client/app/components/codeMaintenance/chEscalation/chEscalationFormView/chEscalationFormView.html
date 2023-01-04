@@ -1,0 +1,41 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class="white-bk" style="padding:20px">
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].CH_NUMBER}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.chnumber" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number', 'b2b53ae5a94a3c32e80be8d2226202910c7a9a1e65af17a9ac70087326ecca3a:0')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].STATUS}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.chStatus" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', 'b2b53ae5a94a3c32e80be8d2226202910c7a9a1e65af17a9ac70087326ecca3a:1')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control" [ngModel]="record.nextEscDateObject | date:'yyyy-MM-dd'"
+                [disabled]='readOnly || record.chStatus == "CLS" || record.chStatus == "VD"' (ngModelChange)="record.nextEscDateObject = $event" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                (focus)="helpModalListener(vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', 'b2b53ae5a94a3c32e80be8d2226202910c7a9a1e65af17a9ac70087326ecca3a:2')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].LAST_ESCALATION_ID}}</label>
+                <div class="has-feedback" style="padding-left: 0px;" >
+                    <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.lastEscLoginid" 
+                        [disabled]='readOnly || record.chStatus == "CLS" || record.chStatus == "VD"' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID', 'b2b53ae5a94a3c32e80be8d2226202910c7a9a1e65af17a9ac70087326ecca3a:3')" />
+                    <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+
+</tip-code-maintenance-form-view>
+

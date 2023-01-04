@@ -1,0 +1,237 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_AUDIT_TYPE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findAudits()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="auditGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findAudits()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.SEQUENCE_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" validate-number class="form-control input-sm uppercase"
+                       [(ngModel)]="findFormData.sequenceNumber"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" list="auditSupplierMRUList"
+                       [(ngModel)]="findFormData.supplier" name="none" autocomplete="off"/><span (click)="openSupplierFindForm()"
+                                                              style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                              class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+                <datalist id="auditSupplierMRUList">
+                    <option *ngFor="let mruData of findFormData.supplierMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.FACTORY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm"
+                       [(ngModel)]="findFormData.factoryCode" name="none" autocomplete="off"/><span (click)="openFactoryFindForm()"
+                                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                 class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.LOCATION_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm"
+                       [(ngModel)]="findFormData.locationCode" name="none" autocomplete="off"/><span (click)="openLocationFindForm()"
+                                                                  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                  class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_STARTED_FROM}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" class="form-control input-sm"
+                       [(ngModel)]="findFormData.dateStartedFrom"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_STARTED_TO}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" class="form-control input-sm"
+                       [(ngModel)]="findFormData.dateStartedTo"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_COMPLETED_FROM}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" class="form-control input-sm"
+                       [(ngModel)]="findFormData.dateCompletedFrom"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_COMPLETED_TO}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" class="form-control input-sm"
+                       [(ngModel)]="findFormData.dateCompletedTo"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_MODIFIED_FROM}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" class="form-control input-sm"
+                       [(ngModel)]="findFormData.dateModifiedFrom"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_MODIFIED_TO}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" class="form-control input-sm"
+                       [(ngModel)]="findFormData.dateModifiedTo"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.CUSTOMER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm"
+                       [(ngModel)]="findFormData.customer" name="none" autocomplete="off"/><span (click)="openCustomerFindForm()"
+                                                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                              class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PROGRAM_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm"
+                       [(ngModel)]="findFormData.programCode" name="none" autocomplete="off"/><span (click)="openProgramFindForm()"
+                                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                 class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PROJECT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm"
+                       [(ngModel)]="findFormData.project" name="none" autocomplete="off"/><span (click)="openProjectFindForm()"
+                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                             class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" list="auditPartNumberMRUList"
+                       [(ngModel)]="findFormData.partNumber" name="none" autocomplete="off"/><span (click)="openPartNumberFindForm()"
+                                                                style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+                <datalist id="auditPartNumberMRUList">
+                    <option *ngFor="let mruData of findFormData.partNumberMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_GROUP}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                       [(ngModel)]="findFormData.partGrp" name="none" autocomplete="off"/><span (click)="openPartGroupFindForm()"
+                                                             style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                             class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.COMMODITY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                       [(ngModel)]="findFormData.commodityCode" name="none" autocomplete="off"/><span (click)="openCommodityFindForm()"
+                                                                   style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                   class="form-control-feedback"><i
+                class="fa fa-ellipsis-v"></i></span>
+                <datalist id="commodityMRUList">
+                    <option *ngFor="let mruData of findFormData.commodityMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickAuditOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="auditGridClickCancel()"
+            (onOkClicked)="clickAuditOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
+
+<tip-location-find-form 
+    [lang]="lang" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-location-find-form>
+
+<tip-factory-find-form 
+    [lang]="lang" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-factory-find-form>
+
+<tip-customer-find-form 
+    [lang]="lang" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-customer-find-form>
+
+<tip-program-find-form 
+    [lang]="lang" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-program-find-form>
+
+<tip-project-find-form 
+    [lang]="lang" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-project-find-form>
+
+<tip-part-group-find-form 
+    [lang]="lang" (onOkClicked)="partGroupFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)">
+</tip-part-group-find-form>
+
+<tip-supplier-find-form 
+    [lang]="lang" (onOkClicked)="supplierFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-supplier-find-form>
+
+<tip-part-number-find-form 
+    [lang]="lang" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-part-number-find-form>
+
+<tip-commodity-find-form 
+    [lang]="lang" (onOkClicked)="commodityFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-commodity-find-form>

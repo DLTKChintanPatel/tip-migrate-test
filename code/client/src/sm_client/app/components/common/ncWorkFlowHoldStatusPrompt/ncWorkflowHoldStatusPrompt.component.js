@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './ncWorkflowHoldStatusPrompt.html!text';
+import template from './ncWorkflowHoldStatusPrompt.html-modified.js';
 import controller from './ncWorkflowHoldStatusPrompt.controller';
 
 let ncWorkflowHoldStatusPromptComponent = function() {

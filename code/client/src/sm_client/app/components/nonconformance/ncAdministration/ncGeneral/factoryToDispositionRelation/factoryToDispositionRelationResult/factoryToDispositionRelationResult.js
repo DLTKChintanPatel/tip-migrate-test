@@ -10,7 +10,7 @@ import standardDispositionFindForm from '../../../../../common/standardDispositi
 
 let factorytodispositionrelationresult = angular.module( 'factorytodispositionrelationresult', [
     'ui.router',
-    'ui.bootstrap', 'standarddispositionfindform'
+    'ui.bootstrap', standardDispositionFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

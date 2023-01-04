@@ -51,8 +51,8 @@ License: You must have a valid license purchased only from themeforest(the above
 		<link href="./assets/global/css/components.min.css" id="style_components" rel="stylesheet" type="text/css" />
 		<link href="./assets/login/css/style.css" rel="stylesheet" type="text/css" />
         <!-- END LOGIN STYLES -->
-	
-		<link rel="shortcut icon" href="./images/icons/TIPQA.ico" /> 
+
+		<link rel="shortcut icon" href="./images/icons/TIPQA.ico" />
 		<!-- <link rel="manifest" href="manifest.json">-->
 	</head>
     <!-- END HEAD -->
@@ -86,14 +86,14 @@ License: You must have a valid license purchased only from themeforest(the above
 					<div class="input-icon right">
 						<i class="fa fa-warning tooltips"></i>
 					</div>
-					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off  autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" >
+					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
 					<label class="validate-lbl">Please enter a valid login id</label>
 				</div>
 				<div id="password-container" class="input-wrapper">
 					<div class="input-icon right">
 						<i class="fa fa-warning tooltips"></i>
 					</div>
-					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off  autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" >
+					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
 					<label class="validate-lbl">Please enter your password</label>
 				</div>
 				<!-- <div class="mt-checkbox-list text-left">
@@ -109,7 +109,7 @@ License: You must have a valid license purchased only from themeforest(the above
 				</div>
 				
 				<a class="signin-btn" href="#"  id="login" name="login">Sign In</a>
-				<a href="#" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DMViewer</a>
+				<a href="#" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DMViewer</a> 
 				<!-- <a class="forgot-link" href="#">Forgot your password? Click here to reset</a>-->
 			</div>
 		</div>
@@ -229,14 +229,7 @@ License: You must have a valid license purchased only from themeforest(the above
 						  if(result.messageType == 'INFO'){
 								console.log('forcePasswordChange: ' + result.forcePasswordChange);
 								console.log('showDashboard: ' + result.showDashboard);
-								
-								let url = new URL(window.location.href);
-								let pathName = url.pathname.replace("login", "index.spa");
-								url.pathname = pathName;
-								url.hash = "#!/app/transfer";
-								window.location.replace(url.href);
-								
-								//window.location.replace("index.spa.html#!/app/transfer");
+								window.location.replace("index.spa.html#!/app/transfer");
 						  }else{
 								$("#login_error").show();
 								$("#login_error").html("Error: "+result.message);
@@ -246,7 +239,7 @@ License: You must have a valid license purchased only from themeforest(the above
 							if(result.statusText != 'canceled'){
 								$("#login_error").show();
 							}
-							$("#login_error").html("Error: "+result.statusText);
+								$("#login_error").html("Error: "+result.statusText);
 							$("#loginid").trigger("focus");
 						}
 					);

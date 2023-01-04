@@ -1,69 +1,66 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row margin-btn-rows">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vari[0].SAMPLING_TYPE}}</label>
+                        <select style="width:auto; display:inline" [(ngModel)]="domain.queryData.sampleType"
+                                (focus)="helpModalListener(vari[0].SAMPLING_TYPE, 'Sampling_Type', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:0')" >
+                                <option *ngFor="let typeOption of domain.typeOptions">{{typeOption}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].AUTOMATIC_LEVEL}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.autoLevel" capitalize="true"
+                               (focus)="helpModalListener(vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:1')" >
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.autoLevelDesc"
+                                   (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:2')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vari[0].SAMPLE_METHOD}}</label>
+                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.planCode"
+                                   (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:3')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vari[0].INSPECTION_LEVEL}}</label>
+                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.inspectionLevel"
+                                   (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:4')">
+                    </div>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vari[0].AQL}}</label>
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="domain.queryData.aql"
+                                   (focus)="helpModalListener(vari[0].AQL, 'AQL', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:5')" >
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLING_TYPE}}">{{vm.vari[0].SAMPLING_TYPE}}
-                    <select ng-model="vm.qData.sampleType" ng-options="x for x in vm.typeOptions" ng-focus="vm.helpModalListener(vm.vari[0].SAMPLING_TYPE, 'Sampling_Type', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:0')" ></select>
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTOMATIC_LEVEL}}">{{vm.vari[0].AUTOMATIC_LEVEL}}
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.autoLevel" capitalize="true" 
-                    ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:1')" >
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.qData.autoLevelDesc"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:2')" >
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.planCode"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:3')" >
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.inspectionLevel"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:4')">
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}
-                    <input type="text" validate-number  class="form-control" ng-model="vm.qData.aql"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '891d664aac60928746ab0cb162d78d206023677a895dd11a48c81d681209a962:5')" >
-                </label>
-            </div>
-        </div>
-    </div>
-</div>
+
+</tip-code-maintenance-query>

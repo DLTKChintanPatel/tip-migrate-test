@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import itemMasterPartNumberComponent from './itemMasterPartNumber.component';
 import itemMasterPartNumberService from './itemMasterPartNumber.svc';
@@ -18,7 +18,7 @@ import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFin
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 
 let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'operationfindform', 'processcodefindform',

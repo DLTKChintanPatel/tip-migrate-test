@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smAssociatedSubtiers from './smAssociatedSubtiers';
 import SmListController from './smAssociatedSubtiers.controller';
 import smAssociatedSubtiersComponent from './smAssociatedSubtiers.component';
-import SmListTemplate from './smAssociatedSubtiers.html!text';
+import SmListTemplate from './smAssociatedSubtiers.html-modified.js';
 
 describe('smAssociatedSubtiers', ()=>{
 	let $rootScope,

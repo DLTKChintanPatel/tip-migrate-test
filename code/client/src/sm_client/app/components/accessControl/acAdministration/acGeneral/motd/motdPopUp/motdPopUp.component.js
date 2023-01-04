@@ -3,7 +3,7 @@
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import template from './motdPopUp.html!text';
+import template from './motdPopUp.html-modified.js';
 import controller from './motdPopUp.controller';
 
 let motdPopUpComponent = function () {

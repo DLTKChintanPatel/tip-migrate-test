@@ -6,7 +6,7 @@ import 'angular-mocks';
 import supplierQuery from './supplierQuery';
 import SupplierQueryController from './supplierQuery.controller';
 import supplierQueryComponent from './supplierQuery.component';
-import SupplierQueryTemplate from './supplierQuery.html!text';
+import SupplierQueryTemplate from './supplierQuery.html-modified.js';
 
 describe('supplierQuery', ()=>{
 	let $rootScope,

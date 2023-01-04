@@ -1,0 +1,81 @@
+// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
+'use strict';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+
+@Injectable({
+  providedIn: 'root',
+})
+
+export class SampleMethodListService {
+  angularDataService: AngularDataService;
+    constructor(angularDataService: AngularDataService) {
+      this.angularDataService = angularDataService;
+    }
+
+    getSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
+      return this.angularDataService.getSampleMethodListForCodeMaintenance(params).pipe(
+        map(response => response.body)
+      );
+    }
+
+    getListGridColumns(lang: Map<string, string>) {
+        // Add grid columns here
+        let columns : Array<TipGridColumn> = [
+          {
+            alignment: 'center',
+            dataField: 'planCode',
+            caption: lang["SAMPLE_METHOD"]
+        },
+        {
+            alignment: 'center',
+            dataField: 'planName',
+            caption: lang["DESCRIPTION"]
+        },
+        {
+            alignment: 'center',
+            dataField: 'planOrder',
+            caption: lang["DISPLAY_ORDER"]
+        },
+        {
+            alignment: 'center',
+            dataField: 'samplForRiTrace',
+            caption: lang["APPLIES_TO_RI"],
+            calculateCellValue: (data) => {
+                if(data.samplForRiTrace == 'T' || data.samplForRiTrace == 'F') return data.samplForRiTrace;
+                return data.samplForRiTrace ? 'T' : 'F';
+            }
+        },
+        {
+            alignment: 'center',
+            dataField: 'samplForIpTrace',
+            caption: lang["APPLIES_TO_IP"],
+            calculateCellValue: (data) => {
+                if(data.samplForIpTrace == 'T' || data.samplForIpTrace == 'F') return data.samplForIpTrace;
+                return data.samplForIpTrace ? 'T' : 'F';
+            }
+        },
+        {
+            alignment: 'center',
+            dataField: 'businessUnit',
+            caption: lang["BUSINESS_UNIT"]
+        },
+        {
+            alignment: 'center',
+            dataField: 'revisedBy',
+            caption: lang["REVISED_BY"]
+        },
+        {
+            alignment: 'center',
+            dataField: 'dateRevised',
+            dataType: 'date',
+            caption: lang["DATE_REVISED"]
+        },
+        ]
+        return columns;
+    }
+}
+

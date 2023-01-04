@@ -5,13 +5,12 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
 import Grid from '../grid/grid';
-import * as dx from 'DevExpress/dist/js/dx.all';
-import SfeDashboardComponent from './sfedashboard.component';
-import SfeDashboardService from './sfedashboard.svc';
+import * as dx from 'devextreme/dist/js/dx.all';
+import SfeDashboardComponent from './sfeDashboard.component';
+import SfeDashboardService from './sfeDashboard.svc';
 import skillPersonnelFindForm from '../common/skillPersonnelFindForm/skillPersonnelFindForm';
-import SfeDashboardDomain from './sfedashboard.domain';
+import SfeDashboardDomain from './sfeDashboard.domain';
 
 let sfeDashboard = angular.module( 'app.sfedashboard', [
     'ui.router',

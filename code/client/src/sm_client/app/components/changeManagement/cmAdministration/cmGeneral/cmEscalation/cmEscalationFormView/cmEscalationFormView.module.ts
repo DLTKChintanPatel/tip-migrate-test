@@ -1,0 +1,34 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { cmEscalationFormViewState } from './cmEscalationFormView.state';
+import { CmEscalationFormView } from './cmEscalationFormView.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+
+@NgModule({
+  imports: [
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewModule,
+    DxCheckBoxModule,
+    CommonModule,
+    LoginIdFindFormModule,
+    TipInfoDrilldownModule,
+    TipDateFieldModule,
+    UIRouterModule.forChild({
+      states: [
+        cmEscalationFormViewState
+      ]
+    }),
+  ],
+  declarations: [CmEscalationFormView]
+})
+class CmEscalationFormViewModule { }
+
+export { CmEscalationFormViewModule };

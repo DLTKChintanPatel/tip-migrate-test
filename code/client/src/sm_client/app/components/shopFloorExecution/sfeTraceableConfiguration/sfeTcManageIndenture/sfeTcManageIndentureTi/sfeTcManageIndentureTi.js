@@ -4,12 +4,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
-import tcManageIndentureTiService from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.svc';
+import tcManageIndentureTiService from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.svc';
 
-import template from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.html!text';
-import controller from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.controller';
+import template from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.html-modified.js';
+import controller from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.controller';
 
 
 let tcManageIndentureTiComponent = function () {

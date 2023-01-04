@@ -5,7 +5,7 @@ import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import tcDetailService from '../../../../../traceableConfiguration/tcDetail/tcDetail.svc';
-import template from '../../../../../traceableConfiguration/tcDetail/tcDetail.html!text';
+import template from '../../../../../traceableConfiguration/tcDetail/tcDetail.html-modified.js';
 import controller from '../../../../../traceableConfiguration/tcDetail/tcDetail.controller';
 
 let snParamsUiConfigTcDetailComponent = function() {

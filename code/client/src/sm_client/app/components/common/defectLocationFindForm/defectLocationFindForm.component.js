@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './defectLocationFindForm.html!text';
+import template from './defectLocationFindForm.html-modified.js';
 import controller from './defectLocationFindForm.controller';
 
 let defectLocationFindFormComponent = function(){

@@ -1,0 +1,122 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { FmeEscalationQueryService } from './fmeEscalationQuery.service';
+import {FmeEscalationDomain} from '../fmeEscalation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import $log from 'hlog';
+import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+import lodash from 'lodash';
+
+
+@Component({
+	selector: 'fme-escalation-query',
+	templateUrl: './fmeEscalationQuery.html'
+  })
+export class FmeEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    fmeEscalationQueryService: FmeEscalationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: FmeEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    fmeTypeList?: FmeType[];
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(fmeEscalationQueryService: FmeEscalationQueryService, dataService: DataService, 
+        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("fmeEscalationQuery", dataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        
+        this.fmeEscalationQueryService = fmeEscalationQueryService;
+        this.dataService = dataService;
+        this.domain = fmeEscalationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.getFMETypeList();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getFMETypeList() {
+        let TYPE_DESCRIPTION_SEPARATOR = " - ";
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.fmeEscalationQueryService.getFmeTypeListforCurrentBu(request)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.fmeTypeList = data.fmeTypeList ? data.fmeTypeList : [];
+                    this.fmeTypeList.forEach(fmeType => {
+                        if (!this.isNullOrEmptyZeroAsNotNull(fmeType.typeDesc)) {
+                            fmeType.fullDesc = fmeType.type + TYPE_DESCRIPTION_SEPARATOR + fmeType.typeDesc;
+                        } else {
+                            fmeType.fullDesc = fmeType.type;
+                        }
+                    });
+                }
+            });
+    }
+
+
+    queryData(){
+        if (this.domain.queryData.selectedStatus) {
+            this.domain.queriedData = lodash.cloneDeep(this.domain.queryData);
+            let params = {
+                "selectedFMEType":     this.domain.queryData.fmeType,
+                "fmeNumber":           this.domain.queryData.fmeNumber,
+                "nextEscDate":         this.domain.queryData.nextEscDate?  dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedFMEStatus":   this.domain.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            };
+            this.fmeEscalationQueryService.getFmeListForEscFme(params)
+                .subscribe(data => {
+                    $log.info('FMEList: ', data);
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                     
+                        this.domain.setOriginalGridData(data.fmeList);
+                        this.domain.setCurrentGridResults(data.fmeList);
+                        this.domain.currentSelectedRecord = {};
+                        this.domain.setCurrentRecordIndex(0);
+                        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+
+                    }
+                });
+        } else {
+            let warningMessage = this.getVariMessage('SELECT_AT_LEAST_ONE_STATUS');
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    selectAllOpenStatus () {
+        this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+    }
+
+    selectNoStatus () {
+        this.domain.queryData.selectedStatus = [];
+    }
+
+}

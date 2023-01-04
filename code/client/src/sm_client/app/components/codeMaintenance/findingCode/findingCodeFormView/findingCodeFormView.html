@@ -1,53 +1,54 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].FINDING_CODE}}</label>
-            <input id="findingCode" type="text" maxlength="20" class="form-control" ng-model="vm.record.findingCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
-            ng-change="vm.dataModified()" capitalize="true" name="findingCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FINDING_CODE, 'Finding_Code', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:0')" />
+            <label>{{vari[0].FINDING_CODE}}</label>
+            <input id="findingCode" type="text" maxlength="20" class="form-control" [(ngModel)]="record.findingCode" [disabled]='domain.isScreenReadOnly || !domain.newRecord'
+            (ngModelChange)="dataModified()" capitalize="true" name="findingCode" autocomplete="off" (focus)="helpModalListener(vari[0].FINDING_CODE, 'Finding_Code', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:0')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input id="description" type="text" maxlength="40" class="form-control" ng-model="vm.record.findingCodeDesc" ng-disabled='vm.domain.isScreenReadOnly'
-            ng-change="vm.dataModified()" name="description" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:1')" />
+            <label>{{vari[0].DESCRIPTION}}</label>
+            <input id="description" type="text" maxlength="40" class="form-control" [(ngModel)]="record.findingCodeDesc" [disabled]='domain.isScreenReadOnly'
+            (ngModelChange)="dataModified()" name="description" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:1')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].REPLACEMENT_FINDING}}</label>
-            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.record.isDfltReplacementFindingValue'}}" ng-change="vm.dataModified()"
-            ng-model="vm.record.isReplacementFindingValue"
-            ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:2')" ></div>
+            <label>{{vari[0].REPLACEMENT_FINDING}}</label>
+            <input type="checkbox" [disabled] = "domain.isScreenReadOnly || record.isDfltReplacementFindingValue" (ngModelChange)="dataModified()"
+            [(ngModel)]="record.isReplacementFindingValue"
+            (focus)="helpModalListener(vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:2')" >
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
-            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.defaultMandatoryReplacementModified()"
-            ng-model="vm.record.isDfltReplacementFindingValue"
-            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:3')" ></div>
+            <label>{{vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
+            <input type="checkbox" [disabled] = "domain.isScreenReadOnly" (ngModelChange)="defaultMandatoryReplacementModified()"
+            [(ngModel)]="record.isDfltReplacementFindingValue"
+            (focus)="helpModalListener(vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:3')" >
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-12">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:4')" />
+            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' (ngModelChange)="dataModified()" name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:4')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-12">
-            <label>{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true'  name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:5')" />
+            <label>{{vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.dateRevised" [disabled]='true'  name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:5')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-12">
-            <label>{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true'  name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:6')"/>
+            <label>{{vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.revisedBy" [disabled]='true'  name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2840d285229f1bc634c98a615e88231a575d50d3e2f9cdf43624b9f0d4de883a:6')"/>
         </div>
     </div>
 </div>

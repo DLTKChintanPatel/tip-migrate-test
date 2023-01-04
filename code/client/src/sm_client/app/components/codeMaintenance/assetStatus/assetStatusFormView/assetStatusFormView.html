@@ -1,147 +1,132 @@
-<div class="white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOLCONSUMABLE_STATUS}}">{{vm.vari[0].TOOLCONSUMABLE_STATUS}}</label>
-                <span class="required" ng-show="vm.domain.newRecord">*</span>
-                <input type="text" maxlength="4" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || (vm.record && (vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit)) || vm.domain.newRecord != true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="gtStatusCode" autocomplete="off" 
-                ng-focus="vm.helpModalListener(vm.vari[0].TOOLCONSUMABLE_STATUS, 'Asset_Status')" />
-            </div>
-        </div>
-    </div>
-    <fieldset ng-disabled="!vm.domain.newRecord && (vm.domain.viewOnly || vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit || vm.record.businessUnit != vm.userData.businessUnit)">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:0')" />
+                    <label class="wrap-lablel">{{vari[0].TOOLCONSUMABLE_STATUS}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="4" id="gtStatusCode" [disabled]="isStatusCodeFieldDisabled()" class="form-control" [ngClass]="{'required-field': domain.newRecord}"
+                           [(ngModel)]="record.gtStatusCode" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="gtStatusCode" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].TOOLCONSUMABLE_STATUS, 'Asset_Status')" />
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:1')" >
+        <fieldset [disabled]="isFieldDisabled()">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.statusDesc" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"
+                               (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:0')" />
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback form-group">
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="row equal-margin form-group-checkbox">
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:1')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="row equal-margin form-group-checkbox">
                                 <label>
-                                    <input type="checkbox" ng-model="vm.record.preventModUsage" id="preventModUsage" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION, 'Prevent_Record_Use_Standard_Tool_On_Inspection')" > 
-                                    {{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}
-                                </label> 
-
-                            <!-- <div id="preventModUsage" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventModUsage"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label> -->
-                        </div>
-                        <div class="row equal-margin form-group-checkbox">
-                            <!-- <div id="preventTransChkOut" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventTransChkOut"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label> -->
-
-                                <label>
-                                    <input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:2')" >
-                                    {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                           [(ngModel)]="record.preventModUsage" id="preventModUsage"
+                                           (focus)="helpModalListener(vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION, 'Prevent_Record_Use_Standard_Tool_On_Inspection')" />
+                                    {{vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}
                                 </label>
-                        </div>
-                        <div class="row equal-margin form-group-checkbox">
-                                <label>
-                                    <input type="checkbox" ng-model="vm.record.preventCalib" id="preventCalib" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                     ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_CALIBRATION, 'Prevent_Calibration')" > 
-                                    {{vm.vari[0].PREVENT_CALIBRATION}}
+                            </div>
+                            <div class="row equal-margin form-group-checkbox">
+                               <label>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                           [(ngModel)]="record.preventTransChkOut" id="preventTransChkOut"
+                                           (focus)="helpModalListener(vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:2')" />
+                                    {{vari[0].PREVENT_TRANSACTION_CHECKOUT}}
                                 </label>
+                            </div>
+                            <div class="row equal-margin form-group-checkbox">
+                                <label>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                           [(ngModel)]="record.preventCalib" id="preventCalib"
+                                           (focus)="helpModalListener(vari[0].PREVENT_CALIBRATION, 'Prevent_Calibration')" />
+                                    {{vari[0].PREVENT_CALIBRATION}}
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-xs-12 col-sm-6 col-md-6 mb10">
-                <fieldset class="scheduler-border form-group">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}">{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}</legend>
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-12  col-md-12">
-                            <div class="equal-margin form-group-checkbox pl10">
-                                <!-- <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutEmp"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label> -->
-                                <label>
-                                    <input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:3')" >
-                                    {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}
-                                </label>
-                            </div>
-                            <div class="equal-margin form-group-checkbox pl10">
-                                <!-- <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutSup"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                               -->
-                                <label>
-                                    <input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:4')" >
-                                    {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}
-                                </label>
-                            </div>
-                            <div class="equal-margin form-group-checkbox pl10">
-                                    <!-- <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueTransOut"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label> -->
-                                     <label>
-                                         <input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                         ng-focus="vm.helpModalListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:5')" >
-                                         {{vm.vari[0].TRANS_OUT_TRANSACTION}}
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 mb10">
+                    <fieldset class="scheduler-border form-group">
+                        <legend class="scheduler-border">{{vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}</legend>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12  col-md-12">
+                                <div class="equal-margin form-group-checkbox pl10">
+                                    <label>
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                               [(ngModel)]="record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp"
+                                               (focus)="helpModalListener(vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:3')" />
+                                        {{vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}
                                     </label>
-                                
+                                </div>
+                                <div class="equal-margin form-group-checkbox pl10">
+                                    <label>
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                               [(ngModel)]="record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup"
+                                               (focus)="helpModalListener(vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:4')" />
+                                        {{vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}
+                                    </label>
+                                </div>
+                                <div class="equal-margin form-group-checkbox pl10">
+                                    <label>
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                               [(ngModel)]="record.recalcCalDueTransOut" id="recalcCalDueTransOut"
+                                               (focus)="helpModalListener(vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:5')" />
+                                        {{vari[0].TRANS_OUT_TRANSACTION}}
+                                    </label>
+
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </fieldset>
+                    </fieldset>
+                </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-xs-12 col-sm-6 col-md-6">
-                <div class="equal-margin form-group-checkbox pl10">
-                        <!-- <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventToolsFromReport"  ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label> -->
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="equal-margin form-group-checkbox pl10">
                         <label>
-                            <input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:6')" >
-                            {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                   [(ngModel)]="record.preventToolsFromReport" id="preventToolsFromReport"
+                                   (focus)="helpModalListener(vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:6')" />
+                            {{vari[0].FILTER_ASSET_WITH_THIS_STATUS}}
                         </label>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:7')" >
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:7')" >
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:8')" >
+                    </div>
                 </div>
             </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:8')" >
-                </div>
-            </div>
-        </div>
-    </fieldset>
-</div>
-
-<div class="modal" id="warningMesslistAssetStatusForm" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
+        </fieldset>
     </div>
-</div>
+</tip-code-maintenance-form-view>

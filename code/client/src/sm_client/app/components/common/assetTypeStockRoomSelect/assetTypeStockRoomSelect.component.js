@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './assetTypeStockRoomSelect.html!text';
+import template from './assetTypeStockRoomSelect.html-modified.js';
 import controller from './assetTypeStockRoomSelect.controller';
 
 let assetTypeStockRoomSelectComponent = function() {

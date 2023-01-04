@@ -2,43 +2,43 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" ng-disabled='!vm.domain.newRecord'
-                    ng-change="vm.valueChanged()" maxlength='20'  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:0')" />
+                <label>{{vari[0].LETTER_SETUP_TYPE}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.chLetterType" [disabled]='!domain.newRecord'
+                    (change)="valueChanged()" maxlength='20'  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LETTER_SETUP_ORDER}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.modifiedRecord.chLetterTypeOrder"
-                    ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('chLetterTypeOrder')"
-                    ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_ORDER, 'Letter_Setup_Order', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:1')" />
+                <label>{{vari[0].LETTER_SETUP_ORDER}}</label>
+                <input type="text" validate-number class="form-control" [(ngModel)]="domain.modifiedRecord.chLetterTypeOrder"
+                    [disabled]='isFieldReadOnly()' (change)="onNumberChanged('chLetterTypeOrder')"
+                    (focus)="helpModalListener(vari[0].LETTER_SETUP_ORDER, 'Letter_Setup_Order', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:1')" />
             </div>
         </div>
     </div>
 
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].BLANK_LINES}}</legend>
+        <legend class="scheduler-border">{{vari[0].BLANK_LINES}}</legend>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesHeader"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesHeader')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CH_BLANK_LINES_IN_HEADER, 'In_Header', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:2')" />
+                    <label>{{vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="domain.modifiedRecord.dfltLinesHeader"
+                        [disabled]='isFieldReadOnly()' (change)="onNumberChanged('dfltLinesHeader')"
+                        (focus)="helpModalListener(vari[0].CH_BLANK_LINES_IN_HEADER, 'In_Header', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:2')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesFooter"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesFooter')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CH_BLANK_LINES_IN_FOOTER, 'In_Footer', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:3')" />
+                    <label>{{vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="domain.modifiedRecord.dfltLinesFooter"
+                        [disabled]='isFieldReadOnly()' (change)="onNumberChanged('dfltLinesFooter')"
+                        (focus)="helpModalListener(vari[0].CH_BLANK_LINES_IN_FOOTER, 'In_Footer', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:3')" />
                 </div>
             </div>
         </div>

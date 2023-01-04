@@ -1,0 +1,112 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].RECEIVER_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.receiverNum" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:0')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].PART_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.partNumber" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:1')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].DATE_RECEIVED }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.dateRec" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].DATE_RECEIVED, 'Date_Received', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].SUPPLIER }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.supplier" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:3')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].SITE_CODE }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.siteCode" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].PO_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.poNumber" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].LOCATION_CODE }}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="locationMRUList" [(ngModel)]="record.location" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                   [disabled]="readOnly" capitalize="true" name="none" autocomplete="off" maxlength="60"
+                                   (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:6')"/>
+                            <span (click)="openLocationFindForm()" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                            <datalist id="locationMRUList">
+                                <option *ngFor="let mruData of locationMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].WAREHOUSE }}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="warehouseMRUList" [(ngModel)]="record.warehouse" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                   [disabled]="readOnly" capitalize="true" name="none" autocomplete="off" maxlength="8"
+                                   (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:7')" />
+                            <span (click)="openWarehouseFindForm()" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                            <datalist id="warehouseMRUList">
+                                <option *ngFor="let mruData of warehouseMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].FACTORY_CODE }}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.factoryCode" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', 'f0d122ec8a4c300aa1dbcb358ca73ecd69523441d44117b41c85488d2444921a:8')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>
+
+<!--Find Forms-->
+<tip-location-find-form #ff1 [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-warehouse-find-form #ff2 [lang]="vari[0]" (onOkClicked)="wareHouseFindFormGridClickOK($event)"></tip-warehouse-find-form>

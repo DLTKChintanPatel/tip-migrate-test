@@ -1,29 +1,30 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <span *ngIf="showChildBUCheckBox()"><dx-check-box text={{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                <dx-check-box  [(value)]="domain.active"
+                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:0')" ></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].JOB_CODE}}" >{{vm.vari[0].JOB_CODE}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.jobCode" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].JOB_CODE, 'Job_Code', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:1')">
+                <label class="wrap-lablel" >{{vari[0].JOB_CODE}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.jobCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].JOB_CODE, 'Job_Code', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:1')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" >{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.jobCodeDesc" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:2')">
+                <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.jobCodeDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:2')">
             </div>
         </div>
     </div>

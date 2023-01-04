@@ -1,6 +1,6 @@
 // LINT_TAG 584F37D2F2529D8B41C5FD083F61FEFB90DB79DD4690239DFB3A6D99B8EE62F9
 'use strict';
-import template from './fmeList.html!text';
+import template from './fmeList.html-modified.js';
 import controller from './fmeList.controller';
 
 let fmeListComponent = function() {

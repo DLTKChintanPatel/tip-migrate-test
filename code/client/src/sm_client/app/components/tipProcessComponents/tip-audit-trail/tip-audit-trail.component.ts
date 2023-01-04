@@ -1,0 +1,324 @@
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import $log from 'hlog';
+import { Subscription } from 'rxjs';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
+import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
+  attachmentSettings?: TipAttachmentSettings;
+  memoText?: string;
+  
+}
+@Component({
+  selector: 'tip-audit-trail',
+  templateUrl: './tip-audit-trail.component.html',
+  styleUrls: ['./tip-audit-trail.component.scss']
+})
+export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit {
+  @Input() vari: any[];
+  @Output() loadAuditDataSegment = new EventEmitter<any>()
+
+  @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
+  @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
+  auditTrailWarningMessage: string = null;
+  allAuditTrails: AuditTrailRecordDTO[];
+  auditTrailGridHeaders: string[];
+  auditTrailGridHeaderStrings: any;
+  auditTrailGridContainers: string[];
+  auditTrailGridConfigs: TipGridConfig<any>[];
+  auditTrailGridData: any[];
+  auditTrailMemoAttach: AuditMemoAttach[][];
+  auditTrailModule: string;
+  currentResultRemarkMemoText: string;
+  auditCustomElementListByAuditIndex: any[];
+  userData: any;
+  moduleAuditTablesMapper: any = {
+    "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
+  };
+  subscriptions: Subscription[] = [];
+  constructor(dataService: DataService, private angularDataService: AngularDataService) {
+    this.userData = dataService.getUser().getUserData();
+  }
+
+  ngOnInit(): void {
+
+  }
+
+  ngAfterViewInit() {
+    console.log("audit view init: ngAfterViewInit")
+    if (this.auditGridComponents) {
+      this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
+    }
+    const subscription = this.auditGridComponents.changes.subscribe(() => {
+      if (this.auditGridComponents) {
+        this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
+      }
+    })
+    this.subscriptions.push(subscription);
+    //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
+    $(this.auditTrailGridModal.nativeElement).on('shown.bs.collapse', '.panel', (e) => {
+      this.refreshGrids();
+    });
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(r => r.unsubscribe());
+  }
+
+  showAuditTrail(moduleName, moduleParam, businessUnit) {
+    $log.info('showAuditTrail clicked');
+    if (!moduleName || !moduleParam) {
+      $log.error('Select record to view audit trail.');
+      return;
+    }
+    if (typeof moduleParam === 'number') {
+      moduleParam.toString();
+    }
+    this.moduleAuditTablesMapper = {};
+    this.allAuditTrails = [];
+    this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
+      this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
+      this.initAuditTrailGridHeader();
+      this.initAuditTrailGridContainers();
+      this.initAuditTrailGridConfigs();
+      this.initAuditTrailGridData();
+      this.initAuditTrailMemoAttach();
+      this.currentResultRemarkMemoText = "";
+      this.auditCustomElementListByAuditIndex = [];
+      this.auditCustomElementListByAuditIndex = this.allAuditTrails.map(() => []);
+      setTimeout(() => {
+      }, 0);
+    });
+  }
+  closeAuditTrail() {
+    if (this.auditGridComponents) {
+      this.auditGridComponents.forEach(grid => grid.getGridInstance().hideColumnChooser())
+    }
+  }
+
+  private getAllAuditTrails(moduleName, moduleParam, businessUnit) {
+    if (!businessUnit) {
+      businessUnit = this.userData.businessUnit;
+    }
+    let params = {
+      "businessUnit": businessUnit,
+      "moduleName": moduleName,
+      "moduleParam": moduleParam
+    };
+    return this.angularDataService.getAuditTrail(params).toPromise().then(data => {
+      $log.info("showAllAuditTrails data: ", data);
+      let response = data.body;
+      let message = response.message;
+      if (message) {
+        if (this.vari[0][message]) {
+          this.auditTrailWarningMessage = this.vari[0][message];
+        } else {
+          this.auditTrailWarningMessage = message;
+        }
+      } else {
+        this.auditTrailWarningMessage = "";
+      }
+      showModal(this.auditTrailGridModal.nativeElement)
+      this.allAuditTrails = response.auditTrailRecords;
+
+      if (this.allAuditTrails && moduleName === 'CA') {
+        for (let tableIndex = 0; tableIndex < this.allAuditTrails.length; ++tableIndex) {
+          if (this.allAuditTrails[tableIndex].tableName === 'CorrectHist') {
+            for (let columnIndex = 0; columnIndex < this.allAuditTrails[tableIndex].columnNames.length; ++columnIndex) {
+              if (this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField === 'canumber') {
+                this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField = 'caNumber';
+                break;
+              }
+            }
+            this.allAuditTrails[tableIndex].rowData.forEach((row, rowIndex) => {
+              this.allAuditTrails[tableIndex].rowData[rowIndex].caNumber = row.canumber;
+            });
+            break;
+          }
+        }
+      }
+    });
+  }
+  private initAuditTrailGridHeader() {
+    this.auditTrailGridHeaders = [];
+    this.auditTrailGridHeaderStrings = {};
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName.toUpperCase();
+    }
+  }
+
+  private initAuditTrailGridContainers() {
+    this.auditTrailGridContainers = [];
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
+    }
+  }
+
+  private initAuditTrailGridConfigs() {
+    this.auditTrailGridConfigs = [];
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i, this.allAuditTrails[i].tableName);
+    }
+  }
+
+  private initAuditTrailGridData() {
+    this.auditTrailGridData = [];
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
+    }
+  }
+
+  private initAuditTrailMemoAttach() {
+    this.auditTrailMemoAttach = [];
+
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      this.auditTrailMemoAttach[i] = this.allAuditTrails[i].memoAttachments;
+      for (let x = 0; x < this.auditTrailMemoAttach[i].length; x++) {
+        this.auditTrailMemoAttach[i][x].memoText = "";
+        this.auditTrailMemoAttach[i][x].attachmentSettings = {
+          "isViewOnly": true,
+          "moduleType": this.auditTrailModule,
+          "canInsertAttachment": false,
+          "maxAttachmentSize": 0,
+          "allowProprietary": false,
+          "canShowProprietary": false,
+          "businessUnit": "",
+          "attachmentGrp": 0,
+          "viewingDoc": false
+        };
+      }
+    }
+  }
+  private refreshGrids() {
+    if (this.allAuditTrails && this.auditGridComponents) {
+      this.auditGridComponents.forEach(grid => grid.getGridInstance().refresh())
+      setTimeout(() => {
+        this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
+      }, 100);
+    }
+  }
+
+  private getAuditTrailGridConfig(index, tableName) {
+    const gridContainer = this.auditTrailGridContainers[index];
+    let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
+    gridConfig.columns = this.getAuditTrailGridColumns(index);
+    gridConfig.columnAutoWidth = true;
+    gridConfig.wordWrapEnabled = true;
+    gridConfig.onSelectionChanged = (e) => {
+      $log.info('onSelectionChanged', e);
+      this.loadAuditGridMemoAttach(e, tableName);
+      this.loadAuditResultRemark(e.selectedRowsData[0]);
+      this.loadAuditDataSegments(e, tableName);
+    };
+
+    return gridConfig;
+  }
+
+  private loadAuditGridMemoAttach(e, tableName) {
+    $log.info('loadAuditGridMemoAttach ', e);
+    let businessUnit = this.userData.businessUnit;
+    let data = e.selectedRowsData[0];
+
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      if (this.allAuditTrails[i].tableName == tableName) {
+        for (let x = 0; x < this.auditTrailMemoAttach[i].length; x++) {
+          this.loadMemoText(data, this.auditTrailMemoAttach[i][x], businessUnit);
+          this.setupAttachment(data, this.auditTrailMemoAttach[i][x], businessUnit);
+        }
+      }
+    }
+  }
+
+  private loadAuditDataSegments(e, table) {
+
+    if (isNullOrUndefined(this.moduleAuditTablesMapper[this.auditTrailModule]) || !this.moduleAuditTablesMapper[this.auditTrailModule].includes(table)) {
+      return;
+    }
+
+    let selectedAuditRecord = e.selectedRowsData[0];
+
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      if (this.allAuditTrails[i].tableName == table) {
+        let param = {
+          "auditTrailIndex": i,
+          "tableName": table,
+          "selectedAuditRecord": selectedAuditRecord,
+        };
+        this.loadAuditDataSegment.emit(param);
+        break;
+      }
+    }
+  }
+
+  private setupAttachment(data, attachment, businessUnit) {
+    let value = (data.hasOwnProperty(attachment.attachmentGrp)) ? data[attachment.attachmentGrp] : 0;
+    attachment.attachmentSettings.attachmentGrp = value;
+    attachment.attachmentSettings.businessUnit = businessUnit;
+  }
+
+  private loadMemoText(data, attachment, businessUnit) {
+    let value = (data.hasOwnProperty(attachment.memoMtsn)) ? data[attachment.memoMtsn] : 0;
+    if (value == 0) {
+      attachment.memoText = "";
+    } else {
+      let params = {
+        "businessUnit": businessUnit,
+        "moduleType": this.auditTrailModule,
+        // "rStatus":      'A',         //Do not use R_STATUS for audit trails otherwise instruction will not be pulled
+        "mtsn": value
+      };
+      this.angularDataService.getMemoText(params).subscribe(res => {
+        if (res.body.message) {
+          // this.warningMessage = data.data.message; //may need to change later
+          // angular.element( '#warningMessNcIdent' ).modal( 'show' );
+        } else {
+          if (res.body) {
+            attachment.memoText = res.body.text;
+          }
+        }
+      });
+    }
+  }
+
+  private loadAuditResultRemark(data) {
+    if (data.resultMtsn != null && data.resultMtsn > 0) {
+      let params: MemoRequestDTO = {
+        "businessUnit": data.businessUnit,
+        "moduleType": this.auditTrailModule,
+        "mtsn": data.resultMtsn
+      };
+      this.angularDataService.getMemoText(params).subscribe(res => {
+        if (res.body) {
+          this.currentResultRemarkMemoText = res.body.text;
+        }
+      });
+    }
+  }
+
+  private getAuditTrailGridColumns(index) {
+    let dataFromDb = this.allAuditTrails[index];
+    return this.getAuditTrailCaptions(dataFromDb.columnNames);
+  }
+
+  private getAuditTrailCaptions(columnNames) {
+    columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
+      "dataField": nameObj.dataField, "caption": "R Status", "alignment": 'center'
+    } : {
+      "dataField": nameObj.dataField, "alignment": 'center'
+    });
+    return columnNames;
+  }
+
+  private getAuditTrailGridData(index) {
+    let dataFromDb = this.allAuditTrails[index];
+    return dataFromDb.rowData;
+  }
+
+}

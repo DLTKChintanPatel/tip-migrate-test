@@ -1,0 +1,63 @@
+
+
+<div role="tabpanel" class="tab-pane active white-bk" >
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <div class="pull-right">
+                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.modelNumber || vm.domain.screenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.modelNumber || vm.domain.screenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.modelNumber || vm.domain.screenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)" ng-click="vm.triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.modelNumber || vm.domain.screenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)" ng-mousedown="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-xs-12">
+            <tipgrid 
+            gridcontainer="vm.endUsePartModelLoginRelationListGridContainer" 
+            gridconfig="vm.endUsePartModelLoginIdRelationListGridConfig" 
+            results="vm.endUsePartModelLoginIdRelationListData" 
+            gridcanedit="vm.gridcanedit"
+            stategenericname="vm.endUsePartModelLoginIdRelationListGridGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.endUsePartModelLoginRelationListGridContainer]"
+            lang="vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+        </tipgrid> 
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+
+
+<!-- Warning Modal -->
+<div class="modal" id="endUsePartModelLoginIdRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningModalOkClick()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CM Delete Warning -->
+<div class="modal" id="useEndPartLoginIdRelationDeleteWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.triggerDeleteRelation()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>

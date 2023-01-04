@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './mdWorkOrderApprovals.html!text';
+import template from './mdWorkOrderApprovals.html-modified.js';
 import controller from './mdWorkOrderApprovals.controller';
 
 let mdWorkOrderApprovalsComponent = function() {

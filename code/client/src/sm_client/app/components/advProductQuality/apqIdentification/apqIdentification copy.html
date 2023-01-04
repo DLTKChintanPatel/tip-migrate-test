@@ -1,0 +1,63 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="APQIdentificationParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        ng-hide="!vm.isFromUIConfig || !vm.userData.isWebAdmin || !vm.apqTypeDomain || vm.apqTypeDomain.isScreenReadOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div>
+        </div>
+
+        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer"
+            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView"
+                ng-if="vm.isFromCaUIConfig || (vm.criticalView && vm.criticalView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPartView" ng-model="vm.partView" 
+                ng-if="vm.isFromCaUIConfig || (vm.partView && vm.partView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.partView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" 
+                ng-if="vm.isFromCaUIConfig || (vm.standardView && vm.standardView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
+    </div>
+</div>
+
+<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
+<tipdatasegmentfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.poNumber"></tipponumberfindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.program"></tipprogramfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.project"></tipprojectfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factory"></tipfactoryfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.location"></tiplocationfindform>
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.productGroup"></tipproductgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.productSubGroup"></tipproductsubgroupfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.contract"></tipcontractfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.customer"></tipcustomerfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workCenter"></tipworkcenterfind>
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.alternatePart"></tipalternatepartfindform>
+<tipcorrectiveactionfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.correctiveAction"></tipcorrectiveactionfindform>
+<tipnonconformancefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.nonconformance"></tipnonconformancefindform>
+<tipcomplaintfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.complaint"></tipcomplaintfindform>
+<tipauditfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.audit"></tipauditfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

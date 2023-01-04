@@ -1,0 +1,85 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AssetFamilyQueryService } from './assetFamilyQuery.service';
+import {AssetFamilyDomain} from '../assetFamily.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { frmtDateToDate } from '../../../../utils/dateUtils';
+import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
+
+@Component({
+	selector: 'asset-family-query',
+	templateUrl: './assetFamilyQuery.html'
+  })
+export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
+    assetFamilyQueryService: AssetFamilyQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: AssetFamilyDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(assetFamilyQueryService: AssetFamilyQueryService, dataService: DataService, 
+        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetFamilyQuery", dataService, uiRouter, assetFamilyDomain, tipSharedService);
+        
+        this.assetFamilyQueryService = assetFamilyQueryService;
+        this.dataService = dataService;
+        this.domain = assetFamilyDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.domain.headerAssetFamily = this.domain.currentSelectedRecord.toolFamily;
+            this.domain.headerAssetFamilyDesc = this.domain.currentSelectedRecord.toolFamilyDesc;
+            console.log({asset: this.domain.headerAssetFamily, desc: this.domain.headerAssetFamilyDesc});
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info('queryData');
+        let params : GtToolFamilyRequestDTO = {
+            toolFamily:     this.domain.queryData.assetFamily,
+            toolFamilyDesc: this.domain.queryData.assetFamilyDesc,
+            rstatus:         this.domain.queryData.active == true ? "A" : "I",
+            businessUnit:   this.userData.businessUnit,
+        };
+        this.assetFamilyQueryService.getAssetFamilyList(params)
+            .subscribe(data => {
+                $log.info('assetFamilyList: ', data);
+                if (data?.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data?.gtToolFamilyResponseList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateModified = frmtDateToDate(item.dateModified);
+                        item.gtCronRunDate = frmtDateToDate(item.gtCronRunDate);
+                    }
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+}

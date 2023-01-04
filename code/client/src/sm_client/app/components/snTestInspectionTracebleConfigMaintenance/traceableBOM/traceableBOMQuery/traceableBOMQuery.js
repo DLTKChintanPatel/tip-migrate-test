@@ -8,7 +8,7 @@ import TraceableBOMQueryService from './traceableBOMQuery.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 let traceableBOMQueryModule = angular.module('app.traceablebom.traceablebomquery', [
 	'ui.router', 'ui.bootstrap'

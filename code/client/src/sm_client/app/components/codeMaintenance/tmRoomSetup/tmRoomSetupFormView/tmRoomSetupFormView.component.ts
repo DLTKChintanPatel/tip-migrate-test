@@ -1,0 +1,125 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { TmRoomSetupFormViewService } from './tmRoomSetupFormView.service';
+import { TmRoomSetupDomain } from '../tmRoomSetup.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/tmRoomSetup.model';
+
+@Component({
+    selector: 'tm-room-setup-form-view',
+    templateUrl: './tmRoomSetupFormView.html'
+})
+export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
+    tmRoomSetupFormViewService: TmRoomSetupFormViewService;
+    dataService: DataService;
+    domain: TmRoomSetupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newTmRoomSetupRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(tmRoomSetupFormViewService: TmRoomSetupFormViewService, dataService: DataService,
+        tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("tmRoomSetupFormView", dataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+
+        this.tmRoomSetupFormViewService = tmRoomSetupFormViewService;
+        this.domain = tmRoomSetupDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        if (!this.record.roomSetup || !this.record.roomSetup.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_ROOM_SETUP, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#roomSetup').focus();
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+       
+        let params = {
+            "isNew":           this.domain.newRecord,
+            "roomSetupRecord": this.record,
+            "businessUnit":    this.userData.businessUnit
+        };
+
+        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdateTmRoomSetup: ', data );
+                if ( data.message ) {
+                    let message = this.getVariMessage(data.message);
+                    message = message.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    this.record = data.roomSetupRecord;
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                    this.domain.clearFlags();
+                }
+            } );
+       
+    }
+   
+    filterBy(record: TmRoomSetup, item: TmRoomSetup) {
+         return item.roomSetup == record.roomSetup;
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm (date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
+    }
+}

@@ -1,0 +1,270 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { StandardDispositionFormViewService } from './standardDispositionFormView.service';
+import { StandardDispositionDomain } from '../standardDisposition.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import lodash from 'lodash';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+
+@Component({
+    selector: 'standard-disposition-form-view',
+    templateUrl: './standardDispositionFormView.html'
+})
+export class StandardDispositionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    dataService: DataService;
+    domain: StandardDispositionDomain;
+    uiRouter: UIRouter;
+    record: GStandardDisp;
+    vari: any[];
+    readOnly: boolean;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("toolbarAttachment") toolbarAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    memoText: string;
+    prevMemoText: string;
+    memoLoading: boolean;
+    commentsAttachSettings: TipAttachmentSettings;
+    toolbarAttachSettings: TipAttachmentSettings;
+    commentChanged: boolean;
+
+    constructor(private standardDispositionFormViewService: StandardDispositionFormViewService, dataService: DataService,
+        standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("standardDispositionFormView", dataService, uiRouter, standardDispositionDomain, tipSharedService)
+
+        this.domain = standardDispositionDomain;
+        this.dataService = dataService;
+        this.record = this.domain.getNewRecord(this.userData);
+        
+        this.memoText = "";
+        this.prevMemoText = "";
+
+        this.setMemoAndAttachment();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            this.createNewComment();
+            this.setMemoAndAttachment();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+            if (!this.validationCheck()){
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
+                    .then(() => {
+                        this.saveData();
+                    });
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
+                .then(() => {
+                    this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+                    this.setMemoAndAttachment();
+                });
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+            this.commentChanged = false;
+        }
+        this.setEditorConfig();
+        this.setMemoAndAttachment();
+    }
+
+    changeRecordTo(record: GStandardDisp) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.recordChanged(this.record);
+    }
+
+    setMemoAndAttachment() : void {
+        this.getMemo();
+        this.getAttachmentSettings();
+    }
+
+    getAttachmentSettings() {
+        this.commentsAttachSettings = {
+            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
+            moduleType:          "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize:   0,
+            allowProprietary:    false,
+            canShowProprietary:  true,
+            businessUnit:        lodash.get(this.record, 'businessUnit', ''),
+            attachmentGrp:       lodash.get(this.record, 'attachmentGrp', 0),
+            viewingDoc:          false
+        };
+        this.toolbarAttachSettings = {
+            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
+            moduleType:          "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize:   0,
+            allowProprietary:    false,
+            canShowProprietary:  true,
+            businessUnit:        lodash.get(this.record, 'businessUnit', ''),
+            attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
+            viewingDoc:          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.toolbarAttachSettings);
+    }
+
+    createNewComment() : void {
+        this.memoText = "";
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    if (!this.memoLoading) {
+                        this.memoTextModified();
+                    }
+                }
+            });
+        }
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
+    memoTextModified() {
+        this.commentChanged = true;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    commentsAttachmentSaveEvent(event) {
+        this.record.attachmentGrp = event;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    toolbarAttachmentSaveEvent(event) {
+        this.record.attachmentGrpTemplate = event;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    validationCheck() {
+        if (!this.record.shortDesc || !this.record.shortDesc.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_STANDARD_DISPOSITION_DESCRIPTION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('shortDesc');
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            "isNew":             this.domain.newRecord,
+            "dispositionRecord": this.record,
+            "memoText":          this.memoText,
+            "textUpdated":       this.prevMemoText == this.memoText ? false : true,
+            "businessUnit":      this.userData.businessUnit
+        };
+
+        this.standardDispositionFormViewService.saveUpdateStandardDisposition(params)
+            .subscribe(data => {
+                $log.info('saveUpdateStandardDisposition: ', data);
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.dispositionRecord, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(data.dispositionRecord);
+                    this.domain.clearFlags();
+                }
+            });
+    }
+
+    getMemo() {
+        if (this.record.standDispMtsn && this.record.standDispMtsn > 0) {
+            let params: MemoRequestDTO = {
+                "rStatus":      "A",
+                "mtsn":         this.record.standDispMtsn,
+                "moduleType":   "NC",
+                "businessUnit": this.record.businessUnit
+            };
+            this.standardDispositionFormViewService.getMemo( params )
+                .subscribe( data => {
+                    if ( data.message ) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.setCommentsElement(data?.memoHtml);
+                        this.prevMemoText = data?.memoHtml;
+                    }
+                } );
+        } else {
+            this.setCommentsElement("");
+        }
+    }
+
+    setCommentsElement(memoHtml) {
+        this.memoLoading = true;
+        this.memoText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
+    }
+    
+    filterBy(record: GStandardDisp, item: GStandardDisp) {
+        return item.shortDesc == record.shortDesc;
+    }
+
+    cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: GStandardDisp) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

@@ -1,0 +1,39 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ChPersonOrApprovalGroupService} from './chPersonOrApprovalGroup.service';
+import {ChPersonOrApprovalGroupDomain} from './chPersonOrApprovalGroup.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+
+@Component({
+	selector: 'ch-person-or-approval-group',
+    templateUrl: './chPersonOrApprovalGroup.html'
+  })
+export class ChPersonOrApprovalGroup extends BaseComponentController implements OnInit, OnDestroy{
+   
+    domain: ChPersonOrApprovalGroupDomain;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(dataService: DataService, chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("chPersonOrApprovalGroup", dataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+
+        this.domain = chPersonOrApprovalGroupDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+}

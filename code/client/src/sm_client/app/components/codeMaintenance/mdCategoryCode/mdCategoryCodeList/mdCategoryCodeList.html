@@ -1,15 +1,11 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    <tipgrid 
-        gridcontainer="vm.mdCategoryCodeListGridContainer" 
-        gridconfig="vm.mdCategoryCodeListGridConfig" 
-        results="vm.mdCategoryCodeGridData" 
-        gridcanedit="vm.mdCategoryCodeListGridCanEdit"
-        stategenericname="vm.mdCategoryCodeListGenericName"
-        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.mdCategoryCodeListGridContainer]"
-        lang="vm.vari[0]"
-        securitygroups= "vm.securityGroups"
-        savestate="vm.saveGridConfigOkClick"
-        deletestate="vm.onGridConfigDeleteClick"
-        pagescope="vm">
-    </tipgrid> 
+    <tip-grid-angular
+        [gridContainer]="mdCategoryCodeListGridContainer"
+        [gridConfig]="mdCategoryCodeListGridConfig"
+        [results]="originalGridData"
+        [stateGenericName]="mdCategoryCodeListGenericName"
+        [gridHelper]="mdCategoryCodeGridHelper"
+        [lang]="vari[0]">
+    </tip-grid-angular>
 </div>

@@ -1,0 +1,83 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <fieldset [disabled]="isFieldReadOnly()">
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-6">
+                <label >{{ vari[0].REPORT_SETUP_TYPE}}</label>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.record.snRptType" [disabled]="!domain.newRecord"
+                       (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:0')" >
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-6">
+                <label >{{ vari[0].DISPLAY_ORDER}}</label>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.snRptTypeOrder" (ngModelChange)="domain.recordIsEdited()"
+                       (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:1')" >
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-7 col-sm-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].SN_DEVICE_HISTORY_REPORT}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-md-12">
+                            <fieldset class="scheduler-border">
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.listNc"
+                                               (focus)="helpModalListener(vari[0].LIST_NC, 'List_NC', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:2')" />
+                                        <label >{{ vari[0].LIST_NC }}</label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.listLinkedCa"
+                                               (focus)="helpModalListener(vari[0].LIST_LINKED_CA, 'List_Linked_CA', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:3')" />
+                                        <label >{{ vari[0].LIST_LINKED_CA }}</label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.listRiSummary"
+                                               (focus)="helpModalListener(vari[0].LIST_RI_SUMMARY, 'List_RI_Summary', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:4')" />
+                                        <label >{{ vari[0].LIST_RI_SUMMARY }}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6 col-md-12">
+                            <fieldset class="scheduler-border">
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.listIpSummary"
+                                               (focus)="helpModalListener(vari[0].LIST_IP_SUMMARY, 'List_IP_Summary', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:5')" />
+                                        <label >{{ vari[0].LIST_IP_SUMMARY }}</label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.listTiSummary"
+                                               (focus)="helpModalListener(vari[0].LIST_TEST_INPSECTION_SUMMARY, 'List_Test_Insp_Summary', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:6')" />
+                                        <label >{{ vari[0].LIST_TEST_INPSECTION_SUMMARY }}</label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showDevHistApproval"
+                                               (focus)="helpModalListener(vari[0].SHOW_DEVICE_HISTORY_APPROVALS, 'Show_Devise_History_Approvals', 'fe8fa8f0bb0633dcc9aedb6495a149efa8627640b40013a5557244234845eb1b:7')" />
+                                        <label >{{ vari[0].SHOW_DEVICE_HISTORY_APPROVALS }}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+    </fieldset>
+</div>

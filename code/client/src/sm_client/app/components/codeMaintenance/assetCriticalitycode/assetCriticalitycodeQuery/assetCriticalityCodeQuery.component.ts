@@ -1,0 +1,70 @@
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AssetCriticalityCodeQueryService } from './assetCriticalityCodeQuery.service';
+import {AssetCriticalityCodeDomain} from '../assetCriticalityCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+
+@Component({
+	selector: 'asset-criticality-code-query',
+	templateUrl: './assetCriticalityCodeQuery.html'
+  })
+export class AssetCriticalityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    vari: any[];
+    domain: AssetCriticalityCodeDomain;
+    uiRouter: UIRouter;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(private assetCriticalityCodeQueryService: AssetCriticalityCodeQueryService, dataService: DataService, 
+        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetCriticalityCodeQuery", dataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
+        
+        this.dataService = dataService;
+        this.domain = assetCriticalityCodeDomain;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        let params = {
+            "toolCriticalityCode": this.domain.queryData.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.queryData.toolCriticalityDesc,
+            "status":              this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit,
+            "isDefault":           prepareCheckboxParams(this.domain.queryData, "isDefault"),
+            "isNew":               this.domain.newRecord,
+            "priority":            this.domain.queryData.priority,
+            "queryLbu":            this.domain.queryData.usingChildren
+        };
+        this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params)
+            .subscribe( data => {
+                $log.info( 'assetCriticalityCodeList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.toolCriticalities;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+}

@@ -5,12 +5,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
-import sfeTestInspectComponent from './sfetestinspect.component';
+import sfeTestInspectComponent from './sfeTestInspect.component';
 import sfeTestInspectList from './sfeTestInspectList/sfeTestInspectList';
-import sfeTestInspectCreate from './sfetestinspectcreate/sfeTestinspectcreate';
-import sfeTestInspectNcCreate from './sfetestinspectnccreate/sfeTestinspectnccreate';
+import sfeTestInspectCreate from './sfeTestInspectCreate/sfeTestInspectCreate';
+import sfeTestInspectNcCreate from './sfeTestInspectNcCreate/sfeTestInspectNcCreate';
 import attachmentBarModule from '../../attachmentBar/attachmentBar';
 
 

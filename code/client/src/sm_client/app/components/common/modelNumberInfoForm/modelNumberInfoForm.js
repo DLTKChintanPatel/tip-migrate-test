@@ -4,7 +4,7 @@ import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import * as Globalize from 'jquery/globalize';
 import modelNumberInfoFormComponent from './modelNumberInfoForm.component';

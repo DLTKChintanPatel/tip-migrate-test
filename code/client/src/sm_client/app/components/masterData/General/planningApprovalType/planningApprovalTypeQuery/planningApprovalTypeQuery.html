@@ -1,34 +1,40 @@
-<div class="white-bk">
+<!-- --ignore-html-conversion -->
+<div class="white-bk" *ngIf="vari && vari[0]">
     <div class="row">
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
-                            <input type="text" maxlength="50" class="form-control uppercase"  ng-model="vm.domain.queryModel.approvalType"
-                            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_TYPE, 'Planning_Approval_Type', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:0')" >
+                            <label class="wrap-lablel"
+                                title="{{vari[0].APPROVAL_TYPE}}">{{vari[0].APPROVAL_TYPE}}</label>
+                            <input type="text" maxlength="50" class="form-control" capitalize="true"
+                                [(ngModel)]="domain.queryModel.approvalType"
+                                (focus)="helpModalListener(vari[0].APPROVAL_TYPE, 'Planning_Approval_Type', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:0')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text"  maxlength="240" class="form-control" ng-model="vm.domain.queryModel.approvalDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:1')" >
+                            <label class="wrap-lablel"
+                                ng-attr-title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" maxlength="240" class="form-control"
+                                [(ngModel)]="domain.queryModel.approvalDesc"
+                                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:1')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel"  ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.domain.queryModel.approvalGroup"
-                            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:2')" >
+                            <label class="wrap-lablel"
+                                ng-attr-title="{{vari[0].APPROVAL_GROUP}}">{{vari[0].APPROVAL_GROUP}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.queryModel.approvalGroup"
+                                (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:2')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <div id="requireCompleteCMId" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' 
-                            ng-model="vm.domain.queryModel.requireCompleteCm" class="dx-check-box-font-fix"></div>
-                            <label>{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
+                            <dx-check-box id="requireCompleteCMId" [(value)]="domain.queryModel.requireCompleteCm"
+                                class="dx-check-box-font-fix" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+                            <label>{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
                         </div>
                     </div>
                 </div>
@@ -36,15 +42,17 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryModel.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryModel.usingChildren" text="{{vari[0].INCLUDE_CHILD_BU}}"
+                        class="dx-check-box-font-fix"></dx-check-box>
+                </span>
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryModel.active" class="dx-check-box-font-fix"></div>
+                    <dx-check-box [(value)]="domain.queryModel.active" text="{{vari[0].ACTIVE}}"
+                        class="dx-check-box-font-fix"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
-    
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>

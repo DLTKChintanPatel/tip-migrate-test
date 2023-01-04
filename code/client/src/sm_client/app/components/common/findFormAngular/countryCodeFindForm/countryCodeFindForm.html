@@ -1,0 +1,35 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_COUNTRY_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCountryCodeList()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="countryCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCountryCodeList()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.COUNTRY_CODE }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.countryCode" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.COUNTRY_NAME }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.countryName"  name="none" autocomplete="off"/>
+            </div>
+        </div>  
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && countryCodeGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="countryCodeGridClickCancel()" 
+            (onOkClicked)="countryCodeGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

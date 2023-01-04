@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './countryCodeFindForm.html!text';
+import template from './countryCodeFindForm.html-modified.js';
 import controller from './countryCodeFindForm.controller';
 
 let countryCodeFindFormComponent = function(){

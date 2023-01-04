@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smCommodity from './smCommodity';
 import SmListController from './smCommodity.controller';
 import smCommodityComponent from './smCommodity.component';
-import SmListTemplate from './smCommodity.html!text';
+import SmListTemplate from './smCommodity.html-modified.js';
 
 describe('smCommodity', ()=>{
 	let $rootScope,

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationToCommonQuery.html!text';
+import template from './operationToCommonQuery.html-modified.js';
 import controller from './operationToCommonQuery.controller';
 
 let operationToCommonQueryComponent = function(){

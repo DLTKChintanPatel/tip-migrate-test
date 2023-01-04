@@ -1,0 +1,110 @@
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { AssetClassificationFormViewService } from './assetClassificationFormView.service';
+import { AssetClassificationDomain } from '../assetClassification.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
+
+@Component({
+    selector: 'asset-classification-form-view',
+    templateUrl: './assetClassificationFormView.html'
+})
+export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    domain: AssetClassificationDomain;
+    uiRouter: UIRouter;
+    record: GtToolClass;
+    vari: any[];
+    readOnly: boolean;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(private assetClassificationFormViewService: AssetClassificationFormViewService, dataService: DataService,
+        assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("assetClassificationFormView", dataService, uiRouter, assetClassificationDomain, tipSharedService)
+
+        this.domain = assetClassificationDomain;
+        this.dataService = dataService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        if (!this.record.toolClass || !this.record.toolClass.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('toolClass');
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            "isNew":         this.domain.newRecord,
+            "businessUnit":  this.userData.businessUnit,
+            "toolClass":     this.record.toolClass,
+            "toolClassDesc": this.record.toolClassDesc,
+            "status":        "A",
+        };
+
+        this.assetClassificationFormViewService.saveUpdateAssetClassification(params)
+            .subscribe(data => {
+                $log.info('saveUpdateAssetClassification: ', data);
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(data);
+                    this.domain.clearFlags();
+                }
+            });
+    }
+    
+    filterBy(record: GtToolClass, item: GtToolClass) {
+        return item.toolClass == record.toolClass;
+    }
+
+    cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: GtToolClass) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

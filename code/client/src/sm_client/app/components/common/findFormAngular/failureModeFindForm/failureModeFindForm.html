@@ -1,0 +1,33 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_FAILURE_MODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findFailureModes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="customerGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findFailureModes()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findFailureModeQuery" class="tabcontent white-bk" style="display: block;">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="FailureMode">{{lang.FAILURE_MODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm" list="failureModeMRUList" [(ngModel)]="findForm.failureMode"  name="none" autocomplete="off"/>
+                    <datalist id="failureModeMRUList">
+                        <option *ngFor="let mruData of failureModeMRUValues" [value]="mruData"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickFailureModeOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="customerGridClickCancel()"
+            (onOkClicked)="clickFailureModeOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

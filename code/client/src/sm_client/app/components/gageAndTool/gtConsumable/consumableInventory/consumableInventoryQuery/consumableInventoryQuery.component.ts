@@ -1,0 +1,91 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { ConsumableInventoryQueryService } from './consumableInventoryQuery.service';
+import {ConsumableInventoryDomain} from '../consumableInventory.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
+import { StockRoomLocFindFormComponent } from '../../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto/gtInventoryListRequestDTO.model';
+
+@Component({
+	selector: 'consumable-inventory-query',
+	templateUrl: './consumableInventoryQuery.html'
+  })
+export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
+    consumableInventoryQueryService: ConsumableInventoryQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: ConsumableInventoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(ConsumableItemFindFormComponent) consumableFindFormComponent: ConsumableItemFindFormComponent;
+    @ViewChild(StockRoomLocFindFormComponent) stockRoomLocationFindFormComponent: StockRoomLocFindFormComponent;
+
+    constructor(consumableInventoryQueryService: ConsumableInventoryQueryService, dataService: DataService, 
+        consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("consumableInventoryQuery", dataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        
+        this.consumableInventoryQueryService = consumableInventoryQueryService;
+        this.dataService = dataService;
+        this.domain = consumableInventoryDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openConsumableItemFindForm() {
+        this.consumableFindFormComponent.showFindForm();
+    }
+
+    consumableItemFindFormClickOK(data) {
+        this.domain.queryData.itemNumber = data[0].itemNumber;
+    }
+
+    openStockRoomLocationFindForm() {
+        this.stockRoomLocationFindFormComponent.showFindForm();
+    }
+
+    stockLocationFindFormClickOK(data) {
+        this.domain.queryData.location = data[0].location;
+    }
+
+
+
+    queryData(){
+        let params : GtInventoryListRequestDTO = {
+            ...this.domain.queryData,
+            rStatus:      this.domain.queryData.active ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+        };
+        this.consumableInventoryQueryService.getConsumableInventoryList(params).subscribe(data =>{
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.consumableInventoryList ? data.consumableInventoryList : [];
+                this.domain.currentSelectedRecord = {};
+                this.domain.gridSettings = {};
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+
+}

@@ -1,0 +1,61 @@
+<div #caTypeModal class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vari[0].SEL_CA_TYPE}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedCaType()">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <tip-grid-angular 
+                        #caTypeListGrid
+                        [gridContainer]="caTypeGridContainerLinkedCa"
+                        [gridConfig]="caTypeListGridConfig"
+                        [lang]="vari[0]"
+                        [results]="caTypeListGridData"
+                    ></tip-grid-angular>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Select CA Letter Modal -->
+<div #letterSelectForCa class="modal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].CREATE_CORRECTIVE_ACTION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid-angular 
+                                    #letterDataGrid
+                                    [gridContainer]="letterDataGridContainer"
+                                    [gridConfig]="letterDataGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="lettersForCreateCAListData"
+                                ></tip-grid-angular>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" (click)="insertLetterForCA()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

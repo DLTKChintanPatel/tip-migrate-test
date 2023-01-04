@@ -1,0 +1,332 @@
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import $log from 'hlog';
+import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { AuditScheduleReportDomain } from "./auditScheduleReport.domain";
+import { AuditScheduleReportService } from "./auditScheduleReport.service";
+import { AuditScheduleReportCommonController } from "./auditScheduleReportCommon.controller";
+
+import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { FactoryFindFormComponent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProcessFindFormComponent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
+import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
+import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import moment from "moment";
+import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+
+@Component({
+    selector: 'audit-schedule-report',
+    templateUrl: './auditScheduleReport.html',
+})
+
+export class AuditScheduleReport extends AuditScheduleReportCommonController implements OnInit, OnDestroy{
+    auditScheduleReportService: AuditScheduleReportService;
+    dataService: DataService;
+    domain: AuditScheduleReportDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+
+    record: RecordType;
+    auditTypes: AmType[];
+    siteCodeList: string[];
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    fromWhich: string;
+
+    @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
+    @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) projectFindForm: ProjectFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) factoryFindForm: FactoryFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
+    @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+
+    constructor(auditScheduleReportService: AuditScheduleReportService, dataService: DataService, auditScheduleReportDomain: AuditScheduleReportDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("auditScheduleReport", dataService, uiRouter, auditScheduleReportDomain, tipSharedService);
+        
+        this.auditScheduleReportService = auditScheduleReportService;
+        this.dataService = dataService;
+        this.domain = auditScheduleReportDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        this.validateUnAuthorizedAccess("AMfrmAuditScheduleReport406", "NOT_AUTHORIZED");
+        this.domain.viewOnly = this.userData.menuAccessMap.AMfrmAuditScheduleReport406.accessType == 'E' ? false : true;
+        this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.record = {};
+        this.record.waitingAudit = true;
+        this.record.startedAudit = false;
+        this.record.completedAudit = false;
+        this.record.groupBy = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
+        this.siteCodeList = [];
+        
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+        this.activate();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    activate() {
+        this.auditTypes = [];
+        let params : AmTypeToCommCritAuditListRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+        this.auditScheduleReportService.AmTypeToCommCritAuditList( params )
+            .subscribe( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.auditTypes = data.amTypes;
+                    this.record.auditType = data.amTypes;
+                }
+            } );
+    }
+
+    openProcessCodeFindForm() {
+        this.processFindForm.showFindForm();
+    }
+
+    processCodeClickedOk(data) {
+        this.record.processCode = data[0].processCode;
+    }
+
+    openPartNumberFindForm() {
+        this.partNumberFindForm.showFindForm();
+    }
+
+    partNumberClickedOk(data) {
+        if (data && data[0].partNumber) {
+            this.record.partNumber = data[0].partNumber;
+        }
+    }
+
+    openProgramCodeFindForm() {
+        this.programFindForm.showFindForm();
+    }
+
+    programCodeClickedOk(data) {
+        this.record.programCode = data[0].programCode;
+    }
+
+    openToBeAuditedFindForm() {
+        this.fromWhich = "TO_BE_AUDITED";
+        this.reassigneeFindForm.showPersonApprovalFindForm();
+    }
+
+    openAssignedToFindForm() {
+        this.fromWhich = "ASSIGNED_TO";
+        this.reassigneeFindForm.showPersonApprovalFindForm();
+    }
+
+    setValueFromAssigneeFindForm (data) {
+        switch(this.fromWhich) {
+            case("TO_BE_AUDITED"):
+            this.record.toBeAudited = data;
+                break;
+            case("ASSIGNED_TO"):
+            this.record.assignedTo = data;
+                break;
+        }
+    }
+
+    openFactoryCodeFindForm() {
+        this.factoryFindForm.showFindForm();
+    }
+
+    factoryCodeClickedOk(data) {
+        this.record.factoryCode = data[0].factoryCode;
+    }
+
+    openProjectFindForm() {
+        this.projectFindForm.showFindForm();
+    }
+
+    projectClickedOk(data) {
+        this.record.project = data[0].project;
+        this.record.contract = data[0].contract;
+        this.record.priorityRating = data[0].priorityRating;
+    }
+
+    openLocationCodeFindForm() {
+        this.locationFindForm.showFindForm({moduleType: "AM"});
+    }
+
+    locationClickedOk(data) {
+        this.record.location = data[0].locateCode;
+    }
+
+    openSupplierFindForm() {
+        this.supplierFindForm.showFindForm();
+    }
+
+    supplierClickedOk(data) {
+        this.record.supplier = data[0].supplierNumber;
+        this.updateSiteCode();
+    }
+
+    updateSiteCode() {
+        this.record.siteCode = "";
+        if (this.record.supplier) {
+            this.getSiteCodeForSupplier();
+        } else {
+            this.siteCodeList = [];
+        }
+    }
+
+    getSiteCodeForSupplier() {
+        let params : SupplierNameRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.record.supplier
+        };
+        this.auditScheduleReportService.getSupplierName(params).subscribe(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+        });
+    }
+
+    triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        if (!this.isValid(this.record)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return ;
+        }
+        let ok = false;
+        if (this.record.waitingAudit) {
+            ok = true;
+        }
+        if (this.record.startedAudit) {
+            ok = true;
+        }
+        if (this.record.completedAudit) {
+            ok = true;
+        }
+        if (this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
+        if (this.record.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+        }
+        if (ok) {
+            this.downloadReport();
+        } else {
+            this.warningMessage = this.vari[0].SELECT_INSPECTION_STATUS_FIRST;
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    prepParamsForReport () {
+        let status = [];
+
+        let type = [];
+        for (var i = 0; i < this.record.auditType.length; i++) {
+            type.push(this.record.auditType[i].auditTypeCode);
+        }
+
+        let params = {
+            "auditType":           type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
+            "supplier":            this.record.supplier ? this.record.supplier : "",
+            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
+            "location":            this.record.location ? this.record.location : "",
+            "project":             this.record.project ? this.record.project : "",
+            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
+            "processCode":         this.record.processCode ? this.record.processCode : "",
+            "programCode":         this.record.programCode ? this.record.programCode : "",
+            "toDate":              this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate":            this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "waitingAudit":        this.record.waitingAudit,
+            "startedAudit":        this.record.startedAudit,
+            "completedAudit":      this.record.completedAudit,
+            "showInactive":        this.record.showInactive,
+            "businessUnit":        this.userData.businessUnit,
+            "excludeSupplier":     this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
+            "groupBy":             this.record.groupBy,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+        };
+
+        return params;
+    }
+
+    downloadReport () {
+        downloadFileFromServer('PUT', 'audit/auditScheduleReport', this.prepParamsForReport());
+    }
+
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
+        }
+        return true;
+    }
+
+    clearFields() {
+        this.record = {};
+        this.siteCodeList = [];
+        this.record.waitingAudit = true;
+        this.record.startedAudit = false;
+        this.record.completedAudit = false;
+        this.record.groupBy = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
+        this.record.auditType = this.auditTypes;
+    }
+}
+
+type RecordType = {
+    auditType?: AmType;
+    waitingAudit?: boolean;
+    startedAudit?: boolean;
+    completedAudit?: boolean; 
+    groupBy?: string;
+    showInactive?: boolean;
+    dateCreatedTo?: Date;
+    dateCreatedFrom?: Date;
+    amsn?: number;
+    supplier?: string;
+    siteCode?: string;
+    location?: string;
+    project?: string;
+    programCode?: string;
+    processCode?: string;
+    partNumber?: string;
+    toBeAudited?: string;
+    assignedTo?: string;
+    factoryCode?: string;
+    excludeSupplier?: string;
+    contract?: string;
+    priorityRating?: number;
+}

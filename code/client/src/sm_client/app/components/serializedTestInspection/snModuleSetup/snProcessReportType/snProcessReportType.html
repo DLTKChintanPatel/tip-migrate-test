@@ -1,0 +1,51 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-sm-2 text-right">
+            <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+        </div>
+        <div class="col-sm-2">
+            <input type="text" class="form-control" [value]="domain?.record?.snRptType" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', 'a58e611f1098ffba20d838f25064c471e13548711334b32192fd3bc914e31e8e:0')">
+        </div>
+        <div class="col-sm-5">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable ||  domain.viewOnly || (domain.newRecord == false && (domain.currentSelectedRecord == null || domain.currentSelectedRecord?.businessUnit != userData.businessUnit))" (click)="saveDataToDb(false)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable ||  domain.viewOnly || (domain.newRecord == false && (domain.currentSelectedRecord == null || domain.currentSelectedRecord?.businessUnit != userData.businessUnit))" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_list" class="inner_tab wrap-label" uiSref="app.snprocreporttype.snprocreporttypelist" aria-controls="tab_disposition"
+                   role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_general" class="inner_tab wrap-label" uiSref="app.snprocreporttype.snprocreporttypegeneral" aria-controls="tab_disposition"
+                   role="tab">
+                    {{vari[0].GENERAL}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" uiSref="app.snprocreporttype.snprocreporttypebody" aria-controls="tab_disposition"
+                   role="tab">
+                    {{vari[0].BODY_AND_CLOSING}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

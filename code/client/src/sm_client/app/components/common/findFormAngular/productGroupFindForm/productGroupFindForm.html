@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_PRODUCT_GROUP}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findProductGroup()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="productGroupGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findProductGroup()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.PRODUCT_GROUP}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength="16" class="form-control input-sm uppercase" [(ngModel)]="findFormData.productGroup"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickProductGroupOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="productGroupGridClickCancel()"
+            (onOkClicked)="clickProductGroupOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

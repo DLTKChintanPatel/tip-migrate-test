@@ -1,68 +1,66 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].MRP_STATUS}}</label>
+                    <select [(ngModel)]="domain.queryData.statusCode" class="form-control input-sm"
+                            (focus)="helpModalListener(vari[0].MRP_STATUS, 'MRP_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:1')" >
+                        <option *ngFor="let item of mrpList" value={{item}}>{{item}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].SUPPLIER_STATUS}}</label>
+                    <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.supplierStatus" capitalize="true" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].SUPPLIER_STATUS, 'Supplier_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:2')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.statusDesc"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:3')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="queryTabCheckBox1" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToSupplier" class="dx-check-box-font-fix"
+                                  (focus)="helpModalListener(vari[0].APPLIES_TO_SUPPLIER, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:4')" ></dx-check-box>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_SUPPLIER}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="queryTabCheckBox2" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToPart" class="dx-check-box-font-fix"
+                                  (focus)="helpModalListener(vari[0].APPLIES_TO_PART, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:5')" ></dx-check-box>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_PART}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="queryTabCheckBox3" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCommodity" class="dx-check-box-font-fix"
+                                  (focus)="helpModalListener(vari[0].APPLIES_TO_COMMODITY, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:6')" ></dx-check-box>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_COMMODITY}}</label>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_STATUS}}">{{vm.vari[0].MRP_STATUS}}</label>
-                <select ng-model="vm.domain.queryData.statusCode" class="form-control input-sm" ng-options="item for item in vm.mrpList"
-                ng-focus="vm.helpModalListener(vm.vari[0].MRP_STATUS, 'MRP_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:1')" ></select>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER_STATUS}}">{{vm.vari[0].SUPPLIER_STATUS}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.supplierStatus" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_STATUS, 'Supplier_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:2')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.statusDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:3')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <div id="queryTabCheckBox1" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSupplier" class="dx-check-box-font-fix"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SUPPLIER, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:4')" ></div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_SUPPLIER}}</label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <div id="queryTabCheckBox2" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToPart" class="dx-check-box-font-fix"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_PART, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:5')" ></div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_PART}}</label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <div id="queryTabCheckBox3" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCommodity" class="dx-check-box-font-fix"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_COMMODITY, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:6')" ></div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_COMMODITY}}">{{vm.vari[0].APPLIES_TO_COMMODITY}}</label>
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

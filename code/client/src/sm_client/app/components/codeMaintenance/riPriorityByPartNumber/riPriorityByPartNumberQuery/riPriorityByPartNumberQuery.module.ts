@@ -1,0 +1,30 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { riPriorityByPartNumberQueryState } from './riPriorityByPartNumberQuery.state';
+import { RiPriorityByPartNumberQuery } from './riPriorityByPartNumberQuery.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceQueryModule,
+    PartNumberFindFormModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    UIRouterModule.forChild({
+      states: [
+        riPriorityByPartNumberQueryState
+      ]
+    }),
+  ],
+  declarations: [RiPriorityByPartNumberQuery]
+})
+class RiPriorityByPartNumberQueryModule { }
+
+export { RiPriorityByPartNumberQueryModule };

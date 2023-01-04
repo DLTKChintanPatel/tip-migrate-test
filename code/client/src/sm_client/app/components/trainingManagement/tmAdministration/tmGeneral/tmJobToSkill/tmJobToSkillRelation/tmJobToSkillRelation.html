@@ -1,32 +1,58 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-9 text-center">
-            <button class="btn btn-primary" type="button" ng-click="vm.openInsertMultiple()" ng-disabled="!vm.canInsert()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
+        <div class="row">
+            <div class="col-md-9 text-center">
+                <button class="btn btn-primary" type="button" (click)="openInsertMultiple()" [disabled]="!canInsert()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-3 text-right">
+                <button class="btn" title="New" [disabled]="!canInsert()" (click)="createNewTmJobToSkillRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
         </div>
-        <div class="col-md-3 text-right">
-            <button class="btn" title="New" ng-disabled="!vm.canInsert()" ng-click="vm.createNewTmJobToSkillRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="tmJobToSkillRelationGridContainer"
+                    [gridConfig]="tmJobToSkillRelationGridConfig"
+                    [results]="tmJobToSkillRelationListData"
+                    [stateGenericName]="tmJobToSkillRelationGenericName"
+                    [gridHelper]="tmJobToSkillRelationGridHelper"
+                    [templates]="[
+                        {templateName: 'skillLevelViewTemplate', template: skillLevelViewTemplate},
+                        {templateName: 'skillLevelEditTemplate', template: skillLevelEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+            </div>
         </div>
     </div>
-    <div class="row" style="margin-top: 10px">
-        <div class='col-xs-12'>
-            <tipgrid 
-                gridcontainer="vm.tmJobToSkillRelationGridContainer"
-                gridconfig="vm.tmJobToSkillRelationGridConfig"
-                results="vm.tmJobToSkillRelationListData"
-                stategenericname="vm.tmJobToSkillRelationGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.tmJobToSkillRelationGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+    
+    <ng-template #skillLevelViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openSkillLevelFindForm(options.rowIndex)">
+            </i>
         </div>
-    </div>
-</div>
-
-
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+    </ng-template>
+    
+    <ng-template #skillLevelEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.skillLevel" [maxLength]="60" (onValueChanged)="onSkillLevelValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openSkillLevelFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-skill-level-find-form 
+    [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="skillLevelFindFormGridClickOK($event)"> 
+    </tip-skill-level-find-form>
+</tip-code-maintenance-form-view>

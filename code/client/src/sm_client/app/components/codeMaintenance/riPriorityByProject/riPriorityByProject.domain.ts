@@ -1,0 +1,169 @@
+// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
+'use strict';
+
+import { Injectable } from '@angular/core';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+
+export type RiPriorityByProjectDomainEventTypes = DomainEventTypes;
+
+@Injectable({
+  providedIn: 'root',
+})
+export class RiPriorityByProjectDomain extends EventQueueService<RiPriorityByProjectDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityWithNamesDTO, RiPriorityByProjectDomainEventTypes> {
+    currentRecordIndex: number;
+    currentGridResults: (RiPriorityWithNamesDTO) [];
+    recordEdited: boolean;
+    currentSelectedRecord: RiPriorityWithNamesDTO;
+    originalGridData: (RiPriorityWithNamesDTO) [];
+    newRecord: boolean;
+    queryData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    priorityComboList: string[];
+
+    constructor () {
+        super();
+        this.buIndependent = false;
+        this.menuAccessKey = 'RIfrmRiPriorityProject23';
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.riprioritybyproject", "BY_PROJECT");
+        this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    }
+
+    clear () {
+        this.queryData = {};
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.originalGridData = [];
+        this.currentGridResults = [];
+        this.currentSelectedRecord = {};
+        this.priorityComboList = ['','0','1','2','3','4','5','6','7','8','9'];
+    }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+
+    getCurrentGridResults() {
+        return this.currentGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: RiPriorityWithNamesDTO[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentGridResults(currentGridResults: RiPriorityWithNamesDTO[]) {
+        this.currentGridResults = currentGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: RiPriorityWithNamesDTO) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
+
+    isBuIndependent() {
+        return this.buIndependent;
+    }
+
+    getMenuAccessKey() {
+        return this.menuAccessKey;
+    }
+
+    getTabInfoList() {
+        return this.tabInfoList;
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
+    getNewRecord(userData: any) {
+        return {
+            "whoModified": userData.loginId,
+            "businessUnit": userData.businessUnit,
+            "clearDateText": dateToFrmtDateYyyyMmDd(new Date())
+        };
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
+
+    isViewOnly() {
+        return this.viewOnly;
+    }
+
+    setRecordEdited(recordEdited: boolean) {
+        this.recordEdited = recordEdited;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
+    }
+
+    clearQueryData(){
+        this.queryData = {};
+    }
+
+}
+
+interface QueryType {
+    project?: string;
+    inspPriority?: string;
+    contract?: string;
+    priority?: string;
+}

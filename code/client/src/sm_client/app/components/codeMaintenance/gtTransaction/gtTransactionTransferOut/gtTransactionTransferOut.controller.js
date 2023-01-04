@@ -1,7 +1,7 @@
 // LINT_TAG 1907B379D580113BE22F0A5C917E5A755598573C63371C5CA25F4FC2A63FE331
 'use strict';
 import $log from 'hlog';
-import gtTransactionController from '../gttransaction.controller';
+import gtTransactionController from '../gtTransaction.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 

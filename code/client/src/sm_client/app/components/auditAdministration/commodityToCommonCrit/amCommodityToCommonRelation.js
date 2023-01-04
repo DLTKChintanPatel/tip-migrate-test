@@ -8,7 +8,7 @@ import amCommodityToCommonRelationComponent from './amCommodityToCommonRelation.
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import amCommodityToCommonRelationDomain from './amCommodityToCommonRelation.domain';
 import amCommodityToCommonRelationService from './amCommodityToCommonRelation.svc';
 import amCommodityQuery from './amCommodityQuery/amCommodityQuery';

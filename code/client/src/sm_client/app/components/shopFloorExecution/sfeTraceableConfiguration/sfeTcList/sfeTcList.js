@@ -5,12 +5,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import tcListService from '../../../traceableconfiguration/tcList/tcList.svc';
+import tcListService from '../../../traceableConfiguration/tcList/tcList.svc';
 
-import template from '../../../traceableconfiguration/tcList/tcList.html!text';
-import controller from '../../../traceableconfiguration/tcList/tcList.controller';
+import template from '../../../traceableConfiguration/tcList/tcList.html-modified.js';
+import controller from '../../../traceableConfiguration/tcList/tcList.controller';
 
 let tcListComponent = function () {
     return {

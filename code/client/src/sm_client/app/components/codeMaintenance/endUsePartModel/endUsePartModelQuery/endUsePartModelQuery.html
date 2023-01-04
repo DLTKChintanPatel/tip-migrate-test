@@ -1,13 +1,17 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
+                    <label style="margin-right: 10px;">
+                        <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    </label>
+                    <label>
+                        <dx-check-box [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                    </label>
                 </label>
-                <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -15,24 +19,24 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].END_USE_PART_MODEL}}</label>
-                <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.modelNumber" maxlength = '50' ng-focus="vm.helpModalListener(vm.vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
+                <label>{{vari[0].END_USE_PART_MODEL}}</label>
+                <input name="modelNumber" type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.modelNumber" maxlength = '50' ng-focus="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.modelDesc" maxlength = '80' ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input name="modelDesc" type="text" class="form-control" [(ngModel)]="domain.queryData.modelDesc" maxlength = '80' ng-focus="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control" tolowercase='true' ng-model="vm.domain.queryData.loginid" maxlength = '8' ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_Id')" />
+                <label>{{vari[0].LOGIN_ID}}</label>
+                <input name="loginid" type="text" class="form-control" tolowercase='true' [(ngModel)]="domain.queryData.loginid" maxlength = '8' ng-focus="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
             </div>
         </div>
     </div>

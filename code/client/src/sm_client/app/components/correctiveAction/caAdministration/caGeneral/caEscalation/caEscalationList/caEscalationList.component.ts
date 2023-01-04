@@ -1,0 +1,57 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CaEscalationListService } from './caEscalationList.service';
+import {CaEscalationDomain, CaEscalationDomainEventTypes} from '../caEscalation.domain';
+import {UIRouter} from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { Correct } from 'src/sm_client/app/common/dataservice/domain/Correct.model';
+
+@Component({
+	selector: 'ca-escalation-list',
+	templateUrl: './caEscalationList.html'
+  })
+export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    caEscalationListService: CaEscalationListService;
+    domain: CaEscalationDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<Correct> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(caEscalationListService: CaEscalationListService, dataService: DataService,
+        caEscalationDomain: CaEscalationDomain, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caEscalationList", dataService, uiRouter, caEscalationDomain, tipSharedService);
+
+        this.caEscalationListService = caEscalationListService;
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_LIST_GENERIC_NAME;
+
+        this.domain = caEscalationDomain;
+        this.dataService = dataService;
+
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<Correct, CaEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.caEscalationListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

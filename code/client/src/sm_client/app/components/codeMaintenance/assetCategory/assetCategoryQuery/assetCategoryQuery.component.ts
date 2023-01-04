@@ -1,0 +1,66 @@
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AssetCategoryQueryService } from './assetCategoryQuery.service';
+import {AssetCategoryDomain} from '../assetCategory.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'asset-category-query',
+	templateUrl: './assetCategoryQuery.html'
+  })
+export class AssetCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    vari: any[];
+    domain: AssetCategoryDomain;
+    uiRouter: UIRouter;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(private assetCategoryQueryService: AssetCategoryQueryService, dataService: DataService, 
+        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetCategoryQuery", dataService, uiRouter, assetCategoryDomain, tipSharedService);
+        
+        this.dataService = dataService;
+        this.domain = assetCategoryDomain;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        let params = {
+            "category":     this.domain.queryData.category,
+            "categoryDesc": this.domain.queryData.categoryDesc,
+            "status":       this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren,
+        };
+        this.assetCategoryQueryService.listAssetCategory(params)
+            .subscribe( data => {
+                $log.info( 'assetCategoryList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtCategoryList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+}

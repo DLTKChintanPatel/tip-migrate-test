@@ -4,14 +4,14 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import tcDetailService from '../tcDetail/tcDetail.svc';
 // import tcDetailService from './tcDetail.svc';
 
 // import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import template from '../tcDetail/tcDetail.html!text';
+import template from '../tcDetail/tcDetail.html-modified.js';
 import controller from '../tcDetail/tcDetail.controller';
 'zoommemoform'
 let traceConfigMassDataEntryComponent = function () {

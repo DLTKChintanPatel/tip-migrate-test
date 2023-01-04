@@ -1,12 +1,13 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && vm.userData.businessUnitObj.buIsMasterBu == 'T' " ng-model="vm.domain.queryData.includeChild"></div>
+                    <dx-check-box [(value)]="domain.queryData.includeChild" text="{{vari[0].INCLUDE_CHILD_BU}}" [visible]="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -14,48 +15,48 @@
     <div class="row">
         <div class="col-lg-6 col-md-8 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                <input type="text" validate-number maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.lockSn"
-                ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:0')" />
+                <label>{{vari[0].SEQUENCE_NUMBER}}</label>
+                <input type="text" validate-number maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.lockSn"
+                (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-6 col-md-8 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCK_VALUE}}</label>
-                <input type="text" validate-number maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.lockValue"
-                ng-focus="vm.helpModalListener(vm.vari[0].LOCK_VALUE, 'Locked_By')" />
+                <label>{{vari[0].LOCK_VALUE}}</label>
+                <input type="text" validate-number maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.lockValue"
+                (focus)="helpModalListener(vari[0].LOCK_VALUE, 'Locked_By')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-6 col-md-8 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCKED_BY}}</label>
-                <input type="text" maxlength="8" class="form-control input-sm" ng-model="vm.domain.queryData.lockBy" style="text-transform: lowercase;" name="none"
-                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCKED_BY, 'Locked_By', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:2')" />
+                <label>{{vari[0].LOCKED_BY}}</label>
+                <input type="text" maxlength="8" class="form-control input-sm" [(ngModel)]="domain.queryData.lockBy" style="text-transform: lowercase;" name="none"
+                autocomplete="off" (focus)="helpModalListener(vari[0].LOCKED_BY, 'Locked_By', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:2')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-6 col-md-8 col-sm-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px; margin: 10px 0px !important">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LOCKED}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LOCKED, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:3')" >{{vm.vari[0].DATE_LOCKED}}</label>
+                <label class="wrap-lablel" (focus)="helpModalListener(vari[0].DATE_LOCKED, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:3')" >{{vari[0].DATE_LOCKED}}</label>
                 <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
                     <div class="col-sm-1">
-                        <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+                        <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateFrom" ng-blur="vm.dateChanged('lockDateFrom')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:4')" >
+                        <input type="date" class="form-control" [(ngModel)]="domain.queryData.lockDateFrom" (blur)="dateChanged('lockDateFrom')"
+                        (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:4')" >
                     </div>
                     <div class="col-sm-1">
-                        <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+                        <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateTo" ng-blur="vm.dateChanged('lockDateTo')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:5')" >
+                        <input type="date" class="form-control" [(ngModel)]="domain.queryData.lockDateTo" (blur)="dateChanged('lockDateTo')"
+                        (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:5')" >
                     </div>
                 </div>
             </div>
@@ -64,19 +65,22 @@
     <div class="row">
         <div class="col-md-3 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].MODULE}}</label>
-                <!-- <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/> -->
-                <select class="form-control" ng-model="vm.domain.queryData.moduleCode" ng-options="module for module in vm.domain.moduleList"
-                ng-focus="vm.helpModalListener(vm.vari[0].MODULE, 'Module', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:6')" ></select>
+                <label>{{vari[0].MODULE}}</label>
+                <!-- <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/> -->
+                <select class="form-control" [(ngModel)]="domain.queryData.moduleCode"
+                    (focus)="helpModalListener(vari[0].MODULE, 'Module', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:6')" >
+                        <option value="{{module}}" *ngFor="let module of domain.moduleList">{{module}}</option>
+                </select>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCK_STATUS}}</label>
-                <div id="recordLockedCheckBox" dx-check-box="{value: true}" ng-model="vm.domain.queryData.recordLocked"
-                ng-focus="vm.helpModalListener(vm.vari[0].LOCK_STATUS, 'Lock_Status', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:7')" ></div>
+                <label>{{vari[0].LOCK_STATUS}}</label>
+                <!-- <div id="recordLockedCheckBox" dx-check-box="{value: true}" [(ngModel)]="domain.queryData.recordLocked"
+                (focus)="helpModalListener(vari[0].LOCK_STATUS, 'Lock_Status', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:7')" ></div> -->
+                <dx-check-box [(value)]="domain.queryData.recordLocked"></dx-check-box>
             </div>
         </div>
     </div>
@@ -85,8 +89,8 @@
     <!-- <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
-                <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.lockedForOffline"></div>
+                <label>{{vari[0].LOCKED_FOR_OFFLINE}}</label>
+                <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" [(ngModel)]="domain.queryData.lockedForOffline"></div>
             </div>
         </div>
     </div> -->

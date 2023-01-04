@@ -1,0 +1,28 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { rskEscalationFormViewState } from './rskEscalationFormView.state';
+import { RskEscalationFormView } from './rskEscalationFormView.component';
+import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { CommonModule } from '@angular/common';
+
+@NgModule({
+  imports: [
+    FormsModule,
+    CommonModule,
+    LoginIdFindFormModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewModule,
+    UIRouterModule.forChild({
+      states: [
+        rskEscalationFormViewState
+      ]
+    }),
+  ],
+  declarations: [RskEscalationFormView]
+})
+class RskEscalationFormViewModule { }
+
+export { RskEscalationFormViewModule };

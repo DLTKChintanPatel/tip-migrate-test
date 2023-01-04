@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caFollowUp from './caFollowUp';
 import CaFollowUpController from './caFollowUp.controller';
 import caFollowUpComponent from './caFollowUp.component';
-import CaFollowUpTemplate from './caFollowUp.html!text';
+import CaFollowUpTemplate from './caFollowUp.html-modified.js';
 
 describe('caFollowUp', ()=>{
 	let $rootScope,

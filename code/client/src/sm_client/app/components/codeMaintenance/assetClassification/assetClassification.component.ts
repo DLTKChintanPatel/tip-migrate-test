@@ -1,0 +1,76 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {AssetClassificationDomain} from './assetClassification.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { AssetClassificationService } from './assetClassification.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'asset-classification',
+    templateUrl: './assetClassification.html'
+  })
+export class AssetClassification extends BaseComponentController implements OnInit, OnDestroy{
+    dataService: DataService;
+    vari: any[];
+    domain: AssetClassificationDomain;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(private assetClassificationService: AssetClassificationService, dataService: DataService,
+        assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetClassification", dataService, uiRouter, assetClassificationDomain, tipSharedService);
+        this.domain = assetClassificationDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+    
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params = {
+            "isNew":         false,
+            "toolClass":     this.domain.currentSelectedRecord.toolClass,
+            "toolClassDesc": this.domain.currentSelectedRecord.toolClassDesc,
+            "businessUnit":  this.userData.businessUnit,
+            "status":        isReactivating ? "A" : "I",
+        };
+        this.assetClassificationService.deleteAssetClassification(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                }
+            });
+    }
+}

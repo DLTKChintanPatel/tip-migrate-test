@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './faiQuery.html!text';
+import template from './faiQuery.html-modified.js';
 import controller from './faiQuery.controller';
 
 let faiQueryComponent = function () {

@@ -1,0 +1,33 @@
+import { ApqRecord } from '../domain/apqRecord.model';
+import { CustomDataDTO } from '../dto/customDataDTO.model';
+export interface ApqListResultDTO extends ApqRecord {
+    assignedToName?: string;
+    authorName?: string;
+    partDescription?: string;
+    customerName?: string;
+    supplierName?: string;
+    isApqViewOnly?: boolean;
+    additionalFields?: CustomDataDTO[];
+    taskCode?: string;
+    taskDesc?: string;
+    isHeader?: string;
+    percentComplete?: number;
+    taskSequence?: number;
+    taskPlanRiskAssessmentLevel?: string;
+    assignTo?: string;
+    dateActionDue?: string;
+    dateExtended?: string;
+    scheduledStartDate?: string;
+    daysRequired?: number;
+    dateCompleted?: string;
+    completedBy?: string;
+    taskPlanNextEscDate?: string;
+    taskPlanLastEscLoginid?: string;
+    extendedBy?: string;
+    taskPlanRevision?: number;
+    taskPlanWhoModified?: string;
+    taskPlanDateModified?: string;
+    isTaskPlanTextRevised?: string;
+    taskPlanScheduleStatus?: string;
+    itemMasterBu?: string;
+}

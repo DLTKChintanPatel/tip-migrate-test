@@ -1,0 +1,162 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_ALTERNATE_PART}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control input-sm " list="alternatePartNumberMRUList" [(ngModel)]="findFormData.partNumber"
+                       capitalize="true" name="none" autocomplete="off"/>
+                <span (click)="queryPartNumber()" *ngIf="userData.consolidatedSecurityGroup.itarAllowFindPartForm === 'T'"
+                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+                <datalist id="alternatePartNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.PREFERRED}}</label>
+            </div>
+            <div class="col-sm-8">
+                <dx-check-box id="preferred" [(value)]="findFormData.preferred" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control input-sm " list="alternateSupplierMRUList" [(ngModel)]="findFormData.supplier" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="alternateSupplierMRUList">
+                    <option  *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.SUPPLIER_PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control input-sm " list="supplierPartNumberMRUList" [(ngModel)]="findFormData.supplierPartNumber" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="supplierPartNumberMRUList">
+                    <option  *ngFor="let supplierPartNumberMRUData of supplierPartNumberMRUValues" value="{{supplierPartNumberMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.SUPPLIER_PART_REVISION}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" maxlength = "20"  class="form-control input-sm " list="supplierPartRevisionMRUList"
+                       [(ngModel)]="findFormData.supplierPartRevision" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="supplierPartRevisionMRUList">
+                    <option  *ngFor="let supplierPartRevisionMRUData of supplierPartRevisionMRUValues" value="{{supplierPartRevisionMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.MANUFACTURER}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control input-sm " list="manufacturerMRUList" [(ngModel)]="findFormData.manufacturer"
+                       capitalize="true" name="none" autocomplete="off"/>
+                <span (click)="queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+                <datalist id="manufacturerMRUList">
+                    <option  *ngFor="let manufacturerMRUData of manufacturerMRUValues" value="{{manufacturerMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.MANUFACTURER_PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control input-sm " list="manufacturerPartNumberMRUList"
+                       [(ngModel)]="findFormData.manufacturerPartNumber" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="manufacturerPartNumberMRUList">
+                    <option  *ngFor="let manufacturerPartNumberMRUData of manufacturerPartNumberMRUValues" value="{{manufacturerPartNumberMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 text-right">
+                <label>{{lang.MANUFACTURER_PART_REVISION}}</label>
+            </div>
+            <div class="col-sm-8 text-right">
+                <input type="text" class="form-control input-sm " list="manufacturerPartRevisionMRUList"
+                       [(ngModel)]="findFormData.manufacturerPartRevision" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="manufacturerPartRevisionMRUList">
+                    <option  *ngFor="let manufacturerPartRevisionMRUData of manufacturerPartRevisionMRUValues" value="{{manufacturerPartRevisionMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+            <div class="col-sm-8">
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <label>{{lang.PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" class="form-control input-sm" [(ngModel)]="alternatePartRowData.partNumber" readonly name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <label>{{lang.SUPPLIER_PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" class="form-control input-sm" [(ngModel)]="alternatePartRowData.supplierPartNumber" readonly name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <label>{{lang.MANUFACTURER_PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" class="form-control input-sm" [(ngModel)]="alternatePartRowData.mfgPartNumber" readonly name="none" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+        </find-form-button-row>
+
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"
+                        [templates]="[
+                            {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
+                        ]"
+        ></find-form-grid>
+    </div>
+
+</find-form>
+
+
+<ng-template #revisedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options?.value"
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
+    </div>
+</ng-template>
+
+<tip-part-number-find-form #ff1 [lang]="lang" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-manufacturer-find-form #ff2 [lang]="lang" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+
+<tip-info-drill-down [lang]="lang"></tip-info-drill-down>

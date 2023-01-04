@@ -1,48 +1,29 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.factoryCode" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '13f5413769f40b0828dc4276a53e549e5e2b6cec965d3fb2168fd7accef9c777:0')" >
-                            <span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.factoryDesc" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '13f5413769f40b0828dc4276a53e549e5e2b6cec965d3fb2168fd7accef9c777:1')">
-                        </div>
-                    </div>
-                </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-8 has-feedback">
+                <label class="wrap-lablel" [attr.title]="vari[0].FACTORY_CODE">{{vari[0].FACTORY_CODE}}</label>
+                <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.factoryCode" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '13f5413769f40b0828dc4276a53e549e5e2b6cec965d3fb2168fd7accef9c777:0')" >
+                <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearFactory()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryFactory()">{{vm.vari[0].OK}}</button>
+        <div class="row">
+            <div class="col-md-8">
+                <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '13f5413769f40b0828dc4276a53e549e5e2b6cec965d3fb2168fd7accef9c777:1')">
             </div>
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
 
-<!-- General factoryCode Warning -->
-<div class="modal" id="generalFactoryWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tip-factory-find-form
+    [lang]="vari[0]" (onOkClicked)="factoryFindFormClickOk($event)">
+</tip-factory-find-form>

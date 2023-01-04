@@ -7,6 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowInde
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
+import * as Globalize from 'jquery/globalize';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DashboardController extends ComponentController {
