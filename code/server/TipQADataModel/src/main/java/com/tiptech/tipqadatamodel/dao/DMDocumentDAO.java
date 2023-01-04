@@ -1,4 +1,4 @@
-// LINT_TAG 3945D6467BD7DB0C13FDE255BC2049FE85160B6A3D9FCFAF88D3681E50E56E79
+// LINT_TAG 8987C61B38EA2ACDE9FCB0F461F472F84CEC06801AD041AF3F0C4D8D0ABD5184
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -752,7 +752,11 @@ public class DMDocumentDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
         }
-        sql.append( "order by d.dmsn ASC" );
+        if(req.getFromDmViewer()){
+            sql.append("order by d.dmsn, d.doc_rev, d.dm_status ASC");  // sort query record while query perform from Dm Viewer to filterOut Duplicate Dm Record with same revision.
+        } else {
+            sql.append("order by d.dmsn ASC");
+        }
 
         logger.debug(sql.toString());
         //Get current session and create query:

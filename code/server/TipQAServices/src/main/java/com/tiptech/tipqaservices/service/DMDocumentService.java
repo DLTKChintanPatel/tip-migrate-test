@@ -1,4 +1,4 @@
-// LINT_TAG DC14E9F814AB84FCF0BA07CF5DB1AB0A4F2F301B0CFCF03E9106F4D2F344E61F
+// LINT_TAG DA1E1DC36A00064CE5777DB4AF0ECE4D56E61F51945248812A0E9141635E168F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -424,7 +424,20 @@ public class DMDocumentService {
             filteredDmRecords = dmRecordsWithPartNumbers;
         }
         if(req.getFromDmViewer()){
-            responseList = filteredDmRecords;
+            Map<String, DmDocumentResultDTO> filterDuplicateWithSaveRev = new HashMap<>();
+            for(DmDocumentResultDTO dmRecord : filteredDmRecords) {
+                String KeyUsingDmsnDocRevBu = Long.toString(dmRecord.getDmsn()) + "_" + dmRecord.getDocRev() + "_" + dmRecord.getBusinessUnit();
+                if(filterDuplicateWithSaveRev.containsKey(KeyUsingDmsnDocRevBu)){
+                    if("OBS".equals(dmRecord.getDmStatus())) {
+                        filterDuplicateWithSaveRev.put(KeyUsingDmsnDocRevBu,dmRecord);
+                    }
+                } else{
+                    filterDuplicateWithSaveRev.put(KeyUsingDmsnDocRevBu,dmRecord);
+                }
+            }
+            for(DmDocumentResultDTO dmRecord : filterDuplicateWithSaveRev.values()) {
+                responseList.add(dmRecord);
+            }
             return responseList;
         }
         // adding if none of (dmsn, bu) records is excluded by checking count
