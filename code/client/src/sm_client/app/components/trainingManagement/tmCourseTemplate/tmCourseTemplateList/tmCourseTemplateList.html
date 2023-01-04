@@ -3,7 +3,9 @@
     <div class="white-bk">
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder
-                [queryBuilderConfig]="domain.queryArg" [lang]="vari[0]"
+                [queryBuilderConfig]="domain.queryArg" 
+                [quickFindQuery]="domain.qfQuery"
+                [lang]="vari[0]"
                 (query)="queryData($event)">
             </tip-query-builder>
         </div>

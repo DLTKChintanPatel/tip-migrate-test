@@ -32,7 +32,6 @@
                     (blur)="getSkillLevelDesc(); dataChanged()" 
                     capitalize="true"
                     name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:2')">
-                <!-- <span (click)="!domain.isScreenReadOnly &&  domain.currentSelectedRecord.RStatus == 'A' && domain.currentSelectedRecord.businessUnit == userData.businessUnit&& openSkillLevelFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback"> -->
                 <span (click)="openSkillLevelFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -97,7 +96,6 @@
                     <div class="col-md-8 has-feedback">
                         <label >{{vari[0].INSTRUCTOR_ID}}</label>
                         <input type="text" id="instructorId" class="form-control" maxlength="20" [(ngModel)]="domain.currentSelectedRecord.instructorId"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSTRUCTOR_ID, 'Instructor', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:9')"/>
-                        <!-- <span (click)="!domain.isScreenReadOnly &&  domain.currentSelectedRecord.RStatus == 'A' && domain.currentSelectedRecord.businessUnit == userData.businessUnit&& openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback"> -->
                         <span (click)="openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -231,13 +229,16 @@
             <div class="col-sm-12">
                 <label >{{ vari[0].COURSE_PURPOSE }}</label>
                 <div id="commentsTextContainer" (focus)="helpModalListener(vari[0].COURSE_PURPOSE, 'Comments_Global', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:25')">
-                    <dx-html-editor #coursePurposeHtmlEditor></dx-html-editor>
+                    <dx-html-editor #coursePurposeHtmlEditor
+                        [(value)]="domain.memoText"
+                        [readOnly]="isMemoReadOnly">
+                    </dx-html-editor>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12" style="height:24px;">
-                <tip-attachment-bar class="dropdown" 
+                <tip-attachment-bar
                     #coursePurposeAttachment
                     [vari]="vari"
                     [(settings)]="coursePurposeAttachmentSettings" 
@@ -249,5 +250,5 @@
     </div>
 </div>
 
-<tip-skill-level-find-form [lang]="vari[0]" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-personnel-id-find-form [lang]="vari[0]" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-personnel-id-find-form [lang]="vari[0]" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>

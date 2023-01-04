@@ -9,7 +9,7 @@ import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TmCourseTemplateListSerivce } from "./tmCourseTemplateList.service";
-import { QueryParamsType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -57,9 +57,10 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECROD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
+        this.domain.isScreenReadOnly = lodash.get(this.userData, 'menuAccessMap.TMfrmTMCourseTemplate598.accessType') != 'E';
     }
 
     ngOnDestroy(): void {
@@ -80,10 +81,10 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     }
 
     queryData(queryParams: QueryParamsType) {
-        this.loadTmCtpListGrid(queryParams.params, null);
+        this.loadTmCtpListGrid(queryParams.params, queryParams.querySource);
     }
 
-    loadTmCtpListGrid(params, qsource) {
+    loadTmCtpListGrid(params: QueryBuilderQueryType, qsource: QuerySourceType) {
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
@@ -198,5 +199,4 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
 
         return gridConfig;
     }
-
 }

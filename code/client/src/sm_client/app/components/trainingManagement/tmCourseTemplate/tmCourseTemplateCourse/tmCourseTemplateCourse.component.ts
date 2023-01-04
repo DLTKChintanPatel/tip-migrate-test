@@ -1,3 +1,4 @@
+import $log from 'hlog'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
@@ -7,13 +8,13 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { getDefaultHtmlEditorConfig } from "../../../components.controller";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 
 @Component({
     selector: 'tm-course-template-course',
@@ -22,8 +23,6 @@ import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservi
 
 export class TmCourseTemplateCourse extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoText: string = null;
-    memoTextEdited: boolean = false;
-    coursePurposeAttachmentSettings: TipAttachmentSettings;
     trainingMethodList: string[];
     roomSetupList: string[];
     followUpFrequencyList: string[];
@@ -38,8 +37,9 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(e: PersonnelIdFindFormComponent) {
         this.personnelIdFindForm.componentSetter(e);
     }
-    @ViewChild("coursePurposeHtmlEditor") coursePurposeHtmlEditor: DxHtmlEditorComponent;
-    @ViewChild("coursePurposeAttachment") coursePurposeAttachment: TipAttachmentBarComponent;
+    @ViewChild("coursePurposeHtmlEditor") coursePurposeHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("coursePurposeAttachment") coursePurposeAttachmentComponent: TipAttachmentBarComponent;
+    coursePurposeAttachmentSettings: TipAttachmentSettings;
 
     constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService, public dataService: DataService,
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
@@ -49,11 +49,10 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECROD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadInstructionMemoText();
             this.getSkillLevelDesc();
         });
-        this.initAttachmentBars ();
     }
 
     ngOnDestroy(): void {
@@ -61,12 +60,14 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     ngAfterViewInit(): void {
+        this.initAttachmentBars ();
         this.loadInstructionMemoText();
         this.getTrainingMethodList();
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
         this.getTmParameters();
         this.getSkillLevelDesc();
+        this.getEditorConfig();
     }
 
     initAttachmentBars () {
@@ -83,7 +84,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
         };
 
         this.setupAttachBars( this.coursePurposeAttachmentSettings );
-        this.domain.allAttachmentBarSettings = [ this.coursePurposeAttachmentSettings ];
+        this.domain.allAttachmentBarComponent = [ this.coursePurposeAttachmentComponent ];
     }
 
     loadInstructionMemoText () {
@@ -113,7 +114,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
             } else {
                 this.memoText = '';
                 this.domain.memoText = "";
-                this.memoTextEdited = false;
+                this.domain.memoTextEdited = false;
             }
         }
     }
@@ -177,8 +178,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     openSkillLevelFind() {
-        if (!this.domain.isScreenReadOnly && this.domain.currentSelectedRecord.RStatus == 'A' 
-            && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+        if (!this.openFindForm()) {
             return;
         }
         this.skillLevelFindForm.loadComponent().then(component => {
@@ -195,8 +195,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     openPersonnelIdFindFormModal() {
-        if (!this.domain.isScreenReadOnly && this.domain.currentSelectedRecord.RStatus == 'A' 
-            && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+        if (!this.openFindForm()) {
             return;
         }
         this.personnelIdFindForm.loadComponent().then(component => {
@@ -209,10 +208,10 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
             this.domain.currentSelectedRecord.instructorId = selectedRowData[0].personnelId;
             this.dataChanged();
         }
-        // setTimeout(function() {
-        //     $("#instructorId").focus()
-        //     ;
-        // }, 200);
+        setTimeout(function() {
+            $("#instructorId").focus()
+            ;
+        }, 200);
     }
 
     dataChanged() {
@@ -221,7 +220,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     memoTextUpdated() {
-        this.memoTextEdited = true;
+        this.domain.memoTextEdited = true;
         this.dataChanged();
     }
 
@@ -231,28 +230,46 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     getEditorConfig() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    self.memoTextUpdated();
+                    this.memoTextUpdated();
                 }
             });
         };
-        editorConfig.readOnly = 'isMemoReadOnly()';
-        editorConfig.bindingOptions = {
-            "value":    'domain.memoText',
-            "readOnly": 'isMemoReadOnly()',
-            "disabled": 'false'
-        };
-        return editorConfig;
+        setHtmlConfigToComponent(this.coursePurposeHtmlEditorComponent, editorConfig);
     }
 
     isMemoReadOnly() {
         return this.domain.isScreenReadOnly  || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+    }
+
+    openFindForm() {
+        return !this.domain.isScreenReadOnly && this.domain.currentSelectedRecord.RStatus == 'A' 
+            && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

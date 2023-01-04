@@ -1189,6 +1189,8 @@ import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO
 import { TmCourseTemplateResponseDTO } from './dto/tmCourseTemplateResponseDTO.model';
 import { TmParametersRequestDTO } from './dto/tmParametersRequestDTO.model';
 import { TmParametersResponseDTO } from './dto/tmParametersResponseDTO.model';
+import { TmCourseTemplateSaveUpdateRequestDTO } from './dto/tmCourseTemplateSaveUpdateRequestDTO.model';
+import { TmCourseTemplateSaveUpdateResponseDTO } from './dto/tmCourseTemplateSaveUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4972,6 +4974,10 @@ export class AngularDataService {
 
     getTmParameters(params: TmParametersRequestDTO) {
         return this.doPut<TmParametersResponseDTO>('tm/tmParameters', params);
+    }
+
+    saveUpdateTmCourseTemplate(params: TmCourseTemplateSaveUpdateRequestDTO) {
+        return this.doPut<TmCourseTemplateSaveUpdateResponseDTO>('tm/saveUpdateTmCourseTemplate', params);
     }
 }
 
