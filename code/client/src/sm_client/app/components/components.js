@@ -1,4 +1,4 @@
-// LINT_TAG C3700CBF66C189E2D4F5A246D9CAAF97C8E41DBD0ABF648EF2B3D0F1B930CA96
+// LINT_TAG EA48047B5DC28616B38B95B831C334186ACC573A9E960613107CF9E6135F2CA5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -176,7 +176,6 @@ import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
-import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
@@ -363,6 +362,5 @@ export default angular.module('app.components', [
     cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
-    snReports.name
 ])
     .controller('ComponentController', ComponentController);

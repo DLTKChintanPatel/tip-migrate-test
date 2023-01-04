@@ -1189,6 +1189,9 @@ import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO
 import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
 import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
 import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
+import { CmTypesForReportResponseDTO } from './dto/cmTypesForReportResponseDTO.model';
+import { EventListResponseDTO } from './dto/eventListResponseDTO.model';
+import { EventListRequestDTO } from './dto/eventListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4972,6 +4975,10 @@ export class AngularDataService {
 
     getRiRecord(params: RiRecordRequestDTO ) {
         return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
+    }
+
+    getEventList(params: EventListRequestDTO ) {
+        return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }
 }
 
