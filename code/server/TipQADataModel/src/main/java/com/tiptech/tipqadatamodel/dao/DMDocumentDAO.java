@@ -1,4 +1,4 @@
-// LINT_TAG 8987C61B38EA2ACDE9FCB0F461F472F84CEC06801AD041AF3F0C4D8D0ABD5184
+// LINT_TAG C54C7FD4235378641A6662BD01F3BE32E310FD4002AE74F2AC2BB3D192FDA713
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,7 +423,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " dcd.DOC_REV as parentDocRev, \n");
         sql.append( " d.PO_LINE, \n" );
         sql.append( " d.PO_NUMBER, \n" );
-        sql.append( " d.RELEASE_NUM \n" );
+        sql.append( " d.RELEASE_NUM, \n" );
+        sql.append( " d.revision \n" );
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
@@ -753,7 +754,8 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(programCodeAllowDenySql);
         }
         if(req.getFromDmViewer()){
-            sql.append("order by d.dmsn, d.doc_rev, d.dm_status ASC");  // sort query record while query perform from Dm Viewer to filterOut Duplicate Dm Record with same revision.
+            // sort query record while query perform from Dm Viewer to filterOut Duplicate Dm Record with same revision.
+            sql.append("order by d.dmsn ASC, d.revision DESC");
         } else {
             sql.append("order by d.dmsn ASC");
         }
@@ -862,6 +864,7 @@ public class DMDocumentDAO extends BaseDAO {
             if (element[47] != null) {
                 record.setReleaseNum(((BigDecimal) element[47]).longValueExact());
             }
+            record.setRevision(((BigDecimal) element[48]).longValue());
             response.add( record );
         }
         return response;
