@@ -668,6 +668,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NC_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "ncTaskTemplateUpperListGenericName",
   NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
   NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
+
+  // RI Warning Recipient
+  RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer",
+  RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

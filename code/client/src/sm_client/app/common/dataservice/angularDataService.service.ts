@@ -1186,6 +1186,14 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { AgentsInfoRequestDTO } from './dto/agentsInfoRequestDTO.model';
+import { AgentInfoListResponseDTO } from './dto/agentInfoListResponseDTO.model';
+import { UpdateAgentStatusViewRequestDTO } from './dto/updateAgentStatusViewRequestDTO.model';
+import { UpdateAgentStatusViewResponseDTO } from './dto/updateAgentStatusViewResponseDTO.model';
+import { AgentProcessRequestDTO } from './dto/agentProcessRequestDTO.model';
+import { ChangeAgentStatusRequestDTO } from './dto/changeAgentStatusRequestDTO.model';
+import { AgentServersResponseDTO } from './dto/agentServersResponseDTO.model';
+import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4962,5 +4970,28 @@ export class AngularDataService {
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
     }
+
+    getAgentDetail(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>('interface/getAgentDetail', params);
+    }
+
+    saveAgentsInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.doPut<UpdateAgentStatusViewResponseDTO>('interface/saveAgentsInfo', params);
+    }
+
+    runOnceAgentBackgroundProcessSendEmail(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>('interface/processAgent', params);
+    }
+
+    changeAgentStatus(params: ChangeAgentStatusRequestDTO) {
+        return this.doPut<BaseDTO>('interface/changeAgentStatus', params);
+    }
+
+    getAgentServers() {
+        return this.doPut<AgentServersResponseDTO>('interface/getAgentServers');
+    }
+
+    getLoginIdDetailList(params: LoginIdDetailListDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    }
 }
 

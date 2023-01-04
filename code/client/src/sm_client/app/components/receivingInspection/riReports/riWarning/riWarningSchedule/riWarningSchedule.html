@@ -1,14 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-9 col-sm-9"></div>
         <div class="col-md-2 col-sm-2" style="float: right;">
-            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}"
-                ng-mousedown="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
-                {{vm.vari[0].CANCEL}}
+            <button type="button" class="btn btn-default" title="{{vari[0].CANCEL}}"
+            (mousedown)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
+                {{vari[0].CANCEL}}
             </button>
-            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}"
-                ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
-                {{vm.vari[0].SAVE}}
+            <button type="button" class="btn btn-default" title="{{vari[0].SAVE}}"
+                (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
+                {{vari[0].SAVE}}
             </button>
         </div>
     </div>
@@ -18,116 +19,116 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-4" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
+                        title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly"
-                        ng-model="vm.tRIWarningOptions.ScheduleType" ng-change="vm.valueChanged()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_TYPE, 'Schedule_Type', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:0')" >
-                        <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
+                    <select class="form-control" [disabled]="screenIsViewOnly"
+                        [(ngModel)]="tRIWarningOptions.ScheduleType" (change)="valueChanged()"
+                        (focus)="helpModalListener(vari[0].SCHEDULE_TYPE, 'Schedule_Type', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:0')" >
+                        <option *ngFor="let select of scheduledTypes" [value]="select">{{select}}</option>
                     </select>
                 </div>
                 <div class="col-md-3" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}"
-                        ng-if="vm.tRIWarningOptions.ScheduleType" >{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                        title="{{vari[0].SCHEDULE_INTERVAL}}"
+                        *ngIf="tRIWarningOptions.ScheduleType" >{{vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
-                <div ng-if="vm.tRIWarningOptions.ScheduleType == 'Weekly'">
+                <div *ngIf="tRIWarningOptions.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDay"
-                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:1')">
-                            <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
+                        <select [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDay"
+                            (change)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:1')">
+                            <option *ngFor="let select of daysList" [value]="select">{{select}}</option>
                         </select>
                     </div>
                 </div>
-                <div ng-if="vm.tRIWarningOptions.ScheduleType == 'Monthly'">
+                <div *ngIf="tRIWarningOptions.ScheduleType == 'Monthly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDate"
-                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:2')">
-                            <option ng-repeat="select in vm.monthList" ng-value="{{select}}">{{select}}</option>
+                        <select [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate"
+                            (change)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:2')">
+                            <option *ngFor="let select of monthList" [ngValue]="select">{{select}}</option>
                         </select>
                     </div>
                 </div>
                 <div
-                    ng-if="vm.tRIWarningOptions.ScheduleType == 'Minutes' || vm.tRIWarningOptions.ScheduleType == 'Hours'">
+                    *ngIf="tRIWarningOptions.ScheduleType == 'Minutes' || tRIWarningOptions.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input ng-disabled="vm.screenIsViewOnly" type="text" validate-number class="form-control"
-                            ng-change="vm.hourMinuteTimeValidation()"
+                        <input [disabled]="screenIsViewOnly" type="text" validate-number class="form-control"
+                            (change)="hourMinuteTimeValidation()"
                             onkeypress="return event.charCode >= 48 && event.charCode <= 57"
-                            ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:3')">
+                            [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
+                            (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:3')">
                     </div>
                 </div>
                 <div
-                    ng-if="vm.tRIWarningOptions.ScheduleType == 'Daily' || vm.tRIWarningOptions.ScheduleType == 'Weekly' || vm.tRIWarningOptions.ScheduleType == 'Monthly'">
+                    *ngIf="tRIWarningOptions.ScheduleType == 'Daily' || tRIWarningOptions.ScheduleType == 'Weekly' || tRIWarningOptions.ScheduleType == 'Monthly'">
                     <div class="col-md-3" style="padding-left: 0;">
-                        <input ng-disabled="vm.screenIsViewOnly" type="time" class="form-control"
-                            ng-model="vm.ScheduleTime" style="color: rgb(153, 153, 153);" ng-change="vm.valueChanged()"
-                            step="1" ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:4')">
+                        <input [disabled]="screenIsViewOnly" type="time" class="form-control"
+                            [(ngModel)]="ScheduleTime" style="color: rgb(153, 153, 153);" (change)="valueChanged()"
+                            step="1" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:4')">
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                    <label class="wrap-lablel" title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.tRIWarningOptions.ErrorLoggingName"
-                    ng-focus="vm.helpModalListener(vm.vari[0].LOGGING_LEVEL, 'LOGGING_LEVEL', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:5')">
-                            <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
+                    <select [disabled]="screenIsViewOnly" class="form-control" (change)="valueChanged()" [disabled]="screenIsViewOnly" [(ngModel)]="tRIWarningOptions.ErrorLoggingName"
+                    (focus)="helpModalListener(vari[0].LOGGING_LEVEL, 'LOGGING_LEVEL', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:5')">
+                            <option *ngFor="let select of loggingLevel" [value]="select">{{select}}</option>
                     </select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
+                    <label class="wrap-lablel" title="{{vari[0].AGENT_SERVER">{{vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:6')">
-                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
+                    <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.agentServer" (change)="valueChanged()"
+                    (focus)="helpModalListener(vari[0].AGENT_SERVER, 'AGENT_SERVER', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:6')">
+                        <option *ngFor="let select of interfaceServer" [value]="select">{{select}}</option>
                     </select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PAGE_CONTENT}}">{{vm.vari[0].EMAIL_PAGE_CONTENT}}</label>
+                    <label class="wrap-lablel" title="{{vari[0].PAGE_CONTENT}}">{{vari[0].EMAIL_PAGE_CONTENT}}</label>
                 </div>
                 <div class="col-md-8">
-                    <input ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.PageContent" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_PAGE_CONTENT, 'CONTENT', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:7')"/>
+                    <input [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="PageContent" (change)="valueChanged()"
+                    (focus)="helpModalListener(vari[0].EMAIL_PAGE_CONTENT, 'CONTENT', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:7')"/>
                 </div>
             </div>
         </div>
         <div class="col-sm-5 col-md-5">
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
+                    <label class="wrap-lablel" title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_STATUS, 'AGENT_STATUS', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:8')"/>    
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"
+                    (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:8')"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.getAgentDetailRiWarningSchedule()"><i class="fa fa-refresh"></i></button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getAgentDetailRiWarningSchedule()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
+                    <label class="wrap-lablel" title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime"
-                    ng-focus="vm.helpModalListener(vm.vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:9')"/>
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime"
+                    (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:9')"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
+                    <label class="wrap-lablel" title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NEXT_START_TIME, 'Next_Start_Time', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:10')" />
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime"
+                    (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:10')" />
                 </div>
             </div>
         </div>
@@ -136,17 +137,17 @@
     <div class="row">
         <div class="col-sm-9 col-sm-9"></div>
         <div class="col-md-3 col-sm-3" style="float: right;">
-            <button type="button" class="btn btn-default" ng-click="vm.changeAgentStatus()" ng-disabled="vm.screenIsViewOnly || vm.queryData.agentStatus == 'RunOnce'">
-                {{vm.queryData.agentStatus == 'Stopped' || vm.queryData.agentStatus == 'RunOnce' ? vm.vari[0].ACTIVE_AGENT : vm.vari[0].DEACTIVATE_AGENT}}
+            <button type="button" class="btn btn-default" (click)="changeAgentStatus()" [disabled]="screenIsViewOnly || queryData.agentStatus == 'RunOnce'">
+                {{queryData.agentStatus == 'Stopped' || queryData.agentStatus == 'RunOnce' ? vari[0].ACTIVE_AGENT : vari[0].DEACTIVATE_AGENT}}
             </button>
-            <button type="button" class="btn btn-default" ng-click="vm.triggerRunOnce()"
-                ng-disabled="vm.screenIsViewOnly || vm.queryData.agentStatus != 'Stopped'">
-                {{vm.vari[0].RUN_ONCE}}
+            <button type="button" class="btn btn-default" (click)="triggerRunOnce()"
+                [disabled]="screenIsViewOnly || queryData.agentStatus != 'Stopped'">
+                {{vari[0].RUN_ONCE}}
             </button>
         </div>
     </div>
 </div>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<!-- <tiploginidfindform lang="vari[0]" pagescope="vm"></tiploginidfindform> -->
 <style>
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {

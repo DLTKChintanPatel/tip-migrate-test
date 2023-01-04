@@ -1,38 +1,54 @@
-// LINT_TAG 122DE3E9324650F786477E901F0B11F7DE35CF5DE9C428A59AB42E1533E230FE
-'use strict';
-import $log from 'hlog';
-import RiWarningController from '../riWarning.controller';
-import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { RiWarningCommonController } from '../RiWarningCommon.controller';
+import { RiWarningScheduleService } from './riWarningSchedule.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { RiWarningDomain } from '../riWarning.domain';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import angular from 'angular';
+import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
+import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
+import lodash from 'lodash';
 
-class RiWarningScheduleController extends RiWarningController {
-    constructor(dataService, riWarningDomain, riWarningService, riWarningScheduleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('riwarningschedule', dataService, riWarningDomain, riWarningService, $state, $stateParams, $q, $scope, $timeout);
-        this.domain = riWarningDomain;
-        this.scope = $scope;
-        this.dataService = dataService;
+@Component({
+    selector: 'ri-warning-schedule',
+    templateUrl: './riWarningSchedule.html'
+  })
+export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
+    riWarningScheduleService: RiWarningScheduleService;
+    dataService: DataService;
+    domain: RiWarningDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    recordEdited: boolean;
+    isRunOnceHidden: boolean;
+    isActiveDeactivateHidden: boolean;
+    screenIsViewOnly: boolean;
+    scheduledTypes: string[];
+    daysList: string[];
+    loggingLevel: string[];
+    monthList: number[];
+    enableDisableBtn: string;
+    ScheduleIntervalNumber: number;
+    OriginalTRIWarningOptions: { [key: string]: any};
+    ScheduleDay: any;
+    ScheduleDate: any;
+    ScheduleTime: any;
+    queryData: AgentInfoDTO;
+    PageContent: string;
+    tRIWarningOptions: TRIWarningOptions;
+    interfaceServer: string[];
+
+    constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, dataService: DataService, 
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('riwarningschedule', dataService, uiRouter, riWarningDomain, tipSharedService);
         this.riWarningScheduleService = riWarningScheduleService;
+        this.dataService = dataService;
+        this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
-        $scope.$on('tip:logout', () => {
-            $log.info("riClauseToCommon tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+        this.uiRouter = uiRouter;
 
         this.recordEdited = false;
         this.tRIWarningOptions = {};
@@ -43,12 +59,19 @@ class RiWarningScheduleController extends RiWarningController {
         this.enableDisableBtn = this.getVariMessage("ACTIVE_AGENT");
         this.isRunOnceHidden = false;
         this.isActiveDeactivateHidden = false;
-
-        this.getAgentDetailRiWarningSchedule();
-
         this.interfaceServer = [];
-        this.getServerInfo();
         this.screenIsViewOnly = this.domain.accessType != 'E';
+        this.queryData = {};
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.getServerInfo();
+        this.getAgentDetailRiWarningSchedule();
+    }
+    
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     valueChanged() {
@@ -94,12 +117,12 @@ class RiWarningScheduleController extends RiWarningController {
                 this.ScheduleDate = 1;
             }
         }
-        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
+        this.queryData.dateRevised = new Date(this.queryData.dateRevised);
     }
 
     convertStringToTime(timeList, i = 0) {
         if (!timeList.length) return;
-        let hh;
+        let hh: number;
         let mm = 0;
         let ss = 0;
         if (timeList.length > i) {
@@ -148,15 +171,15 @@ class RiWarningScheduleController extends RiWarningController {
             "interfaceType": "REPORTS"
         };
 
-        this.dataService.getAgentDetail(params).then(data => {
-            if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
-                this.queryData = angular.copy(data.data.agentInfoList[0]);
+        this.riWarningScheduleService.getAgentDetail(params).subscribe(data => {
+            if (data.agentInfoList && data.agentInfoList.length > 0) {
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.isRunOnceHidden = this.queryData.agentStatus != 'Stopped';
                 this.isActiveDeactivateHidden = this.queryData.agentStatus != 'Stopped';
                 this.enableDisableBtn = this.getVariMessage(this.queryData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
-                this.tRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
-                this.OriginalTRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
-                this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
+                this.tRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
+                this.OriginalTRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
+                this.PageContent = lodash.cloneDeep(this.tRIWarningOptions.PageContent);
                 this.setScheduleTime();
             } else {
                 this.tRIWarningOptions = {};
@@ -166,8 +189,8 @@ class RiWarningScheduleController extends RiWarningController {
 
     saveScheduleData() {
         let agentOptionsJson = {};
-        this.tRIWarningOptions.PageContent = angular.copy(this.PageContent);
-        agentOptionsJson["TRIWarningOptions.Data"] = angular.copy(this.tRIWarningOptions);
+        this.tRIWarningOptions.PageContent = lodash.cloneDeep(this.PageContent);
+        agentOptionsJson["TRIWarningOptions.Data"] = lodash.cloneDeep(this.tRIWarningOptions);
         agentOptionsJson["TRIWarningOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
@@ -178,17 +201,17 @@ class RiWarningScheduleController extends RiWarningController {
             "updateOptions":  false,
             "agentServer":    this.queryData.agentServer
         };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
+        this.riWarningScheduleService.saveAgentsInfo(params)
+            // .subscribe(result => result.data)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.recordEdited = false;
-                    this.queryData = angular.copy(data.agentInfo);
-                    this.OriginalTRIWarningOptions = angular.copy(data.agentInfo.agentOptions['TRIWarningOptions.Data']);
-                    this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
-                    this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
+                    this.queryData = lodash.cloneDeep(data.agentInfo);
+                    this.OriginalTRIWarningOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TRIWarningOptions.Data']);
+                    this.tRIWarningOptions = lodash.cloneDeep(this.OriginalTRIWarningOptions);
+                    this.PageContent = lodash.cloneDeep(this.tRIWarningOptions.PageContent);
                     this.setScheduleTime();
                 }
             });
@@ -196,8 +219,8 @@ class RiWarningScheduleController extends RiWarningController {
 
     cancelSaving() {
         this.recordEdited = false;
-        this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
-        this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
+        this.tRIWarningOptions = lodash.cloneDeep(this.OriginalTRIWarningOptions);
+        this.PageContent = lodash.cloneDeep(this.tRIWarningOptions.PageContent);
         this.setScheduleTime();
     }
 
@@ -213,9 +236,9 @@ class RiWarningScheduleController extends RiWarningController {
                 "interfaceType": this.queryData.interfaceType,
                 "businessUnit":  this.queryData.businessUnit
             };
-            this.dataService.runOnceAgentBackgroundProcessSendEmail(params)
-                .then(result => result.data)
-                .then(data => {
+            this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params)
+                // .then(result => result.data)
+                .subscribe(data => {
                     if (data.messageType == 'ERROR' && data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.messageType == 'INFO') {
@@ -235,9 +258,9 @@ class RiWarningScheduleController extends RiWarningController {
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          this.queryData.mrpType
         };
-        this.dataService.changeAgentStatus(params)
-            .then(result => result.data)
-            .then(data => {
+        this.riWarningScheduleService.changeAgentStatus(params)
+            // .then(result => result.data)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -264,9 +287,9 @@ class RiWarningScheduleController extends RiWarningController {
     }
 
     getServerInfo() {
-        this.dataService.getAgentServers().then(data => {
-            if (data.data.agentServers) {
-                this.interfaceServer = data.data.agentServers;
+        this.riWarningScheduleService.getAgentServers().subscribe(data => {
+            if (data.agentServers) {
+                this.interfaceServer = data.agentServers;
                 this.interfaceServer.sort();
             } else {
                 this.interfaceServer = [];
@@ -274,5 +297,3 @@ class RiWarningScheduleController extends RiWarningController {
         });
     }
 }
-
-export default RiWarningScheduleController;

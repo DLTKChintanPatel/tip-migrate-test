@@ -3,6 +3,7 @@ import { NgModule } from "@angular/core";
 import { BrowserModule } from '@angular/platform-browser';
 import { RiProcessModule } from "./riProcess/riProcess.module";
 import { RiFaiReportModule } from "./riReports/riFaiReport/riFaiReport.module";
+import { RiWarningModule } from "./riReports/riWarning/riWarning.module";
 
 
 @NgModule({
@@ -10,6 +11,7 @@ import { RiFaiReportModule } from "./riReports/riFaiReport/riFaiReport.module";
     BrowserModule,
     RiProcessModule,
     RiFaiReportModule,
+    RiWarningModule,
   ],
   entryComponents: []
 })

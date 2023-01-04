@@ -1,40 +1,62 @@
-// LINT_TAG BF55E20CC2922DCA39EE6D81EFC685573E4400A82A0C9C18E3C48FD9A074A53D
-'use strict';
-import $log from 'hlog';
-import RiWarningController from '../riWarning.controller';
-import GridController from '../../../../grid/grid.controller';
-import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
+import { RiWarningCommonController } from '../RiWarningCommon.controller';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import angular from 'angular';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { RiWarningDomain } from '../riWarning.domain';
+import { RiWarningRecipientService } from './riWarningRecipient.service';
+import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
+import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import lodash from 'lodash';
 
-class RiWarningRecipientController extends RiWarningController {
-    constructor(dataService, riWarningDomain, riWarningService, riWarningRecipientService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
-        super('riwarningrecipient', dataService, riWarningDomain, riWarningService, $state, $stateParams, $q, $scope, $timeout);
+@Component({
+    selector: 'ri-warning-recipient',
+    templateUrl: './riwarningrecipient.html'
+  })
+export class RiWarningRecipient extends RiWarningCommonController implements OnInit, OnDestroy, AfterViewInit {
+    domain: RiWarningDomain;
+    riWarningRecipientService: RiWarningRecipientService;
+    messageDialogBoxService: MessageDialogBoxService;
+    isCreatingNewRecipient: boolean;
+    isDataModified: boolean;
+    selectedRelationIndex: number;
+    isScreenReadOnly: boolean;
+    originalGridData: FindFormLoginIdDTO[];
+    btnState: { [key: string]: any};
+    tRIWarningOptions: TRIWarningOptions;
+    queryData: AgentInfoDTO;
+    selectedRelation: FindFormLoginIdDTO;
+    selectedRecordIndex: number;
+    selectedRelationOriginalData: FindFormLoginIdDTO;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    gridContainer: string;
+    gridGenericName: string;
+    gridData: FindFormLoginIdDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<FindFormLoginIdDTO>;
+    countryCodeGridDataSource: TipGridDataSource<any>;
+    gridDataSource: TipGridDataSource<any>;
+
+    constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, dataService: DataService, 
+            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('riwarningrecipient', dataService, uiRouter, riWarningDomain, tipSharedService);
         this.domain = riWarningDomain;
-        this.scope = $scope;
-        this.$compile = $compile;
         this.dataService = dataService;
         this.riWarningRecipientService = riWarningRecipientService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
-        $scope.$on('tip:logout', () => {
-            $log.info("riClauseToCommon tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
 
         this.isCreatingNewRecipient = false;
         this.isDataModified = false;
@@ -50,13 +72,32 @@ class RiWarningRecipientController extends RiWarningController {
         this.selectedRelation = {};
         this.selectedRelationIndex = 0;
 
-        this.gridContainer = this.enums.RI_WARNING_RECIPIENT_GRID_CONTAINER;
-        // this.riWarningRecipientGenericName = this.enums.RI_WARNING_RECIPIENT_GENERIC_NAME;
-        // this.riWarningRecipientGridConfig = this.riWarningRecipientListGridConfig(this);
-
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_WARNING_RECIPIENT_GRID_CONTAINER;
+        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_WARNING_RECIPIENT_GENERIC_NAME;
         this.gridData = [];
         this.isScreenReadOnly = this.domain.accessType != 'E';
-        this.loadGridData(this);
+    }
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngAfterViewInit(): void {
+        this.domain.dataGrid = this.dataGrid;
+        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentRiWarningRecipientGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain),
+        );
+        this.loadGridData();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     dataChanged() {
@@ -69,8 +110,8 @@ class RiWarningRecipientController extends RiWarningController {
         };
     }
 
-    loadGridData(self) {
-        this.gridConfig = this.getGridConfig(self);
+    loadGridData() {
+        this.gridConfig = this.getGridConfig();
         this.btnState.disableDel = false;
         let params = {
             "businessUnit":  this.userData.businessUnit,
@@ -78,14 +119,15 @@ class RiWarningRecipientController extends RiWarningController {
             "interfaceType": "REPORTS"
         };
 
-        this.dataService.getAgentDetail(params).then(data => {
-            if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
-                this.queryData = angular.copy(data.data.agentInfoList[0]);
-                this.tRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
-                this.dataService.getLoginIdDetailList({ "loginids": this.tRIWarningOptions.EmailRecipient.split(';') }).then(data => {
-                    this.gridData = angular.copy(data.data.loginIdList);
-                    this.originalGridData = angular.copy(data.data.loginIdList);
-                    if (data.data.loginIdList.length > 0) {
+        this.riWarningRecipientService.getAgentDetail(params).subscribe(data => {
+            if (data.agentInfoList && data.agentInfoList.length > 0) {
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.tRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
+                this.riWarningRecipientService.getLoginIdDetailList({ "loginids": this.tRIWarningOptions.EmailRecipient.split(';') })
+                .subscribe(data => {
+                    this.gridData = lodash.cloneDeep(data.loginIdList);
+                    this.originalGridData = lodash.cloneDeep(data.loginIdList);
+                    if (data.loginIdList.length > 0) {
                         this.btnState.disableDel = false;
                         this.selectedRelation = this.gridData[0];
                         this.selectedRelationIndex = 0;
@@ -99,9 +141,9 @@ class RiWarningRecipientController extends RiWarningController {
         });
     }
 
-    getGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
-        let gridColumns = self.riWarningRecipientService.getGridColumns(this.vari[0]);
+    getGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); 
+        let gridColumns = this.riWarningRecipientService.getGridColumns(this.vari[0]);
         gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -110,98 +152,52 @@ class RiWarningRecipientController extends RiWarningController {
             "allowUpdating": !this.isScreenReadOnly
         };
 
-        gridConfig.bindingOptions = {
+        gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
-            if (self.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && !self.selectedRelationIndex) {
-                    $log.info("Selecting First Row");
-                    e.component.selectRowsByIndexes(0);
-                    self.selectedRelationIndex = 0;
-                    self.selectedRelation = self.gridData[self.selectedRelationIndex];
+                if (keys.length == 0 && !this.selectedRelationIndex) {
+                    e.component.selectRowsByIndexes( [0] );
+                    this.selectedRelationIndex = 0;
+                    this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {
-                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
-            self.selectedRelation = self.gridData[self.selectedRelationIndex];
+            this.selectedRelationIndex = this.gridData.indexOf(e.selectedRowsData[0]);
+            this.selectedRelation = this.gridData[this.selectedRelationIndex];
         };
 
         gridConfig.onCellClick = (e) => {
-            if (self.isDataModified == false) {
+            if (this.isDataModified == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    this.selectedRecordIndex = this.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes([this.selectedRecordIndex]);
                 }
-                self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
+                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             } else {
-                e.cancel = true;
+                // e.cancel = true;
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            var index = self.gridData.indexOf(e.data);
-            if (self.isDataModified == true && index != self.selectedRelationIndex) {
+            var index = this.gridData.indexOf(e.data);
+            if (this.isDataModified == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
             }
-        };
-
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'loginId' && !self.isScreenReadOnly) {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.loginId) {
-                            container.append(`${options.data.loginId} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.lookupAssignedTo()"></i>`)(self.scope));
-                    };
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":     options.data.loginId,
-                                "inputAttr": {
-                                    'style': "text-transform: lowercase"
-                                },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toLowerCase() : '');
-                                    self.isDataModified = true;
-                                }
-                            });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.lookupAssignedTo(  )">`;
-                        template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
-                    };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
-                }
-            });
         };
 
         gridConfig.onEditorPreparing = (e) => {
             // if (e.dataField == "loginId") {
             //     e.editorOptions.onValueChanged = function (args) {
             //         e.row.data.loginId = args.value;
-            //         self.isDataModified = true;
+            //         this.isDataModified = true;
             //     };
             // }
         };
@@ -209,13 +205,16 @@ class RiWarningRecipientController extends RiWarningController {
         return gridConfig;
     }
 
+    onLoginCellValueChanged(options: ColumnEditCellTemplateData, e: ValueChangedEvent) {
+        options.setValue(e.value ? e.value.toLowerCase() : '');
+        this.isDataModified = true;
+    }
+
     lookupAssignedTo() {
-        openLoginIdFindForm(this, false);
-        angular.element('#loginIdQuery').modal('show');
+        this.loginIdFindFormComponent.showFindForm({}, false);
     }
 
     loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
         if (rows && rows[0] && rows[0].loginId) {
             if (rows[0].email == null || !this.isEmailValid(rows[0].email)) {
                 let warningMessage = this.getVariMessage("THIS_LOGIN_ID_IS_NOT_ASSOCIATED_WITH_A_VALID_EMAIL_ADDRESS_DO_YOU_WISH_TO_CONTINUE");
@@ -256,8 +255,8 @@ class RiWarningRecipientController extends RiWarningController {
             this.gridData.push(newRelation);
             this.selectedRelationIndex = this.gridData.length - 1;
             this.selectedRelation = this.gridData[this.gridData.length - 1];
-            let dataGrid = getGridInstance(this.gridContainer);
-            dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+            let dataGrid = this.dataGrid.getGridInstance()
+            dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
         }
     }
 
@@ -271,12 +270,12 @@ class RiWarningRecipientController extends RiWarningController {
     }
 
     cancelRecipientChanges() {
-        this.gridData = angular.copy(this.originalGridData);
+        this.gridData = lodash.cloneDeep(this.originalGridData);
         if (this.gridData.length > 0) {
             this.selectedRelationIndex = 0;
             this.selectedRelation = this.gridData[this.selectedRelationIndex];
-            let dataGrid = getGridInstance(this.gridContainer);
-            dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+            let dataGrid = this.dataGrid.getGridInstance();
+            dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
         }
         this.isCreatingNewRecipient = false;
         this.isDataModified = false;
@@ -312,9 +311,9 @@ class RiWarningRecipientController extends RiWarningController {
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
+        this.riWarningRecipientService.saveAgentsInfo(params)
+            // .then(result => result.data)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -326,8 +325,8 @@ class RiWarningRecipientController extends RiWarningController {
                         "disableOk":     true,
                         "disableCancel": true
                     };
-                    this.originalGridData = angular.copy(this.gridData);
-                    this.tRIWarningOptions = angular.copy(data.agentInfo.agentOptions['TRIWarningOptions.Data']);
+                    this.originalGridData = lodash.cloneDeep(this.gridData);
+                    this.tRIWarningOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TRIWarningOptions.Data']);
                 }
             });
     }
@@ -346,8 +345,8 @@ class RiWarningRecipientController extends RiWarningController {
                     if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
-                    let dataGrid = getGridInstance(this.gridContainer);
-                    dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+                    let dataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
                     this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {
                     this.btnState.disableDel = true;
@@ -358,5 +357,3 @@ class RiWarningRecipientController extends RiWarningController {
         }
     }
 }
-
-export default RiWarningRecipientController;

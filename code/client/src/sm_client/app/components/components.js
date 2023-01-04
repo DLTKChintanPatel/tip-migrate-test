@@ -1,4 +1,4 @@
-// LINT_TAG 22002F9548821F4E221A7D7628A306A403711D916054879FBEEF7BD7C63BA24E
+// LINT_TAG 1A2158A2581916E100B16023DE68B7962C720036F525CE63B2CC7F2E8C523313
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -60,7 +60,7 @@ import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning';
+import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
@@ -251,7 +251,7 @@ export default angular.module('app.components', [
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
-    'app.riwarning',
+    // 'app.riwarning',
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
