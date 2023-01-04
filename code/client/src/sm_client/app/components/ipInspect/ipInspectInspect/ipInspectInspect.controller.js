@@ -1,4 +1,4 @@
-// LINT_TAG A60ED68BCA3E683086C80EFE850817196112D153195452F9BC839279B46263DB
+// LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -431,10 +431,13 @@ class IpInspectInspectController extends IpInspectController {
                 } else {
                     this.selectedCriteria = null;
                 }
+                e.component.selectRowsByIndexes(this.selectedRowIndex);
             } else if (self.isReload) {
                 this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
+                e.component.selectRows(keys, false);
+            } else {
+                e.component.selectRows(keys, false);
             }
-            e.component.selectRowsByIndexes(this.selectedRowIndex);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
