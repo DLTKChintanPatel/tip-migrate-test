@@ -1,4 +1,4 @@
-// LINT_TAG D075023C129713A0ED99484E8A928D6BA7DCBBFB3BB0E6FB3E8FBC005D7BC42C
+// LINT_TAG E40AFCFAEA067C24F5DCAFD167F2AC4D9771606C51E31AFA6FC5572E16BD0674
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -356,7 +356,7 @@ class SfeListController extends ShopFloorExecutionController {
                     if ( lastSelectedRow != currentSelectedRow) {
                         e.component.selectRowsByIndexes(lastSelectedRow);
                         self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                        super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, currentSelectedRow);
+                        super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, lastSelectedRow);
                     }
                 }
 
