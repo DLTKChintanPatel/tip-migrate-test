@@ -39,7 +39,7 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.titleoccupation")) {
+        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.titleoccupation")) {
             this.domain.clear();
         }
     }
