@@ -72,6 +72,7 @@ import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVari
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.module";
+import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 
 
 @NgModule({
@@ -148,6 +149,7 @@ import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.mod
     FailureModeEffectsModule,
     NcTypeSetupModule,
     RepairOrderModule,
+    NcReportsModule,
   ],
   entryComponents: []
 })

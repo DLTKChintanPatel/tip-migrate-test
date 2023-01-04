@@ -1,4 +1,4 @@
-// LINT_TAG 426E27423F937716E1E147F737FB22D753B699691505DBE75DE3F60722A50D9A
+// LINT_TAG C3EDE26DFE89A96F8DD5C576E5101A0B93C1FA97D6BC7E5ABADD0E12C555188D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,6 @@ import dispositionCodeFindForm from '../../../../../common/dispositionCodeFindFo
 let acSecurityGroupDispCdRel = angular.module( 'acsecuritygroupdispcdrel', [
     'ui.router',
     'ui.bootstrap',
-    'dispositioncodefindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

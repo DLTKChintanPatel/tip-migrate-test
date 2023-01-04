@@ -1194,6 +1194,9 @@ import { RepairOrderCloseCheckRequestDTO } from './dto/repairOrderCloseCheckRequ
 import { RepairOrderCloseCheckResponseDTO } from './dto/repairOrderCloseCheckResponseDTO.model';
 import { WorkOrderRepairNumListRequestDTO } from './dto/workOrderRepairNumListRequestDTO.model';
 import { WorkOrderRepairNumListResponseDTO } from './dto/workOrderRepairNumListResponseDTO.model';
+import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
+import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
+import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4985,6 +4988,14 @@ export class AngularDataService {
 
     getWorkOrderRepairNumList(params: WorkOrderRepairNumListRequestDTO) {
         return this.doPut<WorkOrderRepairNumListResponseDTO>("cm/getWorkOrderRepairNumList", params);
+    }
+
+    getNcTypesForReport(params: BaseRequestDTO ) {
+        return this.doPut<NcTypesForReportResponseDTO>("nc/getNcTypesForReport", params);
+    }
+
+    getRiRecord(params: RiRecordRequestDTO ) {
+        return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
     }
 }
 
