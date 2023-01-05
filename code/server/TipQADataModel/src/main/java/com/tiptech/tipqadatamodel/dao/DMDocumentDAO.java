@@ -1,4 +1,4 @@
-// LINT_TAG C54C7FD4235378641A6662BD01F3BE32E310FD4002AE74F2AC2BB3D192FDA713
+// LINT_TAG AF3B989957D2F980509FC0E054E9A8641C3741D50F215E8F284DC3C4F1121202
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -449,7 +449,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
-        if( req.getFromDmViewer() && "T".equals(req.getIsDocSuperseded())){
+        if( req.getFromDmViewer() ){
             sql.append( " WHERE d.revision IN (SELECT revision \n" );
         } else {
             sql.append(" WHERE d.revision = (SELECT MAX (revision) \n");

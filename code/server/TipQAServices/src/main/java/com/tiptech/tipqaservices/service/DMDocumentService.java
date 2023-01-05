@@ -1,4 +1,4 @@
-// LINT_TAG DA1E1DC36A00064CE5777DB4AF0ECE4D56E61F51945248812A0E9141635E168F
+// LINT_TAG B687FF9F32669192DF0ADE12AB6F11FAAF61C6227D91A59505B0A15113021A6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3175,6 +3175,11 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "WR":
+                DmReleased released = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
+                        dmDocument.getDocRev());
+                if(!isNull(released)) {
+                    dmDocument.setDocRev(incrementDocRevLetter(dmDocument.getDocRev()));
+                }
                 dmDocument.setDmStatus("WR");
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 dmReleasedToDelete = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
