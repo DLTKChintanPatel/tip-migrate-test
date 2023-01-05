@@ -955,7 +955,7 @@ public class NonconformanceListService {
 
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
-                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId());
+                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId(), userInfo.getSuppliers());
 
         if (includeFailChain != null && includeFailChain) {
             List<NcSQMListDTO> combinedNcRecords = new ArrayList();
@@ -966,7 +966,7 @@ public class NonconformanceListService {
             List<NcSQMListDTO> tempNcRecordsWithNullFailChain = tempNcRecords.stream().filter(tempNcRecord -> !(Objects.nonNull(tempNcRecord.getNcFailChain()))).toList();
             tempNcRecords.addAll(nonconformanceListDAO.getListNc(supplierSiteCodeMap,
                     userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
-                    maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()),utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId()));
+                    maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()),utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId(), userInfo.getSuppliers()));
 
             tempNcRecords.stream().filter(tempNcRecord -> Objects.nonNull(tempNcRecord.getNcFailChain()))
                     .collect(Collectors.groupingBy(NcSQMListDTO::getNcFailChain, Collectors.toList()))

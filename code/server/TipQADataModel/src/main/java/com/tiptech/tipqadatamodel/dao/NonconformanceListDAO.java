@@ -518,7 +518,7 @@ public class NonconformanceListDAO extends BaseDAO {
     
 
     public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit, 
-                                        List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid) {
+                                        List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid, List<String> suppliers) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -632,6 +632,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                sql.append("AND NONCONFORM.NC_SUPPLIER IN (:supplier) \n");
+            }
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
             }
@@ -654,6 +657,10 @@ public class NonconformanceListDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(limit > 0L) {
                 query.setMaxResults(limit);
+            }
+
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                query.setParameterList("supplier", suppliers);
             }
 
             if (!isNull(customer) && !customer.isEmpty()) {

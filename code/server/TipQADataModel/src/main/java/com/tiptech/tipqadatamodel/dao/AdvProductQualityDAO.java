@@ -208,6 +208,9 @@ public class AdvProductQualityDAO extends BaseDAO {
                 }
             }
             sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                sql.append("AND APQ_RECORD.APQ_SUPPLIER IN (:supplier) \n");
+            }
             if(isSupplierRestricted) {
                 sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("APQ_RECORD", "APQ_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
@@ -226,6 +229,10 @@ public class AdvProductQualityDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(limit > 0L) {
                 query.setMaxResults(limit);
+            }
+
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                query.setParameterList("supplier", suppliers);
             }
 
             if(getRecordWithOnlyApqsnCondition) {

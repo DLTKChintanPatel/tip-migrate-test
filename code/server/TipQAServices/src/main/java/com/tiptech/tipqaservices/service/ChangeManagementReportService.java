@@ -128,7 +128,7 @@ public class ChangeManagementReportService extends BaseDAO {
         if(!cmsnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             List<CmListResultDTO> cmListResultDTOList = changeManagementDAO.getCmList(null, null, null,
-                    businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, cmsnList, false, "", false, false);
+                    businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, cmsnList, false, "", false, false, null);
 
             for (CmListResultDTO item : cmListResultDTOList) {
                 CmListResultDTO cloneCmListResult = new CmListResultDTO();

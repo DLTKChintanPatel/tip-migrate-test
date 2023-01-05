@@ -783,6 +783,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON CORRECT.CA_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
             sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
             sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                sql.append("AND CORRECT.CA_SUPPLIER IN (:supplier) \n");
+            }
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (CORRECT.CUSTOMER_NUMBER = :customer) \n");
             }
@@ -821,6 +824,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(limit > 0L) {
                 query.setMaxResults(limit);
+            }
+
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                query.setParameterList("supplier", suppliers);
             }
 
             if(!isNull(customer) && !customer.isEmpty()) {

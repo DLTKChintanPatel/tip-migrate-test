@@ -216,6 +216,9 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 }
             }
             sql.append("AND (FME_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                sql.append("AND FME_RECORD.FME_SUPPLIER IN (:supplier) \n");
+            }
             if(isSupplierRestricted) {
                 sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("FME_RECORD", "FME_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
@@ -234,6 +237,10 @@ public class FailureModeEffectsDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(limit > 0L) {
                 query.setMaxResults(limit);
+            }
+
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                query.setParameterList("supplier", suppliers);
             }
 
             if(getRecordWithOnlyFmesnCondition) {

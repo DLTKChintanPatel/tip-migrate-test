@@ -287,7 +287,7 @@ public class ChangeManagementService {
 
         List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
-                maxplus, request.getShowDetail(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
+                maxplus, request.getShowDetail(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getSuppliers());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -689,7 +689,7 @@ public class ChangeManagementService {
                 ? new QueryOptionsDTO()
                 : queryService.processQuery(moduleShortName, conditions);
         List<CmListResultDTO> cmResultList = changeManagementDAO.getCmList(session, null, null,
-                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false, "", false, false);
+                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false, "", false, false, null);
         CmListResultDTO cmListRow = new CmListResultDTO();
         if(cmResultList != null && !cmResultList.isEmpty()) {
             cmListRow = cmResultList.get(0);
