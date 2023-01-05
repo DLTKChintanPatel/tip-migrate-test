@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './critAssetUsageEntry.html!text';
+import template from './critAssetUsageEntry.html-modified.js';
 import controller from './critAssetUsageEntry.controller';
 
 let critAssetUsageEntryComponent = function() {
