@@ -363,6 +363,7 @@ public class UtilDAO extends BaseDAO {
         } else {
             sql.append("TASK_TAB." + taskCompleteColumn + "<>'" + acceptedValueForTaskCom + "'\n");
         }
+        sql.append("AND PROCESS_TAB.BUSINESS_UNIT = " + tableName + ".BUSINESS_UNIT \n");
         sql.append("AND (TASK_TAB." + assignToColTaskPlan + " \n");
         sql.append("IN ");
         getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
