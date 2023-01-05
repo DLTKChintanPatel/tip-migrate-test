@@ -95,7 +95,7 @@
                         </div>
                         <div class="col-md-10">
                             <label class="checkbox-inline">
-                                <input type="checkbox"  (ngModelChange)="valueChanged()" [(ngModel)]="preventUseExpiredMaterial" [disabled]="disabledState.inventoryStatusDesc"/>
+                                <input type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="preventUseExpiredMaterial" [disabled]="disabledState.inventoryStatusDesc"/>
                                 {{ vari[0].PREVENT_USE_OF_EXPIRED_MATERIAL }}
                             </label>
                         </div>

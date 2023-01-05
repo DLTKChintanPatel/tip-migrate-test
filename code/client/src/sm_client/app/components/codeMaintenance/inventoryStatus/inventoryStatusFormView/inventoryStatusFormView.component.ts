@@ -40,6 +40,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     dfltOpnCntnrTransVal: boolean;
     alwTransAllocLabWorkOnly: boolean;
     defaultForTraceConfig: boolean;
+    preventUseExpiredMaterial: boolean;
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, dataService: DataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
