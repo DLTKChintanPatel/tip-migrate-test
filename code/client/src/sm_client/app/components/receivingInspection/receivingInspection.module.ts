@@ -12,7 +12,7 @@ import { RiWarningModule } from "./riReports/riWarning/riWarning.module";
     BrowserModule,
     RiProcessModule,
     RiFaiReportModule,
-    RiLotCertificationLetterModule
+    RiLotCertificationLetterModule,
     RiWarningModule,
   ],
   entryComponents: []

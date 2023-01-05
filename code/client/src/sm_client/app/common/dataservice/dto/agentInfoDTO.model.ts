@@ -16,7 +16,7 @@ export interface AgentInfoDTO {
     agentOprionsPk?: number;
     agentOptions?: AgentOptions;
     revisedBy?: string;
-    dateRevised?: Date;
+    dateRevised?: Date | string;
     mrpVersion?: string;
     mrpDateRevised?: Date;
     interfaceOptionsString?: string;
