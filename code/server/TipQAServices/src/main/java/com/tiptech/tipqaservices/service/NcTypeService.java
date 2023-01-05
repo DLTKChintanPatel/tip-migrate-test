@@ -39,7 +39,7 @@ import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
-import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
