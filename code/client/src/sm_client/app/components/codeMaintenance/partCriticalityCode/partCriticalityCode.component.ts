@@ -33,7 +33,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        // if (!this.$state.previousState.name.includes("app.codemaintenance.partcriticalitycode")) {
+        // if (!this.$state.previousState.includes("app.codemaintenance.partcriticalitycode")) {
         //     this.domain.clear();
         // }
         

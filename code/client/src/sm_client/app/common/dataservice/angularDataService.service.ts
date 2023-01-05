@@ -1197,6 +1197,10 @@ import { WorkOrderRepairNumListResponseDTO } from './dto/workOrderRepairNumListR
 import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
 import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
 import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
+import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO.model';
+import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
+import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
+import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -4996,6 +5000,22 @@ export class AngularDataService {
 
     getRiRecord(params: RiRecordRequestDTO ) {
         return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
+    }
+
+    getRskTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<RskTypesForReportResponseDTO>('rsk/getRskTypesForReport', params);
+    }
+
+    getApqTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<ApqTypesForReportResponseDTO>('apq/getApqTypesForReport', params);
+    }
+
+    getCmTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<CmTypesForReportResponseDTO>('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params: BaseRequestDTO) {
+        return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
 }
 
