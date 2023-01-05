@@ -2053,7 +2053,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
         if (!this.isNullOrEmpty(riRecord)) {
             params = {
-                "useProjectToProgram": riRecord.wdsProject ? "T" : "F",
+                "useProjectToProgram":  riRecord.wdsProject ? this.domain.riSetup.useProjectToProgram : "F",
                 "project":             riRecord.wdsProject ? riRecord.wdsProject : null
             };
         }
