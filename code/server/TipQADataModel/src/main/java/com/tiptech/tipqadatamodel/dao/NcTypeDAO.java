@@ -1055,7 +1055,7 @@ public class NcTypeDAO extends BaseDAO {
     public List<CaRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<CaRelationDTO> criteria = builder.createQuery(caRelationDTO.class);
+        CriteriaQuery<CaRelationDTO> criteria = builder.createQuery(CaRelationDTO.class);
         Root<NcTypeCaTypeRel> ncTypeCaTypeRelRoot = criteria.from(NcTypeCaTypeRel.class);
         Root<CaTypeHist> caTypeHistRoot = criteria.from(CaTypeHist.class);
         Subquery<Integer> subQuery = criteria.subquery(Integer.class);
