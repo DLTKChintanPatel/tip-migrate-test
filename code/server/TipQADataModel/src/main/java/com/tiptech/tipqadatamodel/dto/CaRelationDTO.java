@@ -18,9 +18,9 @@ public class CaRelationDTO {
     private String businessUnit;
     private String origBusinessUnit;
     
-    public caRelationDTO() {}
+    public CaRelationDTO() {}
     
-    public caRelationDTO(NcTypeCaTypeRel ncTypeCaTypeRel, String typeDesc) {
+    public CaRelationDTO(NcTypeCaTypeRel ncTypeCaTypeRel, String typeDesc) {
         this.type = ncTypeCaTypeRel.getCaType();
         this.typeDesc = typeDesc;
         this.businessUnit = ncTypeCaTypeRel.getBusinessUnit();
