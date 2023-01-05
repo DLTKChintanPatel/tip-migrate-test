@@ -449,7 +449,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     }
 }
 
-interface QueryValues{
+type QueryValues = {
     fmeType?: string[];
     includeInactive?: boolean;
     dateCreatedFrom?: Date;
@@ -479,7 +479,7 @@ interface QueryValues{
     planner?: string;
 }
 
-interface FmeStatus{
+type FmeStatus = {
     value: string; 
     text: string; 
 }
