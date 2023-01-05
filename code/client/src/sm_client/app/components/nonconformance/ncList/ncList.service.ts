@@ -511,13 +511,13 @@ export class NcListService {
                 "alignment": 'center',
                 "dataField": 'ncEndItemSn',
                 "dataType":  'string',
-                "caption":   lang.END_ITEM_SN
+                "caption":   lang["END_ITEM_SN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncModelNumber',
                 "dataType":  'string',
-                "caption":   lang.NC_MODEL_NUMBER
+                "caption":   lang["NC_MODEL_NUMBER"]
             }
         ];
         return columns;

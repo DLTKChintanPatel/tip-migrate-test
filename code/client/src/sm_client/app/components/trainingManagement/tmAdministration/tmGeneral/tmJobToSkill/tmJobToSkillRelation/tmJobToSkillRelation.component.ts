@@ -24,6 +24,8 @@ import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/datase
 
 
 
+
+
 @Component({
     selector: 'tm-job-to-skill-form-view',
     templateUrl: './tmJobToSkillRelation.html'
@@ -438,7 +440,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         });
         this.domain.currentSelectedRelation = newRecord;
         this.changeSelectedRow();
-        getGridInstance(this.tmJobToSkillRelationGridContainer).refresh();
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         let dataGrid = this.dataGrid.getGridInstance();
