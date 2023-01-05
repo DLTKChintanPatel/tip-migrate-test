@@ -13,11 +13,8 @@ export class SnReportsCommonController extends BaseComponentController {
     snReportsService: any;
     domain: SnReportsDomain;
 
-    constructor(name: string,snReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, snReportsDomain: SnReportsDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, null, tipSharedService);
-        this.snReportsService = snReportsService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.domain = snReportsDomain;
+    constructor(name: string, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
     }
 }
 

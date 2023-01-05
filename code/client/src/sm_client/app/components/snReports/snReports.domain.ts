@@ -2,9 +2,6 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { DomainEventTypes } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-
-export type SnReportsDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',

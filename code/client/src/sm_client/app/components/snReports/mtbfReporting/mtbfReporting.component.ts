@@ -32,7 +32,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     domain: SnReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: any;
+    record: MtbfReportingRecord;
     vari: any[];
     readOnly: boolean;
     segmentTypeList: { id: string; name: string; }[];
@@ -70,14 +70,14 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
 
-    constructor(mtbfReportingService: MtbfReportingService, dataService: DataService,
+    constructor(mtbfReportingService: MtbfReportingService,
         snReportsDomain: SnReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-            super("ncReports", mtbfReportingService, dataService, messageDialogBoxService, uiRouter, snReportsDomain, tipSharedService);
+            super("ncReports",  uiRouter, tipSharedService);
 
         this.mtbfReportingService = mtbfReportingService;
         this.domain = snReportsDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
@@ -218,9 +218,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
                 } else {
                     if (!data.gItemMasterList || data.gItemMasterList.length == 0) {
                         this.messageDialogBoxService.show(this.getVariMessage('ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                            setTimeout(() => {
-                                $('#partNumber').focus();
-                            }, 100);
+                            this.doFocus('#partNumber');
                         });
                     }
                 }
@@ -309,3 +307,22 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         }
     }
 }
+
+type MtbfReportingRecord = {
+    dateEvaluateFrom?: string;
+    dateEvaluateTo?: string;
+    eventType?: string;
+    segmentName?: string;
+    segmentType?: string;
+    partNumber?: string;
+    serialNumber?: string;
+    modelNumber?: string;
+    partCriticalityCode?: string;
+    commRefNum?: string;
+    productGroup?: string;
+    programCode?: string;
+    reportType?: string;
+    dataSource?: string;
+    orderBy?: string;
+    partBuyer?: string;
+};

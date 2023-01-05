@@ -12,12 +12,14 @@ import { ModelNumberFindFormModule } from '../../common/findFormAngular/modelNum
 import { ProductGroupFindFormModule } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.module';
 import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+    TipAttributeDirectivesModule,
     TipDateFieldModule,
     TipDownloadFileModule,
     PartNumberFindFormModule,
