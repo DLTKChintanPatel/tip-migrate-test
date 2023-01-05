@@ -222,9 +222,6 @@ public class RiskManagementDAO extends BaseDAO {
                 }
             }
             sql.append("AND (RSK_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            if ((suppliers != null) && !suppliers.isEmpty()){
-                sql.append("AND RSK_RECORD.RSK_SUPPLIER IN (:supplier) \n");
-            }
             if(isSupplierRestricted) {
                 sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("RSK_RECORD", "RSK_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
@@ -244,10 +241,6 @@ public class RiskManagementDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(limit > 0L) {
                 query.setMaxResults(limit);
-            }
-
-            if ((suppliers != null) && !suppliers.isEmpty()){
-                query.setParameterList("supplier", suppliers);
             }
 
             if(getRecordWithOnlyRsksnCondition) {

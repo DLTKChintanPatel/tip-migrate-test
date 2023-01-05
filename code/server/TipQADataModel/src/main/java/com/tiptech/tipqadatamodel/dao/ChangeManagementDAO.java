@@ -88,14 +88,14 @@ public class ChangeManagementDAO extends BaseDAO{
 
     public List<CmListResultDTO> getCmList(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
                                            List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions,
-                                           int limit, boolean showDetail, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, List<String> suppliers) {
+                                           int limit, boolean showDetail, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
         return getCmList(null, supplierSiteCodeMap, customer, businessUnit, buList, cmTypes, qOptions, limit, 0,
-                null, showDetail, loginid, isSupplierRestricted, siteCodeActivated, suppliers);
+                null, showDetail, loginid, isSupplierRestricted, siteCodeActivated);
     }
 
     public List<CmListResultDTO> getCmList(Session session, Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
                                              List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions, int limit,
-                                             long cmsn, List<Long> cmsnList, boolean showDetail, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, List<String> suppliers) {
+                                             long cmsn, List<Long> cmsnList, boolean showDetail, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
         List<CmListResultDTO> response = new ArrayList<>();
         if (qOptions == null) {
             qOptions = new QueryOptionsDTO();
@@ -236,9 +236,6 @@ public class ChangeManagementDAO extends BaseDAO{
                 }
             }
             sql.append("AND (CM_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            if ((suppliers != null) && !suppliers.isEmpty()){
-                sql.append("AND CM_RECORD.CM_SUPPLIER IN (:supplier) \n");
-            }
             if(isSupplierRestricted) {
                 sql.append(" AND (\n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CM_RECORD", "CM_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
@@ -256,10 +253,6 @@ public class ChangeManagementDAO extends BaseDAO{
             NativeQuery query = session.createNativeQuery(sql.toString());
             if (limit > 0L) {
                 query.setMaxResults(limit);
-            }
-
-            if ((suppliers != null) && !suppliers.isEmpty()){
-                query.setParameterList("supplier", suppliers);
             }
 
             if (getRecordWithOnlyCmsnCondition) {
