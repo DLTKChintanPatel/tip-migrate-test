@@ -1193,6 +1193,9 @@ import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO
 import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
 import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
 import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
+import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4992,6 +4995,18 @@ export class AngularDataService {
 
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
+    }
+
+    getFactoryDispCommentsData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
+    }
+
+    deleteFactoryToDispositionComment(params: FactoryDispCommentlRelDeleteRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/deleteFactoryToDispositionComment', params);
+    }
+
+    saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
     }
 }
 
