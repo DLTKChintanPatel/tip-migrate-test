@@ -1,4 +1,4 @@
-// LINT_TAG E369C7351044294D260FADCE56563C96193BA8500A1EF9DDEC9B2DBEB6E8EBCD
+// LINT_TAG 69317846800FB11E617A8EEABD8B99982CF2F97524AD299CC75818F87AE6212E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2675,6 +2675,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.messageDialogBoxService.show("MAX_NC_LINES", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        this.dataModified();
 
         //this.validateNclinesData().then( () => {
         this.saveData().then( () => {
@@ -2847,6 +2848,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.messageDialogBoxService.show("YOU_ARE_DELETING_AN_ITEM_FROM_THIS_NONCONFORMANCE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.dataModified();
                         this.ncData.nclines.splice( this.scope.currentNumber, 1 );
                         if ( this.scope.currentNumber > 0 ) {
                             this.scope.currentNumber--;
