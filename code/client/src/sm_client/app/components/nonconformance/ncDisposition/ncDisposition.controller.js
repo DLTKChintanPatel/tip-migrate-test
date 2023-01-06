@@ -1,4 +1,4 @@
-// LINT_TAG 88B2C0C2D80C659BA82FE02B45CF11EDEA34C9951CDC4B63A5DC71C816A82FF0
+// LINT_TAG 22514B01F4C1CE6D1CC2DC577649E3FB587CEA0B06CFA394994DF4DD905FAC82
 
 'use strict';
 import $log from 'hlog';
@@ -2985,6 +2985,7 @@ class ncDispositionController extends NonconformanceController {
     clickAddLetter () {
         $log.info('clickAddLeter');
         angular.element('#letterSelect').modal('hide');
+        this.dataModified();
         let self = this;
         if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
             this.saveData().then(() => {
@@ -3191,6 +3192,7 @@ class ncDispositionController extends NonconformanceController {
     clickWarningYesDelete() {
         angular.element( '#warningMessYesNoNcDispDelete' ).modal( 'hide' );
         if ( this.scope.currentNumber > -1 ) {
+            this.dataModified();
             let index = this.scope.currentNumber;
             this.ncData.nclinesD.splice( index, 1 );
             index = index - 1;
@@ -5547,7 +5549,7 @@ class ncDispositionController extends NonconformanceController {
 
     cancleDisable() {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'
-            || this.readOnlyForSupplierRestrictedUser;
+            || this.readOnlyForSupplierRestrictedUser || this.domain.lockedByOther;
         return isDisable;
     }
 

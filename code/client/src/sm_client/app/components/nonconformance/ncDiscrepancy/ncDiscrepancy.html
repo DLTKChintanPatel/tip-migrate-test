@@ -15,15 +15,16 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit 
-                    || vm.readOnlyForSupplierRestrictedUser || !vm.domain.userHasEditAccess" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
+                    || vm.readOnlyForSupplierRestrictedUser || !vm.domain.userHasEditAccess || vm.domain.lockedByOther" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
                     ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.domain.userHasEditAccess || !vm.canDeleteLetter() || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
+                <button class="btn btn-default" ng-disabled="!vm.domain.userHasEditAccess || !vm.canDeleteLetter() || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit
+                    || vm.domain.lockedByOther" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
                     ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || !vm.domain.relatedNcTypeAllowsEdit" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || !vm.domain.relatedNcTypeAllowsEdit || vm.domain.lockedByOther" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
                     ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>

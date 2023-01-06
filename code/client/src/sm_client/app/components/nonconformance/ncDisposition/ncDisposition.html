@@ -15,11 +15,11 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit 
-                    || vm.readOnlyForSupplierRestrictedUser"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
+                    || vm.readOnlyForSupplierRestrictedUser || vm.domain.lockedByOther"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit
-                    || vm.readOnlyForSupplierRestrictedUser"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
+                    || vm.readOnlyForSupplierRestrictedUser || vm.domain.lockedByOther"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || vm.cancleDisable()"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
