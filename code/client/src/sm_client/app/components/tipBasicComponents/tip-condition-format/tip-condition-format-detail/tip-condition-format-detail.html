@@ -1,25 +1,27 @@
 <!-- --ignore-html-conversion -->
 <!-- Condition Format: Detail View -->
-<div class="row" [hidden]="showList">
+<div [hidden]="!isNew"><h4>{{lang.get("NEW_CONDITION")}}</h4></div>
+<div [hidden]="isNew"><h4>{{lang.get("EDIT_CONDITION")}}</h4></div>
+<div class="row">
     <div class="col-sm-12" >
-        <label>{{lang.DESCRIPTION}}</label>
+        <label>{{lang.get("DESCRIPTION")}}</label>
         <input type="text" style="width:70%" maxlength="255" [(ngModel)]="currentCondition.formatName" [disabled]="!isNew" name="none" autocomplete="off"/>
         <div class="pull-right" style="margin-bottom: 10px">
-            <button type="button" class="btn btn-sm btn-default"  (click)="cancelCF()">{{lang.CANCEL}}</button>
-            <button type="button" class="btn btn-sm btn-default"  (click)="saveCF()">{{lang.OK}}</button>
+            <button type="button" class="btn btn-sm btn-default"  (click)="cancelCondition()">{{lang.get("CANCEL")}}</button>
+            <button type="button" class="btn btn-sm btn-default"  (click)="saveCondition()">{{lang.get("OK")}}</button>
         </div>
     </div>
     <div class="col-sm-12 col-md-6" [hidden]="moduleType == 'NC' || moduleType == 'CA'" >
     
         <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="currentCondition.sendEmail" />
-        <label>{{lang.SEND_EMAIL_TO_RECIPIENTS}}</label>
+        <label>{{lang.get("SEND_EMAIL_TO_RECIPIENTS")}}</label>
         <div [hidden]="currentCondition.sendEmail == 'F'" class="row" style="padding-top: 7px">
             <div class="col-md-12">
-                <div><h4>{{lang.EMAIL_TEMPLATE}}</h4></div>
+                <div><h4>{{lang.get("EMAIL_TEMPLATE")}}</h4></div>
             </div>
             <div class="col-md-12">
                 <input type="text" [(ngModel)]="currentCondition.notifiTemplt" class="form-control" [readonly]="false" autocomplete="off" name="none"/>
-                <span (click)="openNotificationTemplateFindForm(moduleType)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                <span (click)="openNotificationTemplateFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -29,12 +31,12 @@
     <div class="col-sm-12 col-md-6" [hidden]="currentCondition.sendEmail == 'F'">
         <div class="row">
             <div class="pull-right">
-                <button class="btn btn-md btn-sm btn-primary" (click)="openLoginFindForm(true)">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary" (click)="openLoginFindForm(true)">{{lang.get("INSERT_MULTIPLE")}}</button>
                 <button class="btn" title="New" 
                      (click)="openLoginFindForm(false)"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" [disabled]="deleteDisable"
-                    (click)="openDeleteConfirmModal()"><i
+                    (click)="openRecipientDeleteConfirmModal()"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="cancelDisable"
                      (click)="cancelChangeLoginIdList()"><i
@@ -42,7 +44,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-12"><h4>{{ vari[0].EMAIL_RECIPIENTS }}</h4></div>
+            <div class="col-sm-12"><h4>{{ lang.get("EMAIL_RECIPIENTS") }}</h4></div>
         </div>
         <div class="row">
             <tip-grid-angular
@@ -57,9 +59,9 @@
         </div>
     </div>
     <div class="col-sm-12" [hidden]="showMessage">
-        <h4>{{lang.CONDITIONS}}</h4>
+        <h4>{{lang.get("CONDITIONS")}}</h4>
         <div class="form-group" [class]="{'col-xs-12': row.width == null}" *ngFor="let row of rows">
-            <div class="row" [style]="{{getSpace(row)}}">
+            <div class="row" [ngStyle]="getSpace(row)">
                 <hr *ngIf="row.type == 'group'">
                 <div *ngFor="let element of row.elements; let i = index">
                     <div class="form-group {{element.width}}">
@@ -67,18 +69,24 @@
                     </div>
                 </div>\
                 <div class="col-xs-12 col-sm-6 col-md-3">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang.ADD_CRITERIA"><i class="fa fa-plus"></i></button>
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang.ADD_GROUP"><i class="fa fa-code"></i></button>
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang.DELETE" *ngIf="row.type != 'group'"><i class="fa fa-minus"></i></button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang.get('ADD_CRITERIA')">
+                        <i class="fa fa-plus"></i>
+                    </button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang.get('ADD_GROUP')">
+                        <i class="fa fa-code"></i>
+                    </button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang.get('DELETE')" *ngIf="row.type != 'group'">
+                        <i class="fa fa-minus"></i>
+                    </button>
                 </div>
             </div>  
         </div>                             
     </div>
     <div class="col-sm-12" [hidden]="showMessage">
-        <h4>{{lang.FORMATTING}}</h4>
+        <h4>{{lang.get("FORMATTING")}}</h4>
         <div class="row">
             <div class="col-sm-3">
-                <input type="checkbox" (ngModelChange)="fillColor()" [(ngModel)]="fillOn"/><label>{{lang.SET_ROW_COLOR}}</label>
+                <input type="checkbox" (ngModelChange)="fillColor()" [(ngModel)]="fillOn"/><label>{{lang.get("SET_ROW_COLOR")}}</label>
             </div>
             <div class="col-sm-3">
                 <dx-color-box
@@ -90,7 +98,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <input type="checkbox" (ngModelChange)="textColor()" [(ngModel)]="textOn"/><label>{{lang.SET_FONT_COLOR}}</label>
+                <input type="checkbox" (ngModelChange)="textColor()" [(ngModel)]="textOn"/><label>{{lang.get("SET_FONT_COLOR")}}</label>
             </div>
             <div class="col-sm-3">
                 <dx-color-box
@@ -105,9 +113,10 @@
 
 
 <tip-login-id-find-form
-    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+    [lang]="lang" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
 </tip-login-id-find-form>
 
 <tip-notification-template-find-form 
-    [lang]="lang" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)">
+    [lang]="lang" [moduleType]="moduleType" [templateDescriptionFromParent]="conditionFormatTemplate" 
+    (onOkClicked)="notificationTemplateGridClickOK($event)" *ngIf="notificationTemplateFindForm.componentLoaded">
 </tip-notification-template-find-form>

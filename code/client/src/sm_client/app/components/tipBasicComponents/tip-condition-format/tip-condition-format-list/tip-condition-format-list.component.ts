@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatListRequestDTO.model';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
-import { ConditionalFieldItem, ConditionalFormatItem, EditEvent } from '../tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatEditType } from '../tip-condition-format.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,14 +20,13 @@ export class TipConditionFormatListComponent implements AfterViewInit {
     @Input() lang: Map<string, string>;
     @Input() columns: ConditionalFieldItem[];
     @Output() add = new EventEmitter();
-    @Output() edit = new EventEmitter<EditEvent>();
+    @Output() edit = new EventEmitter<ConditionFormatEditType>();
     @Output() clone = new EventEmitter<ConditionalFormatItem>();
     @Output() hide = new EventEmitter();
     @Output() enable = new EventEmitter<ConditionalFormatItem>();
 
     savedConditions: ConditionalFormatItem[] = [];
     currentCondition: ConditionalFormatItem = null;
-
     
     constructor(private tipSharedService: TipSharedService) {
     }
@@ -36,11 +35,11 @@ export class TipConditionFormatListComponent implements AfterViewInit {
         this.getSavedCF();
     }
 
-    getSavedCF() {
+    getSavedCF(): void {
         let params: ConditionalFormatListRequestDTO = {
             "moduleType": this.moduleType
         };
-        return this.tipSharedService.angularDataService.getConditionalFormatList(params).pipe(map(response => response.body)).subscribe(data => {
+        this.tipSharedService.angularDataService.getConditionalFormatList(params).pipe(map(response => response.body)).subscribe(data => {
             $log.info("getConditionalFormatList: ", data);
             if (data.message) {
                 this.hide.emit();
@@ -51,7 +50,7 @@ export class TipConditionFormatListComponent implements AfterViewInit {
         });
     }
 
-    populateCFList(list: ConditionalFormat[], recipientList:  Map<string, ConditionalFormatEmailRecipientDTO[]>) {
+    populateCFList(list: ConditionalFormat[], recipientList:  Map<string, ConditionalFormatEmailRecipientDTO[]>): void {
         this.savedConditions = [];
 
         if (list && list.length > 0) {
@@ -89,23 +88,23 @@ export class TipConditionFormatListComponent implements AfterViewInit {
         }
     }
 
-    getFormattingConditions() {
+    getFormattingConditions(): ConditionalFormatItem[] {
         return this.savedConditions;
     }
     
-    hasMessage(condition: ConditionalFormatItem) {
+    hasMessage(condition: ConditionalFormatItem): boolean {
         return condition && (condition.sendEmail == 'T' || condition.sendSms == 'T');
     }
 
-    okClicked() {
+    okClicked(): void {
         this.hide.emit();
     }
 
-    addClicked() {
+    addClicked(): void {
         this.add.emit();
     }
 
-    enableCondition(condition: ConditionalFormatItem, index: number) {
+    enableCondition(condition: ConditionalFormatItem, index: number): void {
         this.enable.emit(condition);
         // clear other checks
         if (condition.enabled == 'T') {
@@ -117,22 +116,21 @@ export class TipConditionFormatListComponent implements AfterViewInit {
         }
     }
 
-    editCondition(condition: ConditionalFormatItem, type: string) {
+    editCondition(condition: ConditionalFormatItem, type: string): void {
         this.edit.emit({"condition": condition, "type": type});
     }
     
-    cloneCondition(condition: ConditionalFormatItem) {
+    cloneCondition(condition: ConditionalFormatItem): void {
         this.clone.emit(condition);
     }
 
-    removeCondition(condition: ConditionalFormatItem) {
+    removeCondition(condition: ConditionalFormatItem): void {
         $log.info("removeCF: ", condition);
         this.currentCondition = lodash.cloneDeep(condition);
         showModal("deleteConditionModal");
     }
 
-    deleteCondition() {
-        var self = this;
+    deleteCondition(): void {
         var params = {
             "formatName": this.currentCondition.formatName,
             "moduleType": this.moduleType,

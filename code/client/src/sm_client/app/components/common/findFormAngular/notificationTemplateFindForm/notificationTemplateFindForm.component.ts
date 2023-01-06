@@ -25,17 +25,17 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class NotificationTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() shouldIncludeActionItem: any;
+    @Input() shouldIncludeActionItem: boolean = false;
     @Input() templateDescriptionFromParent: string;
     @Input() moduleType: string;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<NotificationTemplateFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GNotificationTemplate> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild('notificationTemplateFindForm', { static: false }) notificationTemplateFindForm: ElementRef;
@@ -43,7 +43,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @ViewChild('insertFieldModalFindForm', { static: false }) insertFieldModalFindForm: ElementRef;
     @ViewChild('templateEditorContainerFindForm', { static: false }) templateEditorContainerFindForm: ElementRef;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    currentSelectedTemplate: any;
+    currentSelectedTemplate: GNotificationTemplate;
     notificationTemplate: {};
     templateList: GNotificationTemplate[];
     template: GNotificationTemplate;
@@ -155,7 +155,6 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         this.currentSelectedTemplate = {
             ...this.currentSelectedTemplate,
             "description":             '',
-            "contentMtsn":             0,
             "gNotificationTemplatePk": 0,
         };
         this.newRecord = true;
@@ -865,3 +864,5 @@ const ELEMENT_TYPE = {
     "EDITOR":  'editor',
     "SUBJECT": 'subject',
 };
+
+export type NotificationTemplateFindFormEvent = GNotificationTemplate;
