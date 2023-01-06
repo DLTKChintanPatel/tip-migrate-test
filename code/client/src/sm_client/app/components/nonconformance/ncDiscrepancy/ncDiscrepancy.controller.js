@@ -2604,6 +2604,11 @@ class ncDiscrepancyController extends NonconformanceController {
         this.userClickedOkayForNcDescWarning = [];
         this.userClickedOkayForNcInvestWarning = [];
 
+        //Adding in screen view only flag for onNotificationArrived not setting child variables.
+        if (this.domain.lockedByOther) {
+            this.setScreenViewOnly(false);
+        }
+
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.ncLineItem = this.getNCLine( index );

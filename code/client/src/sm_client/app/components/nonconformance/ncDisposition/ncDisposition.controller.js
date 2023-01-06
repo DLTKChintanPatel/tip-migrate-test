@@ -2917,6 +2917,10 @@ class ncDispositionController extends NonconformanceController {
         $log.info( 'setActiveRecord' );
         this.userClickedOkayForNcInvestWarning = [];
         if ( !this.isNullOrEmpty( this.ncData.nclinesD ) && index != this.scope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length ) {
+            //Adding in screen view only flag for onNotificationArrived not setting child variables.
+            if (this.domain.lockedByOther) {
+                this.setScreenViewOnly(false);
+            }
             // No need to hit the server if we can't edit the data
             if ( this.isStatusViewOnly ) {
                 this.ncLineItem = this.getNCLine( index );
