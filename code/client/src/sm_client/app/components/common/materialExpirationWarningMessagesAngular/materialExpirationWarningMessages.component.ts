@@ -1,3 +1,4 @@
+'use strict';
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
@@ -7,7 +8,7 @@ import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 @Component({
-    selector: 'material-expiration-warning-messages',
+    selector: 'tip-material-expiration-warning-messages',
     templateUrl: './materialExpirationWarningMessages.html'
 })
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
