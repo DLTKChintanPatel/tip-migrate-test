@@ -1,12 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RiWarningCommonController } from '../RiWarningCommon.controller';
+import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { RiWarningScheduleService } from './riWarningSchedule.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { RiWarningDomain } from '../riWarning.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import angular from 'angular';
 import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
 import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
 import lodash from 'lodash';
@@ -17,7 +15,6 @@ import lodash from 'lodash';
   })
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
     riWarningScheduleService: RiWarningScheduleService;
-    dataService: DataService;
     domain: RiWarningDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,23 +30,35 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
     enableDisableBtn: string;
     ScheduleIntervalNumber: number;
     OriginalTRIWarningOptions: { [key: string]: any};
-    ScheduleDay: any;
-    ScheduleDate: any;
-    ScheduleTime: any;
+    ScheduleDay: string;
+    ScheduleDate: number;
+    ScheduleTime: string;
     queryData: AgentInfoDTO;
     PageContent: string;
     tRIWarningOptions: TRIWarningOptions;
     interfaceServer: string[];
 
-    constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, dataService: DataService, 
+    constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riwarningschedule', dataService, uiRouter, riWarningDomain, tipSharedService);
+        super('riwarningschedule', uiRouter, riWarningDomain, tipSharedService);
         this.riWarningScheduleService = riWarningScheduleService;
-        this.dataService = dataService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.initializeVariables();
+        this.getServerInfo();
+        this.getAgentDetailRiWarningSchedule();
+    }
+    
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
 
+    initializeVariables() {
         this.recordEdited = false;
         this.tRIWarningOptions = {};
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
@@ -62,16 +71,6 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         this.interfaceServer = [];
         this.screenIsViewOnly = this.domain.accessType != 'E';
         this.queryData = {};
-    }
-    
-    ngOnInit(): void {
-        super.onInit();
-        this.getServerInfo();
-        this.getAgentDetailRiWarningSchedule();
-    }
-    
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     valueChanged() {
@@ -142,15 +141,24 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             }
         }
         i++;
-        this.ScheduleTime = new Date();
-        this.ScheduleTime.setHours(hh, mm, ss, 0);
+        this.ScheduleTime = '' + (hh < 10 ? '0' : '') + hh + ':' +
+                            (mm < 10 ? '0' : '') + mm + ':' +
+                            (ss < 10 ? '0' : '') + ss;
+                            
+        // this.ScheduleTime.setHours(hh, mm, ss, 0);
     }
 
     convertTimeToString() {
-        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
-        const minutes = this.ScheduleTime.getMinutes();
-        const seconds = this.ScheduleTime.getSeconds();
-        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        let detailedTime = new Date();
+        let timeList = this.ScheduleTime.split(':');
+        let hh = Number.parseInt(timeList[0]);
+        let mm = Number.parseInt(timeList[1]);
+        let ss = Number.parseInt(timeList[2]);
+        detailedTime.setHours(hh, mm, ss, 0)
+        const hours = (detailedTime.getHours() % 12) ? detailedTime.getHours() % 12 : 12;
+        const minutes = detailedTime.getMinutes();
+        const seconds = detailedTime.getSeconds();
+        const suffix = (detailedTime.getHours() > 11) ? 'PM' : 'AM';
         return '' +
             (hours < 10 ? '0' : '') +
             hours +
@@ -202,7 +210,6 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             "agentServer":    this.queryData.agentServer
         };
         this.riWarningScheduleService.saveAgentsInfo(params)
-            // .subscribe(result => result.data)
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -224,10 +231,6 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         this.setScheduleTime();
     }
 
-    showWarningMessage(message) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    }
-
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
             let params = {
@@ -237,7 +240,6 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
                 "businessUnit":  this.queryData.businessUnit
             };
             this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params)
-                // .then(result => result.data)
                 .subscribe(data => {
                     if (data.messageType == 'ERROR' && data.message) {
                         this.showWarningMessage(data.message);
@@ -259,7 +261,6 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             "mrpType":          this.queryData.mrpType
         };
         this.riWarningScheduleService.changeAgentStatus(params)
-            // .then(result => result.data)
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

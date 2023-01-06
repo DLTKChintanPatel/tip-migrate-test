@@ -3,7 +3,7 @@ import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { RiWarningCommonController } from './RiWarningCommon.controller';
+import { RiWarningCommonController } from './riWarningCommon.controller';
 import { RiWarningDomain } from './riWarning.domain';
 import { RiWarningService } from './riWarning.service';
 
@@ -13,21 +13,19 @@ import { RiWarningService } from './riWarning.service';
   })
 export class RiWarning extends RiWarningCommonController implements OnInit, OnDestroy{
     riWarningService: RiWarningService;
-    dataService: DataService;
     domain: RiWarningDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, dataService: DataService, 
+    constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, 
             messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-            super('riwarning', dataService, uiRouter, riWarningDomain, tipSharedService);
+            super('riwarning', uiRouter, riWarningDomain, tipSharedService);
         this.riWarningService = riWarningService;
-        this.dataService = dataService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        this.domain.accessType = this.dataService.getUser().getUserData().menuAccessMap.RIfrmRiWarning36.accessType;
+        this.domain.accessType = this.tipSharedService.dataService.getUser().getUserData().menuAccessMap.RIfrmRiWarning36.accessType;
     }
     ngOnInit(): void {
         super.onInit();

@@ -7,8 +7,6 @@ import { TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/generic
 
 export type RiWarningDomainEventTypes = "";
 
-const AP = new WeakMap();
-
 @Injectable({
     providedIn: 'root',
 })
@@ -27,8 +25,6 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
     constructor() {
         super();
         this.clear();
-        // this.mapSource = [];
-        // this.memoMap = new Map();
         this.customTabSettings = this.getTabSettings();
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.riwarning', this.customTabSettings);
 
@@ -43,7 +39,6 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
     }
 
     clear() {
-        AP.set(this, {});
     }
 
     getTabSettings() {

@@ -1,12 +1,9 @@
-import { RiWarningCommonController } from '../RiWarningCommon.controller';
+import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import angular from 'angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiWarningDomain } from '../riWarning.domain';
-import { RiWarningRecipientService } from './riWarningRecipient.service';
 import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
 import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
@@ -19,6 +16,7 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import lodash from 'lodash';
+import { RiWarningRecipientService } from './riWarningRecipient.service';
 
 @Component({
     selector: 'ri-warning-recipient',
@@ -47,17 +45,37 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
     gridData: FindFormLoginIdDTO[];
     gridHelper: GridHelper;
     gridConfig: TipGridConfig<FindFormLoginIdDTO>;
-    countryCodeGridDataSource: TipGridDataSource<any>;
     gridDataSource: TipGridDataSource<any>;
 
-    constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, dataService: DataService, 
+    constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, 
             messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riwarningrecipient', dataService, uiRouter, riWarningDomain, tipSharedService);
+        super('riwarningrecipient', uiRouter, riWarningDomain, tipSharedService);
         this.domain = riWarningDomain;
-        this.dataService = dataService;
         this.riWarningRecipientService = riWarningRecipientService;
         this.messageDialogBoxService = messageDialogBoxService;
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.initializeVariables();
+    }
 
+    
+    ngAfterViewInit(): void {
+        this.domain.dataGrid = this.dataGrid;
+        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentRiWarningRecipientGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain),
+            );
+        this.loadGridData();
+    }
+
+    initializeVariables() {
         this.isCreatingNewRecipient = false;
         this.isDataModified = false;
         this.btnState = {
@@ -76,24 +94,6 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_WARNING_RECIPIENT_GENERIC_NAME;
         this.gridData = [];
         this.isScreenReadOnly = this.domain.accessType != 'E';
-    }
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngAfterViewInit(): void {
-        this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        this.gridDataSource = new TipGridDataSource(
-            this.domain.getOriginalGridData.bind(this.domain),
-            this.domain.getCurrentRiWarningRecipientGridResults.bind(this.domain),
-            this.domain.getCurrentSelectedRecord.bind(this.domain),
-            this.domain.getCurrentRecordIndex.bind(this.domain),
-            this.domain.setCurrentGridResults.bind(this.domain),
-            this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain),
-        );
-        this.loadGridData();
     }
 
     ngOnDestroy(): void {
@@ -191,15 +191,6 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             if (this.isDataModified == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
             }
-        };
-
-        gridConfig.onEditorPreparing = (e) => {
-            // if (e.dataField == "loginId") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         e.row.data.loginId = args.value;
-            //         this.isDataModified = true;
-            //     };
-            // }
         };
 
         return gridConfig;
@@ -312,7 +303,6 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             "updateOptions":  false
         };
         this.riWarningRecipientService.saveAgentsInfo(params)
-            // .then(result => result.data)
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
