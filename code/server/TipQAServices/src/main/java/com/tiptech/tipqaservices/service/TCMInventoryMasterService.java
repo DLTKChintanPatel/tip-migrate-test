@@ -1,4 +1,4 @@
-// LINT_TAG 9320D76DBAF64020888DDF4E14F436BEBC4B3E9E1BB083289835412F354D8E59
+// LINT_TAG C8EAF7AA77137F79A5CD82DF467E2A33E00D031739FF19F83F8868F28594D189
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2888,6 +2888,8 @@ public class TCMInventoryMasterService {
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null, null);
         if(isNull(transactionRecord) || (!"OUT".equals(transactionRecord.getStatusType()) && (oldSnTransactionSn == null || oldSnTransactionSn == 0))|| insertedLower){
             transactionRecord = new TcmTransaction();
+            ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
+            transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
         }
 
         if(oldSnTransactionSn == null || oldSnTransactionSn == 0) {
@@ -2927,9 +2929,6 @@ public class TCMInventoryMasterService {
 
 
         transactionRecord.setWorkOrder(materialAllocation.getWorkOrder());
-
-        ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
-        transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
 
         return transactionRecord;
     }
