@@ -58,7 +58,7 @@ export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnIn
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelFactoryCode";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
+        this.gridContainerGenericName = this.enums.CA_TYPE_REL_FACTORY_CODE_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

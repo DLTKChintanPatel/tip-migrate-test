@@ -1204,6 +1204,10 @@ import { CaTypeFactoryCdRelListResponseDTO } from './dto/caTypeFactoryCdRelListR
 import { CaTypeFactoryCdRelUpdateSaveRequestDTO } from './dto/caTypeFactoryCdRelUpdateSaveRequestDTO.model';
 import { CaTypeFactoryCdRelUpdateSaveResponseDTO } from './dto/caTypeFactoryCdRelUpdateSaveResponseDTO.model';
 import { CaTypeFactoryCdRelRequestDTO } from './dto/caTypeFactoryCdRelRequestDTO.model';
+import { CaTypeProcessCdRelListResponseDTO } from './dto/caTypeProcessCdRelListResponseDTO.model';
+import { CaTypeProcessCdRelUpdateSaveRequestDTO } from './dto/caTypeProcessCdRelUpdateSaveRequestDTO.model';
+import { CaTypeProcessCdRelUpdateSaveResponseDTO } from './dto/caTypeProcessCdRelUpdateSaveResponseDTO.model';
+import { CaTypeProcessCdRelRequestDTO } from './dto/caTypeProcessCdRelRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -5034,6 +5038,18 @@ export class AngularDataService {
 
     deleteCaTypeFactoryCdRelRecord(params: CaTypeFactoryCdRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getCaTypeProcessCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeProcessCdRelListResponseDTO>('ca/getCaTypeProcessCdRelList', params);
+    }
+
+    updateSaveCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeProcessCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeProcessCdRelRecord', params);
+    }
+
+    deleteCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeProcessCdRelRecord', params);
     }
 }
 
