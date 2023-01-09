@@ -8,7 +8,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
@@ -21,7 +21,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritResponseDTO.model';
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CommodityToCommonRelationService } from '../commodityToCommonRelation.service';
 
 @Component({

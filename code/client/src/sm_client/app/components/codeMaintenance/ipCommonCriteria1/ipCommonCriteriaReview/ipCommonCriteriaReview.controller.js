@@ -55,7 +55,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
+        this.critRecord = !this.objectIsEmpty(this.ipcommoncriteriadomain.modifiedCritRecord) ? lodash.cloneDeep( this.ipcommoncriteriadomain.modifiedCritRecord ) : lodash.cloneDeep( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
             this.dateApproved = this.dateToFrmtDateDetailed(this.critRecord.dateApproved);
             this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);

@@ -1189,6 +1189,19 @@ import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO
 import { IpCommodityToCommonCritRequestDTO } from './dto/ipCommodityToCommonCritRequestDTO.model';
 import { IpCommodityToCommonCritListRequestDTO } from './dto/ipCommodityToCommonCritListRequestDTO.model';
 import { IpCommodityCodeToCommonCriteriaResponseListDTO } from './dto/ipCommodityCodeToCommonCriteriaResponseListDTO.model';
+import { QueryIpCommonCriteriaRequestDTO } from './dto/queryIpCommonCriteriaRequestDTO.model';
+import { SaveIpCommonCriteriaRequestDTO } from './dto/saveIpCommonCriteriaRequestDTO.model';
+import { IPSetupResponseDTO } from './dto/iPSetupResponseDTO.model';
+import { IpCommonCriteriaBaseRequestDTO } from './dto/ipCommonCriteriaBaseRequestDTO.model';
+import { IpCriteriaReqToolListRequestDTO } from './dto/ipCriteriaReqToolListRequestDTO.model';
+import { IpCriteriaReqToolListResponseDTO } from './dto/ipCriteriaReqToolListResponseDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from './dto/defaultListsForCriteriaRequestDTO.model';
+import { IpCriteriaDetailDropDownInfoResponseDTO } from './dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
+import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
+import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
+import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from './dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
+import { ValidatePermissionToDeleteRequestDTO } from './dto/validatePermissionToDeleteRequestDTO.model';
+import { ValidatePermissionToDeleteResponseDTO } from './dto/validatePermissionToDeleteResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1522,6 +1535,42 @@ export class AngularDataService {
         }
     }
     /** End Date Services */
+
+    // doGetFromExternalUrl(api, queryData, hideLoadPanel) {
+    //     const url = api + '?' + $.param(queryData);
+    //     $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
+    //     this.updateRequests(hideLoadPanel);
+    //     const queryJson = angular.toJson(queryData);
+    //     return HTTP.get(this).get(url, queryJson).then(data => {
+    //         this.updateReponses(hideLoadPanel);
+    //         return data.data;
+    //     }, response => {
+    //         $log.error('Server Request Error: ', response);
+    //         $log.info('response: ', response.statusText);
+    //         if (response.status == 401 || response.statusText == 'Unauthorized') {
+    //             showModal('#loggedoutMessage') //Modal will redirect user to home.html
+    //         }
+    //         this.updateReponses(hideLoadPanel);
+    //         return Q.get(this).reject(response);
+    //     });
+    // }
+
+    // updateReponses(hideLoadPanel) {
+    //     if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
+    //         this.xhr--;
+    //         if (this.xhr < 0) {
+    //             this.xhr = 0;
+    //         }
+    //         if (this.xhr == 0) {
+    //             this.hideLoadPanel();
+    //         }
+    //     }
+    // }
+
+    // hideLoadPanel() {
+    //     $("#myLoadPanel").dxLoadPanel("instance").hide();
+    // }
+
 
     // server calls
     getCountryCodeQueryResult(params: CountryCodeQueryRequestDTO) {
@@ -4981,5 +5030,41 @@ export class AngularDataService {
     deleteIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
         return this.doPut<BaseDTO>('deleteIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
+
+    getIpSetup(params: any) {
+        return this.doPut<IPSetupResponseDTO>('ip/setup', params);
+    }
+
+    queryIpCommonCriteria(params: QueryIpCommonCriteriaRequestDTO) {
+        return this.doPut<FindFormIpCommonCriteriaResponseDTO>('find/queryIpCommonCriteriaList', params);
+    }
+
+    saveIpCommonCriteria(params: SaveIpCommonCriteriaRequestDTO) {
+        return this.doPut<SaveIpCommonCriteriaRequestDTO>('ipMaintenance/saveIpCommonCriteria', params);
+    }
+
+    deleteIpCommonCriteria(params: IpCommonCriteriaBaseRequestDTO) {
+        return this.doPut<BaseDTO>('ipMaintenance/deleteIpCommonCriteria', params);
+    }
+
+    getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
+        return this.doPut<IpCriteriaReqToolListResponseDTO>("ip/getIpCriteriaReqToolList", params);
+    }
+    getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
+        return this.doPut<IpCriteriaDetailDropDownInfoResponseDTO>('ipMaintenance/getSpecCritDetailDropDownInfo', params);
+    }
+
+    getAqlSampleList(params: GetAQLListRequestDTO) {
+        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
+    }
+
+    getIpCommonCriteriaHistory(params: IpCommonCriteriaBaseRequestDTO) {
+        return this.doPut<GetIpCommonCriteriaHistAuditTrailResponseDTO>('ipMaintenance/getIpCommonCriteriaHistory', params);
+    }
+
+    validatePermissionToDelete(params: ValidatePermissionToDeleteRequestDTO) {
+        return this.doPut<ValidatePermissionToDeleteResponseDTO>('ac/validatePermissionToDelete', params);
+    }
+
 }
 

@@ -674,6 +674,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName",
    IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer",
    IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName",
+
+     // IP Common Criteria
+     IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer",
+     IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList",
+     IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer",
+     IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList",
+
+     REQUIRED_TOOLS_GRID_CONTAINER = "requiredToolsGridContainer",
+     REQUIRED_TOOLS_GENERIC_NAME = "requiredToolsGenericName",
+
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -46,9 +46,9 @@ class BaseComponentController {
     stateToList: string[];
     selectBoxInstance: {};
     selectedGridLayoutConfig: {};
-    gridConfigList: {};
     configListMap: {};
     securityGroups: {};
+    gridConfigList: any;
     enums: Enums;
     unloadHandler: () => void;
     beforeunloadHandler: () => void;

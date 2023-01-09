@@ -1,0 +1,37 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { ipCommonCriteriaDetailState } from './ipCommonCriteriaDetail.state';
+import { IpCommonCriteriaDetail } from './ipCommonCriteriaDetail.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
+import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    GridModule,
+    AssetNumberFindFormModule,
+    AssetFamilyFindFormModule,
+    TipInfoDrilldownModule,
+    TipAttachmentBarModule,
+    DxHtmlEditorModule,
+    TipAttributeDirectivesModule,
+    UIRouterModule.forChild({
+      states: [
+        ipCommonCriteriaDetailState
+      ]
+    }),
+  ],
+  declarations: [IpCommonCriteriaDetail]
+})
+class IpCommonCriteriaDetailModule { }
+
+export { IpCommonCriteriaDetailModule };

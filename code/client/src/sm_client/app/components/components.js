@@ -1,4 +1,4 @@
-// LINT_TAG 48173CD539B4905494D5C9C7AFDE3E01CA198A8DF380FD77AC5F411B9FBACE03
+// LINT_TAG BF924972D2F6B7FA662862CEA5046D5BBD892477E02BD38E731CFFD37734B2C9
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -30,7 +30,7 @@ import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
-import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
+// import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
@@ -219,7 +219,7 @@ export default angular.module('app.components', [
     serialAssign.name,
     'app.documentviewer',
     'app.specificcriteria',
-    'app.ipcommoncriteria',
+    // 'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',

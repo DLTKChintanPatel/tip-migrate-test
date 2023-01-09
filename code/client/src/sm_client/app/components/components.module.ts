@@ -72,6 +72,7 @@ import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVari
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
+import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 
 
 @NgModule({
@@ -148,6 +149,7 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
     FailureModeEffectsModule,
     NcTypeSetupModule,
     CommodityToCommonRelationModule,
+    IpCommonCriteriaModule
   ],
   entryComponents: []
 })
