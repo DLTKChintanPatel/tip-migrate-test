@@ -15,13 +15,14 @@ import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import lodash from 'lodash';
 import { GDepartmentToAprovalRelationsDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import DataSource from 'devextreme/data/data_source';
+import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 
 @Component({
     selector: 'dm-department-to-approval-relation-form-view',
@@ -33,39 +34,38 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newDmDepartmentToApprovalRelationRecord: any;
-    record: any;
+    record: GDepartments;
     vari: any[];
     readOnly: boolean;
     relationGridInfo: CodeMaintenanceGridInfo<GDepartmentToAprovalRelationsDetailsDTO> = {};
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     editorPrepared: boolean;
-    gridConfig: any;
-    oldData: any;
+    gridConfig: TipGridConfig<GDepartmentToAprovalRelationsDetailsDTO>;
+    oldData: GDepartmentToAprovalRelationsDetailsDTO;
     insertMultiple: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     mapSource: DataSource<GDepartmentToAprovalRelationsDetailsDTO, GDepartmentToAprovalRelationsDetailsDTO>;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    relationData: GDepartmentToAprovalRelationsDetailsDTO[] & Promise<any[]>;
+    relationData: GDepartmentToAprovalRelationsDetailsDTO & Promise<any>;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    constructor(dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService, dataService: DataService,
+    constructor(dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService, 
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationFormView", dataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        super("dmDepartmentToApprovalRelationFormView", tipSharedService.dataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
 
         this.dmDepartmentToApprovalRelationFormViewService = dmDepartmentToApprovalRelationFormViewService;
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
-        this.relationGridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER;
-        this.relationGridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME;
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.record = {};
+        this.relationGridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER;
+        this.relationGridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME;
         if (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) && this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber])) {
             this.loadData();
         } else {
@@ -79,17 +79,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
 
     ngAfterViewInit() {
         this.relationGridInfo.gridHelper = new GridHelper(this.dataService, this.relationGridInfo.gridContainer, this.relationGridInfo.gridGenericName, this.dataGrid.getGridInstance());
-        // this.relationGridInfo.gridDataSource  = new TipGridDataSource(
-        //     this.domain.getOriginalRelationGridData.bind(this.domain),
-        //     this.domain.getCurrentRaltionGridResults.bind(this.domain),
-        //     this.domain.getCurrentSelectedRelation.bind(this.domain),
-        //     this.domain.getCurrentSelectedRelationIndex.bind(this.domain),
-        //     this.domain.setCurrentRelationGridResults.bind(this.domain),
-        //     this.domain.setCurrentSelectedRelation.bind(this.domain),
-        //     this.domain.setCurrentRelationIndex.bind(this.domain)
-        // )
         this.relationGridInfo.gridConfig = this.getDmDeptToLoginRelGridConfig(this);
-        return this.relationGridInfo;
     }
 
     loadData() {
@@ -103,7 +93,6 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber] = data.relationList ? data.relationList : [];
-                   // this.domain.currentSelectedRelation = {};
                     this.loadGridData();
                 }
             });
@@ -117,13 +106,17 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         if (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) && !this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber])) {
             this.domain.originalRelationGridData = lodash.cloneDeep(this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber]);
         }
-        this.mapSource = new DataSource({
-            "store":    this.domain.originalRelationGridData.slice(),
-            "paginate": false
-        });
+        this.mapSource = this.getMapsource();
         let index = this.domain.originalRelationGridData.findIndex(row => row.approvalGroup == this.domain.currentSelectedRelation.approvalGroup);
         this.domain.currentSelectedRelation = index > -1 ? this.domain.originalRelationGridData[index] : this.domain.originalRelationGridData[0];
         this.domain.currentSelectedRelation = this.domain.currentSelectedRelation ? this.domain.currentSelectedRelation : {};
+    }
+    
+    getMapsource(): DataSource<GDepartmentToAprovalRelationsDetailsDTO, GDepartmentToAprovalRelationsDetailsDTO> {
+        return new DataSource({
+            "store":    this.domain.originalRelationGridData.slice(),
+            "paginate": false
+        });
     }
 
     changeSelectedRow() { 
@@ -148,9 +141,6 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !self.domain.isViewOnly(),
-        };
-        gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -206,23 +196,20 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             }
         };
 
-        // gridConfig.onEditingStart = (row) => {
-        //     if (row.data.approvalGroup != this.domain.currentSelectedRelation.approvalGroup && this.domain.recordEdited) {
-        //         row.cancel = true;
-        //     } else if (row.data.businessUnit != this.userData.businessUnit) {
-        //         row.cancel = true;
-        //     } else if (!this.editorPrepared) {
-        //         this.editorPrepared = true;
-        //         this.domain.currentSelectedRelation = row.data;
-        //         lodash.forEach(this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber],(relation) => {
-        //             if (relation.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
-        //                 this.oldData = lodash.cloneDeep(relation);
-        //             }
-        //         });
-        //         this.changeSelectedRow();
-        //         row.cancel = false;
-        //     }
-        // };
+        gridConfig.onEditingStart = (row) => {
+            if (row.data.approvalGroup != this.domain.currentSelectedRelation.approvalGroup && this.domain.recordEdited) {
+                row.cancel = true;
+            } else if (row.data.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
+            } else {
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber].forEach(relation => {
+                    if (relation.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
+                        this.oldData = lodash.cloneDeep(relation);
+                    }
+                });
+                row.cancel = false;
+            }
+        };
 
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == "asmntOrder") {
@@ -284,16 +271,18 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             }
         };
 
-        // gridConfig.onCellClick = (row) => {
-            
-        //     this.domain.currentSelectedRelation = row.data;
-        //     this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber].forEach(relation => {
-        //         if (relation.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
-        //             this.oldData = lodash.cloneDeep(relation);
-        //         }
-        //     });
-        //     this.changeSelectedRow();
-        // };
+        gridConfig.onCellClick = (row) => {
+            if ((!this.domain.recordEdited && row.data.businessUnit == this.userData.businessUnit) || 
+                (this.domain.currentSelectedRelation && row.data.approvalGroup == this.domain.currentSelectedRelation.approvalGroup && this.domain.recordEdited)) {
+                    this.domain.currentSelectedRelation = row.data;
+                    this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber].forEach(relation => {
+                        if (relation.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
+                            this.oldData = lodash.cloneDeep(relation);
+                        }
+                    });
+                    this.changeSelectedRow();
+            }
+        };
         gridConfig.onRowUpdated = (e) => {
             this.domain.recordEdited = true;
         };
@@ -391,10 +380,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                     });
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber] = lodash.cloneDeep(this.domain.originalRelationGridData);
                 }
-                this.mapSource = new DataSource({
-                    "store":    this.domain.originalRelationGridData.slice(),
-                    "paginate": false
-                });
+                this.mapSource = this.getMapsource();
                 this.domain.clearFlags();
                 this.changeSelectedRow();
                 this.dataGrid.getGridInstance().refresh();
@@ -429,10 +415,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         this.domain.currentSelectedRelation = newRecord;
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.mapSource = new DataSource({
-            "store":    this.domain.originalRelationGridData.slice(),
-            "paginate": false
-        });
+        this.mapSource = this.getMapsource();
         this.changeSelectedRow();
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
@@ -511,10 +494,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                             }
                         });
                     }
-                    this.mapSource = new DataSource({
-                        "store":    this.domain.originalRelationGridData.slice(),
-                        "paginate": false
-                    });
+                    this.mapSource = this.getMapsource();
                     this.domain.clearFlags();
                     let dataGrid = this.dataGrid.getGridInstance();
                     dataGrid.selectRowsByIndexes([0]);
@@ -532,7 +512,6 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
 		options.data.approvalGroup = e.value;
         this.domain.currentSelectedRelation.approvalGroup = lodash.cloneDeep(options.data.approvalGroup);
         this.domain.recordEdited = true;
-        //this.targetInput = options.data;
 	}
 } 
 

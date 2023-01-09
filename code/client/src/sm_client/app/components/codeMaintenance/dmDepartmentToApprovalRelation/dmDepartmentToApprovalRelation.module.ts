@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ DmDepartmentToApprovalRelation ],
-  entryComponents: []
 })
 class DmDepartmentToApprovalRelationModule { }
 
