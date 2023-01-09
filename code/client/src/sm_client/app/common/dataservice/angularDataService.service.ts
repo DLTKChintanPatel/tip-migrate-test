@@ -1186,6 +1186,13 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
+import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
+import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
+import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO.model';
+import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
+import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
+import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
 import { ConditionalFormatListRequestDTO } from './dto/conditionalFormatListRequestDTO.model';
 import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResultDTO.model';
 import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
@@ -4966,6 +4973,30 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    getNcTypesForReport(params: BaseRequestDTO ) {
+        return this.doPut<NcTypesForReportResponseDTO>("nc/getNcTypesForReport", params);
+    }
+
+    getRiRecord(params: RiRecordRequestDTO ) {
+        return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
+    }
+
+    getRskTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<RskTypesForReportResponseDTO>('rsk/getRskTypesForReport', params);
+    }
+
+    getApqTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<ApqTypesForReportResponseDTO>('apq/getApqTypesForReport', params);
+    }
+
+    getCmTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<CmTypesForReportResponseDTO>('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params: BaseRequestDTO) {
+        return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
 
     // Conditional Format

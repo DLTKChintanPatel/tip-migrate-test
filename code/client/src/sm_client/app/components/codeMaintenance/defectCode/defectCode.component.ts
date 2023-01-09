@@ -39,7 +39,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.defectcode")) {
+        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.defectcode")) {
             this.domain.clear();
         }
     }
