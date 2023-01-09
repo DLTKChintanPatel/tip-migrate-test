@@ -518,7 +518,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input max="6" min="1"  keypress="notAllowDot($event)" type="text" validateNumber  id="minimumDecimalPrecision" 
+                        <input max="6" min="1"  (keypress)="onKeyPress($event)" type="text" validateNumber  id="minimumDecimalPrecision" 
                         [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.minimumDecimalPrecision"  class="form-control"
                         [ngClass]="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:49')"/>                      
                     </div>

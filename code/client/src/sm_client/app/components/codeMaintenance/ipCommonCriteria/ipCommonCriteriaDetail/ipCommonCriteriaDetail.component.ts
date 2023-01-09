@@ -245,19 +245,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
        }
     }
 
-    // checkMinimalPrecision() {
-
-    //     let value = this.critRecord.minimumDecimalPrecision
-
-    //     if(!isNaN(value) && (value !== '') && (value.indexOf('.') == -1)) {
-    //         value = Math.max(Math.min(value,6), 1);
-    //     }
-
-    //     this.critRecord.minimumDecimalPrecision = value;
-    // }
-
-    notAllowDot(e) {
-        return e.charCode >= 48 && e.charCode <= 57; // to do
+    onKeyPress(e) {
+        if(e.target.value.length === 1 || e.charCode <48 || e.charCode > 57) {
+            return false;
+        }
+        return true;
     }
 
 
