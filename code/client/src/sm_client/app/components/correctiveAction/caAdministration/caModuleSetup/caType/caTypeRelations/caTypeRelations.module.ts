@@ -9,6 +9,7 @@ import { CaTypeRelCategoryCodeModule } from "./caTypeRelCategoryCode/caTypeRelCa
 import { CaTypeRelCauseCodeModule } from "./caTypeRelCauseCode/caTypeRelCauseCode.module";
 import { CaTypeRelCorrectiveActionModule } from "./caTypeRelCorrectiveAction/caTypeRelCorrectiveAction.module";
 import { CaTypeRelDefectLocationModule } from "./caTypeRelDefectLocation/caTypeRelDefectLocation.module";
+import { CaTypeRelFactoryCodeModule } from "./caTypeRelFactoryCode/caTypeRelFactoryCode.module";
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { CaTypeRelDefectLocationModule } from "./caTypeRelDefectLocation/caTypeR
     CaTypeRelCauseCodeModule,
     CaTypeRelCorrectiveActionModule,
     CaTypeRelDefectLocationModule,
+    CaTypeRelFactoryCodeModule,
     UIRouterModule.forChild({
       states: [
         caTypeRelationsState
