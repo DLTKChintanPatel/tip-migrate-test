@@ -1,4 +1,4 @@
-// LINT_TAG BAA0C4DA39C926F92E44D719068F0ABF62A2F3DE673714A52FE8D5F15706A2ED
+// LINT_TAG 63761B9A6171FEE8EF9888BEEFD28FFEF1AA0D2BC8049201AC586B852DBB8E47
 'use strict';
 
 class acSecurityGroupFmeTypeRelService {
@@ -115,6 +115,13 @@ class acSecurityGroupFmeTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

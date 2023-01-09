@@ -1,4 +1,4 @@
-// LINT_TAG 6E1063F1CC96C47FA820A012568A08A3202CDCD3F078CF41FFE612DC11DB6F5A
+// LINT_TAG 6D64B8C0BDABEA04B902E2FFF512790844A67884BDEE79D24BFA964C35CB2079
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -45,6 +45,9 @@ class PartFamilyFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#partFamilyQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

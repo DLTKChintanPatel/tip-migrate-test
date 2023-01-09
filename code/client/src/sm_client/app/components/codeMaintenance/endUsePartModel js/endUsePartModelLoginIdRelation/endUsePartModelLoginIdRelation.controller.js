@@ -1,4 +1,4 @@
-// LINT_TAG 96DDC7889FA70369ED1BEBB9F9FB73ABD96472F2A7F06F4BA4CD71BD5C8C3C34
+// LINT_TAG E854053ABCF72D1B04D492511C01DECE3DE750C3CB16F17F3515F6249B419E8E
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -117,6 +117,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
                         if (!(this.domain.screenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex) || !this.newRelation)) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;

@@ -23,7 +23,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
         super("endUsePartModelQuery", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
-        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.endusepartmodel")) {
+        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.endusepartmodel")) {
             this.domain.clear();
         }
     }

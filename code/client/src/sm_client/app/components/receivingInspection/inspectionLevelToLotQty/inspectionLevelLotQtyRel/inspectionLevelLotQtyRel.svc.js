@@ -1,4 +1,4 @@
-// LINT_TAG 12B40EF48E7A589DAA8746BD948D1EA0E0C84D8CD10714A17C7C5BB52F31D82E
+// LINT_TAG 4896681B6DF93438D4C55E683E452C2E30EDD7312D873C3C0D82D15865AD9322
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,12 @@ class InspectionLevelLotQtyRelService {
                 "caption":   lang.LOT_QUANTITY,
                 "dataType":  'number',
                 "maxLength": '10'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                'allowEditing': false
             },
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 812142756587147A2729FCD87F01337ED2E8E5794A1233433985BEFE198FBE55
+// LINT_TAG D0FAE4DE054193E2E2A1368500F171E26427522C000AE1937E23429BF7DA6F73
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,9 @@ class WorkOrderOperationStepsFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#workOrderOperationStepsQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.workOrderOperationStepsListGridConfig = this.getWorkOrderOperationStepsListGridConfig();
         this.workOrderOperationStepsListGridData = [];

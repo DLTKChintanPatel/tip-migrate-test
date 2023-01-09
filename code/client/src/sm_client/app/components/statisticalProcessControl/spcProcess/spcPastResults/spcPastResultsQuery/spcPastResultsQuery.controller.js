@@ -1,4 +1,4 @@
-// LINT_TAG 4A618B5D3377035A103839FE954E7323C55FC7EED00D358E7DC14731AA6F09C9
+// LINT_TAG 59C662251C5D8686D8CB92877D1C48018107D4A8C4182365DA0F513539CE8DA0
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -8,6 +8,7 @@ import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/pa
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import { openMachineCodeFindForm } from '../../../../common/machineCodeFindForm/machineCodeFindForm.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openWorkCenterFindForm }  from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
 
 class SpcPastResultsQueryController extends SpcPastResultsController {
     constructor(spcPastResultsQueryService, dataService, $state, spcPastResultsDomain, $stateParams, $q, $scope, $location, $timeout, spcPastResultsService, messageDialogBoxService) {
@@ -18,6 +19,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         this.parentScope = $scope.$parent.$parent;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         let self = this;
     }
 
@@ -35,6 +37,9 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         }
         if (this.domain.query.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
+        }
+        if (this.domain.query.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.query.workCenter);
         }
         let params = angular.copy(this.domain.query);
         params.businessUnit = this.userData.businessUnit;
@@ -137,6 +142,18 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         angular.element('#loginIdQuery').modal('hide');
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.domain.query.employee = selectedRows[0].loginId;
+        }
+    }
+
+    openWorkCenterFindForm() {
+        angular.element('#workCenterFormQuery').modal('show');
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(selectedRow) {
+        angular.element('#workCenterFormQuery').modal('hide');
+        if (selectedRow) {
+            this.domain.query.workCenter = selectedRow[0].workCenter;
         }
     }
 }

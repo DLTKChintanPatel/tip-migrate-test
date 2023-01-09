@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane" id="tab_introduction" style="margin-bottom: 10%">
     <div class="white-bk">
-        <div class="row form-inline">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
@@ -13,6 +13,8 @@
                     <input type="text" size="60" readonly='true' ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showTodaysDate == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}" name="todaysDate" autocomplete="off">
                 </div>
             </div>
+        </div>
+        <div class="row">    
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
@@ -25,6 +27,8 @@
                     <input type="text" maxlength="30" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAttention == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="attenLines" ng-model="vm.supplierCommAdminService.commAdminData.attention" ng-change="vm.updateField()" name="attenLines" autocomplete="off">
                 </div>
             </div>
+        </div>        
+        <div class="row">    
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
@@ -37,7 +41,8 @@
                     <input type="text" maxlength="76" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showSubjectLine == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="subjectLines" ng-model="vm.supplierCommAdminService.commAdminData.subjectLine" ng-change="vm.updateField()" name="subjectLines" autocomplete="off">
                 </div>
             </div>
-    
+        </div>        
+        <div class="row"> 
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
@@ -50,6 +55,8 @@
                     <input type="text" maxlength="30" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showSalutation == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="salutation" ng-model="vm.supplierCommAdminService.commAdminData.salutation" ng-change="vm.updateField()" name="salutation" autocomplete="off">
                 </div>
             </div>
+        </div>        
+        <div class="row">     
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
@@ -62,6 +69,8 @@
                     <input type="text" maxlength="60" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly ||vm.supplierCommAdminService.commAdminData.showReportTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="reportTitle" ng-model="vm.supplierCommAdminService.commAdminData.reportTitle" ng-change="vm.updateField()" name="reportTitle" autocomplete="off">
                 </div>
             </div>
+        </div>        
+        <div class="row">     
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
@@ -74,24 +83,32 @@
                     <input type="text" maxlength="20" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showRangeLbl == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.supplierCommAdminService.commAdminData.rangeLbl" ng-change="vm.updateField()" name="dateRangeLbl" autocomplete="off">
                 </div>
             </div>
+        </div>        
+        <div class="row">     
             <div class="col-sm-12">
                 <label>
                     <input type="checkbox" id="dispSupplierBefore" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showSupplierLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE, 'Display_Label_Supplier_Before_Displaying_The_Supplier_Name', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:6')">
                     {{vm.vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
                 </label>
             </div>
+        </div>        
+        <div class="row">     
             <div class="col-sm-12">
                     <label>
                         <input type="checkbox" id="dispSupplierAddress" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showAddressLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_LABEL_SUPP_ADDRESS, 'Display_Label_Supplier_Address_Before_Displaying_The_Supplier_Address', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:7')" >
                         {{vm.vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
                     </label>
                 </div>
+        </div>        
+        <div class="row">         
             <div class="col-sm-12">
                 <label>
                 <input type="checkbox" id="showIntroText" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showIntroMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()"  ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION, 'Show_Intro', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:8')" >
                     {{vm.vari[0].SHOW_INTRODUCTION}}
                 </label>
             </div>
+        </div>        
+        <div class="row">     
             <div class="col-sm-12" id="introdText" dx-html-editor="vm.getIntroductionTextEditor()">
                 <!--<textarea id='introdText' ng-model="vm.supplierCommAdminService.commAdminMemoData.introText" rows="12" cols="100" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showIntroMtsn == 'F'" ng-readonly="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showIntroMtsn == 'F'" ng-change="vm.updateIntroText()"></textarea>-->
             </div>

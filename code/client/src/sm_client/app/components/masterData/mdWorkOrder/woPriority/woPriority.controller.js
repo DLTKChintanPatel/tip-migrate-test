@@ -1,4 +1,4 @@
-// LINT_TAG FB489586947DE99BD206124F0C72E2B2F981B36AD9A33337ACC9D852D051F4C2
+// LINT_TAG 72DE1E9F389608A002D367EB1BA7F925DE5D26C144CCAEB5C7D98CD9F5E3B8E0
 'use strict';
 import lodash from 'lodash';
 import MasterDataController from '../../masterData.controller';
@@ -115,6 +115,13 @@ class WoPriorityController extends  MasterDataController {
         }
     }
 
+    checkIfWorkOrderIsNotApproved() {
+        if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
+            return true;
+        }
+        return false;
+    }
+
     isSfePriorityExist() {
         return !this.objectIsEmpty(this.sfePriority) && !this.isNullOrEmpty(this.sfePriority.priority);
     }
@@ -173,7 +180,10 @@ class WoPriorityController extends  MasterDataController {
         if (this.domain.fromSfeWoPriorty) {
             return this.domain.isReadOnlyFromSfeWoPriority;
         }
-        return this.domain.screenIsViewOnly || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit);
+        return this.domain.screenIsViewOnly
+            || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow)
+            || this.checkIfWorkOrderIsNotApproved();
     }
 
     saveRecord() {

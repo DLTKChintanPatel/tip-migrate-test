@@ -1,4 +1,4 @@
-// LINT_TAG F109E9A607BBF86028FC105459330EE3385CC742AEF01BB7C2AAB4F2420C4A33
+// LINT_TAG 2DB732B773F62B7B06958B42122BB9E1A1793B4C33A5559416C0A8CBE116DF61
 'use strict';
 import $log from 'hlog';
 
@@ -10,6 +10,9 @@ class loggedInUsersListListService {
 
     getLoggedInUsersList(params) {
         return this.dataService.getLoggedInUsersList(params).then(result => result.data);
+    }
+    getModuleLicenseUsageData() {
+        return this.dataService.getModuleLicenseUsageData().then(result => result.data);
     }
 
     getLoggedInUsersColumns(lang) {

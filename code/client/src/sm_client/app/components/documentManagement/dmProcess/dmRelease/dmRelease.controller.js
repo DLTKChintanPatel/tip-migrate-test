@@ -151,6 +151,9 @@ class dmReleaseController extends dmProcessController {
         this.loadDmReleaseGridWithData();
         this.setDocumentAsPerDmSetUp();
         this.loadCommentData(this.domain.dmData.dmRecord);
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts(this.domain.dmData);
+        }
     }
 
     initAttachmentBars() {
@@ -666,7 +669,7 @@ class dmReleaseController extends dmProcessController {
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message && data.data.message != "AUTO_PROCESS") {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#warningMess").modal("show");
+                angular.element("#warningMessNcDiscrep").modal("show");
             } else if (data.data.dmDocument) {
                 if (!this.domain.dmData.dmRecord.dmsn) {
                     this.domain.dmResults.push(data.data.dmDocument);

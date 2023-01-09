@@ -1,4 +1,4 @@
-// LINT_TAG C9D81E9FF0EE971E4EE7E126867CED321BF205D4935A06349ACC54108841E86A
+// LINT_TAG 506CEE00A15C53A0B05969909CE3E2D87F97CCC0A0113574E72855195A70BEEF
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -169,6 +169,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                 },
                             });
                         if (options.data.isNew && options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -203,6 +204,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -450,6 +452,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        getGridInstance(this.operationToCommonCritListGridContainer).refresh();
     }
 
     rowCancelChanges() {

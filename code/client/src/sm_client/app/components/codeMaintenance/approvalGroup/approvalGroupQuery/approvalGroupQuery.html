@@ -23,6 +23,17 @@
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.groupName" maxlength="40" autocomplete="off"  name="none"
                 ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '51f31ad6032a92f3410e657c84f6763d87cb14d0fda7356b45cdf60418ec42d9:2')" />
             </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.supplierNumber" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:16')" >
+                <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                <input type="text" ng-disabled="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'F'" maxlength="15" class="form-control" ng-model="vm.domain.queryData.siteCode" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SITE, 'Site_Code', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:17')">
+            </div>
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
@@ -54,3 +65,6 @@
         </div>
     </div>
 </div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

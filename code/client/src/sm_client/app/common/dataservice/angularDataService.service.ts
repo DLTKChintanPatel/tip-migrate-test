@@ -1189,6 +1189,10 @@ import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO
 import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
 import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
 import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
+import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO.model';
+import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
+import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
+import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
 import { CmTypesForReportResponseDTO } from './dto/cmTypesForReportResponseDTO.model';
 import { EventListResponseDTO } from './dto/eventListResponseDTO.model';
 import { EventListRequestDTO } from './dto/eventListRequestDTO.model';
@@ -4982,6 +4986,21 @@ export class AngularDataService {
         return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
     }
 
+    getRskTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<RskTypesForReportResponseDTO>('rsk/getRskTypesForReport', params);
+    }
+
+    getApqTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<ApqTypesForReportResponseDTO>('apq/getApqTypesForReport', params);
+    }
+
+    getCmTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<CmTypesForReportResponseDTO>('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params: BaseRequestDTO) {
+        return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
+    }
     getEventList(params: EventListRequestDTO ) {
         return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }

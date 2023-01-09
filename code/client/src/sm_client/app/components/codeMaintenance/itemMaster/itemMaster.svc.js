@@ -1,4 +1,4 @@
-// LINT_TAG E2F364E700F5AF93CB4AD6413C3E5231B87D64C459885982A58DE20EF7644C32
+// LINT_TAG D9BD0609926F124378F047F149DA5F73AD99DFF4466149A6CEAB96F75461C9E1
 'use strict';
 
 class ItemMasterService {
@@ -219,7 +219,12 @@ class ItemMasterService {
                     let cellvalue = (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true) ? true : false;
                     return cellvalue;
                 },
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
         ];
         return columns;
     }

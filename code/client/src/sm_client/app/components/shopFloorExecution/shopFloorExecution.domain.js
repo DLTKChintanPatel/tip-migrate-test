@@ -1,7 +1,8 @@
-// LINT_TAG A45467CF76AD798350F8543DFE3CE513386D33907B159119CBAE343B2351742F
+// LINT_TAG 248E9B1F9858FD00D4DAEB543F02F3D30C0E1842A35E582E5633645E02037FA2
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
+import lodash from 'lodash';
 
 const SFE = new WeakMap();
 const TIC = new WeakMap();
@@ -33,6 +34,9 @@ class ShopFloorExecutionDomain {
         // this.clockedGridResults = [];
         this.enums = new Enums();
 
+        this.snPwadmin = {};
+        this.tcmSetup = {};
+
         this.infoTI = {
             "queryType":      'SFE_TI',
             "query":          'getSFETraceableItemList',
@@ -45,16 +49,18 @@ class ShopFloorExecutionDomain {
             "genericName":    this.enums.SFE_LIST_GENERIC_NAME_TI
         };
 
-        this.infoWO = {
-            "queryType":      'SFE_WO',
+        this.clearInfoWo();
+
+        this.infoWORoute = {
+            "queryType":      'SFE_WO_ROUTE',
             "query":          'getSFEWorkOrderList',
             "recordIndex":    0,
-            "gridController": "sfeListGridContainerWO",
+            "gridController": "sfeListGridContainerWORoute",
             "gridConfig":     {},
             "gridData":       [],
-            "gridContainer":  'gridContainerWO',
+            "gridContainer":  'gridContainerWORoute',
             "gridResults":    [],
-            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO_ROUTE
         };
 
         this.snSetup = {};
@@ -90,6 +96,13 @@ class ShopFloorExecutionDomain {
         this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
+        this.nonSerializedWorkingQty = null;
+        this.isAllocateSerialModalOpenFromAddButton = false;
+        this.isFromSfeInstruction = false;
+        this.minStepSnMap = {};
+        this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
+        this.completionsStepSnFetchPromises = {};
+        this.operationNotes = null;
     }
 
     clear () {
@@ -103,6 +116,7 @@ class ShopFloorExecutionDomain {
         this.highestLetter = '';
         this.woNotificationSet = {};
         this.customElementAttachmentBarSettings = [];
+        this.spcModalLoaded = false;
     }
 
     clearData () {
@@ -190,6 +204,13 @@ class ShopFloorExecutionDomain {
         if ( qt == "SFE_TI" && this.current != this.infoTI ) {
             this.current = this.infoTI;
         }
+        if ( qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute ) {
+            this.current = this.infoWORoute;
+        }
+    }
+
+    setGroupOp(op) {
+        this.showGroupOp = op;
     }
 
     setSfePwadmin ( pwadmin ) {
@@ -307,6 +328,27 @@ class ShopFloorExecutionDomain {
 
     setRevisionChangeWarningInitializationInProgress(inProgress) {
         this.revisionChangeWarningInitializationInProgress = inProgress;
+    }
+
+    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials = lodash.size(this.workOrderSerialNumbers),
+        workOrderQty = lodash.get(this, "selectedWorkOrderData.orderQty", 0)) {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials);
+        message = message.replace("%2%", workOrderQty);
+        return message;
+    }
+
+    clearInfoWo() {
+        this.infoWO = {
+            "queryType":      'SFE_WO',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWO",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWO',
+            "gridResults":    [],
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
+        };
     }
 
     static factory () {

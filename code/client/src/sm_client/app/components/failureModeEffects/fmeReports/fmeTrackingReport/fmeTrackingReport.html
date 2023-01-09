@@ -385,7 +385,7 @@
     </div>
     <div class="row">
         <div class="col-md-2">
-            <input type="checkbox" [(ngModel)]="record.includeInactive" ngModelChange="includeExcludeInactiveFmeTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" /> 
+            <input type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveFmeTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
             <label>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
         </div>
     </div>

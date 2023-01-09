@@ -1,4 +1,4 @@
-// LINT_TAG 18BC6136A3B3BEEEC0B6CE80E0969F3E4C394C4209D0798E657BA31087E1A274
+// LINT_TAG DB427A4319401815F83EA4BAE88862BADC33D4AD48E78920CB2A36303D9B27D8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 
 class NcActionHistoryController extends NonconformanceController {
-    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
-        super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = nonconformancedomain;
@@ -265,6 +265,16 @@ class NcActionHistoryController extends NonconformanceController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
+                // Done button is enabled and User is not allowed to change state without clicking the Done button.
+                if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRec && this.ncRec.ncsn
+                    && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
+                    if (event) {
+                        event.preventDefault();
+                    }
+                    let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
                 if (this.domain.isNcUpdating) {
                     this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (event) {

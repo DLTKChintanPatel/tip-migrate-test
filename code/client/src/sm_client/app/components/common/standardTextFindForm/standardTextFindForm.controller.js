@@ -35,6 +35,9 @@ class StandardTextFindFormController extends ComponentController {
                 'max-height': '100%'
             });
         });
+        $('#standardTextQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
     }
 
     getStdTextGridConfig ( lang ) {

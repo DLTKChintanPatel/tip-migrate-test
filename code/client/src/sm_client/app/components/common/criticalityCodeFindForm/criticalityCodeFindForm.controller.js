@@ -1,4 +1,4 @@
-// LINT_TAG 1E0B1D845CFB282777BA831EEE78096073B2030044744D84DCA72CC883489E59
+// LINT_TAG 8D07C9FAD3F239ED27080DB30B7663D5F3EFC5EAC2C6D42213698DD42973B32B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,9 @@ class CriticalityCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#criticalityCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.criticalityCodeListGridConfig = this.getCriticalityCodeListGridConfig();
         this.criticalityCodeListGridData = [];

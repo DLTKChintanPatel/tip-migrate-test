@@ -39,13 +39,13 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.manufacturer')) {
+        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.manufacturer')) {
             this.domain.clear();
         }
 
-        this.previousState = tipSharedService.rootScope.previousState.name;
+        this.previousState = tipSharedService.rootScope.previousState;
 
-        console.log(tipSharedService.rootScope.previousState.name);
+        console.log(tipSharedService.rootScope.previousState);
     }
 
     ngOnInit(): void {

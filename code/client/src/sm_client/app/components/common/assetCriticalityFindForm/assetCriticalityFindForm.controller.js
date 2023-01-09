@@ -1,4 +1,4 @@
-// LINT_TAG 9BC5CFF688EF9E80771C9D6F048A92159A16C80735EAF7BB3BA0CEAD747D0EC5
+// LINT_TAG 70518BC5D6B3282FEDCFA957393935C17719F955A07C9F37A51DD4C962C94847
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,9 @@ class AssetCriticalityFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#assetCriticalityFindFormQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.assetCriticalityListGridConfig = this.getassetCriticalityListGridConfig();
         this.assetCriticalityListGridData = [];

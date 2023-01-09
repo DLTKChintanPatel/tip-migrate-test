@@ -44,7 +44,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
                 return;
             }
 
-            if (!this.tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.customertype")) {
+            if (!this.tipSharedService.rootScope.previousState.includes("app.codemaintenance.customertype")) {
                 this.domain.clear();
             }
 

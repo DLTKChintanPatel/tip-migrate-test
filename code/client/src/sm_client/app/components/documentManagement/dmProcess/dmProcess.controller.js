@@ -1,4 +1,4 @@
-// LINT_TAG AB79D7908497E6AFE753F60764AB463B0CC760F462AFE3898402477EC67E99AA
+// LINT_TAG 9FC0D91E0979DB6C68880BFE5110E40B48123E622FBC834750746909714E5E13
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -64,6 +64,7 @@ class dmProcessController extends ComponentController {
         }
         this.domain.userHasViewAccessDmType = this.getUserHasViewAccess(this);
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         super.activate();
         let self = this;
@@ -206,7 +207,7 @@ class dmProcessController extends ComponentController {
         params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = data.data.message;
                 angular.element("#warningMessDm").modal("show");
             } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = data.data.dmDocument;
@@ -317,7 +318,7 @@ class dmProcessController extends ComponentController {
         this.createDm.risn = row.risn ? row.risn : null;
         this.createDm.poNumber = row.poNumber ? row.poNumber : null;
         this.createDm.poLine = row.lineNumber ? row.lineNumber : null;
-        this.createDm.releaseNum = row.releaseNum ? row.releaseNum : null;
+        this.createDm.releaseNum = row.releaseNum ? row.releaseNum : 0;
         this.createDocRevision();
     }
 
@@ -558,7 +559,8 @@ class dmProcessController extends ComponentController {
     }
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs).then(res => res.data);
+        let businessUnit = this.domain.dmData.dmRecord.businessUnit;
+        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit).then(res => res.data);
     }
 
     validateDocument() {
@@ -946,7 +948,10 @@ class dmProcessController extends ComponentController {
         }
     }
 
-    processDm(loginId) {
+    processDm(loginId, isUpdateButtonClicked) {
+        if (isUpdateButtonClicked) {
+            this.dmProcessValid.childCheckConfirmed = true;
+        }
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "dmsn":                    this.domain.dmData.dmRecord.dmsn,
@@ -995,7 +1000,7 @@ class dmProcessController extends ComponentController {
                     //fill in child docs
                     let childDocsFailureList = [];
                     for (var i = 0;i < data.data.childDocsFailures.length;i++) {
-                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                        childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                     }
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
@@ -1059,7 +1064,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
+                            childDocsFailureList.push("\n" + data.data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.data.childDocsFailures[i].childErrMsg));
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
@@ -1077,6 +1082,39 @@ class dmProcessController extends ComponentController {
                         currentGridResult[index] = lodash.merge(currentGridResult[index], this.domain.dmData.dmRecord);
                         this.domain.currentDmRecordIndex = index;
                         this.domain.selectedListRow = currentGridResult[index];
+                    }
+
+                    // updating dmList child data
+                    if (this.domain.dmData.dmRecord.parentDocument === "T") { 
+                        if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
+                            let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
+                            let params = {
+                                'childDocSns' : childDocSns,
+                                "businessUnit": this.userData.businessUnit,
+                            }
+                            this.dataService.documentLoadProcessedChildDocuments(params).then((data) => {
+                                if (data.data.message) {
+                                    this.warningMessage = data.message;
+                                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    if(data.data.childDocs) {
+                                        let childDocs = data.data.childDocs;
+                                        for (var i = 0; i < childDocs.length; i++) {
+                                            let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            if (index >= 0 ) {
+                                                this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], childDocs[i]);
+                                            }
+
+                                            let currentGridResults = this.domain.getCurrentGridResults();
+                                            index = currentGridResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            if (index >= 0) {
+                                                currentGridResults[index] = lodash.merge(currentGridResult[index], childDocs[i]);
+                                            }
+                                        }
+                                    }
+                                }
+                            })
+                        }
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
@@ -1097,14 +1135,14 @@ class dmProcessController extends ComponentController {
     }
 
     forceLoginIdOpen(loginList) {
-        this.defer = this.$q.defer();
+        this.domain.loginIdDefer = this.$q.defer();
         this.loginIdContainer = 'dmProcessLoginIdContainer';
         if (!this.loginIdGridConfig) {
             this.loginIdGridConfig = this.getLoginIdGridConfig();
         }
-        this.loginIdGridData = loginList;
+        this.domain.loginIdGridData = loginList;
         angular.element( '#forceLoginIdModal' ).modal( 'show' );
-        return this.defer.promise;
+        return this.domain.loginIdDefer.promise;
     }
 
     getLoginIdGridConfig () {
@@ -1114,7 +1152,7 @@ class dmProcessController extends ComponentController {
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            if (this.loginIdGridData.length > 0) {
+            if (this.domain.loginIdGridData.length > 0) {
                 $log.info( 'onContentReady', e );
                 superOnContentReady(e);
                 let dataGrid = getGridInstance( this.loginIdContainer );
@@ -1205,7 +1243,7 @@ class dmProcessController extends ComponentController {
         this.assignToTemp = selectedRows[0].loginid;
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
         console.log("parent", this.assignToTemp);
-        this.defer.resolve(this.assignToTemp);
+        this.domain.loginIdDefer.resolve(this.assignToTemp);
     }
 
     processDisable() {
@@ -1773,11 +1811,41 @@ class dmProcessController extends ComponentController {
         angular.element("#reassignCommentsModal").modal("show");
     }
 
+    getDefaultContacts( dmData) {
+        if ( dmData && dmData.suppliers && dmData.suppliers.length > 0 ) {
+            let params = {
+                "supplier":     dmData.suppliers[0].supplier,
+                "siteCode":     this.isNullOrEmpty( dmData.suppliers[0].siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
+                "businessUnit": dmData.suppliers[0].businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     assigneeLoginIdFindForm() {
         this.domain.findFormLoaded.tipreassigneefindform = true;
+        let supplier = null;
+        let siteCode = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+        }
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, true, true, true);
         this.timeout(() => {
             angular.element("#findAssigneeModel").modal("show");
-            openReassignModal("DM", this, "DM");
+            openReassignModal("DM", this, "DM", false, supplierRestObj);
         }, 0);
     }
 
@@ -1803,7 +1871,10 @@ class dmProcessController extends ComponentController {
     }
 
     reassignCommentsClick() {
-        if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp == this.reassign.loginId) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessDm').modal('show');
+        } else if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
             this.errorMessageShow = true;
             angular.element("#reassignCommentsModal").modal("show");
         } else {

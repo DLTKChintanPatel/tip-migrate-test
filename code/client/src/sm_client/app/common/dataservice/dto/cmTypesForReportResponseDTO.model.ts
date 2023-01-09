@@ -1,4 +1,5 @@
-import { BaseDTO } from '../dto/baseDTO.model';
+import {BaseDTO} from "./baseDTO.model";
+
 export interface CmTypesForReportResponseDTO extends BaseDTO {
     activeCmTypes?: string[];
     allCmTypes?: string[];

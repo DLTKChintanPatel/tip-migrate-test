@@ -1,4 +1,4 @@
-// LINT_TAG DF3BD197709AA6707E3A840EB8E75329DEFD95331A1975856D2EF897E8D09402
+// LINT_TAG 70FFE4E8451A2C1F4FAFBCFCF447F1018ED6950EEFFDA7F41FC03568A25BCC59
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -382,14 +382,15 @@ class WOOpStepRelController extends WorkInstructionController {
 
         this.updatedOpSteps = [];
         this.copyStepsOption = "routing";
+        this.isAutoSaving = false;
 
         // update screenIsViewOnly based on current selected work orders status
         if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
             this.domain.screenIsViewOnly = true;
         } else if (this.domain.workInstructions.selectedWo) {
-            if (this.domain.workInstructions.selectedWo['workOrderStatus'] === 'CLS') {
+            if (this.checkWorkOrderNotOpen(this.domain.workInstructions.selectedWo)) {
                 this.domain.screenIsViewOnly = true;
-            } else if (this.domain.workInstructions.selectedWo['workOrderStatus'] != 'CLS' && this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+            } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
                 this.domain.screenIsViewOnly = false;
             } else {
                 this.domain.screenIsViewOnly = true;
@@ -402,6 +403,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
+        this.checkIfNewRecord = true;
         //gridAddRow(this.workOrderStepGridContainer);
         let params = {
             "stepOrderSub":           1,
@@ -441,6 +443,10 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     RowValidation(data, applyingStepList) {
+        if (this.checkIfNewRecord) {
+            this.checkIfNewRecord = false;
+            return;
+        }
         let response = true;
         if (data.stepOrder) {
             if (data.operationCode) {
@@ -457,13 +463,14 @@ class WOOpStepRelController extends WorkInstructionController {
                     this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
                     angular.element('#generalRoutingOpWarningModal').modal('show');
                 }
-                if (!applyingStepList && this.isStepOnHold(data, true)) {
-                    response = false;
-                    this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
-                    this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
-                    this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
-                    angular.element('#generalRoutingOpWarningModal').modal('show');
-                }
+                // TCS-1980 Removing step hold validation
+                // if (!applyingStepList && this.isStepOnHold(data, true)) {
+                //     response = false;
+                //     this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
+                //     this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
+                //     this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
+                //     angular.element('#generalRoutingOpWarningModal').modal('show');
+                // }
             } else {
                 response = false;
                 this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
@@ -494,18 +501,25 @@ class WOOpStepRelController extends WorkInstructionController {
         return response;
     }
 
-    saveStepRelation() {
+    saveStepRelation(newSelectedRow) {
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.saveEditData().then(() => {
             if (this.RowValidation(this.selectedStep, false)) {
                 saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
-                    this.newRec = this.selectedStepIndex;
-
                     //needed for only sending over edited records moving record edited and new rec checks to this method
                     this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
                     this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
                     this.updateSaveStepsList(this.selectedStep);
+                    if (this.isAutoSaving) {
+                        this.isAutoSaving = false;
+                        this.updateSelectedData(newSelectedRow, this);
+                    }
+                    this.newRec = this.selectedStepIndex;
                 });
+            } else if (this.isAutoSaving) {
+                this.isAutoSaving = false;
+                this.newRec = this.selectedStepIndex;
+                dataGrid.selectRowsByIndexes(this.selectedStepIndex);
             }
         });
     }
@@ -595,6 +609,9 @@ class WOOpStepRelController extends WorkInstructionController {
 
     applyStepRelation() {
         var allowSave = true;
+        if (!this.validateOperationStepsList(this.opStepListGridData)) {
+            return;
+        }
         for (var i = 0; i < this.opStepListGridData.length; i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
@@ -603,14 +620,15 @@ class WOOpStepRelController extends WorkInstructionController {
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":             this.userData.businessUnit,
-                "isNew":                    false,
-                "workOrderRecord":          this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList":     this.updatedOpSteps,
-                "initWoOperationStepsList": this.initOpStepListGridData,
+                "businessUnit":                 this.userData.businessUnit,
+                "isNew":                        false,
+                "workOrderRecord":              this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+                "woOperationStepsList":         this.updatedOpSteps,
+                "initWoOperationStepsList":     this.initOpStepListGridData,
                 //skip adding a template
-                "skipSpecificRouting":      true,
-                "cloneInstructions":        true
+                "skipSpecificRouting":          true,
+                "cloneInstructions":            true,
+                "fromSfeWorkInstructionScreen": true
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)
@@ -705,13 +723,20 @@ class WOOpStepRelController extends WorkInstructionController {
             || !operationStep
             || (operationStep.fromHost == "T" && !this.allowEditRouteFromHost)
             || (operationStep.operationStatus != 'W' && operationStep.operationStatus != 'A')
-            || (this.opRecordedEdited && operationStep != this.selectedStep)
-            || this.isStepOnHold(operationStep, false);
+            || (this.opRecordedEdited && operationStep != this.selectedStep);
     }
 
     isStepOnHold(operationStep, ignoreOpRecordEdited) {
         return (ignoreOpRecordEdited || !this.opRecordedEdited) // if record is in edit mode then don't prevent, validation will handle this
             && super.isOperationStepOnHold(operationStep);
+    }
+
+    isEditableBasedOnHoldStep (operationSteps ) {
+        if (!operationSteps) {
+            operationSteps = lodash.get(this.domain, "workInstructions.selectedOperationStep", null);
+        }
+        return (this.domain.workInstructions && this.domain.workInstructions.queryType == 'routing') || ((!lodash.get(operationSteps, "gworkOrderOperStepsPk", 0)
+                    || !this.isOperationStepOnHold(operationSteps)));
     }
 
     woGetListGridConfigs() {
@@ -727,6 +752,11 @@ class WOOpStepRelController extends WorkInstructionController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
+
+        gridConfig.scrolling = {
+            "mode": "standard",
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -739,39 +769,24 @@ class WOOpStepRelController extends WorkInstructionController {
                 self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
                 self.domain.workInstructions.selectedOperationStep = self.selectedStep;
                 self.getSpecificInstructionList(this.selectedStep);
-            } else {
+            } else if (self.isAutoSaving == false) {
                 e.component.selectRowsByIndexes(self.newRec);
             }
             let flag = !self.domain.workInstructions.selectedWo ? true : self.domain.workInstructions.selectedWo.planNumber !== 0;
             e.component.columnOption("alternateGrp", "visible", flag);
             e.component.columnOption("alternateGrp", "showInColumnChooser", flag);
         };
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (self.opRecordedEdited == false) {
-                self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
-                if (self.selectedStepIndex != -1) {
-                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                    self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
-                    self.domain.workInstructions.selectedOperationStep = self.selectedStep;
-                    self.domain.canEditCurrentOperationStep = true;
-                    self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
-                        && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
-                        || self.domain.workInstructions.header.approvalStatus !== 'NEW'
-                        || !self.canEditOpStep(self, self.domain.workInstructions.selectedOperationStep);
-
-                    if (!self.objectIsEmpty(self.opStepListGridData)) {
-                        self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
-                        self.stepOrderAttachSettings.attachmentGrp = self.opStepListGridData[self.selectedStepIndex].stepOrderAttachmentGrp;
-                        self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
-                        self.getSpecificInstructionList(self.selectedStep, false);
-                    }
-                } else {
-                    self.selectedStep = null;
-                    self.domain.workInstructions.selectedOperationStep = null;
-                }
+            if (e.selectedRowsData[0] == self.selectedStep) {
+                return;
+            }
+            if (self.opRecordedEdited) {
+                self.isAutoSaving = true;
+                self.saveStepRelation(e.selectedRowsData[0]);
             } else {
-                e.component.selectRowsByIndexes(self.selectedStepIndex);
+                self.updateSelectedData(e.selectedRowsData[0], self);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -805,17 +820,16 @@ class WOOpStepRelController extends WorkInstructionController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if ((self.opRecordedEdited == true && e.key != self.selectedStep)
-            || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
+            if ((e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
-            || this.isStepOnHold(e.key, false)) {
+            || !this.isEditableBasedOnHoldStep()) {
                 e.cancel = true;
             }
         };
 
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if (self.opRecordedEdited == false) {
+            if (e.data != self.selectedStep) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRec);
             } else {
@@ -1092,7 +1106,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey) || !this.isEditableBasedOnHoldStep (this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1125,7 +1139,6 @@ class WOOpStepRelController extends WorkInstructionController {
             this.gridKey.reworkStep = rows[0].reworkStep;
             this.gridKey.hostOrganization = rows[0].hostOrganization;
             this.gridKey.hostMrpType = rows[0].hostMrpType;
-            this.gridKey.businessUnit = rows[0].businessUnit;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
@@ -1268,7 +1281,7 @@ class WOOpStepRelController extends WorkInstructionController {
     workCenterFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey) || !this.isEditableBasedOnHoldStep (this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1296,7 +1309,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openDepartmentFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey) || !this.isEditableBasedOnHoldStep (this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1537,9 +1550,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 if ( res ) {
                     hasDup = true;
                 }
-                if (this.isStepOnHold(step, true)) {
-                    holdStepValidationPassed = false;
-                }
             }
             if (!holdStepValidationPassed) {
                 this.warningMessage = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
@@ -1620,10 +1630,10 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                 this.newRec = this.selectedStepIndex;
                 this.updatedOpSteps = [];
-
                 if (data.workOrder && data.workOrder.planApprovalStatus) {
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
+                this.getSpecificInstructionList(this.selectedStep);
             }
         });
     }
@@ -1925,6 +1935,30 @@ class WOOpStepRelController extends WorkInstructionController {
 
     canEditOpStep(self, data) {
         return !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
+    }
+
+    updateSelectedData(selectedRow, self) {
+        self.selectedStepIndex = self.opStepListGridData.indexOf(selectedRow);
+        if (self.selectedStepIndex != -1) {
+            self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+            self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
+            self.domain.workInstructions.selectedOperationStep = self.selectedStep;
+            self.domain.canEditCurrentOperationStep = true;
+            self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
+                && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
+                || self.domain.workInstructions.header.approvalStatus !== 'NEW'
+                || !self.canEditOpStep(self, self.domain.workInstructions.selectedOperationStep);
+
+            if (!self.objectIsEmpty(self.opStepListGridData)) {
+                self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
+                self.stepOrderAttachSettings.attachmentGrp = self.opStepListGridData[self.selectedStepIndex].stepOrderAttachmentGrp;
+                self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
+                self.getSpecificInstructionList(self.selectedStep, false);
+            }
+        } else {
+            self.selectedStep = null;
+            self.domain.workInstructions.selectedOperationStep = null;
+        }
     }
 }
 

@@ -72,9 +72,9 @@ import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVari
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
+import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
-
 
 @NgModule({
   imports: [
@@ -149,6 +149,7 @@ import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepart
     TcSessionVariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
+    RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
     DmDepartmentToApprovalRelationModule

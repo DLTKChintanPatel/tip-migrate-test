@@ -1,4 +1,4 @@
-// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
+// LINT_TAG 18829A3F24880065444294F6A17E4201A29215FB7765BBEF6524FB99DDD5B3D5
 'use strict';
 
 
@@ -132,7 +132,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
@@ -349,10 +349,10 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             "resetEscIfReassign":        'T',
             "limitReassignToAuthor":     'F',
             "sendEmailReassigned":       'T',
-            "notifiTempltReassigned":    'Default Reassignment Template',
-            "notifiTempltWarnUser":      'Default Warn User Template',
-            "notifiTempltEscalation":    'Default Escalation Template',
-            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "notifiTempltReassigned":    'Default APQ Reassignment Template',
+            "notifiTempltWarnUser":      'Default APQ Warn User Template',
+            "notifiTempltEscalation":    'Default APQ Escalation Template',
+            "notifiTempltTaskCompleted": 'Default APQ Task Plan Template',
             "escNotifyNew":              null,
             "escOverdueNew":             null,
             "escNotifyWp":               null,
