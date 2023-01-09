@@ -73,6 +73,7 @@ import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffect
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 import { SnReportsModule } from "./snReports/snReports.module";
+import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
 
 
 @NgModule({
@@ -149,7 +150,8 @@ import { SnReportsModule } from "./snReports/snReports.module";
     FailureModeEffectsModule,
     NcTypeSetupModule,
     NcReportsModule,
-    SnReportsModule
+    SnReportsModule,
+    DmDepartmentToApprovalRelationModule
   ],
   entryComponents: []
 })

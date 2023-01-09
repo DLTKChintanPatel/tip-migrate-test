@@ -71,7 +71,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -261,7 +260,6 @@ export default angular.module('app.components', [
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmdepartmenttoapprovalrelation',
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
