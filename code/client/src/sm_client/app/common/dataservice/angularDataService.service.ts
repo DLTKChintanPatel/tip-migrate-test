@@ -1193,7 +1193,6 @@ import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO
 import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
 import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
 import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
-import { CmTypesForReportResponseDTO } from './dto/cmTypesForReportResponseDTO.model';
 import { EventListResponseDTO } from './dto/eventListResponseDTO.model';
 import { EventListRequestDTO } from './dto/eventListRequestDTO.model';
 import { GDepartmentsListResponseDTO } from './dto/gDepartmentsListResponseDTO.model';
