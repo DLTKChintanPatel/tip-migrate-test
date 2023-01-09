@@ -4,7 +4,6 @@ import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dat
 import { ConditionalFormatItem, ConditionFormatEditType } from '../tip-condition-format.types';
 import lodash from 'lodash';
 import moment from 'moment';
-import DataService from '../../../../common/dataservice/dataService';
 import { GRID_CONTAINERS_GENERIC_NAMES, EMAIL_TEMPLATE_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent } from '../../grid/grid.component';
 import { GridHelper } from '../../grid/gridHelper.util';
@@ -81,11 +80,11 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 
 
     
-    constructor(private tipSharedService: TipSharedService, private dataService: DataService) {
+    constructor(private tipSharedService: TipSharedService) {
         this.conditionFormatEmailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER;
         this.conditionFormatEmailGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME;
 		this.conditionFormatTemplate = EMAIL_TEMPLATE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.columns = [];
         this.colSrc.columns = this.columns;
         this.isNew = false;
@@ -230,7 +229,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     .findIndex(login => login.loginId === item.loginId) > -1;
                 if (!available) {
                     item.revisedBy = this.userData.loginId;
-                    this.dataService.getCurrentDBTime().then(data => {
+                    this.tipSharedService.dataService.getCurrentDBTime().then(data => {
                         let currentDbDate = null;
                         if (data.message) {
                             currentDbDate = new Date();
@@ -973,7 +972,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         return tempCondition;
     }
 
-    captureConditions() {
+    captureConditions(): QueryDetailsType {
         $log.info("captureConditions");
 
         let tc = null;
@@ -988,5 +987,149 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     getSplitRegExp(): RegExp {
         let delim: string = "[" + getListDelimiters() + "]";
         return new RegExp(delim);
+    }
+
+    validateConditionRequiredFields(): boolean {
+        $log.info("validateCFRequiredFields");
+        let isValid = true;
+        let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
+        $log.info("validate dateRegExp: " + dateRegExp);
+        let critCount = 0;
+        try {
+            validate:
+            for (let i = 0; i < this.rows.length; i++) {
+                let row = this.rows[i];
+                if (row.type == 'group') {
+                    continue;
+                }
+
+                critCount++;
+
+                let columnValue = row.elements[0].dataSource[row.elements[0].bindValue];
+                $log.info("columnValue: " + columnValue);
+                let operationValue = row.elements[1].dataSource[row.elements[1].bindValue];
+                $log.info("operationValue: " + operationValue);
+
+                if (!columnValue) {
+                    isValid = false;
+                    break;
+                }
+                if (!operationValue) {
+                    isValid = false;
+                    break;
+                }
+                let operation = this.getOpById(operationValue);
+                let criteriaValue = this.captureValue(row.elements[2], operation);
+                $log.info("criteriaValue: " + criteriaValue);
+                if (operation.valueAllowed == "T") {
+                    if (!criteriaValue || criteriaValue.length == 0) {
+                        isValid = false;
+                        break;
+                    }
+                    switch (operation.valueType) {
+                        case "doublenumber":
+                            if (!criteriaValue[0] || !criteriaValue[1]) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if (!(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0]))) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if (!(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1]))) {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        case "doubledate":
+                            if (!criteriaValue[0] || !criteriaValue[1]) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ((typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
+                                (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String)) {
+                                if (!dateRegExp.test(criteriaValue[0] as string) || !dateRegExp.test(criteriaValue[1] as string)) {
+                                    isValid = false;
+                                    break validate;
+                                }
+                            } else {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        case "number":
+                            if (criteriaValue[0] === null || criteriaValue[0] === "") {
+                                isValid = false;
+                                break validate;
+                            }
+                            if (!(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0]))) {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        case "date":
+                            if (!criteriaValue[0]) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ((typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String)) {
+                                if (!dateRegExp.test(criteriaValue[0] as string)) {
+                                    isValid = false;
+                                    break validate;
+                                }
+                            } else {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        default:
+                            // covers "text", "listtext", "choice", and "choicemulti"
+                            if (!criteriaValue[0]) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if (criteriaValue[0] == null) {
+                                isValid = false;
+                                break validate;
+                            }
+                            for (let j = 0; j < criteriaValue.length; j++) {
+                                if (!(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String)) {
+                                    isValid = false;
+                                    break validate;
+                                }
+                            }
+                            break;
+                    }
+                }
+            } //for each criteria row
+        } catch (e) {
+            $log.info("catch block");
+            isValid = false;
+        }
+
+        if (!isValid) {
+            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.tipSharedService.messageDialogBoxService.show("ENTER_REQUIRED_FIELDS", MESSAGE_DIALOG_BOX.OK);
+        }
+
+        if (critCount == 0) {
+            isValid = false;
+            this.tipSharedService.messageDialogBoxService.show("QUERY_CRIT_REQUIRED", MESSAGE_DIALOG_BOX.OK);
+        }
+
+        return isValid;
+    }
+
+    getEmailRecipientList(): ConditionalFormatEmailRecipientDTO[] {
+        return this.emailRecipientList;
+    }
+
+    addCriteria(row: QueryBuilderRowType): void {
+        $log.info("addCriteria: ", row);
+        let rowIndex = this.rows.findIndex((item) => item.id === row.id);
+        rowIndex++;
+        this.newCriteriaRow(row.level, rowIndex);
     }
 }

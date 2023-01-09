@@ -11,12 +11,14 @@
                     <div class="col-sm-12">
                         <div [hidden]="!showList"><h4>{{lang.get("SAVED_CONDITIONS")}}</h4>
                             <tip-condition-format-list
-                                [moduleType]="" [isQueryViewOnly]="isQueryViewOnly" [lang]="lang" [columns]="columns">
+                                [moduleType]="moduleType" [isQueryViewOnly]="isQueryViewOnly" [lang]="lang" [columns]="columns" (add)="addCondition()" 
+                                (edit)="editCondition($event)" (clone)="cloneCondition($event)" (hide)="hideModal()" (enable)="enableCondition($event)">
                             </tip-condition-format-list>
                         </div>
                         <div [hidden]="showList">
                             <tip-condition-format-detail
-                                [moduleType]="" [lang]="lang" [conditionFormatParams]="conditionFormatParams">
+                                [moduleType]="moduleType" [lang]="lang" [conditionFormatParams]="conditionFormatParams"
+                                (cancel)="cancelCondition()" (save)="saveCondition($event)">
                             </tip-condition-format-detail>
                         </div>
                     </div>

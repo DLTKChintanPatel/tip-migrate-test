@@ -5,7 +5,7 @@ import { QueryDetailsType } from "../query-builder/query-builder.types";
 
 export interface ConditionalFormatItem extends Omit<ConditionalFormat, "conditions"> {
     details?: QueryDetailsType;
-    conditionValue?: any;
+    conditionValue?: string;
     recipientList?: ConditionalFormatEmailRecipientDTO[];
 }
 
@@ -14,7 +14,16 @@ export interface ConditionalFieldItem extends Omit<ConditionalFieldDTO, "display
 }
 
 export type ConditionFormatEditType = {
-    condition: ConditionalFormatItem;
-    type?: string;
+    condition?: ConditionalFormatItem;
+    type?: EditType;
     function?: string;
 }
+
+export type ConditionFormatColumn = {
+    operation?: string;
+    columnValue?: string;
+}
+
+export type EditType = "gears" | "mobile";
+
+

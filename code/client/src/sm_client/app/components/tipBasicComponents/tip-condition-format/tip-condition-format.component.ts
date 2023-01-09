@@ -1,18 +1,20 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatListRequestDTO.model';
-import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
-import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
-import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatEditType } from './tip-condition-format.types';
-import { showModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
-import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatEditType } from './tip-condition-format.types';
+import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipConditionFormatDetailComponent } from './tip-condition-format-detail/tip-condition-format-detail.component';
 import { TipConditionFormatListComponent } from './tip-condition-format-list/tip-condition-format-list.component';
+import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatListRequestDTO.model';
+import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
+import { RowPreparedEvent } from "devextreme/ui/data_grid";
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_OPERATION_GROUPS } from './tip-condition-format.enums';
+import { QueryConditionType, QueryDetailsType } from '../query-builder/query-builder.types';
+import moment from 'moment';
+import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
   selector: 'tip-condition-format',
@@ -21,16 +23,20 @@ import { TipConditionFormatListComponent } from './tip-condition-format-list/tip
 export class TipConditionFormatComponent implements AfterViewInit, OnInit {
     @Input() lang: Map<string, string>;
     @Input() isQueryViewOnly: boolean;
+    @Input() moduleType: string;
+    @Input() currentDate: Date;
+    @Output() refresh = new EventEmitter();
 	userData: any;
 	showList: boolean = true;
 	conditionFormatParams: ConditionFormatEditType = null;
 	setupParams: ConditionalFormatSetupResultDTO;
-	moduleType: string;
 	columns: ConditionalFieldItem[];
+    isNew: boolean;
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;
     @ViewChild(TipConditionFormatListComponent) conditionFormatListComponent: TipConditionFormatListComponent;
-    constructor(private tipSharedService: TipSharedService, private dataService: DataService) {
-        this.userData = this.dataService.getUser().getUserData();
+
+    constructor(private tipSharedService: TipSharedService) {
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.activate();
     }
 
@@ -39,10 +45,10 @@ export class TipConditionFormatComponent implements AfterViewInit, OnInit {
 	}
 
     ngAfterViewInit(): void {
-        
+        this.getSavedConditions();
     }
 
-    activate() {
+    activate(): void {
 		makeModalResizableAndDraggable('#conditionFormatModal');
     }
 
@@ -68,5 +74,392 @@ export class TipConditionFormatComponent implements AfterViewInit, OnInit {
 				this.conditionFormatDetailComponent.initSetup(this.setupParams);
             }
         });
+    }
+
+    getSavedConditions(): void {
+        let params: ConditionalFormatListRequestDTO = {
+            "moduleType": this.moduleType
+        };
+        this.tipSharedService.angularDataService.getConditionalFormatList(params).pipe(map(response => response.body)).subscribe(data => {
+            $log.info("getConditionalFormatList: ", data);
+            if (data.message) {
+                hideModal('#conditionFormatModal');
+                this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
+            }
+        });
+    }
+
+    cancelCondition(): void {
+        this.showList = true;
+    }
+
+    saveCondition(condition: ConditionalFormatItem): void {
+        if (!condition.formatName) {
+            this.tipSharedService.messageDialogBoxService.show("FORMAT_NAME_REQUIRED", MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let existingCondition = this.conditionFormatListComponent.getSavedConditionByName(condition.formatName);
+
+        if (existingCondition && this.isNew) {
+            this.tipSharedService.messageDialogBoxService.show("FORMAT_NAME_EXISTS", MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        if (!this.conditionFormatDetailComponent.validateConditionRequiredFields()) {
+            return;
+        }
+
+        let crit = this.conditionFormatDetailComponent.captureConditions();
+
+        condition.details = crit;
+
+        this.saveConditionData(condition, this.conditionFormatDetailComponent.getEmailRecipientList(),);
+    }
+
+    saveConditionData(condition: ConditionalFormatItem, recipientList: ConditionalFormatEmailRecipientDTO[]): void {
+        var params = {
+            "isNew":               this.isNew,
+            "formatName":          condition.formatName,
+            "moduleType":          this.moduleType,
+            "enabled":             condition.enabled,
+            "fillColor":           condition.fillColor,
+            "textColor":           condition.textColor,
+            "sendEmail":           condition.sendEmail,
+            "sendSms":             condition.sendSms,
+            "recipients":          condition.recipients,
+            "conditions":          JSON.stringify(condition.details),
+            "recipientList":       this.conditionFormatDetailComponent.getEmailRecipientList(),
+            "conditionalFormatId": condition.conditionalFormatId,
+            "notifiTemplt":        condition.notifiTemplt
+        };
+
+        this.tipSharedService.angularDataService.saveConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
+            $log.info('saveConditionalFormat: ', data);
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
+                this.showList = true;
+                this.refresh.emit();
+            }
+        });
+    }
+    
+    enableCondition(condition: ConditionalFormatItem): void {
+        this.isNew = false;
+        this.saveConditionData(condition, condition.recipientList);
+    }
+
+    addCondition(): void {
+        this.conditionFormatParams = {
+            "function": "add" 
+        }
+        this.showList = false;
+    }
+
+    hideModal(): void {
+        hideModal('#conditionFormatModal');
+    }
+
+    editCondition(editParams: ConditionFormatEditType): void {
+        editParams.function = "edit";
+        this.conditionFormatParams = editParams;
+        this.showList = false;
+    }
+
+    cloneCondition(condition: ConditionalFormatItem): void {
+        this.conditionFormatParams = {
+            "condition":    condition,
+            "function":     "add"
+        }
+        this.showList = false;
+    }
+
+    setupConditionFormat() {
+        $log.info("setupConditionFormat");
+        this.getSetup();
+    }
+    
+    openConditionFormat() {
+        showModal("#conditionFormatModal");
+    }
+    
+    doesTextCriteriaMatch(crit: QueryConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && arr) {
+            for (let i = 0; i < arr.length; i++) {
+                let val = arr[i];
+                switch (crit.operationValue) {
+                    case "START":
+                        if (value.startsWith(val)) {
+                            return true;
+                        }
+                        break;
+                    case "END":
+                        if (value.endsWith(val)) {
+                            return true;
+                        }
+                        break;
+                    case "CONTAIN":
+                    case "INLIST11":
+                        if (value.indexOf(val) > -1) {
+                            return true;
+                        }
+                        break;
+                    case "NOTCONTAIN":
+                        if (value.indexOf(val) == -1) {
+                            return value.indexOf(val) == -1;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+        return false;
+    }
+    
+    doesTcmDateCriteriaMatch(crit: QueryConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && crit.criteriaValue) {
+            for (let i = 0; i < arr.length; i++) {
+                let val = arr[i];
+                if (crit.operationValue == "DAYREMAIN") {
+                    let currentDbDate = moment(this.currentDate).startOf('day');
+                    let expirationDate = moment(frmtDateToDate(value)).startOf('day');
+                    let dayRemain = expirationDate.diff(currentDbDate, 'days');
+    
+                    if (val == 0) {
+                        return dayRemain < val;
+                    } else {
+                        return dayRemain <= val;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    
+    doesFmSegmentTypeMatch(crit: QueryConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && arr) {
+            let contained = arr.findIndex(val => value == val) >= 0;
+            switch (crit.operationValue) {
+                case "INLIST8":
+                    return contained;
+                case "NOTINLIST8":
+                    return !contained;
+                default:
+                    break;
+            }
+        }
+        return false;
+    }
+    
+    doesEventTypeMatch(crit: QueryConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && arr) {
+            let contained = arr.findIndex(val => value == val) >= 0;
+            switch (crit.operationValue) {
+                case "INLIST9":
+                    return contained;
+                case "NOTINLIST9":
+                    return !contained;
+                default:
+                    break;
+            }
+        }
+        return false;
+    }
+    
+    doesControlTypeMatch(crit: QueryConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && arr) {
+            let contained = arr.findIndex(val => value == val) >= 0;
+            switch (crit.operationValue) {
+                case "INLIST10":
+                    return contained;
+                case "NOTINLIST10":
+                    return !contained;
+                default:
+                    break;
+            }
+        }
+        return false;
+    }
+    
+    doesDateTypeMatch(crit: QueryConditionType, value: any): boolean {
+        let criteriaValues = crit.criteriaValue;
+        let operation = crit.operationValue;
+        if (value && criteriaValues && criteriaValues.length > 0) {
+            let numberOfCriteriaValues = criteriaValues.length;
+            let origDateToCompare = moment(value);
+            //Date can at most be compared with a range, therefore there can be two different criterent values
+            let firstDateToCompare = moment(criteriaValues[0]);
+            let secondDateToCompare = numberOfCriteriaValues >= 2 ? moment(criteriaValues[1]) : null;
+            let nextDate = firstDateToCompare != null ? firstDateToCompare.add(1, 'days') : null;
+            switch (operation) {
+                case "DATEON":
+                    return origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(nextDate);
+                case "DATEBEFORE":
+                    return origDateToCompare.isBefore(firstDateToCompare);
+                case "DATEAFTER":
+                    return origDateToCompare.isAfter(firstDateToCompare);
+                case "DATEBETWEEN":
+                case "DATEINLAST":
+                case "DATEINNEXT":
+                case "DATEBEFORERANGE":
+                case "DATEAFTERRANGE":
+                case "DATEAROUNDRANGE":
+                    return secondDateToCompare != null && origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(secondDateToCompare);
+            }
+        } else {
+            //WHICH_IS_BLANK AND WHICH_IS_NOT_BLANK case
+            if (operation == 'ISBLANK2') {
+                return !value;
+            } else if (operation == 'ISNOTBLANK') {
+                return value;
+            }
+        }
+        return false;
+    }
+    
+    doesTransactionTypeMatch(crit: QueryConditionType, value: any): boolean {
+        let criticalValues = crit.criteriaValue;
+        if (value && criticalValues && criticalValues.length > 0) {
+            if (crit.operationValue == 'EQUALS2') {
+                let critValue = criticalValues[0];
+                if (critValue == 'BOTH') {
+                    return value == "IN" || value == "OUT";
+                } else {
+                    return value == critValue;
+                }
+            }
+        }
+        return false;
+    }
+    
+    doesNumericCriteriaMatch(crit: QueryConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && crit.criteriaValue) {
+            let res = false;
+            for (let i = 0; i < arr.length; i++) {
+                let val = arr[i];
+                switch (crit.operationValue) {
+                    case "EQUALS":
+                        if (value == val) {
+                            res = true;
+                        }
+                        break;
+                    case "NOTEQ":
+                        if (value != val) {
+                            res = true;
+                        }
+                        break;
+                    case "GTEQ":
+                        if (value >= val) {
+                            res = true;
+                        }
+                        break;
+                    case "LTEQ":
+                        if (value <= val) {
+                            res = true;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+            return res;
+        }
+    }
+    
+    doesCriteriaMatch(crit: QueryConditionType, value: any, operationGroup: string): boolean {
+        if (value && value instanceof Array) {
+            for (let val of value) {
+                if (this.doesCriteriaMatch(crit, val, operationGroup)) {
+                    return true;
+                }
+            }
+            return false;
+        } else {
+            switch (operationGroup) {
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.text:
+                    return this.doesTextCriteriaMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.tcmDate:
+                    return this.doesTcmDateCriteriaMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:
+                    return this.doesNumericCriteriaMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.fmSegmentType:
+                    return this.doesFmSegmentTypeMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.eventType:
+                    return this.doesEventTypeMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:
+                    return this.doesControlTypeMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.date:
+                    return this.doesDateTypeMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.transactionType:
+                    return this.doesTransactionTypeMatch(crit, value);
+                default:
+                    break;
+            }
+        }
+    }
+    
+    processFormatCriteria<T>(crit: QueryConditionType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
+        let getter = getterMap[crit.columnValue];
+        let criteriaDefinition: ConditionFormatColumn = conditionalFormatMap[crit.columnValue];
+    
+        return (getter && criteriaDefinition && criteriaDefinition.operation) ?
+            this.doesCriteriaMatch(crit, getter(data), criteriaDefinition.operation) :
+            false;
+    }
+    
+    processFormatGroup<T>(group: QueryDetailsType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
+        let relation = group.relation;
+        let conditions = group.conditions;
+        for (let i = 0; i < conditions.length; i++) {
+            let obj = conditions[i];
+            let res: boolean;
+            if (obj.hasOwnProperty("conditions")) {
+                res = this.processFormatGroup(obj as QueryDetailsType, data, getterMap, conditionalFormatMap);
+            } else {
+                res = this.processFormatCriteria(obj as QueryConditionType, data, getterMap, conditionalFormatMap);
+            }
+            if (!res && relation == 'AND') {
+                return false;
+            } else if (res && relation != 'AND') {
+                return true;
+            }
+        }
+        return relation == 'AND';
+    }
+    
+    /**
+     * will paint the row (e) with background and forground color if the row match the conditions of conditional formatting
+     * @param {RowPreparedEvent} e row details that passed in GridConfig.onRowPrepared, must contain rowType, data and rowElement attributes
+     * @param {Array} formattingConditions the conditional formats available, usually the conditional formattings directive will save the value in its parent scope with the same name. So in parent scope, this.formattingConditions will contains this list
+     * @param {Map<String, *>} getterMap a map that will contain the getter for each different type of condition/criteria available for that condition format setup
+     * @param {Map<String, {operation: String}>} conditionalFormatMap a map that will contain the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
+     */
+    formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string): void {
+        let formattingConditions = this.conditionFormatListComponent.getFormattingConditions();
+        let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);
+        if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
+            formattingConditions
+                .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && this.processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap))
+                .forEach( cf => {
+                    //If condition conflicts with each other than later condition will override previous condition
+                    if (cf.fillColor) {
+                        e.rowElement.style.background = cf.fillColor;
+                        e.rowElement.classList.remove("dx-row-alt");
+                    }
+                    if (cf.textColor) {
+                        e.rowElement.style.background = cf.textColor;
+                    }
+                });
+        }
     }
 }

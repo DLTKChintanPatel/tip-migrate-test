@@ -1,10 +1,9 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatListRequestDTO.model';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
-import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatEditType } from '../tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatEditType, EditType } from '../tip-condition-format.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,7 +13,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
   selector: 'tip-condition-format-list',
   templateUrl: './tip-condition-format-list.html'
 })
-export class TipConditionFormatListComponent implements AfterViewInit {
+export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;
     @Input() moduleType: string = "";
     @Input() lang: Map<string, string>;
@@ -31,26 +30,7 @@ export class TipConditionFormatListComponent implements AfterViewInit {
     constructor(private tipSharedService: TipSharedService) {
     }
 
-    ngAfterViewInit(): void {
-        this.getSavedCF();
-    }
-
-    getSavedCF(): void {
-        let params: ConditionalFormatListRequestDTO = {
-            "moduleType": this.moduleType
-        };
-        this.tipSharedService.angularDataService.getConditionalFormatList(params).pipe(map(response => response.body)).subscribe(data => {
-            $log.info("getConditionalFormatList: ", data);
-            if (data.message) {
-                this.hide.emit();
-                this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.populateCFList(data.list, data.recipientList);
-            }
-        });
-    }
-
-    populateCFList(list: ConditionalFormat[], recipientList:  Map<string, ConditionalFormatEmailRecipientDTO[]>): void {
+    populateConditionsList(list: ConditionalFormat[], recipientList:  Map<string, ConditionalFormatEmailRecipientDTO[]>): void {
         this.savedConditions = [];
 
         if (list && list.length > 0) {
@@ -116,7 +96,7 @@ export class TipConditionFormatListComponent implements AfterViewInit {
         }
     }
 
-    editCondition(condition: ConditionalFormatItem, type: string): void {
+    editCondition(condition: ConditionalFormatItem, type: EditType): void {
         this.edit.emit({"condition": condition, "type": type});
     }
     
@@ -140,9 +120,13 @@ export class TipConditionFormatListComponent implements AfterViewInit {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.populateCFList(data.list, data.recipientList);
+                this.populateConditionsList(data.list, data.recipientList);
             }
         });
+    }
+
+    getSavedConditionByName(name: string) {
+        return this.savedConditions.find((c) => c.formatName == name);
     }
 
 }
