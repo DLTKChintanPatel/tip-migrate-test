@@ -674,7 +674,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
         GProcessCodes processCodeData = gProcessCodesDAO.getActiveProcessCode(request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.CA);
         if(isNull(processCodeData)){
-            response.setMessage("ENTER_VALID_PROCESS_CODE");
+            response.setMessage("PLEASE_ENTER_VALID_PROCESS_CODE");
             return response;
         }
         if(request.isIsNew()) {
