@@ -1,5 +1,5 @@
 
-// LINT_TAG 3CAE670B8A5B8B7F2755D423DC93F72B048404756E12ED058A5AF8D482EEBB27
+// LINT_TAG D575D705896CE799D61A29700A3705A09A2343A3F686289B6C67778715E276A0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,6 +96,9 @@ class AssetNumberFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#assetNumberQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.assetNumberListGridConfig = this.getAssetNumberListGridConfig();
         this.assetNumberListGridData = [];

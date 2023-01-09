@@ -1,4 +1,4 @@
-// LINT_TAG B9681FDB9B7B21DE518CAB78BBFB9E71A698B3F4A1CB8AF6F6C50917E14C6CA3
+// LINT_TAG EDAE0AA4817CC945D991BACCD06C1FD31F1436218490F558002ADF51FFB2F6E1
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -322,6 +322,7 @@ class scheduleController extends configurationInterface {
             "agentStatusPk": this.queryData.agentStatusPk,
             "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
+        let self = this;
         this.dataService.getAgentInfo(params)
             .then(result => result.data)
             .then(data => {
@@ -330,6 +331,14 @@ class scheduleController extends configurationInterface {
                 } else {
                     lodash.merge(this.queryData, data.agentInfoList[0]);
                     this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                    self.domain.originalGridData = self.domain.originalGridData.map ((agentInfo) => {
+                        if (agentInfo.agentPk == this.queryData.agentPk && agentInfo.agentStatusPk == this.queryData.agentStatusPk
+                                && agentInfo.agentOptionsPk == this.queryData.agentOptionsPk) {
+                            return this.queryData;
+                        } else {
+                            return agentInfo;
+                        }
+                    });
                 }
             });
     }

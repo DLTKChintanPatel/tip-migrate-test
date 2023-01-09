@@ -336,7 +336,7 @@
                             </div>
                             <div class="col-md-5">
                                 <label for="columnsSelected" class="label-block"> {{ vm.vari[0].DRILLDOWN_COLUMNS}} </label>
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as vm.vari[0][option.displayKey] disable when option.isDisabled for option in vm.addDataSet.selectedColumns"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as vm.getVariMessage(option.displayKey) disable when option.isDisabled for option in vm.addDataSet.selectedColumns"></select>
                                 <br>
                                 <div class="row">
                                     <div class="col-md-6">

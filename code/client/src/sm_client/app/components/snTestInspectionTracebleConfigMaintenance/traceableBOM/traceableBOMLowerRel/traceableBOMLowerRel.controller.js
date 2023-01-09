@@ -1,4 +1,4 @@
-// LINT_TAG 7487428A1FD06E2EBC1DBA5FC80C0606B6EF191E283E112DF60F522F8398EA36
+// LINT_TAG 46F526EFB975DCA813BE567A2C1A1BFC24DCA95EA4886F98299E51C6EBDBA4E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -274,6 +274,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                                     }
                                 }
                             });
+                        $(cellElement).css("position", "relative");
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedLowerRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
@@ -636,7 +637,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     updateMemoText() {
         this.domain.currentSelectedLowerRecord.memoTextEdited = true;
-        this.dataChanged();
+        this.domain.lowerRelSaveDeleteEnabled = false;
     }
 
     loadLlMemoText() {
@@ -710,7 +711,8 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             "softwareType":               row.softwareType,
             "itemType":                   row.itemType,
             "partPlanner":                row.partPlanner,
-            "traceByInventoryItemNumber": row.traceByInventoryItemNumber
+            "traceByInventoryItemNumber": row.traceByInventoryItemNumber,
+            "origBusinessUnit":           row.businessUnit
         };
         Object.assign(target, partFieldMap);
     }

@@ -70,6 +70,14 @@
                         </label>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_PERFORM_ALLOCATED_MATERIAL_MASS_UPDATES, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
+                                class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowAllocatedMaterialMassUpdate"></div>
+                        </label>
+                    </div>
+                </div>
                 <div class="row" style="margin-top: 5px">
                     <div class="col-sm-6 text-right">
                        

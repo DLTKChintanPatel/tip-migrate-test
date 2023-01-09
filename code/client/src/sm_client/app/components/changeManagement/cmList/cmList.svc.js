@@ -1,4 +1,4 @@
-// LINT_TAG 8C1327624CB6CC26142453562F07A6EF60B87281DE63D117CC951BA7FC4FA692
+// LINT_TAG DA1BD03C168E5C85211DE69C93A90F18E140E78D474FABFDABB8816DFE75434A
 'use strict';
 
 class cmListService {
@@ -248,6 +248,12 @@ class cmListService {
                 "dataField": 'cmProject',
                 "dataType":  'string',
                 "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cmProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
             },
             {
                 "alignment": 'center',

@@ -48,6 +48,21 @@
                                 class="form-control" ng-options="x.label for x in vm.domain.allTimeZoneList"></select>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vm.vari[0].AGENT_SERVER}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.agentServer" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                class="form-control" ng-options="x for x in vm.domain.agentServers"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <button style="width:30px" class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.refreshServer()" 
+                                title="{{vm.vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
+                        <button style="width:30px" class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly" title="{{vm.vari[0].DELETE}}" 
+                                data-toggle="modal" data-target="#serverRemovalModal"><i class="fa fa-remove"></i></button>
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>
@@ -163,6 +178,34 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="serverRemovalModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].SELECT_AGENT_SERVER_TO_REMOVE}}</h4>
+            </div>
+            <div class="modal-body">
+                <button class="btn btn-primary" title="{{vm.vari[0].SELECT_ALL}}" ng-click="vm.selectAllServers()">
+                    {{vm.vari[0].SELECT_ALL}}
+                </button>
+                <button class="btn btn-primary" title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearSelectedServers()">
+                    {{vm.vari[0].CLEAR}}
+                </button>
+                <select multiple ng-model="vm.agentServersToRemove" class="form-control" ng-options="x for x in vm.domain.agentServers"></select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vm.vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vm.vari[0].REMOVE }}" 
+                        ng-click="vm.removeServers()" ng-disabled="!vm.agentServersToRemove.length">
+                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].REMOVE }}</div>
                 </button>
             </div>
         </div>

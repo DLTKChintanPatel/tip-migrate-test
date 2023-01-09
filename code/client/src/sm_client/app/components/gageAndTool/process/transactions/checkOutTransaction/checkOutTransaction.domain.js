@@ -1,4 +1,4 @@
-// LINT_TAG 464769EA889B2F4BEEDE56C555614DA572D9CFA4A573121D33B09920D23A7E18
+// LINT_TAG EB7A5908ED0383C5A525416392C41B276891A3C17F3DD4B9AC2C0F2E93C141E9
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,7 @@ class CheckOutTransactionDomain {
         this.byTransCommentEditable = false;
         this.toolListForLabelPrinting = [];
         this.supplierName = null;
+        this.dateOfExpectedReturn = null;
     }
 
     clearTab() {
@@ -42,6 +43,7 @@ class CheckOutTransactionDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.invalidHeader = true;
+        this.dateOfExpectedReturn = null;
     }
 
     dumpToLog () {

@@ -197,8 +197,11 @@
             </div>
             <!-- END TOP NAVIGATION MENU -->
         </div>
-        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-if="!vm.userData">
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-hide="!vm.vari[0].LOGIN_AS_NEW_USER" ng-if="!vm.userData">
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">{{vm.vari[0].LOGIN_AS_NEW_USER}}</button>
+        </div>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-hide="vm.vari[0].LOGIN_AS_NEW_USER" ng-if="!vm.userData">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">Login As New User</button>
         </div>
         <!-- END HEADER INNER -->
     </div>
@@ -552,7 +555,7 @@
     </div>
 
     <div class="page-footer navbar-fixed-bottom ng-scope">
-        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2022 TIP Technologies, Inc. </div>
+        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2023 TIP Technologies, Inc. </div>
         <div class="scroll-to-top">
             <i class="icon-arrow-up"></i>
         </div>

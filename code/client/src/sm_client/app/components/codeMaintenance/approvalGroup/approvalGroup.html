@@ -64,6 +64,12 @@
                     {{vm.vari[0].APPROVAL_GROUP}}
                 </a>
             </li>
+            <li id="supplierAccessTab" role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupsupplieraccess" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].SUPPLIER_ACCESS}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>

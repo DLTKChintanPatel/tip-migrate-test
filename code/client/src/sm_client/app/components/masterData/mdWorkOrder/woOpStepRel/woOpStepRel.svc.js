@@ -1,4 +1,4 @@
-// LINT_TAG D9D00696A7DE3CA242158A80F3A2FFF3757CFCE4794389ED27D15C33CE106F90
+// LINT_TAG A2E0121D8C8E6513A17F4F6FD4CF0DAB33C8DFAE20732B4D57F0359D833D9341
 'use strict';
 
 class woOpStepRelService {
@@ -301,6 +301,25 @@ class woOpStepRelService {
                 "allowEditing": false,
                 "dataType":     'number'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRunHours',
+                "caption":      lang.TOTAL_RUN_HOURS,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":     'center',
+                "dataField":     'mfgPercentageCmplt',
+                "caption":       lang.MFG_PERCENTAGE_COMPLETE,
+                "allowEditing":  planNumber == 0,
+                "cssClass":      planNumber != 0 ? 'readonly' : null,
+                "editorOptions": {
+                    "max": 100,
+                    "min": 0
+                },
+                "dataType": 'number'
+            }
         ];
         return columns;
     }

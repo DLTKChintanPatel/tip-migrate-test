@@ -1,4 +1,4 @@
-// LINT_TAG D131CD3650F37CFA2E4B56636E7FD45C15EEC6DBD5E9A54BC552E6A9E72DA141
+// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -20,7 +20,6 @@ import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCu
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
-import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -72,7 +71,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -143,7 +141,6 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
-import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
@@ -157,13 +154,13 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import aqpReports from './advProductQuality/apqReports/apqReports';
+//import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
-import rskReports from './riskManagement/rskReports/rskReports';
+//import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
@@ -173,16 +170,16 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
-import cmReports from './changeManagement/cmReports/cmReports';
+//import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
-import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
+import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -232,7 +229,6 @@ export default angular.module('app.components', [
     'app.approvalgroup',
     'app.workinstruction',
     'app.itemmaster',
-    'app.ncreports',
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
@@ -265,7 +261,6 @@ export default angular.module('app.components', [
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmdepartmenttoapprovalrelation',
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
@@ -341,15 +336,14 @@ export default angular.module('app.components', [
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
-    aqpReports.name,
+    //aqpReports.name,
     // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskReports.name,
+    //rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
-    lotCertificationLetter.name,
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
@@ -364,9 +358,8 @@ export default angular.module('app.components', [
     events.name,
     dmViewer.name,
     logEvents.name,
-    cmReports.name,
+    //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
-    snReports.name
 ])
     .controller('ComponentController', ComponentController);

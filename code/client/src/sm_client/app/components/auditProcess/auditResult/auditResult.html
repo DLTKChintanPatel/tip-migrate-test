@@ -66,9 +66,9 @@
                             <div style="clear: both;"></div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-sm-6 "  ng-if="vm.domain.getAmType().showAuditScoring == 'O'">
+                    <div class="col-md-6 col-sm-6">
                         <!--Directive for sourtable goes here-->
-                        <div class="panel-group" id="accordion">
+                        <div class="panel-group" id="accordion" ng-if="vm.domain.getAmType().showAuditScoring == 'O'">
                             <div class="row" >
                                 <div class="col-sm-12 ">
                                     <div class="panel panel-default panel-border" id="panel1">
@@ -138,21 +138,21 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-8 " ng-if="vm.isAuditApprReq == 'T'" >
-                                        <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
-                                            <div class="row">
-                                                <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved != 'T'" ng-disabled="!vm.canMarkApproved();" ng-click="vm.markApproved()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                                                <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved == 'T'" ng-disabled="!vm.canMarkUnapproved();" ng-click="vm.markUnapproved()">{{vm.vari[0].MARK_AS_UNAPPROVED}}</button>
-                                            </div>
-                                            <div class="row">
-                                                <tipqa-ui-label element="vm.auditApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label tipui-checkbox-label" font-class="normal-font-weight" extra-space="10" sibling-selector-to-negate="#auditApprovedElmnt"></tipqa-ui-label>&nbsp;<input id="auditApprovedElmnt" type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.params.auditApproved" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_APPROVED, 'Audit_Approved')"></div>
-                                            <div class="row"><tipqa-ui-label element="vm.whoApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label" sibling-selector-to-negate="#whoApprovedElmnt" font-class="normal-font-weight" extra-space="10"></tipqa-ui-label>&nbsp;<input id="whoApprovedElmnt" type="text" readonly ng-model="vm.params.whoApproved" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By')"></div>
-                                            <div class="row"><tipqa-ui-label element="vm.dateApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label" sibling-selector-to-negate="#dateApprovedElmnt" font-class="normal-font-weight" extra-space="10"></tipqa-ui-label>&nbsp;<input id="dateApprovedElmnt" type="datetime" readonly ng-model="vm.params.dateApproved" ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved')"></div>
-                                        </fieldset>
-                                    </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-sm-8 " ng-if="vm.isAuditApprReq == 'T'" >
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
+                                <div class="row">
+                                    <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved != 'T'" ng-disabled="!vm.canMarkApproved();" ng-click="vm.markApproved()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                                    <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved == 'T'" ng-disabled="!vm.canMarkUnapproved();" ng-click="vm.markUnapproved()">{{vm.vari[0].MARK_AS_UNAPPROVED}}</button>
+                                </div>
+                                <div class="row">
+                                    <tipqa-ui-label element="vm.auditApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label tipui-checkbox-label" font-class="normal-font-weight" extra-space="10" sibling-selector-to-negate="#auditApprovedElmnt"></tipqa-ui-label>&nbsp;<input id="auditApprovedElmnt" type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.params.auditApproved" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_APPROVED, 'Audit_Approved')"></div>
+                                <div class="row"><tipqa-ui-label element="vm.whoApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label" sibling-selector-to-negate="#whoApprovedElmnt" font-class="normal-font-weight" extra-space="10"></tipqa-ui-label>&nbsp;<input id="whoApprovedElmnt" type="text" readonly ng-model="vm.params.whoApproved" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By')"></div>
+                                <div class="row"><tipqa-ui-label element="vm.dateApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label" sibling-selector-to-negate="#dateApprovedElmnt" font-class="normal-font-weight" extra-space="10"></tipqa-ui-label>&nbsp;<input id="dateApprovedElmnt" type="datetime" readonly ng-model="vm.params.dateApproved" ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved')"></div>
+                            </fieldset>
                         </div>
                     </div>
                 </div>
@@ -187,7 +187,7 @@
 
 
 <!-- Modal -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessAm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

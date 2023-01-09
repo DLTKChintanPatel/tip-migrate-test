@@ -1,4 +1,4 @@
-// LINT_TAG A1F818DFDEC06DB83AD351841A3E333BA49384BA00BB79E96CC27D1143F4D315
+// LINT_TAG A81290887C6E9E4E65E0D7AD3F320D07B07F266840077854B5B87F70A37BF660
 'use strict';
 
 class AmTypeCATypeRelationService {
@@ -9,26 +9,32 @@ class AmTypeCATypeRelationService {
     getAmTypeCATypeRelationGridColumns(lang, caTypeLookupData) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'caType',
-                caption: lang.CA_TYPE,
-                lookup: {
-                    dataSource: caTypeLookupData.types
+                "alignment": 'center',
+                "dataField": 'caType',
+                "caption":   lang.CA_TYPE,
+                "lookup":    {
+                    "dataSource": caTypeLookupData.types
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                allowEditing: false,
-                caption: lang.DESCRIPTION
+                "alignment":    'center',
+                "dataField":    'description',
+                "allowEditing": false,
+                "caption":      lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                allowEditing: false,
-                caption: lang.BUSINESS_UNIT
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "allowEditing": false,
+                "caption":      lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "allowEditing": false,
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
 
@@ -48,5 +54,5 @@ class AmTypeCATypeRelationService {
     }
 }
 
-AmTypeCATypeRelationService.factory.$inject = ['dataService'];
+AmTypeCATypeRelationService.factory.$inject = [ 'dataService' ];
 export default AmTypeCATypeRelationService;

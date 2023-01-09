@@ -13,6 +13,7 @@ import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
 import tcmTransactionIn from './tcmTransactionIn/tcmTransactionIn';
 import materialAllocation from './imProcess/materialAllocation/materialAllocation';
 // import tcmNotificationTemplate from './tcmNotificationTemplate/tcmNotificationTemplate';
+import tcmHostInventory from './tcmHostInventory/tcmHostInventory';
 
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
     imSetup.name,
@@ -23,6 +24,7 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     viewTransactions.name,
     materialAllocation.name,
     viewAllocations.name,
-    // tcmNotificationTemplate.name
+    //tcmNotificationTemplate.name,
+    tcmHostInventory.name
 ]);
 export default temperatureControllerMaterial;

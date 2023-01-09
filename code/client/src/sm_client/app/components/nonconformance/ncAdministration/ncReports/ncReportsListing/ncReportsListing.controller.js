@@ -1,4 +1,4 @@
-// LINT_TAG 51F9FC61DAAE3FD96FD077E226F3BE8ABC4BAA2C0A7B1A639D2FBB70C69D8EB9
+// LINT_TAG E98307D3174EB82D9DA42B21B92D7C6DB962CB9068748BAD9F46E2862CE6D167
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -177,8 +177,7 @@ class ncReportsListingController extends ncReportsController {
             return ;
         }
         if (!(this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0)) {
-            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING);
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         this.domain.downloadReportScope = this;

@@ -669,7 +669,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
   NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
 
-   //Commodity to Common Relation
+  // DM > Department To Approval
+  DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER = "dmDeptToApprGrpListGridContainer",
+  DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName",
+  DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
+  DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
+
+ //Commodity to Common Relation
    IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer",
    IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName",
    IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer",
@@ -683,7 +689,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
      REQUIRED_TOOLS_GRID_CONTAINER = "requiredToolsGridContainer",
      REQUIRED_TOOLS_GENERIC_NAME = "requiredToolsGenericName",
-
 
 }
 

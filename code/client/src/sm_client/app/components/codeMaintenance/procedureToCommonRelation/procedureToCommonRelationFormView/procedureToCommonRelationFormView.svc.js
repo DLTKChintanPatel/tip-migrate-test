@@ -1,4 +1,4 @@
-// LINT_TAG D8CAA394F27570D84272C6CD8EC14F8D71B3809476946B3978CA859509394CE2
+// LINT_TAG BBC1EF942A4E95986B731BFB7A0C09F3BACB161B843E6F94857A918FBA74DA74
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,13 @@ class procedureToCommonRelationFormViewService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

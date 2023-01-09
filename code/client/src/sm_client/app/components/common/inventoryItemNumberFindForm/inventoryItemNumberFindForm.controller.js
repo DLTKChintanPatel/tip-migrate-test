@@ -1,4 +1,4 @@
-// LINT_TAG 3F9BFE1754E433B8B13DE30FB07F689248AFDBDE54400B4418829AA4BF8A205F
+// LINT_TAG 49432A9CDA4ECF8344E39B44D953AEEAC67814351E793D336B80A7E89A142C9C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,9 +9,11 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openPartNumberFindForm } from "../../common/partNumberFindForm/partNumberFindForm.controller";
+import lodash from 'lodash';
 
 var parentScope = {};
 var woff;
+let multiSelect = false;
 
 class InventoryItemNumberFindFormController extends ComponentController {
     constructor ( $stateParams, $state, $q, $scope, $compile, $timeout, dataService, messageDialogBoxService ) {
@@ -42,24 +44,14 @@ class InventoryItemNumberFindFormController extends ComponentController {
                 'max-height': '100%'
             });
         });
+        $('#InventoryItemNumberFind').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
         this.lang = this.vari[0];
         this.inventoryItemNumberListGridConfig = this.getInventoryItemNumberListGridConfig();
         this.inventoryItemNumberListGridData = [];
         this.findForm = {};
         this.isOKDisabled = true;
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getInventoryStatusByStatusType(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    var inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
-                    this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
-                }
-            });
     }
 
     setup ( forcedPartNumber, traceMethod ) {
@@ -88,6 +80,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
             this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
         }
 
+        let inventoryRStatus = this.pagescope.findFormQueryInventoryActiveStatus; // Added for TWJ-8624. Requirment was to show only active inventory item number when making query from screenNameForActiveRecord's screen
+
         let params = {
             "inventoryItemNumber": this.findForm.inventoryItemNumber,
             "lotCode":             this.findForm.lotCode,
@@ -99,7 +93,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
             "workOrder":           this.findForm.workOrder,
             "receiverNumber":      this.findForm.receiverNumber,
             "partNumber":          this.findForm.partNumber,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "rStatus":             inventoryRStatus
         };
         this.dataService.findInventoryItemNumberList( params ).then( data => {
             if ( data.data.message ) {
@@ -130,6 +125,11 @@ class InventoryItemNumberFindFormController extends ComponentController {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.inventoryItemNumberListGridContainer );
+            if (multiSelect) {
+                dataGrid.option('selection.mode', 'multiple');
+            } else {
+                dataGrid.option('selection.mode', 'single');
+            }
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -221,6 +221,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
                 parentScope.selectParentInventoryItemNumberFind( selectedRows[0] );
             } else if (woff.context === 'child') {
                 parentScope.selectChildInventoryItemNumberFind( selectedRows[0] );
+            } else if (multiSelect) {
+                parentScope.selectInventoryItemNumberFind(selectedRows);
             } else {
                 parentScope.selectInventoryItemNumberFind(selectedRows[0]);
             }
@@ -336,14 +338,37 @@ class InventoryItemNumberFindFormController extends ComponentController {
     partNumberFindFormClickCancel () {
         this.hideSubModalForm('partNumberQuery');
     }
+
+    getInventoryStatusList(inventoryStatus) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "statusType":   inventoryStatus ? inventoryStatus : ""
+        };
+        this.dataService.getInventoryStatusByStatusType(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                    this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
+                }
+            });
+    }
 }
 
-export function openInventoryItemNumberFindForm ( pageScope, context, traceMethod, forcedPartNumber ) {
+export function openInventoryItemNumberFindForm ( pageScope, context, traceMethod, forcedPartNumber, inventoryStatus, selectionModeMultiple ) {
     $log.info( "openInventoryItemNumberFindForm" );
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
     woff.setup( forcedPartNumber, traceMethod );
     woff.context = context;
+    woff.getInventoryStatusList(inventoryStatus);
+    if (selectionModeMultiple == true) {
+        multiSelect = true;
+    } else {
+        multiSelect = false;
+    }
     angular.element( '#InventoryItemNumberFind' ).modal('show');
     angular.element( '#fiinQueryTab' ).trigger( 'click' );
 }

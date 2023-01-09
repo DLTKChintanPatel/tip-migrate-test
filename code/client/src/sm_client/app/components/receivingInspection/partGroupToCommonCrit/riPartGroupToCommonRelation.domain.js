@@ -1,4 +1,4 @@
-// LINT_TAG 2F6F626E3DEEC4D9931794740683B0E2B8DDD47CE9658F10F80C9051E6EF9342
+// LINT_TAG F9AB07FAD4F44DC0E8B250D7D8946C5BCDDF1E4D59E1DA785FC981A63017E532
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class PartGroupToCommonRelationDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.usingChildren = false;
+        this.partGroupToCommonRelationGridState = {};
     }
 
     clear () {

@@ -1,11 +1,11 @@
-// LINT_TAG 514C70FBFAD451539571871BC44A6EA11A1409D1BA2C3CB56841573C52FC8F3B
+// LINT_TAG 55B17E05B7D0D296506CDEB42D10A2A3AAC9A3DBDA6B7F478F6367BFF59B82A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { gridOption } from '../../grid/grid.controller';
 import controller from '../../../app.controller';
-import lodash from 'lodash';
+import lodash, { forEach } from 'lodash';
 import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/queryBuild';
 import { openNotificationTemplateFindForm } from "../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 const REST = new WeakMap();
@@ -275,7 +275,7 @@ class DataManagerController extends ComponentController {
                     if (recordDetails.isDefined === "T" && recordDetails.queryType) {
                         this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
                             self.fieldsForQueryType = res.data.fields;
-                            self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+                            self.addDataSet.remainingColumns = this.filterRemainingColumns(res.data);
                             self.addDataSet.selectedColumns = [];
                             self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
 
@@ -424,7 +424,7 @@ class DataManagerController extends ComponentController {
             .fetchFieldsForQueryType(this.addDataSet.dataSource)
             .then(res => {
                 this.fieldsForQueryType = res.data;
-                this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
+                this.addDataSet.remainingColumns = this.filterRemainingColumns(res.data);
                 this.addDataSet.selectedColumns = [];
                 this.addDataSet.columnsToSelect = selectedColumns;
                 this.addToSelectedColumns();
@@ -524,7 +524,7 @@ class DataManagerController extends ComponentController {
             this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then( data => {
                 $log.info("fetchOperatorsForQueryType result: ", data);
                 self.fieldsForQueryType = data.data.fields;
-                self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+                self.addDataSet.remainingColumns = this.filterRemainingColumns(data.data);
                 self.addDataSet.selectedColumns = [];
                 self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
                 self.addDataSet.aggregateColumn = 0;
@@ -1596,6 +1596,20 @@ class DataManagerController extends ComponentController {
         self.addDataSet.highAlertNotiTemplatePk = data.highAlertNotiTemplatePk;
         self.addDataSet.lowAlertNotiTemplate = data.lowAlertNotiTemplate;
         self.addDataSet.lowAlertNotiTemplatePk = data.lowAlertNotiTemplatePk;
+    }
+    filterRemainingColumns(data) {
+        let remColumns = [];
+        lodash.forEach(data.fields, (field)=>{
+            let fieldName = field.dbField;
+            if (fieldName.includes("SHAND_")) {
+                if (data.specialHandlingMaps.hasOwnProperty(fieldName)) {
+                    remColumns.push(field);
+                }
+            } else {
+                remColumns.push(field);
+            }
+        });
+        return remColumns;
     }
 }
 export default DataManagerController;

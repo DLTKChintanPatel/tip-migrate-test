@@ -1,4 +1,4 @@
-// LINT_TAG 4EE8C52237B2829989B31AA58F5AA4BF5BF48922F344E105A6C7814BA8212CE2
+// LINT_TAG B356B1AB5A840602E7C97421D2EFC507392BE6859E9AFF82FD5B991626B25B55
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,9 @@ class PoNumberFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#poNumberQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.poNumberListGridConfig = this.getPoNumberListGridConfig();
         this.poNumberListGridData = [];

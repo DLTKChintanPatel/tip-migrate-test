@@ -176,6 +176,12 @@ export class ApqListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'apqProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'apqPriority',
                 "dataType":  'string',
                 "caption":   lang.PRIORITY_RATING

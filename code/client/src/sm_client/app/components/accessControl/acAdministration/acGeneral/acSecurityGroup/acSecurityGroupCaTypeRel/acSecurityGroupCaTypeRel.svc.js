@@ -1,4 +1,4 @@
-// LINT_TAG B4231674F92DF5BAC5FEEEEBDFE9B9E6F02801A472016F42DEED0B33782BA01A
+// LINT_TAG 86FF537D8EA3360A40F274B32ABE02E55AA05C5659E3342BB9EC283468EFF5BF
 'use strict';
 import $log from 'hlog';
 
@@ -106,6 +106,13 @@ class acSecurityGroupCaTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

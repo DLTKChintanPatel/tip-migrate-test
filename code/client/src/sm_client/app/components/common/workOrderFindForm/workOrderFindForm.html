@@ -97,9 +97,10 @@
                                 <label>{{vm.vari[0].WORK_ORDER_STATUS}}</label>
                                 <button type="button" class="btn-sm btn-default" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
                                 <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.findForm.workOrderStatus">
-                                    <option value="REL">{{vm.vari[0].NC_STATUS_REL}}</option>
-                                    <option value="WIP">{{vm.vari[0].WIP}}</option>
-                                    <option value="CLS" ng-disabled="vm.findForm.excludeClsWorkOrders">{{vm.vari[0].NC_STATUS_CLS}}</option>
+                                    <option value="REL">{{vm.vari[0].RELEASED}}</option>
+                                    <option value="WIP">{{vm.vari[0].STARTED}}</option>
+                                    <option value="CLS" ng-disabled="vm.findForm.excludeClsWorkOrders">{{vm.vari[0].CANCELLED}}</option>
+                                    <option value="CMP" ng-disabled="vm.findForm.excludeClsWorkOrders">{{vm.vari[0].COMPLETE}}</option>
                                 </select>
                             </div>
                         </div>

@@ -19,6 +19,7 @@ import { ApqTaskPlanModule } from "./apqTaskPlan/apqTaskPlan.module";
 import { ApqClosureModule } from './apqClosure/apqClosure.module';
 import { ApqApprovalsModule } from "./apqApprovals/apqApprovals.module";
 import { ApqActionHistoryModule } from "./apqActionHistory/apqActionHistory.module";
+import { ApqReportsModule } from "./apqReports/apqReports.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -38,6 +39,7 @@ import { ApqActionHistoryModule } from "./apqActionHistory/apqActionHistory.modu
     ApqApprovalsModule,
     ApqActionHistoryModule,
     ApqStatusPresentationModalModule,
+    ApqReportsModule,
     UIRouterModule.forChild({
       states: [
         advProductQualityState

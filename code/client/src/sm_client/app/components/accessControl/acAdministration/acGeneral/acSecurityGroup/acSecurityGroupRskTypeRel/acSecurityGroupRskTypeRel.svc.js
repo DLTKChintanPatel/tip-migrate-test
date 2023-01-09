@@ -1,4 +1,4 @@
-// LINT_TAG BAA0C4DA39C926F92E44D719068F0ABF62A2F3DE673714A52FE8D5F15706A2ED
+// LINT_TAG B1A6898B77546ED7A355C6D936120801A97814AA35505A6D0582FDBADC9CCCF9
 'use strict';
 
 class acSecurityGroupRskTypeRelService {
@@ -115,6 +115,13 @@ class acSecurityGroupRskTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

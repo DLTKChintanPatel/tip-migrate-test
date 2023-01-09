@@ -1,4 +1,4 @@
-// LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
+// LINT_TAG BFACF2BECDB4E512382B5AA6F2DCF5C6D3AF94913C2697019CE9155318313DE0
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -152,6 +152,7 @@ class TmPersonnelMasterController extends ComponentController {
                         this.segmentScope.$broadcast('RECORD_CHANGED');
                         this.domain.loginIdModified = false;
                         this.userAcceptedAllWarnings = false;
+                        this.domain.recordEdited = false;
                     }
                 } );
         }

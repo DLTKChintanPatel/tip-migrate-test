@@ -1,4 +1,4 @@
-// LINT_TAG DF59E0DDD5AA98D7997C7ACB48AD754CA31A41A3F23C0EC8ADD7E1F341B4F340
+// LINT_TAG B204EBB26CF07CE2AFDF2CD01EAD949472878E4C4B544416ED566B5BCA1EBE12
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -42,29 +42,29 @@ class ViewTransactionsController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.viewTransactionsListGridData.length - 1) {
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1 && this.domain.currentRecordIndex < this.domain.viewTransactionsListGridData.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1) {
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.viewTransactionsListGridData.length - 1;
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1) {
+            this.domain.currentRecordIndex = this.domain.viewTransactionsListGridDataResult.length - 1;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }

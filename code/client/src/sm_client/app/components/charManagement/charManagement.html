@@ -27,11 +27,11 @@
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
                 <button class="btn" title="New" ng-disabled="!vm.canCreateRecord()" ng-click="vm.create()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteRecord()" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.deleteOrRectivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteRecord()" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.deleteOrReactivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
                 <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.domain.userHasEditAccess" ng-hide="vm.domain.currentSelectedRecord.rStatus != 'I' && vm.domain.currentSelectedRecord.gCharMngmntPartNumRel.rStatus != 'I'" ng-click="vm.deleteOrRectivateRecord(false)"> {{ vm.vari[0].REACTIVATE }} </i></button>   
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.domain.userHasEditAccess" ng-hide="vm.domain.currentSelectedRecord.rStatus != 'I' && vm.domain.currentSelectedRecord.gCharMngmntPartNumRel.rStatus != 'I'" ng-click="vm.deleteOrReactivateRecord(false)"> {{ vm.vari[0].REACTIVATE }} </i></button>   
                 <button class="btn" title="Report" ng-disabled="!vm.canExport()" ng-click="vm.exportBubbleDraw()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>    
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG AC26B4BCB8FA5CDAF7740C04BFAE5BE4B49A90A48704AFBEA34F9CE199088D6B
+// LINT_TAG E390930ADCDD9B5FC981B328DE8BBC03D0EE57520642FD63DE631E3C15C7F5B9
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1043,9 +1043,10 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.selectedCritCopyFromList[i].dateApproved = null;
                 this.selectedCritCopyFromList[i].dateCompleted = null;
                 this.selectedCritCopyFromList[i].critDate = null;
-                this.selectedCritCopyFromList[i].approvedBy = null;
+                this.selectedCritCopyFromList[i].approvedBy = this.domain.riSetup.reqCritApproval == 'T' ? null : this.userData.loginId;
                 this.selectedCritCopyFromList[i].completedBy = null;
                 this.selectedCritCopyFromList[i].whoModified = this.userData.loginId;
+                this.selectedCritCopyFromList[i].critStatus = this.domain.riSetup.reqCritApproval == 'T' ? "W" : "A";
             }
         }
     }

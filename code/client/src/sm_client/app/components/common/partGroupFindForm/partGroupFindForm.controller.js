@@ -1,4 +1,4 @@
-// LINT_TAG F689BD59F96AFE8077AC16E278025B1C39069D751BA16B15ABBB159D4DDE7154
+// LINT_TAG 1B0B49C6080DF09323E75B763DE0780C46C876719CD6AA808E676CD7FD5D52F0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,9 @@ class PartGroupFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#partGroupQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.partGroupListGridConfig = this.getPartGroupListGridConfig();
         this.partGroupListGridData = [];

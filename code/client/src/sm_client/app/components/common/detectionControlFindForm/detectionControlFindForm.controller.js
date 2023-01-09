@@ -1,4 +1,4 @@
-// LINT_TAG 188D6537A22C552545A283E687B931CF5664A71797B3C87E14D680D45F9395E4
+// LINT_TAG 44318129E547F197DE0B9F339EC23CF14E400D2146781F74442AA01AC93D22E3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,9 @@ class DetectionControlFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#detectionControlQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.detectionControlListGridConfig = this.getDetectionControlListGridConfig(this);
         this.detectionControlListGridData = [];

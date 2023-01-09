@@ -25,6 +25,7 @@ export class CmProcessReportTypeDomain extends EventQueueService<CmProcessReport
     viewOnly: boolean;
     record: any;
     isFieldReadOnly: boolean;
+    isScreenReadOnly: boolean;
 
     constructor () {
         super();
@@ -67,6 +68,7 @@ export class CmProcessReportTypeDomain extends EventQueueService<CmProcessReport
         this.record = null;
         this.viewOnly = false;
         this.isFieldReadOnly = false;
+        this.isScreenReadOnly = false;
     }
 
     getOriginalGridData() {
