@@ -1193,6 +1193,13 @@ import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO
 import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
 import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
 import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
+import { EventListResponseDTO } from './dto/eventListResponseDTO.model';
+import { EventListRequestDTO } from './dto/eventListRequestDTO.model';
+import { GDepartmentsListResponseDTO } from './dto/gDepartmentsListResponseDTO.model';
+import { GDepartmentsRequestDTO } from './dto/gDepartmentsRequestDTO.model';
+import { GDepartmentToAprovalRequestDTO } from './dto/gDepartmentToAprovalRequestDTO.model';
+import { GetDerpartmentToApprovalRelationResponseDTO } from './dto/getDerpartmentToApprovalRelationResponseDTO.model';
+import { UpdateDerpartmentToApprovalRelationRequestDTO } from './dto/updateDerpartmentToApprovalRelationRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4992,6 +4999,25 @@ export class AngularDataService {
 
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
+    }
+    getEventList(params: EventListRequestDTO ) {
+        return this.doPut<EventListResponseDTO>("cm/getEventList", params);
+    }
+
+    getGDepartmentsQueryList(params: GDepartmentsRequestDTO ) {
+        return this.doPut<GDepartmentsListResponseDTO>("gd/getGDepartmentsQueryList", params);
+    }
+
+    getGDepartmentToApprovalList(params: GDepartmentsRequestDTO ) {
+        return this.doPut<GetDerpartmentToApprovalRelationResponseDTO>("gd/getGDepartmentToApprovalList", params);
+    }
+
+    deleteGDeptToApprovalRecord(params: GDepartmentToAprovalRequestDTO ) {
+        return this.doPut<ResultDTO>("gd/deleteGDeptToApprovalRecord", params);
+    }
+
+    updateGDepartmentToApprovalList(params: UpdateDerpartmentToApprovalRelationRequestDTO ) {
+        return this.doPut<GetDerpartmentToApprovalRelationResponseDTO>("gd/updateGDepartmentToApprovalList", params);
     }
 }
 
