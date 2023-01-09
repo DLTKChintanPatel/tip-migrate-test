@@ -71,7 +71,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -176,7 +175,6 @@ import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
-import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
@@ -263,7 +261,6 @@ export default angular.module('app.components', [
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmdepartmenttoapprovalrelation',
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
@@ -364,7 +361,5 @@ export default angular.module('app.components', [
     //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
-    snReports.name,
-    ipLotCertificationLetter.name
 ])
     .controller('ComponentController', ComponentController);
