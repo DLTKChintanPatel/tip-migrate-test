@@ -1,4 +1,4 @@
-// LINT_TAG BF924972D2F6B7FA662862CEA5046D5BBD892477E02BD38E731CFFD37734B2C9
+// LINT_TAG D131CD3650F37CFA2E4B56636E7FD45C15EEC6DBD5E9A54BC552E6A9E72DA141
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -89,7 +89,7 @@ import './codeMaintenance/commonCalibration/commonCalibration';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
-import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
+// import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
@@ -259,7 +259,7 @@ export default angular.module('app.components', [
     'app.approvalgroup',
     'app.ipglobalparams',
     'app.iptypeparams',
-    'app.ipdefaultcriteria',
+    // 'app.ipdefaultcriteria',
     'app.ipmaintenance',
     'app.ipmain',
     'app.statisticalprocesscontrol',

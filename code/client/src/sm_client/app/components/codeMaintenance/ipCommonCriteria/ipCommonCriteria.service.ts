@@ -12,7 +12,7 @@ export class IpCommonCriteriaService {
     constructor(private angularDataService: AngularDataService) {}
 
     getIpSetup(params) {
-        return this.angularDataService.getIpSetup(params).pipe(
+        return this.angularDataService.getIpSetup().pipe(
             map(response => response.body)
         );
     }

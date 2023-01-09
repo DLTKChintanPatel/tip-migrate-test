@@ -73,6 +73,7 @@ import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffect
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
+import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 
 
 @NgModule({
@@ -149,7 +150,8 @@ import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCom
     FailureModeEffectsModule,
     NcTypeSetupModule,
     CommodityToCommonRelationModule,
-    IpCommonCriteriaModule
+    IpCommonCriteriaModule,
+    IpDefaultCriteriaModule
   ],
   entryComponents: []
 })

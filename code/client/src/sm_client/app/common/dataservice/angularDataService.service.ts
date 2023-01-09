@@ -1202,6 +1202,10 @@ import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
 import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from './dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
 import { ValidatePermissionToDeleteRequestDTO } from './dto/validatePermissionToDeleteRequestDTO.model';
 import { ValidatePermissionToDeleteResponseDTO } from './dto/validatePermissionToDeleteResponseDTO.model';
+import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
+import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.model';
+import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
+import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -5031,8 +5035,8 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('deleteIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
-    getIpSetup(params: any) {
-        return this.doPut<IPSetupResponseDTO>('ip/setup', params);
+    getIpSetup() {
+        return this.doPut<IPSetupResponseDTO>('ip/setup');
     }
 
     queryIpCommonCriteria(params: QueryIpCommonCriteriaRequestDTO) {
@@ -5064,6 +5068,18 @@ export class AngularDataService {
 
     validatePermissionToDelete(params: ValidatePermissionToDeleteRequestDTO) {
         return this.doPut<ValidatePermissionToDeleteResponseDTO>('ac/validatePermissionToDelete', params);
+    }
+
+    getIpDefaultCriteria(params: GetDefaultCritRequestDTO) {
+        return this.doPut<IpGetDefaultCritResponseDTO>('ip/getDefaultCriteria', params);
+    }
+
+    getIpCommCritDescriptionListsData(params?: CriteriaDetailDropDownInfoResponseDTO) {
+        return this.doPut<CriteriaDetailDropDownInfoResponseDTO>("ip/getCommonCritDetailDropDownInfo", params);
+    }
+
+    updateIpDefaultCriteriaRecord(params: IpUpdateDefaultCritRequestDTO) {
+        return this.doPut<IpGetDefaultCritResponseDTO>('ip/updateIpDefaultCriteria', params);
     }
 
 }
