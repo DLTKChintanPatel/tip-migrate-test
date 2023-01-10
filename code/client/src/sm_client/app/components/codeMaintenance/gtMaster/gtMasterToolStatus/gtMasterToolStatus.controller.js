@@ -1,4 +1,4 @@
-// LINT_TAG 247FF1DBFA88559F70E3EAD640623874EB6187F03F696799096BF94F749BB636
+// LINT_TAG 3245780DF1C74A872DEBEFEC941C96DDAA77BF1A122A5AB54B2EA964BF674FF5
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -389,7 +389,7 @@ class GTMasterToolStatusController extends GTMasterController {
         if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsn > 0 && this.domain.gtMaster.toolLimitationMtsn != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      this.domain.gtMaster.rstatus,
                 "mtsn":         this.domain.gtMaster.toolLimitationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
@@ -484,7 +484,7 @@ class GTMasterToolStatusController extends GTMasterController {
 
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.calibrationDueView);
                         this.disableValidationIcons(this.commentView);

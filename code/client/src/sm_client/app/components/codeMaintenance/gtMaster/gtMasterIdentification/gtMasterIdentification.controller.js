@@ -1,4 +1,4 @@
-// LINT_TAG 9E9C9386365BABCB3A9E1B72F345AF2F4F59EB5F55AFB51DBBAB69DDCEA081AA
+// LINT_TAG 8AD1F7FE83CEFEF14602CF1633C692273F01A16987764029893D3B9BFC9A20EE
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -567,7 +567,7 @@ class GTMasterIdentificationController extends GTMasterController {
         if ( this.domain.gtMaster && this.domain.gtMaster.gtMasterMtsn > 0 && this.domain.gtMaster.gtMasterMtsn != this.domain.gtMaster.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      this.domain.gtMaster.rstatus,
                 "mtsn":         this.domain.gtMaster.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
@@ -584,7 +584,7 @@ class GTMasterIdentificationController extends GTMasterController {
         if ( this.domain.gtMaster && this.domain.gtMaster.catalogMtsn > 0 && this.domain.gtMaster.catalogMtsn != this.domain.gtMaster.catalogMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      this.domain.gtMaster.rstatus,
                 "mtsn":         this.domain.gtMaster.catalogMtsn,
                 "businessUnit": this.userData.businessUnit
             };
@@ -686,7 +686,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 $('#catalogText').attr('contenteditable', !this.lookUpUIElementById["catalogText"].isReadOnly);
                 if (self.isFromGtMasterUIConfig) {
                     self.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.poDetailView);
                         this.disableValidationIcons(this.contractView);
@@ -1150,6 +1150,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "partNumber",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openPartNumberFindForm",
+                "ngBlurEventName":         "lookupPartNumber",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -2323,7 +2324,7 @@ class GTMasterIdentificationController extends GTMasterController {
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
         angular.element( '#productTabId' ).trigger( 'click' );
-        this.domain.gtMaster.partNumber = selectedRow[0].partNumber;
+        this.partInfoFromItemMaster(selectedRow[0]);
         this.dataModified();
     }
     openLoginIdFindForm() {
@@ -2657,6 +2658,33 @@ class GTMasterIdentificationController extends GTMasterController {
         if (this.gtLabelVersion != window.localStorage.getItem('gtLabelVersion')) {
             window.localStorage.setItem('gtLabelVersion', this.gtLabelVersion);
         }
+    }
+    lookupPartNumber () {
+        if (this.domain.gtMaster && this.domain.gtMaster.partNumber) {
+            let params = {
+                "partNumber":   this.domain.gtMaster.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params)
+                .then(result =>  result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.partInfoFromItemMaster(data.itemMaster);
+                    }
+                });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
+    }
+    partInfoFromItemMaster(partNumberInfo) {
+        this.domain.gtMaster.partNumber = partNumberInfo.partNumber;
+        this.domain.gtMaster.partRevision = partNumberInfo.partRevision;
+    }
+
+    showWarningMessage(message) {
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

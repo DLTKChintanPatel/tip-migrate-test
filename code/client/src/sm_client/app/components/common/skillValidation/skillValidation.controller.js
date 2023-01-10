@@ -1,18 +1,20 @@
-// LINT_TAG 6B19E4CE91D44D2865440F06C0E8BF384ABD28B5135586B453225B6AEEA8BFD1
+// LINT_TAG A3C49F4AA13681A2777A2057574D200B37071E19D6B852D95AB6298BBB4250AF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 var parentScope = {};
 var lookupParams = {};
 var lrmc;
 
 class SkillValidationController {
-    constructor ($stateParams, $state, $q, $scope, dataService) {
+    constructor ($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'skillValidation';
         this.dataService = dataService;
         this.scope = $scope;
+        this.$timeout = $timeout;
 
         this.skillValidationGridContainer = 'skillValidationGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -124,10 +126,30 @@ class SkillValidationController {
     }
 
     openSupervisorOverrideModal() {
-        angular.element("#supervisorOverride").modal("show");
-        $("#loginIdInput").trigger("focus");
-        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
-            $("#loginIdInput").select();
+        if (this.userData.samlUser != true) {
+            angular.element("#supervisorOverride").modal("show");
+            $("#loginIdInput").trigger("focus");
+            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
+        } else if (this.userData.samlUser === true) {
+            // SAML USER
+            console.log("Open SSO Login");
+            window.localStorage.setItem('modLinkFrom', lookupParams.modLinkFrom);
+            window.localStorage.setItem('modLinkPk', lookupParams.valueSn);
+            window.localStorage.setItem('supervisorLoginId', this.userData.supervisor);
+            window.localStorage.setItem('overriddenFor', this.userData.loginId);
+            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+            window.localStorage.setItem('validateSuperviseOverride', false);
+            if (lookupParams && lookupParams.modLinkFrom == 'RI_RESULT') {
+                window.localStorage.setItem('moduleName', 'RI_SUPERVISOR_OVERRIDE');
+            } else if (lookupParams && lookupParams.modLinkFrom == 'IP_RESULT') {
+                window.localStorage.setItem('moduleName', 'IP_SUPERVISOR_OVERRIDE');
+            } else if (lookupParams && lookupParams.modLinkFrom == 'GT_CAL_RESULT') {
+                window.localStorage.setItem('moduleName', 'GT_SUPERVISOR_OVERRIDE');
+            }
+            window.open("../saml/login", '_blank');
+            $('#newuserDetectMessage').modal('show');
         }
     }
 
@@ -152,7 +174,45 @@ class SkillValidationController {
                     }
                 }
                 if (lacksSkill) {
-                    angular.element("#skillLevelModal").modal("show");
+                    if (this.userData.samlUser === true) {
+                        this.skillLevelOverrideListData = [];
+                        // SAML USER - check skill already override for current user
+                        let params = {
+                            "modLinkFrom":   lookupParams.modLinkFrom,
+                            "modLinkPk":     lookupParams.valueSn,
+                            "overriddenFor": this.userData.loginId,
+                            "businessUnit":  this.userData.businessUnit,
+                        };
+                        this.dataService.checkSkillOverride(params).then(data => {
+                            if (data.data.message) {
+                                self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                                angular.element("#warningMessageSkillValidation").modal("show");
+                            } else {
+                                this.skillLevelOverrideListData = data.data.gSkillLevelOverrideList;
+                                if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
+                                    console.log("hasbeenOverriden");
+                                    let overrideCommentsText;
+                                    let params1 = {
+                                        "moduleType":   lookupParams.module,
+                                        "rStatus":      "A",
+                                        "mtsn":         this.skillLevelOverrideListData[0].overrideMtsn,
+                                        "businessUnit": this.skillLevelOverrideListData[0].businessUnit
+                                    };
+                                    this.dataService.getMemoText(params1).then(data => {
+                                        overrideCommentsText = data.data.text;
+                                    });
+                                    this.$timeout(() => {
+                                        parentScope.skillValidationDone(true, overrideCommentsText, this.skillLevelOverrideListData[0].overrideAttachmentGrp, this.skillLevelOverrideListData[0].whoApproved);
+                                    }, 300);
+                                } else {
+                                    console.log("Open skillLevelModal for SAML User");
+                                    angular.element("#skillLevelModal").modal("show");
+                                }
+                            }
+                        });
+                    } else {
+                        angular.element("#skillLevelModal").modal("show");
+                    }
                 } else {
                     parentScope.skillValidationDone(true);
                     angular.element("#skillLevelModal").modal("hide");
@@ -164,18 +224,13 @@ class SkillValidationController {
     validateSupervisor() {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params = {
-                "loginId":  this.supervisorLoginId,
-                "password": this.supervisorPassword
+                "loginId":                   this.supervisorLoginId,
+                "password":                  this.supervisorPassword,
+                "validateSuperviseOverride": true
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                    this.errorMessageShow = true;
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    this.errorMessageShow = true;
-                } else if (data.data.message) {
-                    this.authenticateWarningMessage = data.data.message;
+                if (data.data.message) {
+                    this.authenticateWarningMessage = this.getVariMessage(data.data.message);
                     this.errorMessageShow = true;
                 } else {
                     this.errorMessageShow = false;
@@ -191,6 +246,20 @@ class SkillValidationController {
                 $("#loginIdInput").select();
             }
         }
+    }
+
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
+        }
+        return translatedi18nPropertyValue;
     }
 
     performOverride() {

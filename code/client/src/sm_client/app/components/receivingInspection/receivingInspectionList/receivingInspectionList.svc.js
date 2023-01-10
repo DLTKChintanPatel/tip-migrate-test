@@ -1,4 +1,4 @@
-// LINT_TAG 2977F2198D637BFBC30344D61C5C6FD601C48CD08FF77DBF978FFF677A8C3243
+// LINT_TAG A623C5F450C8FBA39339BA55113E1C9D5F169A85A40B41CA8D51CA35F6A69DB3
 'use strict';
 
 class ReceivingInspectionListService {
@@ -307,6 +307,12 @@ class ReceivingInspectionListService {
         },
         {
             "alignment": 'center',
+            "dataField": 'wdsProjectDesc',
+            "dataType":  'string',
+            "caption":   lang.PROJECT_DESC
+        },
+        {
+            "alignment": 'center',
             "dataField": 'contract',
             "dataType":  'string',
             "caption":   lang.CONTRACT
@@ -544,6 +550,12 @@ class ReceivingInspectionListService {
             "dataField": 'dateApproved',
             "dataType":  'string',
             "caption":   lang.DATE_APPROVED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'purchasingUom',
+            "dataType":  'string',
+            "caption":   lang.PURCHASING_UOM
         }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG FF0B0D0678403C79CB4E7BD2C234E45B00D69858EA6F87D623C792579DF26F1D
+// LINT_TAG 127FF7A8DA18F1B1794EE488924C753A5DEACC9307ED189507E4CD3CFBCF5C81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,7 +30,7 @@ class TcListController extends TraceableConfigurationController {
             this.domain.accessType = $stateParams.accessType;
         }
 
-        this.isScreenViewOnly = this.domain.accessType != "E";
+        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
         this.traceableConfigurationService = traceableconfigurationservice;
         this.needListRefresh = false;
 
@@ -89,14 +89,19 @@ class TcListController extends TraceableConfigurationController {
         } else {
             this.domain.externalDomain = null;
         }
-
+        this.addCol = {};
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
         this.queryArg = {
             "queryType":    'SN_TC',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.getTcList,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         this.loadMapSource();
@@ -380,6 +385,7 @@ class TcListController extends TraceableConfigurationController {
         } else {
             this.domain.lastQuery = params;
             if (params) {
+                params.rStatus = this.addCol.active.val ? 'A' : 'D';
                 this.tcListService.queryTraceableList(params).then(data => {
                     let message = data.message;
                     if (message && !this.isMessageTypeInfo(message, data.messageType, this.messageDialogBoxService)) {
@@ -676,7 +682,7 @@ class TcListController extends TraceableConfigurationController {
     disableMassCompletion() {
         return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
             || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
-            || this.isDisabledFromSFE());
+            || (!this.domain.tcSelectedRow || this.domain.tcSelectedRow.rstatus == 'D'));
     }
 
     enableMassCompletionBasedOnPartNumAndTraceByInventory() {
@@ -740,10 +746,6 @@ class TcListController extends TraceableConfigurationController {
         angular.element('#assetNumberQuery').modal('hide');
     }
 
-    isDisabledFromSFE() {
-        return (this.domain.isShopFloorTc && lodash.get(this, 'domain.externalDomain.sfeViewOnly', true));
-    }
-
     clearGridSelection() {
         this.domain.tcSelectedRow = null;
         this.domain.currentRecordIndex = -1;
@@ -763,17 +765,21 @@ class TcListController extends TraceableConfigurationController {
                 if (event && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.$timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
-                    event.preventDefault();
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.$timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                        event.preventDefault();
+                    }
                     break;
                 } else {
                     super.cleanup();

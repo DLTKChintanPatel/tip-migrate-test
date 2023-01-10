@@ -1,4 +1,4 @@
-// LINT_TAG D525C54C07F5A034AF550131CC657BF485E89B30FB761C6657CA3E40F4245501
+// LINT_TAG 3AC61B3E0F7A899DA9D240D9EF4253674692AAC1F8EF9A0F3E0012AF8EFB4785
 'use strict';
 
 import $log from 'hlog';
@@ -318,6 +318,13 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                         this.gridData[index] = data.fmeTypeCaTypeRelRecord;
                     } else {
                         this.gridData.push(data.fmeTypeCaTypeRelRecord);
+                        index = this.gridData.length - 1;
+                    }
+                    let caType = this.caTypeList.find(item => item.type == this.gridData[index].caType);
+                    if (caType) {
+                        this.gridData[index].description = caType.typeDesc;
+                    } else {
+                        this.gridData[index].description = null;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;

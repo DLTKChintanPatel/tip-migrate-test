@@ -1,4 +1,4 @@
-// LINT_TAG C03E0FDE758A70AD0C4F8F631883A44535BAE9E67FE440378619D46EFF013BF3
+// LINT_TAG 5AC8A7F5F848EC17AEDE4ACFF1A907FDF33F463742CCE37789A6F71A96273442
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -68,6 +68,9 @@ class ConditionFormatController extends ComponentController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $('#conditionFormatModal').on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
             this.myScope.$emit("CONDITIONFORMAT_READY", "T");
             this.initialSetup = false;

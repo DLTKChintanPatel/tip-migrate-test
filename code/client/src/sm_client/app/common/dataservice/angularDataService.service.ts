@@ -1186,6 +1186,43 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
+import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
+import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
+import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO.model';
+import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
+import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
+import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
+import { EventListResponseDTO } from './dto/eventListResponseDTO.model';
+import { EventListRequestDTO } from './dto/eventListRequestDTO.model';
+import { GDepartmentsListResponseDTO } from './dto/gDepartmentsListResponseDTO.model';
+import { GDepartmentsRequestDTO } from './dto/gDepartmentsRequestDTO.model';
+import { GDepartmentToAprovalRequestDTO } from './dto/gDepartmentToAprovalRequestDTO.model';
+import { GetDerpartmentToApprovalRelationResponseDTO } from './dto/getDerpartmentToApprovalRelationResponseDTO.model';
+import { UpdateDerpartmentToApprovalRelationRequestDTO } from './dto/updateDerpartmentToApprovalRelationRequestDTO.model';
+import { CaTypeFactoryCdRelListResponseDTO } from './dto/caTypeFactoryCdRelListResponseDTO.model';
+import { CaTypeFactoryCdRelUpdateSaveRequestDTO } from './dto/caTypeFactoryCdRelUpdateSaveRequestDTO.model';
+import { CaTypeFactoryCdRelUpdateSaveResponseDTO } from './dto/caTypeFactoryCdRelUpdateSaveResponseDTO.model';
+import { CaTypeFactoryCdRelRequestDTO } from './dto/caTypeFactoryCdRelRequestDTO.model';
+import { CaTypeProcessCdRelListResponseDTO } from './dto/caTypeProcessCdRelListResponseDTO.model';
+import { CaTypeProcessCdRelUpdateSaveRequestDTO } from './dto/caTypeProcessCdRelUpdateSaveRequestDTO.model';
+import { CaTypeProcessCdRelUpdateSaveResponseDTO } from './dto/caTypeProcessCdRelUpdateSaveResponseDTO.model';
+import { CaTypeProcessCdRelRequestDTO } from './dto/caTypeProcessCdRelRequestDTO.model';
+import { TmCourseTemplateResponseDTO } from './dto/tmCourseTemplateResponseDTO.model';
+import { TmParametersRequestDTO } from './dto/tmParametersRequestDTO.model';
+import { TmParametersResponseDTO } from './dto/tmParametersResponseDTO.model';
+import { TmCourseTemplateSaveUpdateRequestDTO } from './dto/tmCourseTemplateSaveUpdateRequestDTO.model';
+import { TmCourseTemplateSaveUpdateResponseDTO } from './dto/tmCourseTemplateSaveUpdateResponseDTO.model';
+import { GetInventoryRecordForTransactionOutRequestDTO } from './dto/getInventoryRecordForTransactionOutRequestDTO.model';
+import { GetInventoryRecordForTransactionOutResponseDTO } from './dto/getInventoryRecordForTransactionOutResponseDTO.model';
+import { GetPnByTcmInventoryResponseDTO } from './dto/getPnByTcmInventoryResponseDTO.model';
+import { TcmInventoryBaseReqDTO } from './dto/tcmInventoryBaseReqDTO.model';
+import { TcmTransactionSnListResponseDTO } from './dto/tcmTransactionSnListResponseDTO.model';
+import { AvailableMaterialResponseDTO } from './dto/availableMaterialResponseDTO.model';
+import { ImSetupResponseDTO } from './dto/imSetupResponseDTO.model';
+import { TcmFilteredWorkOrderBomRequestDTO } from './dto/tcmFilteredWorkOrderBomRequestDTO.model';
+import { TcmFilteredWorkOrderBomResponseDTO } from './dto/tcmFilteredWorkOrderBomResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -4961,6 +4998,109 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    getNcTypesForReport(params: BaseRequestDTO ) {
+        return this.doPut<NcTypesForReportResponseDTO>("nc/getNcTypesForReport", params);
+    }
+
+    getRiRecord(params: RiRecordRequestDTO ) {
+        return this.doPut<RiRecordResponseDTO>("ri/getRiRecord", params);
+    }
+
+    getRskTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<RskTypesForReportResponseDTO>('rsk/getRskTypesForReport', params);
+    }
+
+    getApqTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<ApqTypesForReportResponseDTO>('apq/getApqTypesForReport', params);
+    }
+
+    getCmTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<CmTypesForReportResponseDTO>('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params: BaseRequestDTO) {
+        return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
+    }
+    getEventList(params: EventListRequestDTO ) {
+        return this.doPut<EventListResponseDTO>("cm/getEventList", params);
+    }
+
+    getGDepartmentsQueryList(params: GDepartmentsRequestDTO ) {
+        return this.doPut<GDepartmentsListResponseDTO>("gd/getGDepartmentsQueryList", params);
+    }
+
+    getGDepartmentToApprovalList(params: GDepartmentsRequestDTO ) {
+        return this.doPut<GetDerpartmentToApprovalRelationResponseDTO>("gd/getGDepartmentToApprovalList", params);
+    }
+
+    deleteGDeptToApprovalRecord(params: GDepartmentToAprovalRequestDTO ) {
+        return this.doPut<ResultDTO>("gd/deleteGDeptToApprovalRecord", params);
+    }
+
+    updateGDepartmentToApprovalList(params: UpdateDerpartmentToApprovalRelationRequestDTO ) {
+        return this.doPut<GetDerpartmentToApprovalRelationResponseDTO>("gd/updateGDepartmentToApprovalList", params);
+    }
+
+    getCaTypeFactoryCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeFactoryCdRelListResponseDTO>('ca/getCaTypeFactoryCdRelList', params);
+    }
+
+    updateSaveCaTypeFactoryCdRelRecord(params: CaTypeFactoryCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeFactoryCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeFactoryCdRelRecord', params);
+    }
+
+    deleteCaTypeFactoryCdRelRecord(params: CaTypeFactoryCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getCaTypeProcessCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeProcessCdRelListResponseDTO>('ca/getCaTypeProcessCdRelList', params);
+    }
+
+    updateSaveCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeProcessCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeProcessCdRelRecord', params);
+    }
+
+    deleteCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    queryTmCourseTemplate(params: QueryRequestDTO) {
+        return this.doPut<TmCourseTemplateResponseDTO>('tm/queryCourseTemplate', params);
+    }
+
+    getTmParameters(params: TmParametersRequestDTO) {
+        return this.doPut<TmParametersResponseDTO>('tm/tmParameters', params);
+    }
+
+    saveUpdateTmCourseTemplate(params: TmCourseTemplateSaveUpdateRequestDTO) {
+        return this.doPut<TmCourseTemplateSaveUpdateResponseDTO>('tm/saveUpdateTmCourseTemplate', params);
+    }
+
+    getInventoryRecordForTransactionOut(params: GetInventoryRecordForTransactionOutRequestDTO) {
+        return this.doPut<GetInventoryRecordForTransactionOutResponseDTO>("tcm/getInventoryRecordForTransactionOut", params);
+    }
+
+    saveTcmTransactionOutRecord(params: GetInventoryRecordForTransactionOutResponseDTO) {
+        return this.doPut<TcmTransactionSnListResponseDTO>("tcm/saveTcmTransactionOutRecord", params);
+    }
+
+    getPnListByInventoryNumber(params: TcmInventoryBaseReqDTO) {
+        return this.doPut<GetPnByTcmInventoryResponseDTO>("tcm/getPnListByInventoryNumber", params);
+    }
+
+    getTcmFilteredWorkOrderBomList(params: TcmFilteredWorkOrderBomRequestDTO) {
+        return this.doPut<TcmFilteredWorkOrderBomResponseDTO>("tcm/getTcmFilteredWorkOrderBomList", params);
+    }
+
+    getAvailableMaterialList(params: TcmFilteredWorkOrderBomRequestDTO) {
+        return this.doPut<AvailableMaterialResponseDTO>("tcm/getAvailableMaterialList", params);
+    }
+
+    getTcmImSetup(params: BaseRequestDTO) {
+        return this.doPut<ImSetupResponseDTO>('tcm/getImSetup', params);
     }
 }
 

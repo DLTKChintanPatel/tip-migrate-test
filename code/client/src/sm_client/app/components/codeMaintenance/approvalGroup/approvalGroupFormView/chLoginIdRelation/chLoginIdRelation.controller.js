@@ -1,4 +1,4 @@
-// LINT_TAG E021A441A5ED52FB8D2B351575D696B223CADC3FF3F36A4BB1DA55D6C9559520
+// LINT_TAG 945D7D022B194D1320D3AA047D11419C48194481EEE215BF6AD56B626C951AE4
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -91,6 +91,9 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
+            
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
     }
 
     initDefaultRow() {
@@ -465,6 +468,7 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                     } else {
                         this.multiSelectFindForm = false;
                     }
+                    break;
                 }
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
             } else {

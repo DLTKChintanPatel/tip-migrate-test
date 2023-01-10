@@ -1,4 +1,4 @@
-// LINT_TAG F234ACE4CE2540CF98CEC45755973E4A35F8461622335B610E744C0C9DDF7BC3
+// LINT_TAG A925F8FF252CB922D0F1A4B858BED5B6D8FF3CD6E27505A9198FC688058B6621
 'use strict';
 import $log from 'hlog';
 
@@ -10,38 +10,45 @@ class acSecurityGroupGtTypeRelService {
     getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'gtype',
-                "caption":      lang.TOOL_TYPE,
+                "alignment":     'center',
+                "dataField":     'gtype',
+                "caption":       lang.TOOL_TYPE,
+                //"validationRules": [{ type: "required" }],
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+            },
+            {
+                "alignment":     'center',
+                "dataField":     'stockRoom',
+                "caption":       lang.STOCK_ROOM,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
-                "caption":      lang.STOCK_ROOM,
-                //"validationRules": [{ type: "required" }],
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType" : 'date'
+                "dataType":     'date'
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
@@ -54,5 +61,5 @@ class acSecurityGroupGtTypeRelService {
     }
 }
 
-acSecurityGroupGtTypeRelService.factory.$inject = ['dataService'];
+acSecurityGroupGtTypeRelService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupGtTypeRelService;

@@ -1,4 +1,4 @@
-// LINT_TAG F08F340E3F0D6FD944D2F6ADFD1747D359F73FFBC864ABAFF26A133A4F665F92
+// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -104,7 +104,7 @@ class CmTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.checkIfTypeIsAssociatedWithActiveCmRecord();
             }
@@ -378,10 +378,10 @@ class CmTypeController extends ComponentController {
             "commentsMtsn":              0,
             "businessUnit":              this.userData.businessUnit,
             "useEmailForCm":             true,
-            "notifiTempltReassigned":    'Default Reassignment Template',
-            "notifiTempltWarnUser":      'Default Warn User Template',
-            "notifiTempltEscalation":    'Default Escalation Template',
-            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "notifiTempltReassigned":    'Default CM Reassignment Template',
+            "notifiTempltWarnUser":      'Default CM Warn User Template',
+            "notifiTempltEscalation":    'Default CM Escalation Template',
+            "notifiTempltTaskCompleted": 'Default CM Task Plan Template',
         };
     }
 

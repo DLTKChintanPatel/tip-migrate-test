@@ -63,7 +63,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
         ];
 
         /** First entering this component */
-        if(!tipSharedService.rootScope.previousState.name.includes('massdocreassignment')) {
+        if(!tipSharedService.rootScope.previousState.includes('massdocreassignment')) {
             this.initializeVariables();
         }
     }

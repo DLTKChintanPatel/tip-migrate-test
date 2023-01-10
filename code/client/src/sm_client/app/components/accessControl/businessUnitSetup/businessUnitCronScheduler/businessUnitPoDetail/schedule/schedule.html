@@ -12,17 +12,6 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
-                </div>
-                <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:1')">
-                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">

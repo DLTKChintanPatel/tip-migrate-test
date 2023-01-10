@@ -40,7 +40,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.recordlock')) {
+        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.recordlock')) {
             this.domain.clear();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 8C4FC3D6048A0A02E45C4A015E46563BCDCA6FF4102BA737EA6E875C0854AEAB
+// LINT_TAG F3EE792C1EFE63205CAEC36982AB750A5762A7B14F40D9DA45A662E638F029AB
 'use strict';
 
 import $log from 'hlog';
@@ -37,7 +37,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
     setEditingAccess() {
         if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }
@@ -236,6 +236,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
@@ -274,6 +275,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;
@@ -454,6 +456,15 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
             "rskTypeApprGroupRelRecord": this.selectedRelation
         };
         if (params.rskTypeApprGroupRelRecord.groupId) {
+            if (this.gridData.map(item => {
+                return item.groupId;
+            }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
+                return item.groupId;
+            }).lastIndexOf(this.selectedRelation.groupId)) {
+                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                 if (data.message) {
                     if (data.message != 'DUPLICATE') {

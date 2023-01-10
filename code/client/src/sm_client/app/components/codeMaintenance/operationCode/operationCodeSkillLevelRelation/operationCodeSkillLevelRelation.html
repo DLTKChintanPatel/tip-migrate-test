@@ -4,17 +4,17 @@
             <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openInspSkillLevelFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
-            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || (!vm.operationCodeSkillRelationListData || vm.operationCodeSkillRelationListData.length == 0)" ng-click="vm.deleteSkillLevel()">
+            <button class="btn btn-default" ng-disabled="vm.deleteDisable()" ng-click="vm.deleteSkillLevel()">
                 <span class="glyphicon glyphicon-minus"></span>
             </button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
-            <tipgrid 
-            gridcontainer="vm.operationCodeSkillLevelRelationListGridContainer" 
-            gridconfig="vm.operationCodeSkillLevelRelationListGridConfig" 
-            results="vm.operationCodeSkillRelationListData" 
+            <tipgrid
+            gridcontainer="vm.operationCodeSkillLevelRelationListGridContainer"
+            gridconfig="vm.operationCodeSkillLevelRelationListGridConfig"
+            results="vm.operationCodeSkillRelationListData"
             gridcanedit="false"
             stategenericname="vm.operationCodeSkillLevelRelationListGenericName"
             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operationCodeSkillLevelRelationListGridContainer]"
@@ -23,7 +23,7 @@
             savestate="vm.saveGridConfigOkClick"
             deletestate="vm.onGridConfigDeleteClick"
             pagescope="vm">
-        </tipgrid> 
+        </tipgrid>
         </div>
     </div>
 </div>

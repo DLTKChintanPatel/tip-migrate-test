@@ -1,4 +1,4 @@
-// LINT_TAG 1CD3C7CBB181080E1E704B19FAA078B22B1F74B35BD1C2375387F5B446BACBE0
+// LINT_TAG 41E5C7A25E9FCE72D81F423330E781EC109CD2529E972FD3FC857AFB5CE2ECBF
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -90,6 +90,9 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
+            
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
     }
 
     initDefaultRow() {
@@ -464,6 +467,7 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                     } else {
                         this.multiSelectFindForm = false;
                     }
+                    break;
                 }
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 6DFA1C8084AC845089E1BBEA5312F3F045853451926EB54A85E74D2C9FD07F55
+// LINT_TAG 3ED2A8165B3FD7AF019D30006686193DEF50EDAFA2B24C8564A92126F7E498DA
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -8,8 +8,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SourceNcCriteriaSelectController extends SfeTestInspectController {
-    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService) {
-        super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService, $compile) {
+        super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams.data;
@@ -94,7 +94,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             "supplier":        defectData.supplier,
             "siteCode":        defectData.siteCode,
             "serial":          null,
-            "lineQty":         1
+            "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
         };
         if (this.serialNums && this.serialNums.length > 0) {
             for (var i = 0; i < this.serialNums.length; i++) {
@@ -278,6 +278,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.stepOrderSub = this.entryStateParams.nonconformanceListDto.subStepOrder;
         this.ncRecord.stepOrder = this.entryStateParams.nonconformanceListDto.stepOrder;
         this.ncRecord.operationCode = this.entryStateParams.nonconformanceListDto.operationCode;
+        this.ncRecord.ncProject = this.entryStateParams.nonconformanceListDto.project;
         if (this.ncRecord.ncDateCreat) {
             this.ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(this.ncRecord.ncDateCreat);
         } else {
@@ -318,6 +319,18 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
         this.ncRecordParams.userAcceptedAllWarnings = accepted;
 
+        if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
+            this.ncRecordParams.nonconformance.ncStatus = "NEW";
+            setTimeout(() => {
+                this.$state.go("app.nonconformance.ncidentification", {
+                    "ncType":               this.domain.getNcType(),
+                    "stateToReturn":        "app.testinspect.testinspectcreate",
+                    "fromModule":           "SN",
+                    "ncDataInfo":           { "ncRecordParams": this.ncRecordParams, "screenName": "TEST_INSPECTION" },
+                    "isCreateFromOtherMod": true });
+            }, 0);
+            return;
+        }
         // if(cleanup){
         //     if(!ncRecordParams.isNcCreating){
         //         super.saveAndCleanup(ncRecordParams, cleanup);
@@ -345,14 +358,11 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                                 this.warningMessage = ncData.message;
                                 angular.element('#warningMess').modal('show');
                             } else {
+                                this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
-                                    this.$state.go('app.nonconformance.ncdiscrepancy');
-                                } else {
-                                    this.scope.$emit("UPDATE_STEP_NC_STATUS");
-                                    this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
-                                }
+                                this.scope.$emit("UPDATE_STEP_NC_STATUS");
+                                this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                             }
                         });
                 }

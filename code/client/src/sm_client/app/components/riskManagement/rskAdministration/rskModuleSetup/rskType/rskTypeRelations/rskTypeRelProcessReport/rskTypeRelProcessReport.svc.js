@@ -1,4 +1,4 @@
-// LINT_TAG AA64E08D11BBFE86CCC19E916B41BD55FAD99742F048E3FA46AA5B3B8265FEF5
+// LINT_TAG BD7EAD8133AEE67570D2B7C04F1700EDCE1FCD25230D5F164A0AC9FEB5893DD4
 'use strict';
 
 class RskTypeRelProcessReportService {
@@ -52,6 +52,13 @@ class RskTypeRelProcessReportService {
                 "caption":      lang.DATE_REVISED,
                 "dataType":     'date',
                 "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

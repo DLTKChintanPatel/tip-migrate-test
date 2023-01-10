@@ -1,4 +1,4 @@
-// LINT_TAG C7C45A8345D10E0FDACCA91161758956E12F898631D24B4B2C9F32D4E83F3470
+// LINT_TAG 77EFC01410040178F119BD25841AE7546A2DAA04D6424B5495586CF365E0ECB9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -29,6 +29,7 @@ class workOrderTravellerController extends ComponentController {
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
 
         this.messageDialogBoxService = messageDialogBoxService;
+        this.printableWorkOrderList = [];
         this.activate();
         this.scope = $scope;
         $scope.$on('tip:logout', (event) => {
@@ -124,14 +125,28 @@ class workOrderTravellerController extends ComponentController {
             return false;
         }
         let params = this.prepParamsForReport();
-        params.ignoreWildCard = true;
+
         let reportCheckResult =  await this.dataService.checkForPrintableWOTravelerReports( params );
         if (reportCheckResult) {
             $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
+            this.printableWorkOrderList = reportCheckResult.data.approvedWorkOrderList;
             if (reportCheckResult.data.message) {
-                this.warningMessage = this.vari[0][reportCheckResult.data.message] || reportCheckResult.data.message;
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
+                let warningMessage = this.getVariMessage(reportCheckResult.data.message);
+                if (reportCheckResult.data.planApprovalStatus != null) {
+                    warningMessage = warningMessage.replace("%1%", reportCheckResult.data.planApprovalStatus);
+                }
+
+                if (reportCheckResult.data.commaSeparatedUnApprovedWorkOrderList != null) {
+                    warningMessage = warningMessage.replace("%2%", reportCheckResult.data.commaSeparatedUnApprovedWorkOrderList);
+                }
+
+                return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    if (reportCheckResult.data.approvedWorkOrderList.length > 0) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                });
             } else {
                 return true;
             }
@@ -168,6 +183,14 @@ class workOrderTravellerController extends ComponentController {
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
+        if (this.printableWorkOrderList != null) {
+            if (this.printableWorkOrderList.length == 1) {
+                params.workOrder = this.printableWorkOrderList[0];
+            } else {
+                params.workOrderList = this.printableWorkOrderList;
+            }
+            this.printableWorkOrderList = [];
+        }
         return params;
     }
 

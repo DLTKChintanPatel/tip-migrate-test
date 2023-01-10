@@ -1,4 +1,4 @@
-// LINT_TAG DC6E02AE4FBE87A9C6C6A5DDE56DCF7BE63AE0F631ED185964183DACB02326CE
+// LINT_TAG DABD5A7B2EF3AE95814E48277B7D4A9D793D269FC3B0BABC1EFB14F789E7D49A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -464,7 +464,7 @@ class OperationCodeController extends ComponentController {
                 angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else if ( data.data.message == "HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING" ) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                this.warningMessage = this.warningMessage.replace("%1%",  this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode );
+                this.warningMessage = this.warningMessage.replace("%1%",  data.data.concatenatedRouteCode );
                 angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else {
                 if ( this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0 ) {
@@ -482,14 +482,23 @@ class OperationCodeController extends ComponentController {
                     }
                 }
                 this.domain.currentSelectedOperationRecord = {};
-                if (this.domain.currentOperationCodeGridResults.length) {
+                if (this.domain.currentOperationCodeGridResults.length > 0) {
                     this.domain.currentRecordIndex = this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex - 1 : 0;
                     this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
                 }
-                if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                if (this.domain.currentOperationCodeGridResults.length == 0) {
+                    this.domain.clearDomain();
+                    if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery");
+                    } else {
+                        this.$state.go( "app.operationcode.operationcodequery" );
+                    }
                 } else {
-                    this.$state.go( "app.operationcode.operationcodelist" );
+                    if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                    } else {
+                        this.$state.go( "app.operationcode.operationcodelist" );
+                    }
                 }
             }
         } );

@@ -1,6 +1,7 @@
-// LINT_TAG D0BDF9E94D9779FCFEF2FAA99E6B3F36B60B4BB980AEED5CD3A4340064A88F14
+// LINT_TAG 1B5E4584D93661DCE84698E0AE9AD0D9B07AC43C2D98F0920257D1F6444DF699
 'use strict';
 import $log from 'hlog';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import ApprovalGroupController from './../approvalGroup.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
@@ -10,6 +11,7 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         super('approvalGroupQuery', dataService, approvalgroupdomain, approvalGroupQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
+        this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.approvalGroupQueryService = approvalGroupQueryService;
         this.approvalGroupService = approvalgroupservice;
@@ -23,6 +25,9 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
+        if (!this.$state.previousState.name.includes("app.approvalgroup")) {
+            this.domain.clearQueryData();
+        }
     }
 
     initializeVariables() {
@@ -44,7 +49,9 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
             "forceLoginidUse":   this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
             "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
             "rstatus":           this.domain.active == true ? "A" : "I",
-            "queryLbu":          this.domain.usingChildren
+            "queryLbu":          this.domain.usingChildren,
+            "supplierNumber":    this.domain.queryData.supplierNumber,
+            "siteCode":          this.domain.queryData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).then(data =>{
             $log.info("findApprovalGroup: ", data);
@@ -64,10 +71,30 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         });
     }
 
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(data) {
+        this.clearSupplierAndSiteCode();
+        if (data && data.supplierNumber) {
+            this.domain.queryData.supplierNumber = data.supplierNumber;
+            if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                this.domain.queryData.siteCode = data.siteCode;
+            }
+        }
+    }
+
     clear() {
         this.domain.active = true;
         this.domain.usingChildren = false;
         this.domain.clearQueryData();
+    }
+
+    clearSupplierAndSiteCode() {
+        this.domain.queryData.supplierNumber = null;
+        this.domain.queryData.siteCode = null;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 732AEDCF0948E1B84D6E198C6BC3A6EEB3EF391F1B5706783952CDFD471C5FF0
+// LINT_TAG FBB77287781AAD3BF1CF5C804D2BA15B7996D2AB763A2645CD56715F49860B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,10 +7,11 @@ import GridController, { updateGridColumns } from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class ncClosureController extends NonconformanceController {
-    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
-        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -44,7 +45,7 @@ class ncClosureController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.ncLineItemOrig = {};
@@ -497,9 +498,9 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
         $('#clsCommentsText').attr('contenteditable', !this.getIsStatusViewOnly());
-        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
+        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser );
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm ) {
+            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.readOnlyForSupplierRestrictedUser ) {
                 this.domain.setProcessEnabled( true );
             } else {
                 this.domain.setProcessEnabled( false );
@@ -689,11 +690,22 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
+
+        let epsilon = Number.EPSILON;
+        let qtyDifference = Math.abs(physicalQty - this.ncRecord.ncQtyNc);
+        let largestQty = Math.max(Math.abs(physicalQty), Math.abs(this.ncRecord.ncQtyNc));
+
+        if (qtyDifference >= 1 && physicalQty > this.ncRecord.ncQtyNc) {
             return true;
         } else {
             return false;
         }
+        // physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
+        // if (physicalQty > this.ncRecord.ncQtyNc) {
+        //     return true;
+        // } else {
+        //     return false;
+        // }
     }
 
     checkFromState () {
@@ -733,20 +745,21 @@ class ncClosureController extends NonconformanceController {
     clickWarningYes () {
         this.userAcceptedAllWarnings = true;
         angular.element( '#warningMessYesNoNcClose' ).modal( 'hide' );
-        this.processToNextStatus();
+        this.processToNextStatus(true);
     }
 
-    processToNextStatus () {
+    processToNextStatus (warningAccepted) {
         $log.info( 'processToNextStatus' );
         let params = {
             "ncsn":                    this.ncRecord.ncsn,
             "businessUnit":            this.userData.businessUnit,
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "warningAccepted":         warningAccepted ? true : false,
         };
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
+                if ( data.message && data.message != "OPERATION_COMPLETED" && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
                         this.warningMessage = this.getVariMessage( data.message);
@@ -771,6 +784,23 @@ class ncClosureController extends NonconformanceController {
                         this.warningMessage = this.getVariMessage( data.message);
                         angular.element('#warningMessNcClose').modal('show');
                     }
+                    if (data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
+                        this.getUserPreference().then(() => {
+                            if (this.ClockOffCompletingSFEOP) {
+                                this.domain.externalDomain.offClockOffWarn = true;
+                                runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                    this.domain.externalDomain.offClockOffWarn = false;
+                                    if ( result.clockedOff ) {
+                                        this.getFinalClockState();
+                                    }
+                                });
+                                const currentDate = new Date();
+                                const timestamp = currentDate.getTime();
+                                $log.info("This is the current time ", timestamp);
+                            }
+                        });
+                    }
+
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
@@ -816,9 +846,9 @@ class ncClosureController extends NonconformanceController {
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
                 this.$state.go( 'app.sourceinspection.sourceresults' );
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-            }
-            if (this.domain.isShopFloorNc) {
+                let params = { "ncsn": this.ncRecord.ncsn,  "ncNumber": this.ncRecord.ncnumber, "ncStatus": this.ncRecord.ncStatus };
+                this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', params);
+            } else if (this.domain.isShopFloorNc) {
                 this.ncScope.$emit('UPDATE_STEP_NC_STATUS');
             }
         }
@@ -1029,7 +1059,8 @@ class ncClosureController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params = {
@@ -1092,7 +1123,7 @@ class ncClosureController extends NonconformanceController {
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
                         if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
-                                || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit) ) {
+                             || this.readOnlyForSupplierRestrictedUser ) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1179,9 +1210,9 @@ class ncClosureController extends NonconformanceController {
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -1717,6 +1748,14 @@ class ncClosureController extends NonconformanceController {
             switch ( eventType ) {
                 case "stateChange": {
                     if (event) {
+                        // Done button is enabled and User is not allowed to change state without clicking the Done button.
+                        if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+                            && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
+                            event.preventDefault();
+                            let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            break;
+                        }
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
@@ -1905,6 +1944,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     isPhysicalQtyPositive() {
+        if (this.isFromNcUIConfig) {
+            return;
+        }
         if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
             let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1957,6 +1999,39 @@ class ncClosureController extends NonconformanceController {
             return false;
         }
         return true;
+    }
+
+    getUserPreference () {
+        let params = {
+            "loginId": this.userData.loginId,
+        };
+        return this.dataService.getUserPref( params ).then( result =>{
+            if ( result.data.ldata ) {
+                let userPrefdata = JSON.parse( result.data.ldata );
+                this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
+                this.defaultOperationCode = userPrefdata.defaultOperationCode;
+                this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+                this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
+            } else {
+                this.enableDefaultOperationCodeForNewTC = false;
+                this.defaultOperationCode = '';
+                this.promptWhenSNAssignTCCreateIsInited = false;
+                this.ClockOffCompletingSFEOP = false;
+            }
+        } );
+    }
+
+    getFinalClockState() {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessageDynamic = self.getVariMessage(data.data.message);
+                angular.element('#warningMessNcCloseDynamic').modal('show');
+            } else {
+                self.domain.externalDomain.sfeClockState = data.data.clock;
+            }
+        });
     }
 }
 

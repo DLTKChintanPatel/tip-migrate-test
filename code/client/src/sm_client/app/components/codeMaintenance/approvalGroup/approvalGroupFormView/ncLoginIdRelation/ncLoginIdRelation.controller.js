@@ -1,4 +1,4 @@
-// LINT_TAG FDDE949C0027866747EFCA5AA2D366CFF8CDDDD32636D09A1FBC621E3B311502
+// LINT_TAG 1F69E285E5D694F11F84330CB0F4B7D65AFB8BB4F6D8FFCCB615557063B9A26E
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -90,6 +90,9 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
+            
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
     }
 
     initDefaultRow() {
@@ -464,6 +467,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                     } else {
                         this.multiSelectFindForm = false;
                     }
+                    break;
                 }
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG E77609BB414C85137F003CE1D412A07DF28FBBE6794225F5113588983194E655
+// LINT_TAG E2AE13CFE4140BD3A6C6A36C41B01202AD25C52415660BFF770A8DFCB91B3B29
 
 'use strict';
 
@@ -245,6 +245,12 @@ class fmeListService {
                 "dataField": 'fmeProject',
                 "dataType":  'string',
                 "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'fmeProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
             },
             {
                 "alignment": 'center',

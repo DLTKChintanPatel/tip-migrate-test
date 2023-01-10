@@ -1,4 +1,4 @@
-// LINT_TAG 377C6733A4AB5369928345567A3DB6C7E61EFB84E6B62A77A3EF58B2FD1A5C41
+// LINT_TAG A926547808686678EA1F1F8DA360E9557EFBF488F09F76352247D0976BF256A9
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -23,7 +23,7 @@ class agentLogController extends businessUnitAutoSampling {
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         this.customStore = new DevExpress.data.CustomStore({
-            "key":  "agentLogDetailId",
+            "key":  "logId",
             "load": (loadOptions) => {
                 let params = {};
                 if (loadOptions.skip) {

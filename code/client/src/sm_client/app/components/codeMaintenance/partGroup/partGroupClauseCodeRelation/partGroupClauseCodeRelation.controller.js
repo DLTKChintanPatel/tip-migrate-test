@@ -17,6 +17,8 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         this.partGroupClauseCodeRelationListGridContainer = this.enums.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
         this.partGroupClauseCodeRelationListGenericName = this.enums.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
         this.partGroupClauseCodeRelationListData = [];
+        this.activeClauseList = [];
+        this.activeInactiveClauseList = [];
         //this.gridConfig = this.getGridConfig();
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
@@ -75,8 +77,9 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.loadPartGroupClauseCodeRelationList();
-        this.partGroupClauseCodeRelationListGridConfig = this.partGroupClauseCodeRelationSetGridConfig( this );
-        this.getClauseList();
+        this.getClauseList().then(() => {
+            this.partGroupClauseCodeRelationListGridConfig = this.partGroupClauseCodeRelationSetGridConfig( this );
+        });
     }
 
     getClauseList() {
@@ -97,7 +100,8 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 }
                 angular.element('#commodityCodeClauseCodeRelationWarningModal').modal('show');
             } else {
-                this.clauseList = data.data;
+                this.activeClauseList = data.data.map(item => item.clauseCode);
+                this.updateActiveInactiveClauseList();
             }
         });
     }
@@ -162,12 +166,10 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.clauseList
+                                "store": self.activeInactiveClauseList
                             };
                             return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'clauseCode',
-                        "displayExpr": 'clauseCode'
+                        }
                     };
                 }
             });
@@ -177,6 +179,17 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
                 e.editorOptions.maxLength = 20;
                 e.editorElement.addClass("uppercase");
+
+                if (e.value != null) {
+                    if (e.value == "" || this.activeClauseList.indexOf(e.value) != -1) {
+                        e.editorOptions.dataSource = this.activeClauseList;
+                    } else {
+                        let clauseListWithCurrentAuditType = angular.copy(this.activeClauseList);
+                        let currentClause = this.activeInactiveClauseList.filter(item => item == e.value)[0];
+                        clauseListWithCurrentAuditType.push(currentClause);
+                        e.editorOptions.dataSource = clauseListWithCurrentAuditType;
+                    }
+                }
             }
         };
         gridConfig.onEditingStart = (e) => {
@@ -267,6 +280,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 } else {
                     if ( data.relationList ) {
                         this.partGroupClauseCodeRelationListData = data.relationList;
+                        this.updateActiveInactiveClauseList();
                     } else {
                         this.partGroupClauseCodeRelationListData = [];
                     }
@@ -488,6 +502,14 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    updateActiveInactiveClauseList() {
+        let list = angular.copy(this.activeClauseList);
+        list = list.concat(this.partGroupClauseCodeRelationListData.map(item => item.clauseCode));
+        this.activeInactiveClauseList = list.filter((item, index) => {
+            return list.indexOf(item) == index;
+        });
     }
 }
 

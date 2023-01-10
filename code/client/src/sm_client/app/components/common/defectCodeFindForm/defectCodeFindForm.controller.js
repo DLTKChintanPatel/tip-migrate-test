@@ -1,4 +1,4 @@
-// LINT_TAG B318A21E72AC61EC63FF7DBC3C066970156A6CBB063653721B71DED04BE209D4
+// LINT_TAG 830D64678738384E36A9248B909410FC2E0BA157581DF4A702F6F1A720EF8D9C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,9 @@ class DefectCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#defectCodeFindForm').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.defectCodeListGridData = [];
         this.findForm = {};

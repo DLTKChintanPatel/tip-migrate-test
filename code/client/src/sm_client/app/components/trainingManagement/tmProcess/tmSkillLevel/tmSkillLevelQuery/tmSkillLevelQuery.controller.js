@@ -1,4 +1,4 @@
-// LINT_TAG DAFD61AAD952B466750DD18455376CC8D13FEAD6F9E3A0C90016F9C9FC42CE2
+// LINT_TAG 6FEB126F29E8AD37161A454ABCE82044C37166391A50EE99DCD70D3DA6A07F6E
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -55,6 +55,7 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         this.domain.queryObject.appliesToIp = undefined;
         this.domain.queryObject.appliesToTm = undefined;
         this.domain.queryObject.usingChildren = false;
+        this.domain.queryObject.allowSupervisorOverride  =  undefined;
 
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
@@ -63,20 +64,21 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
 
     performQuery() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "rStatus":       this.domain.queryObject.rstatus == "T" ? "A" : "I",
-            "skillLevel":    this.domain.queryObject.skillLevel,
-            "preSkillLevel": this.domain.queryObject.preSkillLevel,
-            "skillDesc":     this.domain.queryObject.skillDesc,
-            "appliesToAm":   this.domain.queryObject.appliesToAm ? (this.domain.queryObject.appliesToAm == true ? "T" : "F") :  this.domain.queryObject.appliesToAm == false ? 'F' : this.domain.queryObject.appliesToAm,
-            "appliesToNc":   this.domain.queryObject.appliesToNc ? (this.domain.queryObject.appliesToNc == true ? "T" : "F") :  this.domain.queryObject.appliesToNc == false ? 'F' : this.domain.queryObject.appliesToNc,
-            "appliesToCa":   this.domain.queryObject.appliesToCa ? (this.domain.queryObject.appliesToCa == true ? "T" : "F") :  this.domain.queryObject.appliesToCa == false ? 'F' : this.domain.queryObject.appliesToCa,
-            "appliesToRi":   this.domain.queryObject.appliesToRi ? (this.domain.queryObject.appliesToRi == true ? "T" : "F") :  this.domain.queryObject.appliesToRi == false ? 'F' : this.domain.queryObject.appliesToRi,
-            "appliesToGt":   this.domain.queryObject.appliesToGt ? (this.domain.queryObject.appliesToGt == true ? "T" : "F") :  this.domain.queryObject.appliesToGt == false ? 'F' : this.domain.queryObject.appliesToGt,
-            "appliesToSn":   this.domain.queryObject.appliesToSn ? (this.domain.queryObject.appliesToSn == true ? "T" : "F") :  this.domain.queryObject.appliesToSn == false ? 'F' : this.domain.queryObject.appliesToSn,
-            "appliesToIp":   this.domain.queryObject.appliesToIp ? (this.domain.queryObject.appliesToIp == true ? "T" : "F") :  this.domain.queryObject.appliesToIp == false ? 'F' : this.domain.queryObject.appliesToIp,
-            "appliesToTm":   this.domain.queryObject.appliesToTm ? (this.domain.queryObject.appliesToTm == true ? "T" : "F") :  this.domain.queryObject.appliesToTm == false ? 'F' : this.domain.queryObject.appliesToTm,
-            "queryLbu":      this.domain.queryObject.usingChildren,
+            "businessUnit":            this.userData.businessUnit,
+            "rStatus":                 this.domain.queryObject.rstatus == "T" ? "A" : "I",
+            "skillLevel":              this.domain.queryObject.skillLevel,
+            "preSkillLevel":           this.domain.queryObject.preSkillLevel,
+            "skillDesc":               this.domain.queryObject.skillDesc,
+            "appliesToAm":             this.domain.queryObject.appliesToAm ? (this.domain.queryObject.appliesToAm == true ? "T" : "F") :  this.domain.queryObject.appliesToAm == false ? 'F' : this.domain.queryObject.appliesToAm,
+            "appliesToNc":             this.domain.queryObject.appliesToNc ? (this.domain.queryObject.appliesToNc == true ? "T" : "F") :  this.domain.queryObject.appliesToNc == false ? 'F' : this.domain.queryObject.appliesToNc,
+            "appliesToCa":             this.domain.queryObject.appliesToCa ? (this.domain.queryObject.appliesToCa == true ? "T" : "F") :  this.domain.queryObject.appliesToCa == false ? 'F' : this.domain.queryObject.appliesToCa,
+            "appliesToRi":             this.domain.queryObject.appliesToRi ? (this.domain.queryObject.appliesToRi == true ? "T" : "F") :  this.domain.queryObject.appliesToRi == false ? 'F' : this.domain.queryObject.appliesToRi,
+            "appliesToGt":             this.domain.queryObject.appliesToGt ? (this.domain.queryObject.appliesToGt == true ? "T" : "F") :  this.domain.queryObject.appliesToGt == false ? 'F' : this.domain.queryObject.appliesToGt,
+            "appliesToSn":             this.domain.queryObject.appliesToSn ? (this.domain.queryObject.appliesToSn == true ? "T" : "F") :  this.domain.queryObject.appliesToSn == false ? 'F' : this.domain.queryObject.appliesToSn,
+            "appliesToIp":             this.domain.queryObject.appliesToIp ? (this.domain.queryObject.appliesToIp == true ? "T" : "F") :  this.domain.queryObject.appliesToIp == false ? 'F' : this.domain.queryObject.appliesToIp,
+            "appliesToTm":             this.domain.queryObject.appliesToTm ? (this.domain.queryObject.appliesToTm == true ? "T" : "F") :  this.domain.queryObject.appliesToTm == false ? 'F' : this.domain.queryObject.appliesToTm,
+            "allowSupervisorOverride": this.domain.queryObject.allowSupervisorOverride ? (this.domain.queryObject.allowSupervisorOverride == true ? "T" : "F") :  this.domain.queryObject.allowSupervisorOverride == false ? 'F' : this.domain.queryObject.allowSupervisorOverride,
+            "queryLbu":                this.domain.queryObject.usingChildren,
         };
         $log.info(`getTmSkillLevelQueryResult start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).then(data =>{

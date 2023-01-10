@@ -58,7 +58,7 @@ export class CaTypeRelDefectLocation extends CaTypeCommonController implements O
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelDefectLocation";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
+        this.gridContainerGenericName = this.enums.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

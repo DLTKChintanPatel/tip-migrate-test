@@ -1,4 +1,4 @@
-// LINT_TAG 6560087283782EBCC806BE714D2D285D90D6D49D88218B124B9187DC462B5F7E
+// LINT_TAG 7898C7E05205483101F7E01257071EE3D543318D889ED44C39EFBEC65B8AC189
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -23,7 +23,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToAmTypeRelationGridData();
         }
-        this.auditTypeCodeList = [];
+        this.activeAuditTypeList = [];
+        this.activeInactiveAuditTypeList = [];
         this.getAmTypeList().then(data =>{
             this.gridListConfig = this.getListGridConfigs();
         });
@@ -80,6 +81,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                 } else {
                     if (data.data.securityGrpToAmTypeRelList) {
                         this.secGrpToAmTypeRelationGridData = data.data.securityGrpToAmTypeRelList;
+                        this.updateActiveInactiveAuditTypeList();
                     } else {
                         this.secGrpToAmTypeRelationGridData = [];
                     }
@@ -101,7 +103,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             "allowCreate":    "F",
             "allowEdit":      "F",
             "allowView":      "F",
-            "gsecToAmTypePk": 0
+            "gsecToAmTypePk": 0,
+            "auditTypeCode":  ""
         };
         this.secGrpToAmTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToAmTypeRelationGridData.length - 1;
@@ -284,6 +287,17 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     self.dataModified(true, true);
                     self.updateDesc(e.row.data);
                 };
+
+                if (e.value != null) {
+                    if (e.value == "" || this.activeAuditTypeList.map(item => item.auditTypeCode).indexOf(e.value) != -1) {
+                        e.editorOptions.dataSource = this.activeAuditTypeList;
+                    } else {
+                        let auditTypeListWithCurrentAuditType = angular.copy(this.activeAuditTypeList);
+                        let currentAuditType = this.activeInactiveAuditTypeList.filter(item => item.auditTypeCode == e.value)[0];
+                        auditTypeListWithCurrentAuditType.push(currentAuditType);
+                        e.editorOptions.dataSource = auditTypeListWithCurrentAuditType;
+                    }
+                }
             }
             if ( e.dataField == "allowCreate" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
@@ -322,7 +336,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.auditTypeCodeList
+                                "store": self.activeInactiveAuditTypeList
                             };
                             return dataSourceConfiguration;
                         },
@@ -342,9 +356,9 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.auditTypeCodeList.length ; i++) {
-            if (row.auditTypeCode == this.auditTypeCodeList[i].auditTypeCode) {
-                row.amTypeDesc = this.auditTypeCodeList[i].typeDesc;
+        for (var i = 0; i < this.activeAuditTypeList.length ; i++) {
+            if (row.auditTypeCode == this.activeAuditTypeList[i].auditTypeCode) {
+                row.amTypeDesc = this.activeAuditTypeList[i].typeDesc;
                 break;
             } else {
                 row.amTypeDesc = "";
@@ -435,8 +449,11 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     let warningMessage = result.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.auditTypeCodeList = result.data.objectList;
-                    this.auditTypeCodeList.sort((a, b) => (a.auditTypeCode > b.auditTypeCode) ? 1 : -1);
+                    this.activeAuditTypeList = result.data.objectList.map(item => {
+                        return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc };
+                    });
+                    this.activeAuditTypeList.sort((a, b) => (a.auditTypeCode > b.auditTypeCode) ? 1 : -1);
+                    this.updateActiveInactiveAuditTypeList();
                 }
             } );
     }
@@ -450,6 +467,18 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    updateActiveInactiveAuditTypeList() {
+        let list = this.activeAuditTypeList.map(item => {
+            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc };
+        });
+        list = list.concat(this.secGrpToAmTypeRelationGridData.map(item => {
+            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.amTypeDesc };
+        }));
+        this.activeInactiveAuditTypeList = list.filter((item, index) => {
+            return list.map(item => item.auditTypeCode).indexOf(item.auditTypeCode) == index;
+        });
     }
 }
 

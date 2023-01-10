@@ -1,4 +1,4 @@
-// LINT_TAG 99AD207F9C44C1D23207CA7A98C42AEC6E30E4577F6DA19AC7714BD862008F94
+// LINT_TAG 73F1405AED5D999C161A44831F2D6AAB0CC533146F416759257361A7CEE1F9B
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -83,7 +83,8 @@ class dmSecondaryDocumentController extends dmEvaluationController {
 
     insertSecondary(fileSelected) {
         if (fileSelected) {
-            let uploadPromise = this.uploadDmDocumentFileAndGetUploadedFileInfo(this.fileRef, "S");
+            let businessUnit = this.domain.dmData.dmRecord.businessUnit; 
+            let uploadPromise = this.uploadDmDocumentFileAndGetUploadedFileInfo(this.fileRef, "S", businessUnit);
             uploadPromise.then(uploadResponse => {
                 if (uploadResponse.message) {
                     this.showWarningMessage(uploadResponse.message);

@@ -1,4 +1,4 @@
-// LINT_TAG 5CB6E1BD2912BFF35570A48D543753935BBE714CCADBFE0FC4BD1FF24E8708F6
+// LINT_TAG 82E93C37A3AEBDD3734794A4A4469401CFCCA4EE940FD621E3D163DCED37841
 'use strict';
 import $log from 'hlog';
 
@@ -22,31 +22,31 @@ class dmDepartmentToApprovalRelationFormViewService {
     getListGridColumns (lang, context) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "caption":      lang.PERSONAPPROVAL_GROUP,
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.PERSONAPPROVAL_GROUP,
             },
             {
-                "alignment":    'center',
-                "dataField":    'asmntOrder',
-                "caption":      lang.ASSIGNMENT_ORDER,
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "caption":   lang.ASSIGNMENT_ORDER,
             },
-			{
-                "alignment":    'center',
-                "dataField":    'approvals',
-                "caption":      lang.APPROVAL,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+            {
+                "alignment":          'center',
+                "dataField":          'approvals',
+                "caption":            lang.APPROVAL,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellValue = (data.approvals == 'T' || data.approvals == true) ? true : false;
                     return cellValue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'notification',
-                "caption":      lang.NOTIFICATION,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'notification',
+                "caption":            lang.NOTIFICATION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellValue = (data.notification == 'T' || data.notification == true) ? true : false;
                     return cellValue;
                 }
@@ -62,14 +62,14 @@ class dmDepartmentToApprovalRelationFormViewService {
                 "dataField":    'dateRevised',
                 "caption":      lang.REVISED_DATE,
                 "allowEditing": false,
-                "dataType" : 'date'
+                "dataType":     'date'
             },
-            // {
-            //     "alignment":    'center',
-            //     "dataField":    'origBusinessUnit',
-            //     "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-            //     "allowEditing": false,
-            // },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+            },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
@@ -85,6 +85,5 @@ class dmDepartmentToApprovalRelationFormViewService {
     }
 }
 
-
-dmDepartmentToApprovalRelationFormViewService.factory.$inject = ['dataService'];
+dmDepartmentToApprovalRelationFormViewService.factory.$inject = [ 'dataService' ];
 export default dmDepartmentToApprovalRelationFormViewService;
