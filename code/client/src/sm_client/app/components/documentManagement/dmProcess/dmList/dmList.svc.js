@@ -1,4 +1,4 @@
-// LINT_TAG CAE89A2798684AB5AFE3FD47E5DBD8F0584E1576DCBEF31D3ED5FE609B5E588B
+// LINT_TAG FBFD8F1C602BAE4F7578DD9C30D4E9C08E2F08CF2BAD367D176529CABF46D2B8
 'use strict';
 import $log from 'hlog';
 
@@ -208,6 +208,12 @@ class dmListService {
                 "dataField": 'project',
                 "dataType":  'string',
                 "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
             },
             {
                 "alignment": 'center',

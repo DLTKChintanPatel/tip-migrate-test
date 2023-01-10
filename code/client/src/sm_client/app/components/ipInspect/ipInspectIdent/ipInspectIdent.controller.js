@@ -1,4 +1,4 @@
-// LINT_TAG 43702E3401BBF5CD9BDBD1A62E83ED2296BDC92423E880095272EE99C1488BFE
+// LINT_TAG 4A702D3599D768CEED83F9CFBD2B96EF7175F4AD614C4C51F8A20A92DBA4419C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -405,7 +405,24 @@ class IpInspectIdentController extends IpInspectController {
 
     defaultUiFields () {
         this.adminDrawerView = [
-
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
         ];
 
         this.criticalView = [
@@ -875,6 +892,7 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":               "project",
                 "ngClickEventName":        "openProjectFind",
                 "ngChangeEventName":       "valChanged",
+                "ngBlurEventName":         "getProjectData",
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
@@ -1139,6 +1157,7 @@ class IpInspectIdentController extends IpInspectController {
         self.lookUpUIElementById.ipsn.isReadOnly = true;
         self.lookUpUIElementById.typeCode.isReadOnly = true;
         self.lookUpUIElementById.inspStatus.isReadOnly = true;
+        self.lookUpUIElementById.projectDesc.isReadOnly = true;
 
         // do conditional
         let elem;
@@ -1692,9 +1711,37 @@ class IpInspectIdentController extends IpInspectController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.project = rowData[0].project;
+            this.domain.inspectDetails.ipRec.projectDesc = rowData[0].projectDesc;
             this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
             this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
             this.valChanged();
+        }
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+            let params = {
+                "project":      this.domain.inspectDetails.ipRec.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+                        }
+                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
+                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.inspectDetails.ipRec.priority = '';
+                        this.domain.inspectDetails.ipRec.projectDesc = '';
+                        this.domain.inspectDetails.ipRec.contract = '';
+                    }
+                }
+            });
         }
     }
 
@@ -1846,7 +1893,9 @@ class IpInspectIdentController extends IpInspectController {
                     self.domain.inspectDetails = data;
                     self.domain.inspectDetails.ipRec.orderDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.orderDate);
                     self.domain.inspectDetails.ipRec.dueDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.dueDate);
+                    self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
                     self.domain.origDetails = angular.copy( self.domain.inspectDetails );
+                    self.assignViewDataSources( self.criticalView, self.adminDrawerView );
                     this.saveCustomElementsData().then(() => {
                         self.domain.setFlagChange( false );
                         this.unlockIP( false );

@@ -1,4 +1,4 @@
-// LINT_TAG B1341767FDEAF3574FF90AD8E0B5A5C5F44B36DE3F28E480B359B65C48F872FF
+// LINT_TAG 23E5790D469ABE7CC591ADB27F7C4B769B7AF11A0C0B9E6664FCDECA41B60311
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -429,7 +429,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByShelfLife',
-                "allowEditing":       false,
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "visible":            !massDataEntryActivation,
                 "caption":            lang.TRACE_BY_SHELF_LIFE,
                 "dataType":           'boolean',
@@ -932,7 +932,7 @@ class tcDetailService {
         return tccTopView;
     }
 
-    getTccMiddle () {
+    getTccMiddle (fromIp) {
         let tccMiddleView = [
             {
                 "id":             "tccQuantity",
@@ -992,8 +992,8 @@ class tcDetailService {
             {
                 "id":             "tccReceiverNum",
                 "elementType":    "input",
-                "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
+                "displayLabelID": "RECEIVER_NUMBER",
+                "isVisible":      fromIp ? false : true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -1699,6 +1699,8 @@ class tcDetailService {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty;
+            } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'A') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }
@@ -2241,6 +2243,7 @@ class tcDetailService {
                             // e.newData.traceByLotCode = data.traceByLotCode;
                             // e.newData.traceByHeatCode = data.traceByHeatCode;
                             e.newData.partDesc = data.partDesc;
+                            thisScope.isFailedLowerLevelValidation = false;
                             d.resolve();
                         } else {
                             let errors = JSON.parse( data.invalidFieldMessage );
@@ -2562,7 +2565,7 @@ class tcDetailService {
                 }
                 if ( cont ) {
                     let rows = [];
-                    thisScope.mapSource._store._array.forEach( function ( element ) {
+                    thisScope.tcLowerLevelList.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
                             let row = angular.copy(element);
                             row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
@@ -2570,8 +2573,8 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
-                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                            row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }
@@ -2587,8 +2590,8 @@ class tcDetailService {
                             let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
                             let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
-                            let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
-                            let failedRow = thisScope.tcLowerLevelList[rowIndex];
+                            let failedRow = thisScope.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
+                            thisScope.failedRow = failedRow;
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
                             thisScope.isApplyClicked = false;
                         } else {

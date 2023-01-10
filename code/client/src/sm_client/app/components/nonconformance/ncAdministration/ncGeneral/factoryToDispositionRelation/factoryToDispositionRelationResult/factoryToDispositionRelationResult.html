@@ -1,11 +1,11 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryToOperation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)" ng-click="vm.openStandardDispositionFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true || vm.domain.screenIsViewOnly || vm.userData.businessUnit != vm.domain.selectedFactory.businessUnit)" ng-click="vm.openStandardDispositionFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true || vm.domain.screenIsViewOnly || vm.userData.businessUnit != vm.domain.selectedFactory.businessUnit)"
                     ng-click="vm.addDispCommentRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>

@@ -1,6 +1,7 @@
-// LINT_TAG AD844767107A633BBFC1AC71367243EA4D99B021802518B138C4A07D1FC1FDF2
+// LINT_TAG 2137DC00FF9150BA3A543D3EAE49D8085009B2D28E7DAF8A6B6A2EF2C6EDA87D
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 const AP = new WeakMap();
 class SupplierMasterDomain {
@@ -23,6 +24,8 @@ class SupplierMasterDomain {
         this.currentGridResults = [];
         this.srSetup = {};
         this.allAttachmentBarSettings = [];
+        this.originalSrSetup = {};
+        this.selectedSrCategoryForNewSmRecord = null;
     }
 
     setSupplierList(supplierList) {
@@ -188,10 +191,21 @@ class SupplierMasterDomain {
 
     setSrSetup(srSetup) {
         this.srSetup = srSetup;
+        if (!this.isCreating) {
+            this.setOriginalSrSetup(srSetup);
+        }
     }
 
     getSrSetup() {
         return this.srSetup;
+    }
+
+    setOriginalSrSetup(srSetup) {
+        this.originalSrSetup = lodash.cloneDeep(srSetup);
+    }
+
+    getOriginalSrSetup() {
+        return this.originalSrSetup;
     }
 
     static factory () {

@@ -1,4 +1,4 @@
-// LINT_TAG 689B487625F7D95F35D4C71DB9E2BD6DFB2A77715DFA102DCFFD4DAC3F9C0C1C
+// LINT_TAG 47D113B84FE69A0B7AD9FD068599A26428EAD338F3386BD5C1138BAC8AA05D71
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,6 +29,9 @@ class CriteriaClassCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#criteriaClassQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

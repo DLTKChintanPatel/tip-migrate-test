@@ -1,4 +1,4 @@
-// LINT_TAG 9F9396530CC1B6754511B616F6578E67E43B90C3C1F5102A364DC63F17BBC915
+// LINT_TAG F4704F22D1D84D8B1BF482175285B4FF8711B775A0EF21AFC51A26A4C5A00436
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -163,7 +163,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
     saveLoginIdRelation() {
         let data = [];
         let param = {
-            "ncProLogPk":   0,
+            "ncProLogPk":   this.selectedRelation.ncProLogPk,
             "loginid":      this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
             "businessUnit": this.selectedRelation.businessUnit
         };
@@ -304,6 +304,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
@@ -399,7 +400,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                 }
                 if (!exists) {
                     var ProjectNcrApprovalRel = {
-                        "ncProLogPk":       0,
+                        "ncProLogPk":       data[i].ncProLogPk ? data[i].ncProLogPk : 0,
                         "ncProject":        this.domain.selectedProject.project,
                         "loginid":          loginId,
                         "whoModified":      this.userData.loginId,
@@ -418,6 +419,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     if (data[i].ncProLogPk != 0) {
                         this.multiSelectLoginIdFindForm = false;
                     }
+                    break;
                 }
                 params.ncProject = this.domain.selectedProject.project;
             } else {

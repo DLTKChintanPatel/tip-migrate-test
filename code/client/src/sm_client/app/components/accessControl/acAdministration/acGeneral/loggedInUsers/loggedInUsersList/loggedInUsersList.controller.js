@@ -1,4 +1,4 @@
-// LINT_TAG ABA8302BE0E47BD1261894CEE37C61526C7B2194710623EEABF6AF396AD77026
+// LINT_TAG DEC3DD27AD463822A1543873732AA8188B3607533B708F54938366988F787AD1
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -36,6 +36,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
         });
 
         this.loadData();
+        this.loadModuleLicenseUsageData();
     }
 
     loadData() {
@@ -54,12 +55,6 @@ class LoggedInUsersListController extends LoggedInUsersController {
                 } else {
                     this.domain.loggedInUsersListGridData = [];
                 }
-                this.currentAvg = data.currentAvg;
-                this.currentPeak = data.currentPeak;
-                this.weekAvg = data.weekAvg;
-                this.weekPeak = data.weekPeak;
-                this.monthAvg = data.monthAvg;
-                this.monthPeak = data.monthPeak;
                 this.totalUserCount = this.domain.loggedInUsersListGridData.length;
                 this.firstLoad = true;
                 this.createMapSource();
@@ -174,6 +169,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
 
     refreshLoggedInUsersList() {
         this.loadData();
+        this.loadModuleLicenseUsageData();
     }
 
     changeSelectedRow () {
@@ -206,6 +202,22 @@ class LoggedInUsersListController extends LoggedInUsersController {
             }
         }
         this.changeSelectedRow();
+    }
+
+    loadModuleLicenseUsageData() {
+        this.loggedInUsersListService.getModuleLicenseUsageData().then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.currentAvg = data.currentAvg;
+                this.currentPeak = data.currentPeak;
+                this.weekAvg = data.weekAvg;
+                this.weekPeak = data.weekPeak;
+                this.monthAvg = data.monthAvg;
+                this.monthPeak = data.monthPeak;
+            }
+        });
     }
 }
 

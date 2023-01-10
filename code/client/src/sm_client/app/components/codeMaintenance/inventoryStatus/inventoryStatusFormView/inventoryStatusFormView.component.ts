@@ -40,6 +40,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     dfltOpnCntnrTransVal: boolean;
     alwTransAllocLabWorkOnly: boolean;
     defaultForTraceConfig: boolean;
+    preventUseExpiredMaterial: boolean;
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, dataService: DataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -120,6 +121,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
             this.dfltOpnCntnrTransVal = true;
             this.alwTransAllocLabWorkOnly = false;
             this.defaultForTraceConfig = false;
+            this.preventUseExpiredMaterial = false;
         } else {
             this.inActive = this.getCheckBoxValue(this.record.inActive);
             this.preReleaseState = this.getCheckBoxValue(this.record.preReleaseState);
@@ -129,6 +131,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
             this.dfltOpnCntnrTransVal = this.getCheckBoxValue(this.record.dfltOpnCntnrTransVal);
             this.alwTransAllocLabWorkOnly = this.getCheckBoxValue(this.record.alwTransAllocLabWorkOnly);
             this.defaultForTraceConfig = this.getCheckBoxValue(this.record.defaultForTraceConfig);
+            this.preventUseExpiredMaterial = this.getCheckBoxValue(this.record.preventUseExpiredMaterial);
         }
     }
 
@@ -143,21 +146,22 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         //Update model
         setTimeout(() => {
             this.record = {
-                "title":                    '',
-                "status":                   'INV',
-                "desc":                     '',
-                "businessUnit":             this.userData.businessUnit,
-                "revisedBy":                this.userData.loginId,
-                "revisedAt":                '',
-                "defaultForNew":            'F',
-                "preventCheckOut":          'F',
-                "preventCheckIn":           'F',
-                "preReleaseState":          'F',
-                "dfltOpnCntnrTransVal":     'T',
-                "inActive":                 'F',
-                "rStatus":                  "A",
-                "alwTransAllocLabWorkOnly": "F",
-                'defaultForTraceConfig':    'F'
+                "title":                     '',
+                "status":                    'INV',
+                "desc":                      '',
+                "businessUnit":              this.userData.businessUnit,
+                "revisedBy":                 this.userData.loginId,
+                "revisedAt":                 '',
+                "defaultForNew":             'F',
+                "preventCheckOut":           'F',
+                "preventCheckIn":            'F',
+                "preReleaseState":           'F',
+                "dfltOpnCntnrTransVal":      'T',
+                "inActive":                  'F',
+                "rStatus":                   "A",
+                "alwTransAllocLabWorkOnly":  "F",
+                'defaultForTraceConfig':     'F',
+                'preventUseExpiredMaterial': 'F'
             };
 
             this.disabledState = {
@@ -196,6 +200,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         this.record.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
         this.record.alwTransAllocLabWorkOnly = this.alwTransAllocLabWorkOnly ? 'T' : 'F';
         this.record.defaultForTraceConfig = this.defaultForTraceConfig ? 'T' : 'F';
+        this.record.preventUseExpiredMaterial = this.preventUseExpiredMaterial ? 'T' : 'F';
         this.record.rStatus = 'A';
         this.record.revisedAt = "";
     }

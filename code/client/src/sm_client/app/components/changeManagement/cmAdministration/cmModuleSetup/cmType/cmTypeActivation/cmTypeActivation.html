@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].CM_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="4" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type')" />
+                        <input type="text" maxlength="4" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:1')" />
                     </div>
                     <div class="col-md-2" style="text-align: right">
                         <label>{{vm.vari[0].CM_STYLE}}</label>
@@ -16,7 +16,7 @@
                     <div class="col-md-5">
                         <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.cmStyle"
                         ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.cmStyleList" style="width:auto; display:inline"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CM_STYLE, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:1')" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].CM_STYLE, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')" ></select>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -25,7 +25,7 @@
                     </div>
                     <div class="col-sm-9">
                         <input type="text" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:3')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -33,7 +33,7 @@
                         <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
+                        <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Global', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')" />
                     </div>
                 </div>
             </fieldset>
@@ -42,11 +42,11 @@
                 <div class="row">
                     <div class="col-sm-4" ng-attr-title="{{ vm.vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
                         <label>{{vm.vari[0].WAITING_APPROVAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWa" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_APPROVAL, 'Waiting_Approval')" ></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWa" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_APPROVAL, 'Waiting_Approval', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:5')" ></div>
                     </div>
                     <div class="col-sm-4">
                         <label>{{vm.vari[0].WAITING_CLOSE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcl" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Waiting_Close')" ></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcl" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Waiting_Close', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -55,7 +55,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')" ></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:7')" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -64,13 +64,13 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictTaskCompletion" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictTaskCompletion" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:8')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editTaskPlanDateComplete" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editTaskPlanDateComplete" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:9')" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -83,7 +83,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5">
-                        <input type="text" validate-number maxlength="2" min="0" max="99" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.defaultDateDue" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DATE_DUE, 'Default_Date_Due')" />
+                        <input type="text" validate-number maxlength="2" min="0" max="99" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.defaultDateDue" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DATE_DUE, 'Date_Due', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')" />
                     </div>
                 </div>
             </fieldset>
@@ -112,12 +112,12 @@
                     <div class="col-sm-3">
                         <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.loginApprWpPriInterCont || vm.domain.isScreenReadOnly"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.loginApprWpAssignee" name="none" autocomplete="off" ng-blur="vm.validateLoginId('loginApprWpAssignee')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:5')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:11')" >
                         <span ng-click="vm.openAssigneeFind('loginApprWpAssignee')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.loginApprWpPriInterCont" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-3 has-feedback">
                         <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.loginApprWpCcEmail" name="none" autocomplete="off" ng-blur="vm.validateLoginId('loginApprWpCcEmail')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:6')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:12')" >
                         <span ng-click="vm.openLoginIdFindForm('loginApprWpCcEmail')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-3 text-center">
@@ -132,12 +132,12 @@
                     <div class="col-sm-3">
                         <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.loginApprWclPriInterCont || vm.domain.isScreenReadOnly"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.loginApprWclAssignee" name="none" autocomplete="off"
-                        ng-blur="vm.validateLoginId('loginApprWclAssignee')" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:7')" >
+                        ng-blur="vm.validateLoginId('loginApprWclAssignee')" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:13')" >
                         <span ng-click="vm.openAssigneeFind('loginApprWclAssignee')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.loginApprWclPriInterCont" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-3 has-feedback">
                         <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.loginApprWclCcEmail" name="none" autocomplete="off" ng-blur="vm.validateLoginId('loginApprWclCcEmail')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:8')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:14')">
                         <span ng-click="vm.openLoginIdFindForm('loginApprWclCcEmail')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-3 text-center">

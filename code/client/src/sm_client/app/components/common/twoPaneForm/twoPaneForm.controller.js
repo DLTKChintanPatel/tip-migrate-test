@@ -1,4 +1,4 @@
-// LINT_TAG DFD13932C80E2E7D9F9274450A4BAE70AED7CC5FBC5CEDAAE8CB9F5CDBB051D6
+// LINT_TAG 476F7BB0E1FFD3EC85C3BA3CA18B28F681091A7F56EB3C9728318979D466A287
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,12 @@ class TwoPaneFormController {
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
         $log.info("twopane constructor: lrmc = " + lrmc);
+
+        if (!this.vari) {
+            $scope.$on('LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+            });
+        }
     }
 
     moveItems ( arrayFrom, arrayTo, selectedOpts ) {
@@ -89,6 +95,8 @@ class TwoPaneFormController {
         this.minLeft = params.minLeft;
         this.minRight = params.minRight;
         this.twoPaneCaller = params.twoPaneCaller;
+        this.langOK = params.OK ? params.OK : this.pagescope.vari[0].OK;
+        this.langCancel = params.CANCEL ? params.CANCEL : this.pagescope.vari[0].CANCEL;
         this.scrapStatusBySerial = params.scrapStatusBySerial ? params.scrapStatusBySerial : {};
         this.hasDestroyedSerial = false;
         for (let key in this.scrapStatusBySerial) {

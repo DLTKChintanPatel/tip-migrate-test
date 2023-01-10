@@ -1,3 +1,4 @@
+// LINT_TAG 756C56E7C5FDBBDE2BE4E3F9FFF085E94314AEF4EFA044A06882D20777D7E20
 'use strict';
 
 class CaTypeRelReportTypeService {
@@ -32,6 +33,13 @@ class CaTypeRelReportTypeService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

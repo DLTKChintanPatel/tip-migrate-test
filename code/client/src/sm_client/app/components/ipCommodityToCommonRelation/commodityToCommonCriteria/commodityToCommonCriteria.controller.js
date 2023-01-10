@@ -1,4 +1,4 @@
-// LINT_TAG 89A6F6302CF3FEA52ACC434CB1F466429A7478594395299E17F394B54EBEF5F5
+// LINT_TAG DC067CEEF53D32BAEF8E06279F71C67F04A30B5D30CA5037D4315AE084591F71
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -190,6 +190,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 }
                             });
                         if (self.relationNewRecord && options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord  && !self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})">`;
@@ -228,6 +229,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 // }
                             });
                         if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFind(${options.rowIndex})">`;
@@ -268,6 +270,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -367,6 +370,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.timeout(() => {
             getGridInstance(this.ipCommodityToCommonCriteriaGridContainer).selectRows([ newCommodityToCommonCrit ], false);
         }, 0);
+        getGridInstance(this.ipCommodityToCommonCriteriaGridContainer).refresh();
     }
 
     rowCancelChanges() {
@@ -455,10 +459,12 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
 
     deleteRow ( row ) {
         let params = {
-            "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
-            "critCode":     row.critCode,
-            "businessUnit": row.businessUnit,
-            "loginId":      this.userData.loginId
+            "commRefNum":    this.domain.currentSelectedCommodityRecord.commRefNum,
+            "critCode":      row.critCode,
+            "businessUnit":  row.businessUnit,
+            "loginId":       this.userData.loginId,
+            "operationCode": row.operationCode,
+            "warehouse":     row.warehouse
         };
         return this.$q((resolve, reject) => {
             this.commodityToCommonCriteriaService.deleteIpCommToCommonCriteria(params).then(data => {

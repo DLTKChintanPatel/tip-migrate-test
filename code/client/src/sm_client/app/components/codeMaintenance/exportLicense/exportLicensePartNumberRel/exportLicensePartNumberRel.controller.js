@@ -1,4 +1,4 @@
-// LINT_TAG B59BA909A09EEC0F6C5463AC33B02A6304CC3A125F01DD49CF077B7D75549C39
+// LINT_TAG 8966FAE1FF6B9E4075504073A41A45F44F25314D008D77D8FE8F722A7DAF8AD8
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -195,6 +195,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})">`;

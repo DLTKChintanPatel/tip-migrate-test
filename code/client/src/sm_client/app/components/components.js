@@ -181,6 +181,7 @@ import snReports from './snReports/snReports';
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
+import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -363,6 +364,7 @@ export default angular.module('app.components', [
     //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
-    snReports.name
+    snReports.name,
+    ipLotCertificationLetter.name
 ])
     .controller('ComponentController', ComponentController);

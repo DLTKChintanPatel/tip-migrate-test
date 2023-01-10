@@ -1,4 +1,4 @@
-// LINT_TAG EB8D6D8E95FF2A0799F400F17B344BD14F77CF0A740D2BF426F99FFB6297DCA6
+// LINT_TAG E3E9DDA1E52574B14EAFE4750D0AA0E02D7F3910B9020175A9FD8E5E3D64D2F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,6 +32,9 @@ class LinkedNcCreationPromptController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
     }

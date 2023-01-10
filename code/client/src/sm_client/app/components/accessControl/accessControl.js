@@ -18,6 +18,7 @@ import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
 import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import loggedInUsers from './acAdministration/acGeneral/loggedInUsers/loggedInUsers';
 import importExportBuSettings from './acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings';
+import serverLogMaintenance from './acAdministration/acGeneral/serverLogMaintenance/serverLogMaintnenance';
 import 'angular-ui-sortable';
 
 let accessControl = angular.module('app.accessControl', [
@@ -31,7 +32,8 @@ let accessControl = angular.module('app.accessControl', [
     // transactionLog.name,
     cloneData.name,
     loggedInUsers.name,
-    importExportBuSettings.name
+    importExportBuSettings.name,
+    serverLogMaintenance.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

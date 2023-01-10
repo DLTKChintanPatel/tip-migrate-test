@@ -20,6 +20,10 @@ class ipInspectResultService {
         return this.dataService.getIpNcHistory( params ).then( data => data.data );
     }
 
+    getNonconformListByWorkorder ( params ) {
+        return this.dataService.getNonconformListByWorkorder( params ).then( data => data.data );
+    }
+
     getNonconformList ( params ) {
         return this.dataService.getNonconformList( params ).then( data => data.data );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 20A8E9CF157D14E486623B5500593E3F31C5658679910FA1F443D6642BC92C92
+// LINT_TAG E81685B63A8F0DD1D8F2E2D5293F1225EED2928E8DA6FA69840ABDBF14AEE6B0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -181,7 +181,8 @@ class ExportLicenseController extends ComponentController {
 
         var duplicateParts = this.getDuplicateParts();
         let duplicateCountry = this.getDuplicateCountryCodes();
-        isValid = (duplicateParts.length == 0 && duplicateCountry.length == 0);
+        let duplicateLoginIds = this.getDuplicateLoginIds();
+        isValid = (duplicateParts.length == 0 && duplicateCountry.length == 0 && duplicateLoginIds.length == 0);
         return isValid;
     }
 
@@ -356,6 +357,18 @@ class ExportLicenseController extends ComponentController {
             this.warningMessage = this.warningMessage.replace("%1%", countryCodeDuplicates.join());
             angular.element('#elWarningModal').modal('show');
             return countryCodeDuplicates;
+        }
+        return [];
+    }
+
+    getDuplicateLoginIds() {
+        let loginIds = this.domain.exportLicenseRelations.filter(this.getLoginRecordsFromDomain).map(x => x.loginid);
+        let loginIdDuplicates = this.getDuplicateRecords(loginIds);
+        if (loginIdDuplicates.length > 0) {
+            this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST;
+            this.warningMessage = this.warningMessage.replace("%1%", loginIdDuplicates.join());
+            angular.element('#elWarningModal').modal('show');
+            return loginIdDuplicates;
         }
         return [];
     }

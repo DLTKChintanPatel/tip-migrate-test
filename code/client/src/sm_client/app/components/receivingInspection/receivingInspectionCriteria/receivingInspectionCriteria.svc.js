@@ -1,4 +1,4 @@
-// LINT_TAG 2A961C5671F0AFDBF812C666B805D582807040432CBD245FC3A3210E7B792FBA
+// LINT_TAG B0A98A3BB6457C5A931C45A1FF1E39AD892522E28BBB68F87DB3635146C7A9D2
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -37,34 +37,6 @@ class ReceivingInspectionCriteriaService {
 
     listFindingCodes(params) {
         return this.dataService.listFindingCodes(params).then(result => result.data);
-    }
-
-    riDeleteToolUsage(toolNum, criteriaToolUsageData, riToolUsageData) {
-        let index = -1;
-        for (let i = 0;
-            (i < criteriaToolUsageData.length) && (index == -1); i++) {
-            if (criteriaToolUsageData[i].toolNum === toolNum) {
-                index = i;
-            }
-        }
-        if (index > -1) {
-            criteriaToolUsageData.splice(index, 1); //Delete tool from local array.
-        }
-        index = -1;
-        for (let i = 0;
-            (i < riToolUsageData.length) && (index == -1); i++) {
-            if (riToolUsageData[i].toolNum === toolNum) {
-                index = i;
-            }
-        }
-        if (index > -1) {
-            let currentPromise =  this.dataService.riDeleteToolUsage(riToolUsageData[index]).then(result => result.data); //Delete from database.
-            riToolUsageData.splice(index, 1); //Delete tool from tool storage array.
-            return currentPromise;
-        }
-        return new Promise((resolve, reject) => {
-            resolve();
-        });
     }
 
     riInspectionSave(params) {
@@ -209,9 +181,9 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.VARIABLE_ACTUAL,
             "allowEditing": allowEdit,
             "cellTemplate": function (container, options) {
-                if (options.data.measure && options.data.minDecimalPrecision != null) {
+                if (!thisScope.isNullOrEmptyZeroAsNotNull(options.data.measure) && !thisScope.isNullOrEmptyZeroAsNotNull(options.data.minDecimalPrecision)) {
                     container.append(`${Number(options.data.measure).toFixed(options.data.minDecimalPrecision)} `);
-                } else if (options.data.measure) {
+                } else if (!thisScope.isNullOrEmptyZeroAsNotNull(options.data.measure)) {
                     container.append(`${options.data.measure}`);
                 } else {
                     container.append(`${""} `);
@@ -291,17 +263,13 @@ class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     '100',
             "dataField":    'attribute',
-            "caption":      lang.ATTRIBUTE,
+            "caption":      lang.PASS_FAIL,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.attribute;
-                if ( options.data.measurementType != 'A' ) {
-                    container.addClass('readonly');
-                } else {
-                    if (options.data.attribute == 'PASS') {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.attribute == 'FAIL') {
-                        container.addClass('tip-red-background');
-                    }
+                if (options.data.attribute == 'PASS') {
+                    container.addClass('tip-green-background');
+                } else if (options.data.attribute == 'FAIL') {
+                    container.addClass('tip-red-background');
                 }
             },
             "allowEditing": allowEdit
@@ -660,20 +628,6 @@ class ReceivingInspectionCriteriaService {
         }
         ];
         return columns;
-    }
-
-    getRIToolUsageColumns(lang) {
-        return [ {
-            "alignment":    "center",
-            "allowEditing": false,
-            "caption":      lang.TOOL_NUMBER,
-            "dataField":    'toolNum'
-        }, {
-            "alignment":    "center",
-            "allowEditing": false,
-            "caption":      lang.DESCRIPTION,
-            "dataField":    'toolNumDesc'
-        } ];
     }
 
     getRiFaiColumns(lang, $scope, $compile) {

@@ -1,4 +1,4 @@
-// LINT_TAG E6F66C9BA9CB2EE5633639FCE416266904FE52FC4444E4D310478BCD93AD89A6
+// LINT_TAG 2227F6157C99D12315730A76B13539AA7C52B50E6EFE8CD03D24AA9670BB57E3
 'use strict';
 
 class acSecurityGroupCmTypeRelService {
@@ -115,6 +115,13 @@ class acSecurityGroupCmTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

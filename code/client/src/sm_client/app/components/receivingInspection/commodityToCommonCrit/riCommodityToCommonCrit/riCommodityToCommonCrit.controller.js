@@ -1,4 +1,4 @@
-// LINT_TAG 6B7F198CCD8200A2E4CC1F49DC1369B2790C424906A124C8CFB213B8319EF9BB
+// LINT_TAG B756120ACCF5C5AB19CF9159DA3336F1287C5AE4FBF0DE9138685960B9958429
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -189,6 +189,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -230,6 +231,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                             });
 
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -372,6 +374,9 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.relationNewRecord = true;
                 this.relationDataEdited = true;
             } else {
+                if (!this.isValidForMultipleInsert(selectedCriterias)) {
+                    return;
+                }
                 const newCriterias = [];
                 const maxCritCodeOrder = this.getMaxCritCodeOrder();
                 for (let i = 0;i < selectedCriterias.length ; i++) {
@@ -415,7 +420,9 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
     }
 
     saveCommodityToCommonCritData() {
-        this.saveCommodityToCommonCritList([ this.currentSelectedRecord ]);
+        if (this.isValidToSave()) {
+            this.saveCommodityToCommonCritList([ this.currentSelectedRecord ]);
+        }
     }
 
     saveCommodityToCommonCritList(criteriaList) {
@@ -535,6 +542,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.refreshGrid();
     }
 
     rowCancelChanges() {
@@ -565,6 +573,46 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
             this.currentSelectedRecord.warehouse = rowData.warehouse;
             this.relationDataEdited = true;
         }
+    }
+
+    refreshGrid() {
+        let dataGrid = getGridInstance(this.riCommodityToCommonCritListGridContainer);
+        dataGrid.refresh();
+    }
+
+    isValidToSave() {
+        if (this.isNullOrEmptyString(this.currentSelectedRecord.critCode)) {
+            let warningMessage = this.vari[0].ENTER_VALID_COMMON_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        if (this.riCommodityToCommonCritListGridData.map(item => {
+            return item.critCode;
+        }).indexOf(this.currentSelectedRecord.critCode) != this.riCommodityToCommonCritListGridData.map(item => {
+            return item.critCode;
+        }).lastIndexOf(this.currentSelectedRecord.critCode)) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.riCommodityToCommonCritListGridData.some(item2 => item2.critCode == item.critCode));
+        if (exist) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 

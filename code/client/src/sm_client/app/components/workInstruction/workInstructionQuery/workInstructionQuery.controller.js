@@ -1,4 +1,4 @@
-// LINT_TAG 37A1D24A5AA031F1BBAA60166949ED0998D4F6CD6596DF63E10831FF31E96FA1
+// LINT_TAG AA1EC883E230FA1BAB5823F137B5FF308283AEA819A89C0E1C05BCA571CA7A90
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -75,7 +75,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
     loadDropDownInfo() {
         this.loadFracasIdentifierList();
         this.loadWarehouseList();
-        this.loadWoStatusList();
+        this.initializeWorkOrderStatuseLists();
     }
 
     updateQueryData(type) {
@@ -553,27 +553,6 @@ class WorkInstructionQueryController extends WorkInstructionController {
                 this.gWarehouseList = data.data.warehouseNameList;
             }
         });
-    }
-
-    loadWoStatusList() {
-        this.workOrderStatusList = [
-            {
-                "name": "REL Released",
-                "code": "REL"
-            },
-            {
-                "name": "WIP Work In Progress",
-                "code": "WIP"
-            },
-            {
-                "name": "CLS Closed",
-                "code": "CLS"
-            },
-            {
-                "name": "",
-                "code": ""
-            }
-        ];
     }
 
     openAssetNumberFindForm() {

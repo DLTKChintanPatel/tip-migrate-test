@@ -1,4 +1,4 @@
-// LINT_TAG 5D0562763F36B86E88E10D71B9B50A8CAFE8B0225E862D20D1E66878D9AF2696
+// LINT_TAG 5E8789337138F2BB18F35D15FC1B9891787781D67FF3D67AA1E30131D4479065
 'use strict';
 
 class SampleMethodToSampleSizeFormViewService {
@@ -14,53 +14,59 @@ class SampleMethodToSampleSizeFormViewService {
         return this.dataService.sampleMethodToSampleSizeSaveOrUpdate(params).then(result => result.data);
     }
 
-     getListGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'aql',
-                caption: lang.AQL,
-                allowEditing: true,
-                dataType: 'number'
-            },
-            {
-                alignment: 'center',
-                dataField: 'sampleCode',
-                caption: lang.LOT_QUANTITY_CODE,
-                allowEditing: true
-            },
-            {
-                alignment: 'center',
-                dataField: 'sampleSize',
-                caption: lang.SAMPLE_SIZE,
-                allowEditing: true,
-                dataType: 'number'
-            },
-            {
-                alignment: 'center',
-                dataField: 'rejectQty',
-                caption: lang.C_ALLOWABLE_DEFECTS,
-                allowEditing: true,
-                dataType: 'number'
-            },
-            {
-                alignment: 'center',
-                dataField: 'samplePlanType',
-                caption: lang.SAMPLE_PLAN_TYPE,
-                allowEditing: true
-            },
-            {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY,
-                allowEditing: false
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
-                allowEditing: false
-            },
-        ]
+    getListGridColumns(lang) {
+        let columns = [ {
+            "alignment":    'center',
+            "dataField":    'aql',
+            "caption":      lang.AQL,
+            "allowEditing": true,
+            "dataType":     'number'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'sampleCode',
+            "caption":      lang.LOT_QUANTITY_CODE,
+            "allowEditing": true
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'sampleSize',
+            "caption":      lang.SAMPLE_SIZE,
+            "allowEditing": true,
+            "dataType":     'number'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'rejectQty',
+            "caption":      lang.C_ALLOWABLE_DEFECTS,
+            "allowEditing": true,
+            "dataType":     'number'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'samplePlanType',
+            "caption":      lang.SAMPLE_PLAN_TYPE,
+            "allowEditing": true
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'revisedBy',
+            "caption":      lang.REVISED_BY,
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'dateRevised',
+            "caption":      lang.DATE_REVISED,
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'businessUnit',
+            "caption":      lang.BUSINESS_UNIT,
+            "allowEditing": false
+        }
+        ];
         return columns;
     }
 

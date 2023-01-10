@@ -1,4 +1,4 @@
-// LINT_TAG CC4282D9EFD26FC752C92BEF93D9923224845E5A8502548B3A1F28D14501C3E5
+// LINT_TAG 5274F762C7B942FAD63057704414BD18845A01046FB7835DB2EA2F918F1BB66F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class NcApprovalsController extends NonconformanceController {
-    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
@@ -74,7 +74,7 @@ class NcApprovalsController extends NonconformanceController {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.process(true);
+            self.process(true, true);
         } );
 
         if ($stateParams.reverse) {
@@ -193,6 +193,11 @@ class NcApprovalsController extends NonconformanceController {
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
             this.setIsStatusViewOnly(true);
         }
+        this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.setIsStatusViewOnly(true);
+            }
+        });
     }
 
     setIsStatusViewOnly ( disabled ) {
@@ -254,12 +259,6 @@ class NcApprovalsController extends NonconformanceController {
             if ( ( this.ncPwAdmin.alwApprGroupAdd == "T" ) || ( this.ncData.recordAlreadyLocked ) ) {
                 this.initDragging( e.element, this );
             }
-
-            if ( this.ncApprovalsGridData ) {
-                if ( this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA" ) {
-                    this.process(this.stateParams.canAutoProcess);
-                }
-            }
         };
         gridConfig.forceIsoDateParsing = false;
         gridConfig.onRowPrepared = ( e ) => {
@@ -289,6 +288,11 @@ class NcApprovalsController extends NonconformanceController {
                     this.ncApprovalsGridData = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.ncApprovalsGridData );
                     this.changeSelection(this.ncApprovalsGridData);
+                    if ( this.ncApprovalsGridData ) {
+                        if ( this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA" ) {
+                            this.process(this.stateParams.canAutoProcess);
+                        }
+                    }
                 }
             } );
     }
@@ -377,7 +381,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process (canAutoProcess) {
+    process (canAutoProcess, processButtonPressed) {
         if (canAutoProcess) {
             let approvedList = [];
             for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
@@ -393,6 +397,11 @@ class NcApprovalsController extends NonconformanceController {
             }
             if ( count == 0 ) {
                 this.processToNextNcStatus();
+            } else {
+                if (processButtonPressed) {
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         }
     }
@@ -1162,11 +1171,21 @@ class NcApprovalsController extends NonconformanceController {
         this.ApprPassword = null;
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
+                // Done button is enabled and User is not allowed to change state without clicking the Done button.
+                if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+                    && (this.invalidGoingToStateForSFETestInspection() || this.invalidGoingToStateForSNTestInspection())) {
+                    if (event) {
+                        event.preventDefault();
+                    }
+                    let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
@@ -1222,9 +1241,9 @@ class NcApprovalsController extends NonconformanceController {
                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

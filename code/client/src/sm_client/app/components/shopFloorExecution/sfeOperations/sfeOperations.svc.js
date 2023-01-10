@@ -1,4 +1,4 @@
-// LINT_TAG 88FDF6102668411EBF897C7B6F85BCAACC37A3FA943289BDBD8DD3635FC85B
+// LINT_TAG 505A657C430ECD68AD8FE7AC6E6BD07D12A72FD16BEDD5998234535867B21A7C
 'use strict';
 import $log from 'hlog';
 
@@ -186,7 +186,7 @@ class sfeOperationsService {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
                 "caption":   lang.PRIORITY_OVERRIDE_TYPE
-            }
+            },
         ];
         return columns;
     }

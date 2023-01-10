@@ -1,4 +1,4 @@
-// LINT_TAG 686B0310716806FE1839B1F84FC942C363EBF9A3C5621AF9EB2C16E86BC6250F
+// LINT_TAG D981DD63B787CA371B790AC0D2EF6ACDC2F2DBB7C1690368767F76FC63C6E8D5
 'use strict';
 const AP = new WeakMap();
 class configurationInterfaceDomain {
@@ -21,6 +21,7 @@ class configurationInterfaceDomain {
         this.currentScreenName = '';
         this.runOnceEnabled = false;
         this.hostOrganizationMapOpen = false;
+        this.disableAgent = false;
     }
 
     static factory() {
