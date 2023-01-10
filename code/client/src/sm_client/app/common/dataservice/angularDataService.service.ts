@@ -1200,6 +1200,14 @@ import { GDepartmentsRequestDTO } from './dto/gDepartmentsRequestDTO.model';
 import { GDepartmentToAprovalRequestDTO } from './dto/gDepartmentToAprovalRequestDTO.model';
 import { GetDerpartmentToApprovalRelationResponseDTO } from './dto/getDerpartmentToApprovalRelationResponseDTO.model';
 import { UpdateDerpartmentToApprovalRelationRequestDTO } from './dto/updateDerpartmentToApprovalRelationRequestDTO.model';
+import { CaTypeFactoryCdRelListResponseDTO } from './dto/caTypeFactoryCdRelListResponseDTO.model';
+import { CaTypeFactoryCdRelUpdateSaveRequestDTO } from './dto/caTypeFactoryCdRelUpdateSaveRequestDTO.model';
+import { CaTypeFactoryCdRelUpdateSaveResponseDTO } from './dto/caTypeFactoryCdRelUpdateSaveResponseDTO.model';
+import { CaTypeFactoryCdRelRequestDTO } from './dto/caTypeFactoryCdRelRequestDTO.model';
+import { CaTypeProcessCdRelListResponseDTO } from './dto/caTypeProcessCdRelListResponseDTO.model';
+import { CaTypeProcessCdRelUpdateSaveRequestDTO } from './dto/caTypeProcessCdRelUpdateSaveRequestDTO.model';
+import { CaTypeProcessCdRelUpdateSaveResponseDTO } from './dto/caTypeProcessCdRelUpdateSaveResponseDTO.model';
+import { CaTypeProcessCdRelRequestDTO } from './dto/caTypeProcessCdRelRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -5018,6 +5026,30 @@ export class AngularDataService {
 
     updateGDepartmentToApprovalList(params: UpdateDerpartmentToApprovalRelationRequestDTO ) {
         return this.doPut<GetDerpartmentToApprovalRelationResponseDTO>("gd/updateGDepartmentToApprovalList", params);
+    }
+
+    getCaTypeFactoryCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeFactoryCdRelListResponseDTO>('ca/getCaTypeFactoryCdRelList', params);
+    }
+
+    updateSaveCaTypeFactoryCdRelRecord(params: CaTypeFactoryCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeFactoryCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeFactoryCdRelRecord', params);
+    }
+
+    deleteCaTypeFactoryCdRelRecord(params: CaTypeFactoryCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getCaTypeProcessCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeProcessCdRelListResponseDTO>('ca/getCaTypeProcessCdRelList', params);
+    }
+
+    updateSaveCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeProcessCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeProcessCdRelRecord', params);
+    }
+
+    deleteCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeProcessCdRelRecord', params);
     }
 }
 
