@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { TcmNotificationTemplateModule } from '../temperatureControlledMaterial/tcmNotificationTemplate/tcmNotificationTemplate.module'
-import { TcmTransactionOutModule } from "./tcmTransactionOut/tcmTransactionOut.module";
+import { TcmTransactionOutModule } from "./tcmTransactionOutAngular/tcmTransactionOut.module";
 
 @NgModule({
   imports: [
