@@ -1,16 +1,21 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane" id="tab_letterHeader" style="margin-bottom: 10%">
     <div class="white-bk">
         <div class="row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
-                            {{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}
-                            <input type="checkbox" id="showCompClose" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:0')">
+                        {{vari[0].SHOW_COMPLIMENTARY_CLOSE}}
+                        <input type="checkbox" id="showCompClose" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.commAdminData.showCompClose"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:0')">
                     </label>
                 </div>
-    
+
                 <div class="col-sm-5">
-                    <input type="text" maxlength="30" list="complimentaryClose" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showCompClose == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="compClose" ng-model="vm.supplierCommAdminService.commAdminData.compClose" ng-change="vm.updateField()" name="compClose" autocomplete="off">
+                    <input type="text" maxlength="30" list="complimentaryClose" [disabled]="isComplementaryCloseDisabled()"
+                           class="form-control input-sm" id="compClose" [(ngModel)]="domain.commAdminData.compClose"
+                           (ngModelChange)="valueChanged()" name="compClose" autocomplete="off">
                     <datalist id="complimentaryClose">
                         <option value="Sincerely">Sincerely</option>
                         <option value="Respectfully">Respectfully</option>
@@ -21,43 +26,54 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
-                            {{vm.vari[0].SHOW_AUTHOR}}
-                            <input type="checkbox" id="showAuthor" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showAuthor" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR, 'Show_Author', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:1')">
-                        </label>
+                        {{vari[0].SHOW_AUTHOR}}
+                        <input type="checkbox" id="showAuthor" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.commAdminData.showAuthor"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHOR, 'Show_Author', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:1')">
+                    </label>
                 </div>
-    
+
                 <div class="col-sm-5">
-                    <input type="text" maxlength="40" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAuthor == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="author" ng-model="vm.supplierCommAdminService.commAdminData.author" ng-change="vm.updateField()" name="author" autocomplete="off">
+                    <input type="text" maxlength="40" [disabled]="isShowAuthorDisabled()" class="form-control input-sm"
+                           id="author" [(ngModel)]="domain.commAdminData.author" (ngModelChange)="valueChanged()" name="author" autocomplete="off">
                 </div>
             </div>
-    
+
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" >
-                            {{vm.vari[0].SHOW_AUTHORS_TITLE}}
-                            <input type="checkbox" id="showAuthorTitle" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showAuthTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:2')">
+                        {{vari[0].SHOW_AUTHORS_TITLE}}
+                        <input type="checkbox" id="showAuthorTitle" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.commAdminData.showAuthTitle"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:2')">
                     </label>
                 </div>
-    
+
                 <div class="col-sm-5">
-                    <input type="text" maxlength="60" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAuthTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="authorTitle" ng-model="vm.supplierCommAdminService.commAdminData.authTitle" ng-change="vm.updateField()" name="authorTitle" autocomplete="off">
+                    <input type="text" maxlength="60" [disabled]="isShowAuthorTitleDisabled()" class="form-control input-sm" id="authorTitle"
+                           [(ngModel)]="domain.commAdminData.authTitle" (ngModelChange)="valueChanged()" name="authorTitle" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
                 <label >
-                    <input type="checkbox" id="showClosing" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showCloseMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:3')">
-                        {{vm.vari[0].SHOW_CLOSING}}
-                    </label>
+                    <input type="checkbox" id="showClosing" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.commAdminData.showCloseMtsn"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                           (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:3')">
+                    {{vari[0].SHOW_CLOSING}}
+                </label>
             </div>
-            <div class="col-sm-12" id="closing" dx-html-editor="vm.getClosingTextEditor()">
-                <!--<textarea id='closing' ng-model="vm.supplierCommAdminService.commAdminMemoData.closeText" rows="12" cols="100" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showCloseMtsn == 'F'" ng-readonly="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showCloseMtsn == 'F'" ng-change="vm.updateClosingText()"></textarea> -->
+            <div class="col-sm-12">
+                <dx-html-editor #closingTextEditor
+                                [(value)]="domain.commAdminMemoData.closeText"
+                                [readOnly]="isCloseTextEditorDisabled()">
+                </dx-html-editor>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label for="footerLines" >{{vm.vari[0].BLANK_LINES_IN_FOOTER}}</label>
+                    <label for="footerLines" >{{vari[0].BLANK_LINES_IN_FOOTER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" validate-number class="form-control input-sm" id="footerLines" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.dfltLinesFooter" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].BLANK_LINES_IN_FOOTER, 'In_Footer', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:4')">
+                    <input type="text" validateNumber class="form-control input-sm" id="footerLines" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.commAdminData.dfltLinesFooter" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].BLANK_LINES_IN_FOOTER, 'In_Footer', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:4')">
                 </div>
             </div>
         </div>
