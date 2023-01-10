@@ -31,7 +31,7 @@
                             <div class="col-md-12">
                                 <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
-                                    (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')"/>
+                                    (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')"/>
                                 {{vari[0].INVENTORY}}</label>
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                             <div class="col-md-12">
                                 <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
-                                    (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
+                                    (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
                                 {{vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>
@@ -85,10 +85,10 @@
                 <font color="red">*</font>
             </span>
             <select class="form-control required-field" (ngModelChange)="inventoryStatusChanged()"
-                ng-options="type for type in inventoryStatusList"
                 [(ngModel)]="currentRecord.inventoryStatus"
                 [disabled]="screenReadOnly === true"
                 (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
+                <option *ngFor="let x of inventoryStatusList" value="{{x}}">{{x}}</option>
             </select>
         </div>
 	</div>
@@ -97,9 +97,9 @@
             <label class="ng-binding" >{{vari[0].PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
-                ng-options="type for type in pnList"
                 [(ngModel)]="currentRecord.partNumber"
                 [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
+                <option *ngFor="let x of pnList" value="{{x}}">{{x}}</option>
             </select>
         </div>
     </div>
@@ -109,8 +109,8 @@
                 <label >{{vari[0].LOCATION_CODE}}</label>
                 <input id="locationCode" type="text" class="form-control" [(ngModel)]="currentRecord.locationCode"
                     [disabled]="screenReadOnly"
-                    (ngModelChange)="valueChanged($event,'locationCode')"  name="none" autocomplete="off"
-                    ng-class="{'required-field': isValidationRequired()}" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
+                    (ngModelChange)="valueChanged('locationCode')"  name="none" autocomplete="off"
+                    [ngClass]="{'required-field': isValidationRequired()}" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
             </div>
         </div>
         <div class="col-md-4">
@@ -122,8 +122,8 @@
                         capitalize="true"
                         (keyup)="keydown($event, 'workOrder')"
                         [disabled]="screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
-                        <datalist id="workOrderMRUList" [disabled]="screenReadOnly">
-                            <option ng-repeat="mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                        <datalist id="workOrderMRUList">
+                            <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workCenterMRUData}}"></option>
                         </datalist>   
                     <span class="input-group-btn">
                         <button type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
@@ -136,7 +136,7 @@
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button ng-hide="hideWorkOrderRefresh" type="button" (click)="reloadForWorkOrder()" class="btn btn-default"
+                        <button [hidden]="hideWorkOrderRefresh" type="button" (click)="reloadForWorkOrder()" class="btn btn-default"
                             style="line-height: inherit" [disabled]="!currentRecord.workOrder">
                             <i class="fa fa-refresh">
                             </i>
@@ -147,13 +147,12 @@
         </div>
         <div class="col-md-4">
             <label class="ng-binding">{{vari[0].ALLOCATION_STATUS}}</label><span>
-                <font ng-hide="currentRecord.transactionType == 'Inventory'" color="red">*</font>
+                <font [hidden]="currentRecord.transactionType == 'Inventory'" color="red">*</font>
             </span>
-            <select class="form-control" ng-class="{'required-field': currentRecord.transactionType != 'Inventory'}" (ngModelChange)="allocationStatusChanged()"
-                [(ngModel)]="currentRecord.allocationStatus" [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly === true"
-                ng-options = "type for type in allocationStatusList"
-                [disabled]="screenReadOnly"
+            <select class="form-control" [ngClass]="{'required-field': currentRecord.transactionType != 'Inventory'}"
+                [(ngModel)]="currentRecord.allocationStatus" [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly"
                 (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')">
+                <option *ngFor="let x of allocationStatusList" value="{{x}}">{{x}}</option>
             </select>
         </div>
     </div> 
@@ -191,7 +190,7 @@
     </div>
 </div>
 
-<div style="display: none">
+<!-- <div style="display: none">
     <style>
         #bonding-material-label {
             width: 768px;
@@ -345,7 +344,7 @@
             </table>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Expired Material Authorization Override Modal -->
 <div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
@@ -362,7 +361,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input id="loginIdInput" type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vari[0].PASSWORD }}</label>
@@ -379,8 +378,11 @@
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                        <textarea class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" (ngModelChange)="updateResultText()" ng-class="{'required-field': drawRedBorder}"></textarea>
-                        <attachmentbar class="dropdown" settings="resultsAttachSettings" save-parent="saveResultAttachments(attachmentGrp)"></attachmentbar>
+                        <textarea class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                        <tip-attachment-bar #resultsAttachment
+                            [vari]="vari"
+                            [(settings)]="resultsAttachSettings">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
@@ -575,4 +577,10 @@
 
 <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
 <tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFindClickOK($event)"></tip-inventory-item-number-find-form>
-<!-- <tip-material-expiration-warning-messages [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)></tip-material-expiration-warning-messages> -->
+<tip-material-expiration-warning-messages [lang]="vari[0]" 
+    *ngIf="materialExpirationWarningMessageComponent.componentLoaded" 
+    (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
+    (onCancelClicked)="cancelClickedFromWarnModal($event)">
+</tip-material-expiration-warning-messages>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

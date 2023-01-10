@@ -1,9 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TcmNotificationTemplateModule } from '../temperatureControlledMaterial/tcmNotificationTemplate/tcmNotificationTemplate.module'
+import { TcmTransactionOutModule } from "./tcmTransactionOut/tcmTransactionOut.module";
 
 @NgModule({
   imports: [
-    TcmNotificationTemplateModule
+    TcmNotificationTemplateModule,
+    TcmTransactionOutModule
   ],
   entryComponents: []
 })

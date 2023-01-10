@@ -6,13 +6,20 @@ import { TcmTransactionOutComponent } from "./tcmTransactionOut.component";
 import { FormsModule } from "@angular/forms";
 import { InventoryItemNumberFindFormModule } from "../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import materialExpirationWarningMessagesModule from "../../common/materialExpirationWarningMessages/materialExpirationWarningMessages";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { MaterialExpirationWarningMessagesModule } from "../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports:[
         CommonModule,
         FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        TipDownloadFileModule,
         UIRouterModule.forChild({
             states: [
                 tcmTransactionOutState
@@ -20,8 +27,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
         }),
         WorkOrderFindFormModule,
         InventoryItemNumberFindFormModule,
-        GridModule
-        // materialExpirationWarningMessagesModule
+        MaterialExpirationWarningMessagesModule,
     ],
     declarations: [TcmTransactionOutComponent],
     entryComponents: []
