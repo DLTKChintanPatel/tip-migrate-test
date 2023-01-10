@@ -5051,5 +5051,17 @@ export class AngularDataService {
     deleteCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeProcessCdRelRecord', params);
     }
+
+    getCaReportTypeList(params: CaReportTypeRelRequestDTO) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaReportTypeList', params);
+    }
+
+    updateSaveCaReportTypeRelRecord(params: CaReportTypeRelRequestDTO) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/updateSaveCaReportTypeRelRecord', params);
+    }
+
+    deleteCaTypeReportTypeRelRecord(params: CaReportTypeRelRequestDTO) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/deleteCaTypeReportTypeRelRecord', params);
+    }
 }
 
