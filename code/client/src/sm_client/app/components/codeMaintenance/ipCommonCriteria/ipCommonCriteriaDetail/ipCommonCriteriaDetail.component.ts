@@ -8,7 +8,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { AssetNumberFindFormComponent } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -28,6 +28,8 @@ import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSampl
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
 import { IpCommCritHist } from "src/sm_client/app/common/dataservice/domain/ipCommCritHist.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
+import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
+import { ValueChangedEvent } from "devextreme/ui/text_box";
 
 
 
@@ -109,7 +111,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     drawRedBorder: boolean;
     isRequired: boolean;
     qtyTypeList: string[];
-    customDataView: any;
 
 
     ipCommonCriteriaHistoryListGridContainer: string;
@@ -160,7 +161,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customEditField = {};
         this.toolNumberBtnDisable = this.getToolNumberBtnDisable();
         this.critRecord = {};
-        this.customDataView = {};
 
         this.qtyTypeList = this.getGtTypeList();
         this.initAttachmentBars();
@@ -400,7 +400,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         return property == "T" ? true : false;
     }
 
-    assetNumberFindFormGridClickOK(selectedRows) {
+    assetNumberFindFormGridClickOK(selectedRows: AssetNumberFindFormResponseType) {
         if (selectedRows && selectedRows.selectedRows.length > 0) {
             if (this.checkAssetName(selectedRows.selectedRows[0].toolNum)) {
                 this.reqToolsDuplicateWarning = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
@@ -413,7 +413,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
     }
 
-    assetFamilyFindFormGridClickOK(selectedRows) {
+    assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
         if (selectedRows && selectedRows.length > 0) {
             if (this.checkAssetName(selectedRows[0].toolFamily)) {
                 this.tipSharedService.messageDialogBoxService.show(this.reqToolsDuplicateWarning, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -867,7 +867,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
     }
 
-    getFieldValue ( fieldName, value, indexField, listOfObjects ) {
+    getFieldValue ( fieldName?: string, value?: string, indexField?: string, listOfObjects?: any[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {
@@ -881,27 +881,19 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         return val;
     }
 
-    populateDescriptionField ( descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects ) {
-        console.log();
-        let value = this.getFieldValue( descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
-        $log.info( "populateDescriptionField: ", value );
-        this[descToBeSet] = value;
-        this.dataChanged();
-    }
-
-    visibleAttachmentSaveEvent ( attachmentGrp ) {
+    visibleAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrpViewable = attachmentGrp;
         this.critRecord.isVisibleAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
+    dmTemplateAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrpTemplate = attachmentGrp;
         this.critRecord.isDmAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    instAttachmentSaveEvent ( attachmentGrp ) {
+    instAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
         this.dataChanged();
@@ -941,7 +933,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.dataChanged();
     }
 
-    resetMachineData(rec) {
+    resetMachineData(rec: any) {
         rec.machineDataTestName = null;
         rec.machineDataRetrievalMethod = "S";
         rec.machineDataDeviceId = null;
@@ -1139,15 +1131,15 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
 
-    convertToDecimalPlaces ( fieldValue ) {
+    convertToDecimalPlaces ( fieldValue?: number ) {
 
         let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
-        let newValue = fieldValue;
-        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+        let newValue = fieldValue.toString();
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) &&  precision > 0) {
             let power = Math.pow(10, precision);
             //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) &&  precision == 0) {
             let power = Math.pow(10, 6);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
@@ -1314,8 +1306,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             }
         ];
         this.customDataCalcGridData = [];
-        this.customDataCalcGridContainer = "ipCommonCritCustomDataGridContainer";
-        this.customDataCalcGridGenericName = "ipCommonCritCustomDataGridGeneric";
+        this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_CUSTOM_GRID_CONTAINER;
+        this.customDataCalcGridGenericName = GRID_CONTAINERS_GENERIC_NAMES. IP_COMMON_CRITERIA_GRID_GENERIC_NAME;
         this.editCustomDataRow = false;
         this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
         this.ipCommonCriteriaDomain.customDataEdited = false;
@@ -1348,6 +1340,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         gridConfig.onContentReady = ( e ) => {
             let dataGrid = this.customDataCalcDataGrid.getGridInstance();
             this.customDataCalcGridInstance = e.component;
+            if(lodash.size(this.customDataCalcDataGrid) > 0) {
+                let rowKeys = e.component.getSelectedRowKeys();
+                if(lodash.size(rowKeys) == 0) {
+                    e.component.selectRowsByIndexes([0]);
+                } else {
+                    e.component.selectRows(rowKeys, false);
+                }
+            }
         };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
@@ -1376,13 +1376,19 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             }
         };
 
-        gridConfig.onRowClick = ( e ) => {
-            this.customDataCaptureView = e.data;
-        };
+        gridConfig.onCellClick = (e) => {
+            e.component.selectRowsByIndexes([e.rowIndex]);
+        }
+
+        gridConfig.onRowUpdating = (e) => {
+            this.editCustomDataRow = true;
+        }
 
         gridConfig.onRowUpdated = (e) => {
-            this.editCustomDataRow = true;
-        };
+            e.component.selectRows([e.key], false);
+        }
+
+
 
         gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1390,8 +1396,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     }
 
-    onTestNameValueChanged(e) {
-        this.customDataView.testName = lodash.upperCase(e.value);
+    onTestNameValueChanged(e: ValueChangedEvent, options) {
+        options.data.testName = lodash.upperCase(e.value);
+        this.editCustomDataRow = true;
     }
 
     loadCustomElements() {
@@ -1505,13 +1512,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.newCustomRowData.formula = "";
         this.newCustomRowData.testName = "";
         this.customDataCalcGridData.push(this.newCustomRowData);
-        this.customDataView = this.newCustomRowData;
     }
 
 
     cancelCustomDataChanges() {
         this.customDataCalcGridData = lodash.cloneDeep(this.currentCustomGrid);
         this.editCustomDataRow = false;
+        this.customDataCalcDataGrid.getGridInstance().refresh();
     }
 
     clickDelete() {
@@ -1616,7 +1623,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "orderNumber":   "",
                 "operationCode": ""
             };
-            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+            this.ipCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1639,12 +1646,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     "mtsn":         this.currentCommCritHistRecord.instMtsn,
                     "businessUnit": this.currentCommCritHistRecord.businessUnit
                 };
-                this.dataService.getMemoHistText(params).then(data => {
-                    if (data.data.message) {
-                        let warningMessage = this.getVariMessage(data.data.message);
+                this.ipCommonCriteriaDetailService.getMemoText(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.ipCritInst = data.data.text;
+                        this.ipCritInst = data.text;
                     }
                 });
             }

@@ -41,6 +41,10 @@ export class IpCommonCriteriaDetailService {
         )
     }
 
+    getInspectMachineFuncResponse(url?: string, params?: any) {
+        return this.angularDataService.getInspectMachineFuncResponse(url, params);
+    }
+
 
     getListGridColumns ( lang ) {
         let columns:TipGridColumn[] = [

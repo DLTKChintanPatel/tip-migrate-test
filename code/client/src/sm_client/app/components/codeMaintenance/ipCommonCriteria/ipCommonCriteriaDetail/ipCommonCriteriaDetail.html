@@ -921,6 +921,7 @@
                             [gridConfig]="customDataCalcGridConfig"
                             [results]="customDataCalcGridData"
                             [gridHelper]="customDataCalcGridHelper"
+                            [stateGenericName]="customDataCalcGridGenericName"
                             [templates]="[
                              {templateName: 'testNameEditTemplate', template: testNameEditTemplate},
                              {templateName: 'testNameViewTemplate', template: testNameViewTemplate} ]"
@@ -962,7 +963,7 @@
 
 <ng-template #testNameEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="customDataView.testName"   (onValueChanged)="onTestNameValueChanged($event)" 
+        <dx-text-box [value]="options.data.testName"   (onValueChanged)="onTestNameValueChanged($event, options)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
     </div>

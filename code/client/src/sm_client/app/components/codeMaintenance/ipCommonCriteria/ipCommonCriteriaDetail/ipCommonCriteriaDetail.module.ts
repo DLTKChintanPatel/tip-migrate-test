@@ -11,7 +11,7 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
@@ -23,6 +23,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
     TipInfoDrilldownModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
+    DxTextBoxModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [

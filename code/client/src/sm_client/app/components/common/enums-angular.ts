@@ -686,6 +686,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
      IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList",
      IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer",
      IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList",
+     IP_COMMON_CRITERIA_CUSTOM_GRID_CONTAINER = 'ipCommonCritCustomDataGridContainer',
+     IP_COMMON_CRITERIA_GRID_GENERIC_NAME = 'ipCommonCritCustomDataGridGeneric',
 
      REQUIRED_TOOLS_GRID_CONTAINER = "requiredToolsGridContainer",
      REQUIRED_TOOLS_GENERIC_NAME = "requiredToolsGenericName",

@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CriteriaDetailDropDownInfoResponseDTO } from "src/sm_client/app/common/dataservice/dto/criteriaDetailDropDownInfoResponseDTO.model";
 import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
 import { GetDefaultCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model";
 import { IpUpdateDefaultCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipUpdateDefaultCritRequestDTO.model";

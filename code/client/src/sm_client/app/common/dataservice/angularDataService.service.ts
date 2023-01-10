@@ -5,7 +5,7 @@ import $log from 'hlog';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
-import { showModal } from '../../utils/htmlComponentUtils'
+import { hideModal, showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
@@ -1222,6 +1222,8 @@ import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropD
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 
 
+const HTTP = new WeakMap();
+const Q = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
@@ -1229,6 +1231,7 @@ import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestD
 export class AngularDataService {
     dataService: DataService;
     gridLayoutConfigCache: any = {};
+    xhr: number;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1555,40 +1558,40 @@ export class AngularDataService {
     }
     /** End Date Services */
 
-    // doGetFromExternalUrl(api, queryData, hideLoadPanel) {
-    //     const url = api + '?' + $.param(queryData);
-    //     $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
-    //     this.updateRequests(hideLoadPanel);
-    //     const queryJson = angular.toJson(queryData);
-    //     return HTTP.get(this).get(url, queryJson).then(data => {
-    //         this.updateReponses(hideLoadPanel);
-    //         return data.data;
-    //     }, response => {
-    //         $log.error('Server Request Error: ', response);
-    //         $log.info('response: ', response.statusText);
-    //         if (response.status == 401 || response.statusText == 'Unauthorized') {
-    //             showModal('#loggedoutMessage') //Modal will redirect user to home.html
-    //         }
-    //         this.updateReponses(hideLoadPanel);
-    //         return Q.get(this).reject(response);
-    //     });
-    // }
+    doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
+        const url = api + '?' + $.param(queryData);
+        $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
+        this.updateRequests(hideLoadPanel);
+        const queryJson = JSON.stringify(queryData);
+        return HTTP.get(this).get(url, queryJson).then(data => {
+            this.updateReponses(hideLoadPanel);
+            return data.data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if (response.status == 401 || response.statusText == 'Unauthorized') {
+                showModal('#loggedoutMessage') //Modal will redirect user to home.html
+            }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
+        });
+    }
 
-    // updateReponses(hideLoadPanel) {
-    //     if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
-    //         this.xhr--;
-    //         if (this.xhr < 0) {
-    //             this.xhr = 0;
-    //         }
-    //         if (this.xhr == 0) {
-    //             this.hideLoadPanel();
-    //         }
-    //     }
-    // }
+    updateReponses(hideLoadPanel?: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
+            this.xhr--;
+            if (this.xhr < 0) {
+                this.xhr = 0;
+            }
+            if (this.xhr == 0) {
+                this.hideLoadPanel();
+            }
+        }
+    }
 
-    // hideLoadPanel() {
-    //     $("#myLoadPanel").dxLoadPanel("instance").hide();
-    // }
+    hideLoadPanel() {
+        hideModal("#myLoadPanel");
+    }
 
 
     // server calls
@@ -5139,6 +5142,10 @@ export class AngularDataService {
 
     updateIpDefaultCriteriaRecord(params: IpUpdateDefaultCritRequestDTO) {
         return this.doPut<IpGetDefaultCritResponseDTO>('ip/updateIpDefaultCriteria', params);
+    }
+
+    getInspectMachineFuncResponse(url?: string, params?: any) {
+        return this.doGetFromExternalUrl(url, params, true);
     }
 
 }
