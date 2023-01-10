@@ -1,42 +1,36 @@
-// LINT_TAG 68E8F77AAF35421B796600E281ACCDCA9D26D2C6EAD4DE5977E3F45FB690540D
+'use restrict';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
+import { TmCourseTemplateService } from "./tmCourseTemplate.service";
+import { TmCourseTemplateCommonController } from './tmCourseTemplateCommon.controller';
+import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TmCourseTemplateSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
-'use strict';
-import $log from 'hlog';
-import ComponentController from './../../components.controller';
-import Enums from './../../common/enums';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+@Component({
+    selector: 'tm-course-template',
+    templateUrl: './tmCourseTemplate.html'
+})
 
-class TmCourseTemplateController extends ComponentController {
-    constructor ( name, dataService, tmCourseTemplateDomain, tmCourseTemplateService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope );
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.domain = tmCourseTemplateDomain;
-        this.Scope = $scope;
-        this.$stateParams = $stateParams;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.tmCourseTemplateService = tmCourseTemplateService;
-        this.enums = new Enums();
-        this.vari = this.dataService.returnLanguage();
-        this.domain.allAttachmentBarSettings = [];
+export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {
+    constructor(public dataService: DataService, 
+        public domain: TmCourseTemplateDomain,
+        public uiRouter: UIRouter, public tipSharedService: TipSharedService,
+        public tmCourseTemplateService: TmCourseTemplateService) {
+        super("tmCourseTemplate", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+    }
 
-        super.activate();
+    ngOnInit(): void {
+        super.onInit();
+    }
 
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "tmCourseTemplate tip:logout" );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                this.logout( true );
-            } else {
-                this.springlogout();
-            }
-        });
-
-        let self = this;
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     disableNext() {
@@ -75,56 +69,63 @@ class TmCourseTemplateController extends ComponentController {
         }
     }
 
-    setRecord(record) {
+    setRecord(record: TmCourseTemplates) {
         this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
         this.domain.newRecord = false;
-        // this.setAccess();
-        this.Scope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent("RECORD_CHANGED");
     }
 
-    cancelData() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+    cancelData() {    
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.domain.currentSelectedRecord = this.domain.originalRecord && !this.objectIsEmpty(this.domain.originalRecord) ?
                 Object.assign(this.domain.currentSelectedRecord, this.domain.originalRecord) :  {};
             this.domain.recordEdited = false;
             this.domain.saveDataDisable = true;
             this.domain.newRecord = false;
-            this.Scope.$broadcast('RECORD_CHANGED');
+            this.domain.dispatchEvent("RECORD_CHANGED");
         });
     }
 
     saveData() {
         const tmCourseTemplate = this.domain.currentSelectedRecord;
-        if (this.isNullOrEmptyString(tmCourseTemplate.courseId)) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_COURSE_ID, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (isNullOrEmptyString(tmCourseTemplate.courseId)) {
+            this.tipSharedService
+                .messageDialogBoxService
+                .show(this.vari[0].ENTER_VALID_COURSE_ID, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( tmCourseTemplate.followupSurveyReq === 'T' && !tmCourseTemplate.surveyFreq) {
-            this.messageDialogBoxService.show(this.vari[0].FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService
+                .messageDialogBoxService
+                .show(this.vari[0].FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( tmCourseTemplate.courseDuration && !tmCourseTemplate.courseDurationType) {
-            this.messageDialogBoxService.show(this.vari[0].DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService
+                .messageDialogBoxService
+                .show(this.vari[0].DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                const params = {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
+                const params: TmCourseTemplateSaveUpdateRequestDTO = {
                     tmCourseTemplate,
                     "businessUnit":   this.userData.businessUnit,
                     "memoText":       this.domain.memoText,
                     "memoTextEdited": this.domain.memoTextEdited,
                 };
 
-                return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
+                return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
                     if ( data.message ) {
                         if (data.tmSetupValidationFailed) {
                             this.handleTmSetupValidationFailures(data.message);
                         } else {
-                            this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService
+                                .messageDialogBoxService
+                                .show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         this.domain.currentSelectedRecord = data.tmCourseTemplate;
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmCourseTemplate );
-                            this.domain.tmCourseTemplateListData = angular.copy(this.domain.originalGridData);
+                            this.domain.tmCourseTemplateListData = lodash.cloneDeep(this.domain.originalGridData);
                             this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                             this.domain.currentTmCourseTemplateGridResults.push(data.tmCourseTemplate);
                             this.domain.newRecord = false;
@@ -140,7 +141,7 @@ class TmCourseTemplateController extends ComponentController {
         }
     }
 
-    handleTmSetupValidationFailures(failureMessage) {
+    handleTmSetupValidationFailures(failureMessage: string) {
         let failMap = JSON.parse(failureMessage);
         let failsThatRequiresPrevention = Object.keys(failMap)
             .map(field => ({ field, "validation": failMap[field] }))
@@ -155,26 +156,27 @@ class TmCourseTemplateController extends ComponentController {
         }
     }
 
-    showTmSetupValidationPreventWarning(field, label) {
+    showTmSetupValidationPreventWarning(field: string, label: string) {
         let message = this.getVariMessage("ENTER_VALID_VARIABLE");
         message = message.replace("%1%", this.getVariMessage(label));
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+        this.tipSharedService
+            .messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
             .then(() => $("#" + field).trigger('focus'));
     }
-
+    
     deleteData() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    const params = {
-                        "tmCourseTemplate": { ...this.domain.originalRecord, "rstatus": "I" },
+                    const params: TmCourseTemplateSaveUpdateRequestDTO = {
+                        "tmCourseTemplate": { ...this.domain.originalRecord, "RStatus": "I" },
                         "businessUnit":     this.userData.businessUnit,
                         "memoTextEdited":   false,
                     };
 
-                    return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
+                    return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
                         if ( data.message ) {
-                            this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.domain.originalGridData.splice(this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord), 1);
                             this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
@@ -187,7 +189,7 @@ class TmCourseTemplateController extends ComponentController {
                                 this.setRecord({});
                             }
                             this.domain.saveCancel();
-                            this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
+                            this.uiRouter.stateService.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
                         }
                     });
                 }
@@ -197,7 +199,7 @@ class TmCourseTemplateController extends ComponentController {
     reactiveCourseTemplateRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].COURSE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.reactivateData();
             }
@@ -205,20 +207,19 @@ class TmCourseTemplateController extends ComponentController {
     }
 
     reactivateData() {
-        const params = {
-            "tmCourseTemplate": { ...this.domain.originalRecord, "rstatus": "A" },
+        const params: TmCourseTemplateSaveUpdateRequestDTO = {
+            "tmCourseTemplate": { ...this.domain.originalRecord, "RStatus": "A" },
             "memoTextEdited":   false,
             "businessUnit":     this.userData.businessUnit
         };
 
-        return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
+        return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
             if ( data.message ) {
-                this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord),
-                    1);
+                this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
                 this.domain.saveCancel();
-                this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
+                this.uiRouter.stateService.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
             }
         });
     }
@@ -232,7 +233,7 @@ class TmCourseTemplateController extends ComponentController {
             "courseId":            "",
             "followupSurveyReq":   "F",
             "gradeReq":            "F",
-            "rstatus":             "A",
+            "RStatus":             "A",
             "surveyReq":           "F",
             "testingReq":          "F",
             "refresherCourseOnly": "F",
@@ -243,8 +244,6 @@ class TmCourseTemplateController extends ComponentController {
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
         this.domain.memoText = "";
-        this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse', {}, { "reload": "app.tmcoursetemplate.tmcoursetemplatecourse" });
+        this.uiRouter.stateService.go('app.tmcoursetemplate.tmcoursetemplatecourse', {}, { "reload": "app.tmcoursetemplate.tmcoursetemplatecourse" });
     }
 }
-
-export default TmCourseTemplateController;
