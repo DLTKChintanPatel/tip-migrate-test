@@ -1226,6 +1226,10 @@ import { CaTypeStdLnRelListResponseDTO } from './dto/caTypeStdLnRelListResponseD
 import { CaTypeStdLnRelUpdateSaveRequestDTO } from './dto/caTypeStdLnRelUpdateSaveRequestDTO.model';
 import { CaTypeStdLnRelUpdateSaveResponseDTO } from './dto/caTypeStdLnRelUpdateSaveResponseDTO.model';
 import { CaTypeStdLnRelRequestDTO } from './dto/caTypeStdLnRelRequestDTO.model';
+import { CaTypeTaskPlanTempRelRequestDTO } from './dto/caTypeTaskPlanTempRelRequestDTO.model';
+import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
+import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
+import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
 
 
 @Injectable({
@@ -5129,6 +5133,18 @@ export class AngularDataService {
 
     deleteCaTypeStdLnRelRecord(params: CaTypeStdLnRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeStdLnRelRecord', params);
+    }
+
+    getCaTypeTaskPlanTempRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeTaskPlanTempRelListResponseDTO>('ca/getCaTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCaTypeTaskPlanTempRelRecord(params: CaTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeTaskPlanTempRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCaTypeTaskPlanTempRelRecord(params: CaTypeTaskPlanTempRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
 }
