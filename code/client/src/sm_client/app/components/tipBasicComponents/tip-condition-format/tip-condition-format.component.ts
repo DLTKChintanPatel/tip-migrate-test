@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatEditType } from './tip-condition-format.types';
@@ -20,7 +20,7 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
   selector: 'tip-condition-format',
   templateUrl: './tip-condition-format.html'
 })
-export class TipConditionFormatComponent implements AfterViewInit, OnInit {
+export class TipConditionFormatComponent implements OnInit {
     @Input() lang: Map<string, string>;
     @Input() isQueryViewOnly: boolean;
     @Input() moduleType: string;
@@ -43,10 +43,6 @@ export class TipConditionFormatComponent implements AfterViewInit, OnInit {
 	ngOnInit(): void {
 		this.activate();
 	}
-
-    ngAfterViewInit(): void {
-        this.getSavedConditions();
-    }
 
     activate(): void {
 		makeModalResizableAndDraggable('#conditionFormatModal');
@@ -72,6 +68,7 @@ export class TipConditionFormatComponent implements AfterViewInit, OnInit {
                 }
 
 				this.conditionFormatDetailComponent.initSetup(this.setupParams);
+                this.getSavedConditions();
             }
         });
     }
@@ -142,7 +139,9 @@ export class TipConditionFormatComponent implements AfterViewInit, OnInit {
             } else {
                 this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
                 this.showList = true;
-                this.refresh.emit();
+                if (this.refresh) {
+                    this.refresh.emit();
+                }
             }
         });
     }
@@ -462,4 +461,6 @@ export class TipConditionFormatComponent implements AfterViewInit, OnInit {
                 });
         }
     }
+
+    
 }

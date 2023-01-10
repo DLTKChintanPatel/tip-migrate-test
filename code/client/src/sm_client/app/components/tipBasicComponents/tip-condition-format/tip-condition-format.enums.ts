@@ -11,6 +11,17 @@ export enum CONDITIONAL_FORMAT_OPERATION_GROUPS {
     transactionType ='transactionType'
 };
 
+
+export enum CONDITIONAL_FORMAT_MODULE_NAMES {
+    TCM_INVENTORY_MASTER = "TCM_INVENTORY_MASTER",
+    TCM_VIEW_TRANSACTION = "TCM_VIEW_TRANSACTION",
+    TCM_VIEW_ALLOCATION =  "TCM_VIEW_ALLOCATION",
+    FLEET_MANAGEMENT =     "FM",
+    NONCONFORMANCE =       "NC",
+    CORRECTIVE_ACTION =    "CA",
+    SHOP_FLOOR =           "SFE"
+};
+
 const columnMapPartNumberShelfLife = new Map([
     ["partNumber", [{
         "operation":   'text',
@@ -133,7 +144,7 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["shelfLifeExpirationDate", shelfLifeExpirationDate]
         ])
     ],
-    ["TCM_INVENTORY_MASTER", new Map([
+    ["TCM_VIEW_TRANSACTION", new Map([
         ["partNumber", partNumberColumn],
         ["shelfLifeExpirationDate", shelfLifeExpirationDate],
         ["coolerExpirationDate", coolerExpirationDate],
@@ -144,7 +155,7 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["transactionType", transactionType]
         ])
     ],
-    ["TCM_INVENTORY_MASTER", new Map([
+    ["TCM_VIEW_ALLOCATION", new Map([
         ["partNumber", partNumberColumn],
         ["shelfLifeExpirationDate", shelfLifeExpirationDate],
         ["coolerExpirationDate", coolerExpirationDate],

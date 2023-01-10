@@ -35,6 +35,7 @@ import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCa
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
+import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 
 @Component({
     templateUrl: './ncList.html',
@@ -105,6 +106,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     @ViewChild(CopyMultiNcFormComponent) set copyMultiNcFormInit(element: CopyMultiNcFormComponent) {
         this.copyMultiNcForm.componentSetter(element);
     }
+
+    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -248,10 +251,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.ncTypeKeyList = new Map();
             this.getNcTypeKeyList();
         }
-        // TODO MIgration -> after Condition Format
-        // $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
-        //     setupConditionFormat(self, "NC");
-        // });
+        this.conditionFormatComponent.setupConditionFormat();
     }
 
     getCurrentModule(current: string): string {
@@ -531,8 +531,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     openConditionalFormattingModal() {
-        // TODO: Migration
-        // openConditionFormat();
+        this.conditionFormatComponent.openConditionFormat();
     }
 
     loadNcListGrid(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
