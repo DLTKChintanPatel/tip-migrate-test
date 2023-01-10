@@ -1208,6 +1208,21 @@ import { CaTypeProcessCdRelListResponseDTO } from './dto/caTypeProcessCdRelListR
 import { CaTypeProcessCdRelUpdateSaveRequestDTO } from './dto/caTypeProcessCdRelUpdateSaveRequestDTO.model';
 import { CaTypeProcessCdRelUpdateSaveResponseDTO } from './dto/caTypeProcessCdRelUpdateSaveResponseDTO.model';
 import { CaTypeProcessCdRelRequestDTO } from './dto/caTypeProcessCdRelRequestDTO.model';
+import { TmCourseTemplateResponseDTO } from './dto/tmCourseTemplateResponseDTO.model';
+import { TmParametersRequestDTO } from './dto/tmParametersRequestDTO.model';
+import { TmParametersResponseDTO } from './dto/tmParametersResponseDTO.model';
+import { TmCourseTemplateSaveUpdateRequestDTO } from './dto/tmCourseTemplateSaveUpdateRequestDTO.model';
+import { TmCourseTemplateSaveUpdateResponseDTO } from './dto/tmCourseTemplateSaveUpdateResponseDTO.model';
+import { GetInventoryRecordForTransactionOutRequestDTO } from './dto/getInventoryRecordForTransactionOutRequestDTO.model';
+import { GetInventoryRecordForTransactionOutResponseDTO } from './dto/getInventoryRecordForTransactionOutResponseDTO.model';
+import { GetPnByTcmInventoryResponseDTO } from './dto/getPnByTcmInventoryResponseDTO.model';
+import { TcmInventoryBaseReqDTO } from './dto/tcmInventoryBaseReqDTO.model';
+import { TcmTransactionSnListResponseDTO } from './dto/tcmTransactionSnListResponseDTO.model';
+import { AvailableMaterialResponseDTO } from './dto/availableMaterialResponseDTO.model';
+import { ImSetupResponseDTO } from './dto/imSetupResponseDTO.model';
+import { TcmFilteredWorkOrderBomRequestDTO } from './dto/tcmFilteredWorkOrderBomRequestDTO.model';
+import { TcmFilteredWorkOrderBomResponseDTO } from './dto/tcmFilteredWorkOrderBomResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -5052,6 +5067,42 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeProcessCdRelRecord', params);
     }
 
+    queryTmCourseTemplate(params: QueryRequestDTO) {
+        return this.doPut<TmCourseTemplateResponseDTO>('tm/queryCourseTemplate', params);
+    }
+
+    getTmParameters(params: TmParametersRequestDTO) {
+        return this.doPut<TmParametersResponseDTO>('tm/tmParameters', params);
+    }
+
+    saveUpdateTmCourseTemplate(params: TmCourseTemplateSaveUpdateRequestDTO) {
+        return this.doPut<TmCourseTemplateSaveUpdateResponseDTO>('tm/saveUpdateTmCourseTemplate', params);
+    }
+
+    getInventoryRecordForTransactionOut(params: GetInventoryRecordForTransactionOutRequestDTO) {
+        return this.doPut<GetInventoryRecordForTransactionOutResponseDTO>("tcm/getInventoryRecordForTransactionOut", params);
+    }
+
+    saveTcmTransactionOutRecord(params: GetInventoryRecordForTransactionOutResponseDTO) {
+        return this.doPut<TcmTransactionSnListResponseDTO>("tcm/saveTcmTransactionOutRecord", params);
+    }
+
+    getPnListByInventoryNumber(params: TcmInventoryBaseReqDTO) {
+        return this.doPut<GetPnByTcmInventoryResponseDTO>("tcm/getPnListByInventoryNumber", params);
+    }
+
+    getTcmFilteredWorkOrderBomList(params: TcmFilteredWorkOrderBomRequestDTO) {
+        return this.doPut<TcmFilteredWorkOrderBomResponseDTO>("tcm/getTcmFilteredWorkOrderBomList", params);
+    }
+
+    getAvailableMaterialList(params: TcmFilteredWorkOrderBomRequestDTO) {
+        return this.doPut<AvailableMaterialResponseDTO>("tcm/getAvailableMaterialList", params);
+    }
+
+    getTcmImSetup(params: BaseRequestDTO) {
+        return this.doPut<ImSetupResponseDTO>('tcm/getImSetup', params);
+    }
+
     getCaReportTypeList(params: CaReportTypeRelRequestDTO) {
         return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaReportTypeList', params);
     }
@@ -5063,5 +5114,6 @@ export class AngularDataService {
     deleteCaTypeReportTypeRelRecord(params: CaReportTypeRelRequestDTO) {
         return this.doPut<CaReportTypeRelResponseDTO>('ca/deleteCaTypeReportTypeRelRecord', params);
     }
+
 }
 
