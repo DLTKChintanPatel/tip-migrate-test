@@ -36,6 +36,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
         this.materialExpirationWarningMessagesListGridContainer = 'materialExpirationWarningMessagesListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.materialExpirationWarningMessagesListGridData = [];
     }
 
     ngAfterViewInit(): void {
@@ -45,7 +46,6 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     initialize() {
         makeModalResizableAndDraggable(this.materialExpirationWarningMessagesId.nativeElement);
         this.materialExpirationWarningMessagesListGridConfig = this.getMaterialExpirationWarningMessagesListGridConfig();
-        this.materialExpirationWarningMessagesListGridData = [];
     }
 
     getMaterialExpirationWarningMessagesListGridConfig() {
@@ -116,12 +116,10 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     
     overrideClicked() {
         this.onOverrideClicked.emit();
-        // parentScope.openMaterialExpirSupervisorOverrideModal();
     }
 
     cancelClicked() {
         this.onCancelClicked.emit();
-        // parentScope.cancelClickedFromWarnModal();
     }
 
     openMaterialExpirationWarningMessages(warningMessage: string, selectedRecs) {
