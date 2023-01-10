@@ -38,7 +38,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.machinecode')) {
+        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.machinecode')) {
             this.domain.clear();
         }
     }

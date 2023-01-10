@@ -37,7 +37,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.factorycode')) {
+        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.factorycode')) {
             this.domain.clear();
         }
     }

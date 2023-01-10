@@ -72,7 +72,7 @@ import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVari
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
-
+import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 
 @NgModule({
   imports: [
@@ -147,7 +147,8 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
     TcSessionVariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
-NcReportsModule,
+    RiskManagementModule,
+    NcReportsModule,
   ],
   entryComponents: []
 })

@@ -1,4 +1,4 @@
-// LINT_TAG C3700CBF66C189E2D4F5A246D9CAAF97C8E41DBD0ABF648EF2B3D0F1B930CA96
+// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -155,13 +155,13 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import aqpReports from './advProductQuality/apqReports/apqReports';
+//import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
-import rskReports from './riskManagement/rskReports/rskReports';
+//import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
@@ -171,7 +171,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
-import cmReports from './changeManagement/cmReports/cmReports';
+//import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
@@ -338,12 +338,12 @@ export default angular.module('app.components', [
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
-    aqpReports.name,
+    //aqpReports.name,
     // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskReports.name,
+    //rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     'app.charmanagement',
@@ -360,7 +360,7 @@ export default angular.module('app.components', [
     events.name,
     dmViewer.name,
     logEvents.name,
-    cmReports.name,
+    //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
     snReports.name
