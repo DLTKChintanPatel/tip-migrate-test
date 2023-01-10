@@ -90,8 +90,6 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.isNew = false;
         this.currChanged = false;
         this.cancelDisable = true;
-        this.activate();
-        this.buildRelations();
     }
 
     ngOnInit(): void {
@@ -105,6 +103,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 		this.conditionFormatEmailGridConfig = this.getConditionFormatEmailGridConfig();
 		this.emailRecipientList = [
 		];
+        this.buildRelations();
 		this.activate();
     }
 

@@ -502,30 +502,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         };
         gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push({
-            "location": "after",
-            "widget":   "dxButton",
-            "options":  {
-                "hint":    this.vari[0].REFRESH,
-                "icon":    "refresh",
-                "onClick": () => {
-                    this.refreshData();
-                }
-            }
-        });
-        gridConfig.toolbar.items.unshift({
-            "location": "after",
-            "widget":   "dxButton",
-            "options":  {
-                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-                "disabled": false,
-                "icon":     "fa fa-dashboard",
-                "onClick":  function () {
-                    this.openConditionalFormattingModal();
-                },
-            }
-        });
-
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         return gridConfig;
     }
