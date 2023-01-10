@@ -2,7 +2,7 @@
     <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class='col-xs-12'>
-                <tipgrid
+                <!-- <tipgrid
                     gridcontainer="vm.motdListGridContainer"
                     gridconfig="vm.motdGridConfig"
                     results="vm.motdListGridData"
@@ -12,7 +12,15 @@
                     savestate="vm.saveGridConfigOkClick"
                     deletestate="vm.onGridConfigDeleteClick"
                     pagescope="vm">
-                </tipgrid>
+                </tipgrid> -->
+                <tip-grid-angular 
+                    [gridContainer]="motdListGridContainer" 
+                    [gridConfig]="motdGridConfig" 
+                    [results]="motdListGridData"
+                    [lang]= "vari[0]"
+                    [stateGenericName]="motdListGridGenericName"
+                    [gridHelper]="gridHelper">
+                </tip-grid-angular>  
             </div>
         </div>
     </div>

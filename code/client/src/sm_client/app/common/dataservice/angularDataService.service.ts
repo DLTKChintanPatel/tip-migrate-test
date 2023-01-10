@@ -1193,6 +1193,22 @@ import { RskTypesForReportResponseDTO } from './dto/rskTypesForReportResponseDTO
 import { ApqTypesForReportResponseDTO } from "./dto/apqTypesForReportResponseDTO.model";
 import { CmTypesForReportResponseDTO } from "./dto/cmTypesForReportResponseDTO.model";
 import { CmChangeInfoForReportResponseDTO } from "./dto/cmChangeInfoForReportResponseDTO.model";
+import { SaveMotdDTO } from './dto/saveMotdDTO.model';
+import { MotdQueryRequestDTO } from './dto/motdQueryRequestDTO.model';
+import { MotdQueryResponseDTO } from './dto/motdQueryResponseDTO.model';
+import { AmPwadminDTO } from './dto/amPwadminDTO.model';
+import { ApqPwAdminResponseDTO } from './dto/apqPwAdminResponseDTO.model';
+import { ChPwadminResponseDTO } from './dto/chPwadminResponseDTO.model';
+import { IpPwAdminResponseDTO } from './dto/ipPwAdminResponseDTO.model';
+import { RiPwadminResponseDTO } from './dto/riPwadminResponseDTO.model';
+import { RskPwAdminResponseDTO } from './dto/rskPwAdminResponseDTO.model';
+import { sfePwAdminResponseDTO } from './dto/sfePwAdminResponseDTO.model';
+import { SpcPwAdminResponseDTO } from './dto/spcPwAdminResponseDTO.model';
+import { SrPwAdminResponseDTO } from './dto/srPwAdminResponseDTO.model';
+import { GtAllPwadminReqDTO } from './dto/gtAllPwadminReqDTO.model';
+import { GtAllPwadminRespDTO } from './dto/gtAllPwadminRespDTO.model';
+import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
+import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4992,6 +5008,65 @@ export class AngularDataService {
 
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
+    }
+
+    deleteMotd(params: SaveMotdDTO) {
+        return this.doPut<SaveMotdDTO>("deleteMotd", params);
+    }
+
+    getMotdQueryResult(params: MotdQueryRequestDTO) {
+        return this.doPut<MotdQueryResponseDTO>("getMotdQueryResult", params);
+    }
+
+    //PwAdmins
+    getIPPwAdmin() {
+        return this.doPut<IpPwAdminResponseDTO>('ip/pwAdmin');
+    }
+
+    getAMPwadmin() {
+        return this.doPut<AmPwadminDTO>('audit/getAmPwadmin');
+    }
+
+    getChPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<ChPwadminResponseDTO>('ch/pwAdmin', params);
+    }
+
+    getSFEPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<sfePwAdminResponseDTO>('sf/pwAdmin', params);
+    }
+
+    getRiPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<RiPwadminResponseDTO>('ri/pwAdmin', params);
+    }
+
+    getApqPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<ApqPwAdminResponseDTO>('apq/pwAdmin', params);
+    }
+
+    getSpcPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SpcPwAdminResponseDTO>('spc/pwAdmin', params);
+    }
+
+    getSrPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SrPwAdminResponseDTO>('sm/pwAdmin', params);
+    }
+
+    getRskPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<RskPwAdminResponseDTO>('rsk/pwAdmin', params);
+    }
+
+    //////////// End of PwAdmins
+
+    saveOrUpdateMotd(params: SaveMotdDTO) {
+        return this.doPut<SaveMotdDTO>("saveOrUpdateMotd", params);
+    }
+
+    getMotdLastRead(params: MotdLastReadRequestDTO) {
+        return this.doPut<MotdLastReadResponseDTO>('getMotdLastRead', params);
+    }
+
+    getAllGtPwadminList(params: GtAllPwadminReqDTO) {
+        return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
 }
 

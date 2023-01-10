@@ -1,203 +1,239 @@
 <div class=" white-bk" style="padding:20px">
     <div class="text-center">
-        <button class="btn btn-md btn-primary" ng-click="vm.popMotd()">Pop MOTD</button>
+        <button class="btn btn-md btn-primary" (click)="popMotd()">Pop MOTD</button>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" ng-disabled=" vm.record.isScreenReadOnly || vm.recordIsReadOnly" ng-model="vm.record.motdTitle" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
+                <label>{{vari[0].MOTD_TITLE}}</label>
+                <input type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (change)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label class="wrap-lablel">{{vm.vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" ng-disabled="vm.record.isScreenReadOnly || vm.recordIsReadOnly " max="9999-12-31" ng-model="vm.record.expireDate" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                <label class="wrap-lablel">{{vari[0].MOTD_EXPIRE_DATE}}</label>
+                <input type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (change)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
-                <div id="readEveryLogin"
-                dx-check-box="{value: false, bindingOptions: {disabled: ' vm.record.isScreenReadOnly || vm.recordIsReadOnly '}}"
-                ng-model="vm.record.readEveryLogin" ng-change="vm.valueChanged()"
-                ng-focus="vm.helpModalListener(vm.vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:2')" ></div>
+                <label>{{vari[0].MOTD_READ_EVERY_LOGIN}}</label>
+                <dx-check-box id="readEveryLogin"
+                    {disabled="record.isScreenReadOnly || recordIsReadOnly"
+                    [(value)]="record.readEveryLogin" (change)="valueChanged()"
+                    (focus)="helpModalListener(vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:2')" >
+                </dx-check-box>
             </div>
         </div>
     </div>
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
+        <legend class="scheduler-border">{{ vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-hide="vm.domain.hideCheckAllBtn" ng-click="vm.checkAll()"
-                ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly">
-                    {{vm.vari[0].MOTD_CHECK_ALL}}
+            <button class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="domain.hideCheckAllBtn" (click)="checkAll()"
+                [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly">
+                    {{vari[0].MOTD_CHECK_ALL}}
             </button>
-            <button class="btn" title="{{vm.vari[0].MOTD_UNCHECK_ALL}}" ng-hide="!vm.domain.hideCheckAllBtn" ng-click="vm.uncheckAll()"
-                ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly">
-                    {{vm.vari[0].MOTD_UNCHECK_ALL}}
+            <button class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="!domain.hideCheckAllBtn" (click)="uncheckAll()"
+                [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly">
+                    {{vari[0].MOTD_UNCHECK_ALL}}
             </button>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ac" ng-attr-title="{{vm.vari[0].ACCESS_CONTROL}}">{{vm.vari[0].AC_MODULE}}</label>
-                    <div id="appliesToAc"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.appliesToAc" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:3')" ></div>
+                    <label style="width: 30px" for="ac" title="{{vari[0].ACCESS_CONTROL}}">{{vari[0].AC_MODULE}}</label>
+                    <dx-check-box id="appliesToAc"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly"
+                        [(value)]="record.appliesToAc" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:3')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="am" ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_MODULE}}</label>
-                    <div id="appliesToAm"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.AM.enabled'}}"
-                    ng-model="vm.record.appliesToAm" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:4')" ></div>
+                    <label style="width: 30px" for="am" title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label>
+                    <dx-check-box id="appliesToAm"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.AM.enabled"
+                        [(value)]="record.appliesToAm" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:4')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ca" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA_MODULE}}</label>
-                    <div id="appliesToCa"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || !vm.appliesToModuleProperties.CA.enabled || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.appliesToCa" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:5')" ></div>
+                    <label style="width: 30px" for="ca" title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label>
+                    <dx-check-box id="appliesToCa"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || !appliesToModuleProperties.CA.enabled || recordIsReadOnly"
+                        [(value)]="record.appliesToCa" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:5')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ch" ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">{{vm.vari[0].CH_MODULE}}</label>
-                    <div id="appliesToCh"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.CH.enabled'}}"
-                    ng-model="vm.record.appliesToCh" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:6')" ></div>
+                    <label style="width: 30px" for="ch" title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
+                    <dx-check-box id="appliesToCh"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.CH.enabled"
+                        [(value)]="record.appliesToCh" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:6')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="dm" ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">{{vm.vari[0].DM_MODULE}}</label>
-                    <div id="appliesToDm"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.DM.enabled'}}"
-                    ng-model="vm.record.appliesToDm" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:7')" ></div>
+                    <label style="width: 30px" for="dm" title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
+                    <dx-check-box id="appliesToDm"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.DM.enabled"
+                        [(value)]="record.appliesToDm" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:7')" >
+                    </dx-check-box>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="gt" ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vm.vari[0].GT_MODULE}}</label>
-                    <div id="appliesToGt"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || !vm.appliesToModuleProperties.GT.enabled || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.appliesToGt" ng-change="vm.appliesToValueChanged('GT')"
-                    ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:8')" ></div>
+                    <label style="width: 30px" for="gt" title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
+                    <dx-check-box id="appliesToGt"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || !appliesToModuleProperties.GT.enabled || recordIsReadOnly"
+                        [(value)]="record.appliesToGt" (change)="appliesToValueChanged('GT')"
+                        (focus)="helpModalListener(vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:8')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ip" ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}}</label>
-                    <div id="appliesToIp" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.IP.enabled'}}"
-                    ng-model="vm.record.appliesToIp" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:9')" ></div>
+                    <label style="width: 30px" for="ip" title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
+                    <dx-check-box id="appliesToIp" 
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.IP.enabled"
+                        [(value)]="record.appliesToIp" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:9')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="nc" ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_MODULE}}</label>
-                    <div id="appliesToNc"
-                    dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly  || !vm.appliesToModuleProperties.NC.enabled || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.appliesToNc" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:10')" ></div>
+                    <label style="width: 30px" for="nc" title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
+                    <dx-check-box id="appliesToNc"
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly  || !appliesToModuleProperties.NC.enabled || recordIsReadOnly"
+                        [(value)]="record.appliesToNc" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:10')" >
+                 </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ri" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}}</label>
-                    <div id="appliesToRi" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.RI.enabled'}}"
-                    ng-model="vm.record.appliesToRi" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:11')" ></div>
+                    <label style="width: 30px" for="ri" title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
+                        <dx-check-box id="appliesToRi" 
+                            [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.RI.enabled"
+                            [(value)]="record.appliesToRi" (change)="appliesToValueChanged()"
+                            (focus)="helpModalListener(vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:11')" >
+                        </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sn" ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}}</label>
-                    <div id="appliesToSn" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.SN.enabled'}}"
-                    ng-model="vm.record.appliesToSn" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:12')" ></div>
+                    <label style="width: 30px" for="sn" title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
+                    <dx-check-box id="appliesToSn" 
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SN.enabled"
+                        [(value)]="record.appliesToSn" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:12')" >
+                    </dx-check-box>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="spc" ng-attr-title="{{vm.vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vm.vari[0].SPC_MODULE}}</label>
-                    <div id="appliesToSpc" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.SPC.enabled'}}"
-                    ng-model="vm.record.appliesToSpc" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:13')" ></div>
+                    <label style="width: 30px" for="spc" title="{{vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vari[0].SPC_MODULE}}</label>
+                    <dx-check-box id="appliesToSpc" 
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SPC.enabled"
+                        [(value)]="record.appliesToSpc" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:13')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sr" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SR_MODULE}}</label>
-                    <div id="appliesToSr" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.SR.enabled'}}"
-                    ng-model="vm.record.appliesToSr" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:14')" ></div>
+                    <label style="width: 30px" for="sr" title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SR_MODULE}}</label>
+                    <dx-check-box id="appliesToSr" 
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SR.enabled"
+                        [(value)]="record.appliesToSr" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:14')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="tm" ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">{{vm.vari[0].TM_MODULE}}</label>
-                    <div id="appliesToTm" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.TM.enabled'}}"
-                    ng-model="vm.record.appliesToTm" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:15')" ></div>
+                    <label style="width: 30px" for="tm" title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
+                    <dx-check-box id="appliesToTm" 
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.TM.enabled"
+                        [(value)]="record.appliesToTm" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:15')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sfe" ng-attr-title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].SFE_MODULE}}</label>
-                    <div id="appliesToSfe" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly || !vm.appliesToModuleProperties.SFE.enabled'}}"
-                    ng-model="vm.record.appliesToSfe" ng-change="vm.appliesToValueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:16')" ></div>
+                    <label style="width: 30px" for="sfe" title="{{vari[0].SHOP_FLOOR_EXECUTION}}">{{vari[0].SFE_MODULE}}</label>
+                    <dx-check-box id="appliesToSfe" 
+                        [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SFE.enabled"
+                        [(value)]="record.appliesToSfe" (change)="appliesToValueChanged()"
+                        (focus)="helpModalListener(vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:16')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="apq" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
-                    <div id="appliesToApq" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.APQ.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.gMotdExt.appliesToApq" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                    <label style="width: 30px" for="apq" title="{{vari[0].ADV_PRODUCT_QUALITY}}">{{vari[0].APQ_MODULE}}</label>
+                    <dx-check-box id="appliesToApq" 
+                        [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.APQ.enabled || domain.readOnly || recordIsReadOnly"
+                        [(value)]="record.gMotdExt.appliesToApq" 
+                        (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')">
+                    </dx-check-box>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="rsk" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
-                    <div id="appliesToRsk" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.RSK.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.gMotdExt.appliesToRsk" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                    <label style="width: 30px" for="rsk" title="{{vari[0].RISK_MANAGEMENT}}">{{vari[0].RSK_MODULE}}</label>
+                    <dx-check-box id="appliesToRsk" 
+                        [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.RSK.enabled || domain.readOnly || recordIsReadOnly"
+                        [(value)]="record.gMotdExt.appliesToRsk" 
+                        (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')">
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for=fme ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
-                    <div id="appliesToFme" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.FME.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.gMotdExt.appliesToFme" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                    <label style="width: 30px" for=fme title="{{vari[0].FAILURE_MODE_EFFECTS}}">{{vari[0].FME_MODULE}}</label>
+                    <dx-check-box id="appliesToFme" 
+                        [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.FME.enabled || domain.readOnly || recordIsReadOnly"
+                        [(value)]="record.gMotdExt.appliesToFme" (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')">
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for=cm ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
-                    <div id="appliesToCm" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.CM.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.gMotdExt.appliesToCm" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                    <label style="width: 30px" for=cm title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
+                    <dx-check-box id="appliesToCm" 
+                        [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.CM.enabled || domain.readOnly || recordIsReadOnly"
+                        [(value)]="record.gMotdExt.appliesToCm" (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')">
+                    </dx-check-box>
                 </div>
             </div>
-            <div ng-repeat="element in vm.selectionView">
+            <div *ngFor="element of selectionView">
                 <div class="col-sm-3">
-                    <label>{{vm.vari[0][element.displayLabelID]}}</label>
+                    <label>{{vari[0][element.displayLabelID]}}</label>
                     <div class="row" style="margin-bottom: 5px; margin-left: 10px;">
-                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].ALL_OPEN}}"
-                            ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]"
-                            ng-click="element.allOpenEvent(vm, element.id)">{{vm.vari[0].ALL_OPEN}}
+                        <button class="btn btn-primary" title="{{vari[0].ALL_OPEN}}"
+                            [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]"
+                            (click)="element.allOpenEvent(vm, element.id)">{{vari[0].ALL_OPEN}}
                         </button>
-                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR}}"
-                            ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]"
-                            ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}
+                        <button class="btn btn-primary" title="{{vari[0].CLEAR}}"
+                            [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]"
+                            (click)="element.clearEvent(vm, element.id)">{{vari[0].CLEAR}}
                         </button>
                     </div>
-                    <select multiple id="{{element.id}}" ng-model="element.dataSource[element.bindValue]"
-                        class="form-control" ng-change="vm.valueChanged()"
+                    <select multiple id="{{element.id}}" [(value)]="element.dataSource[element.bindValue]"
+                        class="form-control" (change)="valueChanged()"
                         ng-options="temp for temp in element.dataSource[element.dropdownSelection]"
-                        ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]">
+                        [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]">
                     </select>
                 </div>
             </div>
         </div>
     </fieldset>
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{ vm.vari[0].MOTD_SETTINGS_FOR_DM_VIEWER}}</legend>
+        <legend class="scheduler-border">{{ vari[0].MOTD_SETTINGS_FOR_DM_VIEWER}}</legend>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 85px" for="ac">{{vm.vari[0].MOTD_DM_VIEWER}}</label>
-                    <div id="appliesToDmv" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || vm.domain.readOnly || vm.recordIsReadOnly '}}"
-                    ng-model="vm.record.appliesToDmv" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:17')" ></div>
+                    <label style="width: 85px" for="ac">{{vari[0].MOTD_DM_VIEWER}}</label>
+                    <dx-check-box id="appliesToDmv" 
+                        [disabled]="record.businessUnit != userData.businessUnit  || domain.readOnly || recordIsReadOnly"
+                        [(value)]="record.appliesToDmv" (change)="valueChanged()"
+                        (focus)="helpModalListener(vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:17')" >
+                    </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 85px" for="am">{{vm.vari[0].UNRESTRICTED}}</label>
-                    <div id="dmvUnrestricted" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || vm.domain.readOnly || vm.recordIsReadOnly '}}"
-                    ng-model="vm.record.dmvUnrestricted" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:18')" ></div>
+                    <label style="width: 85px" for="am">{{vari[0].UNRESTRICTED}}</label>
+                    <dx-check-box id="dmvUnrestricted" 
+                        [disabled]="record.businessUnit != userData.businessUnit  || domain.readOnly || recordIsReadOnly "
+                        [(value)]="record.dmvUnrestricted" (change)="valueChanged()"
+                        (focus)="helpModalListener(vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:18')" >
+                    </dx-check-box>
                 </div>
             </div>
         </div>
@@ -205,23 +241,27 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:19')" />
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:19')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].MOTD}}">{{vm.vari[0].MOTD}}</label>
-                <!-- <textarea id="motdMemo" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.record.motdCommentText"></textarea> -->
-                <div id="motdMemoContainer" dx-html-editor="vm.getEditorConfig()" record="vm.record"
-                ng-focus="vm.helpModalListener(vm.vari[0].MESSAGE_OF_THE_DAY, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:20')" ></div>
-                <attachmentbar class="dropup" settings="vm.motdAttachmentSettings" save-parent="vm.saveMotdAttachment(attachmentGrp)"
-                ng-focus="vm.helpModalListener(vm.vari[0].MOTD, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:21')" ></attachmentbar>
+                <label class="wrap-lablel equal-margin" title="{{vari[0].MOTD}}">{{vari[0].MOTD}}</label>
+                <!-- <textarea id="motdMemo" class="form-control" [disabled]="record.isScreenReadOnly" (change)="motdTextUpdated()" rows="15" [(ngModel)]="record.motdCommentText"></textarea> -->
+                <div id="motdMemoContainer" dx-html-editor="getEditorConfig()" record="record"
+                (focus)="helpModalListener(vari[0].MESSAGE_OF_THE_DAY, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:20')" ></div>
+                <tip-attachment-bar #motdDetailAttachments
+                [vari]="vari"
+                [(settings)]="motdAttachmentSettings"
+                (saveAttachmentGrp)="saveMotdAttachment($event)"
+                (focus)="helpModalListener(vari[0].MOTD, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:21')">
+                </tip-attachment-bar>
             </div>
         </div>
     </div>
 </div>
 
-<themotdpopup lang='vm.vari[0]' pagescope='vm' ng-if="vm.motdPopUpLoaded"></themotdpopup>
+<themotdpopup lang='vari[0]' pagescope='vm' *ngIf="motdPopUpLoaded"></themotdpopup>

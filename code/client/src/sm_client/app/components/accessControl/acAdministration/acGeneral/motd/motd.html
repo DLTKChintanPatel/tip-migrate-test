@@ -1,47 +1,24 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].MOTD}}</h4>
+            <h4>{{ vari[0].MOTD}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!domain.saveDataDisable" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!domain.saveDataDisable" (click)="previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!domain.saveDataDisable" (click)="next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!domain.saveDataDisable" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly" ng-click="vm.addMotd()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly || vm.domain.selectedRow.businessUnit != vm.userData.businessUnit" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.readOnly" (click)="addMotd()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || domain.selectedRow.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.readOnly" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.readOnly" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>
 </div>
 
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="motdQueryTabNav" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" 
-                    ui-sref="app.motd.motdquery" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="motdListTabNav" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                ui-sref="app.motd.motdlist" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="motdDetailTabNav" ng-attr-title="{{vm.vari[0].MOTD}}" class="inner_tab wrap-lablel"
-                ui-sref="app.motd.motddetail" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].MOTD}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+</tip-code-maintenance-tabs>

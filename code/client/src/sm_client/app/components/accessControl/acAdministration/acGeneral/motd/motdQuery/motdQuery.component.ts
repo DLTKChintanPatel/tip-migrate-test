@@ -1,20 +1,42 @@
-// LINT_TAG 41B7FCD6B6550DE1276060A80AF60034B106604CCD736DB24A2B17664D213FBC
-'use strict';
-import $log from 'hlog';
-import MotdController from '../motd.controller';
+import { ExtendedGMotd } from './../motd.domain';
+import { OnInit, OnDestroy, Component } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { MotdDomain } from "../motd.domain";
+import { MotdCommonController } from "../motdCommon.controller";
+import { MotdQueryService } from "./motdQuery.service";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 
-class MotdQueryController extends MotdController {
-    constructor(motdQueryService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("motdQuery", motdQueryService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.motdQueryService = motdQueryService;
-        this.parentScope = $scope.$parent.$parent.vm;
+@Component({
+    selector: 'motd-query',
+    templateUrl: './motdquery.html',
+})
+
+export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{
+    motdQueryService: MotdQueryService;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    constructor(motdQueryService: MotdQueryService, dataService: DataService, motdDomain: MotdDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    super("motdQuery", dataService, uiRouter, motdDomain, tipSharedService);
+    this.motdQueryService = motdQueryService;
+    this.dataService = dataService;
+    this.domain = motdDomain;
+    this.messageDialogBoxService = messageDialogBoxService;
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             "motdTitle":       null,
             "expireDateFrom":  null,
@@ -46,14 +68,13 @@ class MotdQueryController extends MotdController {
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let expireDateTo = null;
         let expireDateFrom = null;
         if (this.domain.queryData.expireDateFrom) {
-            expireDateFrom = this.dateToFrmtDate(this.domain.queryData.expireDateFrom);
+            expireDateFrom = dateToFrmtDate(this.domain.queryData.expireDateFrom);
         }
         if (this.domain.queryData.expireDateTo) {
-            expireDateTo = this.dateToFrmtDate(this.domain.queryData.expireDateTo);
+            expireDateTo = dateToFrmtDate(this.domain.queryData.expireDateTo);
         }
 
         let params = {
@@ -65,15 +86,15 @@ class MotdQueryController extends MotdController {
 
         this.convertBooleanQueryDataToString(params, this.domain.booleanFields, this.domain.booleanExtFields);
 
-        this.motdQueryService.getMotdQueryResult( params ).then( data => {
-            $log.info( 'motdList: ', data );
+        this.motdQueryService.getMotdQueryResult( params ).subscribe( data => {
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let modifiedData = data.motdList.map(row => {
-                    row.expireDateValue = this.dateToFrmtDate(row.expireDate);
-                    this.convertStringToBoolean(row, this.domain.booleanFields, this.domain.booleanExtFields);
-                    return row;
+                    let temp: ExtendedGMotd = row as ExtendedGMotd;
+                    temp.expireDateValue = dateToFrmtDate(temp.expireDate);
+                    this.convertStringToBoolean(temp, this.domain.booleanFields, this.domain.booleanExtFields);
+                    return temp;
                 });
                 this.domain.originalGridData = modifiedData;
                 this.domain.currentRecordIndex = 0;
@@ -148,7 +169,6 @@ class MotdQueryController extends MotdController {
     }
 
     dateChanged(dateField) {
-        $log.info("dateChanged: ", dateField);
         let checkDate = null;
         if (this.domain.queryData && this.domain.queryData[dateField]) {
             checkDate = new Date(this.domain.queryData[dateField]);
@@ -162,5 +182,3 @@ class MotdQueryController extends MotdController {
         }
     }
 }
-
-export default MotdQueryController;

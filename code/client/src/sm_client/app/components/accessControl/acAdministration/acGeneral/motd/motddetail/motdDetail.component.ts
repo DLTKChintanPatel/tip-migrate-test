@@ -1,41 +1,70 @@
-// LINT_TAG 7FAA091FD401631316A2B6BC455A4C05FBEB090D2C6D004E040BFD0A820603C1
-'use strict';
 import $log from 'hlog';
-import MotdController from '../motd.controller';
-import { popTheMotdPopUp } from '../motdPopUp/motdPopUp.controller';
 import lodash from "lodash";
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { ExtendedGMotd, MotdDomain } from '../motd.domain';
+import { MotdDetailService } from './motdDetail.service';
+import { MotdCommonController } from '../motdCommon.controller';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { getDefaultHtmlEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 
-class MotdDetailController extends MotdController {
-    constructor(motdDetailService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("motdDetail", motdDetailService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
+@Component({
+    selector: 'motd-detail',
+    templateUrl: './motddetail.html',
+})
+
+export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy{
+    motdDetailService: MotdDetailService;
+    modulesToCheckModSpecificMotd: string[];
+    appliesToModuleProperties: {[key: string]: { propertyName: string; enabled: boolean; }; };
+    gtDataSource: { assetTypeStockRoomList: any[]; selectedAssetTypeStockRoomRel: any[]; appliesToGt: boolean; };
+    messageDialogBoxService: MessageDialogBoxService;
+    record: ExtendedGMotd;
+    recordIsReadOnly: boolean;
+    motdPopUpLoaded: boolean;
+    motdAttachmentSettings: TipAttachmentSettings;
+    selectionView: SelectionViewType[];
+    @ViewChild(MotdPopUp) motdPopUpComponent: MotdPopUp;
+    
+    constructor(motdDetailService: MotdDetailService, dataService: DataService, motdDomain: MotdDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("motddetail", dataService, uiRouter, motdDomain, tipSharedService);
+        this.messageDialogBoxService = messageDialogBoxService; 
         this.motdDetailService = motdDetailService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.timeout = $timeout;
-        let self = this;
-
-        $scope.$on('MOTD_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.selectedRow);
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "MOTD_RECORD_CHANGED", (event) => {
+            this.changeRecordTo(this.domain.selectedRow);
         });
 
-        $scope.$on('CANCEL_MOTD_CHANGES', function() {
-            self.changeRecordTo(self.domain.selectedRow);
+        this.subscribeToEventQueueService(this.domain, "CANCEL_MOTD_CHANGES", (event) => {
+            this.changeRecordTo(this.domain.selectedRow);
         });
 
-        $scope.$on('DELETE_MOTD_RECORD', function (event, arg) {
-            self.changeRecordTo(self.domain.selectedRow);
-        } );
+        this.subscribeToEventQueueService(this.domain, "DELETE_MOTD_RECORD", (event) => {
+            this.changeRecordTo(this.domain.selectedRow);
+        });
 
-        $scope.$on('SAVE_MOTD_CHANGES', (event) => {
+        this.subscribeToEventQueueService(this.domain, "SAVE_MOTD_CHANGES", (event) => {
             this.saveData();
         });
+        
         this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
         this.appliesToModuleProperties = this.getAppliesToModuleProperties();
         this.populateAppliesToModuleEnabled();
         this.initDefaultGtDataSource();
         this.defaultUiFields();
+    }
+    ngOnDestroy(): void {
+        throw new Error('Method not implemented.');
     }
 
     initDefaultGtDataSource() {
@@ -65,17 +94,17 @@ class MotdDetailController extends MotdController {
         ];
     }
 
-    allOpenAssetTypeStockRoom(self, id) {
+    allOpenAssetTypeStockRoom( id: string) {
         if (id == "assetTypeStockRoomComb") {
-            self.gtDataSource.selectedAssetTypeStockRoomRel = self.gtDataSource.assetTypeStockRoomList;
-            self.valueChanged();
+            this.gtDataSource.selectedAssetTypeStockRoomRel = this.gtDataSource.assetTypeStockRoomList;
+            this.valueChanged();
         }
     }
 
-    clearAssetTypeStockRoom(self, id) {
+    clearAssetTypeStockRoom(id: string) {
         if (id == "assetTypeStockRoomComb") {
-            self.gtDataSource.selectedAssetTypeStockRoomRel = [];
-            self.valueChanged();
+            this.gtDataSource.selectedAssetTypeStockRoomRel = [];
+            this.valueChanged();
         }
     }
 
@@ -199,12 +228,12 @@ class MotdDetailController extends MotdController {
     }
 
     changeRecordTo(record) {
-        this.timeout(() => {
+        setTimeout(() => {
             if (this.objectIsEmpty(record)) {
                 record = {};
             }
-            record.expireDate = this.frmtDateToDate(record.expireDate);
-            this.record = angular.copy(record);
+            record.expireDate = frmtDateToDate(record.expireDate);
+            this.record = lodash.cloneDeep(record);
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.isDisabled();
             this.loadMotdMemo(this.record.motdMtsn);
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
@@ -227,8 +256,8 @@ class MotdDetailController extends MotdController {
 
     getSelectedAssetTypeStockRoomDetails() {
         this.gtDataSource.selectedAssetTypeStockRoomRel = [];
-        let appliesToGtStockRooms = this.record.gMotdExt.appliesToGtStockRooms;
-        if (this.domain.gtAccessList.length == 0 || this.isNullOrEmptyString(appliesToGtStockRooms)) {
+        let appliesToGtStockRooms = this.record.gMotdExt.appliesToGtStockRooms as string;
+        if (this.domain.gtAccessList.length == 0 || isNullOrEmptyString(appliesToGtStockRooms)) {
             return;
         }
         let acGtsnList = appliesToGtStockRooms.split(',');
@@ -241,13 +270,13 @@ class MotdDetailController extends MotdController {
         });
     }
 
-    appliesToValueChanged(module) {
+    appliesToValueChanged(module?: string) {
         if (module == 'GT') {
             this.gtDataSource.appliesToGt = this.record.appliesToGt == true;
             if (this.gtDataSource.appliesToGt == false) {
-                this.clearAssetTypeStockRoom(this, "assetTypeStockRoomComb");
+                this.clearAssetTypeStockRoom("assetTypeStockRoomComb");
             } else {
-                this.allOpenAssetTypeStockRoom(this, "assetTypeStockRoomComb");
+                this.allOpenAssetTypeStockRoom("assetTypeStockRoomComb");
             }
         }
         this.prepareCheckUncheckBtn();
@@ -317,15 +346,15 @@ class MotdDetailController extends MotdController {
             }
         };
         delete params.motd.expireDateValue;
-        params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
-        this.motdDetailService.saveOrUpdateMotd(params).then(data => {
+        params.motd.expireDate = dateToFrmtDate(params.motd.expireDate);
+        this.motdDetailService.saveOrUpdateMotd(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
-                let motd = data.motd;
+                let motd: ExtendedGMotd = data.motd;
                 //motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
-                motd.expireDate = this.frmtDateToDate(motd.expireDate);
+                motd.expireDate = frmtDateToDate(motd.expireDate);
                 motd.readEveryLogin = motd.readEveryLogin == 'T' ? true : false;
                 motd.appliesToAc = motd.appliesToAc == 'T' ? true : false;
                 motd.appliesToCa = motd.appliesToCa == 'T' ? true : false;
@@ -375,50 +404,72 @@ class MotdDetailController extends MotdController {
         return valid;
     }
 
-    checkGoingToStateToSaveModifiedData () {
-        let goingToState = super.getGoingToState();
+    checkGoingToStateToSaveModifiedData (transitionInfo) {
+        let goingToState = transitionInfo.goingToState;
         if (goingToState == "app.motd.motddetail") {
             return false;
         }
         return true;
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
+    
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData(transitionInfo)) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
-
+                // if(!transitionInfo.goingToState.includes('app.chlettertype')) this.domain.clear();
                 break;
             case "tip:download":
-                doLogout = false;
                 break;
             case "unloadHandler":
-                break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
+
+    // cleanup ( eventType, event ) {
+    //     $log.info( "cleanup eventType =" + eventType );
+    //     var doLogout = true;
+    //     switch ( eventType ) {
+    //         case "stateChange":
+    //             super.cleanup();
+    //             $log.info( "goingtostate=", super.getGoingToState() );
+    //             if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+    //                 event.preventDefault();
+    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             }
+    //             doLogout = false;
+
+    //             break;
+    //         case "tip:download":
+    //             doLogout = false;
+    //             break;
+    //         case "unloadHandler":
+    //             break;
+    //         case "tip:logout":
+    //             $log.info( "unloadHandler" );
+    //             doLogout = false;
+    //             break;
+    //     }
+    //     return doLogout;
+    // }
 
     popMotd() {
         this.motdPopUpLoaded = true;
         let popupList = [];
         popupList.push(this.record);
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#popMotdModal').modal('show');
-            popTheMotdPopUp(this, popupList);
-        }, 0);
+        this.motdPopUpComponent.popMotdPopUp(popupList)
     }
 
     loadMotdMemo(motdData) {
@@ -438,8 +489,7 @@ class MotdDetailController extends MotdController {
     }
 
     getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 500;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
@@ -447,7 +497,7 @@ class MotdDetailController extends MotdController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.motdTextUpdated();
+                    this.motdTextUpdated();
                 }
             });
         };
@@ -498,4 +548,17 @@ class MotdDetailController extends MotdController {
     }
 }
 
-export default MotdDetailController;
+export interface SelectionViewType {
+        "id":                string,
+        "elementType":       string,
+        "displayLabelID":    string,
+        "showLabel":         boolean,
+        "isVisible":         boolean,
+        "isReadOnly":        boolean,
+        "dataSource":        { assetTypeStockRoomList: any[]; selectedAssetTypeStockRoomRel: any[]; appliesToGt: boolean; },
+        "dropdownSelection": string,
+        "bindValue":         string,
+        "allOpenEvent":      Function,
+        "clearEvent":        Function,
+        "appliesToModule":   string
+    }
