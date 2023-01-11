@@ -1222,6 +1222,14 @@ import { AvailableMaterialResponseDTO } from './dto/availableMaterialResponseDTO
 import { ImSetupResponseDTO } from './dto/imSetupResponseDTO.model';
 import { TcmFilteredWorkOrderBomRequestDTO } from './dto/tcmFilteredWorkOrderBomRequestDTO.model';
 import { TcmFilteredWorkOrderBomResponseDTO } from './dto/tcmFilteredWorkOrderBomResponseDTO.model';
+import { CaTypeStdLnRelListResponseDTO } from './dto/caTypeStdLnRelListResponseDTO.model';
+import { CaTypeStdLnRelUpdateSaveRequestDTO } from './dto/caTypeStdLnRelUpdateSaveRequestDTO.model';
+import { CaTypeStdLnRelUpdateSaveResponseDTO } from './dto/caTypeStdLnRelUpdateSaveResponseDTO.model';
+import { CaTypeStdLnRelRequestDTO } from './dto/caTypeStdLnRelRequestDTO.model';
+import { CaTypeTaskPlanTempRelRequestDTO } from './dto/caTypeTaskPlanTempRelRequestDTO.model';
+import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
+import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
+import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
 import { GtToolNumRequestDTO } from './dto/gtToolNumRequestDTO.model';
 import { ValidateResponseDTO } from './dto/validateResponseDTO.model';
 import { SaveTcmTransactionInRecordRequestDTO } from './dto/saveTcmTransactionInRecordRequestDTO.model';
@@ -1231,6 +1239,7 @@ import { StockRoomValidationRequestDTO } from './dto/stockRoomValidationRequestD
 import { SplitInventoryItemTransactionInRequestDTO } from './dto/splitInventoryItemTransactionInRequestDTO.model';
 import { GtAssetToStockRoomDTO } from './dto/gtAssetToStockRoomDTO.model';
 import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from './dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
+
 
 
 @Injectable({
@@ -5110,6 +5119,42 @@ export class AngularDataService {
 
     getTcmImSetup(params: BaseRequestDTO) {
         return this.doPut<ImSetupResponseDTO>('tcm/getImSetup', params);
+    }
+
+    getCaReportTypeList(params: CaReportTypeRelRequestDTO) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaReportTypeList', params);
+    }
+
+    updateSaveCaReportTypeRelRecord(params: CaReportTypeRelRequestDTO) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/updateSaveCaReportTypeRelRecord', params);
+    }
+
+    deleteCaTypeReportTypeRelRecord(params: CaReportTypeRelRequestDTO) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/deleteCaTypeReportTypeRelRecord', params);
+    }
+
+    getCaTypeStdLnRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeStdLnRelListResponseDTO>('ca/getCaTypeStdLnRelList', params);
+    }
+
+    updateSaveCaTypeStdLnRelRecord(params: CaTypeStdLnRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeStdLnRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeStdLnRelRecord', params);
+    }
+
+    deleteCaTypeStdLnRelRecord(params: CaTypeStdLnRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeStdLnRelRecord', params);
+    }
+
+    getCaTypeTaskPlanTempRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeTaskPlanTempRelListResponseDTO>('ca/getCaTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCaTypeTaskPlanTempRelRecord(params: CaTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeTaskPlanTempRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCaTypeTaskPlanTempRelRecord(params: CaTypeTaskPlanTempRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
     tcmWarningOverdueFreezerOrCoolerCalibrations(params: GtToolNumRequestDTO) {

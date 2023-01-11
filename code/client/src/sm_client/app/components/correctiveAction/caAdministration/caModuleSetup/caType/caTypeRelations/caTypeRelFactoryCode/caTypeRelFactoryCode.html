@@ -48,7 +48,7 @@
 
 <ng-template #factoryCodeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.groupId" [maxLength]="8"
+        <dx-text-box [value]="selectedRelation.factoryCode" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onFactoryCodeValueChanged($event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"

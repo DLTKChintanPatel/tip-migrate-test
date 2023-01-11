@@ -87,7 +87,7 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 
 	setEditingAccess() {
 		if (this.userData.menuAccessMap.CAtsCategoryCodeRelations182 && this.userData.menuAccessMap.CAtsCategoryCodeRelations182.accessType == 'E') {
-			if (this.domain.currentSelectedRecord) {
+			if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
 				this.relationIsScreenReadOnly = this.domain.showHistory;
 			} else {
 				this.relationIsScreenReadOnly = true;
