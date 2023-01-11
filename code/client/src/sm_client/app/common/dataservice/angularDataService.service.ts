@@ -1208,6 +1208,9 @@ import { CaTypeProcessCdRelListResponseDTO } from './dto/caTypeProcessCdRelListR
 import { CaTypeProcessCdRelUpdateSaveRequestDTO } from './dto/caTypeProcessCdRelUpdateSaveRequestDTO.model';
 import { CaTypeProcessCdRelUpdateSaveResponseDTO } from './dto/caTypeProcessCdRelUpdateSaveResponseDTO.model';
 import { CaTypeProcessCdRelRequestDTO } from './dto/caTypeProcessCdRelRequestDTO.model';
+import { GetRiClauseToCommonCritListRequestDTO } from './dto/getRiClauseToCommonCritListRequestDTO.model';
+import { GetRiClauseToCommonCritListResponseDTO } from './dto/getRiClauseToCommonCritListResponseDTO.model';
+import { RiClauseToCritSaveOrUpdateRequestDTO } from './dto/riClauseToCritSaveOrUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -5050,6 +5053,14 @@ export class AngularDataService {
 
     deleteCaTypeProcessCdRelRecord(params: CaTypeProcessCdRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    riClauseToCommonCritSaveOrUpdate(params: RiClauseToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/riClauseToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiClauseToCommonCritRelList(params: GetRiClauseToCommonCritListRequestDTO) {
+        return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/getRiClauseToCommonCritRelList', params);
     }
 }
 

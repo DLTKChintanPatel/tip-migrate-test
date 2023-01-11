@@ -1,51 +1,95 @@
-<div role="tabpanel" class="tab-pane active" id="tab_clause_list">
-    <div id="" class="white-bk">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="!vm.canEditRecord() || vm.relationDataEdited || (vm.userData.businessUnit != vm.domain.currentClauseCodeData.businessUnit)" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canEditRecord() || relationDataEdited || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.canEditRecord() || vm.relationDataEdited) || (vm.userData.businessUnit != vm.domain.currentClauseCodeData.businessUnit)"
-                        ng-click="vm.addClauseCommonCrit()">
+                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!canEditRecord() || relationDataEdited) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
+                        (click)="addClauseCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.canEditRecord() || vm.relationDataEdited  || vm.domain.clauseCritList.length == 0) || (vm.currentSelectedRecord.businessUnit != vm.userData.businessUnit)"
-                        ng-click="vm.openDeleteConfirmationModal()">
+                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!canEditRecord() || relationDataEdited  || domain.clauseCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
+                        (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canEditRecord() || !vm.relationDataEdited"
-                        ng-click="vm.saveClauseToCommonCritData()">
+                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canEditRecord() || !relationDataEdited"
+                        (click)="saveClauseToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canEditRecord() || !vm.relationDataEdited"
-                        ng-click="vm.rowCancelChanges()">
+                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canEditRecord() || !relationDataEdited"
+                        (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <div class="row margin-btn-rows">
-            <div class="col-sm-12">
-                <tipgrid gridcontainer="vm.riClauseToCommonCritListGridContainer" gridconfig="vm.riClauseToCommonCritListGridConfig" results="vm.riClauseToCommonCritListGridData" gridcanedit="!vm.isScreenReadOnly" ></tipgrid>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="riClauseToCommonCritListGridContainer"
+                    [gridConfig]="riClauseToCommonCritListGridConfig"
+                    [results]="riClauseToCommonCritListGridData"
+                    [stateGenericName]="riClauseToCommonCritListGridGenericName"
+                    [gridHelper]="riClauseToCommonCritListGridHelper"
+                    [templates]="[
+                        {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
+                        {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate},
+                        {templateName: 'wareHouseViewTemplate', template: wareHouseViewTemplate},
+                        {templateName: 'wareHouseEditTemplate', template: wareHouseEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
     </div>
-</div>
-
-<!-- General warning model -->
-<div class="modal" id="clauseCritWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
-            </div>
+    
+    <ng-template #critCodeViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openCommonCritGridFindForm(options.rowIndex)">
+            </i>
         </div>
-    </div>
-</div>
+    </ng-template>
+    
+    <ng-template #critCodeEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.critCode" [maxLength]="60" (onValueChanged)="onCritCodeValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active"
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openCommonCritGridFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
 
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
+    <ng-template #wareHouseViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openWarehouseFindFormModal(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <ng-template #wareHouseEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.warehouse" [maxLength]="60" (onValueChanged)="onWareHouseValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openWarehouseFindFormModal(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindFormComponent.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+    <tip-warehouse-find-form #ff2 [lang]="vari[0]" *ngIf="warehouseFindFormComponent.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+</tip-code-maintenance-form-view>

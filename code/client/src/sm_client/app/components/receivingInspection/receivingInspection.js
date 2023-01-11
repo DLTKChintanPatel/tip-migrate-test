@@ -29,7 +29,6 @@ import riSelectSI from './receivingInspectionModals/riSelectSI/riSelectSI';
 
 import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
 import RiPartGroupToCommonRelation from './partGroupToCommonCrit/riPartGroupToCommonRelation';
-import RiClauseToCommonRelation from './clauseToCommonCrit/riClauseToCommonRelation';
 
 import partNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import partGroupFindForm from '../common/partGroupFindForm/partGroupFindForm';
@@ -71,7 +70,6 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RiNcHistory.name,
     RiCommodityToCommonCrit.name,
     RiPartGroupToCommonRelation.name,
-    RiClauseToCommonRelation.name,
     RiAuditTrail.name,
     SourceCreate.name,
     InspectionLevelToLotQty.name,
