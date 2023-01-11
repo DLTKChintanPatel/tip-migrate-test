@@ -313,6 +313,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
             this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : 'F';
             this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : 'F';
             this.record.taskApprovalRequired = this.record.appliesToAPQ ? this.record.taskApprovalRequired : 'F';
+            this.record.header = this.record.appliesToAPQ ? this.record.header : 'F';
         }
     }
 
