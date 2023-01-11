@@ -674,6 +674,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
+  // Procedure To Common Relation
+    // MD > Factory to Operation Relation
+    PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_CONTAINER = 'procedureToCommonRelProcedureGridContainer',
+    PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_GENERIC_NAME = 'procedureToCommonRelProcedureGridGenericName',
+    PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER = 'procedureToCommonRelCommonRelationGridContainer',
+    PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME = 'procedureToCommonRelCommonRelationGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

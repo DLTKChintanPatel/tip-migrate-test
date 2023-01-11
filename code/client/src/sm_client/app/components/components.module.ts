@@ -75,6 +75,7 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
+import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 
 @NgModule({
   imports: [
@@ -151,6 +152,7 @@ import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepart
     NcTypeSetupModule,
     RiskManagementModule,
     NcReportsModule,
+    ProcedureToCommonRelationModule,
     SnReportsModule,
     DmDepartmentToApprovalRelationModule
   ],

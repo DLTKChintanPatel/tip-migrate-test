@@ -264,7 +264,7 @@ export default angular.module('app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.proceduretocommonrelation',
+    //'app.proceduretocommonrelation',
     'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'

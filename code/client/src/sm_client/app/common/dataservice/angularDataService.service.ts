@@ -1230,6 +1230,9 @@ import { CaTypeTaskPlanTempRelRequestDTO } from './dto/caTypeTaskPlanTempRelRequ
 import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
+import { GtCommToCritRequestDTO } from './dto/GtCommToCritRequestDTO.model';
+import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
+import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
 
 
 @Injectable({
@@ -5147,5 +5150,14 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
+    getCommonRelationList(params: GtCommToCritRequestDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/getCommonRelation', params);
+    }
+
+    saveProcedureToCommCode(params: GtCommToCritRequestListDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/saveOrUpdateProceduretoCommonRelation', params);
+    }
+
+    //'cm/saveOrUpdateProceduretoCommonRelation'
 }
 
