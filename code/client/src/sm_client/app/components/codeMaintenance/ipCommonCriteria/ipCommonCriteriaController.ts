@@ -470,30 +470,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
                 break;
         }
     }
-    /*eslint-disable*/
-    // softWarningMessageClickYes (self = this) {
-    //     switch ( self.warningYesNoMessage ) {
-    //         case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
-    //             self.saveDataToDb();
-    //             break;
-    //         case self.vari[0].DELETE_RECORD_CONFIRM:
-    //             self.deleteDataFromDb(self);
-    //             break;
-    //         default:
-    //             let scope = self;
-    //             let index = self.ipCommonCriteriaDomain.savedDataWarningMsgs.findIndex( function ( element ) {
-    //                 return element[0] == scope.ipCommonCriteriaDomain.focusId;
-    //             } );
-    //             if ( index > -1 ) {
-    //                 self.ipCommonCriteriaDomain.savedDataWarningMsgs.splice( index, 1 );
-    //                 self.ipCommonCriteriaDomain.userAcceptedWarnings.push( self.ipCommonCriteriaDomain.focusId );
-    //             }
-    //             self.showNextWarningMessage();
-    //             break;
-    //     }
-    // }
-    /*eslint-enable*/
-
+   
     softWarningMessageClickNo (self = this) {
         switch ( self.warningMessage ) {
             case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
@@ -587,7 +564,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
                 if(res === this.enums.MESSAGE_DIALOG_BOX.NO) {
                     this.softWarningMessageClickNo();
                 } else {
-                    // this.softWarningMessageClickYes();
+                    this.softWarningMessageClickYes();
                 }
             })
 
@@ -637,15 +614,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
         $( '#cancelRecordChangesButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.saveDataDisable );
     }
 
-    // checkGoingToStateToSaveModifiedData () {
-    //     let goingToState = super.getGoingToState();
-    //     if ( goingToState == "app.ipcommoncriteria.ipcommoncriteriadetail"
-    //         || goingToState == "app.ipcommoncriteria.ipcommoncriteriareview" ) {
-    //         return false;
-    //     }
-    //     return true;
-    // }
-
+  
 
     processingSpecificOrCommonCriteriaDelete(parentScope, moduleName, reqCritApproval,
         validApprovalGroup, softWarningMessageClickYes, softWarningMessageClickNo) {

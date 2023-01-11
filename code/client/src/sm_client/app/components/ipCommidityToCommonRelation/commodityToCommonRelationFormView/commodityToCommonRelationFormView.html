@@ -9,7 +9,7 @@
                     (click)="addCommodityCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].DELETE}} [disabled]="( relationDataEdited  || readOnly || !disableDeleteForIpCriteriaRel) || (selectedRelation.businessUnit != userData.businessUnit)"
+                <button class="btn" attr.title={{vari[0].DELETE}} [disabled]="isDeleteButtonDisable()"
                     (click)="openDeleteConfirmationModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

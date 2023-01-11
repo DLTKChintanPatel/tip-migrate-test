@@ -59,7 +59,7 @@ export default class IpDefaultCriteria extends BaseComponentController {
     levelList: GSampleLevels[];
     levelElementArrayList: any[];
     okExecute: string;
-    aqlArrayList: aqlType[];
+    aqlArrayList: aqlType[] = [];
     aqlDisable : boolean;
     inspectionLevelDisable : boolean;
     percentageQtyDisable : boolean;
@@ -79,8 +79,8 @@ export default class IpDefaultCriteria extends BaseComponentController {
     inspectionLevelDesc: string;
     toleranceControlDisable: boolean;
     element: any = {};
-    drawRedBorder: any;
-    isRequired: any;
+    drawRedBorder: boolean;
+    isRequired: boolean;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -115,6 +115,11 @@ export default class IpDefaultCriteria extends BaseComponentController {
 
         this.initAttachmentBars();
         this.activate();
+
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
     }
     
     ngOnInit() {
@@ -122,7 +127,6 @@ export default class IpDefaultCriteria extends BaseComponentController {
     }
 
     ngAfterViewInit() {
-        this.initAttachmentBars();
         this.getEditorConfig();
     }
 
@@ -224,7 +228,6 @@ export default class IpDefaultCriteria extends BaseComponentController {
     }
 
     menuAccess() {
-        // $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -518,12 +521,7 @@ export default class IpDefaultCriteria extends BaseComponentController {
         this.dataChanged();
     }
 
-    populateDescriptionField(descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects) {
-        let value = this.getFieldValue(descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects);
-        $log.info("populateDescriptionField: ", value);
-        this[descToBeSet] = value;
-        this.dataChanged();
-    }
+
 
     getAqlSampleListByPlanCode() {
 
@@ -636,7 +634,6 @@ export default class IpDefaultCriteria extends BaseComponentController {
                         break;
                 }
 
-                // this.populateDescriptionField("inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList);
                 break;
             }
             case "Z14":

@@ -62,13 +62,14 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;
         this.domain = commodityToCommonRelationDomain;
         this.dataService = dataService;
-        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER;
-        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME;
+        this.activate();
+    
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.activate();
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME;
         this.subscribeToEventQueueService(this.domain, "COMMODITY_RECORD_CHANGED", () => {
             this.activate();
             this.refreshData();
@@ -100,7 +101,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
         this.loadIpCommodityCommonCriteriaListFromDb().then(success => {
             if(success) {
-                this.ipCommodityToCommonCriteriaGridData = this.domain.commodityToCriteriaData;
+                this.ipCommodityToCommonCriteriaGridData = lodash.cloneDeep(this.domain.commodityToCriteriaData);
                 this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[0];
                 this.dataGrid.getGridInstance().refresh();
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
@@ -109,7 +110,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     refreshData () {
-        this.ipCommodityToCommonCriteriaGridData = this.domain.commodityToCriteriaData;
+        this.ipCommodityToCommonCriteriaGridData = lodash.cloneDeep(this.domain.commodityToCriteriaData);
         if(lodash.size(this.ipCommodityToCommonCriteriaGridConfig) > 0) {
             this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[0];
             this.dataGrid.getGridInstance().refresh();
@@ -120,6 +121,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
    
 
     commodityToCommonCriteriaSetGridConfig() {
+        let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.commodityToCommonCriteriaService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -151,22 +153,22 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
             } else if (lastSelectedRow) {
                 dataGrid.selectRows([this.selectedRelation], false);
             }
-            if ((this.selectedRelation && this.selectedRelation.businessUnit != this.userData.businessUnit) 
-                || this.domain.isViewOnly() || !this.selectedRelation) {
-                this.disableDeleteForIpCriteriaRel = true;
-                e.component.columnOption("critCode", "allowEditing", false);
-                e.component.columnOption("operationCode", "allowEditing", false);
-                e.component.columnOption("warehouse", "allowEditing", false);
-                e.component.columnOption("critCodeOrder", "allowEditing", false);
+            // if ((this.selectedRelation && this.selectedRelation.businessUnit != this.userData.businessUnit) 
+            //     || this.domain.isViewOnly() || !this.selectedRelation) {
+            //     this.disableDeleteForIpCriteriaRel = true;
+            //     e.component.columnOption("critCode", "allowEditing", false);
+            //     e.component.columnOption("operationCode", "allowEditing", false);
+            //     e.component.columnOption("warehouse", "allowEditing", false);
+            //     e.component.columnOption("critCodeOrder", "allowEditing", false);
 
-            } else {
-                this.disableDeleteForIpCriteriaRel = false;
-                e.component.columnOption("critCode", "allowEditing", true);
-                e.component.columnOption("operationCode", "allowEditing", true);
-                e.component.columnOption("warehouse", "allowEditing", true);
-                e.component.columnOption("critCodeOrder", "allowEditing", true);
+            // } else {
+            //     this.disableDeleteForIpCriteriaRel = false;
+            //     e.component.columnOption("critCode", "allowEditing", true);
+            //     e.component.columnOption("operationCode", "allowEditing", true);
+            //     e.component.columnOption("warehouse", "allowEditing", true);
+            //     e.component.columnOption("critCodeOrder", "allowEditing", true);
 
-            }
+            // }
         };
 
         gridConfig.onRowClick = (e) => {
@@ -187,14 +189,12 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                 this.selectedRelationCopy = lodash.cloneDeep(e.data);
             }
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.domain.isViewOnly()) {
-                this.disableDeleteForIpCriteriaRel = true;
                 e.component.columnOption("critCode", "allowEditing", false);
                 e.component.columnOption("operationCode", "allowEditing", false);
                 e.component.columnOption("warehouse", "allowEditing", false);
                 e.component.columnOption("critCodeOrder", "allowEditing", false);
 
             } else {
-                this.disableDeleteForIpCriteriaRel = false;
                 e.component.columnOption("critCode", "allowEditing", true);
                 e.component.columnOption("operationCode", "allowEditing", true);
                 e.component.columnOption("warehouse", "allowEditing", true);
@@ -203,14 +203,19 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            if (this.relationDataEdited == true && e.data != this.selectedRelation) {
+            if (e.data.businessUnit != self.userData.businessUnit) {
+                e.cancel = true;
+            }
+            if (!this.relationDataEdited || this.selectedRelation == e.key) {
+                this.selectedRelation = e.key;
+            } else if (!this.relationNewRecord && e.column.dataField == 'critCode') {
                 e.cancel = true;
             } else {
-                this.selectedRelation = e.data;
-                this.relationDataEdited = true;
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-               
+                e.cancel = true;
+            }
+            if (e.column && e.column.dataField && (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' || e.column.dataField == 'businessUnit'
+            || e.column.dataField == 'description')) {
+                e.cancel = true;
             }
         };
         return gridConfig;
@@ -285,7 +290,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                     this.relationNewRecord = false;
                     this.loadIpCommodityCommonCriteriaList();
                     this.dataGrid.getGridInstance().refresh();
-                    this.disableDeleteForIpCriteriaRel = false;
                 }
             });
     }
@@ -294,17 +298,21 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                  this.deleteRelation();
+                  this.deleteRelation(this.selectedRelation);
+                } else {
+                    this.rowCancelChanges();
                 }
             });
     }
 
-    deleteRelation (  ) {
+    deleteRelation (  row ) {
         let params = {
-            "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-            "critCode":     this.selectedRelation.critCode,
-            "businessUnit": this.selectedRelation.businessUnit,
-            "loginId":      this.userData.loginId
+            "commRefNum":    this.domain.currentSelectedRecord.commRefNum,
+            "critCode":      row.critCode,
+            "businessUnit":  row.businessUnit,
+            "loginId":       this.userData.loginId,
+            "operationCode": row.operationCode,
+            "warehouse":     row.warehouse
         };
 
         this.commodityToCommonCriteriaService.deleteIpCommToCommonCriteria(params).subscribe(data => {
@@ -434,21 +442,25 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     onOperationCodeValueChanged(e: ValueChangedEvent) {
         this.selectedRelation.operationCode = lodash.toUpper(e.value);
+        this.relationDataEdited = true;
 
     }
 
     onCriteriaValueChanged(e: ValueChangedEvent) {
         this.selectedRelation.critCode = lodash.toUpper(e.value);
+        this.relationDataEdited = true;
 
     }
   
     onWareHouseValueChanged(e: ValueChangedEvent) {
         this.selectedRelation.warehouse = lodash.toUpper(e.value);
+        this.relationDataEdited = true;
 
     }
 
     onCritCodeOrderChanged(e: ValueChangedEvent) {
         this.selectedRelation.critCodeOrder = e.value;
+        this.relationDataEdited = true;
     }
 
 
@@ -474,28 +486,25 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     rowCancelChanges() {
-        let selectedRelationIndex = this.ipCommodityToCommonCriteriaGridData.indexOf(this.selectedRelation);
-        if (this.relationNewRecord == true) {
-            this.ipCommodityToCommonCriteriaGridData.splice(selectedRelationIndex, 1);
-            if (this.ipCommodityToCommonCriteriaGridData.length > 0) {
-                if (selectedRelationIndex == 0) {
-                    this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[selectedRelationIndex];
-                } else {
-                    selectedRelationIndex--;
-                    this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[selectedRelationIndex];
-                }            }
-            else {
-                this.selectedRelation = {};
-            }
-        } else {
-            this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
-            this.ipCommodityToCommonCriteriaGridData[selectedRelationIndex] = this.selectedRelationCopy;
-        }
+        this.ipCommodityToCommonCriteriaGridData =lodash.cloneDeep(this.domain.commodityToCriteriaData);
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-        this.dataGrid.getGridInstance().refresh();
 
+        if (this.ipCommodityToCommonCriteriaGridData.length) {
+            this.selectedRelation = this.ipCommodityToCommonCriteriaGridData[0];
+            this.changeSelectedRow();
+        }
+
+        this.dataGrid.getGridInstance().refresh();
+    }
+
+    isDeleteButtonDisable() {
+        return this.relationDataEdited  || this.readOnly || (this.selectedRelation.businessUnit != this.userData.businessUnit);
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.selectedRelation], false);
     }
 
     recordChanged(record?: any) {

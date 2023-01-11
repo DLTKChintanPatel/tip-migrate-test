@@ -12,14 +12,18 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasic
 
 export type IpCommonCriteriaDomainEventType = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" 
                                               | "UPDATE_DOMAIN_OBJ"
-                                              | "CREATE_NEW_CRIT" 
+                                              | "CREATE_NEW_CRIT" ;
 
-// export interface IpCommCritExt extends Omit<IpCommCrit,"">, Omit<IpCommCritWithText, ""> {
-    
-// }
 
-// export interface IpCommCritDataType extends IpCommCritExt {
-// }
+type modifiedType = "critDate" | "dateApproved" | "dateCompleted"
+export interface IpCommCritMod extends Omit<IpCommCrit, modifiedType>, Omit<IpCommCritWithText, modifiedType> {
+
+    critDate?: string | Date;
+    dateApproved?: string | Date;
+    dateCompleted?: string | Date;
+    isInstTextRevised?: string;
+    isReviewTextRevised?: string;
+}
 
 
 
@@ -42,13 +46,13 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
     recordCreationInProcess: boolean;
     doCreateNew: boolean;
     mapSource: any[];
-    criteriaGridData: any;
-    selectedListRow: any;
+    criteriaGridData: IpCommCritMod[];
+    selectedListRow: IpCommCritMod;
     currentCritRecordIndex: number;
     currentRecordIndex: number;
-    currentGridResults: any[];
+    currentGridResults: IpCommCritMod[];
     headerData: headerType;
-    modifiedCritRecord: any;
+    modifiedCritRecord: IpCommCritWithText;
     ipSetup: IpSetup;
     query: queryType;
     locus: string;

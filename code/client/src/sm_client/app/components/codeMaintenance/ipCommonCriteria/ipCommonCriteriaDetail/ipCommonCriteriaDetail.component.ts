@@ -30,6 +30,8 @@ import { IpCommCritHist } from "src/sm_client/app/common/dataservice/domain/ipCo
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 
 
@@ -103,7 +105,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     instructionAttachSettings: TipAttachmentSettings;
     auditTrailAttachmentSettings: TipAttachmentSettings;
     currentCommCritHistRecord: IpCommCritHist;
-    customDataCalcGridInstance: any;
     ipCritInst: string;
     htmlEditor: dxHtmlEditor;
     searchOnAssetNumber : boolean
@@ -1134,7 +1135,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     convertToDecimalPlaces ( fieldValue?: number ) {
 
         let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
-        let newValue = fieldValue.toString();
+        let newValue = fieldValue ? fieldValue.toString() : "";
         if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) &&  precision > 0) {
             let power = Math.pow(10, precision);
             //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
@@ -1338,8 +1339,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         };
         gridConfig.selection = { "mode": 'single' };
         gridConfig.onContentReady = ( e ) => {
-            let dataGrid = this.customDataCalcDataGrid.getGridInstance();
-            this.customDataCalcGridInstance = e.component;
             if(lodash.size(this.customDataCalcDataGrid) > 0) {
                 let rowKeys = e.component.getSelectedRowKeys();
                 if(lodash.size(rowKeys) == 0) {
@@ -1522,7 +1521,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     clickDelete() {
-        let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
+        let rowKeys = this.customDataCalcDataGrid.getGridInstance().getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;

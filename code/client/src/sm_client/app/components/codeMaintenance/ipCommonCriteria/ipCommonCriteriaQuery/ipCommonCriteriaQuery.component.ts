@@ -2,6 +2,12 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
+import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
+import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
+import { RiCommCrit } from "src/sm_client/app/common/dataservice/domain/riCommCrit.model";
+import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
@@ -32,11 +38,32 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
     accountabilityArray: string[];
     fieldToUpdate: string;
 
-    @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent;
-    @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
-    @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    @ViewChild(CriteriaClassCodeFindFormComponent) criteriaClassCodeFindFormComponent: CriteriaClassCodeFindFormComponent;
+    defectLocationFindForm = new LazyLoadedChildHelper<DefectLocationFindFormComponent>();
+    @ViewChild(DefectLocationFindFormComponent) set defectLocationFindFormInit(element: DefectLocationFindFormComponent) {
+        this.defectLocationFindForm.componentSetter(element);
+    }
+
+    skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
+    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
+        this.skillLevelFindForm.componentSetter(element);
+    }
+
+    commonCriteriaFindForm = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
+    @ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormInit(element: CommonCriteriaFindFormComponent) {
+        this.commonCriteriaFindForm.componentSetter(element);
+    }
+
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
+
+    criteriaClassCodeFindForm = new LazyLoadedChildHelper<CriteriaClassCodeFindFormComponent>();
+    @ViewChild(CriteriaClassCodeFindFormComponent) set criteriaClassCodeFindFormInit(element: CriteriaClassCodeFindFormComponent) {
+        this.criteriaClassCodeFindForm.componentSetter(element);
+    }
+
+
 
     constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, dataService: DataService,
         uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
@@ -104,7 +131,7 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.uiRouter.stateService.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
+                this.tipSharedService.uiRouter.stateService.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
             }
         } );
     }
@@ -133,24 +160,25 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
         this.ipCommonCriteriaDomain.usingChildren = false;
     }
 
-    clickWarningOk () {
-    }
-
     //Find Form
     openDefectLocationFindForm() {
-       this.defectLocationFindFormComponent.showFindForm();
+       this.defectLocationFindForm.loadComponent().then((element) => {
+        element.showFindForm();
+       });
     }
 
-    defectLocationFindFormGridClickOK(selectedRow) {
+    defectLocationFindFormGridClickOK(selectedRow: GDefectLocation[]) {
         this.ipCommonCriteriaDomain.query.defectLocation = selectedRow[0].defectLocation;
     }
 
-    openLoginIdForm(fieldToUpdate) {
+    openLoginIdForm(fieldToUpdate?: string) {
         this.fieldToUpdate = fieldToUpdate;
-        this.loginIdFindFormComponent.showFindForm();
+        this.loginIdFindForm.loadComponent().then((element) => {
+            element.showFindForm();
+        });
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) {
+    loginIdFindFormGridClickOK(selectedRowsData?: FindFormLoginIdDTO[]) {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.ipCommonCriteriaDomain.query[this.fieldToUpdate] = selectedRowsData[0].loginId;
         }
@@ -158,10 +186,12 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
 
     openSkillLevelFindFormModal () {
         
-        this.skillLevelFindFormComponent.showFindForm();
+        this.skillLevelFindForm.loadComponent().then((element) => {
+            element.showFindForm();
+        })
     }
 
-    skillLevelFindFormGridClickOK ( rowData ) {
+    skillLevelFindFormGridClickOK ( rowData: GInspSkillLevel[] ) {
         
         if (rowData && rowData.length > 0) {
             this.ipCommonCriteriaDomain.query.skillLevel = rowData[0].skillLevel;
@@ -169,18 +199,22 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
     }
 
     findFormCommonCrit () {
-        this.commonCriteriaFindFormComponent.showFindForm("IP");
+        this.commonCriteriaFindForm.loadComponent().then((element) => {
+            element.showFindForm("IP");
+        })
     }
 
-    commonCriteriaFindFormGridClickOK ( rowData ) {
+    commonCriteriaFindFormGridClickOK ( rowData?: RiCommCrit[] ) {
         this.ipCommonCriteriaDomain.query.critCode = rowData[0].critCode;
     }
 
     openCriteriaClassCodeFindForm () {
-        this.criteriaClassCodeFindFormComponent.showFindForm();
+        this.criteriaClassCodeFindForm.loadComponent().then((element) => {
+            element.showFindForm();
+        });
     }
 
-    criteriaClassCodeFindFormGridClickOK (selectedRows) {
+    criteriaClassCodeFindFormGridClickOK (selectedRows?: GClassCode[]) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].classification) {
             this.ipCommonCriteriaDomain.query.classification = selectedRows[0].classification;
         }
