@@ -20,9 +20,6 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { IpCriteria } from "src/sm_client/app/common/dataservice/domain/ipCriteria.model";
-
-
 
 
 @Component({
