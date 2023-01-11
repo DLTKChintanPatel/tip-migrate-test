@@ -1230,6 +1230,7 @@ import { CaTypeTaskPlanTempRelRequestDTO } from './dto/caTypeTaskPlanTempRelRequ
 import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
+import { SkillLevelOverrideDTO } from './dto/skillLevelOverrideDTO.model';
 
 
 @Injectable({
@@ -3136,6 +3137,10 @@ export class AngularDataService {
 
     getSkillLevelValidation(params: SkillLevelValidationRequestDTO) {
         return this.doPut<SkillLevelValidationResponseDTO>('skillValidation/getSkillLevelValidation', params).pipe(map(response => response.body));
+    }
+
+    checkSkillOverride(params: SkillLevelOverrideDTO) {
+        return this.doPut<GSkillLevelOverrideListResponseDTO>('skillValidation/checkSkillOverride', params).pipe(map(response => response.body));
     }
 
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {

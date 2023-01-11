@@ -77,9 +77,10 @@
                     <label>{{lang.WORK_ORDER_STATUS}}</label>
                     <button type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
                     <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="findFormData.workOrderStatus">
-                        <option value="REL">{{lang.NC_STATUS_REL}}</option>
-                        <option value="WIP">{{lang.WIP}}</option>
-                        <option value="CLS" [disabled]="findFormData.excludeClsWorkOrders">{{lang.NC_STATUS_CLS}}</option>
+                        <option value="REL">{{lang.RELEASED}}</option>
+                        <option value="WIP">{{lang.STARTED}}</option>
+                        <option value="CLS" [disabled]="findFormData.excludeClsWorkOrders">{{lang.CANCELLED}}</option>
+                        <option value="CMP" [disabled]="findFormData.excludeClsWorkOrders">{{lang.COMPLETE}}</option>
                     </select>
                 </div>
             </div>
