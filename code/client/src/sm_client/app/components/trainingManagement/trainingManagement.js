@@ -12,7 +12,7 @@ import controller from './trainingManagementState.controller';
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
 // import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
-import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
+// import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
 
 let trainingManagementComponent = function () {
     return {
@@ -29,7 +29,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
     tmSetup.name,
-    tmCourseTemplate.name,
+    // tmCourseTemplate.name,
     // tmEscalation.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
