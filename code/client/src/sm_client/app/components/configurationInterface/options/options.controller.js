@@ -486,7 +486,6 @@ class optionsController extends configurationInterface {
     keypressOnReceiptDate(e) {
         e.preventDefault();
     }
-
 }
 
 export default optionsController;
