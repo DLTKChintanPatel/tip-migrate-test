@@ -10,9 +10,11 @@ import { procedureToCommonRelationState } from './procedureToCommonRelation.stat
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { FormsModule } from "@angular/forms";
 @NgModule({
   imports: [
     CommonModule,
+    FormsModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationState

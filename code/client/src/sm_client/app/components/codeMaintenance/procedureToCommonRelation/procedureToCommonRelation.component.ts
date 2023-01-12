@@ -10,13 +10,14 @@ import {ProcedureToCommonRelationDomain} from './procedureToCommonRelation.domai
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { ProcedureToCommonRelationCommonController } from './procedureToCommonRelationCommon.controller';
 
 @Component({
 	selector: 'procedure-to-common-relation',
     templateUrl: './procedureToCommonRelation.html'
   })
-export class ProcedureToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
+export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     dataService: DataService;
     vari: any[];
@@ -28,7 +29,7 @@ export class ProcedureToCommonRelation extends BaseComponentController implement
     constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, dataService: DataService,
         procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelation", dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+        super("procedureToCommonRelation", procedureToCommonRelationService, dataService, messageDialogBoxService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
 
         this.domain = procedureToCommonRelationDomain;
         this.dataService = dataService;
@@ -42,6 +43,9 @@ export class ProcedureToCommonRelation extends BaseComponentController implement
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.getProcedureCodeRelData(this.domain.currentSelectedRecord);
+        });
     }
 
     ngOnDestroy(): void {

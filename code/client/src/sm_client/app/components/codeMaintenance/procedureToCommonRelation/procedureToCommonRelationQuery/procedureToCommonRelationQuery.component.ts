@@ -106,7 +106,7 @@ export class ProcedureToCommonRelationQuery extends BaseComponentController impl
     //     //     this.navigateToListTab();
     //     // }
     // }
-    openProcedureFindForm() {
+    openProcedureCodeFindForm() {
         this.procedureCodeFindFormComponent.showFindForm(false);
     }
 

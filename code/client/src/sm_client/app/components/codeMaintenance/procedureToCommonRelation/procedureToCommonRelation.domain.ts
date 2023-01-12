@@ -15,7 +15,7 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { GtCommToCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseDTO.model';
 
 
-export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes;
+export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes | 'PROCEDURE_CHANGED';
 
 @Injectable({
   providedIn: 'root',

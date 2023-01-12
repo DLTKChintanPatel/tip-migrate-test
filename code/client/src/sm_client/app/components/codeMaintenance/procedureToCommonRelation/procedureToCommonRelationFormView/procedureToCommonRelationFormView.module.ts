@@ -5,12 +5,20 @@ import { procedureToCommonRelationFormViewState } from './procedureToCommonRelat
 import { ProcedureToCommonRelationFormView } from './procedureToCommonRelationFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { CommonModule } from '@angular/common';
+import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 
 @NgModule({
   imports: [
+    CommonModule,
     FormsModule,
+    GridModule,
+    DxTextBoxModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
+    CommonCriteriaFindFormModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationFormViewState

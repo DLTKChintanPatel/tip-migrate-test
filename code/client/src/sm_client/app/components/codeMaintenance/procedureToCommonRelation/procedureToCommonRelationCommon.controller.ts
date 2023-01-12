@@ -11,6 +11,7 @@ import { FactoryToDefectRelationDomain } from '../../nonconformance/ncAdministra
 import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';
+import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -25,13 +26,13 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
         this.messageDialogBoxService = messageDialogBoxService;
     }
     
-   /* getFactoryCodeRelData(factoryData: NcGeneralContractDataDTO) {
-        this.fetchFactoryToDefectRelDataFromDb(factoryData).then(success => {
+   getProcedureCodeRelData(procedureData: GtCommCodeReponseDTO) {
+        this.fetchProcedureToCommonRelationListFromDb(procedureData).then(success => {
             if (success) {
-                this.domain.dispatchEvent("FACTORY_CHANGED");
+                this.domain.dispatchEvent("PROCEDURE_CHANGED");
             }
         });
-    } */
+    } 
 
     fetchProcedureToCommonRelationListFromDb(commonCode: any) {
         if (objectIsEmpty(commonCode)) {

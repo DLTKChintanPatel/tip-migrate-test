@@ -47,8 +47,8 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openDefectCodeFindForm(options.rowIndex)">
+           class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCriteriaFindForm(options.rowIndex)">
         </i>
     </div>
 </ng-template>
@@ -60,7 +60,8 @@
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openDefectCodeFindForm(options.rowIndex)"> // !: TO-DO Edit
+            (click)="openCommonCriteriaFindForm(options.rowIndex)">
         </i>
     </div>
 </ng-template>
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
