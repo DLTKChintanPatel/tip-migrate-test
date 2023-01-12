@@ -1220,6 +1220,8 @@ import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.model';
 import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
+import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
+import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5146,6 +5148,14 @@ export class AngularDataService {
 
     getInspectMachineFuncResponse(url?: string, params?: any) {
         return this.doGetFromExternalUrl(url, params, true);
+    }
+
+    getIpGlobalParamsHistoryList(params: BaseRequestDTO) {
+        return this.doPut<IpSetupListResponseDTO>('ipsetup/getIpSetupHistoryList', params);
+    }
+
+    saveUpdateIpSetupRecord(params: IpSetupUpdateRequestDTO) {
+        return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
 
 }

@@ -1,6 +1,4 @@
-import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -19,7 +17,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import IpDefaultCriteriaController from "./ipDefaultCriteria.controller";
+import IpDefaultCriteriaController from './ipDefaultCriteria.controller';
 
 
 @Component({
@@ -54,7 +52,7 @@ export default class IpDefaultCriteria extends IpDefaultCriteriaController imple
     methodList: GSamplePlans[];
     methodElementArrayList: string[];
     levelList: GSampleLevels[];
-    levelElementArrayList: string[];
+    levelElementArrayList: elementType[];
     okExecute: string;
     aqlArrayList: aqlType[] = [];
     aqlDisable : boolean;
@@ -118,7 +116,7 @@ export default class IpDefaultCriteria extends IpDefaultCriteriaController imple
     
     ngOnInit() {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
+        this.ipDefaultCriteriaDomain.onBusinessUnitUpdated(this.userData);
     }
 
     ngAfterViewInit() {
@@ -918,4 +916,9 @@ export default class IpDefaultCriteria extends IpDefaultCriteriaController imple
 type aqlType = {
     order?: number,
     aql?: string
+}
+
+type elementType = {
+    value?: string,
+    label?: string
 }

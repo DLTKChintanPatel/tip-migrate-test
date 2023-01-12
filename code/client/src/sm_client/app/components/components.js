@@ -1,4 +1,4 @@
-// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
+// LINT_TAG CCB0D451A474235892CD4019665F826D337C95F288DA907152808714D6E504E7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -85,7 +85,7 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
-import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
+// import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
@@ -253,7 +253,7 @@ export default angular.module('app.components', [
     //riPriorityByProject.name,
     // 'app.dmescalation',
     'app.approvalgroup',
-    'app.ipglobalparams',
+    // 'app.ipglobalparams',
     'app.iptypeparams',
     // 'app.ipdefaultcriteria',
     'app.ipmaintenance',

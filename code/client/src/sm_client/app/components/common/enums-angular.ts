@@ -692,6 +692,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
      REQUIRED_TOOLS_GRID_CONTAINER = "requiredToolsGridContainer",
      REQUIRED_TOOLS_GENERIC_NAME = "requiredToolsGenericName",
 
+    IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer",
+    IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

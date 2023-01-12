@@ -78,6 +78,7 @@ import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepart
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
+import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 
 
 @NgModule({
@@ -159,7 +160,8 @@ import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCrit
     DmDepartmentToApprovalRelationModule,
     CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
-    IpDefaultCriteriaModule
+    IpDefaultCriteriaModule,
+    IpGlobalParamsModule,
   ],
   entryComponents: []
 })
