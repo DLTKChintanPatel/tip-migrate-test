@@ -7,8 +7,9 @@ import { CommonModule } from '@angular/common';
 import {GenericCodeMaintenanceQueryModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import {GenericCodeMaintenanceQueryButtonRowModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import {CountryCodeFindFormModule} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
-import RiPartGroupQuery from "./riPartGroupQuery.component";
+
 import {riPartGroupQueryState} from "./riPartGroupQuery.state";
+import {RiPartGroupQuery} from "./riPartGroupQuery.component";
 
 
 
@@ -24,6 +25,7 @@ import {riPartGroupQueryState} from "./riPartGroupQuery.state";
                 riPartGroupQueryState
             ]
         }),
+        DxCheckBoxModule,
     ],
     declarations: [RiPartGroupQuery]
 })
