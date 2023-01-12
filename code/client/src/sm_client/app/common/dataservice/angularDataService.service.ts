@@ -1223,6 +1223,9 @@ import { ImSetupResponseDTO } from './dto/imSetupResponseDTO.model';
 import { TcmFilteredWorkOrderBomRequestDTO } from './dto/tcmFilteredWorkOrderBomRequestDTO.model';
 import { TcmFilteredWorkOrderBomResponseDTO } from './dto/tcmFilteredWorkOrderBomResponseDTO.model';
 
+import {RiPartGrpToCommonCritListResponseDTO} from "./dto/RiPartGrpToCommonCritListResponseDTO.model";
+import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "./dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
+import {RiPartGrpToCommonCritListRequestDTO} from "./dto/RiPartGrpToCommonCritListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -5101,6 +5104,13 @@ export class AngularDataService {
 
     getTcmImSetup(params: BaseRequestDTO) {
         return this.doPut<ImSetupResponseDTO>('tcm/getImSetup', params);
+    }
+
+    riPartGrpToCommonCritSaveOrUpdate(params: RiPartGrpToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/riPartGrpToCommonCritSaveOrUpdate', params);
+    }
+    getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
     }
 }
 

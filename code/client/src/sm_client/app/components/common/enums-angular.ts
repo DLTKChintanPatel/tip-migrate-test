@@ -674,6 +674,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
+
+//RI > Part Group To Common Relation
+    RI_PART_GROUP_GRID_CONTAINER     = 'riPartGroupListGridContainer',
+    RI_PART_GROUP_GENERIC_NAME  = 'riPartGroupListGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -7,7 +7,7 @@ import {RiPartGroupQueryRequestDTO} from "../../../../common/dataservice/dto/riP
 import {map} from "rxjs/operators";
 import {
     RiPgrpToComCritRequestDTO
-} from "../../../../common/dataservice/dto/riPgrpToComCritRequestDTO.model.ts.model";
+} from "../../../../common/dataservice/dto/riPgrpToComCritRequestDTO.model";
 import {RiPgrpToComCritDTO} from "../../../../common/dataservice/dto/riPgrpToComCritDTO.model";
 import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
 import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "../../../../common/dataservice/dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
