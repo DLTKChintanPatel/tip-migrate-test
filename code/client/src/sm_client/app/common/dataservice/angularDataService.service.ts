@@ -1259,6 +1259,17 @@ import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropD
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import { ExportLicenseAuditTrailListResponseDTO } from './dto/exportLicenseAuditTrailListResponseDTO.model';
+import { ExportLicenseGetRequestDTO } from './dto/exportLicenseGetRequestDTO.model';
+import { ExportLicenseGetResponseDTO } from './dto/exportLicenseGetResponseDTO.model';
+import { ExportLicenseListDTO } from './dto/exportLicenseListDTO.model';
+import { ExportLicenseQueryRequestDTO } from './dto/exportLicenseQueryRequestDTO.model';
+import { ExportLicenseUpdateRequestDTO } from './dto/exportLicenseUpdateRequestDTO.model';
+import { ExportLicenseUpdateResponseDTO } from './dto/exportLicenseUpdateResponseDTO.model';
+import { SnBomLowerRequestDTO } from './dto/snBomLowerRequestDTO.model';
+import { SnBOMResponseListDTO } from './dto/snBOMResponseListDTO.model';
+import { TcBOMUpperRequestDTO } from './dto/tcBOMUpperRequestDTO.model';
+import { TcBOMUpperResponseDTO } from './dto/tcBOMUpperResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5314,5 +5325,28 @@ export class AngularDataService {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
 
+    saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
+        return this.doPut<ExportLicenseUpdateResponseDTO>('exportLicense/update', params);
+    }
+
+    getExportLicenseQueryResult(params: ExportLicenseQueryRequestDTO) {
+        return this.doPut<ExportLicenseListDTO>('exportLicense/query', params);
+    }
+
+    getTraceableBOMUpper(params: TcBOMUpperRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpper', params);
+    }
+
+    getAllLowerLevelPartList(params: SnBomLowerRequestDTO) {
+        return this.doPut<SnBOMResponseListDTO>('tc/getSnBOMLower', params);
+    }
+
+    getExportLicenseData(params: ExportLicenseGetRequestDTO) {
+        return this.doPut<ExportLicenseGetResponseDTO>('exportLicense/get', params);
+    }
+
+    getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
+        return this.doPut<ExportLicenseAuditTrailListResponseDTO>('exportLicense/auditTrailList', params);
+    }
 }
 
