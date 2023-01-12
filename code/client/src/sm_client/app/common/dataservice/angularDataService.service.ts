@@ -1230,6 +1230,10 @@ import { CaTypeTaskPlanTempRelRequestDTO } from './dto/caTypeTaskPlanTempRelRequ
 import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
+import { IpProcessToCommonCriteriaRequestDTO } from './dto/ipProcessToCommonCriteriaRequestDTO.model';
+import { IpProcessToCommonCriteriaListResponseDTO } from './dto/ipProcessToCommonCriteriaListResponseDTO.model';
+import { IpProcessToCommonCriteriaResponseDTO } from './dto/ipProcessToCommonCriteriaResponseDTO.model';
+import { IpProcessToCommonCriteriaListRequestDTO } from './dto/ipProcessToCommonCriteriaListRequestDTO.model';
 
 
 @Injectable({
@@ -5145,6 +5149,26 @@ export class AngularDataService {
 
     deleteCaTypeTaskPlanTempRelRecord(params: CaTypeTaskPlanTempRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    getIpProcessToCommonCriteriaList(params: IpProcessToCommonCriteriaRequestDTO) {
+        return this.doPut<IpProcessToCommonCriteriaListResponseDTO>('getIpProcessToCommonCriteriaList', params);
+    }
+
+    getIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
+        return this.doPut<IpProcessToCommonCriteriaResponseDTO>('getIpProcessToCommonCriteria', params);    
+    }
+
+    saveOrUpdateIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListResponseDTO) {
+        return this.doPut<BaseDTO>('createOrUpdateIpProcessToCommonCriteria', params);
+    }
+
+    saveMultipleIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleIpProcessToCommonCriteria', params);
+    } 
+
+    deleteIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('deleteIpProcessToCommonCriteria', params);
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
+// LINT_TAG 856D3295CB97EE157AA758B10E0300956F732035474C2DBE4C491928E7534C10
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -51,7 +51,7 @@ import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
-import './processToCommonRelation/processToCommonRelation';
+// import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -224,7 +224,7 @@ export default angular.module('app.components', [
     'app.operationtocommonrelation',
     'app.partgrouptocommonrelation',
     'app.ipcommoditytocommonrelation',
-    'app.processtocommonrelation',
+    // 'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
     'app.workinstruction',
