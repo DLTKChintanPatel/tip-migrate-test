@@ -75,6 +75,11 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
+import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
+import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
+import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
+import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
+import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 
 @NgModule({
   imports: [
@@ -152,7 +157,12 @@ import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepart
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
-    DmDepartmentToApprovalRelationModule
+    DmDepartmentToApprovalRelationModule,
+  SupplierManagementModule,
+ CommodityToCommonRelationModule,
+    IpCommonCriteriaModule,
+    IpDefaultCriteriaModule,
+    IpGlobalParamsModule,
   ],
   entryComponents: []
 })
