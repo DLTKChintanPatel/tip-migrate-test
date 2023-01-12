@@ -162,7 +162,9 @@
 
 <tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat>  -->
 
-<tip-condition-format [lang]="vari[0]" moduleType="NC" [isQueryViewOnly]="false"></tip-condition-format>
+<tip-condition-format [lang]="vari[0]" moduleType="NC" [isQueryViewOnly]="false"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>
 
 <tip-location-find-form lang="vari[0]" pagescope="vm" moduleType="NC" *ngIf="locationFindForm.componentLoaded" 
     (onOkClicked)="locationFindFormGridClickOK($event)" (onCancelClicked)="locationFindFormClickCancel()"></tip-location-find-form>

@@ -7,6 +7,7 @@ import { TipQaUiModule } from "../../tip-qa-ui/tip-qa-ui.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { DxColorBoxModule } from "devextreme-angular/ui/color-box";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -16,7 +17,8 @@ import { DxColorBoxModule } from "devextreme-angular/ui/color-box";
         GridModule,
         LoginIdFindFormModule,
         NotificationTemplateFindFormModule,
-        DxColorBoxModule
+        DxColorBoxModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [TipConditionFormatDetailComponent],
     exports: [

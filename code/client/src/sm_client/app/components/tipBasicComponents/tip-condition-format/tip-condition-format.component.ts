@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType } from './tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -24,7 +24,8 @@ export class TipConditionFormatComponent implements OnInit {
     @Input() isQueryViewOnly: boolean;
     @Input() moduleType: string;
     @Input() currentDate: Date;
-    @Output() refresh = new EventEmitter();
+    @Output() onContentReady = new EventEmitter<ConditionFormatEvent>();
+    @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
 	userData: any;
 	showList: boolean = true;
 	setupParams: ConditionalFormatSetupResultDTO;
@@ -82,6 +83,7 @@ export class TipConditionFormatComponent implements OnInit {
                 this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
+                this.onContentReady.emit({"conditionList": this.conditionFormatListComponent.getFormattingConditions()});
             }
         });
     }
@@ -136,10 +138,10 @@ export class TipConditionFormatComponent implements OnInit {
                 this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
-                this.showList = true;
-                if (this.refresh) {
-                    this.refresh.emit();
+                if (this.onConditionUpdated) {
+                    this.onConditionUpdated.emit({"conditionList": this.conditionFormatListComponent.getFormattingConditions()});
                 }
+                this.showList = true;
             }
         });
     }
@@ -468,6 +470,8 @@ export class TipConditionFormatComponent implements OnInit {
                 });
         }
     }
-
     
+    conditionUpdated($event: ConditionFormatEvent) {
+        this.onConditionUpdated.emit($event);
+    }
 }

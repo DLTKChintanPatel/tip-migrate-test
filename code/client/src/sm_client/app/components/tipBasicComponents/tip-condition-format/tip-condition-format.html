@@ -12,7 +12,8 @@
                         <div [hidden]="!showList"><h4>{{lang["SAVED_CONDITIONS"]}}</h4>
                             <tip-condition-format-list
                                 [moduleType]="moduleType" [isQueryViewOnly]="isQueryViewOnly" [lang]="lang" [columns]="columns" (add)="addCondition()" 
-                                (edit)="editCondition($event)" (clone)="cloneCondition($event)" (hide)="hideModal()" (enable)="enableCondition($event)">
+                                (edit)="editCondition($event)" (clone)="cloneCondition($event)" (hide)="hideModal()" (enable)="enableCondition($event)"
+                                (onConditionUpdated)="conditionUpdated($event)">
                             </tip-condition-format-list>
                         </div>
                         <div [hidden]="showList">

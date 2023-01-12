@@ -36,6 +36,7 @@ import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent, ConditionalFormatItem } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 
 @Component({
     templateUrl: './ncList.html',
@@ -57,7 +58,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     selectedCheckedStatus: string = null;
     clickTimer: number = null;
     lastRowCLickedId: number = null;
-    formattingConditions: any[] = [];
+    formattingConditions: ConditionalFormatItem[] = [];
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
@@ -1042,7 +1043,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-    processFormatGroup(group: any, data: NcSQMListDTO): boolean {
+    processFormatGroup(group: ConditionFormatDetailsType, data: NcSQMListDTO): boolean {
         $log.info("processFormatGroup", group);
         let relation = group.relation;
         let conditions = group.conditions;
@@ -1050,10 +1051,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
             for (let i = 0; i < conditions.length; i++) {
                 let obj = conditions[i];
                 let res: boolean;
-                if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
+                if (obj.hasOwnProperty('conditions')) {
+                    res = this.processFormatGroup(obj as ConditionFormatDetailsType, data);
                 } else {
-                    res = this.processFormatCriteria(obj, data);
+                    res = this.processFormatCriteria(obj as ConditionFormatConditionType, data);
                 }
                 if (!res) {
                     return false;
@@ -1064,10 +1065,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
             for (let i = 0; i < conditions.length; i++) {
                 let obj = conditions[i];
                 let res: boolean;
-                if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
+                if (obj.hasOwnProperty('conditions')) {
+                    res = this.processFormatGroup(obj as ConditionFormatDetailsType, data);
                 } else {
-                    res = this.processFormatCriteria(obj, data);
+                    res = this.processFormatCriteria(obj as ConditionFormatConditionType, data);
                 }
                 if (res) {
                     return true;
@@ -1077,7 +1078,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-    nextEscDateProcess(lval: string, compare: string, rarr: any[]): boolean {
+    nextEscDateProcess(lval: string, compare: string, rarr: (string | number)[]): boolean {
         let res = false;
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
@@ -1114,7 +1115,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         return res;
     }
 
-    numberProcess(lval: string, compare: string, rarr: any[]): boolean {
+    numberProcess(lval: string, compare: string, rarr: (string | number)[]): boolean {
         let res = false;
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
@@ -1146,7 +1147,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         return res;
     }
 
-    processFormatCriteria(crit: any, data: NcSQMListDTO): boolean {
+    processFormatCriteria(crit: ConditionFormatConditionType, data: NcSQMListDTO): boolean {
         $log.info("processFormatCriteria: ", crit, data);
         let arr = crit.criteriaValue;
         if (isNullOrUndefined(arr)) {
@@ -1174,9 +1175,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 }
             case "ncStatus":
                 if (data.ncStatus) {
-                    let obj = arr.find(function (o) {
-                        return o == data.ncStatus;
-                    });
+                    let obj = (arr as string[]).find((o) => o == data.ncStatus);
                     switch (crit.operationValue) {
                         case "INLIST6":
                             if (obj) {
@@ -1269,5 +1268,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         }
         return true;
+    }
+
+    formatConditionsUpdated(e: ConditionFormatEvent) {
+        this.formattingConditions = e.conditionList;
+        this.ncListGrid.getGridInstance().refresh();
     }
 }

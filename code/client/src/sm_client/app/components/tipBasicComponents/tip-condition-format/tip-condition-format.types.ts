@@ -44,4 +44,6 @@ export type ConditionFormatColumnSrcType = {
 
 export type ConditionEditType = "gears" | "mobile";
 
+export type ConditionFormatEvent = {"conditionList": ConditionalFormatItem[]};
+
 

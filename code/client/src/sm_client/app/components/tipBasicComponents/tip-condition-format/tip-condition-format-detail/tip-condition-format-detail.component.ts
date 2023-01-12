@@ -929,6 +929,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 result = element.dataSource[element.bindValue];
                 break;
             }
+            case "number": {
+                result.push(Number(element.dataSource[element.bindValue]));
+                break;
+            }
             default: {
                 result.push(element.dataSource[element.bindValue]);
                 break;

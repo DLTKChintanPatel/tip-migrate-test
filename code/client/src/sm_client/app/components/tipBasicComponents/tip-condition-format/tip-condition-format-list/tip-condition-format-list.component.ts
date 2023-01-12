@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
-import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, ConditionEditType } from '../tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, ConditionEditType, ConditionFormatEvent } from '../tip-condition-format.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,6 +23,7 @@ export class TipConditionFormatListComponent {
     @Output() clone = new EventEmitter<ConditionalFormatItem>();
     @Output() hide = new EventEmitter();
     @Output() enable = new EventEmitter<ConditionalFormatItem>();
+    @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
 
     savedConditions: ConditionalFormatItem[] = [];
     currentCondition: ConditionalFormatItem = null;
@@ -107,7 +108,7 @@ export class TipConditionFormatListComponent {
     removeCondition(condition: ConditionalFormatItem): void {
         $log.info("removeCF: ", condition);
         this.currentCondition = lodash.cloneDeep(condition);
-        showModal("deleteConditionModal");
+        showModal("#deleteConditionModal");
     }
 
     deleteCondition(): void {
@@ -121,6 +122,7 @@ export class TipConditionFormatListComponent {
                 this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.populateConditionsList(data.list, data.recipientList);
+                this.onConditionUpdated.emit({"conditionList": this.savedConditions});
             }
         });
     }
