@@ -52,7 +52,7 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
     }
 
     activate() {
-
+        this.buIndependent = false; 
         this.critRecord = {};
         this.recordCreationInProcess = false;
         this.modifiedCritRecord = null;

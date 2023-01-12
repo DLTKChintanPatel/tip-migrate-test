@@ -54,7 +54,7 @@ export default class IpDefaultCriteria extends IpDefaultCriteriaController imple
     methodList: GSamplePlans[];
     methodElementArrayList: string[];
     levelList: GSampleLevels[];
-    levelElementArrayList: any[];
+    levelElementArrayList: string[];
     okExecute: string;
     aqlArrayList: aqlType[] = [];
     aqlDisable : boolean;
@@ -118,6 +118,7 @@ export default class IpDefaultCriteria extends IpDefaultCriteriaController imple
     
     ngOnInit() {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngAfterViewInit() {
