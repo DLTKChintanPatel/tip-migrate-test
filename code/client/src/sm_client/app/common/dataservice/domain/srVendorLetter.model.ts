@@ -1,4 +1,4 @@
-import { DomainBase } from '../domain/domainBase.model';
+import { DomainBase } from './domainBase.model';
 export interface SrVendorLetter extends DomainBase {
     srVendorLetterPk?: number;
     configName?: string;
@@ -66,15 +66,15 @@ export interface SrVendorLetter extends DomainBase {
     monthsDeliveryHist?: string;
     monthsChartHist?: string;
     monthsBlendedHist?: string;
-    periodsMonthDetail?: byte;
-    periodsYearMonth?: byte;
-    periodsCaSummary?: byte;
-    periodsNcSummary?: byte;
-    periodsDelvryWindow?: byte;
-    periodsBlendedRating?: byte;
-    periods6MonthTrend?: byte;
-    periodsDeliveryDtl?: byte;
-    periodsDelvryChart?: byte;
-    periodsQualityChart?: byte;
+    periodsMonthDetail?: number;
+    periodsYearMonth?: number;
+    periodsCaSummary?: number;
+    periodsNcSummary?: number;
+    periodsDelvryWindow?: number;
+    periodsBlendedRating?: number;
+    periods6MonthTrend?: number;
+    periodsDeliveryDtl?: number;
+    periodsDelvryChart?: number;
+    periodsQualityChart?: number;
     useAsPortalDefault?: string;
 }

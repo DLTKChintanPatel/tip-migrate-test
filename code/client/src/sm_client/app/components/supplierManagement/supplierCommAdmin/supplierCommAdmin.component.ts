@@ -1,41 +1,29 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
-
-import {UIRouter} from '@uirouter/angular';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminService} from './supplierCommAdmin.service';
 import {SupplierCommAdminDomain} from './supplierCommAdmin.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import SupplierManagementController from "../supplierManagement.controller";
+import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.controller";
+import {SupplierCommunicationSaveRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
+import {SupplierCommunicationDuplicateCheckRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 
 @Component({
-	selector: 'supplier-comm-admin',
+    selector: 'supplier-comm-admin',
     templateUrl: './supplierCommAdmin.html'
-  })
-export class SupplierCommAdmin extends SupplierManagementController implements OnInit, OnDestroy{
+})
+export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;
-    dataService: DataService;
-    vari: any[];
     domain: SupplierCommAdminDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     tipSharedService: TipSharedService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(supplierCommAdminService: SupplierCommAdminService, dataService: DataService,
-        supplierCommAdminDomain: SupplierCommAdminDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdmin", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminService: SupplierCommAdminService, supplierCommAdminDomain: SupplierCommAdminDomain,
+                tipSharedService: TipSharedService) {
+        super("supplierCommAdmin", supplierCommAdminDomain, tipSharedService);
 
         this.domain = supplierCommAdminDomain;
-        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.supplierCommAdminService = supplierCommAdminService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
         this.tipSharedService = tipSharedService;
     }
 
@@ -48,23 +36,14 @@ export class SupplierCommAdmin extends SupplierManagementController implements O
         super.onDestroy();
     }
 
-    getIsScreenReadOnly() {
-        return lodash.get(this.userData, 'menuAccessMap.SRfrmSrLetterText468.accessType') != 'E';
-    }
-
-    updateField() {
-        this.domain.recordEdited = true;
-    }
-
     getNewLetterType() {
-        this.supplierCommAdminService.newRecord = true;
-        this.supplierCommAdminService.isLetterReadOnly = false;
+        this.domain.newRecord = true;
         this.domain.resetCommAdminData();
         this.domain.resetLetterSetupQmData();
         this.domain.resetCommAdminMemoData();
-        this.domain.commAdminData.businessUnit = this.userData.businessUnit;
+        this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
         this.domain.letterSetupQmData.businessUnit = this.userData.businessUnit;
-        this.headerButtonRowComponent.navToTab("header");
+        this.navToTab("header");
     }
 
     openDeleteConfirm() {
@@ -77,57 +56,107 @@ export class SupplierCommAdmin extends SupplierManagementController implements O
     }
 
     deleteLetterType() {
-        this.supplierCommAdminService.newRecord = false;
-        var params = {
-            "letterSetup":   this.supplierCommAdminService.commAdminData,
-            "letterSetupQm": this.supplierCommAdminService.letterSetupQmData
+        this.domain.newRecord = false;
+        let params: SupplierCommunicationSaveRequestDTO = {
+            "letterSetup": this.domain.currentSelectedRecord,
+            "letterSetupQm": this.domain.letterSetupQmData
         };
         this.supplierCommAdminService.deleteLetterSetup(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (data.isSuccess) {
-                    let idx = this.domain.letterSetupData.findIndex(row => row.configName == this.supplierCommAdminService.commAdminData.configName);
-                    if (idx >= 0) {
-                        this.supplierCommAdminService.letterSetupData.splice(idx, 1);
-                        if (this.supplierCommAdminService.letterSetupData.length == 0) {
-                            this.supplierCommAdminService.reset();
-                            this.supplierCommAdminService.recordEdited = false;
-                            this.supplierCommAdminService.isLetterReadOnly = false;
-                        } else if (idx < this.supplierCommAdminService.letterSetupData.length) {
-                            this.supplierCommAdminService.commAdminData = this.supplierCommAdminService.letterSetupData[idx];
-                        } else {
-                            idx = this.supplierCommAdminService.letterSetupData.length - 1;
-                            this.supplierCommAdminService.commAdminData = this.supplierCommAdminService.letterSetupData[idx];
-                        }
+                    this.removeFromGrid();
+                }
+            });
+    }
+
+    removeFromGrid() {
+        this.domain.getCurrentGridResults().splice(this.domain.getCurrentRecordIndex(), 1);
+        this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
+        if (this.domain.getCurrentGridResults().length == 0) {
+            this.domain.setCurrentRecordIndex(0);
+            this.domain.setCurrentSelectedRecord(null);
+            this.navToTab('letterlist');
+        } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
+            this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
+        }
+        this.domain.dataGrid.getGridInstance().deselectAll();
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
+
+    setRecord(record: any) {
+        this.domain.setCurrentSelectedRecord(record);
+    }
+
+    saveLetterType() {
+        let changesMade = this.domain.recordEdited || this.domain.commAdminMemoData.updateAddressText ||
+            this.domain.commAdminMemoData.updateIntroText || this.domain.commAdminMemoData.updateTrendsText ||
+            this.domain.commAdminMemoData.updateGoalsText || this.domain.commAdminMemoData.updateCloseText;
+        if (changesMade) {
+            if (this.domain.newRecord) {
+                this.domain.currentSelectedRecord.configName = this.domain.currentSelectedRecord.configName.toUpperCase();
+                this.domain.letterSetupQmData.configName = this.domain.currentSelectedRecord.configName;
+                let typeParams: SupplierCommunicationDuplicateCheckRequestDTO = {
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "configName": this.domain.currentSelectedRecord.configName
+                };
+                this.supplierCommAdminService.checkForDuplicateLetterType(typeParams).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.processSaveLetterType();
                     }
-                    angular.element('#tabLetterList').trigger('click');
+                });
+            } else {
+                this.processSaveLetterType();
+            }
+        }
+    }
+
+    processSaveLetterType() {
+        let params: SupplierCommunicationSaveRequestDTO = {
+            "letterSetup": this.domain.currentSelectedRecord,
+            "letterSetupQm": this.domain.letterSetupQmData,
+            "memoText": this.domain.commAdminMemoData,
+            "loginId": this.userData.loginId,
+            "databaseType": this.userData.setupObj.dbType,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.supplierCommAdminService.saveLetterSetup(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                if (data.isSuccess) {
+                    this.domain.commAdminMemoData.updateAddressText = false;
+                    this.domain.commAdminMemoData.updateIntroText = false;
+                    this.domain.commAdminMemoData.updateTrendsText = false;
+                    this.domain.commAdminMemoData.updateGoalsText = false;
+                    this.domain.commAdminMemoData.updateCloseText = false;
+                    if (this.domain.newRecord) {
+                        this.domain.letterSetupQmData = data.letterSetupQm;
+                        this.domain.currentSelectedRecord = data.letterSetup;
+                    }
+                    this.domain.newRecord = false;
+                    this.domain.recordEdited = false;
+                    this.domain.origCommAdminData = JSON.stringify(this.domain.currentSelectedRecord);
+                    this.domain.origCommAdminMemoData = JSON.stringify(this.domain.commAdminMemoData);
+                    this.domain.origLetterSetupQmData = JSON.stringify(this.domain.letterSetupQmData);
                 }
             });
     }
 
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SUPPLIER_COMM_ADMIN);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
+    cancelChanges() {
+        this.domain.newRecord = false;
+        this.domain.recordEdited = false;
+        this.domain.currentSelectedRecord = JSON.parse(this.domain.origCommAdminData);
+        this.domain.commAdminMemoData = JSON.parse(this.domain.origCommAdminMemoData);
+        this.domain.letterSetupQmData = JSON.parse(this.domain.origLetterSetupQmData);
     }
 
-    deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
-    }
-            
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    isConfigDisabled() {
+        return this.isFieldReadOnly() || !this.domain.newRecord;
     }
 }

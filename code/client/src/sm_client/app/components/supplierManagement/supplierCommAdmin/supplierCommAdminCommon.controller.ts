@@ -1,34 +1,16 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-
-import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { ChLetterTypeDomain } from "./chLetterType.domain";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
+import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SupplierCommAdminDomain} from "./supplierCommAdmin.domain";
+import $log from "hlog";
 
 export class SupplierCommAdminCommonController extends BaseComponentController {
     domain: SupplierCommAdminDomain;
-    checkBoxes: string[];
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+
+    constructor(name: string, supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, supplierCommAdminDomain, tipSharedService);
         this.domain = supplierCommAdminDomain;
         this.setAccess();
-        this.checkBoxes = [
-            'showAddress',
-            'showReportedBy',
-            'showCustomerName',
-            'showSalutation',
-            'showIncident',
-            'showIntroduction',
-            'showComplimentaryClose',
-            'showAuthor',
-            'showAuthorTitle',
-            'showSignature',
-            'showInvestigationSummary',
-            'showClosing'
-        ];
     }
 
     navToTab(tabName: string) {
@@ -39,7 +21,7 @@ export class SupplierCommAdminCommonController extends BaseComponentController {
     }
 
     isFieldReadOnly() {
-        return this.domain.isScreenViewOnly() ||
+        return this.domain.isViewOnly() ||
             (this.domain.newRecord == false &&
                 (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
@@ -50,32 +32,50 @@ export class SupplierCommAdminCommonController extends BaseComponentController {
     setAccess() {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
-            this.domain.setScreenViewOnly(false);
+            this.domain.setViewOnly(false);
         } else {
-            this.domain.setScreenViewOnly(true);
+            this.domain.setViewOnly(true);
         }
-    }
-
-    setRecord(record: any) {
-        this.domain.setCurrentSelectedRecord(record);
-        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     valueChanged() {
         this.domain.recordEdited = true;
     }
 
-    buttonValueChanged(data) {
-        if(data.event) {
-            this.domain.recordEdited = true;
-        }
+    isRecordEdited() {
+        return this.domain.newRecord || this.domain.recordEdited;
     }
 
-    convertStringToBoolean(data) {
-        this.checkBoxes.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == 'T' ? true : false;
-        });
-        return data;
+    checkShouldPreventStateChange(leavingState: string, goingToState: string) {
+        let shouldPreventStateChange = false;
+        let supplierLetterTabList = ['commLetterList', 'commHeader', 'commIntro', 'commBody',
+            'commChart', 'commClosing'];
+        if (supplierLetterTabList.indexOf(this.name) != -1) {
+            let allowedState = ['app.suppliermanagement.suppliercommadmin.header', 'app.suppliermanagement.suppliercommadmin.introduction',
+                'app.suppliermanagement.suppliercommadmin.bodytext', 'app.suppliermanagement.suppliercommadmin.chart', 'app.suppliermanagement.suppliercommadmin.closing'];
+            shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
     }
-    
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
+                if (shouldPreventStateChange) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
 }

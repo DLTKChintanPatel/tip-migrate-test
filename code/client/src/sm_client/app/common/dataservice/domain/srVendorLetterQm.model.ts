@@ -1,4 +1,4 @@
-import { DomainBase } from '../domain/domainBase.model';
+import { DomainBase } from './domainBase.model';
 export interface SrVendorLetterQm extends DomainBase {
     configName?: string;
     businessUnit?: string;

@@ -1,13 +1,9 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
-import { BodytextService } from './bodytext.service';
-import { SupplierCommAdminDomain } from '../supplierCommAdmin.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { DxHtmlEditorComponent } from "devextreme-angular";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../utils/dxUtils/dxHtmlUtils";
-import { SupplierCommAdminCommonController } from "../supplierCommAdminCommon.controller";
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
+import {DxHtmlEditorComponent} from "devextreme-angular";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 
 @Component({
     selector: 'supplier-comm-admin-body-text',
@@ -19,10 +15,8 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
     @ViewChild("trendsParagraphTextEditor") trendsParagraphTextEditor: DxHtmlEditorComponent;
     @ViewChild("goalsTextEditor") goalsTextEditor: DxHtmlEditorComponent;
 
-    constructor(supplierCommAdminFormViewService: BodytextService, dataService: DataService,
-                supplierCommAdminDomain: SupplierCommAdminDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdminFormView", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
+        super("commBody", supplierCommAdminDomain, tipSharedService);
 
         this.domain = supplierCommAdminDomain;
     }
@@ -35,7 +29,7 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setTrendsParagraphTextEditor();
         this.setDisplayGoalsTextEditor();
     }
@@ -81,7 +75,7 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
     }
 
     isReceiverDetailsDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showDeliveryDtl == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showDeliveryDtl == 'F';
     }
 
     isPODetailsDisabled() {
@@ -89,30 +83,30 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
     }
 
     isYearMonthDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showYearMonth == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showYearMonth == 'F';
     }
 
     isOneMonthRatingHistoryDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.show6MonthTrend == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.show6MonthTrend == 'F';
     }
 
     isCASummaryDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showCaSummary == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showCaSummary == 'F';
     }
 
     isBlendedRatingDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showBlendedRating == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showBlendedRating == 'F';
     }
 
     isNCSummaryDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showNcSummary == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showNcSummary == 'F';
     }
 
     isTrendsParagraphTextEditorReadOnly() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showTrendsMtsn == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showTrendsMtsn == 'F';
     }
 
     isDisplayGoalsTextEditorReadOnly() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showGoalsMtsn == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showGoalsMtsn == 'F';
     }
 }

@@ -1,29 +1,23 @@
 // LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
-import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
-import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import {Injectable} from '@angular/core';
+import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
 import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {
-    CustomTabInfoListSettings,
-    GenericCodeMaintenanceUtils
-} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {CODE_MAINTENANCE_TABS} from "../../common/enums-angular";
+import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {SrVendorLetter} from "../../../common/dataservice/domain/srVendorLetter.model";
 
 export type SupplierCommAdminDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
-export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdminDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, SupplierCommAdminDomainEventTypes> {
+export class SupplierCommAdminDomain implements DomainInterface {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (SrVendorLetter) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: SrVendorLetter;
+    originalGridData: (SrVendorLetter) [];
     newRecord: boolean;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -31,22 +25,18 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    screenViewOnly: boolean;
-
-
-
-
-    commAdminMemoData: (commAdminMemoDataType);
-    letterSetupQmData: (letterSetupQmDataType);
-    commAdminData: (commAdminDataType);
-
+    viewOnly: boolean;
+    commAdminMemoData: (CommAdminMemoDataType);
+    letterSetupQmData: (LetterSetupQmDataType);
+    origCommAdminData: any;
+    letterSetupData: any;
+    origCommAdminMemoData: any;
+    origLetterSetupQmData: any;
     customTabSettings: CustomTabInfoListSettings;
 
-    constructor () {
-        super();
+    constructor() {
         this.menuAccessKey = 'SRfrmSrLetterText468';
-        this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.suppliermanagement.suppliercommadmin", this.customTabSettings);
+        this.tabInfoList = this.getCustomTabInfoList();
         this.clear();
     }
 
@@ -58,59 +48,55 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    setCustomTabSettings() {
+    getCustomTabInfoList() {
         return [
             {
-                "name":     "letterlist",
-                "url":      "letterlist",
-                "title":    "LETTER_LIST"
+                "name": "letterlist",
+                "url": "app.suppliermanagement.suppliercommadmin.letterlist",
+                "title": "LETTER_LIST"
             },
             {
-                "name":     "header",
-                "url":      "header",
-                "title":    "HEADER"
+                "name": "header",
+                "url": "app.suppliermanagement.suppliercommadmin.header",
+                "title": "HEADER"
             },
             {
-                "name":     "introduction",
-                "url":      "introduction",
-                "title":    "INTRODUCTION"
+                "name": "introduction",
+                "url": "app.suppliermanagement.suppliercommadmin.introduction",
+                "title": "INTRODUCTION"
             },
             {
-                "name":     "bodytext",
-                "url":      "bodytext",
-                "title":    "BODY"
+                "name": "bodytext",
+                "url": "app.suppliermanagement.suppliercommadmin.bodytext",
+                "title": "BODY"
             },
             {
-                "name":     "chart",
-                "url":      "chart",
-                "title":    "CHART"
+                "name": "chart",
+                "url": "app.suppliermanagement.suppliercommadmin.chart",
+                "title": "CHART"
             },
             {
-                "name":     "closing",
-                "url":      "closing",
-                "title":    "CLOSING"
+                "name": "closing",
+                "url": "app.suppliermanagement.suppliercommadmin.closing",
+                "title": "CLOSING"
             }
         ]
     }
 
-    clear () {
+    clear() {
         this.letterSetupQmData = {};
-        this.recordEdited = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
-
         this.origCommAdminData = {};
         this.letterSetupData = [];
         this.origCommAdminMemoData = {};
-
         this.origLetterSetupQmData = {};
-
-        // this.isLetterReadOnly = true;
-        // this.origIsLetterReadOnly = true;
-
+        this.gridSettings = {};
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = {};
+        this.commAdminMemoData = {};
         this.resetCommAdminData();
         this.resetCommAdminMemoData();
     }
@@ -135,15 +121,15 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: SrVendorLetter[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: SrVendorLetter[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: SrVendorLetter) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -172,12 +158,6 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
-        return {
-            "whoModified": userData.loginId
-        };
-    }
-
     setDataGrid(dataGrid: GridComponent) {
         this.dataGrid = dataGrid;
     }
@@ -186,12 +166,12 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
         return this.dataGrid;
     }
 
-    setScreenViewOnly(viewOnly: boolean) {
-        this.screenViewOnly = viewOnly;
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
     }
 
-    isScreenViewOnly() {
-        return this.screenViewOnly;
+    isViewOnly() {
+        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
@@ -210,9 +190,8 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
         return this.newRecord;
     }
 
-
     getAvailablePeriods() {
-        return [ 1, 3, 6, 12, 24 ];
+        return [1, 3, 6, 12, 24];
     }
 
     resetCommAdminMemoData() {
@@ -231,7 +210,7 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
     resetLetterSetupQmData() {
         this.letterSetupQmData.configName = "";
         this.letterSetupQmData.businessUnit = "";
-        this.letterSetupQmData.srVendorLetterPk = "";
+        this.letterSetupQmData.srVendorLetterPk = null;
         this.letterSetupQmData.showPoDelivery = "F";
         this.letterSetupQmData.showPoDeliveryOntime = "F";
         this.letterSetupQmData.showPoDeliveryEarly = "F";
@@ -242,162 +221,86 @@ export class SupplierCommAdminDomain extends EventQueueService<SupplierCommAdmin
 
     resetCommAdminData() {
         //Main Page Variables
-        this.commAdminData.configName = "";
-        this.commAdminData.businessUnit = "";
+        this.currentSelectedRecord.configName = "";
+        this.currentSelectedRecord.businessUnit = "";
 
         //Header variables
-        this.commAdminData.dfltLinesHeader = "";
-        this.commAdminData.showAddressMtsn = "F";
-        this.commAdminData.addressMtsn = 0;
+        this.currentSelectedRecord.dfltLinesHeader = null;
+        this.currentSelectedRecord.showAddressMtsn = "F";
+        this.currentSelectedRecord.addressMtsn = 0;
 
         //Introduction Variables
-        this.commAdminData.showAttention = "F";
-        this.commAdminData.attention = "";
-        this.commAdminData.showIntroMtsn = "F";
-        this.commAdminData.introMtsn = 0;
-        this.commAdminData.showTodaysDate = "F";
-        this.commAdminData.showSubjectLine = "F";
-        this.commAdminData.subjectLine = "";
-        this.commAdminData.showSalutation = "F";
-        this.commAdminData.salutation = "";
-        this.commAdminData.showReportTitle = "F";
-        this.commAdminData.reportTitle = "";
-        this.commAdminData.showRangeLbl = "F";
-        this.commAdminData.rangeLbl = "";
-        this.commAdminData.showAddressLbl = "F";
-        this.commAdminData.showSupplierLbl = "F";
+        this.currentSelectedRecord.showAttention = "F";
+        this.currentSelectedRecord.attention = "";
+        this.currentSelectedRecord.showIntroMtsn = "F";
+        this.currentSelectedRecord.introMtsn = 0;
+        this.currentSelectedRecord.showTodaysDate = "F";
+        this.currentSelectedRecord.showSubjectLine = "F";
+        this.currentSelectedRecord.subjectLine = "";
+        this.currentSelectedRecord.showSalutation = "F";
+        this.currentSelectedRecord.salutation = "";
+        this.currentSelectedRecord.showReportTitle = "F";
+        this.currentSelectedRecord.reportTitle = "";
+        this.currentSelectedRecord.showRangeLbl = "F";
+        this.currentSelectedRecord.rangeLbl = "";
+        this.currentSelectedRecord.showAddressLbl = "F";
+        this.currentSelectedRecord.showSupplierLbl = "F";
 
         // Bodytext Variables
-        this.commAdminData.showTrendsMtsn = "F";
-        this.commAdminData.trendsMtsn = 0;
-        this.commAdminData.showMonthDetail = "F";
-        this.commAdminData.showYearMonth = "F";
-        this.commAdminData.periodsYearMonth = 12;
-        this.commAdminData.showCaSummary = "F";
-        this.commAdminData.periodsCaSummary = 12;
-        this.commAdminData.showNcSummary = "F";
-        this.commAdminData.periodsNcSummary = 12;
-        this.commAdminData.showDelvryWindow = "F";
-        this.commAdminData.show6MonthTrend = "F";
-        this.commAdminData.periods6MonthTrend = 12;
-        this.commAdminData.showBlendedRating = "F";
-        this.commAdminData.periodsBlendedRating = 12;
-        this.commAdminData.showDeliveryDtl = "F";
-        this.commAdminData.periodsDeliveryDtl = 12;
-        this.commAdminData.showEarly = "F";
-        this.commAdminData.showLate = "F";
-        this.commAdminData.showOntime = "F";
-        this.commAdminData.showGoalsMtsn = "F";
-        this.commAdminData.goalsMtsn = 0;
+        this.currentSelectedRecord.showTrendsMtsn = "F";
+        this.currentSelectedRecord.trendsMtsn = 0;
+        this.currentSelectedRecord.showMonthDetail = "F";
+        this.currentSelectedRecord.showYearMonth = "F";
+        this.currentSelectedRecord.periodsYearMonth = 12;
+        this.currentSelectedRecord.showCaSummary = "F";
+        this.currentSelectedRecord.periodsCaSummary = 12;
+        this.currentSelectedRecord.showNcSummary = "F";
+        this.currentSelectedRecord.periodsNcSummary = 12;
+        this.currentSelectedRecord.showDelvryWindow = "F";
+        this.currentSelectedRecord.show6MonthTrend = "F";
+        this.currentSelectedRecord.periods6MonthTrend = 12;
+        this.currentSelectedRecord.showBlendedRating = "F";
+        this.currentSelectedRecord.periodsBlendedRating = 12;
+        this.currentSelectedRecord.showDeliveryDtl = "F";
+        this.currentSelectedRecord.periodsDeliveryDtl = 12;
+        this.currentSelectedRecord.showEarly = "F";
+        this.currentSelectedRecord.showLate = "F";
+        this.currentSelectedRecord.showOntime = "F";
+        this.currentSelectedRecord.showGoalsMtsn = "F";
+        this.currentSelectedRecord.goalsMtsn = 0;
 
         //Chart Variables
-        this.commAdminData.showDelvryChart = "F";
-        this.commAdminData.periodsDelvryChart = 12;
-        this.commAdminData.prfmChartAvgLbl = "";
-        this.commAdminData.showQualityChart = "F";
-        this.commAdminData.periodsQualityChart = 12;
-        this.commAdminData.useAsPortalDefault = "F";
+        this.currentSelectedRecord.showDelvryChart = "F";
+        this.currentSelectedRecord.periodsDelvryChart = 12;
+        this.currentSelectedRecord.prfmChartAvgLbl = "";
+        this.currentSelectedRecord.showQualityChart = "F";
+        this.currentSelectedRecord.periodsQualityChart = 12;
+        this.currentSelectedRecord.useAsPortalDefault = "F";
 
         //Closing variables
-        this.commAdminData.showCompClose = "F";
-        this.commAdminData.compClose = "";
-        this.commAdminData.showAuthor = "F";
-        this.commAdminData.author = "";
-        this.commAdminData.showAuthTitle = "F";
-        this.commAdminData.authTitle = "";
-        this.commAdminData.showCloseMtsn = "F";
-        this.commAdminData.closeMtsn = 0;
-        this.commAdminData.dfltLinesFooter = "";
+        this.currentSelectedRecord.showCompClose = "F";
+        this.currentSelectedRecord.compClose = "";
+        this.currentSelectedRecord.showAuthor = "F";
+        this.currentSelectedRecord.author = "";
+        this.currentSelectedRecord.showAuthTitle = "F";
+        this.currentSelectedRecord.authTitle = "";
+        this.currentSelectedRecord.showCloseMtsn = "F";
+        this.currentSelectedRecord.closeMtsn = 0;
+        this.currentSelectedRecord.dfltLinesFooter = null;
 
         //General varaibles
-        this.commAdminData.srVendorLetterPk = "";
-        this.commAdminData.revisedBy = "";
-        this.commAdminData.revisionDate = "";
-        this.commAdminData.showGoalSummary = "F";
+        this.currentSelectedRecord.srVendorLetterPk = null;
+        this.currentSelectedRecord.revisedBy = "";
+        this.currentSelectedRecord.revisionDate = "";
+        this.currentSelectedRecord.showGoalSummary = "F";
     }
 
 }
 
-type commAdminDataType = {
-    //Main Page Variables
+type LetterSetupQmDataType = {
     configName?: string;
     businessUnit?: string;
-
-    //Header variables
-    dfltLinesHeader?: string;
-    showAddressMtsn?: string;
-    addressMtsn?: number;
-
-    //Introduction Variables
-    showAttention?: string;
-    attention?: string;
-    showIntroMtsn?: string;
-    introMtsn?: number;
-    showTodaysDate?: string;
-    showSubjectLine?: string;
-    subjectLine?: string;
-    showSalutation?: string;
-    salutation?: string;
-    showReportTitle?: string;
-    reportTitle?: string;
-    showRangeLbl?: string;
-    rangeLbl?: string;
-    showAddressLbl?: string;
-    showSupplierLbl?: string;
-
-    // Bodytext Variables
-    showTrendsMtsn?: string;
-    trendsMtsn?: number;
-    showMonthDetail?: string;
-    showYearMonth?: string;
-    periodsYearMonth?: number;
-    showCaSummary?: string;
-    periodsCaSummary?: number;
-    showNcSummary?: string;
-    periodsNcSummary?: number;
-    showDelvryWindow?: string;
-    show6MonthTrend?: string;
-    periods6MonthTrend?: number;
-    showBlendedRating?: string;
-    periodsBlendedRating?: number;
-    showDeliveryDtl?: string;
-    periodsDeliveryDtl?: number;
-    showEarly?: string;
-    showLate?: string;
-    showOntime?: string;
-    showGoalsMtsn?: string;
-    goalsMtsn?: number;
-
-    //Chart Variables
-    showDelvryChart?: string;
-    periodsDelvryChart?: number;
-    prfmChartAvgLbl?: string;
-    showQualityChart?: string;
-    periodsQualityChart?: number;
-    useAsPortalDefault?: string;
-
-    //Closing variables
-    showCompClose?: string;
-    compClose?: string;
-    showAuthor?: string;
-    author?: string;
-    showAuthTitle?: string;
-    authTitle?: string;
-    showCloseMtsn?: string;
-    closeMtsn?: number;
-    dfltLinesFooter?: string;
-
-    //General varaibles
-    srVendorLetterPk: string;
-    revisedBy: string;
-    revisionDate: string;
-    showGoalSummary: string;
-}
-
-type letterSetupQmDataType = {
-    configName?: string;
-    businessUnit?: string;
-    srVendorLetterPk?: string;
+    srVendorLetterPk?: number;
     showPoDelivery?: string;
     showPoDeliveryOntime?: string;
     showPoDeliveryEarly?: string;
@@ -406,8 +309,7 @@ type letterSetupQmDataType = {
     periodsPoDelivery?: number;
 }
 
-type commAdminMemoDataType = {
-    configName: string;
+type CommAdminMemoDataType = {
     addressText?: string;
     updateAddressText?: boolean;
     introText?: string;

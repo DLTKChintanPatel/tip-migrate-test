@@ -1,10 +1,6 @@
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
-import { IntroductionService } from './introduction.service';
-import { SupplierCommAdminDomain } from '../supplierCommAdmin.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
@@ -13,15 +9,14 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../
     selector: 'supplier-comm-admin-introduction',
     templateUrl: './introduction.html'
 })
-export class Introduction extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit  {
+export class Introduction extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
     todaysDate: Date;
 
     @ViewChild("introductionTextEditor") introductionTextEditor: DxHtmlEditorComponent;
-    constructor(supplierCommAdminFormViewService: IntroductionService, dataService: DataService,
-                supplierCommAdminDomain: SupplierCommAdminDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdminFormView", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
+        super("commIntro", supplierCommAdminDomain, tipSharedService);
 
         this.domain = supplierCommAdminDomain;
     }
@@ -35,7 +30,7 @@ export class Introduction extends SupplierCommAdminCommonController implements O
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setIntroductionTextEditor();
     }
 
@@ -60,30 +55,30 @@ export class Introduction extends SupplierCommAdminCommonController implements O
     }
 
     isIntroductionTextEditorDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showIntroMtsn == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showIntroMtsn == 'F';
     }
 
     isShowTodaysDateDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showTodaysDate == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showTodaysDate == 'F';
     }
 
     isShowAttentionDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showAttention == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showAttention == 'F';
     }
 
     isShowSubjectLineDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showSubjectLine == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showSubjectLine == 'F';
     }
 
     isShowSalutationDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showSalutation == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showSalutation == 'F';
     }
 
     isShowReportTitleDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showReportTitle == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showReportTitle == 'F';
     }
 
     isShowRangeLblDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showRangeLbl == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showRangeLbl == 'F';
     }
 }

@@ -1,105 +1,168 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import { LetterListService } from './letterList.service';
-import {SupplierCommAdminDomain, SupplierCommAdminDomainEventTypes} from '../supplierCommAdmin.domain';
-import {UIRouter} from '@uirouter/angular';
-
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {LetterListService} from './letterList.service';
+import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
+import {SupplierCommunicationDetailRequestDTO} from "../../../../common/dataservice/dto/supplierCommunicationDetailRequestDTO.model";
+import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import $log from "hlog";
+import lodash from "lodash";
+import {SrVendorLetter} from "../../../../common/dataservice/domain/srVendorLetter.model";
 
 @Component({
-	selector: 'supplier-comm-admin-letter-list',
-	templateUrl: './letterList.html'
-  })
-export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
+    selector: 'supplier-comm-admin-letter-list',
+    templateUrl: './letterList.html'
+})
+export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminListService: LetterListService;
     domain: SupplierCommAdminDomain;
-    dataService: DataService;
-    vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    gridContainer: string;
+    gridGenericName: string;
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<SrVendorLetter>;
+    gridDataSource: TipGridDataSource<SrVendorLetter>;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(supplierCommAdminListService: LetterListService, dataService: DataService,
-                supplierCommAdminDomain: SupplierCommAdminDomain,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdminList", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminListService: LetterListService, supplierCommAdminDomain: SupplierCommAdminDomain,
+                tipSharedService: TipSharedService) {
+        super("commLetterList", supplierCommAdminDomain, tipSharedService);
 
         this.supplierCommAdminListService = supplierCommAdminListService;
 
-        // Add your grid container and generic name.
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_COMM_ADMIN_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_COMM_ADMIN_GRID_GENERIC_NAME;
-
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SM_LETTER_TYPE_LIST_GRID_CONTAINER;
+        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SM_LETTER_TYPE_LIST_GENERIC_NAME;
         this.domain = supplierCommAdminDomain;
-        this.dataService = dataService;
-
-        this.vari = this.dataService.languageObject;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
-    }
-    
-    ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, SupplierCommAdminDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.supplierCommAdminListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.domain.newRecord = false;
+        this.domain.recordEdited = false;
+        this.loadData();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
+    setupGrid() {
+        this.domain.dataGrid = this.dataGrid;
+        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain),
+        );
+        this.loadGridData();
+    }
+
+    loadGridData() {
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.originalGridData = [];
+        }
+        this.gridConfig = this.getListGridConfig();
+    }
+
+    getListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+        gridConfig.columns = this.supplierCommAdminListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            if (this.domain.originalGridData.length > 0) {
+                this.gridDataSource.initializeSelectionOnContentReady(e.component, {
+                    forceSelection: true,
+                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                })
+                this.gridDataSource.applyFilterAndSortingChanges(e.component, {
+                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                });
+            }
+            e.component.endUpdate();
+            this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+        };
+
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navToTab('header');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        };
+
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        this.getLetterSetupDetails(this.domain.currentSelectedRecord);
+    }
 
     loadData() {
-        var params = {
-            "businessUnit":  this.userData.businessUnit,
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
             "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
         };
         this.domain.letterSetupData = this.supplierCommAdminListService.getLetterSetupListData(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.letterSetupList;
+                    this.domain.currentGridResults = lodash.cloneDeep(data.letterSetupList);
+                    this.domain.gridSettings = {};
+                    this.setupGrid();
                 }
-                this.supplierCommAdminService.letterSetupData = data.letterSetupList;
-                this.letterSetupListData = this.supplierCommAdminService.letterSetupData;
             });
     }
 
     getLetterSetupDetails(rowData) {
         if (!this.domain.newRecord) {
-            var params = {
-                "configName":       rowData.configName,
-                "businessUnit":     rowData.businessUnit,
+            let params: SupplierCommunicationDetailRequestDTO = {
+                "configName": rowData.configName,
+                "businessUnit": rowData.businessUnit,
                 "srVendorLetterPk": rowData.srVendorLetterPk,
-                "addressMtsn":      rowData.addressMtsn,
-                "introMtsn":        rowData.introMtsn,
-                "trendsMtsn":       rowData.trendsMtsn,
-                "goalsMtsn":        rowData.goalsMtsn,
-                "closeMtsn":        rowData.closeMtsn
+                "addressMtsn": rowData.addressMtsn,
+                "introMtsn": rowData.introMtsn,
+                "trendsMtsn": rowData.trendsMtsn,
+                "goalsMtsn": rowData.goalsMtsn,
+                "closeMtsn": rowData.closeMtsn
             };
-            this.supplierCommAdminListServicedomain.getLetterSetupDetails(params, true)
-                .then(data => {
-                    $log.info('Received: ', data);
+            this.supplierCommAdminListService.getLetterSetupDetails(params, true)
+                .subscribe(data => {
                     if (data.message) {
-                        this.$state.go('error', { "data": data.message });
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    this.supplierCommAdminService.letterSetupQmData = data.letterSetupQm;
-                    this.supplierCommAdminService.commAdminMemoData = data.memoText;
-                    this.supplierCommAdminService.origCommAdminData = JSON.stringify(this.supplierCommAdminService.commAdminData);
-                    this.supplierCommAdminService.origCommAdminMemoData = JSON.stringify(this.supplierCommAdminService.commAdminMemoData);
-                    this.supplierCommAdminService.origLetterSetupQmData = JSON.stringify(this.supplierCommAdminService.letterSetupQmData);
+                    this.domain.letterSetupQmData = data.letterSetupQm;
+                    this.domain.commAdminMemoData = data.memoText;
+                    this.domain.origCommAdminData = JSON.stringify(this.domain.currentSelectedRecord);
+                    this.domain.origCommAdminMemoData = JSON.stringify(this.domain.commAdminMemoData);
+                    this.domain.origLetterSetupQmData = JSON.stringify(this.domain.letterSetupQmData);
                 });
         }
     }

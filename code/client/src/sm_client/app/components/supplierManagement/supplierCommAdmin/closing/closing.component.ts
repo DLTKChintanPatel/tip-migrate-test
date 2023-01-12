@@ -1,10 +1,6 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
-import { ClosingService } from './closing.service';
-import { SupplierCommAdminDomain } from '../supplierCommAdmin.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
@@ -13,14 +9,13 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     selector: 'supplier-comm-admin-closing',
     templateUrl: './closing.html'
 })
-export class Closing extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit  {
+export class Closing extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 
     @ViewChild("closingTextEditor") closingTextEditor: DxHtmlEditorComponent;
-    constructor(supplierCommAdminFormViewService: ClosingService, dataService: DataService,
-                supplierCommAdminDomain: SupplierCommAdminDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdminFormView", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
+        super("commClosing", supplierCommAdminDomain, tipSharedService);
 
         this.domain = supplierCommAdminDomain;
     }
@@ -33,7 +28,7 @@ export class Closing extends SupplierCommAdminCommonController implements OnInit
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setClosingTextEditor();
     }
 
@@ -57,20 +52,19 @@ export class Closing extends SupplierCommAdminCommonController implements OnInit
         setHtmlConfigToComponent(this.closingTextEditor, editorConfig);
     }
 
-
     isComplementaryCloseDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showCompClose == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showCompClose == 'F';
     }
 
     isShowAuthorDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showAuthor == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showAuthor == 'F';
     }
 
     isShowAuthorTitleDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showAuthTitle == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showAuthTitle == 'F';
     }
 
     isCloseTextEditorDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showCloseMtsn == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showCloseMtsn == 'F';
     }
 }

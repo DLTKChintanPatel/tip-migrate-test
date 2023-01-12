@@ -1,11 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
-import { ChartService } from './chart.service';
-import { SupplierCommAdminDomain } from '../supplierCommAdmin.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 
 @Component({
@@ -15,10 +11,8 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
 export class Chart extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     domain: SupplierCommAdminDomain;
 
-    constructor(supplierCommAdminFormViewService: ChartService, dataService: DataService,
-                supplierCommAdminDomain: SupplierCommAdminDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdminFormView", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
+        super("commChart", supplierCommAdminDomain, tipSharedService);
 
         this.domain = supplierCommAdminDomain;
     }
@@ -32,10 +26,10 @@ export class Chart extends SupplierCommAdminCommonController implements OnInit, 
     }
 
     isDeliveryChartDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showDelvryChart == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showDelvryChart == 'F';
     }
 
     isQualityChartDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showQualityChart == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showQualityChart == 'F';
     }
 }

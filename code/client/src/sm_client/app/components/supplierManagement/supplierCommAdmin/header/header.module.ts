@@ -1,9 +1,9 @@
-import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { headerState } from './header.state';
-import { Header } from './header.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import {FormsModule} from '@angular/forms';
+import {NgModule} from "@angular/core";
+import {UIRouterModule} from "@uirouter/angular";
+import {headerState} from './header.state';
+import {Header} from './header.component';
+import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
 
 @NgModule({
@@ -17,8 +17,9 @@ import {DxHtmlEditorModule} from "devextreme-angular";
         }),
         DxHtmlEditorModule,
     ],
-  declarations: [Header]
+    declarations: [Header]
 })
-class HeaderModule { }
+class HeaderModule {
+}
 
-export { HeaderModule };
+export {HeaderModule};

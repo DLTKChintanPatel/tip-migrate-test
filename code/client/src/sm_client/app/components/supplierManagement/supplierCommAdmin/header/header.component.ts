@@ -1,10 +1,6 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
-import { HeaderService } from './header.service';
-import { SupplierCommAdminDomain } from '../supplierCommAdmin.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
@@ -13,14 +9,13 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../
     selector: 'supplier-comm-admin-header',
     templateUrl: './header.html'
 })
-export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit  {
+export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 
     @ViewChild("addressTextEditor") addressTextEditor: DxHtmlEditorComponent;
-    constructor(supplierCommAdminFormViewService: HeaderService, dataService: DataService,
-                supplierCommAdminDomain: SupplierCommAdminDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierCommAdminFormView", dataService, uiRouter, supplierCommAdminDomain, tipSharedService);
+
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
+        super("commHeader", supplierCommAdminDomain, tipSharedService);
         this.domain = supplierCommAdminDomain;
     }
 
@@ -32,7 +27,7 @@ export class Header extends SupplierCommAdminCommonController implements OnInit,
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setAddressTextEditor();
     }
 
@@ -57,6 +52,6 @@ export class Header extends SupplierCommAdminCommonController implements OnInit,
     }
 
     isAddressTextEditorDisabled() {
-        return this.isFieldReadOnly() || this.domain.commAdminData.showAddressMtsn == 'F';
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showAddressMtsn == 'F';
     }
 }
