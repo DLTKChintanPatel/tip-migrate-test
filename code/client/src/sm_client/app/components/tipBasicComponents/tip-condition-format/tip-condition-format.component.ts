@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatEditType } from './tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,7 +12,6 @@ import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/datase
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { RowPreparedEvent } from "devextreme/ui/data_grid";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_OPERATION_GROUPS } from './tip-condition-format.enums';
-import { QueryConditionType, QueryDetailsType } from '../query-builder/query-builder.types';
 import moment from 'moment';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
@@ -28,9 +27,8 @@ export class TipConditionFormatComponent implements OnInit {
     @Output() refresh = new EventEmitter();
 	userData: any;
 	showList: boolean = true;
-	conditionFormatParams: ConditionFormatEditType = null;
 	setupParams: ConditionalFormatSetupResultDTO;
-	columns: ConditionalFieldItem[];
+	columns: ConditionalFieldItem[] = [];
     isNew: boolean;
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;
     @ViewChild(TipConditionFormatListComponent) conditionFormatListComponent: TipConditionFormatListComponent;
@@ -59,12 +57,12 @@ export class TipConditionFormatComponent implements OnInit {
             } else {
                 this.setupParams = data;
 				for (let item of this.setupParams.fields) {
-                    let newc = {
-                        "id":      item.id,
-                        "name":    this.lang[item.displayKey],
-                        "opGroup": item.opGroupName
+                    let newColumn: ConditionalFieldItem = {
+                        "id":           item.id,
+                        "name":         this.lang[item.displayKey],
+                        "opGroupName":  item.opGroupName
                     };
-                    this.columns.push(newc);
+                    this.columns.push(newColumn);
                 }
 
 				this.conditionFormatDetailComponent.initSetup(this.setupParams);
@@ -152,28 +150,37 @@ export class TipConditionFormatComponent implements OnInit {
     }
 
     addCondition(): void {
-        this.conditionFormatParams = {
-            "function": "add" 
+        let conditionFormatParams = {
+            "function": "add",
+            "columns":  this.columns 
         }
         this.showList = false;
+        this.conditionFormatDetailComponent.activate(conditionFormatParams);
     }
 
     hideModal(): void {
         hideModal('#conditionFormatModal');
     }
 
-    editCondition(editParams: ConditionFormatEditType): void {
-        editParams.function = "edit";
-        this.conditionFormatParams = editParams;
+    editCondition(editParams: ConditionFormatParamType): void {
+        let conditionFormatParams = {
+            ...editParams,
+            "function": "edit",
+            "columns":  this.columns 
+
+        };
         this.showList = false;
+        this.conditionFormatDetailComponent.activate(conditionFormatParams);
     }
 
     cloneCondition(condition: ConditionalFormatItem): void {
-        this.conditionFormatParams = {
+        let conditionFormatParams = {
             "condition":    condition,
-            "function":     "add"
+            "function":     "add",
+            "columns":  this.columns
         }
         this.showList = false;
+        this.conditionFormatDetailComponent.activate(conditionFormatParams);
     }
 
     setupConditionFormat() {
@@ -185,7 +192,7 @@ export class TipConditionFormatComponent implements OnInit {
         showModal("#conditionFormatModal");
     }
     
-    doesTextCriteriaMatch(crit: QueryConditionType, value: any): boolean {
+    doesTextCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && arr) {
             for (let i = 0; i < arr.length; i++) {
@@ -220,7 +227,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesTcmDateCriteriaMatch(crit: QueryConditionType, value: any): boolean {
+    doesTcmDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && crit.criteriaValue) {
             for (let i = 0; i < arr.length; i++) {
@@ -241,7 +248,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesFmSegmentTypeMatch(crit: QueryConditionType, value: any): boolean {
+    doesFmSegmentTypeMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && arr) {
             let contained = arr.findIndex(val => value == val) >= 0;
@@ -257,7 +264,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesEventTypeMatch(crit: QueryConditionType, value: any): boolean {
+    doesEventTypeMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && arr) {
             let contained = arr.findIndex(val => value == val) >= 0;
@@ -273,7 +280,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesControlTypeMatch(crit: QueryConditionType, value: any): boolean {
+    doesControlTypeMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && arr) {
             let contained = arr.findIndex(val => value == val) >= 0;
@@ -289,7 +296,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesDateTypeMatch(crit: QueryConditionType, value: any): boolean {
+    doesDateTypeMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let criteriaValues = crit.criteriaValue;
         let operation = crit.operationValue;
         if (value && criteriaValues && criteriaValues.length > 0) {
@@ -325,7 +332,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesTransactionTypeMatch(crit: QueryConditionType, value: any): boolean {
+    doesTransactionTypeMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let criticalValues = crit.criteriaValue;
         if (value && criticalValues && criticalValues.length > 0) {
             if (crit.operationValue == 'EQUALS2') {
@@ -340,7 +347,7 @@ export class TipConditionFormatComponent implements OnInit {
         return false;
     }
     
-    doesNumericCriteriaMatch(crit: QueryConditionType, value: any): boolean {
+    doesNumericCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && crit.criteriaValue) {
             let res = false;
@@ -375,7 +382,7 @@ export class TipConditionFormatComponent implements OnInit {
         }
     }
     
-    doesCriteriaMatch(crit: QueryConditionType, value: any, operationGroup: string): boolean {
+    doesCriteriaMatch(crit: ConditionFormatConditionType, value: any, operationGroup: string): boolean {
         if (value && value instanceof Array) {
             for (let val of value) {
                 if (this.doesCriteriaMatch(crit, val, operationGroup)) {
@@ -407,7 +414,7 @@ export class TipConditionFormatComponent implements OnInit {
         }
     }
     
-    processFormatCriteria<T>(crit: QueryConditionType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
+    processFormatCriteria<T>(crit: ConditionFormatConditionType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
         let getter = getterMap[crit.columnValue];
         let criteriaDefinition: ConditionFormatColumn = conditionalFormatMap[crit.columnValue];
     
@@ -416,16 +423,16 @@ export class TipConditionFormatComponent implements OnInit {
             false;
     }
     
-    processFormatGroup<T>(group: QueryDetailsType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
+    processFormatGroup<T>(group: ConditionFormatDetailsType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
         let relation = group.relation;
         let conditions = group.conditions;
         for (let i = 0; i < conditions.length; i++) {
             let obj = conditions[i];
             let res: boolean;
             if (obj.hasOwnProperty("conditions")) {
-                res = this.processFormatGroup(obj as QueryDetailsType, data, getterMap, conditionalFormatMap);
+                res = this.processFormatGroup(obj as ConditionFormatDetailsType, data, getterMap, conditionalFormatMap);
             } else {
-                res = this.processFormatCriteria(obj as QueryConditionType, data, getterMap, conditionalFormatMap);
+                res = this.processFormatCriteria(obj as ConditionFormatConditionType, data, getterMap, conditionalFormatMap);
             }
             if (!res && relation == 'AND') {
                 return false;

@@ -3,8 +3,17 @@ import { ConditionalFieldDTO } from "src/sm_client/app/common/dataservice/dto/co
 import { ConditionalFormatEmailRecipientDTO } from "src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model";
 import { QueryDetailsType } from "../query-builder/query-builder.types";
 
+export interface ConditionFormatDetailsType extends Omit<QueryDetailsType, "conditions"> {
+    conditions?: (ConditionFormatConditionType|ConditionFormatDetailsType)[];
+}
+
+export type ConditionFormatConditionType = {
+    columnValue?: string;
+    operationValue?: string;
+    criteriaValue?: number[] | string[];
+}
 export interface ConditionalFormatItem extends Omit<ConditionalFormat, "conditions"> {
-    details?: QueryDetailsType;
+    details?: ConditionFormatDetailsType;
     conditionValue?: string;
     recipientList?: ConditionalFormatEmailRecipientDTO[];
 }
@@ -13,10 +22,12 @@ export interface ConditionalFieldItem extends Omit<ConditionalFieldDTO, "display
     name: string;
 }
 
-export type ConditionFormatEditType = {
+export type ConditionFormatParamType = {
     condition?: ConditionalFormatItem;
-    type?: EditType;
+    type?: ConditionEditType;
     function?: string;
+    columns?: ConditionalFieldItem[];
+
 }
 
 export type ConditionFormatColumn = {
@@ -24,6 +35,13 @@ export type ConditionFormatColumn = {
     columnValue?: string;
 }
 
-export type EditType = "gears" | "mobile";
+export type ConditionFormatColumnSrcType = {
+    columns?: ConditionalFieldItem[];
+    quickFields?: ConditionalFieldItem[];
+    [key: string]: any;
+}
+
+
+export type ConditionEditType = "gears" | "mobile";
 
 

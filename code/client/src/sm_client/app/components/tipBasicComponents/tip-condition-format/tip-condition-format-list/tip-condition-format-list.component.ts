@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
-import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatEditType, EditType } from '../tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, ConditionEditType } from '../tip-condition-format.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,7 +19,7 @@ export class TipConditionFormatListComponent {
     @Input() lang: Map<string, string>;
     @Input() columns: ConditionalFieldItem[];
     @Output() add = new EventEmitter();
-    @Output() edit = new EventEmitter<ConditionFormatEditType>();
+    @Output() edit = new EventEmitter<ConditionFormatParamType>();
     @Output() clone = new EventEmitter<ConditionalFormatItem>();
     @Output() hide = new EventEmitter();
     @Output() enable = new EventEmitter<ConditionalFormatItem>();
@@ -62,7 +62,7 @@ export class TipConditionFormatListComponent {
                     "notifiTemplt":        item.notifiTemplt
                 };
 
-                tempCondition.recipientList = recipientList && recipientList.has(key) ? recipientList.get(key) : [];
+                tempCondition.recipientList = recipientList && recipientList[key] ? recipientList[key] : [];
                 this.savedConditions.push(tempCondition);
             }
         }
@@ -96,7 +96,7 @@ export class TipConditionFormatListComponent {
         }
     }
 
-    editCondition(condition: ConditionalFormatItem, type: EditType): void {
+    editCondition(condition: ConditionalFormatItem, type: ConditionEditType): void {
         this.edit.emit({"condition": condition, "type": type});
     }
     

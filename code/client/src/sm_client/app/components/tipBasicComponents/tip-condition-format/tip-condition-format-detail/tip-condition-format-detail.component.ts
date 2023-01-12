@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
-import { ConditionalFormatItem, ConditionFormatEditType } from '../tip-condition-format.types';
+import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumnSrcType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatParamType } from '../tip-condition-format.types';
 import lodash from 'lodash';
 import moment from 'moment';
 import { GRID_CONTAINERS_GENERIC_NAMES, EMAIL_TEMPLATE_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -13,7 +13,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { QueryBuilderRowType, RelationSrcType, ColumnSrcType, ValueSourceType, OperationSourceType, QueryOperationType, QueryFieldType, QueryDetailsType, QueryConditionType } from '../../query-builder/query-builder.types';
+import { QueryBuilderRowType, RelationSrcType, ValueSourceType, OperationSourceType, QueryOperationType } from '../../query-builder/query-builder.types';
 import { TipQaUiElement, TipQaUiElementId } from '../../tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
@@ -27,7 +27,7 @@ import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
     @Input() moduleType: string = "";
     @Input() lang: Map<string, string>;
-	@Input() conditionFormatParams: ConditionFormatEditType;
+	conditionFormatParams: ConditionFormatParamType;
     @Output() cancel = new EventEmitter();
     @Output() save = new EventEmitter<ConditionalFormatItem>();
 
@@ -53,7 +53,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 	level: number;
     conditionView: TipQaUiElement[] = [];
 	relSrc: RelationSrcType = {};
-	colSrc: ColumnSrcType = {};
+	colSrc: ConditionFormatColumnSrcType = {};
 	valSrc: ValueSourceType = {};
 	opSrc: OperationSourceType = {};
 	lookUpUIElementById: Map<string | number, TipQaUiElement>;
@@ -61,7 +61,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 	operation: TipQaUiElement;
 	criteria: TipQaUiElement;
     ogDefaults: Map<string, string> = new Map<string, string>(); 
-    columns: QueryFieldType[] = [];
+    columns: ConditionalFieldItem[] = [];
     operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 
     isNew: boolean = false;
     index: number;
@@ -86,7 +86,6 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 		this.conditionFormatTemplate = EMAIL_TEMPLATE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE;
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.columns = [];
-        this.colSrc.columns = this.columns;
         this.isNew = false;
         this.currChanged = false;
         this.cancelDisable = true;
@@ -104,10 +103,12 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 		this.emailRecipientList = [
 		];
         this.buildRelations();
-		this.activate();
     }
 
-	activate(): void {
+	activate(conditionFormatParams: ConditionFormatParamType): void {
+        this.conditionFormatParams = conditionFormatParams;
+        this.columns = this.conditionFormatParams.columns;
+        this.colSrc.columns = this.columns;
 		switch(this.conditionFormatParams.function) {
 			case 'edit':
 				this.editCondition(this.conditionFormatParams.condition, this.conditionFormatParams.type);
@@ -123,10 +124,9 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 	}
 
     buildRelations() {
-        $log.info("buildRelations", this.lang.get("ALL_MET"));
         this.relSrc.relations = [];
-        this.relSrc.relations.push({ "id": "OR", "name": this.lang.get("ANY_MET") });
-        this.relSrc.relations.push({ "id": "AND", "name": this.lang.get("ALL_MET") });
+        this.relSrc.relations.push({ "id": "OR", "name": this.lang["ANY_MET"] });
+        this.relSrc.relations.push({ "id": "AND", "name": this.lang["ALL_MET"] });
     }
 
     getConditionFormatEmailGridConfig(): TipGridConfig<ConditionalFormatEmailRecipientDTO> {
@@ -162,33 +162,33 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   this.lang.get("LOGIN_ID")
+                "caption":   this.lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   this.lang.get("FIRST_NAME")
+                "caption":   this.lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   this.lang.get("LAST_NAME")
+                "caption":   this.lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang.get("DEPARTMENT_NUMBER")
+                "caption":   this.lang["DEPARTMENT_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang.get("REVISED_BY")
+                "caption":   this.lang["REVISED_BY"]
             },
             {
                 "dataType":  'date',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   this.lang.get("DATE_REVISED")
+                "caption":   this.lang["DATE_REVISED"]
             }
 
         ];
@@ -246,7 +246,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     openRecipientDeleteConfirmModal(): void {
-        let warningMessage = this.lang.get("DELETE_RECORD_CONFIRM");
+        let warningMessage = this.lang["DELETE_RECORD_CONFIRM"];
         this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -489,7 +489,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 		let bindValue = element.bindValue;
 		let id = element.id;
         $log.info("onOperationChange", bindValue, id);
-        let menu = this.lookUpUIElementById[id];
+        let menu = this.lookUpUIElementById.get(id);
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onOperationChange.oid = " + oid);
         if (oid) {
@@ -535,12 +535,12 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 		let bindValue = element.bindValue;
 		let id = element.id;
         $log.info("onColumnChange", bindValue, id);
-        let menu = this.lookUpUIElementById[id];
+        let menu = this.lookUpUIElementById.get(id);
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onColumnChange.oid = " + oid);
         let field = this.getColumnById(oid);
 
-        let ogName = field.group;
+        let ogName = field.opGroupName;
         $log.info("ogName: " + ogName);
         let opmenu = this.lookUpUIElementById.get(id as number + 1);
         opmenu.dropdownselection = "op" + ogName;
@@ -570,11 +570,11 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         }
     }
 
-    getColumnById(cId: number): QueryFieldType|null {
+    getColumnById(cId: string): ConditionalFieldItem|null {
         return this.columns.find((o) => o.id == cId);
     }
 
-    processGroup(group: QueryDetailsType, level: number): void {
+    processGroup(group: ConditionFormatDetailsType, level: number): void {
         this.rowCounter++;
         if (!group.relation) {
             group.relation = "AND";
@@ -584,10 +584,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             this.rowCounter++;
             if (item.hasOwnProperty("conditions")) {
                 // group
-                this.processGroup(item as QueryDetailsType, level + 1);
+                this.processGroup(item as ConditionFormatDetailsType, level + 1);
             } else {
                 // criteria
-				item = item as QueryConditionType;
+				item = item as ConditionFormatConditionType;
                 this.rowCounter++;
                 $log.info("columnValue: " + item.columnValue);
                 let columnField = lodash.cloneDeep(this.column);
@@ -603,7 +603,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 let opGroup = "";
                 if (item.columnValue) {
                     let field = this.getColumnById(item.columnValue);
-                    opGroup = "op" + field.group;
+                    opGroup = "op" + field.opGroupName;
                 }
                 $log.info("prepareUIFields opGroup: " + opGroup);
 
@@ -804,8 +804,8 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.setChanged();
     }
 
-    getSpace(row: QueryBuilderRowType): string {
-        return "{'margin-left':'" + (row.level * 20) + "px'}";
+    getSpace(row: QueryBuilderRowType): object {
+        return {'margin-left.px': row.level * 20};
     }
 
     initSetup(setupParams: ConditionalFormatSetupResultDTO) {
@@ -854,7 +854,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                         "id": choice.id
                     };
                     if (choice.name && choice.name.length > 0) {
-                        newSelect.name = this.lang.has(choice.name) ? this.lang.get(choice.name) : choice.name;
+                        newSelect.name = this.lang[choice.name] ? this.lang[choice.name] : choice.name;
                     } else {
                         newSelect.name = choice.id;
                     }
@@ -870,8 +870,8 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         });
     }
 
-    captureGroup(row: QueryBuilderRowType): QueryDetailsType {
-        let cc: QueryDetailsType = {};
+    captureGroup(row: QueryBuilderRowType): ConditionFormatDetailsType {
+        let cc: ConditionFormatDetailsType = {};
         cc.relation = row.elements[0].dataSource[row.elements[0].bindValue];
         cc.conditions = [];
         this.index++;
@@ -879,7 +879,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         return cc;
     }
 
-    captureCriteria(carr: (QueryDetailsType | QueryConditionType)[], cl: number): void {
+    captureCriteria(carr: (ConditionFormatDetailsType | ConditionFormatConditionType)[], cl: number): void {
         for (this.index; this.index < this.rows.length; this.index++) {
             let row = this.rows[this.index];
             let tc = null;
@@ -937,8 +937,8 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         return result;
     }
 
-    captureRow(row: QueryBuilderRowType): QueryConditionType {
-        let tempCondition: QueryConditionType = {};
+    captureRow(row: QueryBuilderRowType): ConditionFormatConditionType {
+        let tempCondition: ConditionFormatConditionType = {};
         row.elements.forEach((element, index) => {
             let key = null;
             switch (index) {
@@ -971,7 +971,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         return tempCondition;
     }
 
-    captureConditions(): QueryDetailsType {
+    captureConditions(): ConditionFormatDetailsType {
         $log.info("captureConditions");
 
         let tc = null;
