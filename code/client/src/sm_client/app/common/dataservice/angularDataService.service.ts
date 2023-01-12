@@ -5040,7 +5040,10 @@ export class AngularDataService {
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
-}
+    
+    getEventList(params: EventListRequestDTO ) {
+        return this.doPut<EventListResponseDTO>("cm/getEventList", params);
+    }
 
     getGDepartmentsQueryList(params: GDepartmentsRequestDTO ) {
         return this.doPut<GDepartmentsListResponseDTO>("gd/getGDepartmentsQueryList", params);
