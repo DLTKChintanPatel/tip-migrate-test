@@ -91,7 +91,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 
 	setEditingAccess() {
 		if (this.userData?.menuAccessMap?.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-			if (this.domain.currentSelectedRecord) {
+			if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
 				this.relationIsScreenReadOnly = this.domain.showHistory;
 			} else {
 				this.relationIsScreenReadOnly = true;

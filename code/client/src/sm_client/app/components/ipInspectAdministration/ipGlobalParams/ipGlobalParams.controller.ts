@@ -10,6 +10,7 @@ import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCo
 import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
 import { GAutoLevel } from "src/sm_client/app/common/dataservice/domain/gAutoLevel.model";
+import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
 
 
 
@@ -185,7 +186,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         return false;
     }
 
-    setRecord ( record ) {
+    setRecord ( record?: IpSetup ) {
         this.domain.selectedListRow = record;
         // this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt.toString());
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
@@ -261,8 +262,6 @@ export class IpGlobalParamsController extends BaseComponentController {
             let params = {
                 "ipSetup":      this.domain.selectedListRow,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-            //     "isCreating":           ( this.domain.selectedListRow.ipSetupPk != 0 && this.domain.selectedListRow.ipSetupPk > 0 ) ? false : true,
-            //     "isUpdating":            this.domain.selectedListRow.ipSetupPk > 0 ? true : false,
             };
             this.ipGlobalParamsService.saveUpdateIpSetupRecord( params ).subscribe( data =>{
                 $log.info( "saveDataToDb result: ", data );

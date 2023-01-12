@@ -168,14 +168,13 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             this.OperationGridkey.businessUnit = this.userData.businessUnit;
             this.OperationGridkey.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
-            this.relationNewRecord = true;
         }
     }
 
     saveOperationDataRelation() {
         let data = [];
         let param = {
-            "gfactoryOperationRelPk": 0,
+            "gfactoryOperationRelPk": this.selectedRelation.gfactoryOperationRelPk,
             "operationCode":          this.selectedRelation.operationCode ? this.selectedRelation.operationCode.toUpperCase() : null,
             "businessUnit":           this.selectedRelation.businessUnit
         };
@@ -186,8 +185,6 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     }
 
     saveFactoryToOperationRel(data) {
-        this.setRelationEditedFlagValue(false);
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let params : FactoryOperationRelSaveRequestDTO = {
@@ -213,7 +210,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 }
                 if (!exists) {
                     var FactoryOperationRel = {
-                        gfactoryOperationRelPk: 0,
+                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0,
                         factoryCode:            this.domain.currentSelectedRecord.factoryCode,
                         operationCode:          data[i].operationCode,
                         whoModified:            this.userData.loginId,
@@ -226,18 +223,14 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
-                    if (data[i].gfactoryOperationRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectOperationFindForm = false;
-                    }
+                    this.multiSelectOperationFindForm = false;
+                    break;
                 }
                 params.factoryCode = this.domain.currentSelectedRecord.factoryCode;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_OPERATION_CODE;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -250,20 +243,14 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gfactoryOperationRelPk != 0) {
                             this.loadFactoryToOperationData();
+                            this.clearFlags()
                         }
                     } else {
                         this.warningMessage = result.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    if (this.multiSelectOperationFindForm) {
-                        this.setRelationEditedFlagValue(false)
-                        this.relationNewRecord = false;
-                        this.multiSelectOperationFindForm = false;
-                    }
+                    this.clearFlags();
                     this.factoryToOperationRelationGridData = result.factoryOperationData;
                     this.dataGrid.getGridInstance().refresh();
                 }
@@ -519,10 +506,12 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
-    setParamOnError() {
-        this.domain.recordEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectOperationFindForm = false;
     }
+
     getCurrentDate() {
         let currentDate = new Date();
         let retDate = "";

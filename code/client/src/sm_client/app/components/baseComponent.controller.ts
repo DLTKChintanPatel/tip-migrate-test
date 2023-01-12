@@ -1275,6 +1275,37 @@ class BaseComponentController {
             this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
         }
     }
+
+    carriageReturnPressed(validateSupervisor, id: string) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                if (validateSupervisor) {
+                    validateSupervisor();
+                }
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(validateSupervisor, id: string) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                if (validateSupervisor) {
+                    validateSupervisor();
+                }
+                break;
+            default:
+                break;
+        }
+    }
 }
 
 export default BaseComponentController;
