@@ -11,6 +11,7 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { GetCalRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCalRecordRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtCertificationLetterDTO } from 'src/sm_client/app/common/dataservice/dto/gtCertificationLetterDTO.model';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-certification-letter',
@@ -20,6 +21,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
     record: QueryValues;
 
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
+    reportType: ReportType = {};
 	
     constructor(private gtCertificationLetterService: GtCertificationLetterService, dataService: DataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -38,6 +40,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
     activate() {
         this.record = {};
         this.record.showImage = false;
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
     }
 
     onKeyUp(event) {
@@ -57,7 +60,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
             } else {
                 if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
-                    this.downloadReport();
+                    showModal('#downloadCommentsModel');
                 } else {
                     let warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -67,22 +70,41 @@ export class GtCertificationLetter extends BaseComponentController implements On
     }
 
     downloadReport () {
+        hideModal('#downloadCommentsModel');
         this.tipDownLoadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/gtCertificationLetter', fields: this.prepParamsForReport()});
     }
 
-    prepParamsForReport () {
+    prepParamsForReport() {
         let params: GtCertificationLetterDTO = {
-            "gtsn":         this.record.gtsn,
-            "showImage":    this.record.showImage,
+            "gtsn": this.record.gtsn,
+            "showImage": this.record.showImage,
             "businessUnit": this.userData.businessUnit,
+            "isReportTypePDF": this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
     }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
 }
 
 interface QueryValues{
     showImage?: boolean;
     gtsn?: number;
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
