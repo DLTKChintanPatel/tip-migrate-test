@@ -221,6 +221,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         this.contractToProgramRelationGridData.push(params);
         this.selectedRelation = params;
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        this.dataGrid.getGridInstance().refresh();
     }
 
     deleteProgramCodeRelation() {
@@ -254,7 +255,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     saveProgramDataRelation() {
         let data: ProgramCodeToSave[] = [];
         let param: ProgramCodeToSave = {
-            "gcontractProgramRelPk": 0,
+            "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
             "programCode":           this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
             "businessUnit":          this.selectedRelation.businessUnit
         };
@@ -266,8 +267,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
 
     saveContractToProgramRel(recordsToSave: ProgramCodeToSave[]) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: ContractProgramRelSaveRequestDTO = requestParams.params;
         let exists = requestParams.exists;
@@ -281,17 +280,13 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
                         this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_Program_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gcontractProgramRelPk != 0) {
                             this.loadContractToProgramData();
+                            this.clearFlags();
                         }
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.multiSelectProgramFindForm = false;
+                    this.clearFlags();
                     this.contractToProgramRelationGridData = lodash.get(data, 'contractProgramData', []);
                     this.selectedRelation = this.contractToProgramRelationGridData[0] ? this.contractToProgramRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
@@ -328,7 +323,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
                 exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {
                     let contractProgramRel = {
-                        "gcontractProgramRelPk": 0,
+                        "gcontractProgramRelPk":  recordsToSave[i].gcontractProgramRelPk ? recordsToSave[i].gcontractProgramRelPk : 0,
                         "contract":               this.domain.currentSelectedRecord.contract,
                         "programCode":            recordsToSave[i].programCode,
                         "whoModified":            this.userData.loginId,
@@ -340,17 +335,12 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
                     params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST"), MESSAGE_DIALOG_BOX.OK);
-                    if (recordsToSave[i].gcontractProgramRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectProgramFindForm = false;
-                    }
+                    this.multiSelectProgramFindForm = false;
                 }
                 params.contract = lodash.get(this.domain, 'currentSelectedRecord.contract');
             } else {
                 this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PROGRAM_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
-                this.setParamOnError();
             }
         }
         return {
@@ -422,9 +412,10 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 		this.selectedRelation.programCode = lodash.toUpper(e.value);
 	}
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectProgramFindForm = false;
     }
 
     getCurrentDate() {
@@ -433,7 +424,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     isCreateRelationDisabled() {
         return (!this.domain.currentSelectedRecord) || this.relationDataEdited == true || this.domain.isViewOnly() || 
-            (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 
     isDeleteRelationDisabled() {

@@ -24,4 +24,5 @@ export interface GtAssetHistoryDTO {
     description?: string;
     showSqlQuery?: boolean;
     toAddedDate?: Date;
+    isReportTypePDF?: boolean;
 }
