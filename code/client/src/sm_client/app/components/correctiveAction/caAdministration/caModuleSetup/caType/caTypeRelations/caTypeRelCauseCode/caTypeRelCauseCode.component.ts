@@ -85,7 +85,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 
 	setEditingAccess() {
 		if (this.userData.menuAccessMap.CAtsCauseCodeRelations182 && this.userData.menuAccessMap.CAtsCauseCodeRelations182.accessType == 'E') {
-			if (this.domain.currentSelectedRecord) {
+			if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
 				this.relationIsScreenReadOnly = this.domain.showHistory;
 			} else {
 				this.relationIsScreenReadOnly = true;

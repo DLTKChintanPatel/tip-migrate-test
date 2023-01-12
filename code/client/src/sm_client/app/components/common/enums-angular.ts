@@ -669,6 +669,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
   NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
 
+  // DM > Department To Approval
+  DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER = "dmDeptToApprGrpListGridContainer",
+  DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName",
+  DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
+  DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
+  
   // Condition Format
   CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER = "conditionFormatEmailGridContainer",
   CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME = "conditionFormatEmailGenericName",
