@@ -25,7 +25,7 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
 
     modifiedCritRecord: IpCriteriaMod;
     ipSetup: IpSetup;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     critRecord: any;
     businessUnit: string;
     buIndependent: boolean;
@@ -57,11 +57,11 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
         this.recordCreationInProcess = false;
         this.modifiedCritRecord = null;
         this.ipSetup = null;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
     }
 
     clear() {
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
     }
 
 } 

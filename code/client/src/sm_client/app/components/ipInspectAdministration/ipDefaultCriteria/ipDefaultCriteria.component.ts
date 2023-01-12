@@ -2,10 +2,9 @@ import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import BaseComponentController from "../../baseComponent.controller";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCriteriaMod, IpDefaultCriteriaDomain } from "./ipDefaultCriteria.domain";
 import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
@@ -18,15 +17,16 @@ import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSamp
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
-import { Component, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import IpDefaultCriteriaController from "./ipDefaultCriteria.controller";
 
 
 @Component({
     selector: 'ip-default-criteria',
     templateUrl: './ipDefaultCriteria.html'
 })
-export default class IpDefaultCriteria extends BaseComponentController {
+export default class IpDefaultCriteria extends IpDefaultCriteriaController implements OnInit, OnDestroy {
 
     ipDefaultCriteriaService: IpDefaultCriteriaService;
     ipDefaultCriteriaDomain: IpDefaultCriteriaDomain;
@@ -75,10 +75,7 @@ export default class IpDefaultCriteria extends BaseComponentController {
     skillLevelDesc: string;
     inspectionLevelDesc: string;
     toleranceControlDisable: boolean;
-    element: any = {};
-    drawRedBorder: boolean;
-    isRequired: boolean;
-
+   
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
@@ -90,13 +87,13 @@ export default class IpDefaultCriteria extends BaseComponentController {
         this.defectLocationFindForm.componentSetter(element);
     }
 
-    constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, dataService: DataService, uiRouter:UIRouter, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService) {
 
-        super("ipDefaultCriteria", dataService, uiRouter, ipDefaultCriteriaDomain, tipSharedService);
+        super("ipDefaultCriteria", ipDefaultCriteriaDomain, tipSharedService);
 
         this.ipDefaultCriteriaDomain = ipDefaultCriteriaDomain;
         this.ipDefaultCriteriaService = ipDefaultCriteriaService;
-        this.ipDefaultCriteriaDomain.allAttachmentBarSettings = [];
+        this.ipDefaultCriteriaDomain.allAttachmentBarComponents = [];
         this.gdtPrimaryList = this.getGdtPrimaryList();
         this.critRecord = {};
 
@@ -279,7 +276,7 @@ export default class IpDefaultCriteria extends BaseComponentController {
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.visibleAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
-        this.ipDefaultCriteriaDomain.allAttachmentBarSettings = [
+        this.ipDefaultCriteriaDomain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
             this.instructionAttachmentBar
@@ -398,10 +395,10 @@ export default class IpDefaultCriteria extends BaseComponentController {
     }
 
     saveDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.ipDefaultCriteriaDomain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.ipDefaultCriteriaDomain.allAttachmentBarComponents).then(() => {
             $log.info("saveDataToDb");
-            this.critRecord.dateApproved = frmtDateDetailedToDate(this.critRecord.dateApproved, false);
-            this.critRecord.dateCompleted = frmtDateDetailedToDate(this.critRecord.dateCompleted, false);
+            this.critRecord.dateApproved = dateToFrmtDateDetailedWithoutAmPm(this.critRecord.dateApproved, false);
+            this.critRecord.dateCompleted = dateToFrmtDateDetailedWithoutAmPm(this.critRecord.dateCompleted, false);
             this.critRecord.dateNextLoad = dateToFrmtDate(this.critRecord.dateNextLoad);
             this.critRecord.hostLastImportDate = dateToFrmtDate(this.critRecord.hostLastImportDate);
             this.critRecord.critDate = dateToFrmtDate(this.critRecord.critDate);
@@ -427,7 +424,7 @@ export default class IpDefaultCriteria extends BaseComponentController {
     }
 
     cancelEdit() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.ipDefaultCriteriaDomain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.ipDefaultCriteriaDomain.allAttachmentBarComponents).then(() => {
             this.emptyDescriptionFields();
             this.activate();
         });
