@@ -1231,7 +1231,12 @@ import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlan
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
 import { SkillLevelOverrideDTO } from './dto/skillLevelOverrideDTO.model';
-
+import { SupplierCommunicationDuplicateCheckRequestDTO } from "./dto/supplierCommunicationDuplicateCheckRequestDTO.model";
+import { SupplierCommunicationSaveResponseDTO } from "./dto/supplierCommunicationSaveResponseDTO.model";
+import { SupplierCommunicationSaveRequestDTO } from "./dto/supplierCommunicationSaveRequestDTO.model";
+import { SupplierCommunicationResponseDTO } from './dto/supplierCommunicationResponseDTO.model';
+import { SupplierCommunicationDetailRequestDTO } from "./dto/supplierCommunicationDetailRequestDTO.model";
+import { SupplierCommunicationDetailResponseDTO } from "./dto/supplierCommunicationDetailResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -5152,5 +5157,24 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
+    getLetterSetupDetails(params: SupplierCommunicationDetailRequestDTO, hideLoadPanel: any) {
+        return this.doPut<SupplierCommunicationDetailResponseDTO>('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
+    }
+
+    getLetterSetupList(params: BaseRequestDTO) {
+        return this.doPut<SupplierCommunicationResponseDTO>('supplierCommunication/getLetterSetupList', params);
+    }
+
+    deleteLetterSetup(params: SupplierCommunicationSaveRequestDTO) {
+        return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/deleteLetterSetup', params);
+    }
+
+    saveLetterSetup(params: SupplierCommunicationSaveRequestDTO) {
+        return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/saveLetterSetup', params);
+    }
+
+    checkForDuplicateLetterType(params: SupplierCommunicationDuplicateCheckRequestDTO) {
+        return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/checkForDuplicateLetterType', params);
+    }
 }
 

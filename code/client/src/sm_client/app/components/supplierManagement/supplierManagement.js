@@ -1,3 +1,4 @@
+// LINT_TAG 1CF9187D261A064BD2987AF64D15F7C8B57083DC34C090BF5CDBC43C61387F9C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,7 +13,6 @@ import supplierManagementDomain from './supplierManagement.domain';
 import supplierRecovery from './supplierRecovery/supplierRecovery';
 import bidCalculator from './bidCalculator/bidCalculator';
 import letterDistribution from './letterDistribution/letterDistribution';
-import supplierCommAdmin from './supplierCommAdmin/supplierCommAdmin';
 import purchasingDetail from './purchasingDetail/purchasingDetail';
 import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
 
@@ -22,7 +22,6 @@ let supplierManagement = angular.module('app.suppliermanagement', [
     supplierRecovery.name,
     bidCalculator.name,
     letterDistribution.name,
-    supplierCommAdmin.name,
     purchasingDetail.name,
     viewMonthlyResults.name
 
@@ -32,11 +31,11 @@ let supplierManagement = angular.module('app.suppliermanagement', [
 
         $stateProvider
             .state('app.suppliermanagement', {
-                abstract: true,
-                url: '/suppliermanagement',
-                template: '<suppliermanagement></suppliermanagement>'
+                "abstract": true,
+                "url":      '/suppliermanagement',
+                "template": '<suppliermanagement></suppliermanagement>'
             });
     })
-.directive('suppliermanagement', supplierManagementComponent)
-.factory('suppliermanagementdomain', supplierManagementDomain.factory);
+    .directive('suppliermanagement', supplierManagementComponent)
+    .factory('suppliermanagementdomain', supplierManagementDomain.factory);
 export default supplierManagement;
