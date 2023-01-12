@@ -1,4 +1,4 @@
-// LINT_TAG C7D7A990AE5376E3FD623DAFD2E2D3C102F04BAF19CC4B6A19529A3B2514CA4
+// LINT_TAG 26DA93DDB4B2A4C3EA16D47031E243CC81A68351A3498318AC3B28157D9000EC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -26,6 +26,8 @@ import {
 import {
     openWorkCenterFindForm
 } from "../../../common/workCenterFind/workCenterFind.controller";
+import lodash from 'lodash';
+
 class loginIdListController extends LoginIdController {
     constructor(loginIdService, loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('loginidlist', dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -120,7 +122,7 @@ class loginIdListController extends LoginIdController {
                         this.domain.currentSelectedLoginIdRecord = self.loginIdRowData;
                         this.loadLoginIdDetails();
                     }
-                } else if ( !this.selectedLoginids && lastSelectedRow ) {
+                } else if ( lodash.size(this.selectedLoginids) == 0 && lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
@@ -290,6 +292,11 @@ class loginIdListController extends LoginIdController {
         this.massUpdateDepartmentNumber = null;
         this.massUpdateWhenViewingScreen = null;
         this.massUpdateWhenPrintingReport = null;
+        let dataGrid = getGridInstance(this.loginIdListGridContainer);
+        if (dataGrid) {
+            dataGrid.deselectRows(this.selectedLoginids);
+        }
+        this.selectedLoginids = [];
     }
 
     massUpdateClickOk() {
@@ -322,8 +329,11 @@ class loginIdListController extends LoginIdController {
                 for (let login of this.selectedLoginids) {
                     if (mapByLoginBU[login.loginid] && mapByLoginBU[login.loginid][login.businessUnit]) {
                         let updatedLogin = mapByLoginBU[login.loginid][login.businessUnit];
-                        updatedLogin.supervisor = this.massUpdateSupervisor;
-                        updatedLogin.departmentNum = this.massUpdateDepartmentNumber;
+                        updatedLogin.supervisor = lodash.isEmpty(this.massUpdateSupervisor) ? updatedLogin.supervisor
+                            : this.massUpdateSupervisor;
+
+                        updatedLogin.departmentNum = lodash.isEmpty(this.massUpdateDepartmentNumber) ? updatedLogin.departmentNum
+                            : this.massUpdateDepartmentNumber;
                     }
                 }
                 this.clearMassUpdate();

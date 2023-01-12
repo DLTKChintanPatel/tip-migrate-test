@@ -24,6 +24,8 @@ import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/datase
 
 
 
+
+
 @Component({
     selector: 'tm-job-to-skill-form-view',
     templateUrl: './tmJobToSkillRelation.html'
@@ -382,6 +384,9 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     }
 
     skillLevelFindFormGridMultipleClickOK(skillLevelList: SkillLevelFindFormEvent) {
+        if (!this.isValidForMultipleInsert(skillLevelList)) {
+            return;
+        }
         skillLevelList = skillLevelList.map(row => {
             row.businessUnit = this.userData.businessUnit;
             return row;
@@ -500,4 +505,17 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.domain.recordEdited = true;
         this.targetInput = options.data;
 	}
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+        let exist = relationList.some(item => this.tmJobToSkillRelationListData.some(item2 => item2.skillLevel == item.skillLevel));
+        if (exist) {
+            let warningMessage = this.vari[0].A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
 }

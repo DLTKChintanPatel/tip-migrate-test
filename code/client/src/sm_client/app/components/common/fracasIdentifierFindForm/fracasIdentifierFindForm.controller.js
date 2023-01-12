@@ -1,4 +1,4 @@
-// LINT_TAG B752527B30E05B124871D1770B08184BFE0BDE3BD62572B2FE1211DD94F5B867
+// LINT_TAG 5F16D121C7735C38DAB23B75D4170F3CAB2424CAFE17666AFD92A1DAA82C788C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,9 @@ class FracasIdentifierFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#fracasIdentifierQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.fracasIdentifierListGridConfig = this.getFracasIdentifierListGridConfig();
         this.fracasIdentifierListGridData = [];

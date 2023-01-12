@@ -403,4 +403,6 @@ export interface NcTypeExtDTO extends BaseDTO {
     isAttachmentModified?: string;
     commentText?: string;
     ownerValidate?: string;
+    validateResponsibleUser?: string;
+
 }

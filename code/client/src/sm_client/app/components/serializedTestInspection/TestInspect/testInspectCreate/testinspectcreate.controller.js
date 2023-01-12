@@ -1,4 +1,4 @@
-// LINT_TAG 58226F384A9A8E62D518378EDAA25C4A74BBA2541CA2CC891DB4AA9FC3FB1460
+// LINT_TAG AD49669BA4D7D6B8A141D3AE4012C7983DAE971310F19F8493D2B1C9B0CA8E4
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -536,6 +536,7 @@ class TetsInspectionCreateController extends TestInspectController {
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev":   this.dataObject.itemMasterPartRev,
             // "customElementsData": this.getCustomElementDataToSave(),
+            "operator":            this.dataObject.loginId
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
@@ -2236,50 +2237,43 @@ class TetsInspectionCreateController extends TestInspectController {
 
     getPartNumber() {
         if (this.dataObject.partNumber) {
-            if (!this.partNumberList) {
-                let params = {
-                    "businessUnit": this.userData.businessUnit,
-                    "altMfgPart":   null,
-                    "isTypeAhead":  false,
-                };
-                this.dataService.getPartNumberList(params)
-                    .then(data => {
-                        if (data.data.message) {
-                            this.validationWarningMessage = data.data.message;
-                            this.dataObject.partNumber = null;
-                            angular.element('#validationWarningMess').modal('show');
-                        } else {
-                            this.partNumberList = data.data.gItemMasterList;
-                            this.populatePartNumberFields();
-                        }
-                    });
-            } else {
-                this.populatePartNumberFields();
-            }
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "altMfgPart":   null,
+                "isTypeAhead":  false,
+                "partNumber":   this.dataObject.partNumber
+            };
+            this.dataService.getPartNumberList(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.validationWarningMessage = data.data.message;
+                        this.dataObject.partNumber = null;
+                        angular.element('#validationWarningMess').modal('show');
+                    } else {
+                        this.partNumberList = data.data.gItemMasterList;
+                        this.populatePartNumberFields();
+                    }
+                });
         }
     }
 
     validateWorkOrder() {
         if (this.dataObject.workOrder) {
-            //if (!this.workOrderList) {
-                let params = {
-                    "businessUnit": this.userData.businessUnit,
-                    "workOrder":    this.dataObject.workOrder
-                };
-                this.dataService.findWorkOrderList(params)
-                    .then(data => {
-                        if (data.data.message) {
-                            this.validationWarningMessage =  this.getVariMessage(data.data.message);
-                            this.dataObject.workOrder = null;
-                            angular.element('#validationWarningMess').modal('show');
-                        } else {
-                            this.workOrderList = data.data.list;
-                            this.populateWorkOrderFields();
-                        }
-                    });
-           /* } else {
-                this.populateWorkOrderFields();
-            }*/
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "workOrder":    this.dataObject.workOrder
+            };
+            this.dataService.findWorkOrderList(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.validationWarningMessage =  this.getVariMessage(data.data.message);
+                        this.dataObject.workOrder = null;
+                        angular.element('#validationWarningMess').modal('show');
+                    } else {
+                        this.workOrderList = data.data.list;
+                        this.populateWorkOrderFields();
+                    }
+                });
         }
     }
 

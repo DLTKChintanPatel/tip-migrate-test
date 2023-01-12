@@ -1,4 +1,4 @@
-// LINT_TAG 44A8A93D4F38C9F6B7FB4F6BA8DD38931C00B95EB9B20B4AD3DFD0C40108192
+// LINT_TAG 35E96FEA13C4152125E802E6467576D3926CD29B973F018B8316C02607E565DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -60,6 +60,9 @@ class DashboardController extends ComponentController {
         this.trendDrillDownGridData = [];
         this.showTrendDrillDownGrid = false;
 
+        this.workOrderCallBoardGridContainer  = this.enums.WORK_ORDER_CALL_BOARD_GRID_CONTAINER;
+        this.workOrderCallBoardGridGenericName = this.enums.WORK_ORDER_CALL_BOARD_GENERIC_NAME;
+
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
         this.sfeDashboardGridCanEdit = false;
@@ -69,22 +72,17 @@ class DashboardController extends ComponentController {
         this.reqLoginId = this.userData.loginId;
         this.viewSupervised = false;
         this.approvalGroupAssginedGridData = [];
+        this.workOrderCallBoardGridData = [];
         this.totalDashboardAssingedRecord = [];
         this.mappingValue = this.getDashBoardMappingValue();
         this.columnsForCountTotalAssigned = this.dashboardService.getColumnsForCountAssignedRecords();
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
-            self.sfeDashboardGridConfig = self.opListGetGridConfig();
-            self.actionCountGridConfig = self.actionCountGetGridConfig();
-            self.approvalGroupAssginedGridConfig = self.getApprovalGroupAssginedGridConfig();
-            self.trendGridConfig = self.trendGetGridConfig();
+            self.prepareGridConfigs();
         });
 
         if (self.vari) {
-            self.sfeDashboardGridConfig = self.opListGetGridConfig();
-            self.actionCountGridConfig = self.actionCountGetGridConfig();
-            self.approvalGroupAssginedGridConfig = self.getApprovalGroupAssginedGridConfig();
-            self.trendGridConfig = self.trendGetGridConfig();
+            this.prepareGridConfigs();
         }
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -104,6 +102,11 @@ class DashboardController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('USER_DATA_CHANGED_DUE_TO_BU_CHANGE', (event) =>{
+            this.userData = this.dataService.getUser().getUserData();
+            this.refreshQueries();
+        } );
 
         Globalize.addCultureInfo("en", {
             "messages": {
@@ -157,6 +160,14 @@ class DashboardController extends ComponentController {
         this.refreshTrendData();
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
+    }
+
+    prepareGridConfigs() {
+        this.sfeDashboardGridConfig = this.opListGetGridConfig();
+        this.actionCountGridConfig = this.actionCountGetGridConfig();
+        this.approvalGroupAssginedGridConfig = this.getApprovalGroupAssginedGridConfig();
+        this.workOrderCallBoardGridConfig = this.getWorkOrderCallBoardGridConfig();
+        this.trendGridConfig = this.trendGetGridConfig();
     }
 
     // stopTheOperation() {
@@ -253,7 +264,7 @@ class DashboardController extends ComponentController {
             } else {
                 let moduleName = this.mappingValue.get(fieldName).module;
                 let isEnabledInClient = this.isEnabledInClientList(moduleName);
-                moduleName = lodash.lowerCase(moduleName);
+                moduleName = lodash.toLower(moduleName);
                 let keyValue = this.mappingValue.get(fieldName).key;
                 let accessType = menuAccessTypeList.hasOwnProperty(keyValue);
                 let isRegisteredModule = registeredModuleList[moduleName];
@@ -1428,6 +1439,25 @@ class DashboardController extends ComponentController {
         return gridConfig;
     }
 
+    getWorkOrderCallBoardGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns =  this.dashboardService.getWorkOrderCallBoard(this);
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.stateStoring = initGridStateStoring(this, this.workOrderCallBoardGridContainer, this.workOrderCallBoardGridGenericName);
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.workOrderCallBoardGridContainer, this.workOrderCallBoardGridGenericName, this.gridConfigList, this.vari[0] );
+        };
+        return gridConfig;
+    }
+
     loadApprovalGroupGirdData() {
         let params = {
             "loginid":             this.reqLoginId,
@@ -1442,6 +1472,7 @@ class DashboardController extends ComponentController {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.approvalGroupAssginedGridData = data.dashboardApprGroupCountList;
+                this.workOrderCallBoardGridData = data.dashboardCallBoardCountList;
             }
             this.totalDashboardAssingedRecord = this.getAssingedRecordsCount(this.actionCountGridData, this.approvalGroupAssginedGridData);
         });
@@ -1626,10 +1657,8 @@ class DashboardController extends ComponentController {
         return gridConfig;
     }
 
-    drillDownClicked(index) {
+    drillDownClicked(gridKey) {
         let self = this;
-        let datagrid = getGridInstance(this.trendGridContainter);
-        let gridKey = datagrid.getKeyByRowIndex(index);
         this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
         let uniqueColumnNavigateInfo = self.dashboardService.getUniqueColumnInfoToNavigate(gridKey.drillDownTable);
         let params = {

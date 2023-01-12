@@ -23,8 +23,8 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
                             [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"

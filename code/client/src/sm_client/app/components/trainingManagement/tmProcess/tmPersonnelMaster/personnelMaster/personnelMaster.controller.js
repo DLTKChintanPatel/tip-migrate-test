@@ -1,4 +1,4 @@
-// LINT_TAG 38D28280486028296D0B842C264C944A4FFE9D719442FD1D92977F295F3FA90B
+// LINT_TAG 723986195A3B42F556073EB702ACADD2082EFF7249A4B117D471CC78D75A5B
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -58,7 +58,6 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                     self.dataService.addMRUEntry('workCenterMRU', self.domain.currentRecord.workCenter);
                 }
                 self.saveData(self.domain.currentRecord);
-                self.domain.recordEdited = false;
             } else {
                 self.warningMessage = self.vari[0]['PLEASE_ENTER_A_VALID_PERSONNEL_ID'];
                 angular.element('#warningMessTmClass').modal('show');

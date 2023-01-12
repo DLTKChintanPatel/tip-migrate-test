@@ -1,4 +1,4 @@
-// LINT_TAG 71BC1CAD6CF54150071330A99015B9FB4C455C70865C4C1164149FD4173E6DDC
+// LINT_TAG F7FE7FC8A07D006FFEA6D9C6868B52588B631387B96D3E6661B64AB3CC98D397
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,6 +32,9 @@ class ToolTypeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#toolTypeFindFormQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.toolTypeListGridConfig = this.getToolTypeListGridConfig();
         this.toolTypeListGridData = [];

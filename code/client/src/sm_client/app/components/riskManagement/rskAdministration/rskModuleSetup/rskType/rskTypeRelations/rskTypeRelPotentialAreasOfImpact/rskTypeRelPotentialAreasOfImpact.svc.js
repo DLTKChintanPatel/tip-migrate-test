@@ -1,4 +1,4 @@
-// LINT_TAG 94F9DAB71B26AC7469D8AAC0EC64651217ADB4362670BCB4C88E29E6809B13A8
+// LINT_TAG 89594AD4F95327F4BA6C444922E16B592DA43EE56107A1012855E291E28AD622
 'use strict';
 
 class RskTypeRelPotentialAreasOfImpactService {
@@ -37,6 +37,13 @@ class RskTypeRelPotentialAreasOfImpactService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

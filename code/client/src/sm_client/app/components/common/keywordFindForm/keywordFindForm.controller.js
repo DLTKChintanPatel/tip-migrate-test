@@ -1,4 +1,4 @@
-// LINT_TAG 9315B80FFBD30F52C7E457BA3F4B46EE2782B84966733FCFB865E37C40B879C
+// LINT_TAG C040AC26FC1AE9F1D0AD6199BA35B9EB65625D3BE4B5DC960E9AB9EE9C96028A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,9 @@ class keywordFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#keywordQueryDm').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.keywordListGridConfig = this.getkeywordListGridConfig();
         this.keywordListGridData = [];

@@ -1,13 +1,21 @@
+<style>
+    /* TWJ-7837: Hiding 'Export all data' option for Maintenance tab grids */
+    /* TWJ-7580: Hiding 'Export all data to Excel' option for Maintenance tab grids. This is in response to DevExtreme bug in
+                 Datagrid where users get blank documents when using export all function of Datagrid on paginated grids.*/
+    .dx-list-item[title="Export all data to Excel"]:first-child {
+        display: none !important;
+    }
+</style>
 <div class="white-bk">
     <div class = "row"> 
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.refreshGrids()">{{vm.vari[0].REFRESH}}</button>
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.refreshGrids()">{{vm.vari[0].REFRESH}}</button>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
+            <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(false,true)">{{vm.vari[0].PURGE_SELECTED}}</button>
+            <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.saveAgentGridMaintenanceData(false,true)">{{vm.vari[0].PURGE_SELECTED}}</button>
         </div>
         <div class="col-md-2">
             <label class="switch">

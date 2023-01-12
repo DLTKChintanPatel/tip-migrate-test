@@ -1,4 +1,4 @@
-// LINT_TAG 338847FFC752672D48B589D7450C10C63E59106299D29C176408ECF6D998A64A
+// LINT_TAG B133DCD81BF7F634AC19B01C9A354103EABBAB773D2BD347479327A4C33F82AA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -40,6 +40,10 @@ class DmEvaluationController extends dmProcessController {
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts(this.domain.dmData);
+        }
+
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
@@ -437,6 +441,136 @@ class DmEvaluationController extends dmProcessController {
                 }
             });
         }
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
+                    this.focusId = "programCode";
+                    if (this.warningClickOk != null) {
+                        this.warningClickOk();
+                    }
+                }
+            });
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let label = '';
+                    if (this.lookUpUIElementById) {
+                        label = this.getElementByBindValueForValidationOnly(errors[i].fieldName).displayLabelID;
+                    } else {
+                        label = this.getDisplayLabel(errors[i].fieldName);
+                    }
+
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                    this.focusId = errors[i].fieldName;
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
+                } else {
+                    savedDataWarningMsgs.push( errors[i].fieldName );
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    if (this.warningClickOk != null) {
+                        this.warningClickOk();
+                    }
+                });
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs);
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs) {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            let label = '';
+            if (this.lookUpUIElementById) {
+                label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
+            } else {
+                label = this.getDisplayLabel(fieldName);
+            }
+            errorMsg = errorMsg.replace("%1%", this.vari[0][label]);
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
+                    } else {
+                        this.focusId = fieldName;
+                        if (this.warningClickOk != null) {
+                            this.warningClickOk();
+                        }
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData();
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue) {
+        if (bindValue == "factoryCode") {
+            return this.lookUpUIElementById["factoryCode"];
+        }
+        if (bindValue == "project") {
+            return this.lookUpUIElementById["project"];
+        }
+        if (bindValue == "contract") {
+            return this.lookUpUIElementById["contract"];
+        }
+        if (bindValue == "priorityRating") {
+            return this.lookUpUIElementById["priorityRating"];
+        }
+        if (bindValue == "dmCategory") {
+            return this.lookUpUIElementById["dmCategory"];
+        }
+        if (bindValue == "programCode") {
+            return this.lookUpUIElementById["programCode"];
+        }
+        return {};
+    }
+
+    getDisplayLabel(fieldName) {
+        let label = '';
+        if (fieldName == "factoryCode") {
+            label = 'FACTORY_CODE';
+        }
+        if (fieldName == "project") {
+            label = 'PROJECT';
+        }
+        if (fieldName == "contract") {
+            label = 'CONTRACT';
+        }
+        if (fieldName == "priorityRating") {
+            label = 'PRIORITY_RATING';
+        }
+        if (fieldName == "dmCategory") {
+            label = 'DM_CATEGORY_CODE';
+        }
+        if (fieldName == "programCode") {
+            label = 'PROGRAM_CODE';
+        }
+        return label;
     }
 }
 

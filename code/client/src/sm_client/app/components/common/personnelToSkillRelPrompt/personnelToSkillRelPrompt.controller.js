@@ -1,4 +1,4 @@
-// LINT_TAG 2434F1B08D4EB9D0FE89E83115D97ABFAD729B3575F9D289E937F06C00A0804B
+// LINT_TAG 2E6C0E5B563ADB6F8E030425FD5D04ED6FD6528D69C281A53D09954312BC6B40
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,9 @@ class PersonnelToSkillRelPrompt {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#personnelToSkillRelationRelUpdatePrompt').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.skillRelationListGridConfig = this.getSkillRelationListGridConfig();
         this.skillRelationListGridData = [];

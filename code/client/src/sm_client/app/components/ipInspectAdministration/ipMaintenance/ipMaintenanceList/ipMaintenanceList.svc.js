@@ -121,6 +121,11 @@ class ipMaintenanceListService {
             },
             {
                 "alignment": "center",
+                "dataField": 'projectDesc',
+                "caption":   lang.PROJECT_DESC
+            },
+            {
+                "alignment": "center",
                 "dataField": 'contract',
                 "caption":   lang.CONTRACT
             },

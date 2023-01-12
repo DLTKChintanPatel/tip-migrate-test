@@ -1,6 +1,7 @@
-// LINT_TAG 348C8D1ECFBF2C7A3CA4794384E86DD01FE5CD38F1C0B2DB482955BD12477452
+// LINT_TAG D23E9DE52422570AABFF8D6EC37C7ED744468A3F9351091EDAC906C258E8C8F5
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class SfeDashboardService  {
     constructor(dataService) {
@@ -48,10 +49,10 @@ class SfeDashboardService  {
                     if (operator === null) {
                         operator = 'Unassgined';
                         container.append(`${operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
                     } else {
                         container.append(`${options.data.operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
                     }
                 }
             },
@@ -68,9 +69,27 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, self.userData.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
 
             {
@@ -121,7 +140,18 @@ class SfeDashboardService  {
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
                 }
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockOff',
+                "dataType":  'datetime',
+                "caption":   lang.CLOCK_OFF,
+            },
         ];
         return columns;
     }
@@ -155,9 +185,27 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -186,7 +234,12 @@ class SfeDashboardService  {
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
                 }
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
 
         ];
         return columns;
@@ -197,9 +250,40 @@ class SfeDashboardService  {
         let Operator;
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'ncNumber',
-                "caption":   lang.NONCONFORMANCE_NUMBER
+                "alignment":    'center',
+                "dataField":    'ncNumber',
+                "caption":      lang.NONCONFORMANCE_NUMBER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncNumber);
+                    if (options.data.ncNumber) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "queryType":           "NC",
+                                    "isEnabledDoneButton": true,
+                                    "stateToReturn":       'app.dashboard'
+                                };
+
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    115,
+                                            "operationValue": "3",
+                                            "criteriaValue":  [ options.data.ncNumber ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -231,6 +315,30 @@ class SfeDashboardService  {
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption":   lang.NC_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanAssignTo',
+                "caption":   lang.TASK_PLAN_ASSIGNED_TO
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'taskPlan',
+                "dataType":           'boolean',
+                "caption":            lang.TASK_PLAN,
+                "calculateCellValue": (data) => {
+                    return (data.taskCode != null && data.taskCode != '' && data.taskCode != undefined);
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             }
         ];
 
@@ -263,6 +371,12 @@ class SfeDashboardService  {
                 "dataField": 'classScheduledDate',
                 "dataType":  'date',
                 "caption":   lang.CLASS_SCHEDULED_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "dataType":  'datetime',
+                "caption":   lang.DATE_SKILL_EXTENDED
             }
         ];
         return columns;
@@ -275,12 +389,11 @@ class SfeDashboardService  {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "allowEditing": true,
                 "caption":      lang.OPERATOR_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     if (options.data.operator) {
                         container.append(`${options.data.operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-user show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-erase pull-right" ng-click="vm.clearOperatorInWorkAssignmentGrid(${options.data.workOrderOperationStepsPk})"></i>`)($scope));
                     }
                     // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
                     if (options.data.isHeader !== "T") {
@@ -299,9 +412,27 @@ class SfeDashboardService  {
                 "caption":   lang.PART_NUMBER,
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -352,6 +483,24 @@ class SfeDashboardService  {
 
         ];
         return columns;
+    }
+
+    navigateToScreen(self, businessUnit, navigateToState, params) {
+        let menuAccessMap = lodash.get(self.userData, 'menuAccessMap');
+        let menuItem = lodash.get(params, 'menuAccessMap');
+        let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
+        if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
+            self.$state.go(navigateToState, { "data": { "params": params } } );
+        } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
+            self.warningMessage = self.vari[0].NO_ACCESS;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+    }
+
+    checkNavigatePermissionToState(self, menuAccessMap, menuItem) {
+        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
+            && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
     }
 
     static factory(dataService) {

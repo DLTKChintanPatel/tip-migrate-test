@@ -1,4 +1,4 @@
-// LINT_TAG A067F511397F011FA46A4F794A0531E7BCC9D9A03B320740B4A97DF6FF5C93AA
+// LINT_TAG 5D921E38D6CC2E16B2C5BD145236C2D62C6CC2BEA424BCB18C47F81BA121C73A
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -25,7 +25,7 @@ class agentLogController extends businessUnitPoDetail {
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         this.customStore = new DevExpress.data.CustomStore({
-            "key":  "agentLogDetailId",
+            "key":  "logId",
             "load": (loadOptions) => {
                 let params = {};
                 if (loadOptions.skip) {

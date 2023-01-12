@@ -1,4 +1,4 @@
-// LINT_TAG 847727B7C9AE12494D40544D1AACC706B80539CFAD1EFA6A92E8B67A5B3F2C9B
+// LINT_TAG F2D3284950CEBBE8E85EDDC7E08C714AB1BB12310429E1BC709DF5B224C63C95
 'use strict';
 
 class RskTypeRelCaTypeService {
@@ -60,6 +60,13 @@ class RskTypeRelCaTypeService {
                 "dataField":    'dateRevised',
                 "caption":      lang.DATE_REVISED,
                 "dataType":     'date',
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

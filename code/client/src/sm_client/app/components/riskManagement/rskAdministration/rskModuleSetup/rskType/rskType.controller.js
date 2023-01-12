@@ -1,4 +1,4 @@
-// LINT_TAG F89031F3711F612605E4580843E89AF95705C0FF05D8076084407AAC300901FC
+// LINT_TAG 7DF36945260511532008E5DF31B18F016263D7697E7132A8BD7994FC8AB8A758
 'use strict';
 
 import $log from 'hlog';
@@ -110,7 +110,7 @@ class RskTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
@@ -335,10 +335,10 @@ class RskTypeController extends ComponentController {
             "resetEscIfReassign":          true,
             "limitReassignToAuthor":       false,
             "sendTaskEmailApproved":       true,
-            "notifiTempltReassigned":      'Default Reassignment Template',
-            "notifiTempltWarnUser":        'Default Warn User Template',
-            "notifiTempltEscalation":      'Default Escalation Template',
-            "notifiTempltTaskCompleted":   'Default Task Plan Template',
+            "notifiTempltReassigned":      'Default RSK Reassignment Template',
+            "notifiTempltWarnUser":        'Default RSK Warn User Template',
+            "notifiTempltEscalation":      'Default RSK Escalation Template',
+            "notifiTempltTaskCompleted":   'Default RSK Task Plan Template',
             "escNotifyNew":                null,
             "escOverdueNew":               null,
             "escNotifyWp":                 null,
@@ -538,6 +538,10 @@ class RskTypeController extends ComponentController {
             "riskPriorityMedCaReq":        'F',
             "riskPriorityHighCaReq":       'T',
             "riskPriorityExtrCaReq":       'T',
+            "riskPriorityLowReEvalReq":    'F',
+            "riskPriorityMedReEvalReq":    'F',
+            "riskPriorityHighReEvalReq":   'F',
+            "riskPriorityExtrReEvalReq":   'F',
             "riskEvalAcceptable":          null,
             "riskEvalTolerable":           null,
             "riskEvalUndesirable":         null,

@@ -1,4 +1,4 @@
-// LINT_TAG CCA9A0D18B335D1401461EC8D4C97ECC137766595448C789911F918620717D60
+// LINT_TAG D3DCC723BB9504D977114AEFECF0614FBEB925E2234EA497A68CAEF2933BEA77
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -84,7 +84,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             $log.info("getCommonCriteria:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element('#programToNotificationRelWarningModal').modal('show');
             } else {
                 //this.programToNotificationRelationGridData = angular.copy(this.domain.selectedProgram.gDepartmentToAprovalsList);loginIdList
                 //this.programToNotificationRelationGridData = data.data.gtProgramToLoginList;
@@ -171,13 +171,27 @@ class programToNotificationRelationFormViewController extends programToNotificat
     }
 
     saveLoginIdRelation() {
+        if (this.isNullOrEmptyString(this.selectedRelation.loginid)) {
+            this.warningMessage = this.vari[0].INVALID_LOGINID;
+            angular.element('#programToNotificationRelWarningModal').modal('show');
+            return;
+        }
+
+        if (this.programToNotificationRelationGridData.map(item => {
+            return item.loginid;
+        }).indexOf(this.selectedRelation.loginid) != this.programToNotificationRelationGridData.map(item => {
+            return item.loginid;
+        }).lastIndexOf(this.selectedRelation.loginid)) {
+            this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST;
+            angular.element('#programToNotificationRelWarningModal').modal('show');
+            return;
+        }
+
         getGridInstance(this.gridListContainer).saveEditData();
         this.saveProgramToNcrApprovalRel(this.programToNotificationRelationGridData);
     }
 
     saveProgramToNcrApprovalRel(resp) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
         //let param = angular.copy(this.domain.selectedProgram);
         // param.deptNumber = this.programToNotificationRelationGridData;
@@ -192,8 +206,10 @@ class programToNotificationRelationFormViewController extends programToNotificat
             $log.info("saveDmCategoryData:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element('#programToNotificationRelWarningModal').modal('show');
             } else {
+                this.relationDataEdited = false;
+                this.relationNewRecord = false;
                 this.programToNotificationRelationGridData = data.data.gtProgramToLoginList;
                 // let params = {
                 //     "programCode":  this.domain.selectedProgram.programCode,
@@ -356,6 +372,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
@@ -439,44 +456,31 @@ class programToNotificationRelationFormViewController extends programToNotificat
     }
     //Find Form End
     saveProgramToDmApprovalRelMul(data) {
-        let dataToSave = [];
-        let exist = false;
-        for (let i = 0; i < data.length; i++) {
-            for (let j = 0; j < this.programToNotificationRelationGridData.length; j++) {
-                if (data[i].loginId === this.programToNotificationRelationGridData[j].loginid) {
-                    exist = true;
-                    break;
-                } else {
-                    exist = false;
-                    // param.gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
-                }
-            }
-            if (exist) {
-                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST;
-                angular.element('#programToNotificationRelWarningModal').modal('show');
-            }
+        if (data.length == 0) {
+            return;
+        }
 
-            if (!exist) {
-                this.relationDataEdited = false;
-                this.relationNewRecord = false;
-                this.newRec = this.selectedRelationIndex;
-                // let param  = angular.copy(this.domain.selectedProgram);
-                let param = {
-                    "loginid":          data[i].loginId,
-                    "lastname":         data[i].lastName,
-                    "firstname":        data[i].firstName,
-                    "programCode":      this.domain.selectedProgram.programCode,
-                    "businessUnit":     this.userData.businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
-                    "isNew":            true
-                };
-                dataToSave.push(param);
-                this.programToNotificationRelationGridData.push(param);
-            }
+        let exist = data.some(item => this.programToNotificationRelationGridData.some(item2 => item2.loginid == item.loginId));
+        if (exist) {
+            this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST;
+            angular.element('#programToNotificationRelWarningModal').modal('show');
+            return;
         }
-        if (dataToSave.length > 0) {
-            this.saveProgramToNcrApprovalRel(dataToSave);
-        }
+
+        let relationList = [];
+        data.forEach(function(element) {
+            let relationRecord = {
+                "loginid":          element.loginId,
+                "lastname":         element.lastName,
+                "firstname":        element.firstName,
+                "programCode":      this.domain.selectedProgram.programCode,
+                "businessUnit":     this.userData.businessUnit,
+                "origBusinessUnit": element.businessUnit,
+                "isNew":            true
+            };
+            relationList.push(relationRecord);
+        });
+        this.saveProgramToNcrApprovalRel(relationList);
     }
     setParamOnError() {
         this.relationDataEdited = true;

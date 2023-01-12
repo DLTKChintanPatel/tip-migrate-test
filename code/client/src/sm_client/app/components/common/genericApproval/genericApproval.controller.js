@@ -1,4 +1,4 @@
-// LINT_TAG 2E54575FE7914D7281E4236840A00697F0857A8F507D8C54D08002ED463B9C3
+// LINT_TAG E54FF2C9730C08545D0C85AEDBC86B8A14B44BEB438C859D4F511048CF87C1F3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -89,6 +89,9 @@ class GaApprovalsController extends ComponentController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         super.activate();
@@ -214,6 +217,9 @@ class GaApprovalsController extends ComponentController {
     }
 
     getApprovalsGridConfig ( vari ) {
+        if (!this.planItem) {
+            return;
+        }
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let showAssignOrder = this.screenName == "workInstruction" ? true : false;
         gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile, this.planItem, showAssignOrder);
@@ -277,6 +283,9 @@ class GaApprovalsController extends ComponentController {
     }
 
     readyForApproval() {
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+            return;
+        }
         let d = $.Deferred();
         if (!this.planApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
@@ -309,13 +318,14 @@ class GaApprovalsController extends ComponentController {
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
-                    "planItem":              this.planItem,
-                    "itemValue":             this.itemValue,
-                    "specInstSn":            this.specInstSn,
-                    "planNumber":            this.planNumber,
-                    "businessUnit":          this.businessUnit,
-                    "planRevision":          this.planRevision,
-                    "gPlanningApprovalType": this.planningApprovalType
+                    "planItem":                  this.planItem,
+                    "itemValue":                 this.itemValue,
+                    "specInstSn":                this.specInstSn,
+                    "planNumber":                this.planNumber,
+                    "businessUnit":              this.businessUnit,
+                    "planRevision":              this.planRevision,
+                    "gPlanningApprovalType":     this.planningApprovalType,
+                    "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
                 };
                 this.gaApprovalsService.cancelApproval(params).then(data => {
                     if (data.message) {
@@ -374,7 +384,7 @@ class GaApprovalsController extends ComponentController {
         let newApproval = {
             "planItem":     this.planItem,
             "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
+            "specInstSn":   this.specInstSn ? this.specInstSn : 0,
             "planNumber":   this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.businessUnit,

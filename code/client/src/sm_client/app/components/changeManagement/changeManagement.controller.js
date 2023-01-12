@@ -1,4 +1,4 @@
-// LINT_TAG 4E2F81301310BFA7C42A64DDEFA37DACE6691FFA7895319C89593C29036E068A
+// LINT_TAG F4AC5E1B3A4FDFD250A2DC1A9FE2BF413E9A1DDCECF4166513CDBE5D07BCBB43
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -71,6 +71,9 @@ class ChangeManagementController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromUIConfig) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getCmRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -1763,15 +1766,39 @@ class ChangeManagementController extends ComponentController {
         );
     }
 
+    getDefaultContacts( cmRecord) {
+        if ( cmRecord && cmRecord.cmSupplier ) {
+            let params = {
+                "supplier":     cmRecord.cmSupplier,
+                "siteCode":     this.isNullOrEmpty( cmRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : cmRecord.siteCode,
+                "businessUnit": cmRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessCm').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignCmPrompt() {
         let cmRecord = this.domain.getCmRecord();
         let cmType = angular.copy(this.domain.cmData.cmType);
         if (!this.isNullOrEmpty(cmRecord.cmsn)) {
             this.lockCm(cmRecord.cmsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
                     this.timeout(() => {
                         angular.element('#reassignModel').modal('show');
-                        openReassignModal(cmType, this, "CM");
+                        openReassignModal(cmType, this, "CM", false, supplierRestObj);
                     }, 0);
                 }
             });
@@ -1780,7 +1807,11 @@ class ChangeManagementController extends ComponentController {
 
     reassignCm(newWhoResp, reassignComntText, ccLoginId) {
         let cmRecord = this.domain.getCmRecord();
-        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+        if (!this.isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessCm').modal('show');
+            this.cancelReassignModal();
+        } else if (!this.isNullOrEmpty(cmRecord.cmsn)) {
             let params = {
                 "cmsn":                cmRecord.cmsn,
                 "businessUnit":        cmRecord.businessUnit,

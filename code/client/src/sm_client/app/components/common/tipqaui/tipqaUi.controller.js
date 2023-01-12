@@ -1,4 +1,4 @@
-// LINT_TAG F13DF7ADCF05A87994FD7C21F3581EB5CCBA705916735516690221C9401C1766
+// LINT_TAG DC5C058B3730058839ED9932C982C2CA01D50403217150BB2E0CDEAEFF67592A
 'use strict';
 import $log from 'hlog';
 const MYSCOPE = new WeakMap();
@@ -130,6 +130,16 @@ class TipQaUiController {
             }
         } else {
             return null;
+        }
+    }
+
+    keydownEvent(event, element) {
+        if (event.keyCode == 13 && element.ngEnterEvent) {
+            element.ngEnterEvent(element.id);
+        }
+        if (event.keyCode == 9 && element.ngTabEvent) {
+            event.preventDefault();
+            element.ngTabEvent(element.id);
         }
     }
 }

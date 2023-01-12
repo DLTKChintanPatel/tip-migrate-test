@@ -1,4 +1,4 @@
-// LINT_TAG E685B6065E8CEAA9FF78A66CA13811F1D23A391E7BE62CEBE1A27250723986CC
+// LINT_TAG 1AA4A317C64528E6879C28EC7385711DAF6FFC044108E0ABF0404E22FF57D0DB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -59,6 +59,9 @@ class TaskPlanTemplateFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#taskPlanTemplateQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.taskPlanTemplateMRUValues = this.dataService.getMRUList("taskPlanTemplateMRU");
     }
