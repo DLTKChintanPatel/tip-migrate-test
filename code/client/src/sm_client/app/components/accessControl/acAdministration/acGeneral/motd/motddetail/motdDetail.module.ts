@@ -5,6 +5,8 @@ import { motdDetailState } from "./motdDetail.state";
 import { MotdDetail } from "./motdDetail.component";
 import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
+import { MotdPopUpModule } from "../motdPopUp/motdPopUp.module";
 
 
 @NgModule({
@@ -12,6 +14,9 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         CommonModule,
         FormsModule,
         TipAttachmentBarModule,
+        DxCheckBoxModule,
+        MotdPopUpModule,
+        DxHtmlEditorModule,
         UIRouterModule.forChild({
             states: [
                 motdDetailState

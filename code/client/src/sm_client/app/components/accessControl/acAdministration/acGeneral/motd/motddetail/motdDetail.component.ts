@@ -1,25 +1,28 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ExtendedGMotd, MotdDomain } from '../motd.domain';
+import { ExtendedGMotd, ExtendedGMotdExt, MotdDomain } from '../motd.domain';
 import { MotdDetailService } from './motdDetail.service';
 import { MotdCommonController } from '../motdCommon.controller';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { getDefaultHtmlEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'motd-detail',
     templateUrl: './motddetail.html',
 })
 
-export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy{
+export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{
     motdDetailService: MotdDetailService;
     modulesToCheckModSpecificMotd: string[];
     appliesToModuleProperties: {[key: string]: { propertyName: string; enabled: boolean; }; };
@@ -30,7 +33,13 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     motdPopUpLoaded: boolean;
     motdAttachmentSettings: TipAttachmentSettings;
     selectionView: SelectionViewType[];
-    @ViewChild(MotdPopUp) motdPopUpComponent: MotdPopUp;
+    motdPopUpComponent = new LazyLoadedChildHelper<MotdPopUp>();
+    
+    @ViewChild(MotdPopUp) set motdPopUpInit(element: MotdPopUp) {
+        this.motdPopUpComponent.componentSetter(element);
+    }
+    @ViewChild("motdDetailAttachments") motdDetailAttachments: TipAttachmentBarComponent;
+    @ViewChild("motdMemoContainer") motdDetailHtmlEditorComponent: DxHtmlEditorComponent;
     
     constructor(motdDetailService: MotdDetailService, dataService: DataService, motdDomain: MotdDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -44,19 +53,20 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.subscribeToEventQueueService(this.domain, "MOTD_RECORD_CHANGED", (event) => {
             this.changeRecordTo(this.domain.selectedRow);
         });
-
+        
         this.subscribeToEventQueueService(this.domain, "CANCEL_MOTD_CHANGES", (event) => {
             this.changeRecordTo(this.domain.selectedRow);
         });
-
+        
         this.subscribeToEventQueueService(this.domain, "DELETE_MOTD_RECORD", (event) => {
             this.changeRecordTo(this.domain.selectedRow);
         });
-
+        
         this.subscribeToEventQueueService(this.domain, "SAVE_MOTD_CHANGES", (event) => {
             this.saveData();
         });
-        
+        this.record = {} as ExtendedGMotd;
+        this.record.gMotdExt = {} as ExtendedGMotdExt;
         this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
         this.appliesToModuleProperties = this.getAppliesToModuleProperties();
         this.populateAppliesToModuleEnabled();
@@ -64,7 +74,13 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.defaultUiFields();
     }
     ngOnDestroy(): void {
-        throw new Error('Method not implemented.');
+        super.onDestroy();
+    }
+    
+    ngAfterViewInit(): void {
+        this.setEditorConfig();
+        this.initializeAttachmentBar();
+        this.domain.motdDetailsAttAttachmentBarComponent = this.motdDetailAttachments;
     }
 
     initDefaultGtDataSource() {
@@ -87,8 +103,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "dataSource":        this.gtDataSource,
                 "dropdownSelection": "assetTypeStockRoomList",
                 "bindValue":         "selectedAssetTypeStockRoomRel",
-                "allOpenEvent":      this.allOpenAssetTypeStockRoom,
-                "clearEvent":        this.clearAssetTypeStockRoom,
+                "allOpenEvent":      this.allOpenAssetTypeStockRoom.bind(this),
+                "clearEvent":        this.clearAssetTypeStockRoom.bind(this),
                 "appliesToModule":   "appliesToGt"
             },
         ];
@@ -227,12 +243,13 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             .then(() => this.changeRecordTo(this.domain.selectedRow));
     }
 
-    changeRecordTo(record) {
+    changeRecordTo(record: ExtendedGMotd) {
         setTimeout(() => {
             if (this.objectIsEmpty(record)) {
-                record = {};
+                record = {} as ExtendedGMotd;
+                record.gMotdExt = {} as ExtendedGMotdExt;
             }
-            record.expireDate = frmtDateToDate(record.expireDate);
+            record.expireDate = dateToFrmtDateYyyyMmDd(record.expireDate);
             this.record = lodash.cloneDeep(record);
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.isDisabled();
             this.loadMotdMemo(this.record.motdMtsn);
@@ -256,7 +273,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
     getSelectedAssetTypeStockRoomDetails() {
         this.gtDataSource.selectedAssetTypeStockRoomRel = [];
-        let appliesToGtStockRooms = this.record.gMotdExt.appliesToGtStockRooms as string;
+        let appliesToGtStockRooms = this.record.gMotdExt ? this.record.gMotdExt.appliesToGtStockRooms as string : null;
         if (this.domain.gtAccessList.length == 0 || isNullOrEmptyString(appliesToGtStockRooms)) {
             return;
         }
@@ -303,13 +320,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             "businessUnit":        "",
             "attachmentGrp":       this.record.attachmentGrp,
             "viewingDoc":          false,
-            "isNotLegacy":         true
         };
         this.setupAttachBars(this.motdAttachmentSettings);
         this.domain.allAttachmentBarSettings = [ this.motdAttachmentSettings ];
     }
 
-    saveMotdAttachment(attachmentGrp) {
+    saveMotdAttachment(attachmentGrp: number) {
         this.record.attachmentGrp = attachmentGrp;
         this.valueChanged();
     }
@@ -469,7 +485,10 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.motdPopUpLoaded = true;
         let popupList = [];
         popupList.push(this.record);
-        this.motdPopUpComponent.popMotdPopUp(popupList)
+        this.motdPopUpComponent.loadComponent()
+        .then( component => {
+            component.popMotdPopUp(popupList);
+        });
     }
 
     loadMotdMemo(motdData) {
@@ -488,10 +507,9 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         }
     }
 
-    getEditorConfig() {
+    setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 500;
-        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -501,12 +519,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 }
             });
         };
-        editorConfig.bindingOptions = {
-            "value":    'vm.record.motdCommentText',
-            "readOnly": 'vm.record.isScreenReadOnly || vm.recordIsReadOnly',
-            "disabled": 'vm.record.isScreenReadOnly'
-        };
-        return editorConfig;
+        setHtmlConfigToComponent(this.motdDetailHtmlEditorComponent, editorConfig);
     }
 
     checkAll() {
@@ -545,6 +558,20 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             }
         });
         return result;
+    }
+
+    checkBoxToggled(event: any, module?: string): void {
+        triStateCheckBoxToggled(event);
+        if(event.event) {
+            this.appliesToValueChanged(module);
+        }
+    }
+
+    checkBoxValueChanged(event: any) {
+        triStateCheckBoxToggled(event);
+        if(event.event) {
+            this.recordIsEdited();
+        }
     }
 }
 

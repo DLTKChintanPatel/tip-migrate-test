@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="text-center">
         <button class="btn btn-md btn-primary" (click)="popMotd()">Pop MOTD</button>
@@ -6,7 +7,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (change)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
+                <input type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (onValueChanged)="checkBoxValueChanged($event)" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
             </div>
         </div>
     </div>
@@ -14,7 +15,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (change)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                <input type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (onValueChanged)="checkBoxValueChanged($event)" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
             </div>
         </div>
     </div>
@@ -23,8 +24,8 @@
             <div class="equal-margin">
                 <label>{{vari[0].MOTD_READ_EVERY_LOGIN}}</label>
                 <dx-check-box id="readEveryLogin"
-                    {disabled="record.isScreenReadOnly || recordIsReadOnly"
-                    [(value)]="record.readEveryLogin" (change)="valueChanged()"
+                    [disabled]="record.isScreenReadOnly || recordIsReadOnly"
+                    [(value)]="record.readEveryLogin" (onValueChanged)="checkBoxValueChanged($event)"
                     (focus)="helpModalListener(vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:2')" >
                 </dx-check-box>
             </div>
@@ -48,7 +49,7 @@
                     <label style="width: 30px" for="ac" title="{{vari[0].ACCESS_CONTROL}}">{{vari[0].AC_MODULE}}</label>
                     <dx-check-box id="appliesToAc"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly"
-                        [(value)]="record.appliesToAc" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToAc" (onValueChanged)="checkBoxToggled($event)"
                         (focus)="helpModalListener(vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:3')" >
                     </dx-check-box>
                 </div>
@@ -56,7 +57,7 @@
                     <label style="width: 30px" for="am" title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label>
                     <dx-check-box id="appliesToAm"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.AM.enabled"
-                        [(value)]="record.appliesToAm" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToAm" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:4')" >
                     </dx-check-box>
                 </div>
@@ -64,7 +65,7 @@
                     <label style="width: 30px" for="ca" title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label>
                     <dx-check-box id="appliesToCa"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || !appliesToModuleProperties.CA.enabled || recordIsReadOnly"
-                        [(value)]="record.appliesToCa" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToCa" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:5')" >
                     </dx-check-box>
                 </div>
@@ -72,7 +73,7 @@
                     <label style="width: 30px" for="ch" title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
                     <dx-check-box id="appliesToCh"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.CH.enabled"
-                        [(value)]="record.appliesToCh" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToCh" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:6')" >
                     </dx-check-box>
                 </div>
@@ -80,7 +81,7 @@
                     <label style="width: 30px" for="dm" title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
                     <dx-check-box id="appliesToDm"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.DM.enabled"
-                        [(value)]="record.appliesToDm" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToDm" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:7')" >
                     </dx-check-box>
                 </div>
@@ -90,7 +91,7 @@
                     <label style="width: 30px" for="gt" title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
                     <dx-check-box id="appliesToGt"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || !appliesToModuleProperties.GT.enabled || recordIsReadOnly"
-                        [(value)]="record.appliesToGt" (change)="appliesToValueChanged('GT')"
+                        [(value)]="record.appliesToGt" (onValueChanged)="checkBoxToggled($event, 'GT')" 
                         (focus)="helpModalListener(vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:8')" >
                     </dx-check-box>
                 </div>
@@ -98,7 +99,7 @@
                     <label style="width: 30px" for="ip" title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
                     <dx-check-box id="appliesToIp" 
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.IP.enabled"
-                        [(value)]="record.appliesToIp" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToIp" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:9')" >
                     </dx-check-box>
                 </div>
@@ -106,7 +107,7 @@
                     <label style="width: 30px" for="nc" title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
                     <dx-check-box id="appliesToNc"
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly  || !appliesToModuleProperties.NC.enabled || recordIsReadOnly"
-                        [(value)]="record.appliesToNc" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToNc" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:10')" >
                  </dx-check-box>
                 </div>
@@ -114,7 +115,7 @@
                     <label style="width: 30px" for="ri" title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
                         <dx-check-box id="appliesToRi" 
                             [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.RI.enabled"
-                            [(value)]="record.appliesToRi" (change)="appliesToValueChanged()"
+                            [(value)]="record.appliesToRi" (onValueChanged)="checkBoxToggled($event)" 
                             (focus)="helpModalListener(vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:11')" >
                         </dx-check-box>
                 </div>
@@ -122,7 +123,7 @@
                     <label style="width: 30px" for="sn" title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
                     <dx-check-box id="appliesToSn" 
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SN.enabled"
-                        [(value)]="record.appliesToSn" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToSn" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:12')" >
                     </dx-check-box>
                 </div>
@@ -132,7 +133,7 @@
                     <label style="width: 30px" for="spc" title="{{vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vari[0].SPC_MODULE}}</label>
                     <dx-check-box id="appliesToSpc" 
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SPC.enabled"
-                        [(value)]="record.appliesToSpc" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToSpc" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:13')" >
                     </dx-check-box>
                 </div>
@@ -140,7 +141,7 @@
                     <label style="width: 30px" for="sr" title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SR_MODULE}}</label>
                     <dx-check-box id="appliesToSr" 
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SR.enabled"
-                        [(value)]="record.appliesToSr" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToSr" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:14')" >
                     </dx-check-box>
                 </div>
@@ -148,7 +149,7 @@
                     <label style="width: 30px" for="tm" title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
                     <dx-check-box id="appliesToTm" 
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.TM.enabled"
-                        [(value)]="record.appliesToTm" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToTm" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:15')" >
                     </dx-check-box>
                 </div>
@@ -156,7 +157,7 @@
                     <label style="width: 30px" for="sfe" title="{{vari[0].SHOP_FLOOR_EXECUTION}}">{{vari[0].SFE_MODULE}}</label>
                     <dx-check-box id="appliesToSfe" 
                         [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly || !appliesToModuleProperties.SFE.enabled"
-                        [(value)]="record.appliesToSfe" (change)="appliesToValueChanged()"
+                        [(value)]="record.appliesToSfe" (onValueChanged)="checkBoxToggled($event)" 
                         (focus)="helpModalListener(vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:16')" >
                     </dx-check-box>
                 </div>
@@ -165,7 +166,7 @@
                     <dx-check-box id="appliesToApq" 
                         [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.APQ.enabled || domain.readOnly || recordIsReadOnly"
                         [(value)]="record.gMotdExt.appliesToApq" 
-                        (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')">
+                        (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')">
                     </dx-check-box>
                 </div>
             </div>
@@ -175,41 +176,41 @@
                     <dx-check-box id="appliesToRsk" 
                         [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.RSK.enabled || domain.readOnly || recordIsReadOnly"
                         [(value)]="record.gMotdExt.appliesToRsk" 
-                        (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')">
+                        (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')">
                     </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for=fme title="{{vari[0].FAILURE_MODE_EFFECTS}}">{{vari[0].FME_MODULE}}</label>
                     <dx-check-box id="appliesToFme" 
                         [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.FME.enabled || domain.readOnly || recordIsReadOnly"
-                        [(value)]="record.gMotdExt.appliesToFme" (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')">
+                        [(value)]="record.gMotdExt.appliesToFme" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')">
                     </dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for=cm title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
                     <dx-check-box id="appliesToCm" 
                         [disabled]="record.businessUnit != userData.businessUnit  || !appliesToModuleProperties.CM.enabled || domain.readOnly || recordIsReadOnly"
-                        [(value)]="record.gMotdExt.appliesToCm" (change)="appliesToValueChanged()" (focus)="helpModalListener(vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')">
+                        [(value)]="record.gMotdExt.appliesToCm" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')">
                     </dx-check-box>
                 </div>
             </div>
-            <div *ngFor="element of selectionView">
+            <div *ngFor="let element of selectionView; let i = index">
                 <div class="col-sm-3">
                     <label>{{vari[0][element.displayLabelID]}}</label>
                     <div class="row" style="margin-bottom: 5px; margin-left: 10px;">
                         <button class="btn btn-primary" title="{{vari[0].ALL_OPEN}}"
                             [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]"
-                            (click)="element.allOpenEvent(vm, element.id)">{{vari[0].ALL_OPEN}}
+                            (click)="element.allOpenEvent(element.id)">{{vari[0].ALL_OPEN}}
                         </button>
                         <button class="btn btn-primary" title="{{vari[0].CLEAR}}"
                             [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]"
-                            (click)="element.clearEvent(vm, element.id)">{{vari[0].CLEAR}}
+                            (click)="element.clearEvent(element.id)">{{vari[0].CLEAR}}
                         </button>
                     </div>
-                    <select multiple id="{{element.id}}" [(value)]="element.dataSource[element.bindValue]"
-                        class="form-control" (change)="valueChanged()"
-                        ng-options="temp for temp in element.dataSource[element.dropdownSelection]"
+                    <select multiple id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]"
+                        class="form-control" (onValueChanged)="checkBoxValueChanged($event)"
                         [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]">
+                        <option *ngFor="let temp of element.dataSource[element.dropdownSelection]" [value]="temp">{{temp}}</option>
                     </select>
                 </div>
             </div>
@@ -223,7 +224,7 @@
                     <label style="width: 85px" for="ac">{{vari[0].MOTD_DM_VIEWER}}</label>
                     <dx-check-box id="appliesToDmv" 
                         [disabled]="record.businessUnit != userData.businessUnit  || domain.readOnly || recordIsReadOnly"
-                        [(value)]="record.appliesToDmv" (change)="valueChanged()"
+                        [(value)]="record.appliesToDmv" (onValueChanged)="checkBoxValueChanged($event)"
                         (focus)="helpModalListener(vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:17')" >
                     </dx-check-box>
                 </div>
@@ -231,7 +232,7 @@
                     <label style="width: 85px" for="am">{{vari[0].UNRESTRICTED}}</label>
                     <dx-check-box id="dmvUnrestricted" 
                         [disabled]="record.businessUnit != userData.businessUnit  || domain.readOnly || recordIsReadOnly "
-                        [(value)]="record.dmvUnrestricted" (change)="valueChanged()"
+                        [(value)]="record.dmvUnrestricted" (onValueChanged)="checkBoxValueChanged($event)"
                         (focus)="helpModalListener(vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:18')" >
                     </dx-check-box>
                 </div>
@@ -242,7 +243,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:19')" />
+                <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly ngDefaultControl name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:19')" />
             </div>
         </div>
     </div>
@@ -250,18 +251,21 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" title="{{vari[0].MOTD}}">{{vari[0].MOTD}}</label>
-                <!-- <textarea id="motdMemo" class="form-control" [disabled]="record.isScreenReadOnly" (change)="motdTextUpdated()" rows="15" [(ngModel)]="record.motdCommentText"></textarea> -->
-                <div id="motdMemoContainer" dx-html-editor="getEditorConfig()" record="record"
-                (focus)="helpModalListener(vari[0].MESSAGE_OF_THE_DAY, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:20')" ></div>
+                <dx-html-editor #motdMemoContainer
+                    [(value)]="record.motdCommentText"
+                    [readOnly]="record.isScreenReadOnly || recordIsReadOnly"
+                    [disabled]="record.isScreenReadOnly"
+                    (onFocusIn)="helpModalListener(vari[0].MESSAGE_OF_THE_DAY, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:20')">
+                </dx-html-editor>
                 <tip-attachment-bar #motdDetailAttachments
-                [vari]="vari"
-                [(settings)]="motdAttachmentSettings"
-                (saveAttachmentGrp)="saveMotdAttachment($event)"
-                (focus)="helpModalListener(vari[0].MOTD, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:21')">
+                    [vari]="vari"
+                    [(settings)]="motdAttachmentSettings"
+                    (saveAttachmentGrp)="saveMotdAttachment($event)"
+                    (focus)="helpModalListener(vari[0].MOTD, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:21')">
                 </tip-attachment-bar>
             </div>
         </div>
     </div>
 </div>
 
-<themotdpopup lang='vari[0]' pagescope='vm' *ngIf="motdPopUpLoaded"></themotdpopup>
+<motd-popup *ngIf="motdPopUpComponent.componentLoaded"></motd-popup>

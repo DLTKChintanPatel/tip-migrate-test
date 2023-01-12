@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
@@ -11,7 +12,7 @@
                 <button class="btn" title="End" [disabled]="!domain.saveDataDisable" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 
                 <button class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.readOnly" (click)="addMotd()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || domain.selectedRow.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || ( domain.selectedRow && domain.selectedRow.businessUnit != userData.businessUnit)" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
                 <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.readOnly" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.readOnly" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     

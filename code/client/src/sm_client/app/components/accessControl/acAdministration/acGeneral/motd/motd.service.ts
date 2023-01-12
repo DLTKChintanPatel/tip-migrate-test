@@ -21,9 +21,7 @@ export class MotdService {
     }
 
     getToolTypeToStockRoom(params: BaseRequestDTO) {
-        return this.angularDataService.getToolTypeToStockRoom(params).pipe(
-            map(response => response.body)
-        );
+        return this.angularDataService.getToolTypeToStockRoom(params);
     }
 
 }

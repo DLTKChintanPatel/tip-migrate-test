@@ -1,9 +1,9 @@
+import { ExtendedGMotd } from './../motd.domain';
 
 import lodash  from 'lodash';
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import DevExpress from 'devextreme';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,6 +14,7 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import DataSource from 'devextreme/data/data_source';
 
 @Component({
     selector: 'motd-list',
@@ -36,7 +37,6 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
         super("motdlist", dataService, uiRouter, motdDomain, tipSharedService);
         this.motdListService = motdListService;
         this.domain = motdDomain;
-        this.loadData();
     }
     ngOnInit(): void {
         super.onInit();
@@ -74,11 +74,16 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
         super.onDestroy();
     }
 
-    changeSelectedRow() {
+    changeSelectedRow(row?: ExtendedGMotd) {
+        if(row) {
+			this.domain.currentSelectedRecord = row;
+			this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(row);
+            this.domain.selectedRow = row;
+		}
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.selectedRow], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.selectedRow);
-        if (this.domain.selectedRow) {
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        if (this.domain.currentSelectedRecord) {
             this.loadMotdMemo();
         }
     }
@@ -98,7 +103,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     }
 
     refreshMapSource() {
-        this.domain.mapSource = new DevExpress.data.DataSource( {
+        this.domain.mapSource = new DataSource( {
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         } );
@@ -156,9 +161,10 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
                     this.domain.selectedRow = e.data;
                     this.domain.origRow = lodash.cloneDeep(this.domain.selectedRow);
                     this.domain.currentRecordIndex = e.rowIndex;
+                    this.domain.currentSelectedRecord = e.data;
                 }
                 if (gridDoubleClick(e)) {
-                    this.$state.go("app.motd.motddetail");
+                    this.navToTab('detail');
                 }
             }
         };

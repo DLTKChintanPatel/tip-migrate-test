@@ -42,11 +42,9 @@ export class MotdDetailService {
             loginId, businessUnit, securityGroupList
         };
         let pwAdminPromise: Promise<any> = Promise.resolve({
-            "data": {
                 "pwAdmin": {
                     "modSpecificMotd": "T"
                 }
-            }
         });
         let pwAdminPropertyName = "pwAdmin";
         switch (module) {
@@ -126,7 +124,7 @@ export class MotdDetailService {
                     .pipe(map(response => response.body))).then(result => {
                         // let x = "modSpecificMotd": result.gtMotdEnabled ? "T" : "F"
                             // "modSpecificMotd": result.gtMotdEnabled ? "T" : "F" //isGtMotdEnabled?
-                        return  {"pwAdmin": {"modSpecificMotd": result.gtMotdEnabled ? "T" : "F"}};
+                        return  {"pwadmin": {"modSpecificMotd": result.gtMotdEnabled ? "T" : "F"}};
                     });
                     pwAdminPropertyName = "pwadmin";
                     break;

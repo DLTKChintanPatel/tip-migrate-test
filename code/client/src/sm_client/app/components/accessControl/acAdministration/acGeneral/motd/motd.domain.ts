@@ -1,8 +1,10 @@
+import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
 import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type MotdDomainEventTypes = "CANCEL_MOTD_CHANGES" | "SAVE_MOTD_CHANGES" | "MOTD_RECORD_CHANGED" 
                                     | "DELETE_RECORD_CONFIRM" | "DELETE_DATA";
@@ -53,9 +55,9 @@ export interface ExtendedGMotdExt {
 }
 
 export interface QueryDataType {
-    "motdTitle":       boolean,
-    "expireDateFrom":  boolean,
-    "expireDateTo":    boolean,
+    "motdTitle":       string,
+    "expireDateFrom":  string | Date,
+    "expireDateTo":    string | Date,
     "readEveryLogin":  boolean,
     "appliesToAc":     boolean,
     "appliesToCa":     boolean,
@@ -80,7 +82,10 @@ export interface QueryDataType {
     "appliesToFme":    boolean,
     "appliesToCm":     boolean,
 }
-
+@Injectable({
+    providedIn: 'root',
+  })
+  
 export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
     active: boolean;
@@ -111,6 +116,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     gridSettings: any;
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
+    motdDetailsAttAttachmentBarComponent: TipAttachmentBarComponent
     
     constructor () {
         super();
@@ -153,18 +159,18 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
         return [
             {
                 title:'QUERY',
-                url:'motdquery',
-                name:'motdquery',
+                url:'query',
+                name:'query',
             },
             {
                 title:'LIST',
-                url:'motdlist',
-                name:'motdlist',
+                url:'list',
+                name:'list',
             },
             {
                 title:'MESSAGE_OF_THE_DAY',
-                url:'motddetail',
-                name:'motddetail',
+                url:'detail',
+                name:'detail',
             },
         ]
     }

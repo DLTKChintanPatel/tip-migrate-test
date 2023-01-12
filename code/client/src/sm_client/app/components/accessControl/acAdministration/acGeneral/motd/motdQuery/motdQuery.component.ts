@@ -8,6 +8,7 @@ import { MotdDomain } from "../motd.domain";
 import { MotdCommonController } from "../motdCommon.controller";
 import { MotdQueryService } from "./motdQuery.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
     selector: 'motd-query',
@@ -30,6 +31,7 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     ngOnInit(): void {
         super.onInit();
+        this.clearQuery();
     }
 
     ngOnDestroy(): void {
@@ -97,9 +99,10 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
                     return temp;
                 });
                 this.domain.originalGridData = modifiedData;
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = null;
-                this.$state.go('app.motd.motdlist');
+                // this.domain.currentRecordIndex = 0;
+                // this.domain.currentSelectedRecord = null;
+                this.navToTab('list');
+                
             }
         } );
     }
@@ -180,5 +183,9 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

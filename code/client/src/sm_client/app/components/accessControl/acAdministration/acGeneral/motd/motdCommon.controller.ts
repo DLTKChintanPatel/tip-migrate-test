@@ -2,8 +2,9 @@ import { UIRouter } from "@uirouter/core";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { MotdDomain } from "./motd.domain";
+import { ExtendedGMotdExt, MotdDomain } from "./motd.domain";
 import lodash from "lodash";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 
 export class MotdCommonController extends BaseComponentController {
     domain: MotdDomain;
@@ -52,7 +53,7 @@ export class MotdCommonController extends BaseComponentController {
 
     processResponseExtensionForUI(motd) {
         if (this.objectIsEmpty(motd.gMotdExt)) {
-            motd.gMotdExt = {};
+            motd.gMotdExt = {} as ExtendedGMotdExt;
         }
         motd.gMotdExt.appliesToApq = motd.gMotdExt.appliesToApq == 'T' ? true : false;
         motd.gMotdExt.appliesToRsk = motd.gMotdExt.appliesToRsk == 'T' ? true : false;
@@ -63,5 +64,12 @@ export class MotdCommonController extends BaseComponentController {
     recordIsEdited() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+    }
+
+    navToTab(tabName: string) {
+        let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
+        if (tab) {
+            this.uiRouter.stateService.go(tab.url);
+        }
     }
 }

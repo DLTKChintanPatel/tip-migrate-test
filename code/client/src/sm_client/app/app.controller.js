@@ -1,4 +1,4 @@
-// LINT_TAG AC62CEACE0FD66A8AE3022F0C14E4B1786E8F83A1E63521916910706E441C33F
+// LINT_TAG 115FA08BB36AD04A392F60BFA436DBF1AC049593D1983CB6CFAA5DD405A231A5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6,7 +6,6 @@ import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import { openAssetTypeStockRoomSelect } from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect.controller';
-import { popTheMotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.controller';
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 import { getTreeListInstance } from './components/treeList/treeList.controller';
@@ -6645,14 +6644,17 @@ class AppController extends ComponentController {
             modList = [];
         }
 
+        //commenting it out because popTheMotdPopUp is now migrated to angular.
+        //uncomment it when can use migrated popTheMotdPopUp.
+
         //if list still exists desplay
-        if (modList.length > 0) {
-            this.motdPopUpLoaded = true;
-            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                angular.element('#popMotdModal').modal('show');
-                popTheMotdPopUp(this, modList);
-            }, 0);
-        }
+        // if (modList.length > 0) {
+        //     this.motdPopUpLoaded = true;
+        //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        //         angular.element('#popMotdModal').modal('show');
+        //         popTheMotdPopUp(this, modList);
+        //     }, 0);
+        // }
     }
 
     getEditorConfigBuConfig() {

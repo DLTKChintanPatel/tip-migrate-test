@@ -1,4 +1,4 @@
-// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
+// LINT_TAG B308EE549686F3CF8B0B3CCACA36E7E7544F74DB07313C322EFEDF2622D38C62
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -139,7 +139,7 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
-import './accessControl/acAdministration/acGeneral/motd/motd';
+// import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
 //Module specific angular modules
@@ -330,7 +330,7 @@ export default angular.module('app.components', [
     // dmNotificationTemplate.name,
     // caNotificationTemplate.name,
     //  amNotificationTemplate.name,
-    "app.motd",
+    // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",

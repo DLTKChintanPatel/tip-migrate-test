@@ -1,16 +1,17 @@
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { MotdService } from './motd.service';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import angular from 'angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MotdCommonController } from './motdCommon.controller';
-import { MotdDomain } from './motd.domain';
+import { MotdDomain, ExtendedGMotd } from './motd.domain';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
+import angular from 'angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'motd',
@@ -31,7 +32,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     
     ngOnInit(): void {
         super.onInit();
-        
+        this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
         // This check prevents multiple server call for loading the same data in MOTD screens.
         // Child Controllers send their own services when extending this controller.
@@ -92,7 +93,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     }
 
     addMotd() {
-        this.domain.selectedRow = {};
+        this.domain.selectedRow = {} as ExtendedGMotd;
         this.domain.selectedRow.readEveryLogin = false;
         this.domain.selectedRow.appliesToAc = false;
         this.domain.selectedRow.appliesToCa = false;
@@ -115,7 +116,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
         this.domain.hideCheckAllBtn = false;
         this.recordIsEdited();
-        this.$state.go("app.motd.motddetail", {}, { "reload": "app.motd.motddetail" });
+        this.uiRouter.stateService.go("app.motd.motddetail", {},{"reload": "app.motd.motddetail"});
     }
 
     canSaveOrCancel() {
@@ -168,18 +169,19 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
             //this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
-        this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+        this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {},
+                     {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.domain.motdDetailsAttAttachmentBarComponent]).then(() =>{
             this.domain.dispatchEvent("SAVE_MOTD_CHANGES");
         });
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.selectedRow = angular.copy(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+        TipAttachmentBarComponent.cancelAttachmentBars([this.domain.motdDetailsAttAttachmentBarComponent]).then(() => {
+            this.domain.selectedRow = lodash.cloneDeep(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
             this.clearDomainFlags();
             this.domain.dispatchEvent('CANCEL_MOTD_CHANGES');
         });
@@ -236,7 +238,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
 
     changeRecord() {
         this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
-        this.domain.origRow = angular.copy(this.domain.selectedRow);
+        this.domain.origRow = lodash.cloneDeep(this.domain.selectedRow);
         this.domain.dispatchEvent('MOTD_RECORD_CHANGED');
     }
 
