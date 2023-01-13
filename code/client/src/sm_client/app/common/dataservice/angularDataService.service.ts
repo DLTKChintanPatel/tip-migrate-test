@@ -1231,6 +1231,12 @@ import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlan
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
 import { SkillLevelOverrideDTO } from './dto/skillLevelOverrideDTO.model';
+import { TmPersonnelMasterSaveUpdateDTO } from './dto/tmPersonnelMasterSaveUpdateDTO.model';
+import { TmPersonnelMasterAuditRequestDTO } from './dto/tmPersonnelMasterAuditRequestDTO.model';
+import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditResponseDTO.model';
+import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
+import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
 
 
 @Injectable({
@@ -5150,6 +5156,26 @@ export class AngularDataService {
 
     deleteCaTypeTaskPlanTempRelRecord(params: CaTypeTaskPlanTempRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    getTmPmHistoryList(params: TmPersonnelMasterAuditRequestDTO) {
+        return this.doPut<TmPersonnelMasterAuditResponseDTO>("tm/getTmPersonnelMasterHistory", params);
+    }
+
+    queryPersonnelMaster(params: QueryRequestDTO) {
+        return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/queryPersonnelMaster', params);
+    }
+
+    saveOrUpdatePersonnelMaster(params: TmPersonnelMasterSaveUpdateDTO) {
+        return this.doPut<TmPersonnelMasterSaveUpdateDTO>('tm/saveOrUpdatePersonnelMaster', params);
+    }
+
+    saveOrUpdatePersonnelJobCode(params: TmPersonnelJobListDTO) {
+        return this.doPut<TmPersonnelJobListDTO>('tm/saveOrUpdatePersonnelJobCode', params);
+    }
+
+    getPersonnelMasterList(params: TmPersonnelMasterQueryListRequestDTO) {
+        return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/getTmPersonnelMasterQueryList', params);
     }
 
 }
