@@ -1,55 +1,36 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipquery lang="vm.vari[0]" pagescope="vm"></tipquery>
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]="vari[0]"
+                [quickFindQuery]="domain.qfQuery"
+                (query)="queryFomQueryBuilder($event)"
+                (clearQuery)="clearQuery()">
+            </tip-query-builder>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig"
-            results="vm.tmPersonnelMasterListGridData" 
-            lang="vm.vari[0]" 
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm"></tipgrid>
-        </div>
-    </div>
-</div>
-
-
-<div class="modal" id="warningMessPersonnelMasterQuery" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+            <tip-grid-angular
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig"
+                [results]="tmPersonnelMasterListGridData" 
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
 
 <!-- Pivot Grid Modal -->
-<tippivotgrid
-    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
-    stategenericname="vm.pivotGridConfig.stategenericname"
-    pivotgridconfig="vm.pivotGridConfig.gridConfig"
-    pivotchartconfig="vm.pivotGridConfig.chartConfig"
-    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
-    securitygroups= "vm.securityGroups"
-    savestate="vm.saveGridConfigOkClick"
-    savepivotconfig="vm.pivotGridConfig.savePivConfig"
-    deletestate="vm.onGridConfigDeleteClick"
-    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
-    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
-    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
-    lang= "vm.vari[0]"
-    pagescope= "vm"
-    ng-if= "vm.findFormLoaded.pivotGrid && vm.loadPivotGrid">
-</tippivotgrid>
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>

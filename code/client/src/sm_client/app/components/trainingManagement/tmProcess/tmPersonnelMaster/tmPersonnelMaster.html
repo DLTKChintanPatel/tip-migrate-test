@@ -1,69 +1,69 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            <h4>{{ vm.vari[0].PERSONNEL_MASTER }}</h4>
+            <h4>{{ vari[0].PERSONNEL_MASTER }}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                    <!-- ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" -->
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.accessType != 'E' || vm.deptEmpty() || vm.domain.tmPwadmin.personnelAccess == 0"
-                    ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.accessType != 'E' || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.rstatus != 'A' || (vm.domain.currentSelectedRecord.businessUnit != null && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)"
-                     ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <!-- (disabled)="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" -->
+                <button class="btn" title="Beginning" (disabled)="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" (disabled)="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" (disabled)="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" (disabled)="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" (disabled)="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin.personnelAccess == 0"
+                    (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" (disabled)="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
+                     (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save"
-                    ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && (vm.domain.currentSelectedRecord.businessUnit != null && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit))" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    (disabled)="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" 
-                    ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && (vm.domain.currentSelectedRecord.businessUnit != null && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit))" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.accessType != 'E'"
-                    ng-hide="vm.domain.currentSelectedRecord.rstatus != 'I'" ng-click="vm.reactivateSegment()"> {{vm.vari[0].REACTIVATE }} </i></button>
+                    (disabled)="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-primary" title="Reactivate" (disabled)="domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.viewOnly"
+                    [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-10">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}" >{{vm.vari[0].PERSONNEL_ID}}</label>
-            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.personnelId"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:0')">
+            <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_ID}}" >{{vari[0].PERSONNEL_ID}}</label>
+            <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.currentSelectedRecord.personnelId"
+                readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:0')">
         </div>
         <div class="col-md-6 col-sm-12">
-            <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.pisn"
+            <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" [(ngModel)]="domain.currentSelectedRecord.pisn"
                 readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-12">
-            <label class="wrap-lablel" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" maxlength="3" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:1')">
+            <label class="wrap-lablel" >{{vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" maxlength="3" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
+                readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:1')">
         </div>
     </div>
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <!-- <li role="presentation" ui-sref-active="active">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery"
+                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery"
                         aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].QUERY}}
+                        {{vari[0].QUERY}}
                     </a>
                 </li> -->
                 <li role="presentation" ui-sref-active="active">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
+                    <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
                         aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].PERSONNEL_LIST}}
+                        {{vari[0].PERSONNEL_LIST}}
                     </a>
                 </li>
                 <li role="presentation" ui-sref-active="active">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.personnelmaster"
+                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.personnelmaster"
                         aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].PERSONNEL_MASTER}}
+                        {{vari[0].PERSONNEL_MASTER}}
                     </a>
                 </li>
                 <li role="presentation" ui-sref-active="active">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmbusinessunit"
+                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmbusinessunit"
                         aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].BUSINESS_UNIT}}
+                        {{vari[0].BUSINESS_UNIT}}
                     </a>
                 </li>
             </ul>
@@ -77,24 +77,11 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
-                    {{vm.warningMessage}}
+                    {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="warningMessTmPersonnelMaster" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
                 </div>
             </div>
         </div>
@@ -105,33 +92,35 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.tmPmModalHeaderLable}}</h5>
+                <h5 class="modal-title">{{tmPmModalHeaderLable}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
-                    <div class="col-md-12 col-sm-12 col-xs-12" ng-if="vm.showTmPmAuditModal">
-                        <tipgrid 
-                            gridcontainer="vm.tmPmHistoryListGridContainer" 
-                            gridconfig="vm.tmPmHistoryListGridConfig" 
-                            results="vm.tmPmHistoryList"
-                            lang= "vm.vari[0]"
-                            pagescope= "vm">
-                        </tipgrid>
+                    <div class="col-md-12 col-sm-12 col-xs-12" *ngIf="showTmPmAuditModal">
+                        <tip-grid-angular 
+                            [gridContainer]="tmPmHistoryListGridContainer" 
+                            [gridConfig]="tmPmHistoryListGridConfig" 
+                            [results]="tmPmHistoryList" 
+                            [stateGenericName]="tmPmHistoryListGenericName"
+                            [gridHelper]="tmPmHistoryListGridHelper"
+                            [lang]= "vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-if="vm.commentSectionShow">   
+                <div class="row margin-btn-rows" *ngIf="commentSectionShow">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <label>{{ vm.vari[0].COMMENTS }}</label>
-                        <div id="commentAuditContainer" dx-html-editor="vm.getEditorConfig()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:2')"></div>
+                        <label>{{ vari[0].COMMENTS }}</label>
+                        <div>
+                            <dx-html-editor #commentAuditContainer
+                                (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:2')">
+                            </dx-html-editor>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
-
-    <tippersonneltoskillrelprompt lang="vm.vari[0]" pagescope="vm"></tippersonneltoskillrelprompt>

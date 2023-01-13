@@ -74,7 +74,6 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
-import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -298,7 +297,6 @@ export default angular.module('app.components', [
     // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
-    'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
