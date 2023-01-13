@@ -1,4 +1,4 @@
-// LINT_TAG D68D7DD6F2F8BE147BA27B5E0625C6A4FA7060E1FFB47B5D5D31AB616E79CCD2
+// LINT_TAG 1144D15F0843232414064F26DBCC52B9FBE640A472D519DE9D4C8007A1215532
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -161,6 +161,23 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     warningClickOk () {
+    }
+
+    cleanup(eventType, event) {
+        switch (eventType) {
+            case "stateChange": {
+                const goingToState = super.getGoingToState();
+                if (this.domain.isMultipleOperationStepSelected && goingToState.startsWith('app.shopfloorexecution') && !goingToState.endsWith('sfelist')) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    event.preventDefault();
+                    break;
+                }
+                break;
+            }
+            default:
+                break;
+        }
+        return true;
     }
 }
 

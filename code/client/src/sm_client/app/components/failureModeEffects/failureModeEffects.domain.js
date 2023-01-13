@@ -23,6 +23,7 @@ class FailureModeEffectsDomain {
         this.fmeData = {};
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
+        this.defaultContacts = [];
         this.currentTab = "";
         this.clear ();
     }

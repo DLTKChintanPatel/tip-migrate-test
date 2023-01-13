@@ -1,4 +1,4 @@
-// LINT_TAG 397106F2524B3834162DB7BF6BEA1AE2D7EF335A8D6E586113D357FE899876F0
+// LINT_TAG E28906F2A65BA98104084920431E2E6EA37496CE0755F382C2BEB207960C335
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
@@ -23,6 +23,9 @@ class EmailReportController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#emailReport').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.enums = new Enums();
     }

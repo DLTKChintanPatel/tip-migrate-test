@@ -64,7 +64,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].BUYER}}">{{vari[0].BUYER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.partBuyer"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYER, 'Buyer')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYER, 'Buyer', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:008')" />
                             </div>
                         </div>
                         <div class="row">
@@ -72,7 +72,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PLANNER}}">{{vari[0].PLANNER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.planner"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:009')" />
                             </div>
                         </div>
                         <div class="row">
@@ -80,7 +80,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.partNumber"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:010')" />
                                 <span (click)="openPartFind()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -91,7 +91,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].END_USE_PART_MODEL_NUM}}">{{vari[0].END_USE_PART_MODEL_NUM}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.modelNumber"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUM, 'End_Use_Part_Model_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUM, 'End_Use_Part_Model_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:011')" />
                                 <span (click)="openModelNumberFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -102,7 +102,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].OWNER}}">{{vari[0].OWNER}}</label>
                                 <input type="text" class="form-control" [(ngModel)]="record.owner" name="none"
-                                       autocomplete="off" (focus)="helpModalListener(vari[0].OWNER, 'Owner')" />
+                                       autocomplete="off" (focus)="helpModalListener(vari[0].OWNER, 'Owner', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:012')" />
                                 <span (click)="openLoginIdForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -113,7 +113,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.customer" [disabled] = "supplierRestricted"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:013')" />
                                 <span (click)="!supplierRestricted && openCustomerFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -124,7 +124,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.supplierNumber"
-                                       name="none" autocomplete="off" (blur)="getSiteCodeList()" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier')" />
+                                       name="none" autocomplete="off" (blur)="getSiteCodeList()" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:014')" />
                                 <span (click)="openSupplierFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -144,7 +144,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.poNumber"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:015')" />
                                 <span (click)="openPoNumberFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -155,7 +155,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PART_CRITICALITY_CODE}}">{{vari[0].PART_CRITICALITY_CODE}}</label>
                                 <input type="text" class="form-control" capitalize="true"
-                                       [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality_Code')" />
+                                       [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:016')" />
                                 <span (click)="openPartCriticalityForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -202,7 +202,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.commRefNum"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:017')" />
                                 <span (click)="openCommodityFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -213,7 +213,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.productGroup"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:018')" />
                                 <span (click)="openProdGroupFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -224,7 +224,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.programCode"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:019')" />
                                 <span (click)="openProgramFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -235,7 +235,7 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.project" [disabled] = "supplierRestricted"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:020')" />
                                 <span (click)="!supplierRestricted && openProjectFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -246,21 +246,21 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].DRAWING_NUMBER}}">{{vari[0].DRAWING_NUMBER}}</label>
                                 <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.cmDrawNum"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DRAWING_NUMBER, 'Drawing_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DRAWING_NUMBER, 'Drawing_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:021')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="number" validate-number min="0" class="form-control" [(ngModel)]="record.poLine" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number')" />
+                                <input type="number" validate-number min="0" class="form-control" [(ngModel)]="record.poLine" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:022')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CHANGE_CLASSIFICATION}}">{{vari[0].CHANGE_CLASSIFICATION}}</label>
-                                <select [(ngModel)]="record.changeClassification" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification')">
+                                <select [(ngModel)]="record.changeClassification" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:023')">
                                     <option *ngFor="let x of changeClassificationList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -269,7 +269,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CHANGE_DISPOSITION}}">{{vari[0].CHANGE_DISPOSITION}}</label>
-                                <select [(ngModel)]="record.changeDisposition" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Change_Disposition')">
+                                <select [(ngModel)]="record.changeDisposition" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Change_Disposition', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:024')">
                                     <option *ngFor="let x of changeDispositionList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -278,7 +278,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CHANGE_PRIORITY}}">{{vari[0].CHANGE_PRIORITY}}</label>
-                                <select [(ngModel)]="record.changePriority" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Change_Priority')">
+                                <select [(ngModel)]="record.changePriority" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:025')">
                                     <option *ngFor="let x of changePriorityList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -386,7 +386,7 @@
     </div>
     <div class="row">
         <div class="col-md-2">
-            <input type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveCmTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
+            <input type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveCmTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:026')" />
             <label>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
         </div>
     </div>

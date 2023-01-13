@@ -25,6 +25,15 @@
                     <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.businessUnit" capitalize="true" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:2')">
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ALLOW_SUPERVISOR_OVERRIDE}}" >{{vm.vari[0].ALLOW_SUPERVISOR_OVERRIDE}}</label>
+                </div>
+                <div class="col-md-5 col-sm-6">
+                    <input type="checkbox"  ng-model="vm.domain.selectedListRow.allowSupervisorOverride" ng-true-value="'T'"
+                           ng-false-value="'F'" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                </div>
+            </div>
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="row margin-btn-rows">

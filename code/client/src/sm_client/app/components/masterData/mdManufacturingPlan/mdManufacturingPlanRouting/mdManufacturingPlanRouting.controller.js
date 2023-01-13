@@ -1,4 +1,4 @@
-// LINT_TAG 33C74EBD10A33108C481AD01AEEB7A5C452BEAA511EB9AFF0C9B0F68EC303953
+// LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -716,6 +716,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.warnMismatchPlanNumber()
             .then(res => res ? this.warnMismatchAlternate() : this.enums.MESSAGE_DIALOG_BOX.CANCEL)
             .then(res => {
+                if (!this.validateOperationStepsList(this.domain.routingData.operationSteps)) {
+                    return;
+                }
                 if (res != this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                     let params = {
                         "planNumber":             this.domain.currentSelectedRecord.planNumber,

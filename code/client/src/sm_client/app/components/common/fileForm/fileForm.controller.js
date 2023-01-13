@@ -1,4 +1,4 @@
-// LINT_TAG 2D389565B9B725AB4D4329A6CC658EC3676DE76BBFCA4C684B9721C731AE0B6C
+// LINT_TAG A668CB898778DB9172A23665D3B03031AF0950DC07DC757AE9758E858822A9E8
 'use strict';
 import $log from 'hlog';
 import Enums from '../enums';
@@ -25,6 +25,9 @@ class FileFormController {
                 'max-height': '100%'
             });
         });
+        $('#fileForm').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
         ffc = this;
     }
 
@@ -46,10 +49,21 @@ class FileFormController {
 
         if (fileParams.nameMatch) {
             dzp.accept = function(file, done) {
-                if (file.name !== fileParams.nameMatch) {
-                    ffc.messageDialogBoxService.show(fileParams.nameError, ffc.enums.MESSAGE_DIALOG_BOX.OK);
-                    ffc.myFileDrop.removeFile(file);
-                    done(fileParams.nameError);
+                if (file.name !== fileParams.nameMatch ) {
+                    let indexOfExtension =  fileParams.nameMatch.lastIndexOf('.');
+                    let filename = fileParams.nameMatch.substring(0, indexOfExtension);
+                    let extension = fileParams.nameMatch.substring(indexOfExtension + 1);
+                    let newFileParams;
+                    if (extension == extension.toUpperCase()) {
+                        newFileParams = filename + '.' + extension.toLowerCase();
+                    } else {
+                        newFileParams = filename + '.' + extension.toUpperCase();
+                    }
+                    if (file.name !== newFileParams) {
+                        ffc.messageDialogBoxService.show(fileParams.nameError, ffc.enums.MESSAGE_DIALOG_BOX.OK);
+                        ffc.myFileDrop.removeFile(file);
+                        done(fileParams.nameError);
+                    }
                 }
             };
         }

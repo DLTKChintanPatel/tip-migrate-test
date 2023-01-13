@@ -16,8 +16,8 @@
         <div class="tab-content" style="display: flex">
             <div id="indentureConfigEndItem" class="tab-pane fade in active">
                 <div style="margin-top: 5px"> 
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.isScreenViewOnly" ng-click="vm.saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.isScreenViewOnly" ng-mousedown="vm.cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.isScreenViewOnly || !vm.domain.isConfigUpdating" ng-click="vm.saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.isScreenViewOnly || !vm.domain.isConfigUpdating" ng-mousedown="vm.cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     <label style="font-size: 1.5em">{{vm.vari[0].INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
                 </div>
                 <div class="row">
@@ -43,7 +43,7 @@
                             <span>
                                 <label class="wrap-lablel" style="width:95px">{{vm.vari[0].COMMENTS}}</label>
                             </span>
-                            <textarea id="" class="form-control" rows="4" ng-model="vm.memoText.text" ng-change="vm.memoTextEdited = true" ng-readonly="vm.isScreenViewOnly"></textarea>
+                            <textarea id="" class="form-control" rows="4" ng-model="vm.memoText.text" ng-change="vm.memoTextEdited = true; vm.dataModified()" ng-readonly="vm.isScreenViewOnly"></textarea>
                             <attachmentbar class="dropdown" settings="vm.serialAssignAttachSettings" save-parent="vm.serialAssignAttachments(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>

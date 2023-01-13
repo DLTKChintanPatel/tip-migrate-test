@@ -29,7 +29,7 @@ import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
-import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
+// import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
@@ -50,7 +50,7 @@ import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEnt
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
-import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
+// import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
@@ -71,7 +71,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -86,9 +85,9 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
-import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
+// import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
-import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
+// import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
@@ -176,11 +175,11 @@ import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
-import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
+import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -217,14 +216,14 @@ export default angular.module('app.components', [
     serialAssign.name,
     'app.documentviewer',
     'app.specificcriteria',
-    'app.ipcommoncriteria',
+    // 'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     'app.operationtocommonrelation',
     'app.partgrouptocommonrelation',
-    'app.ipcommoditytocommonrelation',
+    // 'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
@@ -254,15 +253,14 @@ export default angular.module('app.components', [
     //riPriorityByProject.name,
     // 'app.dmescalation',
     'app.approvalgroup',
-    'app.ipglobalparams',
+    // 'app.ipglobalparams',
     'app.iptypeparams',
-    'app.ipdefaultcriteria',
+    // 'app.ipdefaultcriteria',
     'app.ipmaintenance',
     'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmdepartmenttoapprovalrelation',
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
@@ -363,6 +361,5 @@ export default angular.module('app.components', [
     //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
-    snReports.name
 ])
     .controller('ComponentController', ComponentController);

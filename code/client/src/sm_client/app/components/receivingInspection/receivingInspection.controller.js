@@ -1,4 +1,4 @@
-// LINT_TAG 344E461170ECFA3CA7D57F8A90BEB200AAD26966F1E34524A8D737538CA0140F
+// LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -911,7 +911,8 @@ class ReceivingInspectionController extends ComponentController {
     updateHostOrderNumber(transactList) {
         let hostNumberByQty = {};
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
-            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
+            !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost)) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
@@ -1300,6 +1301,9 @@ class ReceivingInspectionController extends ComponentController {
         let params = angular.copy(this.domain.modifiedRiIdentRec);
         params.riRecord.dateInsp = this.dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
         params.riRecord.dateCreated = this.dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+        if (params.riRecord.srcDateInserted && params.riRecord.srcDateInserted != null && params.riRecord.srcDateInserted != undefined) {
+            params.riRecord.srcDateInserted = this.dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
+        }
         params.validationNotRequired = true;
         params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {

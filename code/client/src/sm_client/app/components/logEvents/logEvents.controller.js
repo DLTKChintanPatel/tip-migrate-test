@@ -1,4 +1,4 @@
-// LINT_TAG F553FA576363ED28C9B88AE376B65D631C047D39E2B3124C4BA7B5B0253DA3D
+// LINT_TAG 1803BB73AA89171248F738F248089D251924917662FFB4172319F1311E3561C
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
@@ -89,6 +89,9 @@ class LogEventsController extends ComponentsController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#eventTypeModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

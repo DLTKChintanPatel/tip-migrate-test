@@ -1,4 +1,4 @@
-// LINT_TAG 5F232C07A7FC31CAF25E3D7F137289B9AAA6C3E394538EC5F78DEB740DFAA813
+// LINT_TAG 943EE9BEC27FE2D97AA5AE6906F22052E27AF2F99C8B43646955D714817AD4A9
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -174,6 +174,7 @@ class ChTypeRelProductGroupController extends ChTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openProductGroupFindForm(${options.rowIndex})">`;

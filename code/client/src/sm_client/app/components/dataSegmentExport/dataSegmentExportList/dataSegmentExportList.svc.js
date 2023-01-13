@@ -125,9 +125,10 @@ class DataSegmentExportListService {
                 "caption":   lang.DATA_SEGMENT_ASSET_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'inputTxt',
-                "caption":   lang.DATA_SEGMENT_TEXT_VALUE
+                "alignment":  'center',
+                "dataField":  'inputTxt',
+                "caption":    lang.DATA_SEGMENT_TEXT_VALUE,
+                "encodeHtml": false
             },
             {
                 "alignment": 'center',

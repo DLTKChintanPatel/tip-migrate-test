@@ -1,4 +1,4 @@
-// LINT_TAG 924FEC5A3D7B6640951546B54D421C1EF6CF6858F4FBC62EDEBB6FA14C228E3C
+// LINT_TAG C230BD078316E3D6AF211E8600BF429FA9D0210CBB973B12D60DD3E5A024BB01
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,7 @@ class GtProcessDomain {
         this.statusList = [];
         this.currentGtGridResults = [];
         this.allAttachmentBarSettings = [];
+        this.validationMap = new Map();
     }
 
     createRecord() {

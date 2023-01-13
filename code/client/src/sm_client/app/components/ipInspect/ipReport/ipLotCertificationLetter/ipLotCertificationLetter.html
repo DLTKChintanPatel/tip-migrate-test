@@ -1,0 +1,20 @@
+<div class="container-fluid white-bk" >
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-xs-12">
+                <button class="btn btn-default pull-right" ng-attr-title="{{vm.vari[0].DOWNLOAD}}" ng-click="vm.downloadReport()">
+                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                </button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-xs-6">
+                <label class="pull-right">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+            </div>
+            <div class="col-md-4 col-xs-6">
+                <input id="sequenceNum" type="number" class="form-control" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" 
+                ng-model="vm.sequenceNumber">
+            </div>
+        </div>
+    </div>
+</div>

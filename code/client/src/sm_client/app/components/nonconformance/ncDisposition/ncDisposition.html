@@ -15,10 +15,12 @@
                 <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                <button class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit 
+                    || readOnlyForSupplierRestrictedUser || domain.lockedByOther"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                <button class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit
+                    || readOnlyForSupplierRestrictedUser || domain.lockedByOther"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency || cancelDisable()"  (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
@@ -31,8 +33,8 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{vari[0].TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
                             [ngClass]="{'required-button': ncType.frcCmpltDisPop == 'T'}"

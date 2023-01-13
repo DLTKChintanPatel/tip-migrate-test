@@ -10,6 +10,7 @@ import { GtReprintReceiptsRequestDTO } from 'src/sm_client/app/common/dataservic
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-reprint-receipts',
@@ -21,6 +22,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
         assetNumber?: boolean;
     } = {};
     record: QueryValues = {};
+    reportType: ReportType = {};
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
@@ -55,6 +57,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     }
 
     activate() {
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.transaction = "E";
@@ -95,11 +98,16 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
 
     onKeyUp(event) {
         if(event.key == "Enter") {
-            this.downloadReport();
+            showModal('#downloadCommentsModel');
         }
     }
 
+    triggerReport() {
+         showModal('#downloadCommentsModel');
+    }
+
     downloadReport() {
+        hideModal('#downloadCommentsModel');
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/gtReprintReceipts', fields: this.prepParamsForReport()});
     }
 
@@ -111,11 +119,28 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
             "transaction":  this.record.transaction,
             "reportOption": this.record.reportOption,
             "showSqlQuery": this.record.showSqlQuery,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
         return params;
     }
 
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues{

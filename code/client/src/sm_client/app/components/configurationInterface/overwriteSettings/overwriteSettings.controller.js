@@ -1,4 +1,4 @@
-// LINT_TAG E11BB352C30594B8A97BF216E8CD4847321590D0F9E0F2F9A973F0BBF3129B08
+// LINT_TAG 3C80F57B08FC6CB084797BD3065A9365365B2F05CE82658BA3D89B0CCA28264B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -54,7 +54,7 @@ class overwriteSettingsController extends configurationInterface {
         gridConfig.columns = this.overwriteSettingsService.getGridAgentOverwriteSettingsColumns(this.vari[0]);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.screenIsViewOnly,
+            "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent,
         };
         gridConfig.onRowUpdated = () => {
             this.domain.recordEdited = true;

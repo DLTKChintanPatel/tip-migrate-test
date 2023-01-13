@@ -1,4 +1,4 @@
-// LINT_TAG B70A413B62D7032BE1EBDF88A54A6D91558E7B06143E45C349677B0E55645D88
+// LINT_TAG C33CB11D88585C46013E226BB1FB963AB153899D7EA5EF225EE14E963E719198
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -128,6 +128,11 @@ class ApprovalGroupController extends ComponentController {
                 }
             }
         });
+    }
+
+    dataModified() {
+        this.domain.saveDataDisable = false;
+        this.domain.recordEdited = true;
     }
 
     // save data

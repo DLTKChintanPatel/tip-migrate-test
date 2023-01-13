@@ -1,4 +1,4 @@
-// LINT_TAG E545ABBE190B677831B350AE369E4D1D3084C6993E98132CA43F9ACF73474D23
+// LINT_TAG 6FB02C8CEB0C2CBF41EE087E5D51251BAD76816E95529746EA587A5CB51EDC1E
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -132,6 +132,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
                         if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;

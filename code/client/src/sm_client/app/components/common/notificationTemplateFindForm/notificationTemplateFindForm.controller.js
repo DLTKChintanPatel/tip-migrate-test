@@ -1,4 +1,4 @@
-// LINT_TAG 591B302D98F420B83129554FE617651B19DEB53FBE2077E50626DACB5D2683ED
+// LINT_TAG 115A2DFBD272E33CA88FFFD4B38579CC9F15A5E050B348D524617F8772033C3F
 'use strict';
 import {
     cloneDeep,
@@ -39,6 +39,9 @@ class NotificationTemplateFindFormController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         this.moduleType = '';
