@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RiProcessModule } from "./riProcess/riProcess.module";
 import { RiFaiReportModule } from "./riReports/riFaiReport/riFaiReport.module";
 import { RiLotCertificationLetterModule } from "./riReports/riLotCertificationLetter/riLotCertificationLetter.module";
+import {PartGroupToCommonRelationModule} from "./partGroupToCommonCrit/riPartGroupToCommonRelation.module";
+
 
 
 @NgModule({
@@ -11,7 +13,8 @@ import { RiLotCertificationLetterModule } from "./riReports/riLotCertificationLe
     BrowserModule,
     RiProcessModule,
     RiFaiReportModule,
-    RiLotCertificationLetterModule
+    RiLotCertificationLetterModule,
+    PartGroupToCommonRelationModule
   ],
   entryComponents: []
 })
