@@ -4537,12 +4537,14 @@ public class NonconformanceService {
                 for(int i=0; i < nclines.size(); i++) {
                     if(!isNullorEmpty(nclines.get(i).getCauseCode())) {
                         GCauseCodes gCouseCode = gCauseCodesDAO.getCauseCode(nclines.get(i).getCauseCode(), businessUnitList);
-                        if("P".equals(gCouseCode.getPreventClosureIfUsed())) {
-                            prevent = true;
-                            break;
-                        } else if("M".equals(gCouseCode.getPreventClosureIfUsed())) {
-                            warning = true;
-                            break;
+                        if(gCouseCode != null) {
+                            if("P".equals(gCouseCode.getPreventClosureIfUsed())) {
+                                prevent = true;
+                                break;
+                            } else if("M".equals(gCouseCode.getPreventClosureIfUsed())) {
+                                warning = true;
+                                break;
+                            }
                         }
                     }
                 }
