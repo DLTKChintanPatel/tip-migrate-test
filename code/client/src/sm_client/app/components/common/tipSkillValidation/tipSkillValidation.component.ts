@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import DataService from '../../../common/dataservice/dataService';
@@ -12,6 +13,8 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasic
 import Enums from '../enums';
 import { TipInfoDrilldownComponent } from "../tipInfoDrilldown/tipInfoDrilldown.component";
 import { UserSkillLevelAccessInfo } from '../../../common/dataservice/domain/userSkillLevelAccessInfo.model';
+import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
+import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 
 const USER = new WeakMap();
 
@@ -49,6 +52,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     enums: Enums;
     drawRedBorder: boolean;
     authenticateWarningMessage: string;
+    skillLevelOverrideListData: GSkillLevelOverride[];
 
     constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.dataService = dataService;
@@ -137,7 +141,49 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                         }
                     }
                     if (lacksSkill) {
-                        showModal(this.skillLevelModalComponent.nativeElement)
+                        if (this.userData.samlUser === true) {
+                            this.skillLevelOverrideListData = [];
+                            // SAML USER - check skill already override for current user 
+                            let params: SkillLevelOverrideDTO = {
+                                "modLinkFrom":  this.lookupParams.modLinkFrom,
+                                "modLinkPk":  this.lookupParams.valueSn,
+                                "overriddenFor": this.userData.loginId,
+                                "businessUnit": this.userData.businessUnit,
+                            }
+                            this.angularDataService.checkSkillOverride(params).subscribe(data => {
+                                if (data?.message) {
+                                    let warningMessage = data.message;
+                                    this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.skillLevelOverrideListData = data?.gSkillLevelOverrideList;
+                                    if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
+                                        let overrideCommentsText;
+                                        let params1 = {
+                                            "moduleType": this.lookupParams.module,
+                                            "rStatus": "A",
+                                            "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
+                                            "businessUnit": this.skillLevelOverrideListData[0].businessUnit
+                                        };
+                                        this.dataService.getMemoText(params1).then(data => {
+                                            overrideCommentsText = data.data.text;
+                                        });
+                                        let skillLevelValidationResponse: SkillLevelValidationResponse = {
+                                            "validation": true,
+                                            "overrideComments": overrideCommentsText,
+                                            "attachmentGrp": this.skillLevelOverrideListData[0].overrideAttachmentGrp,
+                                            "whoApproved": this.skillLevelOverrideListData[0].whoApproved
+                                        }
+                                        this.onOkClicked.emit(skillLevelValidationResponse);
+                                    } else {
+                                        console.log("Open skillLevelModal for SAML User");
+                                        showModal(this.skillLevelModalComponent.nativeElement)
+                                    }
+                                }
+    
+                            });
+                        } else {
+                            showModal(this.skillLevelModalComponent.nativeElement)
+                        }
                     } else {
                         let skillLevelValidationResponse: SkillLevelValidationResponse = {
                             "validation": true
@@ -151,10 +197,31 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     }
 
     openSupervisorOverrideModal() {
-        showModal(this.supervisorOverrideComponent.nativeElement)
-        $("#loginIdInput").trigger("focus");
-        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
-            $("#loginIdInput").select();
+        if (this.userData.samlUser != true) {
+            showModal(this.supervisorOverrideComponent.nativeElement)
+            $("#loginIdInput").trigger("focus");
+            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
+        } else if (this.userData.samlUser === true) {
+            // SAML USER
+            console.log("Open SSO Login");
+            let valueSn = this.lookupParams.valueSn;
+            window.localStorage.setItem('modLinkFrom', this.lookupParams.modLinkFrom);
+            window.localStorage.setItem('modLinkPk', valueSn.toString());
+            window.localStorage.setItem('supervisorLoginId', this.userData.supervisor);
+            window.localStorage.setItem('overriddenFor', this.userData.loginId);
+            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+            window.localStorage.setItem('validateSuperviseOverride', "false");
+            if (this.lookupParams && this.lookupParams.modLinkFrom == 'RI_RESULT') {
+                window.localStorage.setItem('moduleName', 'RI_SUPERVISOR_OVERRIDE');
+            } else if (this.lookupParams && this.lookupParams.modLinkFrom == 'IP_RESULT') {
+                window.localStorage.setItem('moduleName', 'IP_SUPERVISOR_OVERRIDE');
+            } else if (this.lookupParams && this.lookupParams.modLinkFrom == 'GT_CAL_RESULT') {
+                window.localStorage.setItem('moduleName', 'GT_SUPERVISOR_OVERRIDE');
+            }
+            window.open("../saml/login", '_blank');
+            showModal('#newuserDetectMessage');
         }
     }
 
@@ -181,17 +248,12 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params = {
                 "loginId": this.supervisorLoginId,
-                "password": this.supervisorPassword
+                "password": this.supervisorPassword,
+                "validateSuperviseOverride": true
             };
             this.angularDataService.supervisorAuthenticate(params).subscribe(data => {
-                if (data?.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                    this.errorMessageShow = true;
-                } else if (data?.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    this.errorMessageShow = true;
-                } else if (data?.message) {
-                    this.authenticateWarningMessage = data.message;
+                if (data?.message) {
+                    this.authenticateWarningMessage = this.getVariMessage(data.message);
                     this.errorMessageShow = true;
                 } else {
                     this.errorMessageShow = false;
@@ -207,6 +269,20 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                 $("#loginIdInput").select();
             }
         }
+    }
+
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
+        }
+        return translatedi18nPropertyValue;
     }
 
     skillLevelValidationCancel() {
@@ -348,6 +424,8 @@ type LookupParamsType = {
     valueType?: string;
     businessUnit?: string;
     screenIsViewOnly?: boolean;
+    modLinkFrom?: string;
+    module?: string;
 }
 
 type SkillLevelValidationResponse = {

@@ -234,6 +234,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         this.projectToProgramRelationGridData.push(params);
         this.selectedRelation = params;
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        this.dataGrid.getGridInstance().refresh();
     }
 
     deleteProgramCodeRelation() {
@@ -267,7 +268,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     saveProgramDataRelation() {
         let data: ProgramCodeToSave[] = [];
         let param: ProgramCodeToSave = {
-            "gprojectProgramRelPk": 0,
+            "gprojectProgramRelPk":  this.selectedRelation.gprojectProgramRelPk,
             "programCode":           this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
             "businessUnit":          this.selectedRelation.businessUnit
         };
@@ -279,8 +280,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
 
     saveProjectToProgramRel(recordsToSave: ProgramCodeToSave[]) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: ProjectProgramRelSaveRequestDTO = requestParams.params;
         let exists = requestParams.exists;
@@ -294,17 +293,13 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
                         this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_Program_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gprojectProgramRelPk != 0) {
                             this.loadProjectToProgramData();
+                            this.clearFlags();
                         }
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.multiSelectProgramFindForm = false;
+                    this.clearFlags();
                     this.projectToProgramRelationGridData = lodash.get(data, 'projectProgramData', []);
                     this.selectedRelation = this.projectToProgramRelationGridData[0] ? this.projectToProgramRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
@@ -341,7 +336,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
                 exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {
                     let projectProgramRel = {
-                        "gprojectProgramRelPk": 0,
+                        "gprojectProgramRelPk":  recordsToSave[i].gprojectProgramRelPk ? recordsToSave[i].gprojectProgramRelPk : 0,
                         "project":               this.domain.currentSelectedRecord.project,
                         "programCode":            recordsToSave[i].programCode,
                         "whoModified":            this.userData.loginId,
@@ -353,17 +348,13 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
                     params.oldRecordKey = this.oldRecord.gprojectProgramRelPk ? this.oldRecord.gprojectProgramRelPk : 0;
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST"), MESSAGE_DIALOG_BOX.OK);
-                    if (recordsToSave[i].gprojectProgramRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectProgramFindForm = false;
-                    }
+                    this.multiSelectProgramFindForm = false;
+                    break;
                 }
                 params.project = lodash.get(this.domain, 'currentSelectedRecord.project');
             } else {
                 this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PROGRAM_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
-                this.setParamOnError();
             }
         }
         return {
@@ -461,9 +452,10 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         this.relationDataEdited = true;
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectProgramFindForm = false;
     }
 
     getCurrentDate() {
@@ -472,7 +464,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     isCreateRelationDisabled() {
         return (!this.domain.currentSelectedRecord) || this.relationDataEdited == true || this.domain.isViewOnly() || 
-            (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit );
     }
 
     isDeleteRelationDisabled() {

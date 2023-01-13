@@ -85,7 +85,7 @@ class IpMainListController extends IpMainController {
             if (data.message && data.messageType != "INFO") {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.message) {
+                if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.domain.ipMaintenanceListGridData = data.records;

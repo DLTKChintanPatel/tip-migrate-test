@@ -83,7 +83,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
 
     insertSecondary(fileSelected) {
         if (fileSelected) {
-            let businessUnit = this.domain.dmData.dmRecord.businessUnit; 
+            let businessUnit = this.domain.dmData.dmRecord.businessUnit;
             let uploadPromise = this.uploadDmDocumentFileAndGetUploadedFileInfo(this.fileRef, "S", businessUnit);
             uploadPromise.then(uploadResponse => {
                 if (uploadResponse.message) {
