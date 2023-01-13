@@ -1211,6 +1211,18 @@ import { CaTypeProcessCdRelRequestDTO } from './dto/caTypeProcessCdRelRequestDTO
 import { GetRiClauseToCommonCritListRequestDTO } from './dto/getRiClauseToCommonCritListRequestDTO.model';
 import { GetRiClauseToCommonCritListResponseDTO } from './dto/getRiClauseToCommonCritListResponseDTO.model';
 import { RiClauseToCritSaveOrUpdateRequestDTO } from './dto/riClauseToCritSaveOrUpdateRequestDTO.model';
+import { GetRiCommodityToCommonCritListRequestDTO } from './dto/getRiCommodityToCommonCritListRequestDTO.model';
+import { GetRiCommodityToCommonCritListResponseDTO } from './dto/getRiCommodityToCommonCritListResponseDTO.model';
+import { RiCommodityToCritSaveOrUpdateRequestDTO } from './dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
+import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
+import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
+import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
+import { RiSpecCriteriaListResponseDTO } from './dto/riSpecCriteriaListResponseDTO.model';
+import { RiSpecificCriteriaHistoryRequestDTO } from './dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from './dto/businessUnitOnlyRequestDTO.model';
+import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
+import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
+import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -5061,6 +5073,34 @@ export class AngularDataService {
 
     getRiClauseToCommonCritRelList(params: GetRiClauseToCommonCritListRequestDTO) {
         return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/getRiClauseToCommonCritRelList', params);
+    }
+
+    riCommodityToCommonCritSaveOrUpdate(params: RiCommodityToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<GetRiCommodityToCommonCritListResponseDTO>('ri/riCommodityToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiCommodityToCommonCritRelList(params: GetRiCommodityToCommonCritListRequestDTO) {
+        return this.doPut<GetRiCommodityToCommonCritListResponseDTO>('ri/getRiCommodityToCommonCritRelList', params);
+    }
+
+    getCommCritDescriptionListsData() {
+        return this.doPut<CriteriaDetailDropDownInfoResponseDTO>('ri/getCommonCritDetailDropDownInfo');
+    }
+
+    getAqlSampleList(params: GetAQLListRequestDTO) {
+        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
+    }
+
+    getRiSpecificCriteriaHistory(params: RiSpecificCriteriaHistoryRequestDTO) {
+        return this.doPut<RiSpecCriteriaListResponseDTO>('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    getRiSetup(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>('ri/getRiSetup', params);
+    }
+
+    getRiDefaultCriteria(params: GetDefaultCritRequestDTO) {
+        return this.doPut<RiGetDefaultCritResponseDTO>('ri/getDefaultCriteria', params);
     }
 }
 

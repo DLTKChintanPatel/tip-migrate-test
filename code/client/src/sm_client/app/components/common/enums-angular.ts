@@ -683,6 +683,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CLAUSE_TO_COMMON_CRIT_GRID_CONTAINER = "clauseToCommonRelationGridContainer",
     RI_CLAUSE_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME = "riClauseToCommonCritListGridGenericName",
     RI_CLAUSE_TO_COMMON_CRIT_LIST_GRID_CONTAINER = "riClauseToCommonCritListGridContainer",
+
+    //RI -> Commodity To Common Relation
+    COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "riCommodityCodeListGridGenericName",
+    COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "riCommodityCodeListGridContainer",
+    RI_COMMODITY_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME = "riCommodityToCommonCritListGridGenericName",
+    RI_COMMODITY_TO_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommodityToCommonCritListGridContainer",
+
+    // RI > Default Criteria
+    RI_DEFAULT_CRITERIA_LIST_GRID_GENERIC_NAME = "riDefaultCriteriaListGridGenericName",
+    RI_DEFAULT_CRITERIA_LIST_GRID_CONTAINER = "riDefaultCriteriaListGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {

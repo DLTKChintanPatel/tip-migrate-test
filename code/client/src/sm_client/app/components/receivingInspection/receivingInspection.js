@@ -26,8 +26,6 @@ import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
 import InspectionLevelToLotQty from './inspectionLevelToLotQty/inspectionLevelToLotQty';
 import RIAssociatedSubTierSuppliersListing from './receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing';
 import riSelectSI from './receivingInspectionModals/riSelectSI/riSelectSI';
-
-import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
 import RiPartGroupToCommonRelation from './partGroupToCommonCrit/riPartGroupToCommonRelation';
 
 import partNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
@@ -68,7 +66,6 @@ let receivingInspection = angular.module('app.receivinginspection', [
     partFamilyFindForm.name,
     RITraceability.name,
     RiNcHistory.name,
-    RiCommodityToCommonCrit.name,
     RiPartGroupToCommonRelation.name,
     RiAuditTrail.name,
     SourceCreate.name,
