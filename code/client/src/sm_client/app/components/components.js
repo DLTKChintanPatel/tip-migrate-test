@@ -59,7 +59,7 @@ import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning';
+import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
@@ -94,7 +94,6 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -247,7 +246,7 @@ export default angular.module('app.components', [
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
-    'app.riwarning',
+    // 'app.riwarning',
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
@@ -264,7 +263,6 @@ export default angular.module('app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.proceduretocommonrelation',
     'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'

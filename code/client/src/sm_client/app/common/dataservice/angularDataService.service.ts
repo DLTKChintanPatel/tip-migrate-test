@@ -1259,6 +1259,17 @@ import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropD
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import { AgentsInfoRequestDTO } from './dto/agentsInfoRequestDTO.model';
+import { AgentInfoListResponseDTO } from './dto/agentInfoListResponseDTO.model';
+import { UpdateAgentStatusViewRequestDTO } from './dto/updateAgentStatusViewRequestDTO.model';
+import { UpdateAgentStatusViewResponseDTO } from './dto/updateAgentStatusViewResponseDTO.model';
+import { AgentProcessRequestDTO } from './dto/agentProcessRequestDTO.model';
+import { ChangeAgentStatusRequestDTO } from './dto/changeAgentStatusRequestDTO.model';
+import { AgentServersResponseDTO } from './dto/agentServersResponseDTO.model';
+import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
+import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
+import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
+import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5224,6 +5235,15 @@ export class AngularDataService {
 
     getLetterSetupList(params: BaseRequestDTO) {
         return this.doPut<SupplierCommunicationResponseDTO>('supplierCommunication/getLetterSetupList', params);
+    
+    }
+
+    getCommonRelationList(params: GtCommToCritRequestDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/getCommonRelation', params);
+    }
+
+    saveProcedureToCommCode(params: GtCommToCritRequestListDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/saveOrUpdateProceduretoCommonRelation', params);
     }
 
     deleteLetterSetup(params: SupplierCommunicationSaveRequestDTO) {
@@ -5238,7 +5258,7 @@ export class AngularDataService {
         return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/checkForDuplicateLetterType', params);
     }
 
- saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+    saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
         return this.doPut<BaseDTO>('createOrUpdateIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
@@ -5313,6 +5333,31 @@ export class AngularDataService {
     saveUpdateIpSetupRecord(params: IpSetupUpdateRequestDTO) {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
+
+    getAgentDetail(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>('interface/getAgentDetail', params);
+    }
+
+    saveAgentsInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.doPut<UpdateAgentStatusViewResponseDTO>('interface/saveAgentsInfo', params);
+    }
+
+    runOnceAgentBackgroundProcessSendEmail(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>('interface/processAgent', params);
+    }
+
+    changeAgentStatus(params: ChangeAgentStatusRequestDTO) {
+        return this.doPut<BaseDTO>('interface/changeAgentStatus', params);
+    }
+
+    getAgentServers() {
+        return this.doPut<AgentServersResponseDTO>('interface/getAgentServers');
+    }
+
+    getLoginIdDetailList(params: LoginIdDetailListDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
+    }
+
 
 }
 

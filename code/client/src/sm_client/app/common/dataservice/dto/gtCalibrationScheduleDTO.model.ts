@@ -20,4 +20,5 @@ export interface GtCalibrationScheduleDTO {
     reportOption?: string;
     orderBy?: string;
     businessUnit?: string;
+    isReportTypePDF?: boolean;
 }

@@ -12,4 +12,5 @@ export interface GtCalibrationHistoryRequestDTO extends BaseRequestDTO {
     stockRoom?: string;
     groupBy?: string;
     showSql?: string;
+    isReportTypePDF?: boolean;
 }
