@@ -196,6 +196,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         this.defectLocationToDefectRelationGridData.push(params);
         this.selectedRelation = params;
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        this.dataGrid.getGridInstance().refresh();
     }
 
     deleteDefectCodeRelation() {
@@ -229,7 +230,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     saveDefectDataRelation() {
         let data: DefectCodeToSave[] = [];
         let param: DefectCodeToSave = {
-            "gdefectLocRelPk": 0,
+            "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
             "defectCode":      lodash.toUpper(this.selectedRelation.defectCode),
             "businessUnit":    this.selectedRelation.origBusinessUnit
         };
@@ -287,7 +288,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     let defectLocationProgramRel = {
-                        "gdefectLocRelPk": 0,
+                        "gdefectLocRelPk":        recordsToSave[i].gdefectLocRelPk ? recordsToSave[i].gdefectLocRelPk : 0,
                         "defectLocation":         this.domain.currentSelectedRecord.defectLocation,
                         "defectCode":             recordsToSave[i].defectCode,
                         "whoModified":            this.userData.loginId,
@@ -299,17 +300,13 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                     params.oldRecordKey = this.oldRecord.gdefectLocRelPk ? this.oldRecord.gdefectLocRelPk : 0;
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST"), MESSAGE_DIALOG_BOX.OK);
-                    if (recordsToSave[i].gdefectLocRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.multiSelectDefectCodeFindForm = false;
+                    break;
                 }
                 params.defectLocation = lodash.get(this.domain, 'currentSelectedRecord.defectLocation');
             } else {
                 this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
-                this.setParamOnError();
             }
         }
         return {
@@ -319,8 +316,6 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     }
 
     saveDefectLocationToDefectRel(recordsToSave: DefectCodeToSave[]) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: DefectLocationDefectRelSaveRequestDTO = requestParams.params;
         let exists = requestParams.exists;
@@ -334,17 +329,13 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                         this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gdefectLocRelPk != 0) {
                             this.loadDefectCodeRelData();
+                            this.clearFlags();
                         }
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectDefectCodeFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.multiSelectDefectCodeFindForm = false;
+                    this.clearFlags();
                     this.defectLocationToDefectRelationGridData = lodash.get(data, 'defectLocationDefectData', []);
                     this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
@@ -353,9 +344,10 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDefectCodeFindForm = false;
     }
 
     getCurrentDate() {
@@ -368,7 +360,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
