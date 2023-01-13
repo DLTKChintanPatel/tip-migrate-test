@@ -428,58 +428,31 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         return true;
     }
 
-    
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
+    cleanup ( eventType, transitionInfo ) {
+        $log.info( "cleanup eventType =" + eventType );
+        let doLogout = true;
+        switch ( eventType ) {
             case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData(transitionInfo)) {
-                    event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
+                    this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    doLogout = false;
                 }
-                // if(!transitionInfo.goingToState.includes('app.chlettertype')) this.domain.clear();
                 break;
             case "tip:download":
+                doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
-                super.cleanup(eventType);
+                $log.info( "unloadHandler" );
+                doLogout = false;
                 break;
         }
-        return true;
+        return doLogout;
     }
-
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
-    //                 event.preventDefault();
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //             doLogout = false;
-
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //             break;
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
 
     popMotd() {
         this.motdPopUpLoaded = true;
@@ -511,11 +484,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 500;
         editorConfig.onContentReady = (e) => {
+            let self = this;
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    this.motdTextUpdated();
+                    self.motdTextUpdated();
                 }
             });
         };
