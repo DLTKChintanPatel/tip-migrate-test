@@ -47,17 +47,19 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     getAqlSampleListByPlanCode () {
 
+        let dataLoaded : boolean = true;
+
         if ( this.domain.selectedListRow && this.domain.selectedListRow.sampMthdDflt && this.domain.selectedListRow.businessUnit ) {
             let params = {
                 "businessUnit": this.domain.selectedListRow.businessUnit,
                 "planCode":     this.domain.selectedListRow.sampMthdDflt
             };
             this.domain.isAqlListDataLoaded = true;
-            return firstValueFrom(this.ipGlobalParamsService.getAqlSampleList( params )).then( data =>{
+            firstValueFrom(this.ipGlobalParamsService.getAqlSampleList( params )).then( data =>{
                 if ( data.message ) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-                    return Promise.reject();
+                    dataLoaded = false;
                 } else {
                     let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
@@ -73,14 +75,16 @@ export class IpGlobalParamsController extends BaseComponentController {
                             "order": index++
                         });
                     }
-                    return Promise.resolve();
                  }
                 
             } );
-        }
+        }  
+
+        return dataLoaded == true ? Promise.resolve() : Promise.reject();
     }
 
     loadDefaultListsData () {
+        let dataLoaded: boolean = true;
         if (!this.domain.isDefaultListsLoaded) {
             this.domain.classCodeElementArrayList = [];
             this.classCodeList = [];
@@ -93,28 +97,28 @@ export class IpGlobalParamsController extends BaseComponentController {
             let params = {
                 "appliesToModule":     "IP"
             };
-            return firstValueFrom(this.ipGlobalParamsService.getDescriptionListsData(params)).then( data =>{
+            firstValueFrom(this.ipGlobalParamsService.getDescriptionListsData(params)).then( data =>{
                 if ( data.message ) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-                    return Promise.reject();
+                    dataLoaded = false;
                 } else {
                     this.domain.isDefaultListsLoaded = true;
                     this.classCodeList = data.classCodeList;
                     this.methodList = data.methodList;
                     this.levelList = data.inspectionLevelList;
-                    // this.autoLevelList = lodash.cloneDeep(data.data.autoInspectionList.filter(level => level.sampleType == 'AUTO'));
                     this.autoLevelList = data.autoInspectionList;
 
                     this.generateElementArrayFromObjects( this.classCodeList, this.domain.classCodeElementArrayList, "classification" );
                     this.generateElementArrayFromObjects( this.methodList, this.domain.methodElementArrayList, "planCode" );
                     this.generateElementArrayFromObjects( this.levelList, this.domain.inspectionLevelList, "inspectionLevel" );
                     this.generateElementArrayFromObjects( this.autoLevelList, this.domain.autoLevelElementArrayList, "autoLevel" );
-                    return Promise.resolve();
                 }
                 
             } );
-        }
+        } 
+
+        return dataLoaded == true ? Promise.resolve() : Promise.reject();
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted?: any[], resultElementArrayList?: any[], fieldName?: string ) {
@@ -188,7 +192,6 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     setRecord ( record?: IpSetup ) {
         this.domain.selectedListRow = record;
-        // this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt.toString());
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
         this.domain.dataChanged = false;
         this.domain.saveDataDisable = true;
@@ -241,7 +244,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         if (this.isNullOrEmpty(this.domain.selectedListRow.dfltKeyValue)) {
             let warningMessage = this.getVariMessage("SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-            if (!this.tipSharedService.uiRouter.stateProvider.state.name.includes("app.ipglobalparams.ipglobalparamsvalidation")) {
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipglobalparams.ipglobalparamsvalidation")) {
                 this.tipSharedService.uiRouter.stateService.go("app.ipglobalparams.ipglobalparamsvalidation");
             } 
             return;
@@ -258,7 +261,6 @@ export class IpGlobalParamsController extends BaseComponentController {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             $log.info( "saveDataToDb" );
             this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
-            // this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt.toString());
             let params = {
                 "ipSetup":      this.domain.selectedListRow,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
@@ -290,7 +292,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         });
     }
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML ( memoText?: string ) {
         let htmlText = memoText;
         $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
