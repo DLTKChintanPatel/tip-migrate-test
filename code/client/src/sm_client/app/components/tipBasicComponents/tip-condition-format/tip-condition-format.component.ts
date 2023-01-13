@@ -142,6 +142,7 @@ export class TipConditionFormatComponent implements OnInit {
                     this.onConditionUpdated.emit({"conditionList": this.conditionFormatListComponent.getFormattingConditions()});
                 }
                 this.showList = true;
+                this.isNew = false;
             }
         });
     }
@@ -156,6 +157,7 @@ export class TipConditionFormatComponent implements OnInit {
             "function": "add",
             "columns":  this.columns 
         }
+        this.isNew = true;
         this.showList = false;
         this.conditionFormatDetailComponent.activate(conditionFormatParams);
     }
