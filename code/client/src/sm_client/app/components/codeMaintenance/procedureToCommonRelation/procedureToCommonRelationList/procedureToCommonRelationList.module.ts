@@ -6,12 +6,14 @@ import { ProcedureToCommonRelationList } from './procedureToCommonRelationList.c
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
     CommonModule,
     FormsModule,
+    BrowserModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationListState

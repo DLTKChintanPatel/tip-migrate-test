@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
+import { BrowserModule } from "@angular/platform-browser";
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/pro
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     ProcedureCodeFindFormModule,
+    BrowserModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationQueryState

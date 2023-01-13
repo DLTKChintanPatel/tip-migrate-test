@@ -171,7 +171,7 @@ export class GridComponent implements OnInit{
         },
         "onExporting": function(e) {
             console.info( 'onExporting super' );
-            let fileName: string = e.component.option('export.fileName');
+            let fileName: any = e.component.option('export.fileName');
             if(!fileName) {
                 fileName = "DataFile";
             }

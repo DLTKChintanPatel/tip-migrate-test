@@ -20,7 +20,7 @@ export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes | 'PROC
 @Injectable({
   providedIn: 'root',
 })
-export class ProcedureToCommonRelationDomain extends EventQueueService<ProcedureToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProcedureToCommonRelationDomainEventTypes> {
+export class ProcedureToCommonRelationDomain extends EventQueueService<ProcedureToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureToCommonRelationDomainEventTypes> {
     currentRecordIndex: number;
     currentGridResults: (GtCommCodeReponseDTO) [];
     recordEdited: boolean;

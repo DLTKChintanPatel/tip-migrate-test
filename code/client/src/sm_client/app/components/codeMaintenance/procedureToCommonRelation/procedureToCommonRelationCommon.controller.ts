@@ -7,7 +7,6 @@ import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { FactoryToDefectRelationDomain } from '../../nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.domain';
 import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';

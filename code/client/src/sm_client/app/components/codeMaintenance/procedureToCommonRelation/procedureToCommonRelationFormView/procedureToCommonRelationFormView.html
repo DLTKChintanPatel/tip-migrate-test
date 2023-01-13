@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum" ng-click="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum" (click)="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -46,7 +46,7 @@
 <ng-template #critCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i 
            class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openCommonCriteriaFindForm(options.rowIndex)">
         </i>
@@ -58,10 +58,10 @@
         <dx-text-box [value]="selectedRelation.commRefNum" [maxLength]="8" (onValueChanged)="onCommCodeValueChanged($event)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openCommonCriteriaFindForm(options.rowIndex)">
         </i>
     </div>
 </ng-template>
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<!--<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>-->

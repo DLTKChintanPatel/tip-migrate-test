@@ -11,10 +11,12 @@ import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeM
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+    BrowserModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationState
