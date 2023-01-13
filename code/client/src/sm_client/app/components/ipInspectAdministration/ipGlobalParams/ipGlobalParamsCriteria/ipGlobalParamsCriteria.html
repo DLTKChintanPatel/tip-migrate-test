@@ -2,36 +2,36 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-8 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CRITERIA_REVIEW_APPROVAL}}">{{vm.vari[0].CRITERIA_REVIEW_APPROVAL}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].CRITERIA_REVIEW_APPROVAL}}">{{vari[0].CRITERIA_REVIEW_APPROVAL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;">{{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
+                        <label style="float: right;">{{vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqCritApproval"
-                        ng-disabled="!vm.domain.setScreenAccess()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:0')" />
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqCritApproval"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:0')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;">{{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
+                        <label style="float: right;">{{vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input  type="checkbox" ng-true-value="'T'" ng-false-value="'F'"   ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqApprovalDiff"
-                        ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:1')" />
+                        <input  type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"   (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqApprovalDiff"
+                        [disabled]="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:1')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;">{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA}}</label>
+                        <label style="float: right;">{{vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 has-feedback">
-                        <input type="text" maxlength="8" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.approvalGroup"
-                        ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:2')" >
-                        <span ng-hide ="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()" ng-click="vm.domain.setScreenAccess() && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        <input type="text" maxlength="8" class="form-control"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.approvalGroup"
+                        [disabled]="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:2')" >
+                        <span [hidden] ="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()" (click)="domain.setScreenAccess() && openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -39,12 +39,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;">{{vm.vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL}}</label>
+                        <label style="float: right;">{{vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqNewCritReadyAppr"
-                        ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:3')" />
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqNewCritReadyAppr"
+                        [disabled]="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:3')" />
                     </div>
                 </div>
             </fieldset>
@@ -53,9 +53,9 @@
             <div class="row">
                 <div class="col-md-12">
                     <div><label>
-                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || !vm.domain.setScreenAccess()" 
-                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.autoExpCritInstr" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS_IF_THEY_ARE_LARGER_THAN_THE_INSTRUCTION_TEXT_AREA, 'Auto_Expand_Criteria_Instructions', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:4')" />
-                        {{vm.vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS}}</label>
+                        <input type="checkbox" [disabled]="!domain.setScreenAccess()" 
+                            tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.autoExpCritInstr" (focus)="helpModalListener(vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS_IF_THEY_ARE_LARGER_THAN_THE_INSTRUCTION_TEXT_AREA, 'Auto_Expand_Criteria_Instructions', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:4')" />
+                        {{vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS}}</label>
                     </div>
                 </div>
             </div>
@@ -63,18 +63,6 @@
     </div>
 </div>
 
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
-    
-<!-- Warning Modal -->
-<div class="modal" id="ipGlobalParamsCriteriaWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-reassignee-find-form  [lang]="vari[0]" [viewApprovalGroupOnly]="true" [fromModuleScreen]="'APPROVAL_FIND_FORM'" [approvalOnly]="true"
+       [parentScope]="thisContext"  (onOkClicked)="approvalGroupClickOk($event)"
+ ></tip-reassignee-find-form>

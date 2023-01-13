@@ -1,0 +1,51 @@
+import DataService from "../../common/dataservice/dataService";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import BaseComponentController from "../baseComponent.controller";
+import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.domain";
+import {UIRouter} from '@uirouter/angular';
+import { firstValueFrom } from "../../utils/observableUtils";
+import { CommodityToCommonRelationService } from "./commodityToCommonRelation.service";
+import { DOMAIN_EVENT_TYPES } from "../common/enums-angular";
+
+
+export class IpCommodityToCommonRelationController extends BaseComponentController {
+
+    domain: IpCommodityToCommonRelationDomain;
+    ipCommodityToCommonRelationService: CommodityToCommonRelationService;
+    
+
+    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, dataService: DataService, uiRouter: UIRouter, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
+        super(name, dataService, uiRouter, domain, tipSharedService);
+        this.ipCommodityToCommonRelationService = ipCommodityToCommonRelationService;
+    }
+
+    loadIpCommodityCommonCriteriaList() {
+        this.loadIpCommodityCommonCriteriaListFromDb().then(success => {
+            if(success) {
+                this.domain.dispatchEvent("COMMODITY_RECORD_CHANGED");
+            }
+        })
+    }
+
+    loadIpCommodityCommonCriteriaListFromDb () {
+        if ( this.domain.currentSelectedRecord ) {
+            let params = {
+                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.queryData.usingChildren
+            };
+            return firstValueFrom(this.ipCommodityToCommonRelationService.getIpCommodityToCommonCriteriaList( params )).then( data =>{
+                if ( data.message ) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+                    return false;
+                } else {
+                    this.domain.commodityToCriteriaData = [];
+                    if ( data.ipCommodityToCommonCriteriaList ) {
+                        this.domain.commodityToCriteriaData = data.ipCommodityToCommonCriteriaList;
+                    }
+                    return true;
+                }
+            } );
+        }
+    }
+}

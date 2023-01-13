@@ -89,7 +89,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                     this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
-            }); 
+            });
         this.relationDataEdited = false;
         this.relationNewRecord = false;
     }

@@ -5,7 +5,7 @@ import $log from 'hlog';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
-import { showModal } from '../../utils/htmlComponentUtils'
+import { hideModal, showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
@@ -1231,12 +1231,54 @@ import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlan
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
 import { SkillLevelOverrideDTO } from './dto/skillLevelOverrideDTO.model';
+import { SupplierCommunicationDuplicateCheckRequestDTO } from "./dto/supplierCommunicationDuplicateCheckRequestDTO.model";
+import { SupplierCommunicationSaveResponseDTO } from "./dto/supplierCommunicationSaveResponseDTO.model";
+import { SupplierCommunicationSaveRequestDTO } from "./dto/supplierCommunicationSaveRequestDTO.model";
+import { SupplierCommunicationResponseDTO } from './dto/supplierCommunicationResponseDTO.model';
+import { SupplierCommunicationDetailRequestDTO } from "./dto/supplierCommunicationDetailRequestDTO.model";
+import { SupplierCommunicationDetailResponseDTO } from "./dto/supplierCommunicationDetailResponseDTO.model";
+import { IpCommodityToCommonCritRequestDTO } from './dto/ipCommodityToCommonCritRequestDTO.model';
+import { IpCommodityToCommonCritListRequestDTO } from './dto/ipCommodityToCommonCritListRequestDTO.model';
+import { IpCommodityCodeToCommonCriteriaResponseListDTO } from './dto/ipCommodityCodeToCommonCriteriaResponseListDTO.model';
+import { QueryIpCommonCriteriaRequestDTO } from './dto/queryIpCommonCriteriaRequestDTO.model';
+import { SaveIpCommonCriteriaRequestDTO } from './dto/saveIpCommonCriteriaRequestDTO.model';
+import { IPSetupResponseDTO } from './dto/iPSetupResponseDTO.model';
+import { IpCommonCriteriaBaseRequestDTO } from './dto/ipCommonCriteriaBaseRequestDTO.model';
+import { IpCriteriaReqToolListRequestDTO } from './dto/ipCriteriaReqToolListRequestDTO.model';
+import { IpCriteriaReqToolListResponseDTO } from './dto/ipCriteriaReqToolListResponseDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from './dto/defaultListsForCriteriaRequestDTO.model';
+import { IpCriteriaDetailDropDownInfoResponseDTO } from './dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
+import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
+import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
+import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from './dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
+import { ValidatePermissionToDeleteRequestDTO } from './dto/validatePermissionToDeleteRequestDTO.model';
+import { ValidatePermissionToDeleteResponseDTO } from './dto/validatePermissionToDeleteResponseDTO.model';
+import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
+import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.model';
+import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
+import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
+import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
+import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import { AgentsInfoRequestDTO } from './dto/agentsInfoRequestDTO.model';
+import { AgentInfoListResponseDTO } from './dto/agentInfoListResponseDTO.model';
+import { UpdateAgentStatusViewRequestDTO } from './dto/updateAgentStatusViewRequestDTO.model';
+import { UpdateAgentStatusViewResponseDTO } from './dto/updateAgentStatusViewResponseDTO.model';
+import { AgentProcessRequestDTO } from './dto/agentProcessRequestDTO.model';
+import { ChangeAgentStatusRequestDTO } from './dto/changeAgentStatusRequestDTO.model';
+import { AgentServersResponseDTO } from './dto/agentServersResponseDTO.model';
+import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
+import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
+import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
+import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
 import { ConditionalFormatListRequestDTO } from './dto/conditionalFormatListRequestDTO.model';
 import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResultDTO.model';
 import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
 import { ConditionalFormatDeleteRequestDTO } from './dto/conditionalFormatDeleteRequestDTO.model';
 import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequestDTO.model';
 
+
+const HTTP = new WeakMap();
+const Q = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
@@ -1244,6 +1286,7 @@ import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequ
 export class AngularDataService {
     dataService: DataService;
     gridLayoutConfigCache: any = {};
+    xhr: number;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1569,6 +1612,42 @@ export class AngularDataService {
         }
     }
     /** End Date Services */
+
+    doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
+        const url = api + '?' + $.param(queryData);
+        $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
+        this.updateRequests(hideLoadPanel);
+        const queryJson = JSON.stringify(queryData);
+        return HTTP.get(this).get(url, queryJson).then(data => {
+            this.updateReponses(hideLoadPanel);
+            return data.data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if (response.status == 401 || response.statusText == 'Unauthorized') {
+                showModal('#loggedoutMessage') //Modal will redirect user to home.html
+            }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
+        });
+    }
+
+    updateReponses(hideLoadPanel?: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
+            this.xhr--;
+            if (this.xhr < 0) {
+                this.xhr = 0;
+            }
+            if (this.xhr == 0) {
+                this.hideLoadPanel();
+            }
+        }
+    }
+
+    hideLoadPanel() {
+        hideModal("#myLoadPanel");
+    }
+
 
     // server calls
     getCountryCodeQueryResult(params: CountryCodeQueryRequestDTO) {
@@ -5060,8 +5139,7 @@ export class AngularDataService {
     updateGDepartmentToApprovalList(params: UpdateDerpartmentToApprovalRelationRequestDTO ) {
         return this.doPut<GetDerpartmentToApprovalRelationResponseDTO>("gd/updateGDepartmentToApprovalList", params);
     }
-
-    getCaTypeFactoryCdRelList(params: CaTypeRequestDTO) {
+   getCaTypeFactoryCdRelList(params: CaTypeRequestDTO) {
         return this.doPut<CaTypeFactoryCdRelListResponseDTO>('ca/getCaTypeFactoryCdRelList', params);
     }
 
@@ -5157,6 +5235,135 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
+    getLetterSetupDetails(params: SupplierCommunicationDetailRequestDTO, hideLoadPanel: any) {
+        return this.doPut<SupplierCommunicationDetailResponseDTO>('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
+    }
+
+    getLetterSetupList(params: BaseRequestDTO) {
+        return this.doPut<SupplierCommunicationResponseDTO>('supplierCommunication/getLetterSetupList', params);
+    
+    }
+
+    getCommonRelationList(params: GtCommToCritRequestDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/getCommonRelation', params);
+    }
+
+    saveProcedureToCommCode(params: GtCommToCritRequestListDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/saveOrUpdateProceduretoCommonRelation', params);
+    }
+
+    deleteLetterSetup(params: SupplierCommunicationSaveRequestDTO) {
+        return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/deleteLetterSetup', params);
+    }
+
+    saveLetterSetup(params: SupplierCommunicationSaveRequestDTO) {
+        return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/saveLetterSetup', params);
+    }
+
+    checkForDuplicateLetterType(params: SupplierCommunicationDuplicateCheckRequestDTO) {
+        return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/checkForDuplicateLetterType', params);
+    }
+
+    saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+        return this.doPut<BaseDTO>('createOrUpdateIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
+    }
+
+    saveMultipleIpCommToCommonCriteria(params: IpCommodityToCommonCritListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));   
+    }
+
+    getIpCommodityToCommonCriteriaList(params: IpCommodityToCommonCritRequestDTO) {
+        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));   
+
+    }
+
+    deleteIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+        return this.doPut<BaseDTO>('deleteIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
+    }
+
+    getIpSetup() {
+        return this.doPut<IPSetupResponseDTO>('ip/setup');
+    }
+
+    queryIpCommonCriteria(params: QueryIpCommonCriteriaRequestDTO) {
+        return this.doPut<FindFormIpCommonCriteriaResponseDTO>('find/queryIpCommonCriteriaList', params);
+    }
+
+    saveIpCommonCriteria(params: SaveIpCommonCriteriaRequestDTO) {
+        return this.doPut<SaveIpCommonCriteriaRequestDTO>('ipMaintenance/saveIpCommonCriteria', params);
+    }
+
+    deleteIpCommonCriteria(params: IpCommonCriteriaBaseRequestDTO) {
+        return this.doPut<BaseDTO>('ipMaintenance/deleteIpCommonCriteria', params);
+    }
+
+    getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
+        return this.doPut<IpCriteriaReqToolListResponseDTO>("ip/getIpCriteriaReqToolList", params);
+    }
+    getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
+        return this.doPut<IpCriteriaDetailDropDownInfoResponseDTO>('ipMaintenance/getSpecCritDetailDropDownInfo', params);
+    }
+
+    getAqlSampleList(params: GetAQLListRequestDTO) {
+        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
+    }
+
+    getIpCommonCriteriaHistory(params: IpCommonCriteriaBaseRequestDTO) {
+        return this.doPut<GetIpCommonCriteriaHistAuditTrailResponseDTO>('ipMaintenance/getIpCommonCriteriaHistory', params);
+    }
+
+    validatePermissionToDelete(params: ValidatePermissionToDeleteRequestDTO) {
+        return this.doPut<ValidatePermissionToDeleteResponseDTO>('ac/validatePermissionToDelete', params);
+    }
+
+    getIpDefaultCriteria(params: GetDefaultCritRequestDTO) {
+        return this.doPut<IpGetDefaultCritResponseDTO>('ip/getDefaultCriteria', params);
+    }
+
+    getIpCommCritDescriptionListsData(params?: CriteriaDetailDropDownInfoResponseDTO) {
+        return this.doPut<CriteriaDetailDropDownInfoResponseDTO>("ip/getCommonCritDetailDropDownInfo", params);
+    }
+
+    updateIpDefaultCriteriaRecord(params: IpUpdateDefaultCritRequestDTO) {
+        return this.doPut<IpGetDefaultCritResponseDTO>('ip/updateIpDefaultCriteria', params);
+    }
+
+    getInspectMachineFuncResponse(url?: string, params?: any) {
+        return this.doGetFromExternalUrl(url, params, true);
+    }
+
+    getIpGlobalParamsHistoryList(params: BaseRequestDTO) {
+        return this.doPut<IpSetupListResponseDTO>('ipsetup/getIpSetupHistoryList', params);
+    }
+
+    saveUpdateIpSetupRecord(params: IpSetupUpdateRequestDTO) {
+        return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
+    }
+
+    getAgentDetail(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>('interface/getAgentDetail', params);
+    }
+
+    saveAgentsInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.doPut<UpdateAgentStatusViewResponseDTO>('interface/saveAgentsInfo', params);
+    }
+
+    runOnceAgentBackgroundProcessSendEmail(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>('interface/processAgent', params);
+    }
+
+    changeAgentStatus(params: ChangeAgentStatusRequestDTO) {
+        return this.doPut<BaseDTO>('interface/changeAgentStatus', params);
+    }
+
+    getAgentServers() {
+        return this.doPut<AgentServersResponseDTO>('interface/getAgentServers');
+    }
+
+    getLoginIdDetailList(params: LoginIdDetailListDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
+    }
+
     // Conditional Format
     getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
         return this.doPut<ConditionalFormatListResultDTO>('condformat/getList', params);
@@ -5173,6 +5380,7 @@ export class AngularDataService {
     getConditionalFormatSetup(params: ConditionalFormatListRequestDTO) {
         return this.doPut<ConditionalFormatSetupResultDTO>('condformat/getSetup', params);
     }
+
 
 }
 

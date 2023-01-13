@@ -24,4 +24,5 @@ export interface GtPmScheduleDTO extends BaseRequestDTO {
     reportSelection?: string;
     reportOption?: string;
     orderBy?: string;
+    isReportTypePDF?: boolean;
 }
