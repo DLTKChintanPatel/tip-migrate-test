@@ -80,6 +80,7 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 
 @NgModule({
   imports: [
@@ -163,6 +164,7 @@ import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/i
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    ProcedureToCommonRelationModule
   ],
   entryComponents: []
 })
