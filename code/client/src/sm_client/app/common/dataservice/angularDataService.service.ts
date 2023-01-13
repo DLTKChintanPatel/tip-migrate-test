@@ -1267,6 +1267,9 @@ import { AgentProcessRequestDTO } from './dto/agentProcessRequestDTO.model';
 import { ChangeAgentStatusRequestDTO } from './dto/changeAgentStatusRequestDTO.model';
 import { AgentServersResponseDTO } from './dto/agentServersResponseDTO.model';
 import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
+import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
+import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
+import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5232,6 +5235,15 @@ export class AngularDataService {
 
     getLetterSetupList(params: BaseRequestDTO) {
         return this.doPut<SupplierCommunicationResponseDTO>('supplierCommunication/getLetterSetupList', params);
+    
+    }
+
+    getCommonRelationList(params: GtCommToCritRequestDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/getCommonRelation', params);
+    }
+
+    saveProcedureToCommCode(params: GtCommToCritRequestListDTO) {
+        return this.doPut<GtCommToCritResponseListDTO>('cm/saveOrUpdateProceduretoCommonRelation', params);
     }
 
     deleteLetterSetup(params: SupplierCommunicationSaveRequestDTO) {
@@ -5246,7 +5258,7 @@ export class AngularDataService {
         return this.doPut<SupplierCommunicationSaveResponseDTO>('supplierCommunication/checkForDuplicateLetterType', params);
     }
 
- saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
+    saveOrUpdateIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
         return this.doPut<BaseDTO>('createOrUpdateIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
