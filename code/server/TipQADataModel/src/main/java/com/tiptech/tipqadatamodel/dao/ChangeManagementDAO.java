@@ -1,4 +1,4 @@
-// LINT_TAG B1C31ED634866F262DA316F23A89414FBD75ABCAD025A758E15843BFB619A910
+// LINT_TAG 1D2CA9C46F4DA9B5CF3BC4EF7C2ED4B4A1160DA273FF8F4DB30BAAD0DD169D79
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -805,7 +805,7 @@ public class ChangeManagementDAO extends BaseDAO{
             }
         }
 
-        if (StringUtils.isNotEmpty(req.getPoLine())) {
+        if (!isNull(req.getPoLine())) {
             sql.append("AND CM_RECORD.CM_LN = :poLine \n");
         }
 
@@ -951,7 +951,7 @@ public class ChangeManagementDAO extends BaseDAO{
             query.setParameter("project", req.getProject());
         }
 
-        if (StringUtils.isNotEmpty(req.getPoLine())) {
+        if (!isNull(req.getPoLine())) {
             query.setParameter("poLine", req.getPoLine());
         }
 
