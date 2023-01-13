@@ -59,7 +59,7 @@ import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning';
+import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
@@ -247,7 +247,7 @@ export default angular.module('app.components', [
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
-    'app.riwarning',
+    // 'app.riwarning',
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
