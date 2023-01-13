@@ -46,7 +46,7 @@
     </div>
 </ng-template>
 
-<ng-template #loginIdEditTemplate let-options="options" class="cell-findform-editbox">
+<ng-template #loginIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="selectedRelationKey.loginId" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event, options)">
         </dx-text-box>
@@ -55,6 +55,7 @@
     </div>
 </ng-template>
 
-<!-- TODO: After loginid findform is implemented -->
-<!-- <tiploginidfindform lang='vari[0]' pagescope='vm'></tiploginidfindform> -->
+<tip-login-id-find-form
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
+</tip-login-id-find-form>
 
