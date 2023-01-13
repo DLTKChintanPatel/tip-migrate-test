@@ -13,9 +13,7 @@ import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.ty
 import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelReportTypeService } from './caTypeRelReportType.service';
-import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { CaTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/caTypeRptTypeRel.model';
 import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';
 
@@ -44,7 +42,6 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
     parentScope: CaTypeRelReportType;
 
     @ViewChild("caTypeRelReportTypeGrid") dataGrid: GridComponent;
-    @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     userData: any;
     reportTypeList: CaProcessReport[];
 

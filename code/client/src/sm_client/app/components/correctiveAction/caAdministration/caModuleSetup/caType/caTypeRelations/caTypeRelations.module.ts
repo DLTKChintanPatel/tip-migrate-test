@@ -13,6 +13,7 @@ import { CaTypeRelFactoryCodeModule } from "./caTypeRelFactoryCode/caTypeRelFact
 import { CaTypeRelProcessCodeModule } from "./caTypeRelProcessCode/caTypeRelProcessCode.module";
 import { CaTypeRelReportTypeModule } from "./caTypeRelReportType/caTypeRelReportType.module";
 import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelStandardText.module";
+import { CaTypeRelTaskPlanTemplateModule } from "./caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate.module";
 
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelSt
     CaTypeRelFactoryCodeModule,
     CaTypeRelProcessCodeModule,
     CaTypeRelStandardTextModule,
+    CaTypeRelTaskPlanTemplateModule,
     CaTypeRelReportTypeModule,
     UIRouterModule.forChild({
       states: [
