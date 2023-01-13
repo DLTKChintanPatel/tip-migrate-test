@@ -274,7 +274,6 @@ export class IpGlobalParamsController extends BaseComponentController {
                     if (data.message == "NO_MODIFICATION_MADE") {
                         this.cancelEdit();
                     } else {
-                        //data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
                         this.domain.originalRecord.isActive = 'F';
                         this.domain.globalParamsGridData.unshift( data.ipSetup );
                         let index = this.domain.globalParamsGridData.findIndex(row => row.ipSetupPk == this.domain.selectedListRow.ipSetupPk && row.businessUnit == this.domain.selectedListRow.businessUnit);
