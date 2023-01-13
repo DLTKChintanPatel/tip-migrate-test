@@ -118,13 +118,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
         });
 
-        $('#quantity').on('input', function () {
-            var value = $(this).val();
-            if ((value !== '')) {
-                $(this).val(parseFloat(value).toFixed(4));
-                self.dataChanged();
-            }
-        });
+        // $('#quantity').on('input', function () {
+        //     var value = $(this).val();
+        //     if ((value !== '')) {
+        //         $(this).val(parseFloat(value).toFixed(4));
+        //         self.dataChanged();
+        //     }
+        // });
 
         $('#minDecimalPrecision').on('input', function () {
             var value = $(this).val();

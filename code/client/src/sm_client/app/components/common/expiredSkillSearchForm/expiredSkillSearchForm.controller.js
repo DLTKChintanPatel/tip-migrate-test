@@ -1,4 +1,4 @@
-// LINT_TAG 2660A6206B2C1BF1883A0A2ED3606CB5AECF4E8F839F5AA4D7603D6957DB51
+// LINT_TAG D199860DB95D34144FDEE0F6E286A94F875DF3093452AC782B035605D7B92702
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,9 @@ class ExpiredSkillSearchFormController {
                 'max-height': '100%'
             });
         });
-        // this.initialize();
+        $('#expiredSkillSearchQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
     }
 
     initialize(skillLevel, description, businessUnit) {

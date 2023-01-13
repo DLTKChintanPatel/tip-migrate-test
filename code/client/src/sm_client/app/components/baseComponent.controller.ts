@@ -46,9 +46,9 @@ class BaseComponentController {
     stateToList: string[];
     selectBoxInstance: {};
     selectedGridLayoutConfig: {};
-    gridConfigList: {};
     configListMap: {};
     securityGroups: {};
+    gridConfigList: any;
     enums: Enums;
     unloadHandler: () => void;
     beforeunloadHandler: () => void;
@@ -1273,6 +1273,37 @@ class BaseComponentController {
             this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
         } else {
             this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
+    }
+
+    carriageReturnPressed(validateSupervisor, id: string) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                if (validateSupervisor) {
+                    validateSupervisor();
+                }
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(validateSupervisor, id: string) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                if (validateSupervisor) {
+                    validateSupervisor();
+                }
+                break;
+            default:
+                break;
         }
     }
 }

@@ -47,14 +47,14 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
-        
-        this.nonconformSavedData = {
-            "childNcCreating":  false,
-            "tempNcData":       {},
-            "previousState":    null,
-            "tempNcType":       null
 
-        }
+        this.nonconformSavedData = {
+            "childNcCreating": false,
+            "tempNcData":      {},
+            "previousState":   null,
+            "tempNcType":      null
+
+        };
     }
 
     deleteFilesFromDirectory () {
@@ -1232,6 +1232,14 @@ class DataService {
             "businessUnit": businessUnit
         };
         return this.doPut('loginSuccess', params);
+    }
+
+    setServerIpAddress(ipAddress) {
+        this.serverIpAddress = ipAddress;
+    }
+
+    getServerIpAddress() {
+        return this.serverIpAddress;
     }
     // Start NonconformanceClosureController
 
@@ -3417,6 +3425,10 @@ class DataService {
         return this.doPut('nc/confirmChildNcSave', params);
     }
 
+    getConfirmationChildNcSavingForDiscrepancy(params) {
+        return this.doPut('nc/confirmChildNcSaveforDiscrepancy', params);
+    }
+
     saveNcDisposition(params) {
         return this.doPut('nc/saveDisposition', params);
     }
@@ -3516,6 +3528,10 @@ class DataService {
 
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
+    }
+
+    getNcSerialList(params) {
+        return this.doPut('nc/getNcSerialList', params);
     }
 
     getGSerialAssignRecordsForWos(params) {
@@ -4042,6 +4058,14 @@ class DataService {
         return this.doPut('sm/getDmDocument', params);
     }
 
+    sortDmApprovals(params) {
+        return this.doPut('dm/sortDmApprovals', params);
+    }
+
+    getDmApprovals(params) {
+        return this.doPut('dm/ApprovalsList', params);
+    }
+
     addDmDocument(params) {
         return this.doPut('sm/addDmDocument', params);
     }
@@ -4477,8 +4501,16 @@ class DataService {
         return this.doPut('saveSkillOverride', params);
     }
 
+    checkSkillOverride(params) {
+        return this.doPut('skillValidation/checkSkillOverride', params);
+    }
+
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);
+    }
+
+    supervisorAuthenticateForSamlUsers(params) {
+        return this.doPut('sf/supervisorValidateForSamlUsers', params);
     }
 
     loginAuthenticate(params) {
@@ -4527,6 +4559,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    saveMultipleClockOnClockOffData(params) {
+        return this.doPut('sf/saveMultipleClockOnClockOffRecord', params);
     }
 
     saveMultiClockOffRecords(params) {
@@ -5063,6 +5099,10 @@ class DataService {
 
     getNonconformList(params) {
         return this.doPut('nc/getNonconformList', params);
+    }
+
+    getNonconformListByWorkorder(params) {
+        return this.doPut('nc/getNonconformListByWorkorder', params);
     }
 
     clearCustomElementIdCache() {
@@ -7264,6 +7304,10 @@ class DataService {
         return this.doPut("dm/getDmChildDocumentList", params);
     }
 
+    documentLoadProcessedChildDocuments(params) {
+        return this.doPut("dm/documentLoadProcessedChildDocuments", params);
+    }
+
     documentProcessToNextStatus(params) {
         return this.doPut("dm/documentProcessToNextStatus", params);
     }
@@ -8621,6 +8665,10 @@ class DataService {
         return this.doPut('im/getViewAllocationQueryList', params);
     }
 
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
+    }
+
     saveOrUpdateInventory(params) {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
@@ -8743,19 +8791,10 @@ class DataService {
         return this.doPut("ri/updateAssociatedInventories", params);
     }
 
-    // Yellow Sheet
-    getWOYellowSheetMaterialInfo(params) {
-        return this.doPut('label/getWOMaterialInfo', params);
-    }
-
     // view transactions list //
 
     getMaterialInfo(params) {
         return this.doPut("label/getMaterialInfo", params);
-    }
-
-    getTcmBondingMaterialInfo(params) {
-        return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
     getProductGroupList(params) {
@@ -9477,8 +9516,8 @@ class DataService {
         return this.doPut('getAllGtPwadminList', params);
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit) {
+        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
@@ -10333,7 +10372,7 @@ class DataService {
     }
 
     verifyOpAndGetStepsListForGroupCreation(params) {
-        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
     getCaAssociatedPartNumbersList(params) {
@@ -10364,7 +10403,7 @@ class DataService {
         return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
     }
 
-    reverseOperationStatusFromStarted(params) {
+    reverseOperationStatus(params) {
         return this.doPut('sf/reverseWorkOrderOperation', params);
     }
 
@@ -11049,6 +11088,22 @@ class DataService {
         return this.currentOperationInfo;
     }
 
+    getSfeOperationQuickGridData() {
+        return this.sfeOperationQuickGridData;
+    }
+
+    setSfeOperationQuickGridData(data) {
+        this.sfeOperationQuickGridData = data;
+    }
+
+    getOriginalOperationGridData() {
+        return this.originalOperationGridData;
+    }
+
+    setOriginalOperationGridData(data) {
+        this.originalOperationGridData = data;
+    }
+
     updateWorkOrder(params) {
         return this.doPut('updateWorkOrder', params);
     }
@@ -11091,6 +11146,141 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    checkWhoRespInternal(params) {
+        return this.doPut('checkWhoRespInternal', params);
+    }
+
+    getExcludedLocationCodeList(params) {
+        return this.doPut('tcm/getExcludedLocationCodeList', params);
+    }
+
+    getParentAndChildBuList(params) {
+        return this.doPut('getParentAndChildBuList', params);
+    }
+
+    getServerIpInfo(params = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut('getServerIp', params);
+    }
+
+    refreshAgentServers() {
+        return this.doPut('interface/refreshAgentServers');
+    }
+
+    removeAgentServers(params) {
+        return this.doPut('interface/removeAgentServers', params);
+    }
+
+    getRiAssteRecordedHistList(params) {
+        return this.doPut('ri/assetsrecordedHistList', params);
+    }
+
+    saveToolUsageList(params) {
+        return this.doPut("ri/saveToolUsageList", params);
+    }
+
+    getRiMultiCriteriaReqToolList(params) {
+        return this.doPut("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    deleteMultipleToolUsage(params) {
+        return this.doPut("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipSaveToolList(params) {
+        return this.doPut('IPInspection/saveToolList', params, true);
+    }
+
+    ipDeleteToolList(params) {
+        return this.doPut('IPInspection/deleteToolList', params, true);
+    }
+
+    gtSaveToolList(params) {
+        return this.doPut('GTInspection/saveToolList', params, true);
+    }
+
+    gtDeleteToolList(params) {
+        return this.doPut('GTInspection/deleteToolList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params) {
+        return this.doPut('gt/assetsRecordedHistList', params, true);
+    }
+
+    getIpAssteRecordedHistList(params) {
+        return this.doPut('ip/assetsRecordedHistList', params, true);
+    }
+    getAgentsAdministrationInfo(params) {
+        return this.doPut('interface/getAgentsAdministrationInfo', params);
+    }
+
+    saveAgentsAdministrationInfo(params) {
+        return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getDefaultContactsWithNames(params) {
+        return this.doPut('sm/getDefaultContactsWithNames', params);
+    }
+
+    getApprovalGroupSupplierAccessList(params) {
+        return this.doPut('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params) {
+        return this.doPut('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    addOrDeleteApprGrSuppRel(params) {
+        return this.doPut('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params) {
+        return this.doPut('sf/getOpAndWoSpecificStepsListForGroupCreation', params);
+    }
+
+    validateOperationCodeForGroupCreation(params) {
+        return this.doPut('sf/validateOperationCodeForGroupCreation', params);
+    }
+
+    getHostInventoryList(params) {
+        return this.doPut('tcm/getHostInventoryList', params);
+    }
+
+    getIpRecord(params) {
+        return this.doPut("ip/getIpRecord", params);
+    }
+
+    getIpLotCertificationLetterReport(params) {
+        return this.doPut("ip/getIpLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getModuleLicenseUsageData() {
+        return this.doPut("getModuleLicenseUsageData");
+    }
+
+    getServerLogs(params) {
+        return this.doPut('getServerLogs', params);
+    }
+
+    getServerLogsForEmail(params) {
+        return this.doPut('getServerLogsForEmail',  params);
+    }
+
+    sendServerLogEmail(params) {
+        return this.doPut('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params, hideLoadPanel) {
+        return this.doPut('deleteServerLogEmailAttachments', params, hideLoadPanel);
+    }
+
+    getClockStateForMultipleStep(params) {
+        return this.doPut("sf/getClockStateForMultipleStep", params);
+    }
+
+    updateWoOperationStepMfgPctUpdate(params) {
+        return this.doPut("sf/updateWoOperationStepMfgPctUpdate", params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG C366E35AE485B46A15D409546F5308A6C44316FD68526E8C75379520E1C96A0E
+// LINT_TAG BCD065C77E58DBE31527008BD0170703325B924AA3B8AF916A9E971CEC498E66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -608,6 +608,10 @@ class GTMasterController extends CodeMaintenanceController {
         return this.dataService.deleteReactiveGtMaster(params).then(result => result.data);
     }
 
+    isWebAdminAndFromUiConfig() {
+        return (this.userData.isWebAdmin && this.isFromGtMasterUIConfig);
+    }
+
     handleValidationErrors(message, isFromCopyWizard = false) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.warningMessage = message;
@@ -1063,6 +1067,11 @@ class GTMasterController extends CodeMaintenanceController {
             newGtMasterRecord.calStatus = "N";
             newGtMasterRecord.fromCopyWizard = "T";
             newGtMasterRecord.sourceToolNum = this.domain.currentSelectedRecord.toolNum;
+            newGtMasterRecord.gtMasterMtsn = 0;
+            newGtMasterRecord.attachmentGrp = 0;
+            newGtMasterRecord.catalogMtsn = 0;
+            newGtMasterRecord.toolLimitationMtsn = 0;
+            newGtMasterRecord.toolLimitationAttachGrp = 0;
             this.changeDateFormatForSaving(newGtMasterRecord);
 
             this.dataService.validateGtMaster(newGtMasterRecord).then(data => {

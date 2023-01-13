@@ -1,4 +1,4 @@
-// LINT_TAG 1C51F58852BE1A2A33EF20B620F0181C0EDA959BB33E55F9B99F4493CBBA1D40
+// LINT_TAG 5ECF159ED7DF70942E997BC1BE0E7BE59E7A60A4FA9A8C5906E33A286D4C3DBD
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -47,6 +47,8 @@ class PoLineController extends PurchasingDetailController {
             this.timeout(() => {
                 this.poLineService.activeNew = this.poLineService.userCanEdit;
                 this.canEditAndIsActivePO = this.poLineService.userCanEdit && this.poLineService.activeStatusToggle;
+                this.purchaseOrderLineNotes[0].isReadOnly = !this.canEditAndIsActivePO;
+                this.poLineService.canDelete = this.poLineService.userCanEdit;
                 this.initAttachmentBars();
                 this.selectedClauseNote.descriptionText = "";
                 this.assignUILayoutDataSources(this.purchaseOrderLineNotes);

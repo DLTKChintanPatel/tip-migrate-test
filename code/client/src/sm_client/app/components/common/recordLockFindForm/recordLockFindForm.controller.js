@@ -1,4 +1,4 @@
-// LINT_TAG 1F68F742507FB02357C1592E02FD0453C480E6289D03E952279E3766467941C7
+// LINT_TAG 8A0F904A9304FBA74B8B25FD2FAE7797C37432CA1B33182759E4017BDD831A13
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -53,6 +53,9 @@ class RecordLockFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#recordLockFind').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.recordLockFindFormGridConfig = this.getRecordLockFindFormGridConfig();
         this.recordLockFindFormGridData = [];

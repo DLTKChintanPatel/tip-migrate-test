@@ -1,4 +1,4 @@
-// LINT_TAG 51B509E282BFD9924DE02B7710E163316F2AF4C94E082A230619CFFFC056FE3A
+// LINT_TAG B576FCB667E4E803CDE2B8019EFDF4D8CE6361773E3B99DF0A1479934B0841D4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,9 @@ class CategoryCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#categoryCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.categoryCodeListGridConfig = this.getCategoryCodeListGridConfig();
         this.categoryCodeListGridData = [];

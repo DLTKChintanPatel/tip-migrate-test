@@ -234,7 +234,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     loginIdFindFormOkClicked(selectedRows: LoginIdFindFormEvent) {
         if (this.selectMultipleRelation) {
             if (selectedRows && selectedRows.length > 0) {
-                let exist = selectedRows.some(item => this.loginIdApprovalGridData.some(item2 => item2.loginid == item.loginid));
+                let exist = selectedRows.some(item => this.loginIdApprovalGridData.some(item2 => item2.loginid == item.loginId));
                 if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG 198A0292129686364DE46C324B686011452A66665E5F5FF0F52EE1B8C6E2AD7E
+// LINT_TAG 6ED6427879F478618090EF9559D4203ADCF25C9A3FEB97B5A383E1262D755458
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -28,6 +28,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.domain = receivingInspectionDomain;
         this.riDomain = receivingInspectionDomain;
         this.isViewOnly = false;
+        this.disableInventoryItemNumberField = false;
         if (this.domain && this.domain.isScreenReadOnly) {
             this.isViewOnly = true;
         }
@@ -37,11 +38,12 @@ class RITraceabilityController extends ReceivingInspectionController {
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber) {
+                    let hostOrderNumber = !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null;
                     let newTrace = {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": shipment.hostOrderNumber,
+                        "hostOrderNumber": hostOrderNumber,
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
                     this.riTraceGridData.push(newTrace);
@@ -225,16 +227,28 @@ class RITraceabilityController extends ReceivingInspectionController {
     validateQty() {
         let qtySum = 0;
         if (this.riTraceGridData) {
+            //floating numbers causing total be round wrong
+            let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
                     this.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
+                    //floating numbers causing total be round wrong -- checking decimal percision to round out floating point
+                    if (!isFinite(this.riTraceGridData[rowIndex].qtySn)) return 0;
+                    var e = 1, p = 0;
+                    while (Math.round(this.riTraceGridData[rowIndex].qtySn * e) / e !== this.riTraceGridData[rowIndex].qtySn) {
+                        e *= 10; p++;
+                    }
+                    if (p > decimalPercision) {
+                        decimalPercision = p;
+                    }
                 }
             }
+            qtySum = qtySum.toFixed(decimalPercision);
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-                this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -242,6 +256,16 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     defaultTraceable() {
+        let inventoryItemNumberCount = this.riTraceGridData.filter((f) => f.inventoryItemNumber == this.inventoryItemNumber);
+        if ( inventoryItemNumberCount.length > 0 ) {
+            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+            let row = dataGrid.getSelectedRowsData();
+            if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
+                this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
         if (this.riTraceGridData) {
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let rows = dataGrid.getSelectedRowsData();
@@ -366,6 +390,15 @@ class RITraceabilityController extends ReceivingInspectionController {
             if ( e.newData.heatCode ) {
                 e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
             }
+            if (e.newData.inventoryItemNumber) {
+                let gridCountInventoryItemNumber = this.riTraceGridData.filter((f) => f.inventoryItemNumber == e.newData.inventoryItemNumber);
+                if (gridCountInventoryItemNumber.length > 0) {
+                    e.newData.inventoryItemNumber = null;
+                    // Going to need to create a custom warning modal for this.
+                    this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
         };
 
         gridConfig.onRowInserting = ( e ) => {
@@ -379,17 +412,29 @@ class RITraceabilityController extends ReceivingInspectionController {
                 e.data.heatCode = e.data.heatCode ? e.data.heatCode.toUpperCase() : null;
             }
         };
+
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedTrace = e.data;
                 this.changeSelectedRow();
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData.length > 1) {
+                this.inventoryItemNumber = null;
+                this.disableInventoryItemNumberField = true;
+            } else {
+                this.disableInventoryItemNumberField = false;
+            }
+        };
+
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
             if ((row.data.action && row.data.action != 'O') || (
-                this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost && row.column && row.column.dataField == 'qtySn')) {
+                this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost && !this.isRIFromHostAndTracedByInventory() && row.column && row.column.dataField == 'qtySn')) {
                 row.cancel = true;
             }
         };
@@ -478,7 +523,25 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O') || (this.currentSelectedTrace && this.currentSelectedTrace.hostOrderNumber);
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        let selectedRows = this.isNullOrUndefined(dataGrid) ? [] : dataGrid.getSelectedRowsData();
+        if (this.isNullOrUndefined(selectedRows) || selectedRows.length < 1) {
+            return true;
+        }
+
+        let cantDelet = false;
+        for (let row of selectedRows) {
+            cantDelet = this.isSerialized() || (row && row.action && row.action != 'O') || (row && row.hostOrderNumber);
+            if (cantDelet) {
+                break;
+            }
+        }
+        return cantDelet;
+    }
+
+    isRIFromHostAndTracedByInventory() {
+        let traceFromHost = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
+        return traceFromHost.find(item => item.trim() == "LOT") && this.domain.modifiedRiIdentRec.traceByInventoryItemNumber === "T";
     }
 }
 

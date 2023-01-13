@@ -1,4 +1,4 @@
-// LINT_TAG D25ED31CC6ADEEFEAF997D3D53A96D66446F3A785FD64E65BE366E32CA876D73
+// LINT_TAG 46C1546817774CA63174D19B43A7852C8EE139BF30B222FFE0952699566CCD05
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -45,7 +45,8 @@ class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
 
     loadGridData() {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      "A"
         };
         let promise = this.rskTypeRelPotentialAreasOfImpactService.getPotentialAreasOfImpactList(params).then(data => {
             if (data.message) {

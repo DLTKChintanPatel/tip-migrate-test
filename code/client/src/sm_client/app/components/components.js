@@ -1,4 +1,4 @@
-// LINT_TAG 1A2158A2581916E100B16023DE68B7962C720036F525CE63B2CC7F2E8C523313
+// LINT_TAG CCB0D451A474235892CD4019665F826D337C95F288DA907152808714D6E504E7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -29,7 +29,7 @@ import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
-import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
+// import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
@@ -50,7 +50,7 @@ import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEnt
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
-import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
+// import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
@@ -71,7 +71,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -86,9 +85,9 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
-import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
+// import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
-import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
+// import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
@@ -155,13 +154,13 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import aqpReports from './advProductQuality/apqReports/apqReports';
+//import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
-import rskReports from './riskManagement/rskReports/rskReports';
+//import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
@@ -171,16 +170,16 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
-import cmReports from './changeManagement/cmReports/cmReports';
+//import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
-import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
+import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -217,14 +216,14 @@ export default angular.module('app.components', [
     serialAssign.name,
     'app.documentviewer',
     'app.specificcriteria',
-    'app.ipcommoncriteria',
+    // 'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     'app.operationtocommonrelation',
     'app.partgrouptocommonrelation',
-    'app.ipcommoditytocommonrelation',
+    // 'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
@@ -254,15 +253,14 @@ export default angular.module('app.components', [
     //riPriorityByProject.name,
     // 'app.dmescalation',
     'app.approvalgroup',
-    'app.ipglobalparams',
+    // 'app.ipglobalparams',
     'app.iptypeparams',
-    'app.ipdefaultcriteria',
+    // 'app.ipdefaultcriteria',
     'app.ipmaintenance',
     'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmdepartmenttoapprovalrelation',
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
@@ -338,12 +336,12 @@ export default angular.module('app.components', [
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
-    aqpReports.name,
+    //aqpReports.name,
     // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskReports.name,
+    //rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     'app.charmanagement',
@@ -360,9 +358,8 @@ export default angular.module('app.components', [
     events.name,
     dmViewer.name,
     logEvents.name,
-    cmReports.name,
+    //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
-    snReports.name
 ])
     .controller('ComponentController', ComponentController);

@@ -1,4 +1,4 @@
-// LINT_TAG BA22FA3D760AF81A7AA6D84CA1482DFE36BA661E0F4AF121C16865098509838E
+// LINT_TAG 793990A1C1AB1BCE8E8453B13825F69283E04371D9ABDF2898D0524427C69D5B
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -134,10 +134,6 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         this.zoomElement.isReadOnly = this.internalCustSerialNumRelViewOnly;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    closeMemoFormPopUp() {
-        this.commentChanged(this);
     }
 
     commentChanged(self) {

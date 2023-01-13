@@ -1,4 +1,4 @@
-// LINT_TAG B10D8ED22D6152A167445665326DCE2D53CBC8B298BBE5F3BD851078AC034F60
+// LINT_TAG 3A7D9C2F8C3B00E2E45809D5307B93BB188AC5230801B2D295DF79E0CA8117B6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,9 @@ class RouteCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#routeCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.routeCodeListGridConfig = this.getRouteCodeListGridConfig();
         this.routeCodeListGridData = [];
@@ -293,7 +296,7 @@ class RouteCodeFindFormController {
                 "routingSequenceId":      this.routeCodeRowData.routingSequenceId,
                 "planNumber":             this.routeCodeRowData.planNumber,
                 "planRevision":           this.routeCodeRowData.planRevision,
-                "businessUnit":           this.userData.businessUnit,
+                "businessUnit":           this.routeCodeRowData.businessUnit ? this.routeCodeRowData.businessUnit : this.userData.businessUnit,
                 "mrpRouteRev":            this.routeCodeRowData.mrpRouteRev,
                 "launchExternalTypeList": parentScope.launchExternalTypeList
             };

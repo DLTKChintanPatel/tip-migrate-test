@@ -1,4 +1,4 @@
-// LINT_TAG C251CB3E2E44251FD414AAEA42AA2784DA9B202F91C0C54A2933904855A741E5
+// LINT_TAG 919260CAE4539D76B6ED3265798833FA7DC74A30FD3A0410CA638A08B1A06E86
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1022,11 +1022,16 @@ class TraceableResultController extends RIResultController {
 
     navigateToTc(selectedRow) {
         let params = {
-            "serialNum":  selectedRow.beginningSn,
-            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "snSetup":    this.snSetup,
-            "snPwadmin":  this.snPwadmin,
-            "accessType": "E"
+            "serialNum":      selectedRow.beginningSn,
+            "lotCode":        selectedRow.lotCode,
+            "dateCode":       selectedRow.dateCode,
+            "traceCode":      selectedRow.traceCode,
+            "heatCode":       selectedRow.heatCode,
+            "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "partNumber":     this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "snSetup":        this.snSetup,
+            "snPwadmin":      this.snPwadmin,
+            "accessType":     "E"
         };
         // if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
@@ -1096,11 +1101,11 @@ class TraceableResultController extends RIResultController {
                 this.tccData.quantity = selectedRows[key].qtySn ? selectedRows[key].qtySn : 1;
             }
         }
-        this.tccData.lotCode = '';
+        this.tccData.lotCode = lodash.toUpper(selectedRows[0].lotCode);
         this.tccData.serialListToSkipValidation = [];
-        this.tccData.dateCode = '';
-        this.tccData.heatCode = '';
-        this.tccData.traceCode = '';
+        this.tccData.dateCode = lodash.toUpper(selectedRows[0].dateCode);
+        this.tccData.heatCode = lodash.toUpper(selectedRows[0].heatCode);
+        this.tccData.traceCode = lodash.toUpper(selectedRows[0].traceCode);
         this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if (this.snSetup && this.snSetup.activateTraceItemConfig == 'T') {
@@ -1315,7 +1320,11 @@ class TraceableResultController extends RIResultController {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for (let responseRows in data.receiverSerialNumberList) {
                     for (let rows in self.domain.RITraceableResultData) {
-                        if (self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn) {
+                        if (self.domain.RITraceableResultData[rows].beginningSn == data.receiverSerialNumberList[responseRows].beginningSn &&
+                            self.domain.RITraceableResultData[rows].lotCode == data.receiverSerialNumberList[responseRows].lotCode &&
+                            self.domain.RITraceableResultData[rows].heatCode == data.receiverSerialNumberList[responseRows].heatCode &&
+                            self.domain.RITraceableResultData[rows].dateCode == data.receiverSerialNumberList[responseRows].dateCode &&
+                            self.domain.RITraceableResultData[rows].traceCode == data.receiverSerialNumberList[responseRows].traceCode) {
                             self.domain.RITraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
                         }
                     }
@@ -1677,8 +1686,9 @@ class TraceableResultController extends RIResultController {
     }
 
     updateTraceablityDisabled() {
+        let traceFromHost = this.isNullOrEmpty(lodash.get(this.domain, 'modifiedRiIdentRec.riRecord.traceFromHost', '')) ? '' : this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
         return this.fieldReadOnly || this.domain.lockedByOther ||
-            ((this.getInspStatus() != 'S') && !this.allowEditSerialNumberForClosedRecord());
+            ((this.getInspStatus() != 'S') && !this.allowEditSerialNumberForClosedRecord() && ( !traceFromHost.find(item => item.trim() == "LOT") || this.domain.riIdentRec.traceByInventoryItemNumber != 'T'));
     }
 
     allowEditSerialNumberForClosedRecord() {

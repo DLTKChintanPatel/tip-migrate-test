@@ -1,4 +1,4 @@
-// LINT_TAG A1CD12C0397C86BF56E3DAEE923C79D654BEC4CE8C62B0464D9A9A58B68609E0
+// LINT_TAG 8CD0D691F13537CF248BD5E80EE449C49AF2396D4279BE147F9539CEABB7DED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1810,15 +1810,17 @@ class SerialAssignController extends ComponentController {
         }
 
         let params = {
-            "serialPattern":  this.rangePattern,
-            "startingSerial": this.rangeStart,
-            "endingSerial":   this.rangeEnd,
-            "quantity":       0, // let the serial range function determine the Qty being added
-            "businessUnit":   this.userData.businessUnit,
-            "moduleType":     "G",
-            "checkDupPnSn":   this.itemMaster.serialNumberUniqueness,
-            "snUniqueOrSnPn": this.snSetup.snUniqueOrSnPn,
-            "partNumber":     this.workOrderData.partNumber
+            "serialPattern":                     this.rangePattern,
+            "startingSerial":                    this.rangeStart,
+            "endingSerial":                      this.rangeEnd,
+            "quantity":                          0, // let the serial range function determine the Qty being added
+            "businessUnit":                      this.userData.businessUnit,
+            "moduleType":                        "G",
+            "checkDupPnSn":                      this.itemMaster.serialNumberUniqueness,
+            "snUniqueOrSnPn":                    this.snSetup.snUniqueOrSnPn,
+            "partNumber":                        this.workOrderData.partNumber,
+            "checkEndingSnOfItemMasterExceeded": true,
+            "endingSnOfItemMaster":              this.itemMaster.endingSerialNumber
         };
 
         this.dataService.getSerialNumberRange( params ).then( data => {
@@ -1827,8 +1829,12 @@ class SerialAssignController extends ComponentController {
                 self.invalidSerialRange = true;
                 switch ( data.data.messageCode ) {
                     case 1: {
-                        let msg = self.vari[0].SN_END_MATCH_EXPECTED;
-                        self.warningMessage = msg.replace( "%1%", data.data.messageText );
+                        if (data.data.message == "SN_MET_ENDING_SN_THRESHOLD") {
+                            self.warningMessage = self.vari[0].SN_MET_ENDING_SN_THRESHOLD_MANUAL;
+                        } else {
+                            let msg = self.vari[0].SN_END_MATCH_EXPECTED;
+                            self.warningMessage = msg.replace( "%1%", data.data.messageText );
+                        }
                         break;
                     }
                     case 2: {

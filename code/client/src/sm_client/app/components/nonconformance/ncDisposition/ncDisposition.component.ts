@@ -329,6 +329,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
     closureCommentsModel: string;
     thisContext: any;
+    readOnlyForSupplierRestrictedUser: boolean;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,

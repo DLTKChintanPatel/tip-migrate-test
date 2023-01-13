@@ -1,4 +1,4 @@
-// LINT_TAG 1A9F039D14C6B1828CF8C471308388C83559686CB0616C5589F0C5833C04A8B5
+// LINT_TAG EA1C62FB8714FDCFEF5C0706D9B7D48EF20791C6B9D80479C11E32FC4F3BBB8B
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -295,6 +295,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openApprovalGroupFindForm(${options.rowIndex})">`;
@@ -390,6 +391,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
 
         this.gridKey.approvalGroup = data.apprGrp;
         this.gridKey.approvalGroupDesc = data.groupName;
+        this.gridKey.origBusinessUnit = data.businessUnit;
         this.gridKey.businessUnit = this.userData.businessUnit;
         this.gridKey.whoModified = this.userData.loginId;
         this.gridKey.dateRevised = this.getCurrentDate();

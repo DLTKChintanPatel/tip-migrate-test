@@ -2,7 +2,7 @@
     <div id="GTMasterIdentificationParentId" class="white-bk">
         <div class="row">
             <div class="col-md-12 text-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromGtMasterUIConfig || !vm.gttypedomain || vm.gttypedomain.screenIsViewOnly" ng-disabled="vm.domain.userHasViewAccessGtType" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.userData.isWebAdmin || !vm.isFromGtMasterUIConfig || !vm.gttypedomain || vm.gttypedomain.screenIsViewOnly" ng-disabled="vm.domain.userHasViewAccessGtType" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"

@@ -66,6 +66,7 @@ class HelpFormController {
     getFile() {
         let helpDocRoot = this.getHelpDocRoot();
         var alaisFilePath = helpDocRoot + "/helpDoc/WHP/Data/Alias.xml";
+        console.log(alaisFilePath);
 
         $.get(alaisFilePath, function (data) {
             var dataInString = new XMLSerializer().serializeToString(data);     //Converts .xml file object to a string.
@@ -84,6 +85,7 @@ class HelpFormController {
             }
 
             var filePath = helpDocRoot + "/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
+            console.log(filePath);
             childScope.loadContents(filePath);
         });
     }

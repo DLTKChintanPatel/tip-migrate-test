@@ -54,6 +54,11 @@
                         <label>{{ vm.vari[0].ALLOW_TO_SCHEDULE_AND_APPROVE_RECORDS_FOR_PURGE }}</label>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8">
+                        <label><span><input type="checkbox" ng-disabled="vm.viewOnlyUser" ng-model="vm.accessControl.interfaceAgentAdministrator" ng-true-value="'T'" ng-false-value="'F'" ></span>&nbsp;{{vm.vari[0].INTERFACE_AGENT_ADMINISTRATOR }} </label>
+                    </div>
+                </div>
                 <!-- <div class="row equal-margin">
                     <div class="col-md-12">
                         <fieldset class="scheduler-border">

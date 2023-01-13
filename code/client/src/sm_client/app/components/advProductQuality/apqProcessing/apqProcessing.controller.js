@@ -1,4 +1,4 @@
-// LINT_TAG DF309225CC3174CEEE130E4323FB94DCFBE4C7EAA05DE7153B87ED108A837D91
+// LINT_TAG 99732351B367A39F2A3CEDC149F0934D138C850E0CCB1335BC94DFAABABD03F7
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -879,7 +879,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
 
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);

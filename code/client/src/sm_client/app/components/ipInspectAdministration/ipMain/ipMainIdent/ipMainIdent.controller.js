@@ -357,7 +357,35 @@ class IpMainIdentController extends IpMainController {
         this.domain.inspectDetails.ipRec.project = rowData[0].project;
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
         this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
+        this.domain.inspectDetails.ipRec.projectDesc = rowData[0].projectDesc;
         this.valChanged();
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+            let params = {
+                "project":      this.domain.inspectDetails.ipRec.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+                        }
+                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
+                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.inspectDetails.ipRec.priority = '';
+                        this.domain.inspectDetails.ipRec.projectDesc = '';
+                        this.domain.inspectDetails.ipRec.contract = '';
+                    }
+                }
+            });
+        }
     }
 
     openWorkCenterFind() {
@@ -1223,7 +1251,26 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "project",
                 "ngClickEventName":  "openProjectFind",
                 "ngChangeEventName": "valChanged",
+                "ngBlurEventName":   "getProjectData",
                 "helpdoc_key":       "PROJECT_NUMBER"
+            },
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
             },
             {
                 "id":                "operationCode",

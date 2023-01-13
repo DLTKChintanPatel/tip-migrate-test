@@ -1,4 +1,4 @@
-// LINT_TAG 6E0D2C0CFF2DCDFA94E1A1D1DFD1DA915346C5F2E8D4295396F2C8A0343839A5
+// LINT_TAG D19E0091D4033ED17618F9A5FC844A593D548337B904D1B5E6194B0F9D7A9A6
 'use strict';
 
 import $log from 'hlog';
@@ -113,7 +113,7 @@ class FmeTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
@@ -379,10 +379,10 @@ class FmeTypeController extends ComponentController {
             "resetEscIfReassign":        true,
             "limitReassignToAuthor":     false,
             "sendEmailReassigned":       true,
-            "notifiTempltReassigned":    'Default Reassignment Template',
-            "notifiTempltWarnUser":      'Default Warn User Template',
-            "notifiTempltEscalation":    'Default Escalation Template',
-            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "notifiTempltReassigned":    'Default FME Reassignment Template',
+            "notifiTempltWarnUser":      'Default FME Warn User Template',
+            "notifiTempltEscalation":    'Default FME Escalation Template',
+            "notifiTempltTaskCompleted": 'Default FME Task Plan Template',
             "escNotifyNew":              null,
             "escOverdueNew":             null,
             "escNotifyWp":               null,

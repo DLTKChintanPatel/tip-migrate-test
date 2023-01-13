@@ -1,4 +1,4 @@
-// LINT_TAG D8D3B40529592C71FF7F6D367D403274AFE0283935CE4468173F0B39520F7AEF
+// LINT_TAG 980D40DF0ED91E644012F32AD2A17612513C4E6B20B956D027606C820A2CF9B7
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -658,7 +658,9 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "calibrationCost",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key":       "CALIBRATION_COST"
+            "helpdoc_key":       "CALIBRATION_COST",
+            "numMaxValue":       99999999999.9999,
+            "numMinValue":       0
         },
         {
             "id":                      "toolStatus",
@@ -844,9 +846,26 @@ class GtProcessCaliResultsController extends GtResultController {
         // }
         // Criteria validation  gtType.statusRequired == 'T'
 
+        if (this.validatePassFailValueForCriteria()) {
+            return;
+        }
+
         if (ignoreReqToolValidation || this.validateRequiredTools()) {
             this.saveOrCompleteCalibration(true);
         }
+    }
+
+    validatePassFailValueForCriteria() {
+        let criteriaWithEmptyPassFail = this.domain.toolCriteria.filter(item => item.passFailRequired == 'T' && this.isNullOrEmpty(item.passFail));
+        if (criteriaWithEmptyPassFail.length > 0) {
+            let criteriaList = [];
+            criteriaWithEmptyPassFail.forEach(item => criteriaList.push(item.critCode));
+            let warning = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_GT_CRITERIA_ROW');
+            warning = warning.replace("%1%", criteriaList.join(", "));
+            this.messageDialogBoxService.show(warning, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 
     // Validate required tools usage

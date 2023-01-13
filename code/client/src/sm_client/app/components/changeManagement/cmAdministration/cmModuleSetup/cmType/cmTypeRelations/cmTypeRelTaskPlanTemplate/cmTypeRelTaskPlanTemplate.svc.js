@@ -1,4 +1,4 @@
-// LINT_TAG 59ED41468EBE00801D72053CB814519D9C3A5D02DC567A8DB1948DEE9B6AE485
+// LINT_TAG 5484426B37BCE9F795727F523AC6C736F092EDB0A3216F1084172B3C94F09F2E
 'use strict';
 
 class CmTypeRelTaskPlanTemplateService {
@@ -29,6 +29,20 @@ class CmTypeRelTaskPlanTemplateService {
                 "alignment":    'center',
                 "dataField":    'templateDesc',
                 "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

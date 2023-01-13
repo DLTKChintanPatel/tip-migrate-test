@@ -84,7 +84,7 @@
                         <label>{{vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.record.author"
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.record.author" [disabled]="domain.isScreenReadOnly"
                         (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" >
                     </div>
@@ -103,7 +103,7 @@
                         <label>{{vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.record.authTitle"
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.record.authTitle" [disabled]="domain.isScreenReadOnly"
                                (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].TITLE, 'Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" >
                     </div>

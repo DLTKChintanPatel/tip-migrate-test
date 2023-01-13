@@ -1,4 +1,4 @@
-// LINT_TAG C096C6641D08FE804732D9854AAF8F8E33127AD1107F2F60D9177EDD3BC8D96C
+// LINT_TAG FADE41FEABE76380B0B24728D5B0A2CC17F3BC9CEACA828FE774CFF01CB179B9
 'use strict';
 
 class CmTypeRelApprovalGroupService {
@@ -66,6 +66,13 @@ class CmTypeRelApprovalGroupService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

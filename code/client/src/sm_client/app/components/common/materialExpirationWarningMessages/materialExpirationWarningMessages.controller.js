@@ -1,4 +1,4 @@
-// LINT_TAG 9E053CC243FBAD720EAC8486135A316085D7AA60391B7AC99201ECD727A3AEC9
+// LINT_TAG 4657047AD0E34C46416FFF4F2C7F394FC4730835E1BD2B30DF575928445308E5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,9 @@ class MaterialExpirationWarningMessagesController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#materialExpirationWarningMessagesId').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.materialExpirationWarningMessagesListGridConfig = this.getMaterialExpirationWarningMessagesListGridConfig();
         this.materialExpirationWarningMessagesListGridData = [];

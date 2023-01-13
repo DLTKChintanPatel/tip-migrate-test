@@ -1,4 +1,4 @@
-// LINT_TAG F8453D2F4AECBF9F44CE535750399C83086CAE5C62A567606402297FC66D9796
+// LINT_TAG E96988D83DBB4BEEDE3FD47386AE393F7C725700BC8F7DD003F5BB18AF6159D9
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -204,7 +204,9 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
+            'dataSource': 'vm.results'
+        };
+        gridConfig.editing = {
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,

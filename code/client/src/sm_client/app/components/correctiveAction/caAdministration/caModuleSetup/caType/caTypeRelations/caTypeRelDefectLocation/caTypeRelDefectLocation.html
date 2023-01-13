@@ -27,7 +27,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #caTypeRelDefectLocationGrid 
+        <tip-grid-angular #caTypeRelDefectLocationGrid 
             [gridContainer]="gridContainer" 
             [gridConfig]="gridConfig"
             [results]="gridData" 
@@ -53,7 +53,7 @@
 
 <ng-template #defectLocationEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.groupId" [maxLength]="8"
+        <dx-text-box [value]="selectedRelation.defectLocation" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onDefectLocationValueChanged($event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
