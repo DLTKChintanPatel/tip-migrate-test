@@ -105,7 +105,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 "auditTypeCode":      currentAuditTypeCode.auditTypeCode,
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      false,
+                "getAllRecords":      true,
                 "queryLbu":           this.domain.queryData.usingChildren,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
@@ -410,9 +410,17 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     }
 
     onCriteriaCodeValueChanged(e: ValueChangedEvent, options) {
-        options.data.critCode = lodash.toUpper(e.value);
+        let value = lodash.toUpper(e.value);
         this.relationDataEdited = true;
-	}
+        let currentCritCodes = this.amAuditTypeToCommonCritListGridData ? this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode) : "";
+        if (currentCritCodes.includes(value) && !this.isNullOrEmptyZeroAsNotNull(value)) {
+            this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            options.data.critCode = value;
+            this.relationDataEdited = true;
+        }
+    }
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
