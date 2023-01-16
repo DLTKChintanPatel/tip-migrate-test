@@ -1,0 +1,92 @@
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {ImSetupDomain} from '../imSetup.domain';
+import {ImSetupCommonController} from "../imSetupCommon.controller";
+import {GtLocationRequestDTO} from "../../../../common/dataservice/dto/gtLocationRequestDTO.model";
+import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
+import {ToolTypeFindFormComponent} from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component";
+import {StockRoomFindFormComponent} from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
+import {NotificationTemplateFindFormComponent} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+@Component({
+    selector: 'imsetup-activation',
+    templateUrl: './activation.html'
+})
+export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
+    domain: ImSetupDomain;
+    gtLocations: string[];
+
+    toolTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
+    stockRoomFindForm = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
+
+    @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormInit(e: ToolTypeFindFormComponent) {
+        this.toolTypeFindForm.componentSetter(e);
+    }
+    @ViewChild(StockRoomFindFormComponent) set stockRoomFindFormInit(e: StockRoomFindFormComponent) {
+        this.stockRoomFindForm.componentSetter(e);
+    }
+
+
+    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
+        super("activation", imSetupDomain, tipSharedService);
+        this.domain = imSetupDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getGtLocationsList() {
+        let params : GtLocationRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":       "A",
+            "stockRoom":    this.domain.currentSelectedRecord.stockRoom,
+            "gtype":        this.domain.currentSelectedRecord.gtype
+        };
+        this.tipSharedService.angularDataService.listStockRoomLocation(params, true).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.gtLocations = data.gtLocationList.map(gtLocation => {
+                    return gtLocation.location + (gtLocation.locationDesc ? " - " + gtLocation.locationDesc : "");
+                });
+                this.gtLocations.unshift("");
+            }
+        });
+    }
+
+    openStockRoomFind() {
+        if (!this.isFieldReadOnly()) {
+            this.stockRoomFindForm.loadComponent().then(component => {
+                component.showFindForm();
+            });
+        }
+    }
+
+    stockRoomFindFormGridClickOK(rows) {
+        if (rows.length > 0) {
+            this.getGtLocationsList();
+            this.domain.currentSelectedRecord.stockRoom = rows[0].stockRoom;
+        }
+    }
+
+    openAssetTypeFindForm() {
+        if (!this.isFieldReadOnly()) {
+            this.toolTypeFindForm.loadComponent().then(component => {
+                component.showFindForm();
+            });
+        }
+    }
+
+    toolTypeFindFormGridClickOK(row) {
+        if (row.length > 0) {
+            this.domain.currentSelectedRecord.gtype = row[0].gtype;
+            this.getGtLocationsList();
+
+        }
+    }
+
+}
