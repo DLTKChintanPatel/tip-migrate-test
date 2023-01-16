@@ -177,7 +177,7 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     toggleSfeAutoPrompt() {
-        if(this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt === 'F') {
+        if (this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt === 'F') {
             this.domain.toggledAutoClock = true;
         } else {
             this.domain.toggledAutoPrompt = false;
@@ -240,7 +240,7 @@ class BusinessUnitSetupController extends ComponentController {
         if (this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt == 'F' && this.domain.toggledAutoClock) {
             this.warningMessage = this.vari[0].SFE_AUTO_CLOCK_DISABLED;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
-                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveData();
                 } else {
                     this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt = 'T';
@@ -261,7 +261,7 @@ class BusinessUnitSetupController extends ComponentController {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        
+
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let buObjReq = angular.copy(this.domain.currentBuRecord);
             if (!buObjReq.gbusinessUnitPk) {
@@ -334,7 +334,7 @@ class BusinessUnitSetupController extends ComponentController {
                     }
                 }
             });
-        });          
+        });
     }
 
     setCommentTextInReqObj(buObjReq) {

@@ -444,7 +444,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                   
+
                     col.editCellTemplate = (cellElement, options) => {
                         if (!self.screenIsReadOnlyforBU
                             && (!self.objectIsEmpty(self.domain.currentSelectedRelation)
