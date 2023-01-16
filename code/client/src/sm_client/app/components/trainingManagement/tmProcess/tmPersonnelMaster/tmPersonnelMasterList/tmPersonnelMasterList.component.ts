@@ -27,7 +27,8 @@ import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;tmPersonnelMasterListService: TmPersonnelMasterListService;
+    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    tmPersonnelMasterListService: TmPersonnelMasterListService;
     queryArg: QueryBuilderConfig;
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
