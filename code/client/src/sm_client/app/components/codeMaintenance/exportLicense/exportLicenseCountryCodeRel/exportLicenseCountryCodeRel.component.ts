@@ -46,14 +46,13 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     countryCodeRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     orignalGridData: AcExportLicenseDetailDTO[];
 
-    constructor(private exportLicenseCountryCodeRelService: ExportLicenseCountryCodeRelService, dataService: DataService,
-        exportLicenseCountryCodeRelDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicenseCountryCodeRel", dataService, uiRouter, exportLicenseCountryCodeRelDomain, tipSharedService, messageDialogBoxService, exportLicenseCountryCodeRelService);
+    constructor(private exportLicenseCountryCodeRelService: ExportLicenseCountryCodeRelService, exportLicenseCountryCodeRelDomain: ExportLicenseDomain, 
+        tipSharedService: TipSharedService) {
+        super("exportLicenseCountryCodeRel", exportLicenseCountryCodeRelDomain, tipSharedService, exportLicenseCountryCodeRelService);
 
         this.domain = exportLicenseCountryCodeRelDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.multiSelectCountryCodeFindForm = false;
         this.countryCodeRelationList = [];
         this.oldRecord = {};
@@ -63,14 +62,10 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         this.countryCodeRelationList = [];
         this.countryCodeRelationListGridConfig = null;
         this.initData();
-        this.loadAllGridData();
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.navToFormViewTab();
-        });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
@@ -91,6 +86,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         this.countryCodeRelationListGridHelper = new GridHelper(this.dataService, this.countryCodeRelationListGridContainer, 
                 this.countryCodeRelationListGenericName, this.dataGrid.getGridInstance());
         this.countryCodeRelationListGridConfig = this.countryCodeExportRelGetGridConfig();
+        this.loadAllGridData();
     }
 
     initData() {
@@ -140,6 +136,12 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
+                }
+                if (this.relationNewRecord && this.selectedRelation.acExportLicenseDetailPk != 0) {
+                    let newRecord = this.countryCodeRelationList.filter(record => record.acExportLicenseDetailPk == 0);
+                    if (newRecord.length == 1) {
+                        this.selectedRelation = newRecord[0];
+                    }
                 }
                 e.component.selectRows([this.selectedRelation], false);
 

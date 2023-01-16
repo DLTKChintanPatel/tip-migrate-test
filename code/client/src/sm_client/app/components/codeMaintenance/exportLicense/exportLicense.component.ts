@@ -25,17 +25,15 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(exportLicenseService: ExportLicenseService, dataService: DataService,
-        exportLicenseDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicense", dataService, uiRouter, exportLicenseDomain, tipSharedService, messageDialogBoxService, exportLicenseService);
+    constructor(exportLicenseService: ExportLicenseService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
+        super("exportLicense", exportLicenseDomain, tipSharedService, exportLicenseService);
         this.exportLicenseService = exportLicenseService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

@@ -24,16 +24,14 @@ export class ExportLicenseList extends ExportLicenseCommonController implements 
     gridInfo: CodeMaintenanceGridInfo<AcExportLicense> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(private exportLicenseListService: ExportLicenseListService, dataService: DataService,
-        exportLicenseDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicenseList", dataService, uiRouter, exportLicenseDomain, tipSharedService, messageDialogBoxService, exportLicenseListService);
+    constructor(private exportLicenseListService: ExportLicenseListService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
+        super("exportLicenseList", exportLicenseDomain, tipSharedService, exportLicenseListService);
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_LICENSE_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_LICENSE_LIST_GENERIC_NAME;
 
         this.domain = exportLicenseDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
 
         this.vari = this.dataService.languageObject;
     }

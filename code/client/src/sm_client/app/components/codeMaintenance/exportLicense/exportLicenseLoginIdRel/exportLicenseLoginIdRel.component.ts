@@ -44,14 +44,13 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     loginIdRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     orignalGridData: AcExportLicenseDetailDTO[];
 
-    constructor(private exportLicenseLoginIdRelService: ExportLicenseLoginIdRelService, dataService: DataService,
-        exportLicenseLoginIdRelDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicenseLoginIdRel", dataService, uiRouter, exportLicenseLoginIdRelDomain, tipSharedService, messageDialogBoxService, exportLicenseLoginIdRelService);
+    constructor(private exportLicenseLoginIdRelService: ExportLicenseLoginIdRelService, exportLicenseLoginIdRelDomain: ExportLicenseDomain, 
+        tipSharedService: TipSharedService) {
+        super("exportLicenseLoginIdRel", exportLicenseLoginIdRelDomain, tipSharedService, exportLicenseLoginIdRelService);
 
         this.domain = exportLicenseLoginIdRelDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.multiSelectLoginIdFindForm = false;
         this.loginIdRelationList = [];
         this.originalFactoryToDefectRelGridData = [];
@@ -62,14 +61,10 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         this.loginIdRelationList = [];
         this.loginIdRelationListGridConfig = null;
         this.initData();
-        this.loadAllGridData();
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.navToFormViewTab();
-        });
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
@@ -90,6 +85,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         this.loginIdRelationListGridHelper = new GridHelper(this.dataService, this.loginIdRelationListGridContainer, 
                 this.loginIdRelationListGenericName, this.dataGrid.getGridInstance());
         this.loginIdRelationListGridConfig = this.getListGridConfigs();
+        this.loadAllGridData();
     }
 
     initData() {
@@ -139,6 +135,12 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
+                }
+                if (this.relationNewRecord && this.selectedRelation.acExportLicenseDetailPk != 0) {
+                    let newRecord = this.loginIdRelationList.filter(record => record.acExportLicenseDetailPk == 0);
+                    if (newRecord.length == 1) {
+                        this.selectedRelation = newRecord[0];
+                    }
                 }
                 e.component.selectRows([this.selectedRelation], false);
 
@@ -256,7 +258,6 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
                     "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
                     "dateModified":            null,
                     "whoModified":             this.userData.loginId,
-                    // "isUpdated":               "T",
                 };
                 if (!this.isNewLoginIdAlreadyExists(recordsToSave[i].loginId)) {
                     this.loginIdRelationList.push(row);

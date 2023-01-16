@@ -26,14 +26,13 @@ export class ExportLicenseQuery extends ExportLicenseCommonController implements
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     siteCodeList: string[];
 
-    constructor(private exportLicenseQueryService: ExportLicenseQueryService, dataService: DataService, 
-        exportLicenseDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicenseQuery", dataService, uiRouter, exportLicenseDomain, tipSharedService, messageDialogBoxService, exportLicenseQueryService);
+    constructor(private exportLicenseQueryService: ExportLicenseQueryService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
+        super("exportLicenseQuery", exportLicenseDomain, tipSharedService, exportLicenseQueryService);
         
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
         this.siteCodeList = [];
     }

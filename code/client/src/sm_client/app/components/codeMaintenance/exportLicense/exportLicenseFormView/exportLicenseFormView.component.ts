@@ -89,14 +89,13 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     currentAuditExportLicenseRecordIndex: number;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(private exportLicenseFormViewService: ExportLicenseFormViewService, dataService: DataService,
-        exportLicenseDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicenseFormView", dataService, uiRouter, exportLicenseDomain, tipSharedService, messageDialogBoxService, exportLicenseFormViewService)
+    constructor(private exportLicenseFormViewService: ExportLicenseFormViewService, exportLicenseDomain: ExportLicenseDomain, 
+        tipSharedService: TipSharedService) {
+        super("exportLicenseFormView", exportLicenseDomain, tipSharedService, exportLicenseFormViewService)
 
         this.domain = exportLicenseDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
         this.domain.record = this.domain.getNewRecord(this.userData);
         
         this.auditExportLicenseGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_EXPORT_LICENSE_GRID_CONTAINER;
@@ -266,7 +265,6 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            this.initDragging();
             var keys = e.component.getSelectedRowKeys();
             if (this.auditExportLicenseGridData.length > 0) {
                 if (keys.length == 0 && this.currentSelecteAuditExportLicenseRecord == null) {
@@ -335,10 +333,6 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
-        gridConfig.onContentReady = (e) => {
-            this.initDragging();
-        };
-
         gridConfig.stateStoring = this.auditLoginIdRelationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.auditLoginIdRelationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -351,10 +345,6 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
-        gridConfig.onContentReady = (e) => {
-            this.initDragging();
-        };
-
         gridConfig.stateStoring = this.auditUpperPartNumberListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.auditUpperPartNumberListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -383,93 +373,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
-        gridConfig.onContentReady = (e) => {
-            this.initDragging();
-        };
-
         gridConfig.stateStoring = this.auditCountryCodeListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.auditCountryCodeListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
-    }
-
-    initDragging () {
-        
-        ($( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
-            "cursor": "move",
-            "helper": 'clone',
-            "scroll": true,
-            "start":  function ( event, ui ) {
-                var $originalRow = $( this ),
-                    $clonedRow = ui.helper;
-                var $originalRowCells = $originalRow.children(),
-                    $clonedRowCells = $clonedRow.children();
-                for ( var i = 0; i < $originalRowCells.length; i++ ) {
-                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-                }
-                $clonedRow
-                    .width( $originalRow.width() )
-                    .addClass( 'drag-helper' );
-            }
-        } );
-
-        ($( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).droppable( {
-            "hoverClass": 'column-chooser-drop-hover',
-            "drop":       function ( event, ui ) {
-                let gridInstance = getGridInstance(this.auditSubTabGridContainer);
-                let start = new Date().getTime();
-                gridInstance.beginUpdate();
-                let columnChooserView = gridInstance.getView( "columnChooserView" );
-                let visibleColumns = columnChooserView._columnsController._columns;
-                let draggingRowKey = this.getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
-                let targetRowKey = this.getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
-
-                let draggingIndex = null;
-                let targetIndex = null;
-                let dragginColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
-                let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
-
-                draggingIndex = draggingRowKey;
-                targetIndex = targetRowKey;
-                var draggingDirection = ( targetColumn.visibleIndex < dragginColumn.visibleIndex ) ? 1 : -1;
-                var moveTo = lodash.cloneDeep( visibleColumns[targetColumn.visibleIndex] );
-                for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
-                    if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) ) {
-                        let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
-                        visibleColumns[dataIndex].visibleIndex = updatedIndex;
-                        // gridInstance.columnOption(visibleColumns[dataIndex].dataField, "visibleIndex", updatedIndex);
-                    }
-                }
-                visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
-                visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
-                // gridInstance.columnOption(visibleColumns[targetIndex].dataField, "visibleIndex",  visibleColumns[targetIndex].visibleIndex + draggingDirection);
-                // gridInstance.columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
-                let allOptions = gridInstance.option();
-                allOptions.customizeColumns( visibleColumns, true );
-                columnChooserView._updateList( true );
-                gridInstance.option("columns", visibleColumns);
-                let end = new Date().getTime();
-                let time = end - start;
-                console.log("D&D Time9: -" + time);
-                gridInstance.endUpdate();
-                end = new Date().getTime();
-                time = end - start;
-                console.log("D&D Time10: -" + time);
-                gridInstance.refresh();
-                end = new Date().getTime();
-                time = end - start;
-                console.log("D&D Time11: -" + time);
-
-                // gridInstance.repaint();
-            }
-        } );
-    }
-
-    getColumnIndex ( columns: any[], dataIndex: number ) {
-        for ( let i = 0; i < columns.length; i++ ) {
-            if ( columns[i].index == dataIndex ) {
-                return i;
-            }
-        }
     }
 
     auditSubTabChanged(subTab: string) {

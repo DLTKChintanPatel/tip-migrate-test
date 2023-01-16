@@ -8,6 +8,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../co
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
 import lodash from 'lodash';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 
 export type ExportLicenseDomainEventTypes = DomainEventTypes;
 
@@ -56,17 +57,17 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
             {
                 title:  'QUERY',
                 url:    'query',
-                name:   'query',
+                name:   CODE_MAINTENANCE_TABS.QUERY,
             },
             {
                 title:  'LIST',
                 url:    'list',
-                name:   'list',
+                name:   CODE_MAINTENANCE_TABS.LIST,
             },
             {
                 title:  'EXPORT_LICENSE',
                 url:    'formview',
-                name:   'formview',
+                name:   CODE_MAINTENANCE_TABS.FORM_VIEW,
             },
             {
                 title:  'PART_NUMBER_RELATION',

@@ -11,10 +11,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 import { exportLicenseState } from "./exportLicense.state";
 import { FormsModule } from "@angular/forms";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { AuditTypeFindFormModule } from "../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
-import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ExportLicensePartNumberRelModule } from "./exportLicensePartNumberRel/exportLicensePartNumberRel.module";
 import { ExportLicenseLoginIdRelModule } from "./exportLicenseLoginIdRel/exportLicenseLoginIdRel.module";
 import { ExportLicenseCountryCodeRelModule } from "./exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.module";
@@ -38,9 +35,6 @@ import { ExportLicenseCountryCodeRelModule } from "./exportLicenseCountryCodeRel
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
     TipInfoDrilldownModule,
-    AuditTypeFindFormModule,
-    LocationFindFormModule,
-    SupplierFindFormModule,
     PartNumberFindFormModule,
   ],
   declarations: [ ExportLicense ],

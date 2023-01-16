@@ -74,14 +74,13 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     mutliplePnCurrentRec: AcExportLicenseDetailDTO;
     disableDeleteButtonLower: boolean;
 
-    constructor(private exportLicensePartNumberRelService: ExportLicensePartNumberRelService, dataService: DataService,
-        exportLicensePartNumberRelDomain: ExportLicenseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("exportLicensePartNumberRel", dataService, uiRouter, exportLicensePartNumberRelDomain, tipSharedService, messageDialogBoxService, exportLicensePartNumberRelService);
+    constructor(private exportLicensePartNumberRelService: ExportLicensePartNumberRelService, exportLicensePartNumberRelDomain: ExportLicenseDomain, 
+        tipSharedService: TipSharedService) {
+        super("exportLicensePartNumberRel", exportLicensePartNumberRelDomain, tipSharedService, exportLicensePartNumberRelService);
 
         this.domain = exportLicensePartNumberRelDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.multiSelectPartNumberFindForm = false;
         this.partNumberRelationList = [];
         this.originalFactoryToDefectRelGridData = [];
@@ -97,14 +96,10 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         this.partNumberRelationListGridConfig = null;
         this.BOMPartRevRowSelectedData = {};
         this.initData();
-        this.loadAllGridData();
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.navToFormViewTab();
-        });
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
@@ -129,6 +124,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         this.bomPartRevListGridHelper = new GridHelper(this.dataService, this.bomPartRevListGridContainer, 
                 this.bomPartRevListGenericName, this.dataGridBom.getGridInstance());
         this.loadGridConfig();
+        this.loadAllGridData();
     }
 
     loadAllGridData() {
@@ -181,19 +177,18 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             } else if (lastSelectedRow) {
                 e.component.selectRows([this.selectedRelation], false);
             }
-            // if ((this.selectedRelation && this.selectedRelation.businessUnit != this.userData.businessUnit) || this.domain.readOnly || !this.selectedRelation) {
-            //     this.disableDeleteButton = true;
-            //     e.component.columnOption("partNumber", "allowEditing", false);
-            // } else {
-            //     this.disableDeleteButton = false;
-            //     e.component.columnOption("partNumber", "allowEditing", true);
-            // }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
+                }
+                if (this.relationNewRecord && this.selectedRelation.acExportLicenseDetailPk != 0) {
+                    let newRecord = this.partNumberRelationList.filter(record => record.acExportLicenseDetailPk == 0);
+                    if (newRecord.length == 1) {
+                        this.selectedRelation = newRecord[0];
+                    }
                 }
                 e.component.selectRows([this.selectedRelation], false);
 
@@ -281,6 +276,12 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelationLower = e.data;
+                }
+                if (this.relationNewRecord && this.selectedRelationLower.acExportLicenseDetailPk != 0) {
+                    let newRecord = this.lowerPartNumberRelationList.filter(record => record.acExportLicenseDetailPk == 0);
+                    if (newRecord.length == 1) {
+                        this.selectedRelationLower = newRecord[0];
+                    }
                 }
                 e.component.selectRows([this.selectedRelationLower], false);
 
@@ -433,11 +434,9 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                     "loginid":                 "",
                     "permission":              "T",
                     "partNumber":              recordsToSave[i].partNumber,
-                    // "countryName":             recordsToSave[i].countryName,
                     "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
                     "dateModified":            null,
                     "whoModified":             this.userData.loginId,
-                    // "isUpdated":               "T",
                 };
                 if (!this.checkIfSameRecordExist(recordsToSave[i].partNumber)) {
                     dataList.push(row);
@@ -492,7 +491,6 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         this.exportLicensePartNumberRelService.getTraceableBOMUpper( params ).subscribe ( ( data ) => {
             $log.info( "getTraceableBOMUpper: ", data );
             if ( data.message ) {
-                // this.pnElRelWarningClickOk = null;
                 let warningMessage = this.getVariMessage( data.message );
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -569,7 +567,6 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         } else {
             if (!this.checkIfSameRecordExist(rows[0].partNumber)) {
                 this.partNumberGridkey.partNumber = rows[0].partNumber;
-                // this.partNumberGridkey.countryName = rows[0].countryName;
                 this.domain.setRecordEdited(true);
                 if (this.isFromLower) {
                     this.updateDomainRelationRecordsForLower();

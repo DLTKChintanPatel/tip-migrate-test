@@ -107,7 +107,6 @@ export class ExportLicensePartNumberRelService {
                 "caption":            lang['DATE_REVISED'],
                 "dataType":           'date',
                 "cssClass":           'readonly',
-                // "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
@@ -157,7 +156,6 @@ export class ExportLicensePartNumberRelService {
                 "caption":            lang['DATE_REVISED'],
                 "dataType":           'date',
                 "cssClass":           'readonly',
-                // "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',

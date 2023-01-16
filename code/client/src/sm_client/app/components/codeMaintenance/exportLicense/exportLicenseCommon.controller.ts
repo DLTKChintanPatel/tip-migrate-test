@@ -11,6 +11,8 @@ import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
 
 export class ExportLicenseCommonController extends BaseComponentController {
     exportLicenseService: any;
@@ -18,10 +20,10 @@ export class ExportLicenseCommonController extends BaseComponentController {
     domain: ExportLicenseDomain;
     dateTypes: string[];
 
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, exportLicenseService: any) {
-        super(name, dataService, uiRouter, null, tipSharedService);
+    constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
         this.exportLicenseService = exportLicenseService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
         this.dateTypes = ['exportDatePrepared', 'exportDateValid', 'exportDatePreparedFrom', 'exportDatePreparedTo', 'exportDateValidTo', 'exportDateValidFrom'];
     }
@@ -69,21 +71,20 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 "elsn":         this.domain.currentSelectedRecord.elsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-            return new Promise<boolean>(resolve => {
-                this.exportLicenseService.getExportLicenseData(params)
-                    .subscribe(data => {
+            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params))
+                    .then(resp => {
+                        let data = resp as ExportLicenseGetResponseDTO;
                         $log.info('getExportLicenseData: ', data);
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            resolve(false);
+                            return false;
                         } else {
                             this.domain.exportLicenseRelations = data.exportLicenseRelations;
                             this.domain.orignialExportLicenseRelations = lodash.cloneDeep(this.domain.exportLicenseRelations);
-                            resolve(true);
+                            return true;
                         }
                     });
-            });
         }
     }
 
@@ -133,7 +134,6 @@ export class ExportLicenseCommonController extends BaseComponentController {
     changeRecordTo(record: AcExportLicense) {
         this.domain.record = record ? lodash.cloneDeep(record) : {};
         this.recordChanged(this.domain.record);
-        // this.recordChange.emit(this.record);
     }
 
     recordChanged(record: AcExportLicense) {
@@ -162,10 +162,6 @@ export class ExportLicenseCommonController extends BaseComponentController {
             this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
-    }
-
-    navToFormViewTab() {
-        this.uiRouter.stateService.go('app.exportlicense.exportlicenseformview');
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
