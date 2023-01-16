@@ -675,6 +675,41 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
 
+  // SM >  Supplier Letter Type
+  SM_LETTER_TYPE_LIST_GENERIC_NAME = "smLetterTypeGenericName",
+  SM_LETTER_TYPE_LIST_GRID_CONTAINER = "smLetterTypeGridContainer",
+
+ //Commodity to Common Relation
+   IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer",
+   IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName",
+   IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer",
+   IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName",
+
+     // IP Common Criteria
+     IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer",
+     IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList",
+     IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer",
+     IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList",
+     IP_COMMON_CRITERIA_CUSTOM_GRID_CONTAINER = 'ipCommonCritCustomDataGridContainer',
+     IP_COMMON_CRITERIA_GRID_GENERIC_NAME = 'ipCommonCritCustomDataGridGeneric',
+
+     REQUIRED_TOOLS_GRID_CONTAINER = "requiredToolsGridContainer",
+     REQUIRED_TOOLS_GENERIC_NAME = "requiredToolsGenericName",
+
+    IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer",
+    IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName",
+
+  // RI Warning Recipient
+  RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer",
+  RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName",
+
+  // MD > Factory to Operation Relation
+  PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_CONTAINER = 'procedureToCommonRelProcedureGridContainer',
+  PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_GENERIC_NAME = 'procedureToCommonRelProcedureGridGenericName',
+  PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER = 'procedureToCommonRelCommonRelationGridContainer',
+  PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME = 'procedureToCommonRelCommonRelationGridGenericName',
+
+
 //RI > Part Group To Common Relation
     RI_PART_GROUP_GRID_CONTAINER     = 'riPartGroupListGridContainer',
     RI_PART_GROUP_GENERIC_NAME  = 'riPartGroupListGenericName',

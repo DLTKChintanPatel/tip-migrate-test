@@ -1,30 +1,11 @@
+<!-- --ignore-html-conversion -->
 <h4 class="header-contents" style="margin: 0px;">
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].RI_WARNING}}">
-        {{vm.vari[0].RI_WARNING}}
+    <div class="hidden-xs" style="display: inline-block;" title="{{vari[0].RI_WARNING}}">
+        {{vari[0].RI_WARNING}}
         : &nbsp;</div>
 </h4>
 
-<!-- Tabs -->
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div id="print-view-container">
-        <div class="Header-drawable-wrapper">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:20em">
-                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].SCHEDULE}}"
-                        class="inner_tab wrap-lablel" ui-sref="app.riwarning.riwarningschedule" aria-controls="tab_disposition"
-                        role="tab">
-                        {{vm.vari[0].SCHEDULE}}
-                    </a>
-                </li>
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:20em">
-                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].RECIPIENT}}"
-                        class="inner_tab wrap-lablel" ui-sref="app.riwarning.riwarningrecipient" aria-controls="tab_disposition"
-                        role="tab">
-                        {{vm.vari[0].RECIPIENT}}
-                    </a>
-                </li>
-            </ul>
-            <ui-view></ui-view>
-        </div>
-    </div>
+    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
 </div>

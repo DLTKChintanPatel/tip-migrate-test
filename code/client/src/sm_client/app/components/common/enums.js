@@ -621,7 +621,7 @@ class Enums {
         this.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME = "ncTraceableHistoryGenericName";
         this.CA_TYPE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeSetupCaTypeRelationGridContainer";
         this.CA_TYPE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeSetupCaTypeRelationGenericName";
-        
+
         // NC Pivot Grid
         this.NC_LIST_PIVOT_CONTAINER = 'ncListPivotContainer';
         this.NC_LIST_PIVOT_GENERIC_NAME = 'ncListPivotGenericName';
@@ -2226,7 +2226,6 @@ class Enums {
         this.RISK_ASSESSMENT_GRID_GENERIC_NAME = "riskAssessmentGridGenericName";
 
         this.APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER = 'APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER';
-
 
         //Approval Group Supplier Access
         this.APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer";

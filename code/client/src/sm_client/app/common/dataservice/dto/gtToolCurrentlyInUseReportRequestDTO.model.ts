@@ -20,4 +20,5 @@ export interface GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO {
     showQuery?: string;
     shipperDocFrom?: string;
     shipperDocTo?: string;
+    isReportTypePDF?: boolean;
 }

@@ -182,8 +182,7 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
         if (month > 0 && month <= 12) {
             this.downloadReport();
         } else {
-            this.warningMessage = "Enter valid date range";
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_DATE_RANGE"), MESSAGE_DIALOG_BOX.OK);
         }
     }
 
