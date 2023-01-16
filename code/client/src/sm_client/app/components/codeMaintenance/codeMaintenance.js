@@ -1,4 +1,4 @@
-// LINT_TAG B09F57418F02ED01A264D552CEB100364B1FDEDB3B4CBA0DC7E68E422A9EE3A4
+// LINT_TAG BE9D07E37E350FF2905457A83A91E03D84477A4E1E0439AEEF755B3952BBDFD3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,7 +27,6 @@ import customerMaster from './customerMaster/customerMaster';
 // import factoryCode from './factoryCode/factoryCode';
 import locationCode from './locationCode1/locationCode';
 import partGroup from './partGroup/partGroup';
-import exportLicense from './exportLicense/exportLicense';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -68,7 +67,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // commodityCode.name,
     // locationCode.name,
     partGroup.name,
-    exportLicense.name,
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,

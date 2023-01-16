@@ -129,4 +129,33 @@ export class GridHelper extends TipDxListHelper{
             }
         };
     }
+
+    static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":     lang["CONDITIONAL_FORMATTING"],
+                "disabled": false,
+                "icon":     "fa fa-dashboard",
+                "onClick":  () => {
+                    openConditionFormat();
+                },
+            }
+        };
+    }
+
+    static getRefreshConfig(lang: Map<string, string>, refreshData?: Function): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang["REFRESH"],
+                "icon":    "refresh",
+                "onClick": () => {
+                    refreshData();
+                }
+            }
+        };
+    }
 }

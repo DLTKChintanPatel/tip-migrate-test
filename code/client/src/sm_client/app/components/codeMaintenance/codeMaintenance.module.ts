@@ -118,6 +118,7 @@ import { GtOverdueAssetsModule } from "./gtOverdueAssets/gtOverdueAssets.module"
 import { GtPmHistoryModule } from "./gtPmHistory/gtPmHistory.module";
 import { WarehouseModule } from "./warehouse/warehouse.module";
 import { RepairOrderModule } from "./repairOrder/repairOrder.module";
+import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
 
 
 
@@ -241,6 +242,7 @@ import { RepairOrderModule } from "./repairOrder/repairOrder.module";
     GtOverdueAssetsModule,
     GtPmHistoryModule,
     RepairOrderModule,
+    ExportLicenseModule,
   ],
   entryComponents: []
 })
