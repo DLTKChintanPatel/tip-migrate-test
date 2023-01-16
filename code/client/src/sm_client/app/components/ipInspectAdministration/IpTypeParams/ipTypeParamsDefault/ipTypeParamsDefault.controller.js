@@ -1,7 +1,7 @@
 // LINT_TAG F8613AED6A21981D9A8CCBADD1B6672D55BA1F875A124DF2BABD6D69AA9691FE
 'use strict';
 import $log from 'hlog';
-import IpTypeParamsController from '../ipTypeParams.controller';
+import IpTypeParamsController from '../ipTypeParams.component';
 
 class IpTypeParamsDefaultController extends IpTypeParamsController {
     constructor(ipTypeParamsDefaultService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {

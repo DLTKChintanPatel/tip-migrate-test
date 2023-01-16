@@ -1,17 +1,24 @@
 // LINT_TAG 6EBAAC4D613EED9B71680ED05F74B2304C20F4351BEC0CC6552B899288E2AA4C
 'use strict';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class ipTypeParamsListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+  providedIn: 'root',
+})
+export class IpTypeParamsListService {
+    constructor(private angularDataService: AngularDataService) {
     }
-
-    getIPTypeList(){
-        return this.dataService.getIPTypeList().then(result => result.data);
+    
+    getIPTypeList() {
+        return this.angularDataService.getIPTypeList()
+            .pipe(map(response => response.body));
     }
 
     getIpTypeListGridColumns(lang){
-        let columns = [
+        let columns: TipGridColumn[] = [
             {            
                 alignment: 'center',
                 dataField: 'typeCode',
@@ -47,11 +54,4 @@ class ipTypeParamsListService {
 
         return columns
     }
-
-    static factory ( dataService ) {
-        return new ipTypeParamsListService( dataService );
-    }
 }
-
-ipTypeParamsListService.factory.$inject = [ 'dataService' ];
-export default ipTypeParamsListService;

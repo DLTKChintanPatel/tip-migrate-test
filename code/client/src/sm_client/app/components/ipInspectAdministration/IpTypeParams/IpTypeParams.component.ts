@@ -1,28 +1,53 @@
 // LINT_TAG 9976562869D6C7B7C7058B171FB239376BE2262FE56149D560DE3656F4E9EC41
 'use strict';
+// import $log from 'hlog';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { IpTypeParamsService } from './ipTypeParams.service';
+import { IpTypeParamsDomain } from './ipTypeParams.domain';
+import { IpTypeParamsCommonController } from './ipTypeParamsCommonController';
+import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
+import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DropDownObjectType } from 'src/sm_client/app/types/utils';
 
-class IpTypeParamsController extends ComponentController {
-    constructor ( name, dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope );
-        this.domain = iptypeparamsdomain;
-        this.Scope = $scope.vm;
-        this.ipTypeParamsScope = $scope;
-        this.$state = $state;
-        if (this.$state.previousState.name && !this.$state.previousState.name.includes("iptypeparams")) {
-            this.resetFlags();
-        }
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.ipTypeParamsService = iptypeparamsservice;
-        this.vari = this.dataService.returnLanguage();
+@Component({
+	selector: 'ip-type-params',
+    templateUrl: './ipTypeParams.html'
+  })
+export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {
+    domain: IpTypeParamsDomain;
+    uiRouter: UIRouter;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    dataService: DataService;
+    messageTypeArray: DropDownObjectType[];
+    validateOptions: DropDownObjectType[];
+
+    constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
+            tipSharedService: TipSharedService) {
+        super("ipTypeParams", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+        this.domain = ipTypeParamsDomain;
+        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
+    }
+
+    ngOnInit(): void {
         this.domain.allAttachmentBarSettings = [];
+        this.domain.selectedListRow = {};
+        this.domain.accessType = this.userData.menuAccessMap?.IPfrmIpType478?.accessType;
 
         if ( !this.vari ) {
-            this.initLanguage( $timeout );
+            this.initLanguage();
         }
 
         this.messageTypeArray = [ {
@@ -50,20 +75,58 @@ class IpTypeParamsController extends ComponentController {
             "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         } ];
 
-        let self = this;
+        this.subscribeToEventQueueService(this.domain, "PREVENT_ADDING_EMPTY_INSPECTION_TYPE", () => {
+            this.saveRecord();
+        });
 
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
+        if (this.stateInfoService.getPreviousState().includes("iptypeparams")) {
+           this.resetFlags();
+        }
 
-        $scope.$on( 'PREVENT_ADDING_EMPTY_INSPECTION_TYPE', function () {
-            self.saveRecord();
-        } );
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+        });
 
         this.getOperationStatusList();
-
-        super.activate();
     }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    // activate() {
+    //     super.activate();
+    //     if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+    //         this.domain.localizationService = this.createLocalizationService(this.dataService);
+    //         this.domain.localizationService.initialize(true);
+    //     }
+    // }
+
+    // createLocalizationService(dataService) {
+    //     let options: LocalizationServiceType = {
+    //         "labelEditEnabled":     this.isUiLabelEditEnabled(),
+    //         "exceptionOccurred":    (message) => this.showWarningMessage(message),
+    //         "selectingNewLanguage": () => {
+    //             return this.isSelectingNewLanguageAllowed();
+    //         },
+    //         "onNewLangSelected": () => {
+    //             this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+    //         }
+    //     }
+    //     return new LocalizationService(this.tipSharedService, options);
+    // }
+
+    // isSelectingNewLanguageAllowed() {
+    //     if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+    //         this.showWarningMessage("SAVE_DATA_WARNING");
+    //         return false;
+    //     }
+    //     return true;
+    // }
+
+    // isUiLabelEditEnabled() {
+    //     return this.userData.isWebAdmin;
+    // }
 
     // Navigation
     prevRecord () {
@@ -108,32 +171,17 @@ class IpTypeParamsController extends ComponentController {
 
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged || this.isLanguageEdited() ) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
     }
 
-    setRecord ( record ) {
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-        this.resetFlags();
-        this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-        this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
-        // this.parentRecordChanged();
-    }
-
-    dataChanged() {
-        this.domain.dataChanged = true;
-        this.domain.saveDataDisable = false;
-        this.domain.deleteDisable = true;
-    }
-
     cancelEdit() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.resetFlags();
-            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
             let rowIndex = this.domain.currentGridResults.findIndex(row => row.ipTypePk == this.domain.selectedListRow.ipTypePk);
             if (rowIndex > -1) {
                 this.domain.currentGridResults[rowIndex] = this.domain.selectedListRow;
@@ -143,46 +191,28 @@ class IpTypeParamsController extends ComponentController {
                 this.domain.ipTypeParamsGridData[rowIndex] = this.domain.selectedListRow;
             }
             this.domain.localizationService.cancelChanges();
-            this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-            this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
+            this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+            this.domain.dispatchEvent('RECORD_CHANGED_CHILD');
         });
-    }
-
-    resetFlags() {
-        this.domain.dataChanged = false;
-        this.domain.saveDataDisable = true;
-        this.domain.isReactivating  = false;
-        this.domain.deleteDisable  = false;
-        this.domain.currentRecordReportMemoFetched = false;
-        this.domain.currentRecordCommentMemoFetched = false;
-        this.useHistory = null;
     }
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
     }
 
-    // createNewRevision(){
-    //     if(this.domain.selectedListRow.isActive != 'T'){
-    //         this.warningYesNoMessage =  this.vari[0].PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION;
-    //         angular.element( "#ipTypeParamsYesNoParentWarningModal" ).modal( "show" );
-    //         this.softWarningMessageClickYes = this.enableScreens;
-    //     }
-    //     else{
-    //         this.enableScreens();
-    //     }
-    // }
-
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element( "#ipTypeParamsYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord;
+        let warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRecord();
+            }
+        })
     }
 
     deleteRecord() {
         if (this.userData.businessUnitObj.ipTypeCodeDefault == this.domain.selectedListRow.typeCode) {
-            this.warningMessage = this.vari[0].CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT;
-            angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+            let warningMessage = this.vari[0].CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.saveDataToDb(true);
         }
@@ -205,82 +235,65 @@ class IpTypeParamsController extends ComponentController {
                     $("#typeCodeFld").focus();
                 });
         } else {
-            this.useHistory = null;
+            this.domain.useHistory = null;
             this.saveDataToDb(false);
             this.domain.savingRecord = true;
         }
     }
 
     saveDataToDb (isDeleting) {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
             this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
             this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
             this.domain.selectedListRow.labelSn = this.domain.selectedListRow.labelSn === '1' ? 1 : 0;
-            let params = {
+            let params: IpTypeSaveDeleteRequestDTO = {
                 "ipTypeRecord":   this.domain.selectedListRow,
                 "businessUnit":   this.domain.selectedListRow.businessUnit,
                 "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
                 "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
                 "isDeleting":     isDeleting ? isDeleting : false,
                 "isReactivating": this.domain.isReactivating ? true : false,
-                "useHistory":     this.useHistory
+                "useHistory":     this.domain.useHistory
             };
-            this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
+            this.ipTypeParamsService.saveIpdateDeleteIpType( params ).subscribe( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 this.domain.savingRecord = false;
-                if ( data.data.message) {
-                    if (data.data.message != "INACTIVE_IP_TYPE_EXISTS") {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                if ( data.message) {
+                    if (data.message != "INACTIVE_IP_TYPE_EXISTS") {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => {
                                 $("#typeCodeFld").focus();
                             });
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then((response) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.useHistory = true;
+                                    this.domain.useHistory = true;
                                 } else {
-                                    this.useHistory = false;
+                                    this.domain.useHistory = false;
                                 }
                                 this.saveDataToDb(false);
                             });
                     }
                 } else {
-                    // if(data.data.message == "NO_MODIFICATION_MADE"){
-                    //     this.cancelEdit()
-                    // }
-                    if (data.data.ipTypeRecord) {
-                        if (data.data.ipTypeRecord.labelSn === 0) {
-                            data.data.ipTypeRecord.labelSn = '0';
-                        } else if (data.data.ipTypeRecord.labelSn === 1) {
-                            data.data.ipTypeRecord.labelSn = '1';
-                        }
-                    }
-
                     if ( params.isUpdating ) {
-                        this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.data.ipTypeRecord;
+                        this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.ipTypeRecord;
 
                         let rowIndex = -1;
                         for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
-                            if (this.domain.ipTypeParamsGridData[i].typeCode == data.data.ipTypeRecord.typeCode) {
+                            if (this.domain.ipTypeParamsGridData[i].typeCode == data.ipTypeRecord.typeCode) {
                                 rowIndex = i;
                                 break;
                             }
                         }
                         if (rowIndex > -1) {
-                            this.domain.ipTypeParamsGridData[rowIndex] = data.data.ipTypeRecord;
+                            this.domain.ipTypeParamsGridData[rowIndex] = data.ipTypeRecord;
                         }
                     } else if (params.isCreating) {
-                        this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
+                        this.domain.ipTypeParamsGridData.push( data.ipTypeRecord );
                         this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting) {
-                        // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
-                        //     let rowIndex = this.domain.ipTypeParamsGridData.indexOf( this.domain.selectedListRow );
-                        //     if ( rowIndex > -1 ) {
-                        //         this.domain.ipTypeParamsGridData.splice( rowIndex, 1 );
-                        //     }
-                        // }
                         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
                             let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
                             if ( rowIndex > -1 ) {
@@ -293,25 +306,25 @@ class IpTypeParamsController extends ComponentController {
                                 this.domain.ipTypeParamsGridData.splice(rowIndex, 1);
                             }
                         }
-                        this.domain.selectedListRow = null;
-                        this.domain.originalRecord = null;
+                        this.domain.selectedListRow = {};
+                        this.domain.originalRecord = {};
                         this.resetFlags();
-                        this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+                        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
                         return;
                     }
 
-                    this.domain.selectedListRow = data.data.ipTypeRecord;
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.domain.selectedListRow = data.ipTypeRecord;
+                    this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                     this.resetFlags();
-                    this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-                    // this.parentRecordChanged();
+                    this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+                    
                     if (params.isUpdating || params.isCreating) {
-                        this.ipTypeParamsScope.$broadcast( 'SAVE_CONFIGURATION' );
-                        if (this.$state.current.name.includes('iptypeparamsuiconfig')) {
-                            if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
-                                this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
-                            } else if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
-                                this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                        this.domain.dispatchEvent('SAVE_CONFIGURATION');
+                        if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig')) {
+                            if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
+                                this.uiRouter.stateService.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                            } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
+                                this.uiRouter.stateService.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
                             }
                         }
                     }
@@ -321,7 +334,6 @@ class IpTypeParamsController extends ComponentController {
     }
 
     createNewRecord() {
-        // this.domain.recordCreationInProcess = true;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.selectedListRow = {};
@@ -440,23 +452,23 @@ class IpTypeParamsController extends ComponentController {
         $( "#reportHeaderComments" ).html( "" );
         $( "#reportFooterComments" ).html( "" );
         this.dataChanged();
-        this.$state.go( "app.iptypeparams.iptypeparamsactivation", {},  { "reload": 'app.iptypeparams.iptypeparamsactivation' } );
+        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamsactivation', {},  { "reload": 'app.iptypeparams.iptypeparamsactivation' });
     }
 
     getHistoryList() {
-        let params = {
+        let params: IpTypeBaseRequestDTO = {
             "businessUnit": this.domain.selectedListRow.businessUnit,
             "typeCode":     this.domain.selectedListRow.typeCode
         };
-        this.dataService.getIpTypeHistoryList(params).then(data =>{
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );
+        this.ipTypeParamsService.getIpTypeHistoryList(params).subscribe(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.showIpTypeHistory = true;
-                this.domain.ipTypeParamsGridData = data.data.types ? data.data.types : [];
-                this.domain.selectedListRow = null;
-                this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+                this.domain.ipTypeParamsGridData = data.types ? data.types : [];
+                this.domain.selectedListRow = {};
+                this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
             }
         });
     }
@@ -466,72 +478,24 @@ class IpTypeParamsController extends ComponentController {
         this.domain.selectedListRow = null;
         this.domain.originalRecord = null;
         this.domain.ipTypeParamsGridData = [];
-        this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
     }
 
     getOperationStatusList() {
         if (!this.domain.criteriaStatusList || this.domain.criteriaStatusList.length == 0) {
-            let params = {
+            let params: OperationStatusListRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getOperationStatusList(params).then(data =>{
-                if (data.data.message) {
-                    data.data.message = data.data.message;
-                    angular.element("#ipTypeParamsParentWarningModal").modal('show');
+            this.ipTypeParamsService.getOperationStatusList(params).subscribe(data =>{
+                if (data.message) {
+                    data.message = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList : [];
+                    this.domain.criteriaStatusList = data.statusCodeList ?  data.statusCodeList : [];
                     this.domain.criteriaStatusList.sort();
                 }
             });
         }
-    }
-
-    cleanupHandlerEvent ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( (this.domain.dataChanged || this.isLanguageEdited()) && (!super.getGoingToState().startsWith('app.iptypeparams.iptypeparamsuiconfig') && !super.getGoingToState().includes("iptypeparams"))) {
-                    event.preventDefault();
-                    /*this.parentScope.ipTypeParamsScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );*/
-                    if (!this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
-                    }
-                } else {
-                    if (!this.hasSavedAttachmentBars) {
-                        event.preventDefault();
-                        let goingToState = super.getGoingToState();
-                        let goingToStateParams = super.getGoingToStateParams();
-                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                            this.hasSavedAttachmentBars = true;
-                            this.$state.go(goingToState, goingToStateParams);
-                        });
-                    } else {
-                        this.hasSavedAttachmentBars = false;
-                    }
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
-    isLanguageEdited() {
-        return this.domain.localizationService.edited;
     }
 
     showWarningMessage(msg) {
@@ -546,5 +510,3 @@ class IpTypeParamsController extends ComponentController {
         return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpTypeParamsRecordIndex < this.domain.currentGridResults.length - 1;
     }
 }
-
-export default IpTypeParamsController;
