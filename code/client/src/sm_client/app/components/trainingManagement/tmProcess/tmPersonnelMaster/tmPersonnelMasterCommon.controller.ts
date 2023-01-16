@@ -1,31 +1,28 @@
-import BaseComponentController from '../../../baseComponent.controller';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
+import $log from 'hlog';
+import lodash from 'lodash';import BaseComponentController from '../../../baseComponent.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
-import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-//import { showPersonnelToSkillRelPromptModal } from ''
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 export class TmPersonnelMasterCommonController extends BaseComponentController {
     domain: TmPersonnelMasterDomain;
     tmPersonnelMasterService: TmPersonnelMasterService;
     messageDialogBoxService: MessageDialogBoxService;
     userAcceptedAllWarnings: boolean;
-    isDeleteLoginIdRecords: any;
+    isDeleteLoginIdRecords: boolean;
 
-    constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, tmPersonnelMasterDomain, tipSharedService);
+        this.domain = tmPersonnelMasterDomain;
+        this.tmPersonnelMasterService = tmPersonnelMasterService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.isDeleteLoginIdRecords = false;
         this.setAccess();
-        // this.domain = tmPersonnelMasterDomain;
-        // this.tmPersonnelMasterService = tmPersonnelMasterService;
-        // this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     setAccess() {
@@ -68,15 +65,13 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     }
 
     auditTrailBtnClicked() {
-        this.tipSharedService.rootScope.$broadcast("OPEN_AUDIT_TRAIL");
+        this.domain.dispatchEvent("OPEN_AUDIT_TRAIL");
     }
 
     saveData(record: TmPersonnelDTO) {
         if (record && this.validateFields(record)) {
             let recordToSave = lodash.cloneDeep(record);
-
             this.convertDate(recordToSave);
-
             let params: TmPersonnelMasterSaveUpdateDTO = {
                 "isNew":                  this.domain.newRecord,
                 "tmPersonnelDTO":         recordToSave,
@@ -89,11 +84,11 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                     $log.info('saveOrUpdatePersonnelMaster: ', data);
                     if (data.message) {
                         if (data.message == "WARN_LOGIN_ID_PERSONNEL_MASTER") {
-                            let warningMessage = this.vari[0].WARN_LOGIN_ID_PERSONNEL_MASTER;
+                            let warningMessage = this.getVariMessage('WARN_LOGIN_ID_PERSONNEL_MASTER');
                             warningMessage = warningMessage.replace('%1%', record.loginid);
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
-                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (response == MESSAGE_DIALOG_BOX.YES) {
                                         this.isDeleteLoginIdRecords = true;
                                         this.saveData(record);
                                     }
@@ -101,14 +96,17 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                         } else {
                             this.handleValidationErrors(data.message, record);
                         }
-                    //     // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    //     // angular.element("#warningMessTmPersonnelMaster").modal("show");
+                        // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        // angular.element("#warningMessTmPersonnelMaster").modal("show");
                     } else {
-                    // //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
-                        this.isDeleteLoginIdRecords = null;
+                        //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
+                        this.isDeleteLoginIdRecords = false;
                         if (this.domain.loginIdModified && !this.domain.newRecord) {
-                            let oldRecord = this.domain.currentSelectedRecord;
-                            this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);
+                            let payload = {
+                                "oldRecord": this.domain.currentSelectedRecord,
+                                "newRecord": params.tmPersonnelDTO
+                            };
+                            this.domain.dispatchEvent('SHOW_PERSONNEL_TO_SKILL_PROMPT', payload);
                         }
                         let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO;
@@ -136,30 +134,30 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         let isValid = true;
         this.warningMessage = "";
         if (!record.personnelId) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_PERSONNEL_ID;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_PERSONNEL_ID');
         } else if (!record.firstname) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_FIRST_NAME;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_FIRST_NAME');
         } else if (!record.lastname) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_LAST_NAME;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_LAST_NAME');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.personnelTypeValidate == 'V') && !record.personnelType) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_PERSONNEL_TYPE;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_PERSONNEL_TYPE');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.personnelClassValidate == 'V') && !record.personnelClass) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_PERSONNEL_CLASS;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_SKILL_PERSONNEL_CLASS');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.workCenterValidate == 'V') && !record.workCenter) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_WORK_CENTER;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_WORK_CENTER');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.deptValidate == 'V') && !record.deptNum) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_DEPARTMENT_NUMBER;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_DEPARTMENT_NUMBER');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.supervisorValidate == 'V') && !record.supervisor) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUPERVISOR;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_SUPERVISOR');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.workShiftValidate == 'V') && !record.workShift) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_WORK_SHIFT;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_WORK_SHIFT');
         } else if ((this.domain.tmSetup && this.domain.tmSetup.locationValidate == 'V') && !record.locationCode) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_LOCATION_CODE;
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_LOCATION_CODE');
         }
 
         if (this.warningMessage) {
             isValid = false;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
@@ -174,11 +172,10 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
 
     handleValidationErrors(message: string, record: TmPersonnelDTO) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
-            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
         } else {
             let savedDataWarningMsgs = [];
             this.userAcceptedAllWarnings = false;
-
             let errors = JSON.parse(message);
             let validData = true;
             let str = "";
@@ -188,23 +185,23 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
 
-                    // // element.drawRedBorder = true;
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    // element.drawRedBorder = true;
+                    str = this.getVariMessage('ENTER_VALID_VARIABLE');
                     errorMsg += str.replace("%1%", element) + '\n';
-                    // // if (this.focusId == "") {
-                    // //     this.focusId = errors[i].fieldName;
-                    // // }
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
                 } else {
                     savedDataWarningMsgs.push(errors[i].fieldName);
                 }
             }
 
             if (!validData) {
-            //     // If there are Errors, user cannot continue.
+                // If there are Errors, user cannot continue.
                 savedDataWarningMsgs = [];
-                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK);
             } else {
-            //     // If there are Warnings, user must accept them to continue
+                // If there are Warnings, user must accept them to continue
                 if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
                     this.showNextWarningMessage(savedDataWarningMsgs, record);
                 }
@@ -212,39 +209,39 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         }
     }
 
-    getElementByBindValueForValidationOnly(bindValue: string) {
+    getElementByBindValueForValidationOnly(bindValue: string): string {
         if (bindValue == "personnelType") {
-            return this.vari[0].PERSONNEL_TYPE;
+            return this.getVariMessage('PERSONNEL_TYPE');
         }
         if (bindValue == "personnelClass") {
-            return this.vari[0].PERSONNEL_CLASS;
+            return this.getVariMessage('PERSONNEL_CLASS');
         }
         if (bindValue == "workCenter") {
-            return this.vari[0].WORK_CENTER;
+            return this.getVariMessage('WORK_CENTER');
         }
         if (bindValue == "locationCode") {
-            return this.vari[0].LOCATION_CODE;
+            return this.getVariMessage('LOCATION_CODE');
         }
         if (bindValue == "supervisor") {
-            return this.vari[0].SUPERVISOR_PERSONNEL_ID;
+            return this.getVariMessage('SUPERVISOR_PERSONNEL_ID');
         }
         if (bindValue == "workShift") {
-            return this.vari[0].WORK_SHIFT;
+            return this.getVariMessage('WORK_SHIFT');
         }
         if (bindValue == "departmentNumber") {
-            return this.vari[0].DEPARTMENT_NUMBER;
+            return this.getVariMessage('DEPARTMENT_NUMBER');
         }
-        return {};
+        return "";
     }
 
     showNextWarningMessage(savedDataWarningMsgs: string[], record: TmPersonnelDTO) {
         if (savedDataWarningMsgs.length) {
             let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            let errorMsg = this.getVariMessage('YES_NO_VARIABLE');
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs, record);
                     }
                 });
@@ -252,9 +249,5 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             this.userAcceptedAllWarnings = true;
             this.saveData(record);
         }
-    }
-
-    showPersonnelToSkillRelPrompt(oldRecord: TmPersonnelDTO, newRecord: TmPersonnelDTO) {
-        //showPersonnelToSkillRelPromptModal(oldRecord, newRecord);
     }
 }

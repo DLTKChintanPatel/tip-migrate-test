@@ -7,6 +7,9 @@ import { PersonnelMasterModule } from "./personnelMaster/personnelMaster.module"
 import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
+import { PersonnelToSkillRelPromptModule } from "../../../common/personnelToSkillRelPromptAngular/personnelToSkillRelPrompt.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
@@ -15,6 +18,9 @@ import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
         TmPersonnelMasterListModule,
         PersonnelMasterModule,
         TmBusinessUnitModule,
+        PersonnelToSkillRelPromptModule,
+        GridModule,
+        DxHtmlEditorModule,
         UIRouterModule.forChild({
           states: [
             tmPersonnelMasterState
