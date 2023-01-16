@@ -23,6 +23,7 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { GtAssetHistoryDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetHistoryDTO.model';
 import lodash from 'lodash';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-asset-history',
@@ -46,6 +47,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     supplierMRUValues: string[];
+    reportType: ReportType = {};
 
     record: QueryValues = {};
     siteCodeList: string[];
@@ -163,6 +165,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     }
 
     activate() {
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.workOrderMRUValues = this.gtAssetHistoryService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.gtAssetHistoryService.getMRUList("workCenterMRU");
         this.supplierMRUValues = this.gtAssetHistoryService.getMRUList("supplierMRU");
@@ -263,7 +266,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
             }
             if (days >= 0 && shipperDays >= 0) {
                 this.updateMRUs();
-                this.downloadReport();
+                showModal('#downloadCommentsModel');
             } else {
                 if (days < 0) {
                     this.tipSharedService.messageDialogBoxService.show("Enter valid date range", MESSAGE_DIALOG_BOX.OK);
@@ -310,6 +313,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
             "businessUnit":    this.userData.businessUnit,
             "description":     this.record.description,
             "showSqlQuery":    this.record.showSqlQuery,
+            "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
@@ -328,6 +332,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     }
 
     downloadReport () {
+        hideModal('#downloadCommentsModel');
         this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'gt/gtAssetHistory', fields: this.prepParamsForReport()});
     }
 
@@ -531,6 +536,23 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
             }
         });
     }
+    
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues {

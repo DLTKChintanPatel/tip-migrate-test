@@ -1,0 +1,41 @@
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { IpGlobalParamsController } from "./ipGlobalParams.controller";
+import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
+import { IpGlobalParamsService } from "./ipGlobalParams.service";
+
+
+
+@Component({
+    selector: 'ip-global-params',
+    templateUrl: './ipGlobalParams.html'
+})
+export class IpGlobalParams extends IpGlobalParamsController implements OnInit, OnDestroy {
+
+    domain: IpGlobalParamsDomain;
+    ipGlobalParamsService: IpGlobalParamsService;
+
+    constructor(ipGlobalParamsService: IpGlobalParamsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {
+        super("ipGlobalParams", domain, tipSharedService, ipGlobalParamsService);
+
+        this.domain = domain;
+        this.ipGlobalParamsService = ipGlobalParamsService;
+
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+    }
+
+    ngOnInit() {
+        super.onInit();
+        this.domain.accessType = this.userData.menuAccessMap.IPfrmIpSetup478.accessType;
+        this.domain.onBusinessUnitUpdated(this.userData);
+
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+}

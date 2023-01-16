@@ -717,6 +717,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         params.validateOnly = false;
         params.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
         params.ncline = [];
+        params.releaseNum = row.releaseNum;
+        params.siteCode = row.siteCode;
         for (let i = 0; i < lineArr.length; i++) {
             let line = lodash.cloneDeep(lineArr[i]);
             line.ncsn = 0;
@@ -907,6 +909,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncProgramcode = row.ncProgramcode;
         this.newNc.processCode = row.processCode;
         this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
+        this.newNc.releaseNum = row.releaseNum;
+        this.newNc.siteCode = row.siteCode;
     }
 
     copyNC() {
@@ -951,6 +955,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.newNc.isCopy = true;
             // copy nclines
             this.newNcLines = [];
+            this.newNcLines[0] = {};
             this.newLinesFromOld(old.ncsn);
             this.setDefaultNcData();
             this.lookupTypeCode(this.newNc.ncType);
@@ -1313,6 +1318,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.newNc.ncPo != rows[0].poNumber || this.newNc.ncLn != rows[0].poLine) {
             this.newNc.ncPo = rows[0].poNumber;
             this.newNc.ncLn = rows[0].poLine;
+            this.newNc.releaseNum = rows[0].releaseNum;
             this.setChanged();
         }
         this.copyEntry.nativeElement.click();
@@ -1438,6 +1444,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         let row = rows[0];
         if (this.newNc.ncSupplier != row.supplierNumber) {
             this.newNc.ncSupplier = row.supplierNumber;
+            this.newNc.siteCode = row.siteCode;
             this.setChanged();
         }
         this.copyEntry.nativeElement.click();

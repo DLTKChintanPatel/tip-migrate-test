@@ -61,10 +61,15 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     async initialize() {
+        if ( this.domain &&  this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) {
+            this.record =  lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.getNcType(this.record).then((ncType)=>{
+                this.isVoidAllowed = this.isVoidAllowedForNcTypeRev(this.record, ncType);
+            });
+        } else {
+            this.record = {};
+        }
         this.defaultUiFields();
-        this.getNcType(this.domain.currentSelectedRecord).then((ncType)=>{
-            this.isVoidAllowed = this.isVoidAllowedForNcTypeRev(this.record, ncType);
-        });
     }
 
     async getNcType(currentVoidRecord) {

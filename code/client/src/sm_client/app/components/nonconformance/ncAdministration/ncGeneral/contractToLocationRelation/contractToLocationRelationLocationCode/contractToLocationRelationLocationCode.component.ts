@@ -206,6 +206,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.contractToLocationRelationGridData.push(params);
         this.selectedRelation = params;
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        this.dataGrid.getGridInstance().refresh();
     }
 
     deleteLocationCodeRelation() {
@@ -239,7 +240,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     saveLocationDataRelation() {
         let data: LocationCodeToSave[] = [];
         let param: LocationCodeToSave = {
-            "gcontractLocationRelPk": 0,
+            "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
             "locateCode":             this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
             "businessUnit":           this.selectedRelation.origBusinessUnit
         };
@@ -314,7 +315,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 exists = this.isNewLocationCodeAlreadyExists(recordsToSave[i].locateCode);
                 if (!exists) {
                     let contractLocationRel = {
-                        "gcontractLocationRelPk": 0,
+                        "gcontractLocationRelPk": recordsToSave[i].gcontractLocationRelPk ? recordsToSave[i].gcontractLocationRelPk : 0,
                         "contract":               this.domain.currentSelectedRecord.contract,
                         "locateCode":             recordsToSave[i].locateCode,
                         "whoModified":            this.userData.loginId,
@@ -326,17 +327,13 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                     params.oldRecordKey = this.oldRecord.gcontractLocationRelPk ? this.oldRecord.gcontractLocationRelPk : 0;
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST"), MESSAGE_DIALOG_BOX.OK);
-                    if (recordsToSave[i].gcontractLocationRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectLocationFindForm = false;
-                    }
+                    this.multiSelectLocationFindForm = false;
+                    break;
                 }
                 params.contract = lodash.get(this.domain, 'currentSelectedRecord.contract');
             } else {
                 this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
-                this.setParamOnError();
             }
         }
         return {
@@ -346,8 +343,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     saveContractToLocationRel(recordsToSave: LocationCodeToSave[]) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: ContractLocationRelSaveRequestDTO = requestParams.params;
         let exists = requestParams.exists;
@@ -361,17 +356,13 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                         this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gcontractLocationRelPk != 0) {
                             this.loadContractToLocationData();
+                            this.clearFlags();
                         }
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectLocationFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.multiSelectLocationFindForm = false;
+                    this.clearFlags();
                     this.contractToLocationRelationGridData = lodash.get(data, 'contractLocationData', []);
                     this.selectedRelation = this.contractToLocationRelationGridData[0] ? this.contractToLocationRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
@@ -380,9 +371,10 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectLocationFindForm = false;
     }
 
     getCurrentDate() {

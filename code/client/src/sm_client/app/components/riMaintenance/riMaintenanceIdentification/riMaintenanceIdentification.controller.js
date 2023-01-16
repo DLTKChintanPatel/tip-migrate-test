@@ -1136,7 +1136,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "maxlength":               50,
                 "bindValue":               "wdsProject",
                 "ngChangeEventName":       "valueChanged",
-                "ngBlurEventName":          "getProjectData",
+                "ngBlurEventName":         "getProjectData",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,

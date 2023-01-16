@@ -90,7 +90,7 @@ class DmLoginIdRelationController extends ApprovalGroupController {
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
-            
+
         this.relationDataEdited = false;
         this.relationNewRecord = false;
     }

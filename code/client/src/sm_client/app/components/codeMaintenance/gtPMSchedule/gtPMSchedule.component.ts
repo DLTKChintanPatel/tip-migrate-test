@@ -22,6 +22,7 @@ import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { GtPmScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmScheduleDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-pm-schedule',
@@ -30,6 +31,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;
     workCenterMRUValues: string[];
+    reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -101,6 +103,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     activate() {
         this.record = {};
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -135,13 +138,14 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
     triggerReport() {
         fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.isValid(this.record)) {
-            this.downloadReport();
+            showModal('#downloadCommentsModel');
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     downloadReport () {
+        hideModal('#downloadCommentsModel');
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/gtPmSchedule', fields: this.prepParamsForReport()});
     }
 
@@ -175,6 +179,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
             "reportOption":     this.record.reportOption,
             "orderBy":          this.record.orderBy,
             "businessUnit":     this.userData.businessUnit,
+            "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
@@ -289,6 +294,23 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
             this.record.category = rows[0].caCategory;
         }
     }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues{
