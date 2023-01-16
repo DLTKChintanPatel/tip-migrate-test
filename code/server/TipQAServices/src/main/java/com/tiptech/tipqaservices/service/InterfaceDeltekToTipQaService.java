@@ -315,7 +315,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     versionInfoResponse = versionInfoService.getVersionInfo(warPath);
                     if (versionInfoResponse.getCostpointViewVersion() != null) {
                         String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, viewName,
+                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDel, agentOptions, mainViewName,
                                 lastRan, agentInfo, manifestViewVersion);
                         if (!viewVersionMatch) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
@@ -808,7 +808,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
                     String warPath = context.getRealPath("");
                     versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-                    versionInfoResponse.setCostpointViewVersion("1.2");
                     if (versionInfoResponse.getCostpointViewVersion() != null) {
                         String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
                         Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDeltek, agentOptions, mainViewName,
