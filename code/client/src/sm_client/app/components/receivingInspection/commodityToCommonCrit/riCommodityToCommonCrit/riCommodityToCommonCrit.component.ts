@@ -7,13 +7,13 @@ import { UIRouter } from '@uirouter/angular';
 import { RiCommodityToCommonCritService } from './riCommodityToCommonCrit.service';
 import { CommodityToCommonCritDomain } from '../commodityToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import lodash from 'lodash';
@@ -71,28 +71,20 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(riCommodityToCommonCritService: RiCommodityToCommonCritService, dataService: DataService,
-        commodityToCommonCritDomain: CommodityToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riCommodityToCommonCrit", dataService, uiRouter, commodityToCommonCritDomain, tipSharedService);
+    constructor(riCommodityToCommonCritService: RiCommodityToCommonCritService,
+        commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService) {
+        super("riCommodityToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
 
         this.riCommodityToCommonCritService = riCommodityToCommonCritService;
         this.domain = commodityToCommonCritDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.riCommodityToCommonCritListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMODITY_TO_COMMON_CRIT_LIST_GRID_CONTAINER;
         this.riCommodityToCommonCritListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMODITY_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME;
-        this.originalGridData = [];
-        this.riCommodityToCommonCritListGridData = [];
-        this.refreshMapSource();
-        this.relationDataEdited = false;
-        this.loadCommonCritList();
-        this.currentSelectedRecord = {};
-        this.record = {};
     }
 
     ngOnDestroy(): void {
@@ -100,6 +92,13 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
 
     ngAfterViewInit() {
+        this.originalGridData = [];
+        this.riCommodityToCommonCritListGridData = [];
+        this.refreshMapSource();
+        this.relationDataEdited = false;
+        this.loadCommonCritList();
+        this.currentSelectedRecord = {};
+        this.record = {};
         this.riCommodityToCommonCritListGridConfig = this.getCommodityToCommonCritGridConfig();
         this.riCommodityToCommonCritListGridHelper = new GridHelper(this.dataService, this.riCommodityToCommonCritListGridContainer, 
                 this.riCommodityToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
@@ -110,10 +109,6 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             "store":    this.riCommodityToCommonCritListGridData.slice(),
             "paginate": false
         });
-    }
-
-    getActiveInactiveCriterias() {
-        this.loadCommonCritList();
     }
 
     loadCommonCritList() {
@@ -302,7 +297,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
 
     getMaxCritCodeOrder () {
-        let maxCritCodeOrder = 0;
+        let maxCritCodeOrder : number = 0;
         for (let item of this.riCommodityToCommonCritListGridData) {
             maxCritCodeOrder = Math.max(maxCritCodeOrder, this.oneIfNull(item.critCodeOrder));
         }
@@ -310,14 +305,14 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
 
     addCommodityCommonCrit() {
-        const newCommodityToCommonCrit = {
+        let newCommodityToCommonCrit : RiCommodityToCommonDTO = {
             "critCode":         '',
             "critDesc":         '',
             "critCodeOrder":    this.getMaxCritCodeOrder() + 1,
             "origBusinessUnit": this.userData.businessUnit,
             "businessUnit":     this.userData.businessUnit,
             "commRefNum":       this.domain.currentSelectedRecord.commRefNum,
-            "rStatus":          "A",
+            //"rStatus":          "A",
             "isCreating":       true
         };
 
@@ -383,7 +378,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
 
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
@@ -433,7 +428,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
 
 
-    openCommonCritGridFindForm(index) {
+    openCommonCritGridFindForm(index: number) {
         let dataGrid = this.dataGrid.getGridInstance();
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
         if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
@@ -450,7 +445,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
     
 
-    commonCriteriaFindFormGridClickOK (selectedCriterias) {
+    commonCriteriaFindFormGridClickOK (selectedCriterias: CommonCriteriaFindFormEvent) {
 
         if (selectedCriterias && selectedCriterias.length) {
             if (!this.multiSelectCommonCritFindForm) {
@@ -467,17 +462,17 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
                 if (!this.isValidForMultipleInsert(selectedCriterias)) {
                     return;
                 }
-                const newCriterias = [];
+                const newCriterias :RiCommodityToCommonDTO[]= [];
                 const maxCritCodeOrder = this.getMaxCritCodeOrder();
                 for (let i = 0;i < selectedCriterias.length ; i++) {
-                    let criteriaObj = {
+                    let criteriaObj : RiCommodityToCommonDTO = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
                         "critCodeOrder":    maxCritCodeOrder + 1 + i,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit":     this.userData.businessUnit,
                         "commRefNum":       this.domain.currentSelectedRecord.commRefNum,
-                        "rStatus":          "A",
+                        //"rStatus":          "A",
                         "isCreating":       true
                     };
                     newCriterias.push(criteriaObj);
@@ -500,7 +495,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     
 
 
-    openWarehouseFindFormModal(index) {
+    openWarehouseFindFormModal(index: number) {
         let dataGrid = this.dataGrid.getGridInstance();
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
         if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {

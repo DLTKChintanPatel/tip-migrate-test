@@ -7,7 +7,7 @@ import { UIRouter } from '@uirouter/angular';
 import { RiClauseToCommonCritService } from './riClauseToCommonCrit.service';
 import { ClauseToCommonCritDomain } from '../clauseToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import angular from 'angular';
@@ -75,20 +75,26 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
 
 
     constructor(riClauseToCommonCritService: RiClauseToCommonCritService,
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseToCommonCrit", tipSharedService.dataService, uiRouter, clauseToCommonCritDomain, tipSharedService);
+        clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService) {
+        super("riClauseToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
 
         this.riClauseToCommonCritService = riClauseToCommonCritService;
         this.domain = clauseToCommonCritDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.riClauseToCommonCritListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_TO_COMMON_CRIT_LIST_GRID_CONTAINER;
         this.riClauseToCommonCritListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME;
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() {
         if (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord)) {
             this.loadCommonCritList();
         } 
@@ -99,13 +105,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.refreshMapSource();
         this.relationDataEdited = false;
         this.record = {};
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    ngAfterViewInit() {
         this.riClauseToCommonCritListGridConfig = this.getClauseToCommonCritGridConfig();
         this.riClauseToCommonCritListGridHelper = new GridHelper(this.dataService, this.riClauseToCommonCritListGridContainer, 
                 this.riClauseToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
@@ -117,10 +116,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             "store":    this.riClauseToCommonCritListGridData.slice(),
             "paginate": false
         });
-    }
-
-    getActiveInactiveCriterias() {
-        this.loadCommonCritList();
     }
 
     loadCommonCritList() {
@@ -175,9 +170,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             } else if (lastSelectedRow) {
                 this.changeSelectedRow();
             }
-            // if (!this.domain.isViewOnly()) {
-            //     this.initDragging(e.element, this);
-            // }
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
@@ -278,7 +270,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
        dataGrid.selectRows([this.currentSelectedRecord], false);
     }
 
-    openCommonCritGridFindForm(index) {
+    openCommonCritGridFindForm(index: number) {
         let dataGrid = this.dataGrid.getGridInstance();
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
         if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
@@ -308,9 +300,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
                 this.relationNewRecord = true;
                 this.relationDataEdited = true;
             } else {
-                const newCriterias = [];
+                const newCriterias : RiClauseToCommonCrit[]= [];
                 for (let i = 0;i < selectedCriterias.length ; i++) {
-                    let criteriaObj = {
+                    let criteriaObj :RiClauseToCommonCrit = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
                         //"critCodeOrder":    selectedCriterias[i].critCodeOrder,
@@ -370,39 +362,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         });
     }
 
-    activateClauseToCommonCritData() {
-       let dataGrid = this.dataGrid.getGridInstance();
-        let selectedCriterias = dataGrid.getSelectedRowsData();
-        let criteriasToBeActivated = [];
-        for (let i = 0;i < selectedCriterias.length ; i++) {
-            let criteriaObj = {
-                "riClauseToCritPk":   selectedCriterias[i].riClauseToCritPk,
-                "critCode":         selectedCriterias[i].critCode,
-                "critDesc":         selectedCriterias[i].critDesc,
-                "critCodeOrder":    selectedCriterias[i].critCodeOrder,
-                "origBusinessUnit": selectedCriterias[i].origBusinessUnit,
-                "businessUnit":     selectedCriterias[i].businessUnit,
-                "clauseCode":       this.domain.currentSelectedRecord.clauseCode,
-                //"rStatus":          "A"
-            };
-            criteriasToBeActivated.push(criteriaObj);
-        }
-        let params : RiClauseToCritSaveOrUpdateRequestDTO = {
-            "clauseToCommonCritList": criteriasToBeActivated,
-            "clauseCode":             this.domain.currentSelectedRecord.clauseCode,
-            "businessUnit":           this.userData.businessUnit
-        };
-        this.riClauseToCommonCritService.riClauseToCommonCritSaveOrUpdate(params).subscribe(data =>{
-            if (data.message) {
-                this.warningMessage = data.message;
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.relationDataEdited = false;
-                this.loadCommonCritList();
-            }
-        });
-    }
-
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -439,7 +398,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     }
 
     addClauseCommonCrit() {
-        const newClauseToCommonCrit = {
+        const newClauseToCommonCrit : RiClauseToCommonCrit = {
             "critCode":         '',
             "critDesc":         '',
             "critCodeOrder":    null,
@@ -455,7 +414,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.refreshMapSource();
         this.currentSelectedRecord = newClauseToCommonCrit;
         this.selectedRelationIndex = this.riClauseToCommonCritListGridData.length - 1;
-        this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let dataGrid = this.dataGrid.getGridInstance();
@@ -476,7 +434,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         }
     }
 
-    openWarehouseFindFormModal(index) {
+    openWarehouseFindFormModal(index: number) {
        let dataGrid = this.dataGrid.getGridInstance();
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
         if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
@@ -501,7 +459,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     }
 
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

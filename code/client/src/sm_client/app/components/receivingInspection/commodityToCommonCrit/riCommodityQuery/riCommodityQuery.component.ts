@@ -36,14 +36,14 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(riCommodityQueryService: RiCommodityQueryService, 
-        commodityToCommonCritDomain: CommodityToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riCommodityQuery", tipSharedService.dataService, uiRouter, commodityToCommonCritDomain, tipSharedService);
+        commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService) {
+        super("riCommodityQuery", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
         
         this.riCommodityQueryService = riCommodityQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = commodityToCommonCritDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
 

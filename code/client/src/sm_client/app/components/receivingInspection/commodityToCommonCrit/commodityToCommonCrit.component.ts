@@ -25,17 +25,16 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(commodityToCommonCritService: CommodityToCommonCritService,
-        commodityToCommonCritDomain: CommodityToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonCrit", tipSharedService.dataService, uiRouter, commodityToCommonCritDomain, tipSharedService);
+        commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService) {
+        super("commodityToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
 
         this.domain = commodityToCommonCritDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.commodityToCommonCritService = commodityToCommonCritService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

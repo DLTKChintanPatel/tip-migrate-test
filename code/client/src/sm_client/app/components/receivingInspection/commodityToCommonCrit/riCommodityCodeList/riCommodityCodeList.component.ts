@@ -28,9 +28,8 @@ export class RiCommodityCodeList extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riCommodityCodeListService: RiCommodityCodeListService,
-        commodityToCommonCritDomain: CommodityToCommonCritDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riCommodityCodeList", tipSharedService.dataService, uiRouter, commodityToCommonCritDomain, tipSharedService);
+        commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService) {
+        super("riCommodityCodeList", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
 
         this.riCommodityCodeListService = riCommodityCodeListService;
 

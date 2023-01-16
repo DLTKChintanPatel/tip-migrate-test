@@ -91,5 +91,5 @@
     </ng-template>
     
     <tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindFormComponent.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
-    <tip-warehouse-find-form #ff2 [lang]="vari[0]" *ngIf="warehouseFindFormComponent.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+    <tip-warehouse-find-form [lang]="vari[0]" *ngIf="warehouseFindFormComponent.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
 </tip-code-maintenance-form-view>

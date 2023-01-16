@@ -30,14 +30,14 @@ export class ClauseToCommonCritQuery extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(clauseToCommonCritQueryService: ClauseToCommonCritQueryService, 
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("clauseToCommonCritQuery", tipSharedService.dataService, uiRouter, clauseToCommonCritDomain, tipSharedService);
+        clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService) {
+        super("clauseToCommonCritQuery", tipSharedService.dataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
         
         this.clauseToCommonCritQueryService = clauseToCommonCritQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = clauseToCommonCritDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
 
@@ -55,8 +55,6 @@ export class ClauseToCommonCritQuery extends BaseComponentController implements 
             "clauseCode":             this.domain.queryData.clauseCode ? this.domain.queryData.clauseCode.toUpperCase() : this.domain.queryData.clauseCode,
             "RStatus":                this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":           this.userData.businessUnit,
-            //"parentBusinessUnit":     this.userData.masterBusinessUnit,
-            //"allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
             "queryLbu":               this.domain.queryData.usingChildren
         };
         this.clauseToCommonCritQueryService.listClauseCodes(params)

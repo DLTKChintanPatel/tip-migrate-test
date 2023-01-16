@@ -25,18 +25,18 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(clauseToCommonCritService: ClauseToCommonCritService, dataService: DataService,
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("clauseToCommonCrit", dataService, uiRouter, clauseToCommonCritDomain, tipSharedService);
+    constructor(clauseToCommonCritService: ClauseToCommonCritService, 
+        clauseToCommonCritDomain: ClauseToCommonCritDomain, 
+        tipSharedService: TipSharedService) {
+        super("clauseToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
 
         this.domain = clauseToCommonCritDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.clauseToCommonCritService = clauseToCommonCritService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
