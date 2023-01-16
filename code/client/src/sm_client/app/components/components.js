@@ -127,7 +127,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
-import './workOrderTraveller/workOrderTraveller';
+// import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
@@ -296,7 +296,7 @@ export default angular.module('app.components', [
     // chEscalation.name,
     'app.dmheaderpage',
     'app.gtprocess',
-    'workordertraveller',
+    // 'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
     // tcSessionVariables.name,
