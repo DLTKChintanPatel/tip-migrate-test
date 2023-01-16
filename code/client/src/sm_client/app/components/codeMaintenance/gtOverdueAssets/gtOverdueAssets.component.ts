@@ -16,6 +16,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/f
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GtOverdueAssetsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtOverdueAssetsReportRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-overdue-assets',
@@ -28,6 +29,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
     supplierMRUValues: string[];
     record: QueryValues = {};
     screenIsViewOnly: boolean;
+    reportType: ReportType = {};
 
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -78,6 +80,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
     }
 
     activate() {
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -104,7 +107,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
         }
         if (days >= 0) {
             this.updateMRUs();
-            this.downloadReport();
+            showModal('#downloadCommentsModel');
         } else {
             this.tipSharedService.messageDialogBoxService.show("Enter valid date range", MESSAGE_DIALOG_BOX.OK);
         }
@@ -117,6 +120,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
     }
 
     downloadReport () {
+        hideModal('#downloadCommentsModel');
         this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'gt/generateOverdueAssetsReport', fields: this.prepParamsForReport()});
     }
 
@@ -133,6 +137,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
             "transactionBy":     this.record.transactionBy,
             "showSqlQuery":      this.record.showSqlQuery,
             "businessUnit":      this.userData.businessUnit,
+            "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
@@ -212,6 +217,23 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
             this.record.stockRoom = row[0].stockRoom;
         }
     }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues {

@@ -1,4 +1,4 @@
-// LINT_TAG 5556FC4BE6A713FE5AAA520484E278A2BF430D4CF9A5E09C0734552534F64B02
+// LINT_TAG AB4EE9D80ED3F5C843FECDF154C0BF2840FA4BB9A72753A4537C9F881E69AAF4
 'use strict';
 
 class InventoryMasterService {
@@ -6,10 +6,36 @@ class InventoryMasterService {
         this.dataService = dataService;
     }
 
+    getCopyGeneratorGridListGridColumns(lang) {
+        return [
+            {
+                "alignment":    'center',
+                "dataField":    'recordNumber',
+                "allowEditing": false,
+                "caption":      lang.NEW_RECORD_COUNT,
+                "dataType":     'number',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'initialContainerQty',
+                "dataType":     'number',
+                "allowEditing": true,
+                "caption":      lang.INITIAL_RECORD_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'container',
+                "dataType":     'string',
+                "allowEditing": true,
+                "caption":      lang.CONTAINER
+            }
+        ];
+    }
+
     static factory(dataService) {
         return new InventoryMasterService(dataService);
     }
 }
 
-InventoryMasterService.factory.$inject = ['dataService'];
+InventoryMasterService.factory.$inject = [ 'dataService' ];
 export default InventoryMasterService;

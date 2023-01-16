@@ -1,4 +1,4 @@
-// LINT_TAG D5FBC09BA6221BE382661C35CF89F5F4C28FA3177BD5643C64A9FF17629423AD
+// LINT_TAG 8F6DECF8EED23357C86A955C8DBBE9AA8819726C9207F6BDB1DD7D479E89DF3
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -48,9 +48,6 @@ class businessUnitAutomationInterfaceController extends BusinessUnitSetupControl
         if (this.domain.currentBuRecord.autoProcessRiCertClose == "F") {
             this.domain.currentBuRecord.autoProcessRiCertNotPnF = "F";
             this.domain.currentBuRecord.autoProcessSupplierApproved = "F";
-        }
-        if (this.domain.currentBuRecord.autoCreateLotConfiguration == "F") {
-            this.domain.currentBuRecord.workOrderAsLotCode = "F";
         }
     }
 }

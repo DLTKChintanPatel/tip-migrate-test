@@ -1,4 +1,4 @@
-// LINT_TAG C84E0BAAC25798465C1690CA5B38131985791AE95336B663910DB54BDEAFC89B
+// LINT_TAG 28AFE6BFB2B9D8F05FB0DA1AF69614CC46AC0C5F4C8E32F7DB7175A28C4B0E9D
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -274,6 +274,20 @@ class TraceableBOMLowerRelService {
                 "dataField":    'llSupplyType',
                 "caption":      lang.SUPPLY_TYPE,
                 "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

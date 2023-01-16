@@ -241,4 +241,28 @@
         </div>
     </div>
 </div>
+
+<!-- Select SR Category modal -->
+<div class="modal" id="srCategorySelectionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].ENTER_VALID_SR_CATEGORY}}</div>
+                <br>
+                <div class="row">
+                    <label>{{vm.vari[0].SR_CATEGORY}}</label>
+                    <select ng-model="vm.domain.selectedSrCategoryForNewSmRecord" class="form-control" style="border-color: red !important;"
+                        ng-options="item.srCategory as item.displayName for item in vm.srCategoryList">
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-disabled="vm.isNullOrUndefined(vm.domain.selectedSrCategoryForNewSmRecord)" 
+                    ng-click="vm.okClickedFromSrCatergoryModal()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipsuppliermasteraudittrail instance-name="vm.name"/>

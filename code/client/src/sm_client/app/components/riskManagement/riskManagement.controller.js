@@ -1,4 +1,4 @@
-// LINT_TAG 8D9359625DC31204214171CE57FF3A99C3248D6B31C09028926D925F976C45E4
+// LINT_TAG AF81BAC092A1E4DF385C75159CC7EA1C7ED9490F019E1052577624F9A36F30F7
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -62,6 +62,9 @@ class RiskManagementController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromUIConfig) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getRskRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -1660,15 +1663,39 @@ class RiskManagementController extends ComponentController {
         );
     }
 
+    getDefaultContacts( rskRecord) {
+        if ( rskRecord && rskRecord.rskSupplier ) {
+            let params = {
+                "supplier":     rskRecord.rskSupplier,
+                "siteCode":     this.isNullOrEmpty( rskRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : rskRecord.siteCode,
+                "businessUnit": rskRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessRsk').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignRskPrompt() {
         let rskRecord = this.domain.getRskRecord();
         let rskType = angular.copy(this.domain.rskData.rskType);
         if (!this.isNullOrEmpty(rskRecord.rsksn)) {
             this.lockRsk(rskRecord.rsksn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
-                        openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T');
+                        openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
                     }, 0);
                 }
             });
@@ -1677,7 +1704,10 @@ class RiskManagementController extends ComponentController {
 
     reassignRsk(newWhoResp, reassignComntText, ccLoginId) {
         let rskRecord = this.domain.getRskRecord();
-        if (!this.isNullOrEmpty(rskRecord.rsksn)) {
+        if (!this.isNullOrEmpty(rskRecord.rskWhoResp) && rskRecord.rskWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessRsk').modal('show');
+        } else if (!this.isNullOrEmpty(rskRecord.rsksn)) {
             let params = {
                 "rsksn":               rskRecord.rsksn,
                 "businessUnit":        rskRecord.businessUnit,

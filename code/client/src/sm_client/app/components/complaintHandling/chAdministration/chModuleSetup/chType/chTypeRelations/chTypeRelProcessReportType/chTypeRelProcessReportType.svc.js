@@ -1,4 +1,4 @@
-// LINT_TAG 90BFF6AABF31B5A26C903515C032AF013D916578388A289EFEB281DF1C01684
+// LINT_TAG 2387694234FA7F7D11807E8261709D9EF7BBD3F23A10BC4E8D681C8BBCF384A5
 'use strict';
 
 class ChTypeRelProcessReportTypeService {
@@ -36,6 +36,13 @@ class ChTypeRelProcessReportTypeService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

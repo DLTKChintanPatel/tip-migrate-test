@@ -1,4 +1,4 @@
-// LINT_TAG 16B5975FA26D7487FD931972964496EAA665598DA2925F4FB7ADC9DB6E998244
+// LINT_TAG 2B2A290A8325F416C7E598D7B2E43CD5BEA5CB421F3BA2AF6E4842BF56517903
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,9 @@ class AuditTypeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#auditTypeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.auditTypeListGridConfig = this.getAuditTypeListGridConfig();
         this.auditTypeListGridData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG FD434EAFBADA80F58C3B39A60822535E7B2698465211C73961939498C977468A
+// LINT_TAG C6ADB3A527CFF6F22371ED5DC59B3BBB43A4FFFDAEAC35C42DDD1592CF5F62
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -72,7 +72,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 "parentBusinessUnit":     this.userData.masterBusinessUnit,
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
-                "getAllRecords":          false,
+                "getAllRecords":          true,
                 "queryLbu":               this.domain.usingChildren,
             };
             this.amCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
@@ -200,6 +200,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -493,6 +494,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.refreshDataGrid();
     }
 
     rowCancelChanges() {
@@ -505,6 +507,11 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             this.currentSelectedRecord = this.amCommodityToCommonCritListGridData[0];
             this.changeSelectedRow();
         }
+    }
+
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
+        dataGrid.refresh();
     }
 }
 

@@ -140,7 +140,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 "partGroup":          currentPartGroupCode.partGroup,
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      false,
+                "getAllRecords":      true,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
                 "queryLbu":           this.domain.usingChildren,
             };

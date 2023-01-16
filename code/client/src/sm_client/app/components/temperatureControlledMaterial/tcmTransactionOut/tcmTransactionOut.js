@@ -1,4 +1,4 @@
-// LINT_TAG 1816D2FD28D3370903F69F11336056F2270F4E07589510737DF6F2A792C9B8DD
+// LINT_TAG 68631E5C9ABD3858882975CFDAD03C2DB80D3362F0CF559344EF445A1B486F4C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,11 +8,11 @@ import tcmTransactionOutDomain from './tcmTransactionOut.domain';
 import tcmTransactionOutComponent from './tcmTransactionOut.component';
 import workOrderFindForm from "../../common/workOrderFindForm/workOrderFindForm";
 import inventoryItemNumberFindForm from './../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm';
-import materialExpirationWarningMessagesModule from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages';
+import transactionInAndOutWarningModule from './../../common/transactionInAndOutWarning/transactionInAndOutWarning';
 
 let tcmTransactionOut = angular.module('tcmTransactionOut', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', workOrderFindForm.name, inventoryItemNumberFindForm.name,
-    materialExpirationWarningMessagesModule.name
+    transactionInAndOutWarningModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

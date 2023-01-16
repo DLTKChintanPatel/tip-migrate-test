@@ -1,4 +1,4 @@
-// LINT_TAG 17D745A748496F837F935079DDA745D5FB02244C01E0641BDEA9C6D1C49533EF
+// LINT_TAG 5DD53B18AA08FF9F20C85727A6658C25D3C65D93F747ABB8322531F56DDBD66F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -29,8 +29,9 @@ class WOOpStepRelController extends MasterDataController {
         this.viewOnly = false;
         this.findFormLoaded = {};
 
-        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS'
-                && this.domain.selectedListRow.manufacturingPlanRequired != 'T') {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
+                && this.domain.selectedListRow.manufacturingPlanRequired != 'T'
+                && !this.checkWorkOrderCancelled(this.domain.selectedListRow)) {
             this.isScreenReadOnly = false;
         }
 
@@ -146,7 +147,8 @@ class WOOpStepRelController extends MasterDataController {
                     'priorityOverrideType',
                     'processCode',
                     'toolNum',
-                    'skillLevel'
+                    'skillLevel',
+                    'mfgPercentageCmplt'
                 ];
                 datagrid.beginUpdate();
                 for (let column of columns) {
@@ -196,7 +198,8 @@ class WOOpStepRelController extends MasterDataController {
             "stepOrderMtsn":          0,
             "text":                   "",
             "textEdited":             false,
-            "planApprovalStatus":     "APPROVED"
+            "planApprovalStatus":     "APPROVED",
+            "mfgPercentageCmplt":     0
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -479,6 +482,7 @@ class WOOpStepRelController extends MasterDataController {
             e.data.opControlManufacturing = 'F';
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
+            e.data.mfgPercentageCmplt = 0;
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -832,7 +836,7 @@ class WOOpStepRelController extends MasterDataController {
                         if (!self.opRecordedEdited) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
-                        e.row.data.operationHours = args.value.toUpperCase();
+                        e.row.data.operationHours = args.value;
                         self.domain.recordEdited = true;
                         self.opRecordedEdited = true;
                     };
@@ -1005,6 +1009,17 @@ class WOOpStepRelController extends MasterDataController {
                         self.domain.recordEdited = true;
                         self.opRecordedEdited = true;
                     };
+                } else if (e.dataField == "mfgPercentageCmplt") {
+                    e.editorOptions.onValueChanged = (args) => {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.mfgPercentageCmplt = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                    e.editorOptions.format = "#0";
                 }
             }
         };
@@ -1050,7 +1065,7 @@ class WOOpStepRelController extends MasterDataController {
             this.gridKey.reworkStep = rows[0].reworkStep;
             // this.gridKey.hostOrganization = rows[0].hostOrganization;
             // this.gridKey.hostMrpType = rows[0].hostMrpType;
-            this.gridKey.businessUnit = rows[0].businessUnit;
+            //this.gridKey.businessUnit = rows[0].businessUnit;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
@@ -1245,7 +1260,7 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     canEditSteps() {
-        return this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
+        return this.domain.selectedListRow && !this.checkWorkOrderNotOpen(this.domain.selectedListRow);
     }
 }
 

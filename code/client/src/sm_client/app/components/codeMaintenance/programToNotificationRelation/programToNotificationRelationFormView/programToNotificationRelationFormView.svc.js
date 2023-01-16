@@ -1,4 +1,4 @@
-// LINT_TAG F0ADAB49749B64B6C64E88816FB54E689E7E0CA050C15AE126E31D42B794BA1E
+// LINT_TAG 6454670569EE9B104A8BF3748B9C70909C04F9514D4F7A073B82170773986958
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,13 @@ class programToNotificationRelationFormViewService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

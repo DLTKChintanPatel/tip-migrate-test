@@ -1,4 +1,4 @@
-// LINT_TAG 6C08B6CA768DA2E87A59D66AAD176A98618B6E1644A0B75E20749F64A1383895
+// LINT_TAG 1EF0D3C1DB2772434E4C23D6F1F1A98C750D183465A309DB50996DC97BD8776D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,6 +33,9 @@ class PreventionControlFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#preventionControlQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.preventionControlListGridConfig = this.getPreventionControlListGridConfig(this);
         this.preventionControlListGridData = [];

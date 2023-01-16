@@ -1,4 +1,4 @@
-// LINT_TAG A03999C43679EB3CF39CD20652A3BE258C21A02195972C78E05FD8DDDBF791CC
+// LINT_TAG F7AF0934AB77AB7831ED4CAF45916A400966839A025FD8F28E9ED029981C1002
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -166,7 +166,7 @@ class DMTypeController extends ComponentController {
 
     deleteRecord() {
         if (this.domain.dmType && this.domain.dmType.dmTypePk > 0) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.warningYesNoMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
             angular.element("#warningMessYesNo").modal("show");
             this.clickWarningYes = this.deleteDMType;
             this.clickWarningNo = null;

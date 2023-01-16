@@ -78,9 +78,15 @@
             <!-- Result/Traceability No. -->
             <div ng-hide="vm.domain.riSetup.activateFaiRslt == 'F' || vm.instructionsExpanded">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                    <div ng-if = "vm.criteriaAccountabilityType == 'P'" class="col-sm-12">
+                        <label>{{vm.vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
                     </div>
+                    <div ng-if = "vm.criteriaAccountabilityType != 'P'" class="col-sm-12">
+                        <label>{{vm.vari[0].FAI_RESULTS}}</label>
+                    </div>
+                    <!-- <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                    </div> -->
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="traceabilityContainer">
@@ -103,7 +109,7 @@
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.currentSelectedRICriteria.measurementType != 'V' || vm.domain.currentSelectedRICriteria.critType == 'X'" ng-click="vm.manageRows()">{{vm.vari[0].MANAGE_ROWS}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.createTimeStamp()">{{vm.vari[0].TIMESTAMP}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.openStandardRemarks()" style="width:130px">{{vm.vari[0].STANDARD_RESULT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.isCriteriaGridEmpty()" ng-click="vm.riRecordToolsClick()" data-toggle="modal" data-target="#riRecordTools">{{vm.vari[0].RECORD_TOOLS}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.isCriteriaGridEmpty()" ng-click="vm.openAssetUsageEntryModal()">{{vm.vari[0].RECORD_TOOLS}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-if="vm.domain.riFirstArticle" ng-click="vm.faiDetailOpen()">{{vm.vari[0].FAI_DETAIL}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.domain.currentSelectedRICriteria.toleranceType !='C' || vm.domain.currentSelectedRICriteria.measurementType !='V'" ng-click="vm.customDataCalc()" >{{vm.vari[0].CUSTOM}}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.riSetup.enableIpCriteriaImport === 'F' || vm.domain.riPwAdmin.allowIpResultsImport === 'F'" ng-disabled="vm.fieldReadOnly || !vm.domain.currentSelectedRICriteria.inspStatus == 'S'" ng-click="vm.importRiCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
@@ -331,55 +337,6 @@
     </div>
 </div>
 
-<!-- Record Tools Modal -->
-<div class="modal" id="riRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content" style="width: 860px;">
-            <div class="modal-header">
-                <div class="row">
-                    <div class="col-sm-5">
-                        <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY }}</h5>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true"
-                        name="txtToolNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Tool_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:19')" >
-                        <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                    <div class="col-sm-1">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()">{{vm.vari[0].ADD}}</button>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-5" style="height: 300px">
-                        <tipgrid gridcontainer="vm.RIToolUsageGridContainer" gridconfig="vm.riToolUsageGridConfiguration"
-                            results="vm.criteriaToolUsageData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
-                        </tipgrid>
-                    </div>
-                    <label>Required Tools Listing</label>
-                    <div class="col-sm-5" style="height: 300px">
-                        <tipgrid gridcontainer="vm.RIToolListingGridContainer" gridconfig="vm.RIToolListingGridConfiguration"
-                            results="vm.reqToolListingData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
-                        </tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()">{{vm.vari[0].DELETE_SELECTED_TOOLS
-                    }}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-mousedown="vm.cancelToolUsage()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK }}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Manage Row Modal -->
 <div class="modal" id="riInspectManageRows" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-sm" role="document">
@@ -465,7 +422,6 @@
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipmemotextfindform"></tipmemotextfindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
 <tipskillvalidation lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillvalidation"></tipskillvalidation>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipassetnumberfindform"></tipassetnumberfindform>
 <tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillleveloverridemodal"></tipskillleveloverridemodal>
 
 <!-- Custom Modal -->
@@ -591,3 +547,4 @@
 
 
 <tipcritrecmeasurementspopup lang='vm.vari[0]' pagescope='vm'></tipcritrecmeasurementspopup>
+<tipcritassetusageentry lang='vm.vari[0]' pagescope='vm'></tipcritassetusageentry>

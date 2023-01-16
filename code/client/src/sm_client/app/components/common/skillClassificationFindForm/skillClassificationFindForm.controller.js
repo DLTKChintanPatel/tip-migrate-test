@@ -1,4 +1,4 @@
-// LINT_TAG E381FF7AC52412B4BB14311884BD9035DBA07551D910BDF4608C3C1D42332B50
+// LINT_TAG 7DDC50E2CCDE4906E3056845112F411BF5602C39B972F00ED7AAA6E86ACB058A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,9 @@ class SkillClassificationFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#skillClassificationQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.skillClassificationListGridConfig = this.getSkillClassificationListGridConfig();
         this.skillClassificationListGridData = [];

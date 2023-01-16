@@ -1,4 +1,4 @@
-// LINT_TAG 59980EF1BD99016A30A99808DE4D7728648E5EEC87FB9BAD018B33D71538AD4
+// LINT_TAG 17CB13640DDA2F6F2BC6B80537635C3F5CCEDCB5F9BB40BBEE50FAF2A02CBF9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,9 +131,10 @@ class WorkOrderController extends MasterDataController {
 
     loadDefaultData() {
         this.workOrderStatusList = [
-            { "id": "REL", "name": "REL Released" },
-            { "id": "WIP", "name": "WIP Work In Progress" },
-            { "id": "CLS", "name": "CLS Closed" }
+            { "id": "REL", "name": this.vari[0].RELEASED },
+            { "id": "WIP", "name": this.vari[0].STARTED },
+            { "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
+            { "id": "CMP", "name": this.vari[0].COMPLETE }
         ];
         let params = {
             "businessUnit": this.userData.businessUnit
@@ -300,12 +301,16 @@ class WorkOrderController extends MasterDataController {
     }
 
     checkViewOnlyState() {
-        this.viewOnlyState = this.domain.screenIsViewOnly || (
-            this.workOrderData &&
+        this.viewOnlyState = this.domain.screenIsViewOnly ||
+            (this.objectIsEmpty(this.workOrderData) &&
             this.workOrderData.businessUnit &&
-            this.workOrderData.businessUnit != this.userData.businessUnit);
+            this.workOrderData.businessUnit != this.userData.businessUnit) ||
+            this.checkWorkOrderCancelled(this.workOrderData);
 
         if (!this.domain.active && !this.domain.newRecord) {
+            this.viewOnlyState = true;
+        }
+        if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
             this.viewOnlyState = true;
         }
     }
@@ -667,7 +672,7 @@ class WorkOrderController extends MasterDataController {
                         this.warningMessage = finalMessage;
                         angular.element('#warningMessWorkOrder').modal('show');
                     } else if (completeWorkOrder && this.woCanClose != "N") {
-                        this.workOrderData.workOrderStatus = "CLS";
+                        this.workOrderData.workOrderStatus = "CMP";
                         this.saveRecord();
                     } else if (!completeWorkOrder && this.woCanClose == "Y") {
                         this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;

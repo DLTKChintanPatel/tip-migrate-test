@@ -1,4 +1,4 @@
-// LINT_TAG EBC34DF4AF1CB2EB02701374BEFA7F2A9FC7FFD525A5361B9CED2F0243505F35
+// LINT_TAG 46A929064764F06587AC5470C22CE6D48222913F2AF78FABA0674B1F82CE57B9
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -23,7 +23,8 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToChTypeRelationGridData();
         }
-        this.chTypeList = [];
+        this.activeChTypeList = [];
+        this.activeInactiveChTypeList = [];
         this.getChTypeList().then(data =>{
             this.gridListConfig = this.getListGridConfigs();
         });
@@ -79,6 +80,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                 } else {
                     if (data.data.securityGrpToChTypeRelList) {
                         this.secGrpToChTypeRelationGridData = data.data.securityGrpToChTypeRelList;
+                        this.updateActiveInactiveChTypeList();
                     } else {
                         this.secGrpToChTypeRelationGridData = [];
                     }
@@ -101,7 +103,8 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             "allowEdit":      "F",
             "allowView":      "F",
             "allowClose":     "F",
-            "gsecToChTypePk": 0
+            "gsecToChTypePk": 0,
+            "chType":         ""
         };
         this.secGrpToChTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToChTypeRelationGridData.length - 1;
@@ -284,6 +287,17 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                     self.dataModified(true, true);
                     self.updateDesc(e.row.data);
                 };
+
+                if (e.value != null) {
+                    if (e.value == "" || this.activeChTypeList.map(item => item.chType).indexOf(e.value) != -1) {
+                        e.editorOptions.dataSource = this.activeChTypeList;
+                    } else {
+                        let chTypeListWithCurrentChType = angular.copy(this.activeChTypeList);
+                        let currentChType = this.activeInactiveChTypeList.filter(item => item.chType == e.value)[0];
+                        chTypeListWithCurrentChType.push(currentChType);
+                        e.editorOptions.dataSource = chTypeListWithCurrentChType;
+                    }
+                }
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowCreate" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
@@ -338,7 +352,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.chTypeList
+                                "store": self.activeInactiveChTypeList
                             };
                             return dataSourceConfiguration;
                         },
@@ -358,9 +372,9 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.chTypeList.length ; i++) {
-            if (row.chType == this.chTypeList[i].chType) {
-                row.chTypeDesc = this.chTypeList[i].typeDesc;
+        for (var i = 0; i < this.activeChTypeList.length ; i++) {
+            if (row.chType == this.activeChTypeList[i].chType) {
+                row.chTypeDesc = this.activeChTypeList[i].typeDesc;
                 break;
             } else {
                 row.chTypeDesc = "";
@@ -451,8 +465,11 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                     let warningMessage = result.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.chTypeList = result.data.objectList;
-                    this.chTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
+                    this.activeChTypeList = result.data.objectList.map(item => {
+                        return { "chType": item.chType, "typeDesc": item.typeDesc };
+                    });
+                    this.activeChTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
+                    this.updateActiveInactiveChTypeList();
                 }
             } );
     }
@@ -466,6 +483,18 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    updateActiveInactiveChTypeList() {
+        let list = this.activeChTypeList.map(item => {
+            return { "chType": item.chType, "typeDesc": item.typeDesc };
+        });
+        list = list.concat(this.secGrpToChTypeRelationGridData.map(item => {
+            return { "chType": item.chType, "typeDesc": item.chTypeDesc };
+        }));
+        this.activeInactiveChTypeList = list.filter((item, index) => {
+            return list.map(item => item.chType).indexOf(item.chType) == index;
+        });
     }
 }
 

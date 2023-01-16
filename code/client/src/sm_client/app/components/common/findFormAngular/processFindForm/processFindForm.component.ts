@@ -208,6 +208,8 @@ export class ProcessFindFormComponent implements OnInit {
                 this.screen = "IP";
             } else if (params.name == "ncIdentification") {
                 this.screen = "NC_IDENTIFICATION";
+            } else if (params == "caTypeRelProcessCode") {
+                this.screen = "CA";
             }
         }
         this.findFormComponent.showFindForm();

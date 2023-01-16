@@ -1,10 +1,11 @@
-// LINT_TAG 267D7CF9C94D1BFA5FE698CAC5137CB7B49D54BD08380CCE920A3301F3A05D29
+// LINT_TAG 4021FD1126201AC8979D347A94B343FD5F9A80941F3DBA3DE0956C41D8294CAD
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
 import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class WONotesController extends MasterDataController {
     constructor(woNotesService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -35,7 +36,7 @@ class WONotesController extends MasterDataController {
         });
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly || !this.domain.active || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit),
+            "isViewOnly":          this.isScreenReadOnly(),
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -86,6 +87,29 @@ class WONotesController extends MasterDataController {
     saveAttachments (attachmentGrp) {
         this.workOrderAttachSettings.attachmentGrp = attachmentGrp;
         this.dataChanged();
+    }
+
+    getCurrentSelectedWorkOrder() {
+        if (lodash.size(this.domain.currentGridResults) > 0) {
+            return this.domain.currentGridResults[this.domain.currentWoRecordIndex];
+        } else {
+            return null;
+        }
+    }
+
+    checkIfWorkOrderIsNotApproved() {
+        this.workOrderData = this.getCurrentSelectedWorkOrder();
+        if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
+            return true;
+        }
+        return false;
+    }
+
+    isScreenReadOnly() {
+        return this.domain.screenIsViewOnly == true || !this.domain.active
+            || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow)
+            || this.checkIfWorkOrderIsNotApproved();
     }
 
     getWorkOrderNotes() {

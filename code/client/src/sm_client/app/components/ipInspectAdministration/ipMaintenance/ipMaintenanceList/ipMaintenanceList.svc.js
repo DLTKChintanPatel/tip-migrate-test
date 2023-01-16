@@ -88,7 +88,7 @@ class ipMaintenanceListService {
             {
                 "alignment":    "center",
                 "dataField":    'orderDate',
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_RELEASED,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.orderDate;
@@ -100,7 +100,7 @@ class ipMaintenanceListService {
             {
                 "alignment":    "center",
                 "dataField":    'dueDate',
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_COMPLETE_SCHED,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.dueDate;
@@ -118,6 +118,11 @@ class ipMaintenanceListService {
                 "alignment": "center",
                 "dataField": 'project',
                 "caption":   lang.PROJECT
+            },
+            {
+                "alignment": "center",
+                "dataField": 'projectDesc',
+                "caption":   lang.PROJECT_DESC
             },
             {
                 "alignment": "center",
@@ -167,7 +172,7 @@ class ipMaintenanceListService {
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_INSP_COMPLETE
             },
             {
