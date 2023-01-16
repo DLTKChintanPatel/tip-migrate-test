@@ -709,6 +709,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER = 'procedureToCommonRelCommonRelationGridContainer',
   PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME = 'procedureToCommonRelCommonRelationGridGenericName',
 
+
+//RI > Part Group To Common Relation
+    RI_PART_GROUP_GRID_CONTAINER     = 'riPartGroupListGridContainer',
+    RI_PART_GROUP_GENERIC_NAME  = 'riPartGroupListGenericName',
+
   // Condition Format
   CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER = "conditionFormatEmailGridContainer",
   CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME = "conditionFormatEmailGenericName",
