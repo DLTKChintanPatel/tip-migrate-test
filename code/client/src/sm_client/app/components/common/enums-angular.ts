@@ -714,6 +714,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_PART_GROUP_GRID_CONTAINER     = 'riPartGroupListGridContainer',
     RI_PART_GROUP_GENERIC_NAME  = 'riPartGroupListGenericName',
 
+  // Condition Format
+  CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER = "conditionFormatEmailGridContainer",
+  CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME = "conditionFormatEmailGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -763,4 +767,9 @@ export enum STATUS_CODE_TYPE {
   PART,
   COMMODITY,
   ALL
+}
+
+export enum EMAIL_TEMPLATE_NAMES {
+  CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
+  CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
 }

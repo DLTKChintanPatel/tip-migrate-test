@@ -1270,6 +1270,11 @@ import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
 import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
 import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
 import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
+import { ConditionalFormatListRequestDTO } from './dto/conditionalFormatListRequestDTO.model';
+import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResultDTO.model';
+import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
+import { ConditionalFormatDeleteRequestDTO } from './dto/conditionalFormatDeleteRequestDTO.model';
+import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequestDTO.model';
 
 import {RiPartGrpToCommonCritListResponseDTO} from "./dto/RiPartGrpToCommonCritListResponseDTO.model";
 import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "./dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
@@ -5117,6 +5122,7 @@ export class AngularDataService {
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
+    
     getEventList(params: EventListRequestDTO ) {
         return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }
@@ -5366,6 +5372,23 @@ export class AngularDataService {
     }
     getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
         return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
+    }
+
+    // Conditional Format
+    getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params: ConditionalFormatDeleteRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/delete', params);
+    }
+    
+    saveConditionalFormat(params: ConditionalFormatSaveRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params: ConditionalFormatListRequestDTO) {
+        return this.doPut<ConditionalFormatSetupResultDTO>('condformat/getSetup', params);
     }
 
 
