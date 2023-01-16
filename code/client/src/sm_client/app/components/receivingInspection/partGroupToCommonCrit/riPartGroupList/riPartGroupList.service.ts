@@ -10,7 +10,6 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 export class RiPartGroupListService
 {
     constructor () {
-
     }
 
     getPartGroupListGridColumns(lang: Map<string, string>) {
@@ -34,6 +33,6 @@ export class RiPartGroupListService
         return columns;
     }
 }
-export default RiPartGroupListService;
+
 
 

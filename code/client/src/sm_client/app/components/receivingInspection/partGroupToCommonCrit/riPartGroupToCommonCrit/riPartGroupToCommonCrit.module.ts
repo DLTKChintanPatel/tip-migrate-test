@@ -20,8 +20,6 @@ import {WarehouseFindFormModule} from "../../../common/findFormAngular/warehouse
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
         UIRouterModule.forChild({
             states: [
                 RiPartGroupToCommonCritState

@@ -11,10 +11,7 @@ import { RiPartGroupQueryRequestDTO } from '../../../../common/dataservice/dto/r
 })
 export class RiPartGroupQueryService
 {
-    angularDataService: AngularDataService;
-
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
+    constructor(public angularDataService: AngularDataService) {
     }
 
     getPartGroupListForPartGroupToCommonRel(params: RiPartGroupQueryRequestDTO) {
@@ -24,5 +21,3 @@ export class RiPartGroupQueryService
     }
 }
 
-//RiPartGroupQueryService.factory.$inject = ['dataService'];
-export default RiPartGroupQueryService;

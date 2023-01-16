@@ -32,8 +32,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     domain : PartGroupToCommonRelationDomain;
     dataService : DataService;
-    uiRouter : UIRouter;
-    vari:any;
     riPartGroupToCommonCritListGridContainer:string;
     riPartGroupToCommonCritListGenericName:string;
     queryInactiveCriterias:boolean;
@@ -64,23 +62,27 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
     }
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(riPartGroupToCommonCritService: RiPartGroupToCommonCritService, dataService: DataService, ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, @Inject('$rootScope') rootScope: any) {
-        super('riPartGroupToCommonCrit', dataService, uiRouter, ripartgrouptocommonrelationdomain, tipSharedService);
+    constructor(riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
+                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter,
+                                                           ripartgrouptocommonrelationdomain, tipSharedService);
         super.activate();
-
-        this.riPartGroupToCommonCritListGridContainer = 'riPartGroupToCommonCritListGridContainer';
-        this.riPartGroupToCommonCritListGenericName = 'riPartGroupToCommonCritListGenericName'
-        this.dataService = dataService;
-        this.queryInactiveCriterias = false;
-        this.isScreenReadOnly = false;
         this.riPartGroupToCommonCritService = riPartGroupToCommonCritService;
         this.domain = ripartgrouptocommonrelationdomain;
+        this.dataService = tipSharedService.tipHelpModalService.dataService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.riPartGroupToCommonCritListGridContainer = 'riPartGroupToCommonCritListGridContainer';
+        this.riPartGroupToCommonCritListGenericName = 'riPartGroupToCommonCritListGenericName'
+        this.queryInactiveCriterias = false;
+        this.isScreenReadOnly = false;
         this.userData = this.dataService.getUser().getUserData();
         this.isScreenReadOnly = this.domain.accessType != 'E';
         this.originalGridData = [];
         this.domain.riPartGroupToCommonCritListGridData = [];
-        this.domain.currentSelectedRecord = null;
+        //this.domain.currentSelectedRecord = null;
 
         this.relationDataEdited = false;
         this.gridcanupdate = !this.isScreenReadOnly;
@@ -91,10 +93,10 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         });
     }
 
-
-    getActiveInactiveCriterias() {
-        this.loadCommonCritList();
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
+
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
         this.riPGCritGridHelper = new GridHelper(this.dataService,this.riPartGroupToCommonCritListGridContainer, this.riPartGroupToCommonCritListGenericName, this.dataGrid.getGridInstance());
@@ -108,6 +110,10 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             this.domain.setCurrentPGCritIndex.bind(this.domain)
         );
         this.riPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();
+        this.loadCommonCritList();
+    }
+
+    getActiveInactiveCriterias() {
         this.loadCommonCritList();
     }
 
@@ -129,14 +135,12 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                     this.domain.riPartGroupToCommonCritListGridData = data.partGrpToCommCritList;
                     this.originalGridData = lodash.cloneDeep(data.partGrpToCommCritList);
                     this.domain.partGroupCritList = lodash.cloneDeep(data.partGrpToCommCritList);
-                    //this.refreshMapSource();
                     this.relationDataEdited = false;
+                    this.dataGrid.getGridInstance().refresh();
                     if (this.domain.riPartGroupToCommonCritListGridData.length) {
                         this.domain.currentSelectedRecord = this.domain.riPartGroupToCommonCritListGridData[0];
                         this.changeSelectedRow();
                     }
-                    this.dataGrid.getGridInstance().refresh();
-                    this.dataGrid.getGridInstance().repaint();
                 }
             });
         }
@@ -168,7 +172,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            //e.component.beginUpdate();
+            e.component.beginUpdate();
             superOnContentReady(e);
             $log.info('onContentReady', e);
             this.riPGCritGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -180,7 +184,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
            this.domain.partGroupToCommonRelationGridState = e.component.state();
-            //e.component.endUpdate();
+            e.component.endUpdate();
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -293,7 +297,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
     }
 
     openCommonCritGridFindForm(index) {
-       // let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
         let dataGrid = this.dataGrid.getGridInstance();
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
         if ((this.relationDataEdited || this.relationNewRecord) && this.domain.currentSelectedRecord != this.locationGridKey) {
@@ -374,7 +377,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
     }
 
     deactivatePartGroupToCommonCritData() {
-        //let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
         let dataGrid = this.dataGrid.getGridInstance();
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
@@ -411,8 +413,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         };
         this.domain.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.dataGrid.getGridInstance().refresh();
-        this.dataGrid.getGridInstance().repaint();
-        //this.refreshMapSource();
         this.domain.currentSelectedRecord = newPartGroupToCommonCrit;
         this.changeSelectedRow();
         this.relationDataEdited = true;
@@ -423,10 +423,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         this.domain.riPartGroupToCommonCritListGridData = lodash.cloneDeep(this.originalGridData);
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        //this.refreshMapSource();
         this.dataGrid.getGridInstance().refresh();
-        this.dataGrid.getGridInstance().repaint();
-
         if (this.domain.riPartGroupToCommonCritListGridData.length) {
             this.domain.currentSelectedRecord = this.domain.riPartGroupToCommonCritListGridData[0];
             this.changeSelectedRow();
@@ -484,16 +481,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             options.data.warehouse = value;
             this.relationDataEdited = true;
         }
-    }
-
-
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    ngOnInit(): void {
-        super.onInit();
     }
 }
 

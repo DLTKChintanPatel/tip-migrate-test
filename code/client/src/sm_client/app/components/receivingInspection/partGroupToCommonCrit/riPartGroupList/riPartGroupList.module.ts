@@ -10,16 +10,11 @@ import {riPartGroupListState} from "./riPartGroupList.state";
 import {RiPartGroupList} from "./riPartGroupList.component";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 
-
-
-
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
         UIRouterModule.forChild({
             states: [
                 riPartGroupListState

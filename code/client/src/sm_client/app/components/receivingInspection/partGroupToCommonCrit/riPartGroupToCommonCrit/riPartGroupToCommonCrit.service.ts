@@ -16,10 +16,7 @@ import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "../../../../common/dataserv
     providedIn: 'root',
 })
 export class RiPartGroupToCommonCritService {
-    angularDataService: AngularDataService;
-
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
+    constructor(public angularDataService: AngularDataService) {
     }
 
     getPartGroupToCommonCritListGridColumns(lang: Map<string, string>) {
@@ -95,14 +92,6 @@ export class RiPartGroupToCommonCritService {
             map(response => response.body)
         );
     }
-
-    // saveRIPartGroupToCommonCritData(request) {
-    //     return this.dataService.riPartGrpToCommonCritSaveOrUpdate(request).then(result => result.data);
-    // }
-    //
-    // getRIPartGroupToCommonCriteriaList(request) {
-    //     return this.dataService.getRiPartGrpToCommonCritRelList(request).then(result => result.data);
-    // }
 
 }
 
