@@ -6,7 +6,10 @@ import { EventQueueService } from '../../../../appEvent/event.queue.service';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.model';
 import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-import { QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
+import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 
 export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
                                                 DOMAIN_EVENT_TYPES.CREATE_RECORD |
@@ -31,14 +34,14 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     viewOnly: boolean;
     recordEdited: boolean;
     saveDataDisable: boolean;
-    lastQuery: any;
-    addCol: any;
+    lastQuery: QueryRequestDTO;
+    addCol: {[key: string]: QueryBuilderField;};
     startMs: any;
     currentRecord: TmPersonnelDTO;
     loginIdModified: boolean;
     tmSetup: TmSetup;
-    tmPwadmin: any;
-    departmentList: any;
+    tmPwadmin: TmPwadmin;
+    departmentList: GDepartments[];
     qfQuery: QueryBuilderQueryType;
     
     constructor () {
@@ -99,7 +102,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: TmPersonnelDTO) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord = currentSelectedRecord ? currentSelectedRecord : {};
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {

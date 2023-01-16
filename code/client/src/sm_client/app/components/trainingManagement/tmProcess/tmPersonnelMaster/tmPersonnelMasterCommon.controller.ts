@@ -96,10 +96,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                         } else {
                             this.handleValidationErrors(data.message, record);
                         }
-                        // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        // angular.element("#warningMessTmPersonnelMaster").modal("show");
                     } else {
-                        //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
                         this.isDeleteLoginIdRecords = false;
                         if (this.domain.loginIdModified && !this.domain.newRecord) {
                             let payload = {
@@ -184,24 +181,17 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
-
-                    // element.drawRedBorder = true;
                     str = this.getVariMessage('ENTER_VALID_VARIABLE');
                     errorMsg += str.replace("%1%", element) + '\n';
-                    // if (this.focusId == "") {
-                    //     this.focusId = errors[i].fieldName;
-                    // }
                 } else {
                     savedDataWarningMsgs.push(errors[i].fieldName);
                 }
             }
 
             if (!validData) {
-                // If there are Errors, user cannot continue.
                 savedDataWarningMsgs = [];
                 this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK);
             } else {
-                // If there are Warnings, user must accept them to continue
                 if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
                     this.showNextWarningMessage(savedDataWarningMsgs, record);
                 }

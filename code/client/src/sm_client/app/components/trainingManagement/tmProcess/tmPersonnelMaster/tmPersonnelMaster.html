@@ -6,7 +6,6 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                    <!-- [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" -->
                 <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -43,12 +42,6 @@
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <!-- <li role="presentation" ui-sref-active="active">
-                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vari[0].QUERY}}
-                    </a>
-                </li> -->
                 <li role="presentation" uiSrefActive="active">
                     <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
                         aria-controls="tab_disposition" role="tab">
@@ -113,4 +106,4 @@
     </div>
 </div>
 
-<tip-personnel-to-skill-rel-prompt lang="vari[0]"></tip-personnel-to-skill-rel-prompt>
+<tip-personnel-to-skill-rel-prompt [vari]="vari"></tip-personnel-to-skill-rel-prompt>

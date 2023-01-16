@@ -34,7 +34,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     gridListConfig: TipGridConfig<TmPersonnelDTO>;
     gridListHelper: GridHelper;
-    gridListDataSource: TipGridDataSource<any>;
+    gridListDataSource: TipGridDataSource<TmPersonnelDTO>;
     tmPersonnelMasterListGridData: TmPersonnelDTO[];
     pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -66,6 +66,9 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.updateGridRow();
         });
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
+        }
     }
 
     ngOnDestroy(): void {
@@ -166,7 +169,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             "options":  {
                 "hint":    this.getVariMessage('REFRESH'),
                 "icon":    "refresh",
-                "onClick": function () {
+                "onClick": () => {
                     this.refreshList();
                 },
             }
@@ -196,13 +199,14 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             } else {
                 this.pivotGridConfig = {};
                 this.loadPivotGrid = false;
-                this.domain.originalGridData = data.tmPersonnelDTO;
-                if (this.domain.originalGridData) {
-                    this.domain.originalGridData.forEach(record => this.convertDate(record));
+                if (lodash.size(data.tmPersonnelDTO)) {
+                    this.domain.originalGridData = data.tmPersonnelDTO;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                    this.domain.originalGridData.forEach(record => this.convertDate(record));
                 } else {
                     this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord ={};
                     this.domain.originalGridData = [];
                 }
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;

@@ -23,44 +23,41 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'personnel-master',
     templateUrl: './personnelMaster.html'
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    @ViewChild(PersonnelTypeFindFormComponent) personnelTypeFindFormComponent: PersonnelTypeFindFormComponent;
-    @ViewChild(PersonnelClassFindFormComponent) personnelClassFindFormComponent: PersonnelClassFindFormComponent;
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
-    @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    personnelTypeFindFormComponent = new LazyLoadedChildHelper<PersonnelTypeFindFormComponent>();
+    personnelClassFindFormComponent = new LazyLoadedChildHelper<PersonnelClassFindFormComponent>();
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(e: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(e);
+    }
+    @ViewChild(PersonnelTypeFindFormComponent) set personnelTypeFindFormInit(e: PersonnelTypeFindFormComponent) {
+        this.personnelTypeFindFormComponent.componentSetter(e);
+    }
+    @ViewChild(PersonnelClassFindFormComponent) set personnelClassFindFormInit(e: PersonnelClassFindFormComponent) {
+        this.personnelClassFindFormComponent.componentSetter(e);
+    }
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
     @ViewChild("commentsTextContainer") commentsTextContainerComponent: DxHtmlEditorComponent;
     personnelMasterService: PersonnelMasterService;
     workCenterMRUValues: string[];
-    findFormLoaded: {
-        tiploginidfindform: boolean,
-        tipworkcenterfind: boolean,
-        tippersonneltypefindform: boolean,
-        tippersonnelclassfindform: boolean,
-    };
     
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, personnelMasterService: PersonnelMasterService, tipSharedService: TipSharedService) {
         super( 'personnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
         this.domain = tmPersonnelMasterDomain;
         this.personnelMasterService = personnelMasterService;
-        this.findFormLoaded = {
-            tiploginidfindform: false,
-            tipworkcenterfind: false,
-            tippersonneltypefindform: false,
-            tippersonnelclassfindform: false,
-        };
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.currentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.convertDate(this.domain.currentRecord);
-        }
-        if (this.domain.newRecord && !this.domain.recordEdited) {
-            this.domain.currentRecord = this.getNewRecord();
-        }
     }
 
     ngOnInit(): void {
@@ -93,6 +90,13 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.domain.currentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.convertDate(this.domain.currentRecord);
+        }
+        if (this.domain.newRecord && !this.domain.recordEdited) {
+            this.domain.currentRecord = this.getNewRecord();
+        }
     }
 
     ngOnDestroy(): void {
@@ -109,10 +113,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     openLoginIdFindFormModal() {
-        this.findFormLoaded.tiploginidfindform = true;
-        setTimeout(() => {
-            this.loginIdFindFormComponent.showFindForm();
-        }, 0);
+        this.loginIdFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
     
     loginIdFindFormGridClickOK(rowData: FindFormLoginIdDTO[]) {
@@ -121,10 +126,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     openWorkCenterFindFormModal() {
-        this.findFormLoaded.tipworkcenterfind = true;
-        setTimeout(() => {
-            this.workCenterFindFormComponent.showFindForm();
-        }, 0);
+        this.workCenterFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
 
     workCenterFindFormGridClickOK(workCenterRec?: GWorkCenter []) {
@@ -135,10 +141,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     openPersonnelTypeFindFormModal() {
-        this.findFormLoaded.tippersonneltypefindform = true;
-        setTimeout(() => {
-            this.personnelTypeFindFormComponent.showFindForm();
-        }, 0);
+        this.personnelTypeFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
 
     personnelTypeFindFormGridClickOK(selectedRows: TmPersonnelType[]) {
@@ -149,10 +156,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     openPersonnelClassFindFormModal() {
-        this.findFormLoaded.tippersonnelclassfindform = true;
-        setTimeout(() => {
-            this.personnelClassFindFormComponent.showFindForm();
-        }, 0);
+        this.personnelClassFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
 
     personnelClassFindFormGridClickOK(selectedRows: TmPersonnelClass[]) {
@@ -163,15 +171,14 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     setEditorConfig() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    self.domain.recordIsEdited();
+                    this.domain.recordIsEdited();
                 }
             });
         };
@@ -185,7 +192,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
-            this.tipInfoDrilldownComponent.showInfoDrilldown(caption, params);
+            this.infoDrillDownComponent
+                .loadComponent()
+                .then(element => {
+                    element.showInfoDrilldown(caption, params);
+                });
         }
     }
 

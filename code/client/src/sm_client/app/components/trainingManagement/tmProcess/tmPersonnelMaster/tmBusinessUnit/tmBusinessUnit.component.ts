@@ -1,4 +1,4 @@
-//// LINT_TAG 11FA582F7611855F6E051EA4B37056FC4D2CE445E349285DBD9B2D63823FFBE0
+// LINT_TAG 11FA582F7611855F6E051EA4B37056FC4D2CE445E349285DBD9B2D63823FFBE0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,19 +28,35 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'tm-business-Unit',
     templateUrl: './tmBusinessUnit.html'
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
-    @ViewChild(JobCodeFindFormComponent) jobCodeFindFormComponent: JobCodeFindFormComponent;
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
-    @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
-    tmBusinessUnitService: TmBusinessUnitService;
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    personnelIdFindFormComponent = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
+    jobCodeFindFormComponent = new LazyLoadedChildHelper<JobCodeFindFormComponent>();
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
+        this.locationFindFormComponent.componentSetter(e);
+    }
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindFormComponent.componentSetter(element);
+    }
+    @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(e: PersonnelIdFindFormComponent) {
+        this.personnelIdFindFormComponent.componentSetter(e);
+    }
+    @ViewChild(JobCodeFindFormComponent) set jobCodeFindFormInit(e: JobCodeFindFormComponent) {
+        this.jobCodeFindFormComponent.componentSetter(e);
+    }
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    tmBusinessUnitService: TmBusinessUnitService;
     tmBusinessUnitListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmBusinessUnitListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     tmBusinessUnitListGridListHelper: GridHelper;
@@ -56,13 +72,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     newRelation: boolean;
     selectedDataIndex: number;
     fromModule: string;
-    findFormLoaded: {
-        tipjobcodefindform: boolean,
-        tiplocationfindform: boolean,
-        tipsupplierfindform: boolean,
-        tippersonnelidfindform: boolean,
-        tipinfodrilldownform: boolean,
-    };
     
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService) {
         super('tmBusinessUnit', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
@@ -74,16 +83,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.saveJobDataDisable = true;
         this.jobRecordEdited = false;
         this.fromModule = "TM";
-        this.findFormLoaded = {
-            tipjobcodefindform: false,
-            tiplocationfindform: false,
-            tipsupplierfindform: false,
-            tippersonnelidfindform: false,
-            tipinfodrilldownform: false,
-        };
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.currentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        }
     }
 
     ngOnInit(): void {
@@ -115,6 +114,9 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             this.saveData(this.domain.currentRecord);
             this.domain.recordEdited = false;
         });
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.domain.currentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
     }
 
     ngOnDestroy(): void {
@@ -205,16 +207,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             }
         };
 
-        gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "jobCode"  && e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.jobCode = args.value;
-                    this.jobRecordEdited = true;
-                    this.saveJobDataDisable = false;
-                };
-            }
-        };
-
         gridConfig.onSelectionChanged = (e) => {
             if (!this.jobRecordEdited) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
@@ -232,11 +224,12 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     openJobCodeFindForm(index: number) {
         let datagrid = this.dataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        this.findFormLoaded.tipjobcodefindform = true;
         if (this.gridKey && !this.gridKey.tmPersonnelBumJobPk) {
-            setTimeout(() => {
-                this.jobCodeFindFormComponent.showFindForm();
-            }, 0);
+            this.jobCodeFindFormComponent
+                .loadComponent()
+                .then(element => {
+                    element.showFindForm();
+            });
         }
     }
 
@@ -471,8 +464,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 this.domain.currentRecord.tmpersonnelJobDTO = lodash.cloneDeep(this.tmBusinessUnitListData);
                 this.selectRecordAfterDelete();
                 this.saveData(this.domain.currentRecord);
-
-                //this.selectedRelationKey = null;
                 this.newRelation = false;
                 this.saveCancelJob();
             }
@@ -480,10 +471,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     openLocationCodeFindForm() {
-        this.findFormLoaded.tiplocationfindform = true;
-        setTimeout(() => {
-            this.locationFindFormComponent.showFindForm();
-        }, 0);
+        this.locationFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
 
     locationFindFormGridClickOK(data: GLocationCodes[]) {
@@ -492,10 +484,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     openSupplierFindForm() {
-        this.findFormLoaded.tipsupplierfindform = true;
-        setTimeout(() => {
-            this.supplierFindFormComponent.showFindForm();
-        }, 0);
+        this.supplierFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
 
     supplierFindFormGridClickOK(selectedRows: FindSupplierRecordDataDTO[]) {
@@ -509,16 +502,18 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.domain.recordIsEdited();
         this.domain.currentRecord.instructorType != 'E' ? this.domain.currentRecord.supplier = '' : true;
     }
+
     instructorChanged() {
         this.domain.recordIsEdited();
         this.domain.currentRecord.instructor == 'F' ? this.domain.currentRecord.supplier = '' : true;
     }
 
     personalMasterFindForm() {
-        this.findFormLoaded.tippersonnelidfindform = true;
-        setTimeout(() => {
-            this.personnelIdFindFormComponent.showFindForm();
-        }, 0);
+        this.personnelIdFindFormComponent
+            .loadComponent()
+            .then(element => {
+                element.showFindForm();
+            });
     }
 
     personnelIdFindFormGridClickOK(rows: PersonnelIdResponseDTO[]) {
@@ -529,7 +524,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType) {
-        this.findFormLoaded.tipinfodrilldownform = true;
         setTimeout(() => {
             if (!isNullOrEmpty(fieldData) && type != null) {
                 let params: InfoDrilldownRequestDTO = {
@@ -538,7 +532,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     "businessUnit":    this.userData.businessUnit,
                     "drilldownType":   type
                 };
-                this.tipInfoDrilldownComponent.showInfoDrilldown(caption, params);
+                this.infoDrillDownComponent
+                    .loadComponent()
+                    .then(element => {
+                        element.showInfoDrilldown(caption, params);
+                    });
             }
         }, 0);
     }
@@ -555,8 +553,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     onjobCodeChanged(e: ValueChangedEvent) {
         this.selectedRelationKey.jobCode = e.value;
-        this.jobRecordEdited = true;
-        this.saveJobDataDisable = false;
+        this.jobRecordIsEdited();
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

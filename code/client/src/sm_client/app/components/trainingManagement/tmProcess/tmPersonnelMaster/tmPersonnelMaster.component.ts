@@ -1,4 +1,4 @@
-//// LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
+// LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -48,25 +48,22 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         super('tmPersonnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
-        if (!this.domain.startMs) {
-            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
-        }
         this.tmPmHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PM_HISTORY_LIST_GRID_CONTAINER;
         this.tmPmHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PM_HISTORY_LIST_GRID_GENERIC_NAME;
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.loadTmPwAdmin();
-        this.getSetupParams();
-        this.getDepartmentList();
-        super.activate();
         this.subscribeToEventQueueService(this.domain, "OPEN_AUDIT_TRAIL", () => {
             this.loadTmPmHistoryData();
         });
         this.subscribeToEventQueueService(this.domain, "SHOW_PERSONNEL_TO_SKILL_PROMPT", (event) => {
             this.personnelToSkillRelPromptComponent.showPersonnelToSkillRelPromptModal(event.payload.oldRecord, event.payload.newRecord);
         });
+        this.loadTmPwAdmin();
+        this.getSetupParams();
+        this.getDepartmentList();
+        super.activate();
     }
 
     ngOnDestroy(): void {
@@ -114,11 +111,9 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     createNewSegment() {
-        // DDD 4/27/2019: Reverting back to Andand's orginal code. I do not have enought time to fix this as of now
         this.domain.createRecord();
         this.navToFormViewTab();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
-        // this.tipSharedService.uiRouter.stateService.go("app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' });
     }
 
     triggerDelete() {
@@ -180,8 +175,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let recordToReactivate = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.convertDate(recordToReactivate);
-
-                    let params = {
+                    let params: TmPersonnelMasterSaveUpdateDTO = {
                         "isNew":          false,
                         "tmPersonnelDTO": recordToReactivate,
                         "businessUnit":   this.userData.businessUnit
@@ -262,7 +256,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     loadTmPmHistoryData() {
-        let fromScreen = this.tipSharedService.uiRouter.stateService.current.name == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
+        let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.pisn > 0) {
             let params: TmPersonnelMasterAuditRequestDTO = {
                 "pisn":                this.domain.currentSelectedRecord.pisn,

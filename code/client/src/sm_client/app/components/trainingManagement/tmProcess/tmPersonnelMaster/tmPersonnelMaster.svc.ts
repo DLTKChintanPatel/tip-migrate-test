@@ -120,7 +120,7 @@ export class TmPersonnelMasterService {
                 "dataField":          'devPlanCreated',
                 "caption":            lang['DE_PLAN_CREATED'],
                 "dataType":           "boolean",
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     let cellvalue = ( data.devPlanCreated == 'T' || data.devPlanCreated == true ) ? true : false;
                     return cellvalue;
                 },
@@ -130,7 +130,7 @@ export class TmPersonnelMasterService {
                 "dataField":          'validDl',
                 "caption":            lang['VALID_DRIVERS_LICENSE'],
                 "dataType":           "boolean",
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     let cellvalue = ( data.validDl == 'T' || data.validDl == true ) ? true : false;
                     return cellvalue;
                 },
@@ -188,7 +188,7 @@ export class TmPersonnelMasterService {
                 "dataField":          'allowBuAccess',
                 "caption":            lang['ALLOW_BUSINESS_UNIT_ACCESS'],
                 "dataType":           "boolean",
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     let cellvalue = ( data.allowBuAccess == 'T' || data.allowBuAccess == true ) ? true : false;
                     return cellvalue;
                 },

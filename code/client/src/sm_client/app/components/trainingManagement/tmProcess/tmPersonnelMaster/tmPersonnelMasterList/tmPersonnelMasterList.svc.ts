@@ -143,7 +143,7 @@ export class TmPersonnelMasterListService {
                 "alignment":          'center',
                 "dataField":          'devPlanCreated',
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.devPlanCreated == 'T' || data.devPlanCreated == true) ? true : false;
                     return cellvalue;
                 },
@@ -153,7 +153,7 @@ export class TmPersonnelMasterListService {
                 "alignment":          'center',
                 "dataField":          'validDl',
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.validDl == 'T' || data.validDl == true) ? true : false;
                     return cellvalue;
                 },
@@ -175,7 +175,7 @@ export class TmPersonnelMasterListService {
                 "alignment":          'center',
                 "dataField":          'instructor',
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.instructor == 'T' || data.instructor == true) ? true : false;
                     return cellvalue;
                 },

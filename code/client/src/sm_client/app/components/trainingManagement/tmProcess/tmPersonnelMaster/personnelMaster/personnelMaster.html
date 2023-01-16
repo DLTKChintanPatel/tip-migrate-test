@@ -205,28 +205,14 @@
                     </div>
                 </div>
             </div>
-            <!-- <div class="row">
-                <div class="col-md-4 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_NEXT_ASSESSMENT}}">{{vari[0].DATE_NEXT_ASSESSMENT}}</label>
-                        <input type="date" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.nextAssessmentDate" [disabled]="isScreenReadOnly()">
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSIGNED}}">{{vari[0].DATE_ASSIGNED}}</label>
-                        <input type="date" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.dateAssigned" [disabled]="isScreenReadOnly()">
-                    </div>
-                </div>
-            </div> -->
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].VALID_DRIVER_LICENSE}}" >{{vari[0].VALID_DRIVER_LICENSE}}</label>
-                   <input type="checkbox" tipTrueFalseValue trueValue ="T"falseValue ="F"[(ngModel)]="domain.currentRecord.validDl" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].VALID_DRIVER_LICENSE, 'Valid_DL', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:19')">
+                   <input type="checkbox" tipTrueFalseValue trueValue ="T" falseValue ="F" [(ngModel)]="domain.currentRecord.validDl" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].VALID_DRIVER_LICENSE, 'Valid_DL', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:19')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DEVELOPMENT_PLAN_CREATED}}" >{{vari[0].DEVELOPMENT_PLAN_CREATED}}</label>
-                    <input type="checkbox" tipTrueFalseValue trueValue ="T"falseValue ="F"[(ngModel)]="domain.currentRecord.devPlanCreated" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DEVELOPMENT_PLAN_CREATED, 'Development_Plan_Created', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:20')">
+                    <input type="checkbox" tipTrueFalseValue trueValue ="T" falseValue ="F" [(ngModel)]="domain.currentRecord.devPlanCreated" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DEVELOPMENT_PLAN_CREATED, 'Development_Plan_Created', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:20')">
                 </div>
             </div>
         </fieldset>
@@ -246,8 +232,8 @@
     </div>
 </div>
 
-<tip-login-id-find-form *ngIf="findFormLoaded.tiploginidfindform"[lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-work-center-find-form *ngIf="findFormLoaded.tipworkcenterfind"[lang]="vari[0]"  (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-personnel-type-find-form *ngIf="findFormLoaded.tippersonneltypefindform" [lang]="vari[0]" (onOkClicked)="personnelTypeFindFormGridClickOK($event)"></tip-personnel-type-find-form>
-<tip-personnel-class-find-form *ngIf="findFormLoaded.tippersonnelclassfindform" [lang]="vari[0]" (onOkClicked)="personnelClassFindFormGridClickOK($event)"></tip-personnel-class-find-form>
-<tip-info-drill-down [lang]="vari[0]" style="z-index: 1070;"></tip-info-drill-down>
+<tip-login-id-find-form *ngIf="loginIdFindFormComponent.componentLoaded"[lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded"[lang]="vari[0]"  (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-personnel-type-find-form *ngIf="personnelTypeFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="personnelTypeFindFormGridClickOK($event)"></tip-personnel-type-find-form>
+<tip-personnel-class-find-form *ngIf="personnelClassFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="personnelClassFindFormGridClickOK($event)"></tip-personnel-class-find-form>
+<tip-info-drill-down *ngIf="infoDrillDownComponent.componentLoaded" [lang]="vari[0]" style="z-index: 1070;"></tip-info-drill-down>
