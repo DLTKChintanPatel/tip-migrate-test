@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCauseCodeRelationService } from './ncTypeSetupCauseCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -11,7 +10,6 @@ import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcTypeCcCdRel } from 'src/sm_client/app/common/dataservice/domain/NcTypeCcCdRel.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
@@ -44,8 +42,8 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
     @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent: CauseCodeFindFormComponent;
 
     constructor(relationService: NcTypeSetupCauseCodeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupCauseCodeRelation", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+        super("ncTypeSetupCauseCodeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -62,7 +60,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         

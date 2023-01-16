@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupEscalationService } from './ncTypeSetupEscalation.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -23,10 +22,9 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
     templateFindFormDataField: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
-    constructor(public ncTypeSetupEscalationService: NcTypeSetupEscalationService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupEscalation", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(public ncTypeSetupEscalationService: NcTypeSetupEscalationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupEscalation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -38,7 +36,7 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
         this.templateFindFormDataField = "";
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupPopupService } from './ncTypeSetupPopup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -23,10 +22,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
 
-    constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupPopup", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupPopup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -39,7 +37,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.getPopupListForWD();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
