@@ -199,6 +199,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         this.selectedRelation = this.processToDefectRelationGridData[this.selectedRelationIndex];
         this.newRec = this.selectedRelationIndex;
         this.dataGrid.getGridInstance().selectRowsByIndexes([this.selectedRelationIndex]);
+        this.dataGrid.getGridInstance().refresh();
 
     }
 
@@ -242,7 +243,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     saveDefectDataRelation() {
         let data: DefectCodeToSave[] = [];
         let param = {
-            "gprocessToDefectRelPk": 0,
+            "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
             "defectCode":      lodash.toUpper(this.selectedRelation.defectCode),
             "businessUnit":    this.selectedRelation.origBusinessUnit
         };
@@ -300,8 +301,8 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     let processToDefectCodeRel = {
-                        "gprocessToDefectRelPk": 0,
-                        "processCode":         this.domain.currentSelectedRecord.processCode,
+                        "gprocessToDefectRelPk":  recordsToSave[i].gprocessToDefectRelPk ? recordsToSave[i].gprocessToDefectRelPk : 0,
+                        "processCode":            this.domain.currentSelectedRecord.processCode,
                         "defectCode":             recordsToSave[i].defectCode,
                         "whoModified":            this.userData.loginId,
                         "dateModified":           this.getCurrentDate(),
@@ -312,17 +313,13 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                     params.oldRecordKey = this.oldRecord.gprocessToDefectRelPk ? this.oldRecord.gprocessToDefectRelPk : 0;
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST"), MESSAGE_DIALOG_BOX.OK);
-                    if (recordsToSave[i].gprocessToDefectRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.multiSelectDefectCodeFindForm = false;
+                    break;
                 }
                 params.processCode = lodash.get(this.domain, 'currentSelectedRecord.processCode');
             } else {
                 this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
-                this.setParamOnError();
             }
         }
         return {
@@ -332,8 +329,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     }
 
     saveProcessToDefectRel(recordsToSave: DefectCodeToSave[]) {
-        this.setRelationEditedFlagValue(false);
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
@@ -348,14 +343,10 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     if (data.message == "ENTER_VALID_DEFECT_CODE" && this.oldRecord.gprocessToDefectRelPk != 0) {
                         this.loadProcessToDefectData();
-                    }
-                    if (!this.multiSelectDefectCodeFindForm) {
-                        this.setParamOnError();
+                        this.clearFlags();
                     }
                 } else {
-                    this.setRelationEditedFlagValue(false);
-                    this.relationNewRecord = false;
-                    this.multiSelectDefectCodeFindForm = false;
+                    this.clearFlags();
                     this.processToDefectRelationGridData = lodash.get(data, 'processDefectData', []);
                     this.dataGrid.getGridInstance().refresh();
                 }
@@ -363,9 +354,11 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         }
     }
 
-    setParamOnError() {
-        this.setRelationEditedFlagValue(true);
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDefectCodeFindForm = false;
     }
 
     getCurrentDate() {
@@ -379,7 +372,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
@@ -425,7 +418,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
             this.defectGridkey.businessUnit = this.userData.businessUnit;
             this.defectGridkey.origBusinessUnit = data[0].businessUnit;
             this.setRelationEditedFlagValue(true);
-            this.relationNewRecord = true;
         }
     }
 
