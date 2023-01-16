@@ -26,15 +26,16 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
     commentsForType: string;
+    uiRouter: UIRouter;
     @ViewChild("ncTypeCommentsEditor") ncTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(public ncTypeSetupCommentsService: NcTypeSetupCommentsService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupComments", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(public ncTypeSetupCommentsService: NcTypeSetupCommentsService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService,public tipSharedService: TipSharedService) {
+        super("ncTypeSetupComments", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
@@ -45,7 +46,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
         this.hasSavedAttachmentBars = false;
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

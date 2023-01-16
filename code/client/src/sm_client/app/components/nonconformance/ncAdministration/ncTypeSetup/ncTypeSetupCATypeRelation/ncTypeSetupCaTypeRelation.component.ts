@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCaTypeRelationService } from './ncTypeSetupCaTypeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -41,8 +40,8 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
     caTypeList: CaType[];
 
     constructor(relationService: NcTypeSetupCaTypeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupCaType", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+        super("ncTypeSetupCaType", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -59,7 +58,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
 

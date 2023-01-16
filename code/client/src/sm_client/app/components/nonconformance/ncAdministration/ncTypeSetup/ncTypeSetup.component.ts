@@ -7,7 +7,6 @@ import { UIRouter } from '@uirouter/angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupService } from './ncTypeSetup.service';
 import { NcTypeSetupDomain } from './ncTypeSetup.domain';
@@ -15,9 +14,6 @@ import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
-// import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
-// import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
 
@@ -36,19 +32,20 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     typeHist: NcTypeHistDTO;
 
     constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+            tipSharedService: TipSharedService) {
+        super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.dataService = tipSharedService.dataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.activate();
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.useHistory = false;
         this.domain.allAttachmentBars = [];
         this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
