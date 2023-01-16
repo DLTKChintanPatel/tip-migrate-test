@@ -30,6 +30,7 @@ import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../com
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { IpSkipLotAudit } from 'src/sm_client/app/common/dataservice/domain/ipSkipLotAudit.model';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 interface Record {
     partNumber?: string;
@@ -56,7 +57,6 @@ interface Record {
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipSkipLotFormViewService: IpSkipLotFormViewService;
-    dataService: DataService;
     domain: IpSkipLotDomain;
     ipSkipLotAuditTrailListGridContainer: string;
     ipSkipLotAuditTrailListGenericName: string;
@@ -83,12 +83,11 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         this.partGroupFindFormComponent.componentSetter(e);
     }
 
-    constructor(ipSkipLotFormViewService: IpSkipLotFormViewService, dataService: DataService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
+    constructor(ipSkipLotFormViewService: IpSkipLotFormViewService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
         private ipSkipLotService: IpSkipLotService, private ipSkipLotListService: IpSkipLotListService, @Inject('$rootScope') rootScope: any) {
-        super("ipSkipLotFormView", dataService, uiRouter, ipSkipLotDomain, tipSharedService);
+        super("ipSkipLotFormView", uiRouter, ipSkipLotDomain, tipSharedService);
         this.ipSkipLotFormViewService = ipSkipLotFormViewService;
-        this.dataService = dataService;
 
         this.domain = ipSkipLotDomain;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -164,10 +163,10 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         let message = '';
 
         if (record) {
-            if ((this.isNullOrEmpty(record.partNumber) || this.isNullOrEmpty(record.operationCode)) && this.isNullOrEmpty(record.partGroup)) {
+            if ((isNullOrEmpty(record.partNumber) || isNullOrEmpty(record.operationCode)) && isNullOrEmpty(record.partGroup)) {
                 message = this.getVariMessage('YOU_MUST_ENTER_PART_NUMBER_PART_REVISION_OPERATION_OR_PART_GROUP_TO_CONTINUE');
                 valid = false;
-            } else if (this.isNullOrUndefined(record.lotsSkipped)) {
+            } else if (isNullOrUndefined(record.lotsSkipped)) {
                 message = this.getVariMessage('PLEASE_ENTER_A_VALID_SKIP_FREQUENCY_BEFORE_CONTINUING');
                 valid = false;
             }
@@ -356,11 +355,11 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         return gridConfig;
     }
     disableAuditTrail() {
-        return this.isNullOrEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ipSkipLotPk;
+        return isNullOrEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ipSkipLotPk;
     }
 
     populatePartRevision() {
-        if (this.domain.ipGlobalSetup.ignorePartRev !== "T" && !this.isNullOrEmpty(this.record.partNumber)) {
+        if (this.domain.ipGlobalSetup.ignorePartRev !== "T" && !isNullOrEmpty(this.record.partNumber)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   this.record.partNumber.toUpperCase()
@@ -398,7 +397,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
             });
 
             upperCaseFields.forEach(fieldName => {
-                record[fieldName] = this.isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
+                record[fieldName] = isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
             });
         }
 

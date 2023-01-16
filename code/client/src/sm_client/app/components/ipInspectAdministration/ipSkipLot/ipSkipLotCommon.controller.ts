@@ -1,4 +1,3 @@
-import DataService from '../../../common/dataservice/dataservice';
 // import AngularDataService from '../../../common/dataservice/angulardataservice';
 
 import { UIRouter } from '@uirouter/angular';
@@ -15,8 +14,8 @@ export interface FindFormParams {
 }
 export class IpSkipLotCommonController extends BaseComponentController {
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService,) {
-        super("ipSkipLot", dataService, uiRouter, ipSkipLotDomain, tipSharedService);
+    constructor(name: string, uiRouter: UIRouter, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService,) {
+        super("ipSkipLot", tipSharedService.dataService, uiRouter, ipSkipLotDomain, tipSharedService);
     }
 
     //Convert date object into detailed date string (mm/dd/yyyy)

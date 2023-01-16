@@ -1,18 +1,13 @@
 // LINT_TAG 2C11CEC106A38B743EB1C1AFCBDD4591C467023A180902A29589D72EAB00EDE9
 'use strict';
-import $log from 'hlog';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../grid/grid.controller';
+import { gridDoubleClick } from '../../../grid/grid.controller';
 import { OnInit, OnDestroy, Inject, ViewChild, AfterViewInit, Component } from '@angular/core';
-import angular from 'angular';
-import BaseComponentController from '../../../baseComponent.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotService } from '../ipSkipLot.service';
 import { UIRouter, $q } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { IpSkipLotFormViewService } from '../ipSkipLotFormView/ipSkipLotFormView.service';
 import { IpSkipLotListService } from './ipSkipLotList.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -20,7 +15,6 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-// import { IpSkipLot } from '../ipSkipLot.component';
 import lodash from 'lodash';
 import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -30,7 +24,6 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './ipSkipLotList.html'
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
     domain: IpSkipLotDomain;
     uiRouter: UIRouter;
     gridListContainer: string;
@@ -44,10 +37,10 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     ipSkipLotGridData: IpSkipLot[];
 
 
-    constructor(ipSkipLotListService: IpSkipLotListService, dataService: DataService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
+    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
         private ipSkipLotService: IpSkipLotService, @Inject('$rootScope') rootScope: any) {
-        super("ipSkipLotFormView", dataService, uiRouter, ipSkipLotDomain, tipSharedService);
+        super("ipSkipLotFormView", uiRouter, ipSkipLotDomain, tipSharedService);
 
         this.ipSkipLotListService = ipSkipLotListService;
         this.domain = ipSkipLotDomain;
@@ -81,7 +74,7 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     
     ngAfterViewInit(): void { 
         this.domain.dataGrid = this.dataGrid;
-        this.ipSkipLotListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.ipSkipLotListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.ipSkipListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

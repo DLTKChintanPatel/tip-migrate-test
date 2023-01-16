@@ -31,7 +31,6 @@ import lodash from 'lodash';
     templateUrl: './ipSkipLotQuery.html'
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
     domain: IpSkipLotDomain;
     partNumberMRUValues: any;
     ipSkipLotQueryService: IpSkipLotQueryService;
@@ -52,14 +51,13 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         this.partGroupFindFormComponent.componentSetter(e);
     }
 
-    constructor(ipSkipLotQueryService: IpSkipLotQueryService, dataService: DataService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
+    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
         private ipSkipLotService: IpSkipLotService, @Inject('$rootScope') rootScope: any) {
-        super("ipSkipLotQuery", dataService, uiRouter, ipSkipLotDomain, tipSharedService);
-        this.dataService = dataService;
+        super("ipSkipLotQuery", uiRouter, ipSkipLotDomain, tipSharedService);
         this.domain = ipSkipLotDomain;
         this.ipSkipLotQueryService = ipSkipLotQueryService;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = tipSharedService.dataService.getMRUList("partNumberMRU");
     }
 
     ngOnInit(): void {

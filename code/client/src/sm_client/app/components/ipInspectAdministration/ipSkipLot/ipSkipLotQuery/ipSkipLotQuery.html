@@ -7,7 +7,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" [attr.title]="vari[0].PART_NUMBER">{{vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control uppercase" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" (change)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
+                        <input type="text" class="form-control uppercase" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
@@ -19,14 +19,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" [attr.title]="vari[0].OPERATION_CODE">{{vari[0].OPERATION_CODE}}</label>
-                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.operationCode" (change)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code')" />
+                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.operationCode" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code')" />
                         <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" [attr.title]="vari[0].PART_REVISION">{{vari[0].PART_REVISION}}</label>
-                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partRevision" (change)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')" />
+                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partRevision" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')" />
                     </div>
                 </div>
                 <br>
@@ -40,7 +40,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" [attr.title]="vari[0].PART_GROUP">{{vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partGroup" (change)="partGroupChanged()"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group')" />
+                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partGroup" (ngModelChange)="partGroupChanged()"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group')" />
                         <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

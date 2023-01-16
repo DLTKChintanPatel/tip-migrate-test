@@ -1,8 +1,6 @@
 'use strict';
-// import DataService from '../../../common/dataservice/dataservice';
 import { UIRouter } from '@uirouter/angular';
 import { IpSkipLotDomain } from './ipSkipLot.domain';
-import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpSkipLotService } from './ipSkipLot.service';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -14,7 +12,6 @@ import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGro
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import lodash from 'lodash';
-import { dataServiceProvider } from 'src/sm_client/app/common/ajs-upgraded-providers';
 
 @Component({
     selector: 'ip-skip-lot',
@@ -43,12 +40,11 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
     constructor(ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
         private ipSkipLotService: IpSkipLotService, @Inject('$rootScope') rootScope: any) {
-            super("ipSkipLot", tipSharedService.dataService, uiRouter, ipSkipLotDomain, tipSharedService);
+            super("ipSkipLot", uiRouter, ipSkipLotDomain, tipSharedService);
 
         this.domain = ipSkipLotDomain;
-        // this.dataService = tipSharedService.dataService;
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         if(!this.vari) {
             this.initLanguage();
         }

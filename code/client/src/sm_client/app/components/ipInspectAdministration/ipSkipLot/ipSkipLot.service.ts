@@ -2,11 +2,9 @@ import { Injectable, ViewChild } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { IpSkipLotSaveUpdateRequestResponseDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

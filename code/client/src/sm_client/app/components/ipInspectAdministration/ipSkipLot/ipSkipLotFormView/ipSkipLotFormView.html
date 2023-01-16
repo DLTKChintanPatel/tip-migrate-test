@@ -88,19 +88,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].NUMBER_OF_LOTS_TO_SKIP">{{vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.lotsSkipped" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" />
+                                <input type="number" class="form-control uppercase" [(ngModel)]="record.lotsSkipped" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].QUALIFYING_LOTS_REQUESTED">{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.qualLotsReq" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
+                                <input type="number" class="form-control uppercase" [(ngModel)]="record.qualLotsReq" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].OVERRIDE_NUMBER_OF_DAYS">{{vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.overrideDays" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
+                                <input type="number" class="form-control uppercase" [(ngModel)]="record.overrideDays" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
                             </div>
                         </div>
                     </fieldset>
