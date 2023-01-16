@@ -697,7 +697,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.multiSelectTaskCodeFindForm = false;
         openNcTaskCodeFindForm(this, false);
     }
-    
 
     ncTaskCodeFindFormGridClickOK(data) {
         angular.element('#taskCodeQuery').modal('hide');
@@ -931,9 +930,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             return false;
         }
 
-        //NP: according to the requirement stated in TWJ-8786 following code is 
-        //commented to let user create task using same task code in a 
-        // NC task template module 
+        //NP: according to the requirement stated in TWJ-8786 following code is
+        //commented to let user create task using same task code in a
+        // NC task template module
 
         // if (this.templateTaskCodeGridData.map(item => {
         //     return item.taskCode;
@@ -953,9 +952,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             return false;
         }
 
-        //NP: according to the requirement stated in TWJ-8786 following code is commented to let 
-        //user create task using same task code when using insert multiple in 
-        // NC task template module 
+        //NP: according to the requirement stated in TWJ-8786 following code is commented to let
+        //user create task using same task code when using insert multiple in
+        // NC task template module
 
         // let exist = relationList.some(item => this.templateTaskCodeGridData.some(item2 => item2.taskCode == item.taskCode));
         // if (exist) {
