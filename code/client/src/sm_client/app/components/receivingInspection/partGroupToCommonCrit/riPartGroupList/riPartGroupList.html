@@ -2,26 +2,18 @@
     <div id="" class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <tipgrid 
-                    gridcontainer="vm.riPartGroupListGridContainer" 
-                    gridconfig="vm.riPartGroupListGridConfig" 
-                    results="vm.riPartGroupListGridData">
-                </tipgrid>
+                <tip-grid-angular
+                    [gridContainer]="riPartGroupGridContainer"
+                    [gridConfig]="riPartGroupListGridConfig"
+                    [results]="domain.riPartGroupListGridData"
+                    [stateGenericName]="riPartGroupGridGenericName"
+                    [gridHelper]="riPartGroupGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+
             </div>
         </div>
     </div>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+
