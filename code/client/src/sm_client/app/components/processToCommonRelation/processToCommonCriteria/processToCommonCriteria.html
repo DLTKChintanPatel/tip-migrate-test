@@ -9,7 +9,7 @@
                         (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].DELETE" [disabled]="domain.relationDataEdited == true  || domain.isViewOnly() || disableDeleteButton || ipProcessToCommonRelationOriginalGridData.length == 0"
+                <button class="btn" [attr.title]="vari[0].DELETE" [disabled]="domain.relationDataEdited == true  || domain.isViewOnly() || disableDeleteButton || ipProcessToCommonCritGridData.length == 0"
                         (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
@@ -29,14 +29,14 @@
             <tip-grid-angular
                 [gridContainer]="ipProcessToCommonRelationGridContainer"
                 [gridConfig]="ipProcessToCommonRelationGridConfig"
-                [results]="ipProcessToCommonRelationOriginalGridData"
+                [results]="ipProcessToCommonCritGridData"
                 [gridHelper]="ipProcessToCommonRelationGridListHelper"
                 [stateGenericName]="ipProcessToCommonRelationGridGenericName"
                 [templates]="[
-                    {templateName: 'critCodeViewTemplate', template: 'critCodeViewTemplate'},
-                    {templateName: 'critCodeEditTemplate', template: 'critCodeEditTemplate'},
-                    {templateName: 'wareHouseViewTemplate', template: 'wareHouseViewTemplate'},
-                    {templateName: 'wareHouseEditTemplate', template: 'wareHouseEditTemplate'}
+                    {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
+                    {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate},
+                    {templateName: 'wareHouseViewTemplate', template: wareHouseViewTemplate},
+                    {templateName: 'wareHouseEditTemplate', template: wareHouseEditTemplate}
                 ]"
                 [lang]="vari[0]">
             </tip-grid-angular>
@@ -44,12 +44,13 @@
     </div>
 </div>
 
+
 <ng-template #critCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.criteriaCode}}
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="showFindForms()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openCommonCritGridFindForm(options.rowIndex)">
+            (click)="openCommonCriteriaFindFormSingle(options.rowIndex)">
         </i>
     </div>
 </ng-template>
@@ -59,9 +60,9 @@
         <dx-text-box [value]="options.data.criteriaCode" [maxLength]="20" (onValueChanged)="onCriteriaCodeValueChanged($event, options)"
             [inputAttr]="{'style': 'text-transform: uppercase'}">   
         </dx-text-box>
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="showFindForms()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openCommonCritGridFindForm(options.rowIndex)">
+            (click)="openCommonCriteriaFindFormSingle(options.rowIndex)">
         </i>
     </div>
 </ng-template>
@@ -69,7 +70,7 @@
 <ng-template #wareHouseViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.warehouse}}
-        <i *ngIf="!doamin.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="showFindForms()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openWarehouseFindFormModal()">
         </i>
@@ -81,12 +82,12 @@
         <dx-text-box [value]="options.data.warehouse" [maxLength]="8" (onValueChanged)="onWarehouseValueChanged($event, options)"
             [inputAttr]="{'style': 'text-transform: uppercase'}">   
         </dx-text-box>
-        <i *ngIf="!doamin.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="showFindForms()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openWarehouseFindFormModal()">
         </i>
     </div>
 </ng-template>
 
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
-<tip-warehouse-find-form lang="vari[0]" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+<tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindFormComponent.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-warehouse-find-form [lang]="vari[0]" *ngIf="warehouseFindFormComponent.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>

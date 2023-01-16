@@ -7,10 +7,14 @@ import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonCriteriaFindFormModule } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 import { WarehouseFindFormModule } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from "@angular/common";
 
 @NgModule({
   imports: [
     GridModule,
+    FormsModule,
+    CommonModule,
     TipAttributeDirectivesModule,
     CommonCriteriaFindFormModule,
     WarehouseFindFormModule,
