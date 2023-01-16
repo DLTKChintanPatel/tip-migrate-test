@@ -17,6 +17,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { EndUsePartModelLoginRelationDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelLoginRelationDTO.model';
 import { isNullOrEmpty } from '../../../../utils/objectUtils'
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
 	selector: 'end-use-part-model-login-id-relation',
@@ -35,8 +37,14 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     clickOkAction: any;
     gridCanEdit: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<any>;
+    endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<EndUsePartModelLoginRelationDTO>;
     endUsePartModelLoginIdRelationGridHelper: GridHelper;
+    loginIdKey: EndUsePartModelLoginRelationDTO;
+    
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+	@ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, dataService: DataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -198,32 +206,30 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         }
     }
 
-    openLoginIdFindForm(rowIndex) {
-        // TODO: After login id findform is migrated
-        // let dataGrid = this.dataGrid.getGridInstance();
-        // let loginIdKey = dataGrid.getKeyByRowIndex(rowIndex);
-        // if (!this.domain.recordEdited || loginIdKey == this.selectedRelationKey) {
-        //     this.loginIdKey = loginIdKey;
-        //     angular.element("#loginIdQuery").modal("show");
-        //     openLoginIdFindForm(this);
-        // }
+    openLoginIdFindForm(rowIndex: number) {
+        let dataGrid = this.dataGrid.getGridInstance();
+        let loginIdKey = dataGrid.getKeyByRowIndex(rowIndex);
+        if (!this.domain.recordEdited || loginIdKey == this.selectedRelationKey) {
+            this.loginIdKey = loginIdKey;
+            this.loginIdFindForm.loadComponent().then(element => {
+                element.showFindForm();
+            });
+        }
     }
 
-    loginIdFindFormGridClickOK(selectedRow) {
-        // TODO: After login id findform is migrated
-        // angular.element('#loginIdQuery').modal('hide');
-        // if (selectedRow && selectedRow[0].loginId) {
-        //     let grid = getGridInstance(this.endUsePartModelLoginRelationListGridContainer);
-        //     let rows = grid.getVisibleRows();
-        //     let loginIdDetails = selectedRow[0];
-        //     let row = rows[grid.getRowIndexByKey(this.loginIdKey)];
-        //     row.data.loginId = loginIdDetails.loginId;
-        //     row.data.firstName = loginIdDetails.firstName;
-        //     row.data.lastName = loginIdDetails.lastName;
-        //     row.data.phoneNumber = loginIdDetails.phoneNumber;
-        //     row.data.departmentNumber = loginIdDetails.departmentNumber;
-        //     row.data.title = loginIdDetails.title;
-        // }
+    loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {
+        if (selectedRow && selectedRow[0].loginId) {
+            let grid = this.dataGrid.getGridInstance();
+            let rows = grid.getVisibleRows();
+            let loginIdDetails = selectedRow[0];
+            let row = rows[grid.getRowIndexByKey(this.loginIdKey)];
+            row.data.loginId = loginIdDetails.loginId;
+            row.data.firstName = loginIdDetails.firstName;
+            row.data.lastName = loginIdDetails.lastName;
+            row.data.phoneNumber = loginIdDetails.phoneNumber;
+            row.data.departmentNumber = loginIdDetails.departmentNumber;
+            row.data.title = loginIdDetails.title;
+        }
     }
 
     createNewRelation () {

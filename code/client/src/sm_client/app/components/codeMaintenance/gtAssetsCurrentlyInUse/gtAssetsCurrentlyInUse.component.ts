@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
@@ -21,6 +21,7 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { GtToolCurrentlyInUseReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCurrentlyInUseReportRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
 import lodash from 'lodash';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-assets-currently-in-use',
@@ -44,6 +45,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     workCenterMRUValues: string[];
 
     locationFindFormComponent: LocationFindFormComponent;
+    reportType: ReportType = {};
     @ViewChild(LocationFindFormComponent) set  locationFindFormInit(element: LocationFindFormComponent) {
         if (element && this.findFormLoaded.location) {
             this.locationFindFormComponent = element;
@@ -134,6 +136,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         this.supplierMRUValues = this.gtAssetsCurrentlyInUseService.getMRUList('supplierMRU');
         this.workCenterMRUValues = this.gtAssetsCurrentlyInUseService.getMRUList("workCenterMRU");
         this.siteCodeList = [];
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -191,15 +194,23 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
             if (this.record.workCenter) {
                 this.gtAssetsCurrentlyInUseService.addMRUEntry('workCenterMRU', this.record.workCenter);
             }
-            this.downloadReport();
+            showModal('#downloadCommentsModel');
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
     downloadReport () {
-        let params = this.prepParamsForReport();
-        this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'gt/generateAssetsCurrInUseReport', fields: params});
+        hideModal('#downloadCommentsModel');
+        this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'gt/generateAssetsCurrInUseReport', fields: this.prepParamsForReport()});
     }
 
     prepParamsForReport () {
@@ -223,7 +234,8 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
             "stockRoom":          this.record.stockRoom || "",
             "businessUnit":       this.userData.businessUnit,
             "groupByFactoryCode": this.record.groupByFactoryCode ? "T" : "F",
-            "showQuery":          this.record.showQuery ? "T" : "F"
+            "showQuery":          this.record.showQuery ? "T" : "F",
+            "isReportTypePDF":    this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
@@ -396,6 +408,15 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
             this.record.workCenter = row[0].workCenter;
         }
     }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues{

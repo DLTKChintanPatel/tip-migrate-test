@@ -143,7 +143,8 @@ export class SupplierFindFormComponent implements OnInit {
             parentSupplierId:     this.findFormData.parentSupplierId,
             businessUnit:         this.userData.businessUnit,
             subtierType:          null,
-            supplierSiteCodeMap:  this.userData.supplierSiteCodeMap
+            supplierSiteCodeMap:  this.userData.supplierSiteCodeMap,
+            useReqBuOnly:         this.findFormData.useReqBuOnly
         };
         if (this.parentScope?.name == "smAssociatedSubtiers") {
             params.subtierType = "subtier";
@@ -208,13 +209,16 @@ export class SupplierFindFormComponent implements OnInit {
         this.findFormData.mfgOnly = undefined;
         this.mfgReadOnly = false;
         this.readOnlySupplierAndSite = false;
-        if (params && params.mfgOnly) {
-            this.findFormData.mfgOnly = true;
-            this.mfgReadOnly = true;
-        }
-        if (params && params.supplierId) {
-            this.findFormData.supplier = params.supplierId;
-            this.findSuppliers();
+        if (params ) {
+            if (params.mfgOnly) {
+                this.findFormData.mfgOnly = true;
+                this.mfgReadOnly = true;
+            }
+            if (params.supplierId) {
+                this.findFormData.supplier = params.supplierId;
+                this.findSuppliers();
+            }
+            this.findFormData.useReqBuOnly = params.useReqBuOnly;
         }
         if (pageScope?.userData.restrictSupplier) {
             let supplierDetails = this.getSupplierInfo();
@@ -251,6 +255,7 @@ type FindFormDataType = {
     businessUnit?: string;       
     subtierType?: string;        
     supplierSiteCodeMap?:  string;
+    useReqBuOnly?:  boolean;
 }
 
 type SupplierDetailsType = {

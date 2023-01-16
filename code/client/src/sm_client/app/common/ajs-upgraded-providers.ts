@@ -3,8 +3,6 @@ import MessageDialogBoxService from '../components/messageDialogBox/messageDialo
 
 import PartGroupDomain from '../components/codeMaintenance/partGroup/partGroup.domain';
 import { NotificationService } from './notification/notification.svc';
-
-
 export const rootScopeProvider = {
   provide: '$rootScope',
   useFactory: ($injector: any) => $injector.get('$rootScope'),
@@ -24,7 +22,6 @@ export const messageDialogBoxServiceProvider = getService('messageDialogBoxServi
 export const notificationServiceProvider = getService('notificationService', NotificationService);
 
 export const partGroupDomainServiceProvider = getService('partgroupdomain', PartGroupDomain);
-
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
