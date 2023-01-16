@@ -5,21 +5,21 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                    <!-- (disabled)="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" -->
-                <button class="btn" title="Beginning" (disabled)="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" (disabled)="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" (disabled)="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" (disabled)="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" (disabled)="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin.personnelAccess == 0"
+                    <!-- [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" -->
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin?.personnelAccess == 0"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" (disabled)="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
                      (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save"
-                    (disabled)="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    [disabled]="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord?.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" 
-                    (disabled)="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-primary" title="Reactivate" (disabled)="domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.viewOnly"
-                    [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }}</button>
+                    [disabled]="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord?.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly"
+                    [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }}</button>
             </div>
         </div>
     </div>
@@ -48,20 +48,20 @@
                         {{vari[0].QUERY}}
                     </a>
                 </li> -->
-                <li role="presentation" ui-sref-active="active">
-                    <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
+                <li role="presentation" uiSrefActive="active">
+                    <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].PERSONNEL_LIST}}
                     </a>
                 </li>
-                <li role="presentation" ui-sref-active="active">
-                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.personnelmaster"
+                <li role="presentation" uiSrefActive="active">
+                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.personnelmaster"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].PERSONNEL_MASTER}}
                     </a>
                 </li>
-                <li role="presentation" ui-sref-active="active">
-                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmbusinessunit"
+                <li role="presentation" uiSrefActive="active">
+                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.tmbusinessunit"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].BUSINESS_UNIT}}
                     </a>
@@ -70,22 +70,7 @@
             <ui-view></ui-view>
         </div>
     </div>
-
-
-    <!-- CM Delete Warning -->
-    <div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
 
 <!-- TM PM Audit Modal -->
 <div class="modal" id="tmPmHistoryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -112,6 +97,8 @@
                         <label>{{ vari[0].COMMENTS }}</label>
                         <div>
                             <dx-html-editor #commentAuditContainer
+                                [(value)]="commentText"
+                                [readOnly]="true"
                                 (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:2')">
                             </dx-html-editor>
                         </div>
@@ -124,3 +111,5 @@
         </div>
     </div>
 </div>
+
+<tip-personnel-to-skill-rel-prompt lang="vari[0]"></tip-personnel-to-skill-rel-prompt>

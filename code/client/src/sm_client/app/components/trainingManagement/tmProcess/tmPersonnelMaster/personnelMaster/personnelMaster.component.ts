@@ -15,37 +15,39 @@ import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/t
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
+import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
+import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 
 @Component({
     selector: 'personnel-master',
     templateUrl: './personnelMaster.html'
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    personnelMasterService: PersonnelMasterService;
-    findFormLoaded: {
-        tiploginidfindform: boolean,
-        tipworkcenterfind: boolean,
-        tippersonneltypefindform: boolean,
-        tippersonnelclassfindform: boolean,
-    };
-    workCenterMRUValues: string[];
-    
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(PersonnelTypeFindFormComponent) personnelTypeFindFormComponent: PersonnelTypeFindFormComponent;
     @ViewChild(PersonnelClassFindFormComponent) personnelClassFindFormComponent: PersonnelClassFindFormComponent;
     @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
     @ViewChild("commentsTextContainer") commentsTextContainerComponent: DxHtmlEditorComponent;
+    personnelMasterService: PersonnelMasterService;
+    workCenterMRUValues: string[];
+    findFormLoaded: {
+        tiploginidfindform: boolean,
+        tipworkcenterfind: boolean,
+        tippersonneltypefindform: boolean,
+        tippersonnelclassfindform: boolean,
+    };
     
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain,  tipSharedService: TipSharedService) {
-        super( 'personnelMaster', tmPersonnelMasterDomain, tipSharedService);
-        // this.personnelMasterService = personnelMasterService;
-        // this.domain = tmPersonnelMasterDomain;
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, personnelMasterService: PersonnelMasterService, tipSharedService: TipSharedService) {
+        super( 'personnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+        this.domain = tmPersonnelMasterDomain;
+        this.personnelMasterService = personnelMasterService;
         this.findFormLoaded = {
             tiploginidfindform: false,
             tipworkcenterfind: false,
@@ -112,7 +114,8 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
             this.loginIdFindFormComponent.showFindForm();
         }, 0);
     }
-    loginIdFindFormGridClickOK(rowData) {
+    
+    loginIdFindFormGridClickOK(rowData: FindFormLoginIdDTO[]) {
         this.domain.currentRecord.loginid = rowData[0].loginId;
         this.loginIdValModified();
     }
@@ -124,9 +127,9 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         }, 0);
     }
 
-    workCenterFindFormGridClickOK(workCenterRec) {
-        if (workCenterRec) {
-            this.domain.currentRecord.workCenter = workCenterRec.workCenter;
+    workCenterFindFormGridClickOK(workCenterRec?: GWorkCenter []) {
+        if (workCenterRec && workCenterRec[0]) {
+            this.domain.currentRecord.workCenter = workCenterRec[0].workCenter;
             this.domain.recordIsEdited();
         }
     }
@@ -138,7 +141,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         }, 0);
     }
 
-    personnelTypeFindFormGridClickOK(selectedRows) {
+    personnelTypeFindFormGridClickOK(selectedRows: TmPersonnelType[]) {
         if (selectedRows && selectedRows[0]) {
             this.domain.currentRecord.personnelType = selectedRows[0].personnelType;
             this.domain.recordIsEdited();
@@ -152,7 +155,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         }, 0);
     }
 
-    personnelClassFindFormGridClickOK(selectedRows) {
+    personnelClassFindFormGridClickOK(selectedRows: TmPersonnelClass[]) {
         if (selectedRows && selectedRows[0]) {
             this.domain.currentRecord.personnelClass = selectedRows[0].personnelClass;
             this.domain.recordIsEdited();
@@ -160,6 +163,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     setEditorConfig() {
+        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -167,15 +171,9 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    this.domain.recordIsEdited();
+                    self.domain.recordIsEdited();
                 }
             });
-        };
-        editorConfig.readOnly = this.isScreenReadOnly();
-        editorConfig.bindingOptions = {
-            "value":    'domain.currentRecord.commentsText',
-            "readOnly": 'isScreenReadOnly()',
-            "disabled": 'false'
         };
         setHtmlConfigToComponent(this.commentsTextContainerComponent, editorConfig);
     }
@@ -199,7 +197,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

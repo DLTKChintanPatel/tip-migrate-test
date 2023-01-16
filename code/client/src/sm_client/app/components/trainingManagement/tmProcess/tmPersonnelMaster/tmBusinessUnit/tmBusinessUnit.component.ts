@@ -18,20 +18,29 @@ import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/f
 import { PersonnelIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { TmpersonnelJobDTO } from 'src/sm_client/app/common/dataservice/dto/tmpersonnelJobDTO.model';
 import { WorkShiftListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workShiftListRequestDTO.model';
 import { TmPersonnelJobListDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelJobListDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
+import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
     selector: 'tm-business-Unit',
     templateUrl: './tmBusinessUnit.html'
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
+    @ViewChild(JobCodeFindFormComponent) jobCodeFindFormComponent: JobCodeFindFormComponent;
+    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
+    @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
     tmBusinessUnitService: TmBusinessUnitService;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
     tmBusinessUnitListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmBusinessUnitListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     tmBusinessUnitListGridListHelper: GridHelper;
@@ -54,18 +63,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         tippersonnelidfindform: boolean,
         tipinfodrilldownform: boolean,
     };
-
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
-    @ViewChild(JobCodeFindFormComponent) jobCodeFindFormComponent: JobCodeFindFormComponent;
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
-    @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
     
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain,  tipSharedService: TipSharedService) {
-        super('tmBusinessUnit', tmPersonnelMasterDomain, tipSharedService);
-        // this.tmBusinessUnitService = tmBusinessUnitService;
-        // this.domain = tmPersonnelMasterDomain;
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService) {
+        super('tmBusinessUnit', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+        this.domain = tmPersonnelMasterDomain;
+        this.tmBusinessUnitService = tmBusinessUnitService;
         this.tmBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER;
         this.tmBusinessUnitListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME;
         this.tmBusinessUnitListData = [];
@@ -226,7 +228,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         return gridConfig;
     }
 
-    ////Find Form Start
+    //Find Form Start
     openJobCodeFindForm(index: number) {
         let datagrid = this.dataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
@@ -238,7 +240,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         }
     }
 
-    jobCodeFindFormGridClickOK(data) {
+    jobCodeFindFormGridClickOK(data: TmJobCode[]) {
         if (data && data[0]) {
             this.gridKey.jobCode = data[0].jobCode;
             this.gridKey.jobCodeDesc = data[0].jobCodeDesc;
@@ -313,9 +315,9 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     triggerDeleteRelation () {
         this.setSelectedDataIndex(this.selectedRelationKey ? this.selectedRelationKey : null);
         let warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (!this.newRelation) {
                         this.deleteRelation(this.selectedRelationKey);
                     }
@@ -356,9 +358,9 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             if (data.message) {
                 let message = this.getVariMessage(data.message);
                 if (data.jobCodeValidationType == "L") {
-                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), MESSAGE_DIALOG_BOX.YESNO)
                         .then(clickedButton => {
-                            if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                                 this.savePersonnelToJobCodeRelation({
                                     ...params,
                                     "acceptWarning": true
@@ -366,13 +368,13 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                             }
                         });
                 } else if (data.jobCodeValidationType) {
-                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.message == 'WARN_INSERT_PERSONNEL_TO_SKILL_RELATION') {
                         let message = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
                             .then(clickedButton => {
-                                if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                                     this.savePersonnelToJobCodeRelation({
                                         ...params,
                                         "acceptInsertSkillRelationWarning": true
@@ -402,7 +404,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.tmBusinessUnitListData = lodash.cloneDeep(this.originalTmBusinessUnitListData);
         this.jobRecordEdited = false;
         this.saveJobDataDisable = true;
-        this.selectedRelationKey = null;
+        this.selectedRelationKey = {};
         this.newRelation = false;
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
@@ -420,7 +422,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             }, 100);
             this.selectedRelationKey = this.tmBusinessUnitListData[ this.selectedDataIndex ];
         } else {
-            this.selectedRelationKey = null;
+            this.selectedRelationKey = {};
             setTimeout(()=>{
                 let dataGrid = this.dataGrid.getGridInstance();
                 dataGrid.refresh();
@@ -452,9 +454,9 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.tmBusinessUnitService.saveOrUpdatePersonnelJobCode(params).subscribe(data => {
             if (data.message == "WARN_DELETE_JOB_CODE") {
                 let message = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
                     .then(clickedButton => {
-                        if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                             this.deletePersonnelJobCode({
                                 ...params,
                                 "acceptDeleteWarning": true
@@ -470,15 +472,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 this.selectRecordAfterDelete();
                 this.saveData(this.domain.currentRecord);
 
-                ////this.selectedRelationKey = null;
+                //this.selectedRelationKey = null;
                 this.newRelation = false;
                 this.saveCancelJob();
             }
         });
-    }
-
-    valChanged () {
-        this.domain.setCurrentModified();
     }
 
     openLocationCodeFindForm() {
@@ -488,7 +486,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         }, 0);
     }
 
-    locationFindFormGridClickOK(data) {
+    locationFindFormGridClickOK(data: GLocationCodes[]) {
         this.domain.currentRecord.locationCode = data[0].locateCode;
         this.domain.recordIsEdited();
     }
@@ -500,9 +498,9 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         }, 0);
     }
 
-    supplierFindFormGridClickOK(selectedRow) {
-        if (selectedRow) {
-            this.domain.currentRecord.supplier = selectedRow.supplierNumber;
+    supplierFindFormGridClickOK(selectedRows: FindSupplierRecordDataDTO[]) {
+        if (selectedRows && selectedRows[0]) {
+            this.domain.currentRecord.supplier = selectedRows[0].supplierNumber;
             this.domain.recordIsEdited();
         }
     }
@@ -523,9 +521,9 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         }, 0);
     }
 
-    personnelIdFindFormGridClickOK(row) {
-        if (row.personnelId) {
-            this.domain.currentRecord.supervisor = row.personnelId;
+    personnelIdFindFormGridClickOK(rows: PersonnelIdResponseDTO[]) {
+        if (rows && rows[0] && rows[0].personnelId) {
+            this.domain.currentRecord.supervisor = rows[0].personnelId;
             this.domain.recordIsEdited();
         }
     }
@@ -569,7 +567,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

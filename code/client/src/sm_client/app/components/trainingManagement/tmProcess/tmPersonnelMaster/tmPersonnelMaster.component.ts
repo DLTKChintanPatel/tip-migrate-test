@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,38 +23,36 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
+import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToSkillRelPromptAngular/personnelToSkillRelPrompt.component';
 
 @Component({
     selector: 'tm-personnel-master',
     templateUrl: './tmPersonnelMaster.html'
 })
-export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(PersonnelToSkillRelPromptComponent) personnelToSkillRelPromptComponent: PersonnelToSkillRelPromptComponent;
+    @ViewChild("commentAuditContainer") commentAuditContainerComponent: DxHtmlEditorComponent;
     tmPersonnelMasterService: TmPersonnelMasterService;
     tmPmHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmPmHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     tmPmHistoryListGridConfig: TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit>;
     tmPmHistoryListGridHelper: GridHelper;
-    commentSectionShow: boolean;
-    tmPmModalHeaderLable: string;
-    showTmPmAuditModal: boolean;
     tmPmHistoryList: TmPersonnelAudit[] | TmPersonnelBumAudit[];
+    showTmPmAuditModal: boolean;
+    tmPmModalHeaderLable: string;
+    commentSectionShow: boolean;
     commentText: string;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild("commentAuditContainer") commentAuditContainerComponent: DxHtmlEditorComponent;
-
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tipSharedService: TipSharedService) {
-        super('tmPersonnelMaster', tmPersonnelMasterDomain, tipSharedService);
-        // this.domain = tmPersonnelMasterDomain;
-        // this.tmPersonnelMasterService = tmPersonnelMasterService;
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
+        super('tmPersonnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+        this.domain = tmPersonnelMasterDomain;
+        this.tmPersonnelMasterService = tmPersonnelMasterService;
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.dataService.getStartMs();
         }
         this.tmPmHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PM_HISTORY_LIST_GRID_CONTAINER;
         this.tmPmHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PM_HISTORY_LIST_GRID_GENERIC_NAME;
-        this.commentSectionShow = true;
-        this.tmPmModalHeaderLable = "";
-        this.isDeleteLoginIdRecords = null;
     }
 
     ngOnInit(): void {
@@ -66,15 +64,13 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.subscribeToEventQueueService(this.domain, "OPEN_AUDIT_TRAIL", () => {
             this.loadTmPmHistoryData();
         });
+        this.subscribeToEventQueueService(this.domain, "SHOW_PERSONNEL_TO_SKILL_PROMPT", (event) => {
+            this.personnelToSkillRelPromptComponent.showPersonnelToSkillRelPromptModal(event.payload.oldRecord, event.payload.newRecord);
+        });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    ngAfterViewInit() {
-        this.tmPmHistoryListGridHelper = new GridHelper(this.dataService, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName, this.dataGrid.getGridInstance());
-        this.setEditorConfig();
     }
 
     loadTmPwAdmin() {
@@ -85,7 +81,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
             this.tmPersonnelMasterService.getTmPwadmin(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.tmPwadmin = data.tmPwadmin;
                 }
@@ -118,16 +114,21 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     createNewSegment() {
-        //// DDD 4/27/2019: Reverting back to Andand's orginal code. I do not have enought time to fix this as of now
+        // DDD 4/27/2019: Reverting back to Andand's orginal code. I do not have enought time to fix this as of now
         this.domain.createRecord();
         this.navToFormViewTab();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
-        //// this.tipSharedService.uiRouter.stateService.go("app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' });
+        // this.tipSharedService.uiRouter.stateService.go("app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' });
     }
 
     triggerDelete() {
         this.warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        showModal('#cmWarningDelete');
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSegment();
+                }
+            });
     }
 
     deleteSegment() {
@@ -163,7 +164,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                         this.domain.saveCancel();
                         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -174,9 +175,9 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     reactivateSegment() {
         let warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('PERSONNEL_MASTER'));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     let recordToReactivate = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.convertDate(recordToReactivate);
 
@@ -209,7 +210,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                                     this.domain.saveCancel();
                                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                                 } else {
-                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.currentSelectedRecord = {};
                                     this.domain.saveCancel();
                                     this.navToQueryTab();
                                 }
@@ -290,23 +291,25 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
         this.showTmPmAuditModal = true;
-        $("#commentAudit").html("");
         showModal("#tmPmHistoryModal");
-        this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
-        this.tmPmHistoryList = [];
-        this.tmPmHistoryList = gridData;
-        if (fromScreen == "TM_PM") {
-            this.tmPmModalHeaderLable = this.getVariMessage('PERSONNEL_MASTER_AUDIT_TRAIL');
-        } else if (fromScreen == "TM_PM_BUM") {
-            this.tmPmModalHeaderLable = this.getVariMessage('PERSONNEL_MASTER_BUM_AUDIT_TRAIL');
-            this.commentSectionShow = false;
-        }
-
-        this.dataGrid.getGridInstance().refresh();
+        setTimeout(() => {
+            this.tmPmHistoryListGridHelper = new GridHelper(this.dataService, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName, this.dataGrid.getGridInstance());
+            this.setEditorConfig();
+            this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
+            this.tmPmHistoryList = [];
+            this.tmPmHistoryList = gridData;
+            if (fromScreen == "TM_PM") {
+                this.tmPmModalHeaderLable = this.getVariMessage('PERSONNEL_MASTER_AUDIT_TRAIL');
+            } else if (fromScreen == "TM_PM_BUM") {
+                this.tmPmModalHeaderLable = this.getVariMessage('PERSONNEL_MASTER_BUM_AUDIT_TRAIL');
+                this.commentSectionShow = false;
+            }
+            this.dataGrid.getGridInstance().refresh();
+        }, 0);
     }
 
     getTmPmHistoryGridConfig(fromScreen: string): TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.tmPmHistoryListGridContainer); ////Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.tmPmHistoryListGridContainer); //Load default config from Grid Component
         if (fromScreen == "TM_PM") {
             gridConfig.columns = this.tmPersonnelMasterService.getTmPmRecHistoryListGridColumns(this.vari[0]);
         } else if (fromScreen == "TM_PM_BUM") {
@@ -331,16 +334,11 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         };
         gridConfig.onRowClick = (e) =>{
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && fromScreen == "TM_PM") {
-                this.loadCommentText(e);
+                this.commentText = e.data ? e.data.commentsTextString : "";
             }
         };
         gridConfig.stateStoring = this.tmPmHistoryListGridHelper.initGridStateStoring(this.domain.gridSettings);
         return gridConfig;
-    }
-
-    loadCommentText(e) {
-        this.commentText = e.data ? e.data.commentsTextString : "";
-        $("#commentAudit").html(this.commentText);
     }
 
     getDepartmentList() {
@@ -373,12 +371,6 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.bindingOptions = {
-            "value":    'commentText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
         setHtmlConfigToComponent(this.commentAuditContainerComponent, editorConfig);
     }
 

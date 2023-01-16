@@ -16,7 +16,7 @@
             </div>
             <div class="col-md-4 col-sm-12">
                 <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
-                <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.whoModified"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:2')"><span (click)="showInfoDrilldownFrom(domain.currentRecord.whoModified, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" (disabled)="!domain.currentRecord.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px;" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"i></i></span>
+                <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.whoModified"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:2')"><span (click)="showInfoDrilldownFrom(domain.currentRecord.whoModified, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" [hidden]="!domain.currentRecord?.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px;" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"i></i></span>
             </div>
         </fieldset>
     </div>
@@ -30,15 +30,15 @@
                         maxlength="50" 
                         [(ngModel)]="domain.currentRecord.personnelId" 
                         (change)="domain.recordIsEdited()" 
-                        (disabled)="isScreenReadOnly() || (domain.currentRecord.tmPersonnelPk > 0 && domain.currentRecord.personnelId && !domain.recordEdited)" 
+                        [disabled]="isScreenReadOnly() || (domain.currentRecord?.tmPersonnelPk > 0 && domain.currentRecord?.personnelId && !domain.recordEdited)" 
                         capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:3')">
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-6 has-feedback">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].LOGIN_ID}}" >{{vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.currentRecord.loginid" (change)="loginIdValModified()" (disabled)="isScreenReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:4')" ><span (click)="!isScreenReadOnly() && openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 58px);top: 20px; width: 20px;" [hidden]="isScreenReadOnly()" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        <span (click)="showInfoDrilldownFrom(domain.currentRecord.loginid, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" (disabled)="!domain.currentRecord.loginid" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px); top: 20px; width: 20px;" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.currentRecord.loginid" (change)="loginIdValModified()" [disabled]="isScreenReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:4')" ><span (click)="!isScreenReadOnly() && openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 58px);top: 20px; width: 20px;" [hidden]="isScreenReadOnly()" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span (click)="showInfoDrilldownFrom(domain.currentRecord.loginid, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" [hidden]="!domain.currentRecord?.loginid" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px); top: 20px; width: 20px;" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
             </div>
@@ -46,13 +46,13 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].FIRST_NAME}}" >{{vari[0].FIRST_NAME}}</label>
-                        <input type="text" class="form-control" [ngClass]="{'required-field': true}" maxlength="80" [(ngModel)]="domain.currentRecord.firstname" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:5')">
+                        <input type="text" class="form-control" [ngClass]="{'required-field': true}" maxlength="80" [(ngModel)]="domain.currentRecord.firstname" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:5')">
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].MIDDLE_INITIAL}}">{{vari[0].MIDDLE_INITIAL}}</label>
-                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()"
+                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()"
                         [(ngModel)]="domain.currentRecord.firstInitial" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].MIDDLE_INITIAL, 'Middle_Initial', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:3')">
                     </div>
@@ -62,7 +62,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].LAST_NAME}}" >{{vari[0].LAST_NAME}}</label>
-                        <input type="text" class="form-control" [ngClass]="{'required-field': true}" maxlength="80" [(ngModel)]="domain.currentRecord.lastname" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:6')">
+                        <input type="text" class="form-control" [ngClass]="{'required-field': true}" maxlength="80" [(ngModel)]="domain.currentRecord.lastname" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:6')">
                     </div>
                 </div>
             </div>
@@ -70,7 +70,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].EMAIL}}" >{{vari[0].EMAIL}}</label>
-                        <input type="text" class="form-control" maxlength="100" [(ngModel)]="domain.currentRecord.email" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:7')">
+                        <input type="text" class="form-control" maxlength="100" [(ngModel)]="domain.currentRecord.email" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:7')">
                     </div>
                 </div>
             </div>
@@ -78,13 +78,13 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].PHONE_NUMBER}}" >{{vari[0].PHONE_NUMBER}}</label>
-                        <input type="text" class="form-control" maxlength="25" [(ngModel)]="domain.currentRecord.phone" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHONE_NUMBER, 'Phone', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:8')">
+                        <input type="text" class="form-control" maxlength="25" [(ngModel)]="domain.currentRecord.phone" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHONE_NUMBER, 'Phone', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:8')">
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].PHONE_EXTENSION}}" >{{vari[0].PHONE_EXTENSION}}</label>
-                        <input type="text" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.phoneExtension" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHONE_EXTENSION, 'Phone_Extension', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:9')">
+                        <input type="text" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.phoneExtension" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHONE_EXTENSION, 'Phone_Extension', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:9')">
                     </div>
                 </div>
             </div>
@@ -92,7 +92,7 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].INSPECTION_STAMP}}" >{{vari[0].INSPECTION_STAMP}}</label>
-                        <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.currentRecord.inspStampId" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_STAMP, 'Inspection_Stamp', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:10')">
+                        <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.currentRecord.inspStampId" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_STAMP, 'Inspection_Stamp', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:10')">
                     </div>
                 </div>
             </div>
@@ -100,8 +100,8 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_TYPE}}" >{{vari[0].PERSONNEL_TYPE}}</label>
-                        <input type="text" class="form-control" [ngClass]="{'required-field': domain.tmSetup.personnelTypeValidate == 'V'}" maxlength="20"  [(ngModel)]="domain.currentRecord.personnelType" (disabled)="isScreenReadOnly() || domain.tmSetup.personnelTypeValidate == 'D'" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_TYPE, 'Personnel_Type', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:11')">
-                        <span (click)="!isScreenReadOnly() && domain.tmSetup.personnelTypeValidate != 'D' && openPersonnelTypeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" [ngClass]="{'required-field': domain.tmSetup?.personnelTypeValidate == 'V'}" maxlength="20"  [(ngModel)]="domain.currentRecord.personnelType" [disabled]="isScreenReadOnly() || domain.tmSetup?.personnelTypeValidate == 'D'" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_TYPE, 'Personnel_Type', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:11')">
+                        <span (click)="!isScreenReadOnly() && domain.tmSetup?.personnelTypeValidate != 'D' && openPersonnelTypeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -109,8 +109,8 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_CLASS}}" >{{vari[0].PERSONNEL_CLASS}}</label>
-                        <input type="text" class="form-control" [ngClass]="{'required-field': domain.tmSetup.personnelClassValidate == 'V'}" maxlength="20"  [(ngModel)]="domain.currentRecord.personnelClass" (disabled)="isScreenReadOnly() || domain.tmSetup.personnelClassValidate == 'D'" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:12')">
-                        <span (click)="!isScreenReadOnly() && domain.tmSetup.personnelClassValidate != 'D' && openPersonnelClassFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" [ngClass]="{'required-field': domain.tmSetup?.personnelClassValidate == 'V'}" maxlength="20"  [(ngModel)]="domain.currentRecord.personnelClass" [disabled]="isScreenReadOnly() || domain.tmSetup?.personnelClassValidate == 'D'" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:12')">
+                        <span (click)="!isScreenReadOnly() && domain.tmSetup?.personnelClassValidate != 'D' && openPersonnelClassFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -118,7 +118,7 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].ASSESSED_BY}}" >{{vari[0].ASSESSED_BY}}</label>
-                        <input type="text" class="form-control" maxlength="20"  [(ngModel)]="domain.currentRecord.assessedBy" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSESSED_BY, 'Assessed_By', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:13')">
+                        <input type="text" class="form-control" maxlength="20"  [(ngModel)]="domain.currentRecord.assessedBy" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSESSED_BY, 'Assessed_By', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:13')">
                     </div>
                 </div>
             </div>
@@ -126,12 +126,12 @@
                 <div class="col-md-5 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                        <input type="text" [ngClass]="{'required-field': domain.tmSetup.workCenterValidate == 'V'}" list="workCenterMRUList" class="form-control" maxlength="30" [(ngModel)]="domain.currentRecord.workCenter" (disabled)="isScreenReadOnly() || domain.tmSetup.workCenterValidate == 'D'" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                        <input type="text" [ngClass]="{'required-field': domain.tmSetup?.workCenterValidate == 'V'}" list="workCenterMRUList" class="form-control" maxlength="30" [(ngModel)]="domain.currentRecord.workCenter" [disabled]="isScreenReadOnly() || domain.tmSetup?.workCenterValidate == 'D'" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:14')" >
                         <datalist id="workCenterMRUList">
                             <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                         </datalist>
-                        <span (click)="!isScreenReadOnly() && domain.tmSetup.workCenterValidate != 'D' && openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span (click)="!isScreenReadOnly() && domain.tmSetup?.workCenterValidate != 'D' && openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -139,13 +139,13 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSESSED}}" >{{vari[0].DATE_ASSESSED}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateAssessed" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_ASSESSED, 'Date_Assessed', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:15')">
+                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateAssessed" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_ASSESSED, 'Date_Assessed', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:15')">
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_HIRED}}" >{{vari[0].DATE_HIRED}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateHired" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_HIRED, 'Date_Hired', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:16')">
+                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateHired" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_HIRED, 'Date_Hired', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:16')">
                     </div>
                 </div>
             </div>
@@ -153,13 +153,13 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_NEXT_ASSESSMENT}}" >{{vari[0].DATE_NEXT_ASSESSMENT}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.nextAssessmentDate" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_NEXT_ASSESSMENT, 'Date_Next_Assessment', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:17')">
+                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.nextAssessmentDate" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_NEXT_ASSESSMENT, 'Date_Next_Assessment', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:17')">
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSIGNED}}" >{{vari[0].DATE_ASSIGNED}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateAssigned" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_ASSIGNED, 'Date_Assigned', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:18')">
+                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateAssigned" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_ASSIGNED, 'Date_Assigned', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:18')">
                     </div>
                 </div>
             </div>
@@ -167,24 +167,24 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_NEXT_ASSESSMENT}}">{{vari[0].DATE_NEXT_ASSESSMENT}}</label>
-                        <input type="date" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.nextAssessmentDate" (disabled)="isScreenReadOnly()">
+                        <input type="date" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.nextAssessmentDate" [disabled]="isScreenReadOnly()">
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSIGNED}}">{{vari[0].DATE_ASSIGNED}}</label>
-                        <input type="date" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.dateAssigned" (disabled)="isScreenReadOnly()">
+                        <input type="date" class="form-control" maxlength="10" [(ngModel)]="domain.currentRecord.dateAssigned" [disabled]="isScreenReadOnly()">
                     </div>
                 </div>
             </div> -->
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].VALID_DRIVER_LICENSE}}" >{{vari[0].VALID_DRIVER_LICENSE}}</label>
-                   <input type="checkbox" tipTrueFalseValue trueValue ="'T'" falseValue ="'F'" [(ngModel)]="domain.currentRecord.validDl" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].VALID_DRIVER_LICENSE, 'Valid_DL', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:19')">
+                   <input type="checkbox" tipTrueFalseValue trueValue ="T"falseValue ="F"[(ngModel)]="domain.currentRecord.validDl" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].VALID_DRIVER_LICENSE, 'Valid_DL', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:19')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DEVELOPMENT_PLAN_CREATED}}" >{{vari[0].DEVELOPMENT_PLAN_CREATED}}</label>
-                    <input type="checkbox" tipTrueFalseValue trueValue ="'T'" falseValue ="'F'" [(ngModel)]="domain.currentRecord.devPlanCreated" (disabled)="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DEVELOPMENT_PLAN_CREATED, 'Development_Plan_Created', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:20')">
+                    <input type="checkbox" tipTrueFalseValue trueValue ="T"falseValue ="F"[(ngModel)]="domain.currentRecord.devPlanCreated" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DEVELOPMENT_PLAN_CREATED, 'Development_Plan_Created', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:20')">
                 </div>
             </div>
         </fieldset>
@@ -194,7 +194,10 @@
             <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
             <div class="row">
                 <div class="col-md-12 col-sm-11">
-                    <dx-html-editor #commentsTextContainer></dx-html-editor>
+                    <dx-html-editor #commentsTextContainer
+                        [(value)]="domain.currentRecord.commentsText"
+                        [readOnly]="isScreenReadOnly()">
+                    </dx-html-editor>
                 </div>
             </div>
         </fieldset>

@@ -19,34 +19,33 @@ import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicCompone
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
 
 @Component({
     selector: 'tm-personnel-master-list',
     templateUrl: './tmPersonnelMasterList.html'
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmPersonnelMasterListService: TmPersonnelMasterListService;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;tmPersonnelMasterListService: TmPersonnelMasterListService;
+    queryArg: QueryBuilderConfig;
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     gridListConfig: TipGridConfig<TmPersonnelDTO>;
     gridListHelper: GridHelper;
     gridListDataSource: TipGridDataSource<any>;
+    tmPersonnelMasterListGridData: TmPersonnelDTO[];
     pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridConfig: TipPivotGridConfig = {};
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
-    tmPersonnelMasterListGridData: TmPersonnelDTO[];
     loadPivotGrid: boolean;
-    queryArg: QueryBuilderConfig;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain,  tipSharedService: TipSharedService) {
-        super('tmPersonnelMasterList', tmPersonnelMasterDomain, tipSharedService);
-        // this.domain = tmPersonnelMasterDomain;
-        // this.tmPersonnelMasterListService = tmPersonnelMasterListService;
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmPersonnelMasterListService: TmPersonnelMasterListService, tipSharedService: TipSharedService) {
+        super('tmPersonnelMasterList', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+        this.domain = tmPersonnelMasterDomain;
+        this.tmPersonnelMasterListService = tmPersonnelMasterListService;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_LIST_PIVOT_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_LIST_GRID_CONTAINER;
@@ -162,14 +161,14 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push({
             "location": "after",
-                "widget":   "dxButton",
-                "options":  {
-                    "hint":    this.vari[0].REFRESH,
-                    "icon":    "refresh",
-                    "onClick": function () {
-                        this.refreshList();
-                    },
-                }
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    this.getVariMessage('REFRESH'),
+                "icon":    "refresh",
+                "onClick": function () {
+                    this.refreshList();
+                },
+            }
         });
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         return gridConfig;
@@ -216,7 +215,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     }
 
     clearQuery(): void {
-        this.domain.qfQuery = null;
+        this.domain.qfQuery = {};
     }
 
     refreshList() {
@@ -248,7 +247,6 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.tmPersonnelMasterListService.getListGridColumns(this.vari[0]);
-
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
