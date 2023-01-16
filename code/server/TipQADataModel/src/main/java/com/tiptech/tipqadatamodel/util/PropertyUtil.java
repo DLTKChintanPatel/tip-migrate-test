@@ -158,10 +158,16 @@ public final class PropertyUtil {
             ObjectNode objectNode = mapper.createObjectNode();
 
             Enumeration enuKeys = properties.keys();
+            /**
+             * We really care about THIRD_PARTY_AUTHENTICATION, TIP_AUTHENTICATION,
+             * SAML_AUTHENTICATION & THIRD_PARTY_AUTHENTICATION_URL properties only.
+             */
             while (enuKeys.hasMoreElements()) {
                 String key = (String) enuKeys.nextElement();
-                String value = properties.getProperty(key);
-                objectNode.put(key, value);
+                if (key.contains("_AUTHENTICATION")) {
+                    String value = properties.getProperty(key);
+                    objectNode.put(key, value);
+                }
             }
             arrayNode.add(objectNode);
         }
