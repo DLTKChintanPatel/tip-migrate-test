@@ -111,6 +111,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.saveData());
         }
+        this.domain.relationDataEdited = false;
     }
 
     // save data
@@ -244,7 +245,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     deleteRecord() {
         if (this.domain.ncType && this.domain.ncType.ncTypePk > 0) {
-            let warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
+            let warningMessage = this.getVariMessage('DELETE_TYPE_WITH_RELATIONS_CONFIRM');
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteNcType();

@@ -223,7 +223,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     saveLocationDataRelation() {
         let data = [];
         let param : NcGeneralDefectDataDTO = {
-            "gfctryDfctRelPk": 0,
+            "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "factoryCode":     this.selectedRelation.factoryCode ? this.selectedRelation.factoryCode.toUpperCase() : null,
             "businessUnit":    this.selectedRelation.businessUnit
         };
@@ -360,14 +360,11 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
-            this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveDefectToFactoryRel(data: NcGeneralDefectDataDTO) {
-        this.domain.recordEdited = false;
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let params : NcGeneralDefectDataDTO = {
@@ -387,20 +384,14 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gfctryDfctRelPk != 0) {
                             this.loadDefectToFactoryData();
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = result.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    if (this.multiSelectFactoryFindForm) {
-                        this.domain.recordEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectFactoryFindForm = false;
-                    }
+                    this.clearFlags();
                     this.defectToFactoryRelationGridData = result.defectFactoryData;
                     this.dataGrid.getGridInstance().refresh();
                 }
@@ -425,7 +416,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
                 }
                 if (!exists) {
                     var DefectFactoryRel = {
-                        "gfctryDfctRelPk":  0,
+                        "gfctryDfctRelPk":  data[i].gfctryDfctRelPk ? data[i].gfctryDfctRelPk : 0,
                         "defectCode":       this.domain.currentSelectedRecord.defectCode,
                         "factoryCode":      data[i].factoryCode,
                         "whoModified":      this.userData.loginId,
@@ -438,24 +429,22 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    if (data[i].gfctryDfctRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectFactoryFindForm = false;
-                    }
+                    this.multiSelectFactoryFindForm = false;
+                    break;
                 }
                 params.defectCode = this.domain.currentSelectedRecord.defectCode;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_FACTORY_CODE;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                this.setParamOnError();
             }
         }
         return exists;
     }
-
-    setParamOnError() {
-        this.domain.recordEdited = true;
+    
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectFactoryFindForm = false;
     }
 }

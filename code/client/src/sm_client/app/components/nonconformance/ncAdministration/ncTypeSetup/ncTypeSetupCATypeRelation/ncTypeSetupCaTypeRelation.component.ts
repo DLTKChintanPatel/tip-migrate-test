@@ -151,7 +151,8 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         for (var i = 0; i < this.caTypeList.length ; i++) {
             if (row.type == this.caTypeList[i].type) {
                 row.typeDesc = this.caTypeList[i].typeDesc;
-                row.businessUnit = this.caTypeList[i].businessUnit;
+                row.businessUnit = this.userData.businessUnit;
+                row.origBusinessUnit = this.caTypeList[i].businessUnit;
                 break;
             } else {
                 row.typeDesc = "";
