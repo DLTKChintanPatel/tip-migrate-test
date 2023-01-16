@@ -1267,6 +1267,9 @@ import { AgentProcessRequestDTO } from './dto/agentProcessRequestDTO.model';
 import { ChangeAgentStatusRequestDTO } from './dto/changeAgentStatusRequestDTO.model';
 import { AgentServersResponseDTO } from './dto/agentServersResponseDTO.model';
 import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
+import { TmSetupUpdateRequestDTO } from './dto/tmSetupUpdateRequestDTO.model';
+import { TmParametersListRequestDTO } from './dto/tmParametersListRequestDTO.model';
+import { TmParametersListResponseDTO } from './dto/tmParametersListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5346,6 +5349,12 @@ export class AngularDataService {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
     }
 
+    updateTmSetup(params: TmSetupUpdateRequestDTO) {
+        return this.doPut<TmSetupUpdateRequestDTO>('cm/updateTmSetup', params);
+    }
 
+    getTmParametersList(params: TmParametersListRequestDTO) {
+        return this.doPut<TmParametersListResponseDTO>('cm/tmParametersList', params);
+    }
 }
 

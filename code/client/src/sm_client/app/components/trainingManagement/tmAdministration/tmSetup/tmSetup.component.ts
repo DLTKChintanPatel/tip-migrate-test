@@ -1,31 +1,38 @@
-// LINT_TAG B073C54EDAAB8CFB28059E3DFAE52489403DD67CE066C4BCD8E83115230B049E
-'use strict';
+import { UIRouter } from "@uirouter/core";
+import angular from "angular";
+import lodash from "lodash";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { cancelAttachmentBars, saveAttachmentBars } from "../../../attachmentBar/attachmentBar";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { TmSetupDomain } from "./tmSetup.domain";
+import { TmSetupService } from "./tmSetup.service";
+import { TmSetupCommonController } from "./tmSetupCommon.controller";
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import $log from 'hlog';
-import TrainingManagementController from '../../trainingManagement.controller';
-import lodash from 'lodash';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
-class TmSetupController extends TrainingManagementController {
-    constructor(tmsetupservice, dataService, $state, tmsetupdomain, $stateParams, $q, $scope) {
-        super('tmSetup', dataService, tmsetupdomain, tmsetupservice, $state, $stateParams, $q, $scope);
-        this.domain = tmsetupdomain;
-        this.Scope = $scope.vm;
-        this.tmParamsScope = $scope;
+@Component({
+    selector: 'tm-setup',
+    templateUrl: './tmsetup.html',
+})
+
+export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{
+    tmSetupService: TmSetupService;
+    domain: TmSetupDomain;
+    warningYesNoMessage: any;
+    softWarningMessageClickYes: () => void;
+    softWarningMessageClickNo: any;
+
+    constructor(tmSetupService: TmSetupService, dataService: DataService, tmSetupDomain: TmSetupDomain,
+            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+
+        super('tmSetup', dataService, uiRouter, tmSetupDomain, tipSharedService);
+
+        this.domain = tmSetupDomain;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.tmSetupService = tmsetupservice;
-        this.vari = this.dataService.returnLanguage();
-        this.$state = $state;
-        this.domain.allAttachmentBarSettings = [];
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
+        this.tmSetupService = tmSetupService;
         $scope.$on('tip:logout', (event) => {
             $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
@@ -40,11 +47,22 @@ class TmSetupController extends TrainingManagementController {
             }
         });
     }
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.allAttachmentBarSettings = [];
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
+            this.vari = this.dataService.returnLanguage();
+        });
+    
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
 
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#tmParamsParentWarningModal" ).modal( "show" );
+            showModal("#tmParamsParentWarningModal")
             return true;
         }
         return false;
@@ -52,18 +70,18 @@ class TmSetupController extends TrainingManagementController {
 
     setRecord ( record ) {
         this.domain.currentSelectedRecord = record;
-        this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.resetFlags();
-        this.tmParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
         this.parentRecordChanged();
-        this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+        this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
     }
 
     dataChanged() {
         this.domain.dataChanged = true;
         this.domain.saveDataDisable = false;
         this.domain.recordNotEditing = false;
-        this.tmParamsScope.$broadcast('RECORD_EDITABLE');
+        this.domain.dispatchEvent("RECORD_EDITABLE");
     }
 
     cancelEdit() {
@@ -71,7 +89,7 @@ class TmSetupController extends TrainingManagementController {
             this.resetFlags();
             if (this.domain.originalGridData.length > 0) {
                 this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
-                this.tmParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+                this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
             } else {
                 this.domain.currentSelectedRecord = {};
             }
@@ -128,13 +146,13 @@ class TmSetupController extends TrainingManagementController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tmsetupSn > 0) {
             if (this.domain.currentSelectedRecord.isActive == 'F') {
                 this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
-                angular.element("#tmParamsYesNoParentWarningModal").modal("show");
+                showModal("tmParamsYesNoParentWarningModal");
                 this.softWarningMessageClickYes = this.dataChanged;
                 this.softWarningMessageClickNo = null;
             } else {
                 this.dataChanged();
             }
-            if (this.$state.current.name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
+            if (this.uiRouter.globals.current.name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
                 this.navToValidationTab();
             }
         } else {
@@ -143,13 +161,13 @@ class TmSetupController extends TrainingManagementController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getTmParametersList( params )
-                .then( data => {
+            this.tmSetupService.getTmParametersList( params )
+                .subscribe( data => {
                     $log.info( 'getTmParametersList: ', data );
-                    if ( data.data.message ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    } else if (data.data.setupList == null || data.data.setupList.length == 0 ) {
+                    if ( data.message ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                        showModal('#warningMess');
+                    } else if (data.setupList == null || data.setupList.length == 0 ) {
                         this.domain.originalGridData = [];
                         this.createNewRecord();
                     }
@@ -188,13 +206,24 @@ class TmSetupController extends TrainingManagementController {
     saveWarningPrompt() {
         if (this.domain.currentSelectedRecord) {
             this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_TM_SETUP;
-            angular.element("#tmParamsYesNoParentWarningModal").modal("show");
+            showModal("#tmParamsYesNoParentWarningModal");
             this.softWarningMessageClickYes = this.saveDataToDb;
             this.softWarningMessageClickNo = null;
         } else {
             this.warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
-            angular.element("#tmParamsParentWarningModal").modal("show");
+            showModal("#tmParamsParentWarningModal");
         }
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText: string ) {
+        let htmlText = memoText;
+        $log.info( 'Original text :' + htmlText );
+        let wrapped = $( "<div>" + htmlText + "</div>" );
+        wrapped.find( "meta" ).remove();
+        wrapped.find( "title" ).remove();
+        memoText = wrapped.html();
+        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        return memoText;
     }
 
     saveDataToDb() {
@@ -205,48 +234,39 @@ class TmSetupController extends TrainingManagementController {
                     "tmSetupRecord": this.domain.currentSelectedRecord,
                     "businessUnit":  this.domain.currentSelectedRecord.businessUnit
                 };
-                this.dataService.updateTmSetup(params).then(data =>{
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#tmParamsParentWarningModal").modal("show");
+                this.tmSetupService.updateTmSetup(params).subscribe(data =>{
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        showModal("#tmParamsParentWarningModal")
                     } else {
-                        if (data.data.tmSetupRecord) {
+                        if (data.tmSetupRecord) {
                             this.resetFlags();
                             if (this.domain.originalGridData.length > 0) {
                                 this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
                                 this.domain.currentSelectedRecord.isActive = "F";
                                 this.domain.originalGridData[0] = angular.copy(this.domain.currentSelectedRecord);
-                                data.data.tmSetupRecord.isActive = "T";
+                                data.tmSetupRecord.isActive = "T";
                                 this.domain.currentRecordIndex = 0;
                                 this.domain.currentSelectedRecord = {};
-                                this.domain.currentSelectedRecord = data.data.tmSetupRecord;
-                                this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+                                this.domain.currentSelectedRecord = data.tmSetupRecord;
+                                this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
                                 this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                                 this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
                             } else {
                                 this.domain.currentRecordIndex = 0;
                                 this.domain.currentSelectedRecord = {};
-                                this.domain.currentSelectedRecord = data.data.tmSetupRecord;
-                                this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+                                this.domain.currentSelectedRecord = data.tmSetupRecord;
+                                this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
                                 this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                                 this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                             }
                             this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
+                            
                         }
                     }
                 });
             }
         });
-    }
-
-    navToValidationTab() {
-        this.$state.go('app.trainingmanagement.tmsetup.tmsetupvalidation');
-    }
-
-    detailedRevisionDate() {
-        if (this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-        }
     }
 
     validateNumberLen(field) {
@@ -260,5 +280,3 @@ class TmSetupController extends TrainingManagementController {
         this.dataChanged();
     }
 }
-
-export default TmSetupController;

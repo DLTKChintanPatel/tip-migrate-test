@@ -1,0 +1,117 @@
+import { Injectable } from "@angular/core";
+import lodash from "lodash";
+import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { TmSetup } from "src/sm_client/app/common/dataservice/domain/tmSetup.model";
+
+export type TmSetupDomainEventTypes = "UPDATE_LANG" | "RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "RECORD_EDITABLE";
+
+export interface ExtendedTmSetup extends TmSetup {
+    revisionDateString?: string;
+}
+
+@Injectable({
+    providedIn: 'root',
+})
+
+export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, any> implements DomainInterface{
+    saveDataDisable: boolean;
+    dataChanged: boolean;
+    currentSelectedRecord: ExtendedTmSetup;
+    originalRecord: ExtendedTmSetup;
+    currentRecordIndex: number;
+    recordNotEditing: boolean;
+    firstLoad: boolean;
+    allAttachmentBarSettings: any[];
+    accessType: string;
+    businessUnit: any;
+    originalSelectedRecord: ExtendedTmSetup;
+    originalGridData: ExtendedTmSetup[];
+    mappedGridData: ExtendedTmSetup[];
+    gridSettings: any;
+    module: any;
+    dataGrid: GridComponent;
+
+    constructor () {
+        super();
+        this.clear();
+        this.saveDataDisable = true;
+        this.dataChanged = false;
+        this.currentSelectedRecord = null;
+        this.originalRecord = null;
+        this.currentRecordIndex = 0;
+        this.recordNotEditing = true;
+        this.firstLoad = true;
+        this.allAttachmentBarSettings = [];
+    }
+    
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
+    }
+
+    clear () {
+        this.currentSelectedRecord = null;
+        this.originalRecord = null;
+        this.currentRecordIndex = 0;
+        this.allAttachmentBarSettings = [];
+    }
+
+    getSelectedListRow() {
+        return this.currentSelectedRecord;
+    }
+
+    setSelectedListRow(currentSelectedRecord) {
+        this.originalRecord = lodash.cloneDeep(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setScreenAccess() {
+        let isEditable = true;
+        if (!this.currentSelectedRecord || this.accessType != 'E' || this.recordNotEditing) {
+            isEditable = false;
+        }
+        return isEditable;
+    }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+
+    getCurrentTmSetupGridResults() {
+        return this.mappedGridData;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    setCurrentGridResults(data: TmSetup[]) {
+        this.mappedGridData = data;
+    }
+
+    setCurrentSelectedRecord(record: TmSetup) {
+        this.originalSelectedRecord = record;
+        this.currentSelectedRecord = record;
+    }
+
+    setCurrentRecordIndex(index: number) {
+        this.currentRecordIndex = index;
+    }
+
+    setGridSetting(gridSettings) {
+        this.gridSettings = gridSettings;
+    }
+
+    getGridSetting() { 
+        return this.gridSettings;
+    }
+
+}
