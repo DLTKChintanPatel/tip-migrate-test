@@ -20,12 +20,9 @@ import {
 })
 
 
-export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
+export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     domain: PartGroupToCommonRelationDomain;
     dataService: DataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    vari:any[];
     riPartGroupToCommmonRelationService: RiPartGroupToCommonRelationService;
     partGroupToCommonRelationDomainEventTypes: PartGroupToCommonRelationDomainEventTypes;
     constructor ( dataService:DataService,uiRouter:UIRouter, ripartgrouptocommonrelationdomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
@@ -33,13 +30,17 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         this.domain = ripartgrouptocommonrelationdomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-
-
-
         super.activate();
+    }
 
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.userData = this.dataService.getUser().getUserData();
         this.validateUnAuthorizedAccess("RIfrmRiPgrpToCrit70");
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     setRecord ( record) : void {
@@ -47,7 +48,6 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         this.domain.dispatchEvent( 'PART_GROUP_RECORD_CHANGED' );
     }
 
-    // Navigation
     prevRecord () : void {
         if ( this.domain.partGroupList && this.domain.partGroupList.length && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
@@ -79,21 +79,9 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
     allowPrev() {
         return this.domain.partGroupList && this.domain.partGroupList.length && this.domain.currentRecordIndex > 0;
     }
-
     allowNext() {
         return this.domain.partGroupList && this.domain.partGroupList.length && this.domain.currentRecordIndex < (this.domain.partGroupList.length - 1);
     }
-    ngOnInit(): void {
-      super.onInit();
-      this.domain.onBusinessUnitUpdated(this.userData);
-    }
-    ngAfterViewInit(): void {
-    }
-
-    ngOnDestroy(): void {
-    }
-
-
 }
 
 

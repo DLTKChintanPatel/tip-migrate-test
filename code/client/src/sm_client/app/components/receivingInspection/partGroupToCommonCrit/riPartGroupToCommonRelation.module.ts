@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxCheckBoxModule } from 'devextreme-angular';
 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';

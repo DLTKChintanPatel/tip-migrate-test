@@ -8,10 +8,7 @@ import {AngularDataService} from "../../../common/dataservice/angularDataService
 })
 export class RiPartGroupToCommonRelationService {
 
-    angularDataService: AngularDataService;
-
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
+    constructor(public  angularDataService: AngularDataService) {
     }
 
 }

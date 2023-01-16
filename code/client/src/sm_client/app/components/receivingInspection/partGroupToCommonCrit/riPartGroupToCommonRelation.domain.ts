@@ -80,7 +80,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     }
 
     setCurrentPartGroupData(data):void {
-        //this.currentRecordIndex = this.partGroupListForUI.findIndex(audit => audit.partGroup === data.partGroup);
+        this.currentRecordIndex = this.partGroupListForUI.findIndex(audit => audit.partGroup === data.partGroup);
         this.currentPartGroupData = data;
     }
     getCurrentRecordIndex():number{
