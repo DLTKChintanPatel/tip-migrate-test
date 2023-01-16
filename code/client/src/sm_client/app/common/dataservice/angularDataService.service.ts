@@ -1294,7 +1294,6 @@ import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResul
 import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
 import { ConditionalFormatDeleteRequestDTO } from './dto/conditionalFormatDeleteRequestDTO.model';
 import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequestDTO.model';
-
 import {RiPartGrpToCommonCritListResponseDTO} from "./dto/RiPartGrpToCommonCritListResponseDTO.model";
 import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "./dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
 import {RiPartGrpToCommonCritListRequestDTO} from "./dto/RiPartGrpToCommonCritListRequestDTO.model";
@@ -1328,6 +1327,10 @@ export class AngularDataService {
 
     returnLanguage(){
         return this.dataService.returnLanguage();
+    }
+
+    getUser() {
+        return this.dataService.getUser();
     }
 
     getDefinedDownloadDirectoryHandle() {
