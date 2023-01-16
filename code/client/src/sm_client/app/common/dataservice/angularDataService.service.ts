@@ -1,3 +1,7 @@
+import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
+import { ViewTransactionDTO } from './dto/viewTransactionDTO.model';
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
@@ -4992,6 +4996,14 @@ export class AngularDataService {
 
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
+    }
+
+    getViewTransactionQueryList(params: QueryRequestDTO) {
+        return this.doPut<ViewTransactionQueryResponseDTO>('tcm/getViewTransactionQueryList', params);
+    }
+
+    getMaterialExpirViewOverrideList(params: MaterialExpirSupOverrideRequestDTO) {
+        return this.doPut<MaterialExpirSupOverrideResponseListDTO>('tcm/getMaterialExpirSupOverrideList', params);
     }
 }
 
