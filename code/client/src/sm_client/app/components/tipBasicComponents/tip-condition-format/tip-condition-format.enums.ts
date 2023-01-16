@@ -8,7 +8,9 @@ export enum CONDITIONAL_FORMAT_OPERATION_GROUPS {
     eventType =      'eventType',
     controlType =    'controlType',
     date =           'date',
-    transactionType ='transactionType'
+    transactionType ='transactionType',
+    escDate =        'escDate',
+    list =           'list'
 };
 
 
@@ -138,6 +140,21 @@ const intervalUseLifeLimitWarn = {
     "columnValue": 'intervalUseLifeLimitWarn'
 }
 
+const ncNextEscDate = {
+    "operation":   'escDate',
+    "columnValue": 'ncNextEscDate'
+}
+
+const ncPriority = {
+    "operation":   'numeric',
+    "columnValue": 'ncPriority'
+}
+
+const ncStatus = {
+    "operation":   'list',
+    "columnValue": 'ncStatus'
+}
+
 export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFormatColumn>> = new Map([
     ["TCM_INVENTORY_MASTER", new Map([
         ["partNumber", partNumberColumn],
@@ -177,6 +194,12 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["intervalUseWarn", intervalUseWarn],
         ["intervalUseLifeLimit", intervalUseLifeLimit],
         ["intervalUseLifeLimitWarn", intervalUseLifeLimitWarn]
+        ])
+    ],
+    ["NC", new Map([
+        ["ncNextEscDate", ncNextEscDate],
+        ["ncPriority", ncPriority],
+        ["ncStatus", ncStatus]
         ])
     ],
 ]);

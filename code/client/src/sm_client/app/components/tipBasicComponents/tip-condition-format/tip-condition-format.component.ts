@@ -13,7 +13,7 @@ import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dat
 import { RowPreparedEvent } from "devextreme/ui/data_grid";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_OPERATION_GROUPS } from './tip-condition-format.enums';
 import moment from 'moment';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
   selector: 'tip-condition-format',
@@ -385,6 +385,75 @@ export class TipConditionFormatComponent implements OnInit {
             return res;
         }
     }
+
+    doesEscDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean  {
+        if (value) {
+            value = dateToFrmtDate(value);
+            return this.nextEscDateProcess(value, crit.operationValue, crit.criteriaValue);
+        } else {
+            return false;
+        }
+    }
+
+    nextEscDateProcess(lval: string, compare: string, rarr: (string | number)[]): boolean {
+        let res = false;
+        for (let i = 0; i < rarr.length; i++) {
+            let val = rarr[i];
+            this.currentDate = new Date();
+            this.currentDate.setHours(0, 0, 0, 0);
+            let currentDate = moment(dateToFrmtDate(this.currentDate));
+            let expirationDate = moment(dateToFrmtDate(lval)).toDate();
+            let updatedDate = currentDate.add(val, 'days').toDate();
+            switch (compare) {
+                case "EQUALS2":
+                    if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                        return true;
+                    }
+                    break;
+                case "NOTEQ2":
+                    if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                        return true;
+                    }
+                    break;
+                case "GTEQ2":
+                    if (updatedDate <= expirationDate) {
+                        return true;
+                    }
+                    break;
+                case "LTEQ2":
+                    if (updatedDate >= expirationDate ) {
+                        return true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return res;
+    }
+
+    doesListCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
+        if (value) {
+            let obj = (crit.criteriaValue as string[]).find((o) => o == value);
+            switch (crit.operationValue) {
+                case "INLIST6":
+                    if (obj) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                case "NOTINLIST6":
+                    if (obj) {
+                        return false;
+                    } else {
+                        return true;
+                    }
+                default:
+                    break;
+            }
+        }
+        return false;
+    }
     
     doesCriteriaMatch(crit: ConditionFormatConditionType, value: any, operationGroup: string): boolean {
         if (value && value instanceof Array) {
@@ -412,6 +481,10 @@ export class TipConditionFormatComponent implements OnInit {
                     return this.doesDateTypeMatch(crit, value);
                 case CONDITIONAL_FORMAT_OPERATION_GROUPS.transactionType:
                     return this.doesTransactionTypeMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.escDate:
+                    return this.doesEscDateCriteriaMatch(crit, value);
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.list:
+                    return this.doesListCriteriaMatch(crit, value);
                 default:
                     break;
             }
@@ -419,8 +492,8 @@ export class TipConditionFormatComponent implements OnInit {
     }
     
     processFormatCriteria<T>(crit: ConditionFormatConditionType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
-        let getter = getterMap[crit.columnValue];
-        let criteriaDefinition: ConditionFormatColumn = conditionalFormatMap[crit.columnValue];
+        let getter = getterMap.get(crit.columnValue);
+        let criteriaDefinition: ConditionFormatColumn = conditionalFormatMap.get(crit.columnValue);
     
         return (getter && criteriaDefinition && criteriaDefinition.operation) ?
             this.doesCriteriaMatch(crit, getter(data), criteriaDefinition.operation) :

@@ -36,7 +36,8 @@ import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent, ConditionalFormatItem } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { ConditionFormatColumn, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent, ConditionalFormatItem } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 
 @Component({
     templateUrl: './ncList.html',
@@ -1022,182 +1023,15 @@ export class NcListComponent extends NonconformanceCommonController implements O
         showModal('#physicalAccountabilityConfirmation');
     }
 
-    // TODO Migration: need to move condition format related codes to condition format util
-    formatRows(e: RowPreparedEvent): void {
-        $log.info("formatRows", e);
-        if (e.rowType == 'data') {
-            for (let i = 0; i < this.formattingConditions.length; i++) {
-                let cf = this.formattingConditions[i];
-                if ( cf.enabled == 'T') {
-                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
-                    //If condition conflicts with each other than later condition will override previous condition
-                    if (appliesToRow && cf.fillColor) {
-                        e.rowElement.style.background = cf.fillColor;
-                        e.rowElement.classList.remove("dx-row-alt");
-                    }
-                    if (appliesToRow && cf.textColor) {
-                        e.rowElement.style.color = cf.textColor;
-                    }
-                }
-            }
-        }
+    formatRows(e: RowPreparedEvent<NcSQMListDTO>) {
+        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get("NC");
+        let getterMap: Map<string, Function> = new Map();
+        getterMap.set(conditionalFormatMap.get("ncNextEscDate").columnValue, (data) => data.nextEscDate);
+        getterMap.set(conditionalFormatMap.get("ncPriority").columnValue, (data) => data.ncPriority);
+        getterMap.set(conditionalFormatMap.get("ncStatus").columnValue, (data) => data.ncStatus);
+        this.conditionFormatComponent.formatGridRows(e, getterMap, "NC");
     }
 
-    processFormatGroup(group: ConditionFormatDetailsType, data: NcSQMListDTO): boolean {
-        $log.info("processFormatGroup", group);
-        let relation = group.relation;
-        let conditions = group.conditions;
-        if (relation == 'AND') {
-            for (let i = 0; i < conditions.length; i++) {
-                let obj = conditions[i];
-                let res: boolean;
-                if (obj.hasOwnProperty('conditions')) {
-                    res = this.processFormatGroup(obj as ConditionFormatDetailsType, data);
-                } else {
-                    res = this.processFormatCriteria(obj as ConditionFormatConditionType, data);
-                }
-                if (!res) {
-                    return false;
-                }
-            }
-            return true;
-        } else {
-            for (let i = 0; i < conditions.length; i++) {
-                let obj = conditions[i];
-                let res: boolean;
-                if (obj.hasOwnProperty('conditions')) {
-                    res = this.processFormatGroup(obj as ConditionFormatDetailsType, data);
-                } else {
-                    res = this.processFormatCriteria(obj as ConditionFormatConditionType, data);
-                }
-                if (res) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-
-    nextEscDateProcess(lval: string, compare: string, rarr: (string | number)[]): boolean {
-        let res = false;
-        for (let i = 0; i < rarr.length; i++) {
-            let val = rarr[i];
-            this.currentDate = new Date();
-            this.currentDate.setHours(0, 0, 0, 0);
-            let currentDate = moment(dateToFrmtDate(this.currentDate));
-            let expirationDate = moment(dateToFrmtDate(lval)).toDate();
-            let updatedDate = currentDate.add(val, 'days').toDate();
-            switch (compare) {
-                case "EQUALS2":
-                    if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                        return true;
-                    }
-                    break;
-                case "NOTEQ2":
-                    if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                        return true;
-                    }
-                    break;
-                case "GTEQ2":
-                    if (updatedDate <= expirationDate) {
-                        return true;
-                    }
-                    break;
-                case "LTEQ2":
-                    if (updatedDate >= expirationDate ) {
-                        return true;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return res;
-    }
-
-    numberProcess(lval: string, compare: string, rarr: (string | number)[]): boolean {
-        let res = false;
-        for (let i = 0; i < rarr.length; i++) {
-            let val = rarr[i];
-            switch (compare) {
-                case "EQUALS":
-                    if (lval == val) {
-                        res = true;
-                    }
-                    break;
-                case "NOTEQ":
-                    if (lval != val) {
-                        res = true;
-                    }
-                    break;
-                case "GTEQ":
-                    if (lval >= val) {
-                        res = true;
-                    }
-                    break;
-                case "LTEQ":
-                    if (lval <= val) {
-                        res = true;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return res;
-    }
-
-    processFormatCriteria(crit: ConditionFormatConditionType, data: NcSQMListDTO): boolean {
-        $log.info("processFormatCriteria: ", crit, data);
-        let arr = crit.criteriaValue;
-        if (isNullOrUndefined(arr)) {
-            return false;
-        }
-        switch (crit.columnValue) {
-            case "ncNextEscDate":
-                if (data.nextEscDate) {
-                    for (let i = 0; i < arr.length; i++) {
-                        let val = arr[i];
-                        if (data.nextEscDate) {
-                            data.nextEscDate = dateToFrmtDate(data.nextEscDate);
-                            return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
-                        }
-                    }
-                } else {
-                    return false;
-                }
-                break;
-            case "ncPriority":
-                if (data.ncDocumentPriority) {
-                    return this.numberProcess(data.ncDocumentPriority, crit.operationValue, arr);
-                } else {
-                    return false;
-                }
-            case "ncStatus":
-                if (data.ncStatus) {
-                    let obj = (arr as string[]).find((o) => o == data.ncStatus);
-                    switch (crit.operationValue) {
-                        case "INLIST6":
-                            if (obj) {
-                                return true;
-                            } else {
-                                return false;
-                            }
-                        case "NOTINLIST6":
-                            if (obj) {
-                                return false;
-                            } else {
-                                return true;
-                            }
-                        default:
-                            break;
-                    }
-                }
-                return false;
-            default:
-                return false;
-        }
-    }
 
     setPivotGridConfig(): void {
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
