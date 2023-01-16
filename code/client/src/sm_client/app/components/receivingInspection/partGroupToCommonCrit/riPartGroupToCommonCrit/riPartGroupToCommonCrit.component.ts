@@ -136,7 +136,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                     this.originalGridData = lodash.cloneDeep(data.partGrpToCommCritList);
                     this.domain.partGroupCritList = lodash.cloneDeep(data.partGrpToCommCritList);
                     this.relationDataEdited = false;
-                    this.dataGrid.getGridInstance().refresh();
+                    this.riPGCritGridDataSource.refreshMapSource();
                     if (this.domain.riPartGroupToCommonCritListGridData.length) {
                         this.domain.currentSelectedRecord = this.domain.riPartGroupToCommonCritListGridData[0];
                         this.changeSelectedRow();
@@ -412,7 +412,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             "isCreating":         true
         };
         this.domain.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
-        this.dataGrid.getGridInstance().refresh();
+        this.riPGCritGridDataSource.refreshMapSource();
         this.domain.currentSelectedRecord = newPartGroupToCommonCrit;
         this.changeSelectedRow();
         this.relationDataEdited = true;
@@ -423,7 +423,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         this.domain.riPartGroupToCommonCritListGridData = lodash.cloneDeep(this.originalGridData);
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.dataGrid.getGridInstance().refresh();
+        this.riPGCritGridDataSource.refreshMapSource();
         if (this.domain.riPartGroupToCommonCritListGridData.length) {
             this.domain.currentSelectedRecord = this.domain.riPartGroupToCommonCritListGridData[0];
             this.changeSelectedRow();
