@@ -699,6 +699,38 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer",
     IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName",
 
+    //MD Repair Order
+  MD_REPAIR_ORDER_LIST_GRID_CONTAINER = "mdRepairOrderListGridContainer",
+  MD_REPAIR_ORDER_LIST_GRID_GENERIC_NAME = "mdRepairOrderListGridGenericName",
+
+  //MD Repair Order Work Orders grid
+  REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = "mdRepairOrderWorkOrdersListGridContainer",
+  REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = "mdRepairOrderWorkOrdersListGridGenericName",
+
+  // Export License grid
+  EXPORT_LICENSE_LIST_GRID_CONTAINER = "exportLicenseListGridContainer",
+  EXPORT_LICENSE_LIST_GENERIC_NAME = "exportLicenseListGridGenericName",
+  AUDIT_EXPORT_LICENSE_GRID_CONTAINER = "auditExportLicenseGridContainer",
+  AUDIT_EXPORT_LICENSE_GRID_GENERIC_NAME = "auditExportLicenseGridGenericName",
+  AUDIT_LOGIN_ID_RELATION_GRID_CONTAINER = "auditLoginIdRelationListGridContainer",
+  AUDIT_LOGIN_ID_RELATION_GRID_GENERIC_NAME = "auditLoginIdRelationGridGenericeName",
+  AUDIT_COUNTRY_CODE_RELATION_GRID_CONTAINER = "auditCountryCodeRelationListGridContainer",
+  AUDIT_COUNTRY_CODE_RELATION_GRID_GENERIC_NAME = "auditCountryCodeRelationGridGenericeName",
+  AUDIT_UPPER_PART_NUM_RELATION_GRID_CONTAINER = "auditUpperPartNumRelListGridContainer",
+  AUDIT_UPPER_PART_NUM_RELATION_GRID_GENERIC_NAME = "auditUpperLevelPartNumberGridGenericeName",
+  AUDIT_LOWER_PART_NUM_RELATION_GRID_CONTAINER = "auditLowerPartNumRelListGridContainer",
+  AUDIT_LOWER_PART_NUM_RELATION_GRID_GENERIC_NAME = "auditLowerLevelPartNumberGridGenericName",
+  EXPORT_LICENSE_COUNTRY_CODE_REL_LIST_GRID_CONTAINER = "exportLicenseCountryCodeRelListGridContainer",
+  EXPORT_LICENSE_COUNTRY_CODE_REL_LIST_GRID_GENERIC_NAME = "exportLicenseCountryCodeRelListGridGenericName",
+  EXPORT_LICENSE_LOGINID_REL_LIST_GRID_CONTAINER = "exportLicenseLoginIdRelListGridContainer",
+  EXPORT_LICENSE_LOGINID_REL_LIST_GRID_GENERIC_NAME = "exportLicenseLoginIdRelListGridGenericName",
+  EXPORT_LICENSE_PART_NUMBER_REL_LIST_GRID_CONTAINER = "exportLicensePartNumberRelListGridContainer",
+  EXPORT_LICENSE_PART_NUMBER_REL_LIST_GRID_GENERIC_NAME = "exportLicensePartNumberRelListGridGenericName",
+  EXPORT_LICENSE_LOWER_PART_NUMBER_REL_LIST_GRID_CONTAINER = "exportLicenseLowerPartNumberRelListGridContainer",
+  EXPORT_LICENSE_LOWER_PART_NUMBER_REL_LIST_GRID_GENERIC_NAME = "exportLicenseLowerPartNumberRelListGridGenericName",
+  EXPORT_LICENSE_BOM_PART_REV_LIST_GRID_CONTAINER = "exportLicenseBomPartRevListGridContainer",
+  EXPORT_LICENSE_BOM_PART_REV_LIST_GRID_GENERIC_NAME = "exportLicenseBomPartRevListGridGenericName",
+
   // RI Warning Recipient
   RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer",
   RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName",
