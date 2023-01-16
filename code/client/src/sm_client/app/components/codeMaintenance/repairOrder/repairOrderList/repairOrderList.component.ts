@@ -24,18 +24,14 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
     gridInfo: CodeMaintenanceGridInfo<GRepairOrders> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(repairOrderListService: RepairOrderListService, dataService: DataService,
-        repairOrderDomain: RepairOrderDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairOrderList", dataService, uiRouter, repairOrderDomain, tipSharedService);
+    constructor(repairOrderListService: RepairOrderListService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
+        super("repairOrderList", repairOrderDomain, tipSharedService);
 
         this.repairOrderListService = repairOrderListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_REPAIR_ORDER_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_REPAIR_ORDER_LIST_GRID_GENERIC_NAME;
-
         this.domain = repairOrderDomain;
-        this.dataService = dataService;
-
+        this.dataService = tipSharedService.dataService;
         this.vari = this.dataService.languageObject;
     }
     

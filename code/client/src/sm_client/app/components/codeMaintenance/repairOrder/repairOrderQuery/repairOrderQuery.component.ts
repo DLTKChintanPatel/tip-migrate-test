@@ -24,18 +24,19 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     vari: any[];
     domain: RepairOrderDomain;
     uiRouter: UIRouter;
+    messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 	@ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     siteCodeList: string[];
 
-    constructor(private repairOrderQueryService: RepairOrderQueryService, dataService: DataService, 
-        repairOrderDomain: RepairOrderDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairOrderQuery", dataService, uiRouter, repairOrderDomain, tipSharedService);
+    constructor(private repairOrderQueryService: RepairOrderQueryService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
+        super("repairOrderQuery", repairOrderDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = repairOrderDomain;
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");

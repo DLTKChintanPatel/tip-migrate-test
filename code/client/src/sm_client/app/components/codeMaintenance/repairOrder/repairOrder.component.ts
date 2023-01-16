@@ -23,15 +23,14 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(private repairOrderService: RepairOrderService, dataService: DataService,
-        repairOrderDomain: RepairOrderDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairOrder", dataService, uiRouter, repairOrderDomain, tipSharedService);
+    constructor(private repairOrderService: RepairOrderService, repairOrderDomain: RepairOrderDomain, private messageDialogBoxService: MessageDialogBoxService,
+        tipSharedService: TipSharedService) {
+        super("repairOrder", repairOrderDomain, tipSharedService);
         this.domain = repairOrderDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

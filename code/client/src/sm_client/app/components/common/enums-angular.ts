@@ -707,14 +707,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer",
     IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName",
 
-    //MD Repair Order
-  MD_REPAIR_ORDER_LIST_GRID_CONTAINER = "mdRepairOrderListGridContainer",
-  MD_REPAIR_ORDER_LIST_GRID_GENERIC_NAME = "mdRepairOrderListGridGenericName",
-
-  //MD Repair Order Work Orders grid
-  REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = "mdRepairOrderWorkOrdersListGridContainer",
-  REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = "mdRepairOrderWorkOrdersListGridGenericName",
-
   // Export License grid
   EXPORT_LICENSE_LIST_GRID_CONTAINER = "exportLicenseListGridContainer",
   EXPORT_LICENSE_LIST_GENERIC_NAME = "exportLicenseListGridGenericName",

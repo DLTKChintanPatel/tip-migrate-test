@@ -4,10 +4,8 @@ import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -33,13 +31,12 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
     repairOrderWorkOrdersListGridConfig: TipGridConfig<any>;
     repairOrderWorkOrdersGridHelper: GridHelper;
 
-    constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, dataService: DataService, 
-        repairOrderDomain: RepairOrderDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairOrderWorkOrders", dataService, uiRouter, repairOrderDomain, tipSharedService);
+    constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
+        super("repairOrderWorkOrders", repairOrderDomain, tipSharedService);
         
         this.repairOrderWorkOrdersService = repairOrderWorkOrdersService;
         this.domain = repairOrderDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.repairOrderWorkOrdersListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER;
         this.repairOrderWorkOrdersListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME;
         this.repairOrderWorkOrdersListData = [];
@@ -59,7 +56,6 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.loadRepairOrderWorkOrdersList(this.domain.currentSelectedRecord);
         this.repairOrderWorkOrdersGridHelper = new GridHelper(this.dataService, this.repairOrderWorkOrdersListGridContainer, 
                 this.repairOrderWorkOrdersListGridGenericName, this.dataGrid.getGridInstance());
         this.loadData();
@@ -128,29 +124,26 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
     }
 
     loadRepairOrderWorkOrdersList (record: GRepairOrders) {
-        return new Promise<void>((resolve, reject) => {
-            if (record.repairNumber) {
-                let params: WorkOrderRepairNumListRequestDTO = {
-                    "repairNumber": record.repairNumber,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.repairOrderWorkOrdersService.getWorkOrderRepairNumList(params).subscribe(data => {
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.originalWorkOrdersGridData = data.workOrderList ? data.workOrderList : [];
-                        this.domain.currentSelectedWorkOrderRecord = this.domain.originalWorkOrdersGridData.length > 0 ? data.workOrderList[0] : {};
-                        this.domain.currentWorkOrderRecordIndex = 0;
-                    }
-                });
-            } else {
-                this.domain.originalWorkOrdersGridData = [];
-                this.domain.currentSelectedWorkOrderRecord = {};
-                this.domain.currentWorkOrderRecordIndex = 0;
-            }
-            resolve();
-        });
+        if (record.repairNumber) {
+            let params: WorkOrderRepairNumListRequestDTO = {
+                "repairNumber": record.repairNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.repairOrderWorkOrdersService.getWorkOrderRepairNumList(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalWorkOrdersGridData = data.workOrderList ? data.workOrderList : [];
+                    this.domain.currentSelectedWorkOrderRecord = this.domain.originalWorkOrdersGridData.length > 0 ? data.workOrderList[0] : {};
+                    this.domain.currentWorkOrderRecordIndex = 0;
+                }
+            });
+        } else {
+            this.domain.originalWorkOrdersGridData = [];
+            this.domain.currentSelectedWorkOrderRecord = {};
+            this.domain.currentWorkOrderRecordIndex = 0;
+        }
     }
   
 }

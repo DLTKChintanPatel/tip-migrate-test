@@ -23,6 +23,7 @@ import lodash from 'lodash';
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
     dataService: DataService;
+    messageDialogBoxService: MessageDialogBoxService;
     domain: RepairOrderDomain;
     uiRouter: UIRouter;
     vari: any[];
@@ -32,13 +33,12 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     record: GRepairOrders;
 
-    constructor(private repairOrderFormViewService: RepairOrderFormViewService, dataService: DataService,
-        repairOrderDomain: RepairOrderDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("repairOrderFormView", dataService, uiRouter, repairOrderDomain, tipSharedService)
+    constructor(private repairOrderFormViewService: RepairOrderFormViewService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
+        super("repairOrderFormView", repairOrderDomain, tipSharedService)
 
         this.domain = repairOrderDomain;
-        this.dataService = dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
         this.domain.record = this.domain.getNewRecord(this.userData);
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");

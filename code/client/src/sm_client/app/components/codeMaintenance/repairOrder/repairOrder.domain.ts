@@ -8,6 +8,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../co
 import lodash from 'lodash';
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
 import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 
 export type RepairOrderDomainEventTypes = DomainEventTypes;
 
@@ -52,17 +53,17 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
             {
                 title:  'QUERY',
                 url:    'query',
-                name:   'query',
+                name:   CODE_MAINTENANCE_TABS.QUERY,
             },
             {
                 title:  'LIST',
                 url:    'list',
-                name:   'list',
+                name:   CODE_MAINTENANCE_TABS.LIST,
             },
             {
                 title:  'REPAIR_ORDER',
                 url:    'formview',
-                name:   'formview',
+                name:   CODE_MAINTENANCE_TABS.FORM_VIEW,
             },
             {
                 title:  'WORK_ORDERS',
