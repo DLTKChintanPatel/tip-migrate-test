@@ -1,4 +1,4 @@
-// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
+// LINT_TAG 434F5A03B4FC1827D426FA37ED9007523ECCEDE01BB5C1C10E83B37F8ED7CB51
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -49,7 +49,7 @@ import './traceableConfiguration/traceableConfiguration';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
-import './partGroupToCommonRelation/partGroupToCommonRelation';
+//import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
@@ -222,7 +222,6 @@ export default angular.module('app.components', [
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     'app.operationtocommonrelation',
-    'app.partgrouptocommonrelation',
     'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
     'app.datasegment',
