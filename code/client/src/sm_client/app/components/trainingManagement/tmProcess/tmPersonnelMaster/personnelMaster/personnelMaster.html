@@ -139,13 +139,33 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSESSED}}" >{{vari[0].DATE_ASSESSED}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateAssessed" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_ASSESSED, 'Date_Assessed', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:15')">
+                        <tip-date-field
+                            [readOnly]="isScreenReadOnly()"
+                            [(value)]="domain.currentRecord.dateAssessed"
+                            (onValueChanged)="domain.recordIsEdited()"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            type="date"
+                            showMessageInModal="true"
+                            [cssClassMap]="{'form-control': true}"
+                            (focus)="helpModalListener(vari[0].DATE_ASSESSED, 'Date_Assessed', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:15')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_HIRED}}" >{{vari[0].DATE_HIRED}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateHired" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_HIRED, 'Date_Hired', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:16')">
+                        <tip-date-field
+                            [readOnly]="isScreenReadOnly()"
+                            [(value)]="domain.currentRecord.dateHired"
+                            (onValueChanged)="domain.recordIsEdited()"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            type="date"
+                            showMessageInModal="true"
+                            [cssClassMap]="{'form-control': true}"
+                            (focus)="helpModalListener(vari[0].DATE_HIRED, 'Date_Hired', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:16')">
+                        </tip-date-field>
                     </div>
                 </div>
             </div>
@@ -153,13 +173,35 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_NEXT_ASSESSMENT}}" >{{vari[0].DATE_NEXT_ASSESSMENT}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.nextAssessmentDate" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_NEXT_ASSESSMENT, 'Date_Next_Assessment', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:17')">
+                        <tip-date-field
+                            [readOnly]="isScreenReadOnly()"
+                            [(value)]="domain.currentRecord.nextAssessmentDate"
+                            (onValueChanged)="domain.recordIsEdited()"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            type="date"
+                            showMessageInModal="true"
+                            [cssClassMap]="{'form-control': true}"
+                            (focus)="helpModalListener(vari[0].DATE_NEXT_ASSESSMENT, 'Date_Next_Assessment', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:17')">
+                        </tip-date-field>
+
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSIGNED}}" >{{vari[0].DATE_ASSIGNED}}</label>
-                        <input type="date" class="form-control"  [(ngModel)]="domain.currentRecord.dateAssigned" [disabled]="isScreenReadOnly()" (change)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DATE_ASSIGNED, 'Date_Assigned', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:18')">
+                        <tip-date-field
+                            [readOnly]="isScreenReadOnly()"
+                            [(value)]="domain.currentRecord.dateAssigned"
+                            (onValueChanged)="domain.recordIsEdited()"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            type="date"
+                            showMessageInModal="true"
+                            [cssClassMap]="{'form-control': true}"
+                            (focus)="helpModalListener(vari[0].DATE_ASSIGNED, 'Date_Assigned', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:18')">
+                        </tip-date-field>
+
                     </div>
                 </div>
             </div>
