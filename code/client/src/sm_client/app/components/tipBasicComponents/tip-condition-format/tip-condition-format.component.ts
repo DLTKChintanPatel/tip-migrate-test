@@ -523,9 +523,8 @@ export class TipConditionFormatComponent implements OnInit {
     /**
      * will paint the row (e) with background and forground color if the row match the conditions of conditional formatting
      * @param {RowPreparedEvent} e row details that passed in GridConfig.onRowPrepared, must contain rowType, data and rowElement attributes
-     * @param {Array} formattingConditions the conditional formats available, usually the conditional formattings directive will save the value in its parent scope with the same name. So in parent scope, this.formattingConditions will contains this list
      * @param {Map<String, *>} getterMap a map that will contain the getter for each different type of condition/criteria available for that condition format setup
-     * @param {Map<String, {operation: String}>} conditionalFormatMap a map that will contain the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
+     * @param {string} conditionalFormatMapKey the string key to the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
      */
     formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string): void {
         let formattingConditions = this.conditionFormatListComponent.getFormattingConditions();
