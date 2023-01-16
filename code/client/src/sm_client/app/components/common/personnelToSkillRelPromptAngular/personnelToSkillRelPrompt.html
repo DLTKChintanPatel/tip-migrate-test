@@ -42,9 +42,6 @@
                                 <div class="col-md-6 col-sm-6">
                                     <input type="radio" value="U" [(ngModel)]="updateType"> <label>{{vari[0].UPDATE_SKILLS_TO_NEW_RELATION}}</label>
                                 </div>
-                                <!-- <div class="col-md-4 col-sm-4">
-                                    <input type="radio" value="C" [(ngModel)]="updateType"> <label>{{vari[0].CLONE_ALL_SKILLS_FOR_NEW_RELATION}}</label>
-                                </div> -->
                                 <div class="col-md-6 col-sm-6">
                                     <input type="radio" value="D" [(ngModel)]="updateType"> <label>{{vari[0].DO_NOT_UPDATE_SKILL_RELATION}}</label>
                                 </div>
@@ -69,8 +66,8 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" attr.titlee="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-primary" attr.titlee="{{vari[0].OK}}" (click)="updateRelation()">{{vari[0].OK }}</button>
+                        <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="updateRelation()">{{vari[0].OK }}</button>
                     </div>
                 </div>
             </div>

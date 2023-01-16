@@ -1,6 +1,6 @@
 // LINT_TAG 2E6C0E5B563ADB6F8E030425FD5D04ED6FD6528D69C281A53D09954312BC6B40
 'use strict';
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -10,39 +10,36 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import { MESSAGE_DIALOG_BOX } from '../enums-angular';
 import { SkillRelationListByPersonnelCommonRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
+import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
 
 @Component({
     selector: 'tip-personnel-to-skill-rel-prompt',
     templateUrl: './personneltoskillrelprompt.html'
 })
-export class PersonnelToSkillRelPromptComponent implements OnInit, AfterViewInit  {
-    @Input() lang: any;
+export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
+    @Input() vari: any;
     @ViewChild('personnelToSkillRelationRelUpdatePrompt') personnelToSkillRelationRelUpdatePrompt: ElementRef; 
     @ViewChild(GridComponent) materialExpirationWarningMessageGridComponent: GridComponent;
     name: string;
     tipSharedService: TipSharedService;
     skillRelationListGridContainer: string;
-    skillRelationListGridConfig: TipGridConfig<any>;
-    skillRelationListGridData: any[];
+    skillRelationListGridConfig: TipGridConfig<SkillRelationRecord>;
+    skillRelationListGridData: SkillRelationRecord[];
     updateType: string;
-    includeHistory: any;
+    includeHistory: boolean;
     businessUnit: string;
     pisn: number;
     currentLoginId: string;
     updatedLoginId: string;
     currentPersonnelId: string;
     updatedPersonnelId: string;
-    vari: any;
     
     constructor(tipSharedService: TipSharedService) {
         this.tipSharedService = tipSharedService;
         this.name = 'personnelToSkillRelPrompt';
         this.skillRelationListGridContainer = 'skillRelationListGridContainer';
         this.skillRelationListGridData = [];
-    }
-
-    ngOnInit(): void {
-        this.vari = this.tipSharedService.dataService.returnLanguage();
     }
 
     ngAfterViewInit(): void {
@@ -56,7 +53,7 @@ export class PersonnelToSkillRelPromptComponent implements OnInit, AfterViewInit
 
     getSkillRelationListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.skillRelationListGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.getSkillRelationListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getSkillRelationListGridColumns();
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -71,61 +68,61 @@ export class PersonnelToSkillRelPromptComponent implements OnInit, AfterViewInit
         return gridConfig;
     }
 
-    getSkillRelationListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    getSkillRelationListGridColumns(): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL'],
+                "caption":   this.vari[0]['SKILL_LEVEL'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillReq',
-                "caption":   lang['SKILL_REQUIRED'],
+                "caption":   this.vari[0]['SKILL_REQUIRED'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   lang['DESCRIPTION'],
+                "caption":   this.vari[0]['DESCRIPTION'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
-                "caption":   lang['DATE_SKILL_OBTAINED'],
+                "caption":   this.vari[0]['DATE_SKILL_OBTAINED'],
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
                 "dataType":  'date',
-                "caption":   lang['DATE_SKILL_EXPIRES'],
+                "caption":   this.vari[0]['DATE_SKILL_EXPIRES'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
                 "dataType":  'date',
-                "caption":   lang['DATE_EXTENDED'],
+                "caption":   this.vari[0]['DATE_EXTENDED'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'reasonModified',
-                "caption":   lang['REASON_FOR_REVISION'],
+                "caption":   this.vari[0]['REASON_FOR_REVISION'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'testScore',
-                "caption":   lang['TEST_SCORE'],
+                "caption":   this.vari[0]['TEST_SCORE'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateTested',
                 "dataType":  'date',
-                "caption":   lang['DATE_TESTED'],
+                "caption":   this.vari[0]['DATE_TESTED'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'testResult',
-                "caption":   lang['TEST_RESULT'],
+                "caption":   this.vari[0]['TEST_RESULT'],
             }
         ];
         return columns;
@@ -144,7 +141,7 @@ export class PersonnelToSkillRelPromptComponent implements OnInit, AfterViewInit
             .pipe(map(response => response.body))
             .subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0].data.message ? this.vari[0].data.message : data.message;
+                    let warningMessage = getVariMessage(this.vari, data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     hideModal(this.personnelToSkillRelationRelUpdatePrompt.nativeElement);
@@ -174,7 +171,7 @@ export class PersonnelToSkillRelPromptComponent implements OnInit, AfterViewInit
                 .pipe(map(response => response.body))
                 .subscribe(data =>{
                     if (data.message) {
-                        let warningMessage = this.vari[0].data.message ? this.vari[0].data.message : data.message;
+                        let warningMessage = getVariMessage(this.vari, data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.skillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
