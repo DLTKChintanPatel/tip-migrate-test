@@ -1259,6 +1259,17 @@ import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropD
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import { ExportLicenseAuditTrailListResponseDTO } from './dto/exportLicenseAuditTrailListResponseDTO.model';
+import { ExportLicenseGetRequestDTO } from './dto/exportLicenseGetRequestDTO.model';
+import { ExportLicenseGetResponseDTO } from './dto/exportLicenseGetResponseDTO.model';
+import { ExportLicenseListDTO } from './dto/exportLicenseListDTO.model';
+import { ExportLicenseQueryRequestDTO } from './dto/exportLicenseQueryRequestDTO.model';
+import { ExportLicenseUpdateRequestDTO } from './dto/exportLicenseUpdateRequestDTO.model';
+import { ExportLicenseUpdateResponseDTO } from './dto/exportLicenseUpdateResponseDTO.model';
+import { SnBomLowerRequestDTO } from './dto/snBomLowerRequestDTO.model';
+import { SnBOMResponseListDTO } from './dto/snBOMResponseListDTO.model';
+import { TcBOMUpperRequestDTO } from './dto/tcBOMUpperRequestDTO.model';
+import { TcBOMUpperResponseDTO } from './dto/tcBOMUpperResponseDTO.model';
 import { AgentsInfoRequestDTO } from './dto/agentsInfoRequestDTO.model';
 import { AgentInfoListResponseDTO } from './dto/agentInfoListResponseDTO.model';
 import { UpdateAgentStatusViewRequestDTO } from './dto/updateAgentStatusViewRequestDTO.model';
@@ -1270,7 +1281,15 @@ import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
 import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
 import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
 import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
+import { ConditionalFormatListRequestDTO } from './dto/conditionalFormatListRequestDTO.model';
+import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResultDTO.model';
+import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
+import { ConditionalFormatDeleteRequestDTO } from './dto/conditionalFormatDeleteRequestDTO.model';
+import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequestDTO.model';
 
+import {RiPartGrpToCommonCritListResponseDTO} from "./dto/RiPartGrpToCommonCritListResponseDTO.model";
+import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "./dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
+import {RiPartGrpToCommonCritListRequestDTO} from "./dto/RiPartGrpToCommonCritListRequestDTO.model";
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2849,7 +2868,7 @@ export class AngularDataService {
     listFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseListDTO>("cm/getFederalSupplyClassification", params);
     }
-    
+
     saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
     }
@@ -2941,7 +2960,7 @@ export class AngularDataService {
     deleteWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/deleteWorkDay', params);
     }
-    
+
     saveWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/saveWorkDay', params);
     }
@@ -3199,7 +3218,7 @@ export class AngularDataService {
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
-    
+
     getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
@@ -4229,7 +4248,7 @@ export class AngularDataService {
     deleteCaSubscriptionRelation(params: CaSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>('subscription/deleteCaSubscriptionRelation', params);
     }
-    
+
     saveCaSubscriptionRelation(params: CaSubscriptionSaveRequestDTO) {
         return this.doPut<BaseDTO>('subscription/saveCaSubscriptionRelation', params);
     }
@@ -4960,7 +4979,7 @@ export class AngularDataService {
     getTraceableBOMDrilldown(params: TcBOMDrilldownRequestDTO) {
         return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMDrilldown', params);
     }
-    
+
     getMemoAudit(memoRequestDto: MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -5031,7 +5050,7 @@ export class AngularDataService {
     createUpdateDeleteNcTypeToDispCodeList(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcTypeToDispCodeList', params);
     }
-    
+
     saveAndCleanupNc(params: NonconformanceCleanupRequestDTO, cleanup: boolean) {
         if (cleanup) {
             return this.doSyncPut<BaseDTO>('nc/cleanup', params);
@@ -5070,7 +5089,7 @@ export class AngularDataService {
     ncMultiCreate(params: CreateMultiNcDTO) {
         return this.doPut<CreateMultiNcDTO>('nc/multicreate', params);
     }
-    
+
     getSrProcessCodes() {
         return this.doPut<ProcessCodeListDTO>('supplierMaster/processCodes');
     }
@@ -5114,6 +5133,7 @@ export class AngularDataService {
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
+    
     getEventList(params: EventListRequestDTO ) {
         return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }
@@ -5235,7 +5255,7 @@ export class AngularDataService {
 
     getLetterSetupList(params: BaseRequestDTO) {
         return this.doPut<SupplierCommunicationResponseDTO>('supplierCommunication/getLetterSetupList', params);
-    
+
     }
 
     getCommonRelationList(params: GtCommToCritRequestDTO) {
@@ -5263,11 +5283,11 @@ export class AngularDataService {
     }
 
     saveMultipleIpCommToCommonCriteria(params: IpCommodityToCommonCritListRequestDTO) {
-        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));   
+        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
     getIpCommodityToCommonCriteriaList(params: IpCommodityToCommonCritRequestDTO) {
-        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));   
+        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));
 
     }
 
@@ -5334,6 +5354,30 @@ export class AngularDataService {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
 
+    saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
+        return this.doPut<ExportLicenseUpdateResponseDTO>('exportLicense/update', params);
+    }
+
+    getExportLicenseQueryResult(params: ExportLicenseQueryRequestDTO) {
+        return this.doPut<ExportLicenseListDTO>('exportLicense/query', params);
+    }
+
+    getTraceableBOMUpper(params: TcBOMUpperRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpper', params);
+    }
+
+    getAllLowerLevelPartList(params: SnBomLowerRequestDTO) {
+        return this.doPut<SnBOMResponseListDTO>('tc/getSnBOMLower', params);
+    }
+
+    getExportLicenseData(params: ExportLicenseGetRequestDTO) {
+        return this.doPut<ExportLicenseGetResponseDTO>('exportLicense/get', params);
+    }
+
+    getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
+        return this.doPut<ExportLicenseAuditTrailListResponseDTO>('exportLicense/auditTrailList', params);
+    }
+
     getAgentDetail(params: AgentsInfoRequestDTO) {
         return this.doPut<AgentInfoListResponseDTO>('interface/getAgentDetail', params);
     }
@@ -5355,9 +5399,32 @@ export class AngularDataService {
     }
 
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
-        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
     }
 
+    riPartGrpToCommonCritSaveOrUpdate(params: RiPartGrpToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/riPartGrpToCommonCritSaveOrUpdate', params);
+    }
+    getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
+    }
+
+    // Conditional Format
+    getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params: ConditionalFormatDeleteRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/delete', params);
+    }
+    
+    saveConditionalFormat(params: ConditionalFormatSaveRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params: ConditionalFormatListRequestDTO) {
+        return this.doPut<ConditionalFormatSetupResultDTO>('condformat/getSetup', params);
+    }
 
 }
 
