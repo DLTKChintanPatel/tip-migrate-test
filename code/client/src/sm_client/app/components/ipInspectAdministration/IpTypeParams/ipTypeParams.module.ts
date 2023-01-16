@@ -6,7 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { IpTypeParams }  from './ipTypeParams.component';
 import { ipTypeParamsState } from './ipTypeParams.state';
 import { IpTypeParamsListModule } from './ipTypeParamsList/ipTypeParamsList.module';
-// import { IpTypeParamsActivationModule } from './ipTypeParamsActivation/ipTypeParamsActivation.module';
+import { IpTypeParamsActivationModule } from './ipTypeParamsActivation/ipTypeParamsActivation.module';
 // import { IpTypeParamsIntegrationModule } from './ipTypeParamsIntegration/ipTypeParamsIntegration.module';
 // import { IpTypeParamsCodeUsageModule } from './ipTypeParamsCodeUsage/ipTypeParamsCodeUsage.module';
 // import { IpTypeParamsPopupModule } from './ipTypeParamsPopup/ipTypeParamsPopup.module';
@@ -34,7 +34,7 @@ import { IpTypeParamsListModule } from './ipTypeParamsList/ipTypeParamsList.modu
       ]
     }),
     IpTypeParamsListModule,
-    // IpTypeParamsActivationModule,
+    IpTypeParamsActivationModule,
     // IpTypeParamsIntegrationModule,
     // IpTypeParamsCodeUsageModule,
     // IpTypeParamsPopupModule,

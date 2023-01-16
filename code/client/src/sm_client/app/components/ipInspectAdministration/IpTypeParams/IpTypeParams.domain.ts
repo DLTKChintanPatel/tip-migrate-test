@@ -61,6 +61,8 @@ export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes
     selectedListRow: any;
     originalRecord: any;
 
+    allowIpTypeValidation: boolean;
+
     constructor () {
         super();
         this.newQueryExecuted = false;
@@ -85,6 +87,7 @@ export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes
         // this.localizationService = {};
         this.saveDataWarningModalActive = false;
         this.gridSettings = {};
+        this.allowIpTypeValidation = false;
     }
 
     clear () {
@@ -97,6 +100,7 @@ export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes
         this.allAttachmentBarSettings = [];
         this.allAttachmentBars = [];
         this.gridSettings = {};
+        this.allowIpTypeValidation = false;
     }
 
     onBusinessUnitUpdated(userData: any) {
