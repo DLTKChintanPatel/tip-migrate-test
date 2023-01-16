@@ -71,6 +71,7 @@ import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGe
 import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
+import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.module";
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
@@ -155,6 +156,7 @@ import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCo
     TcSessionVariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
+    RepairOrderModule,
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
