@@ -5196,7 +5196,6 @@ export class AngularDataService {
         return this.doPut<ImSetupResponseDTO>('tcm/getImSetup', params);
     }
 
-
     getCaReportTypeList(params: CaReportTypeRelRequestDTO) {
         return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaReportTypeList', params);
     }
@@ -5360,6 +5359,13 @@ export class AngularDataService {
 
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
+    }
+
+    riPartGrpToCommonCritSaveOrUpdate(params: RiPartGrpToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/riPartGrpToCommonCritSaveOrUpdate', params);
+    }
+    getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
     }
 
 
