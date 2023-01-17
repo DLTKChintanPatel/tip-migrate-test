@@ -16,8 +16,6 @@ import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice
 import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DropDownObjectType } from 'src/sm_client/app/types/utils';
-
 @Component({
 	selector: 'ip-type-params',
     templateUrl: './ipTypeParams.html'
@@ -28,8 +26,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     dataService: DataService;
-    messageTypeArray: DropDownObjectType[];
-    validateOptions: DropDownObjectType[];
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
             tipSharedService: TipSharedService) {
@@ -51,7 +47,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
             this.initLanguage();
         }
 
-        this.messageTypeArray = [ {
+        this.domain.messageTypeArray = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
@@ -62,7 +58,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
             "name": this.vari[0].NMP_PREVENT
         } ];
 
-        this.validateOptions = [ {
+        this.domain.validateOptions = [ {
             "id":   'O',
             "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
         }, {
@@ -247,7 +243,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
             this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
             this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
             this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
-            this.domain.selectedListRow.labelSn = this.domain.selectedListRow.labelSn === '1' ? 1 : 0;
             let params: IpTypeSaveDeleteRequestDTO = {
                 "ipTypeRecord":   this.domain.selectedListRow,
                 "businessUnit":   this.domain.selectedListRow.businessUnit,
@@ -362,9 +357,9 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.createWorkorderTransRecord = "T";
         this.domain.selectedListRow.critInstHeaderToNc = "T";
         this.domain.selectedListRow.critInstToNc = "T";
-        this.domain.selectedListRow.critRemrkHeaderToNc = "T";
+        this.domain.selectedListRow.critRmrkHeaderToNc = "T";
         this.domain.selectedListRow.critRmrkToNc = "T";
-        this.domain.selectedListRow.cricAutoSaveFreq = 1;
+        this.domain.selectedListRow.critAutoSaveFreq = 1;
         this.domain.selectedListRow.country = "USA";
         this.domain.selectedListRow.defaultManProcRefToWo = "F";
         this.domain.selectedListRow.defaultReportLayout = "S";
@@ -392,7 +387,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.hostOrderNumValidate = "O";
         this.domain.selectedListRow.ipTypePk = 0;
         this.domain.selectedListRow.labelPrompt = "F";
-        this.domain.selectedListRow.labelSn = "0";
+        this.domain.selectedListRow.labelSn = 0;
         this.domain.selectedListRow.locationValidate = "O";
         this.domain.selectedListRow.lockInspectedBy = "F";
         this.domain.selectedListRow.lockManProcRef = "F";
@@ -420,7 +415,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.reqInspectRemarkAttach = "T";
         this.domain.selectedListRow.rnmbrValidate = "N";
         this.domain.selectedListRow.rstatus = "A";
-        this.domain.selectedListRow.rStatus = "A";
         this.domain.selectedListRow.salesOrdLineNumValidate = "O";
         this.domain.selectedListRow.salesOrdNumValidate = "O";
         this.domain.selectedListRow.saveNumInIpSpc = "F";
@@ -446,7 +440,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.prevFailCritFaiComplete = "F";
         this.domain.selectedListRow.noCritCmnt1 = "No Inspection Criteria Exists for this Inspection";
         this.domain.selectedListRow.noCritCmnt2 = "Please contact your Supervisor";
-        this.domain.selectedListRow.statusRequried = "T";
+        this.domain.selectedListRow.statusRequired = "T";
         this.domain.selectedListRow.critRmrkHeaderToNc = "T";
         this.domain.selectedListRow.gageValidate = "O";
         $( "#ipTypeComments" ).html( "" );

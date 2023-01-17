@@ -118,7 +118,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     listGetGridConfig( ) {
-        // let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipTypeParamsListGridContainer);
         gridConfig.columns = this.ipTypeParamsListService.getIpTypeListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -171,7 +170,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
                     } 
                 } else {
                     this.messageDialogBoxService.show("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    // e.preventDefault();
                 }
             }
         };
@@ -183,8 +181,8 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     changeSelectedRow() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.selectedListRow, false);
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.selectedListRow as any[], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.getCurrentRecordIndex(), this.domain.getSelectedListRow());
     }
 
@@ -195,7 +193,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     clearGridSelection() {
         this.domain.currentIpTypeParamsRecordIndex = -1;
         this.domain.setSelectedListRow(null);
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.domain.dataGrid.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);

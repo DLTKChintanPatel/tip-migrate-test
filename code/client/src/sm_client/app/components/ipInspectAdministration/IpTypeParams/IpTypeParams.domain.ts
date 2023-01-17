@@ -7,6 +7,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DropDownObjectType } from 'src/sm_client/app/types/utils';
 import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -64,6 +65,8 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     originalRecord: IpType;
 
     allowIpTypeValidation: boolean;
+    messageTypeArray: DropDownObjectType[];
+    validateOptions: DropDownObjectType[];
 
     constructor () {
         super();
@@ -90,6 +93,10 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.saveDataWarningModalActive = false;
         this.gridSettings = {};
         this.allowIpTypeValidation = false;
+
+        // Initialize Only
+        this.messageTypeArray = [];
+        this.validateOptions = [];
     }
 
     clear () {
