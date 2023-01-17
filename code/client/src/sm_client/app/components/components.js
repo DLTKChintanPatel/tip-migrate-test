@@ -1,4 +1,4 @@
-// LINT_TAG CCB0D451A474235892CD4019665F826D337C95F288DA907152808714D6E504E7
+// LINT_TAG C4830E5379765CD914EC54FE5D7734CA38374343FD1F33291E8D9247BBF700AC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -48,7 +48,7 @@ import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
-import './operationToCommonRelation/operationToCommonRelation';
+//import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
@@ -221,7 +221,7 @@ export default angular.module('app.components', [
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
-    'app.operationtocommonrelation',
+    //'app.operationtocommonrelation',
     'app.partgrouptocommonrelation',
     // 'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
