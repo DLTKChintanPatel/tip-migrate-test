@@ -778,6 +778,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // RI > Default Criteria
     RI_DEFAULT_CRITERIA_LIST_GRID_GENERIC_NAME = "riDefaultCriteriaListGridGenericName",
     RI_DEFAULT_CRITERIA_LIST_GRID_CONTAINER = "riDefaultCriteriaListGridContainer",
+  // NC > Factory To Disposition Code 
+  FACTORY_TO_DISPOSITION_GRID_CONTAINER = "factoryToDispositionGridContainer",
+  FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME = "factoryToDispositionGridGenericName",
+  FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER = "factoryToDispositionRelationGridContainer",
+  FACTORY_TO_DISPOSITIO_RELATION_GRID_GENERIC_NAME = "factoryToDispositionRelationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

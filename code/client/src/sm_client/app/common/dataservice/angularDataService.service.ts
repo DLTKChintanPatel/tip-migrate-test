@@ -1321,6 +1321,9 @@ import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
 import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
+import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5549,5 +5552,16 @@ export class AngularDataService {
     updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
     }
-}
 
+    getFactoryDispCommentsData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
+    }
+
+    deleteFactoryToDispositionComment(params: FactoryDispCommentlRelDeleteRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/deleteFactoryToDispositionComment', params);
+    }
+
+    saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
+    }
+}
