@@ -75,15 +75,14 @@ export class IpTypeParamsCommonController extends BaseComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
-                if ( (this.domain.dataChanged || this.isLanguageEdited()) 
-                    && (!transitionInfo.goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig') 
-                    && !transitionInfo.goingToState.includes("iptypeparams"))) {
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
-                    doLogout = false;
+                    return false;
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
@@ -92,12 +91,11 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });
-                        doLogout = false;
+                        return false;
                     } else {
                         this.hasSavedAttachmentBars = false;
                     }
                 }
-                doLogout = true;
                 break;
             case "tip:download":
                 doLogout = false;
@@ -109,6 +107,15 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    checkShouldPreventStateChange(transitionInfo) {
+        let goingToState = transitionInfo.goingToState;
+        let shouldPreventStateChange = this.domain.dataChanged || this.isLanguageEdited();
+        shouldPreventStateChange = shouldPreventStateChange 
+                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig')
+                    && !goingToState.includes("iptypeparams"))
+        return shouldPreventStateChange;
     }
 }
 

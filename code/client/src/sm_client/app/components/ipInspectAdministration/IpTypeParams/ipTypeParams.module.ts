@@ -12,7 +12,7 @@ import { IpTypeParamsCodeUsageModule } from './ipTypeParamsCodeUsage/ipTypeParam
 import { IpTypeParamsValidationModule } from './ipTypeParamsValidation/ipTypeParamsValidation.module';
 import { IpTypeParamsCriteriaModule } from './ipTypeParamsCriteria/ipTypeParamsCriteria.module';
 import { IpTypeParamsDefaultModule } from './ipTypeParamsDefault/ipTypeParamsDefault.module';
-// import { IpTypeParamsCommentsModule } from './ipTypeParamsComments/ipTypeParamsComments.module';
+import { IpTypeParamsCommentsModule } from './ipTypeParamsComments/ipTypeParamsComments.module';
 // import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsUiConfig.module';
 
 @NgModule({
@@ -31,7 +31,7 @@ import { IpTypeParamsDefaultModule } from './ipTypeParamsDefault/ipTypeParamsDef
     IpTypeParamsValidationModule,
     IpTypeParamsCriteriaModule,
     IpTypeParamsDefaultModule,
-    // IpTypeParamsCommentsModule,
+    IpTypeParamsCommentsModule,
     // IpTypeParamsUiConfigModule,
   ],
   declarations: [ IpTypeParams ],

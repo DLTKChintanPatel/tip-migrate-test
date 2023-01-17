@@ -187,7 +187,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
             if (rowIndex > -1) {
                 this.domain.ipTypeParamsGridData[rowIndex] = this.domain.selectedListRow;
             }
-            this.domain.localizationService.cancelChanges();
+            this.domain.localizationService?.cancelChanges();
             this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
             this.domain.dispatchEvent('RECORD_CHANGED_CHILD');
         });
