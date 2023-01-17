@@ -67,6 +67,8 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String primarySecurityGroup;
     private boolean samlUser;
     private Map<String, String> userParameters;
+
+    private String passPhrase;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -478,5 +480,12 @@ public class UserLoginResponseDTO extends BaseDTO {
                 
             return strBu.toString(); 
     }
-    
+
+    public String getPassPhrase() {
+        return passPhrase;
+    }
+
+    public void setPassPhrase(String passPhrase) {
+        this.passPhrase = passPhrase;
+    }
 }
