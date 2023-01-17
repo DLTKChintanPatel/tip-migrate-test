@@ -1,13 +1,11 @@
 // LINT_TAG 5C1927D7B7D3C1385AF9CAB292E486EAD30D01A3043D0107EBFE76E98A120752
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsCommentsService } from './ipTypeParamsComments.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -19,13 +17,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
   })
 export class IpTypeParamsComments extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;
-    screenIsViewOnly: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    suppressSave: boolean;
-    hasSavedAttachmentBars: boolean;
     ipTypeAttachmentSettings: TipAttachmentSettings;
     ipTypeComments: string;
-    uiRouter: UIRouter;
     @ViewChild("ipTypeCommentsEditor") ipTypeCommentsEditor: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForIpType") attachmentGrpForIpType: TipAttachmentBarComponent;
 
@@ -33,8 +26,6 @@ export class IpTypeParamsComments extends IpTypeParamsCommonController implement
         ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService) {
         super("ipTypeParamsComments", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

@@ -13,6 +13,7 @@ import { IpTypeParamsValidationModule } from './ipTypeParamsValidation/ipTypePar
 import { IpTypeParamsCriteriaModule } from './ipTypeParamsCriteria/ipTypeParamsCriteria.module';
 import { IpTypeParamsDefaultModule } from './ipTypeParamsDefault/ipTypeParamsDefault.module';
 import { IpTypeParamsCommentsModule } from './ipTypeParamsComments/ipTypeParamsComments.module';
+import { IpTypeParamsReportSetupModule } from "./ipTypeParamsReportSetup/ipTypeParamsReportSetup.module";
 // import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsUiConfig.module';
 
 @NgModule({
@@ -32,6 +33,7 @@ import { IpTypeParamsCommentsModule } from './ipTypeParamsComments/ipTypeParamsC
     IpTypeParamsCriteriaModule,
     IpTypeParamsDefaultModule,
     IpTypeParamsCommentsModule,
+    IpTypeParamsReportSetupModule
     // IpTypeParamsUiConfigModule,
   ],
   declarations: [ IpTypeParams ],

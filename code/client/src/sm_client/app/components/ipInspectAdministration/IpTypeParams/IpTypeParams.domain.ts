@@ -30,19 +30,16 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     businessUnit: string;
     useHistory: boolean | null;
 
+    accessType: string;
     screenIsViewOnly: boolean;
     createNewDisable: boolean;
     deleteDisable: boolean;
-    accessType: string;
-
-    //
-    newQueryExecuted: boolean;
+    savingRecord: boolean;
     saveDataDisable: boolean;
-    dataChanged: boolean;
-    isDefaultListsLoaded: boolean;
-    isAqlListDataLoaded: boolean;
-    showIpTypeHistory: boolean;
     isReactivating: boolean;
+    dataChanged: boolean;
+    showIpTypeHistory: boolean;
+    allowIpTypeValidation: boolean;
     
     currentIpTypeParamsRecordIndex: number;
     criteriaStatusList: string[];
@@ -54,7 +51,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
     ipType : IpTypeSaveDeleteRequestDTO;
-    savingRecord: boolean;
+    
 
     gridSettings: any;
     dataGrid: GridComponent;
@@ -64,23 +61,18 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     selectedListRow: IpType;
     originalRecord: IpType;
 
-    allowIpTypeValidation: boolean;
     messageTypeArray: DropDownObjectType[];
     validateOptions: DropDownObjectType[];
 
     constructor () {
         super();
-        this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
-        this.isDefaultListsLoaded = false;
-        this.isAqlListDataLoaded = false;
         this.showIpTypeHistory = false;
 
         this.ipTypeParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0;
         this.currentIpTypeParamsRecordIndex = 0;
         this.currentGridResults = [];
         this.criteriaStatusList = [];
@@ -103,7 +95,6 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.ipTypeParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0;
         this.currentIpTypeParamsRecordIndex = 0;
         this.currentGridResults = [];
         this.allAttachmentBarSettings = [];
