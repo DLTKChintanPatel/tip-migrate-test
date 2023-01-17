@@ -1270,6 +1270,12 @@ import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
 import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
 import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
 import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
+import { TcBOMRequestDTO } from './dto/tcBOMRequestDTO.model';
+import { TcBOMUpperResponseDTO } from './dto/tcBOMUpperResponseDTO.model';
+import { TcBOMUpperRequestDTO } from './dto/tcBOMUpperRequestDTO.model';
+import { TcBOMUpdateRequestDTO } from './dto/tcBOMUpdateRequestDTO.model';
+import { TcBOMResponseDTO } from './dto/tcBOMResponseDTO.model';
+import { TcBOMUpperQueryRequestDTO } from './dto/tcBOMUpperQueryRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5358,6 +5364,22 @@ export class AngularDataService {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
     }
 
+    getTraceableBOMAuditList(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMAuditList', params);
+    }
 
+    getTraceableBOM(params: TcBOMUpperRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/getTraceableBOM', params);
+    }
+
+    updateTraceableBOM(params: TcBOMUpdateRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/updateTraceableBOM', params);
+    }
+
+    getTraceableBOMUpperList(params: TcBOMUpperQueryRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpperList', params);
+    }
+
+   
 }
 

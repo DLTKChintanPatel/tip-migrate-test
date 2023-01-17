@@ -97,9 +97,7 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
             } else {
                 this.ipSetupComments = "";
             }
-        } else {
-            // $('#ipSetupComments').attr('contenteditable', false); // to do
-        }
+        } 
     }
 
     ipSetupAttachmentSaveEvent(attachmentGrp?: number) {

@@ -14,6 +14,7 @@ import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Component({
     selector: 'ip-global-params-history',
@@ -99,7 +100,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
             this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? lodash.cloneDeep(this.domain.globalParamsGridData) : [];
             this.createMapSource();
         } else {
-            let params = {
+            let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
             this.ipGlobalParamsHistoryService.getIpGlobalParamsHistoryList(params).subscribe(data =>{

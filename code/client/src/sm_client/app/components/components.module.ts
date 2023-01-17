@@ -81,6 +81,7 @@ import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCom
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
+import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 
 @NgModule({
   imports: [
@@ -164,7 +165,8 @@ import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCo
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
-    ProcedureToCommonRelationModule
+    ProcedureToCommonRelationModule,
+    TraceableBOMModule
   ],
   entryComponents: []
 })

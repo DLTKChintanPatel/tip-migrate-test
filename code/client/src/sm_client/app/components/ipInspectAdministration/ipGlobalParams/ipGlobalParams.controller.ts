@@ -11,6 +11,9 @@ import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSampl
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
 import { GAutoLevel } from "src/sm_client/app/common/dataservice/domain/gAutoLevel.model";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { DefaultListsForCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
+import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
+import { IpSetupUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSetupUpdateRequestDTO.model";
 
 
 
@@ -50,7 +53,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         let dataLoaded : boolean = true;
 
         if ( this.domain.selectedListRow && this.domain.selectedListRow.sampMthdDflt && this.domain.selectedListRow.businessUnit ) {
-            let params = {
+            let params: GetAQLListRequestDTO = {
                 "businessUnit": this.domain.selectedListRow.businessUnit,
                 "planCode":     this.domain.selectedListRow.sampMthdDflt
             };
@@ -94,7 +97,7 @@ export class IpGlobalParamsController extends BaseComponentController {
             this.domain.inspectionLevelList = [];
             this.autoLevelList = [];
             this.domain.autoLevelElementArrayList = [];
-            let params = {
+            let params: DefaultListsForCriteriaRequestDTO = {
                 "appliesToModule":     "IP"
             };
             firstValueFrom(this.ipGlobalParamsService.getDescriptionListsData(params)).then( data =>{
@@ -261,7 +264,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             $log.info( "saveDataToDb" );
             this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
-            let params = {
+            let params: IpSetupUpdateRequestDTO = {
                 "ipSetup":      this.domain.selectedListRow,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
             };
