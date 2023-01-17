@@ -59,5 +59,6 @@ export interface BaseNonconformanceDTO extends BaseDTO {
     isFromSFE?: boolean;
     isIPReinspect?: boolean;
     ncRecNum?: string;
+    releaseNum?: number;
     preventPopulatingFactoryCodeFromPartNumber?: boolean;
 }

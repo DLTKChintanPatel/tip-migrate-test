@@ -14,4 +14,5 @@ export interface GtPmHistoryReportRequestDTO extends BaseRequestDTO {
     groupBy?: string;
     pmTypes?: string[];
     showSqlQuery?: boolean;
+    isReportTypePDF?: boolean;
 }

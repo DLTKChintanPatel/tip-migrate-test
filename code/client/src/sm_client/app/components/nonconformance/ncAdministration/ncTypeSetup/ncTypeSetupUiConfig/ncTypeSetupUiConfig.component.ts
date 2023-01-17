@@ -2,7 +2,6 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
@@ -15,8 +14,8 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupUiConfig", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+            tipSharedService: TipSharedService) {
+        super("ncTypeSetupUiConfig", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
     }
 
     ngOnInit(): void {
