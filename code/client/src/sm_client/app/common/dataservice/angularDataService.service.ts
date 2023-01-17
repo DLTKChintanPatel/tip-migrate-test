@@ -1321,6 +1321,17 @@ import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
 import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
+import { InvAndInStatusResponseDTO } from './dto/invAndInStatusResponseDTO.model';
+import { ModuleSetupRequestDTO } from './dto/moduleSetupRequestDTO.model';
+import { RIIdentificationRecordDTO } from './dto/rIIdentificationRecordDTO.model';
+import { TCMInventoryDeleteOrReactivateRequestDTO } from './dto/tCMInventoryDeleteOrReactivateRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from './dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { TCMInventorySaveOrUpdateResponseDTO } from './dto/tCMInventorySaveOrUpdateResponseDTO.model';
+import { TcmReQualificationResponseDTO } from './dto/tcmReQualificationResponseDTO.model';
+import { TcmRequalificationRequestDTO } from './dto/tcmRequalificationRequestDTO.model';
+import { TCMInventoryListResponseDTO } from './dto/tCMInventoryListResponseDTO.model';
+import { TCMInventoryGetMaxContainerDTO } from './dto/tCMInventoryGetMaxContainerDTO.model';
+import { RIIdentificationRequestDTO } from './dto/rIIdentificationRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5548,6 +5559,38 @@ export class AngularDataService {
 
     updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
+    }
+
+    getModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.doPut<BaseDTO>('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {
+        return this.doPut<TCMInventorySaveOrUpdateResponseDTO>('tcm/saveOrUpdateInventory', params);
+    }
+
+    getInvAndInInventoryStatuses(params: BaseRequestDTO) {
+        return this.doPut<InvAndInStatusResponseDTO>("tcm/getInvAndInInventoryStatuses", params);
+    }
+    
+    requalifyInventory(params: TcmRequalificationRequestDTO) {
+        return this.doPut<TcmReQualificationResponseDTO>('tcm/requalification', params);
+    }
+    
+    deleteOrReactivateInventory(params: TCMInventoryDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('tcm/deleteOrReactivateInventory', params);
+    }
+    
+    getRIIdent(params: RIIdentificationRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/getRiIdentRecord", params);
+    }
+    
+    getTcmInventoryList(params: QueryRequestDTO) {
+        return this.doPut<TCMInventoryListResponseDTO>('tcm/queryTcmInventoryList', params);
+    }
+    
+    getMaxContainerVal(params: TCMInventoryFindFormQueryRequestDTO) {
+        return this.doPut<TCMInventoryGetMaxContainerDTO>('tcm/getMaxContainerVal', params);
     }
 }
 
