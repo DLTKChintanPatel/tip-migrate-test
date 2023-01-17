@@ -1,7 +1,5 @@
 import { ExtendedGMotd } from './../motd.domain';
 import { OnInit, OnDestroy, Component } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MotdDomain } from "../motd.domain";
@@ -9,6 +7,7 @@ import { MotdCommonController } from "../motdCommon.controller";
 import { MotdQueryService } from "./motdQuery.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'motd-query',
@@ -19,13 +18,12 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
     motdQueryService: MotdQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(motdQueryService: MotdQueryService, dataService: DataService, motdDomain: MotdDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-    super("motdQuery", dataService, uiRouter, motdDomain, tipSharedService);
+    constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
+    super("motdQuery", motdDomain, tipSharedService);
     this.motdQueryService = motdQueryService;
-    this.dataService = dataService;
+    this.dataService = tipSharedService.dataService;
     this.domain = motdDomain;
-    this.messageDialogBoxService = messageDialogBoxService;
+    this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
     }
 
@@ -99,8 +97,6 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
                     return temp;
                 });
                 this.domain.originalGridData = modifiedData;
-                // this.domain.currentRecordIndex = 0;
-                // this.domain.currentSelectedRecord = null;
                 this.navToTab('list');
                 
             }
@@ -109,11 +105,11 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     convertBooleanQueryDataToString(params, booleanFields, booleanExtFields) {
         booleanFields.forEach(dataField => {
-            params[dataField] = this.domain.queryData[dataField] == null ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
+            params[dataField] =  isNullOrUndefined(this.domain.queryData[dataField]) ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
         });
 
         booleanExtFields.forEach(dataField => {
-            params[dataField] = this.domain.queryData[dataField] == null ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
+            params[dataField] =  isNullOrUndefined(this.domain.queryData[dataField]) ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
         });
     }
 

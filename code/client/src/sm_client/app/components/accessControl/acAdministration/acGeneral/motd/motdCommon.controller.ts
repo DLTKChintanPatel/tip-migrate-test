@@ -8,8 +8,8 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class MotdCommonController extends BaseComponentController {
     domain: MotdDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, motdDomain, tipSharedService);
+    constructor(name: string, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, motdDomain, tipSharedService);
         this.domain = motdDomain;
     }
 

@@ -122,8 +122,6 @@ export class MotdDetailService {
 
                     pwAdminPromise = firstValueFrom(this.angularDataService.getAllGtPwadminList(params)
                     .pipe(map(response => response.body))).then(result => {
-                        // let x = "modSpecificMotd": result.gtMotdEnabled ? "T" : "F"
-                            // "modSpecificMotd": result.gtMotdEnabled ? "T" : "F" //isGtMotdEnabled?
                         return  {"pwadmin": {"modSpecificMotd": result.gtMotdEnabled ? "T" : "F"}};
                     });
                     pwAdminPropertyName = "pwadmin";

@@ -1,4 +1,3 @@
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { MotdService } from './motd.service';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
@@ -21,19 +20,17 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     motdService: MotdService;
 
-    constructor(motdService: MotdService, dataService: DataService, motdDomain: MotdDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('motd', dataService, uiRouter, motdDomain, tipSharedService);
-        this.dataService = dataService;
+    constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
+        super('motd', motdDomain, tipSharedService);
+        this.dataService = tipSharedService.dataService;
         this.domain = motdDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.motdService = motdService;
     }
     
     ngOnInit(): void {
         super.onInit();
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.allAttachmentBarSettings = [];
         // This check prevents multiple server call for loading the same data in MOTD screens.
         // Child Controllers send their own services when extending this controller.
         // Hence, only when navigating to MOTD screens from non-MOTD screens, the modtdService.getToolTypetoStockRoom definition is available.
@@ -164,9 +161,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else if (this.domain.currentRecordIndex == this.domain.currentMotdGridResults.length) {
             this.domain.currentRecordIndex--;
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
-            //this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
         } else {
-            //this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
         this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {},
@@ -174,13 +169,13 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     }
 
     saveChanges() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.domain.motdDetailsAttAttachmentBarComponent]).then(() =>{
+        TipAttachmentBarComponent.saveAttachmentBars([this.domain.motdDetailsAttachmentBarComponent]).then(() =>{
             this.domain.dispatchEvent("SAVE_MOTD_CHANGES");
         });
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.domain.motdDetailsAttAttachmentBarComponent]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.domain.motdDetailsAttachmentBarComponent]).then(() => {
             this.domain.selectedRow = lodash.cloneDeep(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
             this.clearDomainFlags();
             this.domain.dispatchEvent('CANCEL_MOTD_CHANGES');
@@ -238,7 +233,6 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
 
     changeRecord() {
         this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
-        this.domain.origRow = lodash.cloneDeep(this.domain.selectedRow);
         this.domain.dispatchEvent('MOTD_RECORD_CHANGED');
     }
 

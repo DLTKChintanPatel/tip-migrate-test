@@ -8,13 +8,11 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 import { MotdListModule } from "./motdList/motdList.module";
 import { MotdDetailModule } from "./motddetail/motdDetail.module";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         GenericCodeMaintenanceTabsModule,
         UIRouterModule.forChild({
             states: [

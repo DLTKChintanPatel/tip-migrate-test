@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
 import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -94,21 +95,18 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
-    originalGridData: any[];
+    originalGridData: ExtendedGMotd[];
     currentMotdGridResults: ExtendedGMotd[];
     accessType: string;
     readOnly: boolean;
-    allAttachmentBarSettings: any[];
-    assetTypeStockRoomList: any[];
-    gtAccessList: any[];
+    assetTypeStockRoomList: string[];
+    gtAccessList: AcGtAccess[];
     hideCheckAllBtn: boolean;
     booleanFields: string[];
     booleanExtFields: string[];
     selectedRow: ExtendedGMotd;
-    motdListGridData: any;
+    motdListGridData: ExtendedGMotd[];
     currentRecordIndex: number;
-    origRow: any;
-    currentSelectedRecord: any;
     queryMotdTitle: string;
     queryMotdDateExpire: string;
     mapSource: any;
@@ -116,7 +114,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     gridSettings: any;
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
-    motdDetailsAttAttachmentBarComponent: TipAttachmentBarComponent
+    motdDetailsAttachmentBarComponent: TipAttachmentBarComponent
     
     constructor () {
         super();
@@ -147,7 +145,6 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
         this.currentMotdGridResults = [];
         this.accessType = "";
         this.readOnly = false;
-        this.allAttachmentBarSettings = [];
         this.assetTypeStockRoomList = [];
         this.gtAccessList = [];
         this.hideCheckAllBtn = false;
@@ -219,7 +216,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.selectedRow;
     }
 
     getCurrentRecordIndex() {
@@ -231,7 +228,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     }
 
     setCurrentSelectedRecord(record: GMotd) {
-        this.currentSelectedRecord = record;
+        this.selectedRow = record;
     }
 
     setCurrentRecordIndex(index: number) {

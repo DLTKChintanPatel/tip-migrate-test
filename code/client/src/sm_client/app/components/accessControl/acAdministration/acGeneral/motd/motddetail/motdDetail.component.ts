@@ -2,8 +2,6 @@ import $log from 'hlog';
 import lodash from "lodash";
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedGMotd, ExtendedGMotdExt, MotdDomain } from '../motd.domain';
 import { MotdDetailService } from './motdDetail.service';
@@ -14,7 +12,6 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
@@ -41,10 +38,9 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     @ViewChild("motdDetailAttachments") motdDetailAttachments: TipAttachmentBarComponent;
     @ViewChild("motdMemoContainer") motdDetailHtmlEditorComponent: DxHtmlEditorComponent;
     
-    constructor(motdDetailService: MotdDetailService, dataService: DataService, motdDomain: MotdDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("motddetail", dataService, uiRouter, motdDomain, tipSharedService);
-        this.messageDialogBoxService = messageDialogBoxService; 
+    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
+        super("motddetail", motdDomain, tipSharedService);
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService; 
         this.motdDetailService = motdDetailService;
     }
     
@@ -80,7 +76,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     ngAfterViewInit(): void {
         this.setEditorConfig();
         this.initializeAttachmentBar();
-        this.domain.motdDetailsAttAttachmentBarComponent = this.motdDetailAttachments;
+        this.domain.motdDetailsAttachmentBarComponent = this.motdDetailAttachments;
     }
 
     initDefaultGtDataSource() {
@@ -279,7 +275,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         }
         let acGtsnList = appliesToGtStockRooms.split(',');
         acGtsnList.forEach(acGtsn => {
-            let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsn);
+            let acGtsnTemp = acGtsn as unknown as number;
+            let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsnTemp);
             if (rowIndex > -1) {
                 let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(this.domain.gtAccessList[rowIndex]);
                 this.gtDataSource.selectedAssetTypeStockRoomRel.push(assetTypeStockRoomDesc);
@@ -322,7 +319,6 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.motdAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.motdAttachmentSettings ];
     }
 
     saveMotdAttachment(attachmentGrp: number) {
@@ -369,7 +365,6 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
                 let motd: ExtendedGMotd = data.motd;
-                //motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
                 motd.expireDate = frmtDateToDate(motd.expireDate);
                 motd.readEveryLogin = motd.readEveryLogin == 'T' ? true : false;
                 motd.appliesToAc = motd.appliesToAc == 'T' ? true : false;
@@ -473,9 +468,9 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getMemoText( motdTextParams )
-                .then( data => {
-                    this.record.motdCommentText = data.data.text;
+            this.motdDetailService.getMemoText( motdTextParams )
+                .subscribe( data => {
+                    this.record.motdCommentText = data.text;
                 } );
         }
     }
@@ -508,7 +503,6 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         }
         this.domain.hideCheckAllBtn = true;
         this.valueChanged();
-        //this.record.appliesToSpr = true;
     }
 
     uncheckAll() {
@@ -520,7 +514,6 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.appliesToValueChanged("GT");
         this.domain.hideCheckAllBtn = false;
         this.valueChanged();
-        //this.record.appliesToSpr = false;
     }
 
     isDisabled() {
@@ -535,14 +528,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     }
 
     checkBoxToggled(event: any, module?: string): void {
-        triStateCheckBoxToggled(event);
         if(event.event) {
             this.appliesToValueChanged(module);
         }
     }
 
     checkBoxValueChanged(event: any) {
-        triStateCheckBoxToggled(event);
         if(event.event) {
             this.recordIsEdited();
         }

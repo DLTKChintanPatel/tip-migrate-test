@@ -28,7 +28,6 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     
 
     constructor(tipSharedService: TipSharedService) {
-        // this.name = 'motdPopUp';
         this.dataService = tipSharedService.dataService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -54,7 +53,6 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         this.currentRecordIndex = 0;
         this.currMotdText = "";
         this.vari = this.dataService.returnLanguage();
-        //this.getPopupData();
         this.fillData();
     }
 
@@ -136,7 +134,6 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
-        editorConfig.readOnly = true; //need it?
         setHtmlConfigToComponent(this.popMotdHtmlEditorComponent, editorConfig);
     }
 
