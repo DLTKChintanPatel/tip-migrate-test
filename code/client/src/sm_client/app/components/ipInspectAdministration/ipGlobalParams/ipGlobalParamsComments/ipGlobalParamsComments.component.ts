@@ -20,7 +20,7 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
     ipSetupAttachmentSettings: TipAttachmentSettings;
     ipSetupComments: string;
 
-    @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild("ipGlobalParamsCommentsHtmlEditor") ipSetupHtmlEditorComponent: DxHtmlEditorComponent;
 
 
@@ -69,7 +69,7 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
         };
 
         this.setupAttachBars( this.ipSetupAttachmentSettings );
-        this.domain.allAttachmentBarComponents = [ this.ipSetupAttachmentBar ];
+        this.domain.allAttachmentBarComponents = [ this.ipSetupAttachmentBarComponent ];
     }
 
     loadIpSetupCommentsData() {

@@ -17,14 +17,14 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import IpDefaultCriteriaController from './ipDefaultCriteria.controller';
+import BaseComponentController from "../../baseComponent.controller";
 
 
 @Component({
     selector: 'ip-default-criteria',
     templateUrl: './ipDefaultCriteria.html'
 })
-export default class IpDefaultCriteria extends IpDefaultCriteriaController implements OnInit, OnDestroy {
+export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 
     ipDefaultCriteriaService: IpDefaultCriteriaService;
     ipDefaultCriteriaDomain: IpDefaultCriteriaDomain;
@@ -87,7 +87,7 @@ export default class IpDefaultCriteria extends IpDefaultCriteriaController imple
 
     constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService) {
 
-        super("ipDefaultCriteria", ipDefaultCriteriaDomain, tipSharedService);
+        super("ipDefaultCriteria", tipSharedService.dataService, tipSharedService.uiRouter, ipDefaultCriteriaDomain, tipSharedService);
 
         this.ipDefaultCriteriaDomain = ipDefaultCriteriaDomain;
         this.ipDefaultCriteriaService = ipDefaultCriteriaService;

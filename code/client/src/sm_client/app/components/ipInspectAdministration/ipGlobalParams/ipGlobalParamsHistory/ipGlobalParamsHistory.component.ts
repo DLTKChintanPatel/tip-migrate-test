@@ -107,9 +107,6 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // for (let item of data.ipSetupList) {
-                    //     item.aqlDflt = `${item.aqlDflt}`;  // to do
-                    // }
                     this.domain.globalParamsGridData = data.ipSetupList;
                     this.ipGlobalParamsHistory = lodash.cloneDeep(this.domain.globalParamsGridData);
                     this.createMapSource();
@@ -247,9 +244,8 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         let dataGrid = this.ipGlobalParamsHistDataGrid.getGridInstance();
         let record = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex]
         dataGrid.selectRows( [record], false );
-        setTimeout(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentIpGlobalParamsRecordIndex);
-        }, 100);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentIpGlobalParamsRecordIndex, 
+           record);
     }
 
     setSelectedRow() {
@@ -257,24 +253,9 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         this.getAqlSampleListByPlanCode();
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
-    }
-
     navigateToActivationPage() {
         this.tipSharedService.uiRouter.stateService.go( 'app.ipglobalparams.ipglobalparamsactivation' );
     }
-
-
-
-
 }
 
 
