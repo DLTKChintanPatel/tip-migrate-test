@@ -1305,6 +1305,10 @@ import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditR
 import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
 import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
 import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
+import { SFEClockStateForMultipleStepRequestDTO } from './dto/sFEClockStateForMultipleStepRequestDTO.model';
+import { SFEClockStateForMultipleStepResponseDTO } from './dto/sFEClockStateForMultipleStepResponseDTO.model';
+import { SaveMultipleDataClockOnClockOffRequestDTO } from './dto/saveMultipleDataClockOnClockOffRequestDTO.model';
+import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -3488,6 +3492,14 @@ export class AngularDataService {
 
     getClockedInForWOStep(params: SFEClockedInForWOStepRequestDTO) {
         return this.doPut<SFEClockResponseDTO>('sfe/getClockedInForWOStep', params).pipe(map(response => response.body));
+    }
+
+    getClockStateForMultipleStep(params: SFEClockStateForMultipleStepRequestDTO) {
+        return this.doPut<SFEClockStateForMultipleStepResponseDTO>('sf/getClockStateForMultipleStep', params).pipe(map(response => response.body));
+    }
+
+    saveMultipleClockOnClockOffData(params: SaveMultipleDataClockOnClockOffRequestDTO) {
+        return this.doPut<SfeMultipleClockOnOffResponseDTO>('sf/saveMultipleClockOnClockOffRecord', params).pipe(map(response => response.body));
     }
 
     clockOnValidation(params: SFEClockOnValidationsRequestDTO) {
