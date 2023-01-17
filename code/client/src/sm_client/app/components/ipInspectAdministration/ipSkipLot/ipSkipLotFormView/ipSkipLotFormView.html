@@ -177,7 +177,7 @@
 </tip-part-number-find-form>
 
 <tip-operation-find-form
-        [lang]="vari[0]" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
+        [lang]="vari[0]" *ngIf="operationFindFormComponent.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)">
 </tip-operation-find-form>
 
 <tip-part-group-find-form
