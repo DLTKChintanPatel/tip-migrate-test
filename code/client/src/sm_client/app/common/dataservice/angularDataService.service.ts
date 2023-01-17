@@ -1305,6 +1305,9 @@ import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditR
 import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
 import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
 import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
+import { DMTypeRespListResponseDTO } from './dto/dMTypeRespListResponseDTO.model';
+import { DmTypeHistoryRequestDTO } from './dto/dmTypeHistoryRequestDTO.model';
+import { DmTypeHistoryResponseDTO } from './dto/dmTypeHistoryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5488,6 +5491,14 @@ export class AngularDataService {
 
     getPersonnelMasterList(params: TmPersonnelMasterQueryListRequestDTO) {
         return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    getDmTypeDocumentList(params: DmTypeListRequestDTO) {
+        return this.doPut<DMTypeRespListResponseDTO>("dm/getDmTypeDocumentList", params);
+    }
+
+    getDmTypeHistoryList(params: DmTypeHistoryRequestDTO) {
+        return this.doPut<DmTypeHistoryResponseDTO>("dm/getDmTypeHistoryList", params);
     }
 
 }
