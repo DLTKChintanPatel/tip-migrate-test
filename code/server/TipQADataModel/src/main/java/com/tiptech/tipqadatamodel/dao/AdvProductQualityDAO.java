@@ -1,4 +1,4 @@
-// LINT_TAG DEAEF432C9AFF0AAD30A101868D959308C751C2790D0DD17E21B7029AD82D353
+// LINT_TAG 3C9AB858F51CC95DF5F36EF0051F6E3A3402CBDF332196A86E0AE7105B1F378C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -516,7 +516,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             }
         }
 
-        if (StringUtils.isNotEmpty(req.getPoLine())) {
+        if (!isNull(req.getPoLine())) {
             sql.append("AND APQ_RECORD.APQ_LN = :poLine \n");
         }
 
@@ -664,7 +664,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             query.setParameter("contract", req.getContract());
         }
 
-        if (StringUtils.isNotEmpty(req.getPoLine())) {
+        if (!isNull(req.getPoLine())) {
             query.setParameter("poLine", req.getPoLine());
         }
 

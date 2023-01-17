@@ -1,4 +1,4 @@
-// LINT_TAG 41FB51D537AD5E5073554696217FFCC6149C8D446F553C3F8EFF5AD4F3440C2F
+// LINT_TAG 84BE3E439D7B77C929ABE5F57B632ACFFF512B6FA17521E8C38429C7F08417DB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -515,7 +515,7 @@ public class RiskManagementDAO extends BaseDAO {
             }
         }
 
-        if (StringUtils.isNotEmpty(req.getPoLine())) {
+        if (!isNull(req.getPoLine())) {
             sql.append("AND RSK_RECORD.RSK_LN = :poLine \n");
         }
 
@@ -658,7 +658,7 @@ public class RiskManagementDAO extends BaseDAO {
             query.setParameter("contract", req.getContract());
         }
 
-        if (StringUtils.isNotEmpty(req.getPoLine())) {
+        if (!isNull(req.getPoLine())) {
             query.setParameter("poLine", req.getPoLine());
         }
 
