@@ -16,7 +16,6 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     vari: any;
     allowContinue: boolean;
     transactionInAndOutWarningListGridData: any[];
-    @ViewChild('transactionInAndOutWarningId') transactionInAndOutWarningId: ElementRef;
     transactionInAndOutWarningListGridConfig: TipGridConfig<any>;
 
     constructor(private tipSharedService: TipSharedService) {}
@@ -33,8 +32,8 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     }
 
     initialize() {
-        makeModalResizableAndDraggable(this.transactionInAndOutWarningId.nativeElement);
-        $(this.transactionInAndOutWarningId.nativeElement).on('shown.bs.modal', function () {
+        makeModalResizableAndDraggable('#transactionInAndOutWarningId');
+        $('#transactionInAndOutWarningId').on('shown.bs.modal', function () {
             $(document).off('focusin.modal');
         });
         this.transactionInAndOutWarningListGridConfig = this.getTransactionInAndOutWarningListGridConfig();
@@ -118,15 +117,14 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             "recordsToOverride": recordsToOverride
         }
         this.onOkClicked.emit(transactionInAndOutWarningEvent);
-        // parentScope.transactionInAndOutWarningModalClickOk(allowedRecordList, recordsToOverride);
     }
 
     openTransactionInAndOutWarningModal(invalidInventoryList) {
         this.transactionInAndOutWarningListGridData = invalidInventoryList 
             ? invalidInventoryList : [];
         this.allowContinue = false;
-        showModal(this.transactionInAndOutWarningId.nativeElement);
-        // this.initialize();
+        showModal('#transactionInAndOutWarningId');
+        this.initialize();
     }
 }
 
