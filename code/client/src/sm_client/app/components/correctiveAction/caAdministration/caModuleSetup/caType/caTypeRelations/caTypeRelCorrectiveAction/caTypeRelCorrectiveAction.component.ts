@@ -85,7 +85,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCorrectActionRelations182 && this.userData.menuAccessMap.CAtsCorrectActionRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
+			if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;

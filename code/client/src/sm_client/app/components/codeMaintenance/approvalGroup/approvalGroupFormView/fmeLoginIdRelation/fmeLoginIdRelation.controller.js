@@ -90,7 +90,7 @@ class FmeLoginIdRelationController extends ApprovalGroupController {
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
-            
+
         this.relationDataEdited = false;
         this.relationNewRecord = false;
     }

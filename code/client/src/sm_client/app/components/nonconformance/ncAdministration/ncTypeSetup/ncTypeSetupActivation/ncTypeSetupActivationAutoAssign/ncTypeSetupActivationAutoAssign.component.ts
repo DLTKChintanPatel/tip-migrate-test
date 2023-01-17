@@ -1,14 +1,9 @@
 // LINT_TAG 6714C8DFAFB59226C5D70280A272D47AC12D25BDBFFCD4097D8D72F1E1EDCBC6
 'use strict';
-// import $log from 'hlog';
-// import ncTypeSetupController from '../../ncTypeSetup.component';
-// import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
-// import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -24,21 +19,17 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
   })
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
-    prcOptions: any[];
-    nmpOptions: any[];
     findFormField: string;
     screenIsViewOnly: boolean;
-    revDate: any;
     reassignFindFormSettings: any;
     messageDialogBoxService: MessageDialogBoxService;
     warningOkAction: Function;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
 
-    constructor(ncTypeSetupActivationAutoAssignService: NcTypeSetupActivationAutoAssignService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupActivationAutoAssign", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(private ncTypeSetupActivationAutoAssignService: NcTypeSetupActivationAutoAssignService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupActivationAutoAssign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -49,7 +40,7 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
         this.manageScreenAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -216,10 +207,10 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
             let params = {
                 "loginId": this.domain.ncType[field],
             };
-            this.dataService.validateAssignToData(params, true).then(result => {
-                if (result.data.message) {
-                    let warningMessage = this.getVariMessage(result.data.message);
-                    this.messageDialogBoxService.show(result.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.ncTypeSetupActivationAutoAssignService.validateAssignToData(params, true).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.ncType[field] = lodash.cloneDeep(this.domain.originalNcType[field]);
                 }
             });

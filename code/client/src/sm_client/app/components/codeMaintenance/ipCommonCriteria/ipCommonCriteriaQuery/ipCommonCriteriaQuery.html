@@ -1,167 +1,182 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
-        <div class="row" ng-keyup="$event.keyCode == 13 && vm.queryOk()">
+        <div class="row" ng-keyup="$event.keyCode == 13 && queryOk()">
             <div class="col-sm-7" >
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <label>{{vari[0].COMMON_CRITERIA_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true" name="none" autocomplete="off"
-                            maxlength="20" ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:0')" />
-                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critCode" capitalize="true" name="none" autocomplete="off"
+                            maxlength="20" (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:0')" />
+                            <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <label>{{vari[0].SKILL_LEVEL}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel"
-                            capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:1')"/>
-                            <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback">
+                            <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.skillLevel"
+                            capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:1')"/>
+                            <span (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                             <datalist id="skillLevelMRUList">
-                                <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
+                                <option *ngFor="let mruData of skillLevelMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <label>{{vari[0].CLASSIFICATION_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:2')" />
-                            <span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.classification" capitalize="true"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:2')" />
+                            <span (click)="openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDesc" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:3')" />
+                        <label>{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:3')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+                        <label>{{vari[0].DEFECT_LOCATION}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true"
-                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:4')" />
-                            <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <input type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.defectLocation" capitalize="true"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:4')" />
+                            <span (click)="openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                             <datalist id="defectLocationMRUList">
-                                <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
+                                <option *ngFor="let mruData of defectLocationMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:5')"/>
+                        <label>{{vari[0].REFERENCE_LOCATION}}</label>
+                        <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REFERENCE_LOCATION, 'Reference_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:5')"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate" max="9999-12-31"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:6')"/>
+                        <label>{{vari[0].DATE_REVISED}}</label>
+                        <input type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDate" name="none" max="9999-12-31"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:6')"/>
                     </div>
                     <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                     </div> -->
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                        <label>{{vari[0].REVISED_BY}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:7')" />
-                            <span ng-click="vm.openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.whoModified" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:7')" />
+                            <span (click)="openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION_REQUIRED, 'Revision_Required', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:8')"></div>
-                        <label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                        <!-- <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.revisionRequired" 
+                        (focus)="helpModalListener(vari[0].REVISION_REQUIRED, 'Revision_Required', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:8')"></div> -->
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="revisionRequired" name="revisionRequired" [(value)]="ipCommonCriteriaDomain.query.revisionRequired" 
+                        class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].REVISION_REQUIRED, 'Revision_Required', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:8')"></dx-check-box>
+                        <label> {{vari[0].REVISION_REQUIRED}}</label>
+
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:9')" ></div>
-                        <label> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
+                        <!-- <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp" 
+                        (focus)="helpModalListener(vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:9')" ></div> -->
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="prvntIfPriorCritIncmp" name="prvntIfPriorCritIncmp" [(value)]="ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp" 
+                        class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:9')"></dx-check-box>
+                        <label> {{vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
                     </div>
                     <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
                         <div class="row">
                             <div class="col-sm-6 form-group has-feedback" style="height: 57px;">
-                                <label>{{vm.vari[0].CRITERIA_APPROVAL}}</label>
+                                <label>{{vari[0].CRITERIA_APPROVAL}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                                <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.critStatus"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:10')" >
-                                    <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
+                                <label>{{vari[0].CRITERIA_STATUS}}</label>
+                                <select class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.critStatus" 
+                                (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:10')" >
+                                    <option *ngFor="let select of critStatusArray" value="{{select}}">{{select}}</option>
                                 </select>  
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].DATE_APPROVED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved" max="9999-12-31"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:11')"/>
+                                <label>{{vari[0].DATE_APPROVED}}</label>
+                                <input type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.dateApproved" max="9999-12-31" name="none"
+                                (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:11')"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].APPROVED_BY}}</label>
+                                <label>{{vari[0].APPROVED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:12')"/>
-                                    <span ng-click="vm.openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                    <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.approvedBy"  autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:12')"/>
+                                    <span (click)="openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].DATE_COMPLETED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted" max="9999-12-31"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:13')" />
+                                <label>{{vari[0].DATE_COMPLETED}}</label>
+                                <input type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.dateCompleted" max="9999-12-31"
+                                 name="none" (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:13')" />
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].COMPLETED_BY}}</label>
+                                <label>{{vari[0].COMPLETED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:14')"/>
-                                    <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                    <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.completedBy" name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:14')"/>
+                                    <span (click)="openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPROVED, 'Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:15')"></div>
-                                <label>{{vm.vari[0].APPROVED}}</label>
+                                 <!-- <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.approved"
+                                  (focus)="helpModalListener(vari[0].APPROVED, 'Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:15')"></div> -->
+
+                                  <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="approved" name="approved" [(value)]="ipCommonCriteriaDomain.query.approved" 
+                                  class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].APPROVED, 'Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:15')"></dx-check-box>
+                                <label>{{vari[0].APPROVED}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed"
-                                ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED, 'Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:16')"></div>
-                                <label>{{vm.vari[0].COMPLETED}}</label>
+                                <!-- <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.completed"
+                               (focus)="helpModalListener(vari[0].COMPLETED, 'Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:16')"></div> -->
+                               
+                               <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="completed" name="completed" [(value)]="ipCommonCriteriaDomain.query.completed" 
+                                  class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].COMPLETED, 'Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:16')"></dx-check-box>
+                               <label> {{vari[0].COMPLETED}}</label>
+       
+                           </div>
+                         
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
+                                <label class="wrap-lablel" attr.title={{vari[0].ACCOUNTABILITY_TYPE}}>{{vari[0].ACCOUNTABILITY_TYPE}}</label>
                                 <span>
-                                    <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.accountabilityType">
-                                        <option ng-repeat="select in vm.accountabilityArray" value="{{select}}">{{select}}</option>
+                                    <select class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.accountabilityType" >
+                                        <option *ngFor="let select of accountabilityArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </span>
                             </div>
 			                <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].DEVICE_ID}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.deviceId" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>
+                                <label>{{vari[0].DEVICE_ID}}</label>
+                                <input type="text" class="form-control input" name="none" [(ngModel)]="ipCommonCriteriaDomain.query.deviceId" (focus)="helpModalListener(vari[0].DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
             <div class="col-sm-5">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="pull-right">
                             <div class="row">
-                                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.ipcommoncriteriadomain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                                <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
-                                <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                                <span *ngIf="showChildBUCheckBox()">
+                                    <dx-check-box [(value)]="ipCommonCriteriaDomain.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                                </span>
+                                <button class="btn btn-primary" type="button" (click)="queryClear()" attr.title={{vari[0].CLEAR}}>{{vari[0].CLEAR}}</button>
+                                <button class="btn btn-primary" type="button" (click)="queryOk()" attr.title={{vari[0].OK}}>{{vari[0].OK}}</button>
                             </div>
                         </div>
                     </div>
@@ -171,22 +186,23 @@
     </div>
 </div>
 
-<!-- General warning model -->
+<!-- General warning model
 <div class="modal" id="ipCommonCriteriaQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.ipCommonCriteriaQueryWarningMessage}}
+                {{ipCommonCriteriaQueryWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
-<tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm"></tipdefectlocationfindform>
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipskilllevelfindform>
-<tipcommoncriteriafindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipcommoncriteriafindform>
-<tipcriteriaclasscodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcriteriaclasscodefindform>
+
+<tip-defect-location-find-form [lang]="vari[0]"  (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
+<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-common-criteria-find-form [lang]="vari[0]"  (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-criteria-class-code-find-form [lang]="vari[0]"  (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>

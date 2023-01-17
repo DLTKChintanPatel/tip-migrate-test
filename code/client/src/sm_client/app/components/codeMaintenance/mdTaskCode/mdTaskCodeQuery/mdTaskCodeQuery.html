@@ -30,16 +30,16 @@
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <dx-check-box id="appliesToApqViewer" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAPQ"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
-                    </dx-check-box>
-                    <label [attr.title]="vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY">{{vari[0].APPLIES_TO_APQ}}</label>
+                    <dx-check-box id="appliesToCmViewer" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCM"></dx-check-box>
+                    <label [attr.title]="vari[0].APPLIES_TO_CHANGE_MANAGEMENT">{{vari[0].APPLIES_TO_CM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <dx-check-box id="appliesToCmViewer" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCM"></dx-check-box>
-                    <label [attr.title]="vari[0].APPLIES_TO_CHANGE_MANAGEMENT">{{vari[0].APPLIES_TO_CM}}</label>
+                    <dx-check-box id="appliesToApqViewer" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAPQ"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
+                    </dx-check-box>
+                    <label [attr.title]="vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY">{{vari[0].APPLIES_TO_APQ}}</label>
                 </div>
             </div>
         </div>

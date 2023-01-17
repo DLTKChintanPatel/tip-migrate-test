@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupNotificationService } from './ncTypeSetupNotification.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -22,10 +21,9 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
     moduleType: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
-    constructor(public ncTypeSetupNotificationService: NcTypeSetupNotificationService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupNotification", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(public ncTypeSetupNotificationService: NcTypeSetupNotificationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupNotification", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -36,7 +34,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
         this.moduleType = "NC";
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

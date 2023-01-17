@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcTypeSetupApprovalGroupService } from './ncTypeSetupApprovalGroup.service';
@@ -56,8 +55,8 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     constructor(relationService: NcTypeSetupApprovalGroupService, nctypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupApprovalGroup", ncTypeSetupService, nctypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+        super("ncTypeSetupApprovalGroup", ncTypeSetupService, nctypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = nctypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -78,7 +77,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -245,6 +244,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     enableDisableLocation() {
+        this.domain.relationDataEdited = true;
         this.dataGrid.getGridInstance().columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
         this.dataGrid.getGridInstance().refresh();
     }
@@ -261,11 +261,13 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     activateApprovalRelationCheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'F';
         this.enableDisableLocation();
+        this.domain.relationDataEdited = false;
     }
 
     activateApprovalRelationUncheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'T';
         this.enableDisableLocation();
+        this.domain.relationDataEdited = false;
     }
 
     activateApprovalRelationModalClickYes() {

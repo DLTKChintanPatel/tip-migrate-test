@@ -18,6 +18,7 @@ import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from '../../co
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { GtPmHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmHistoryReportRequestDTO.model';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-pm-history',
@@ -27,6 +28,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     workCenterMRUValues: string[];
     record: QueryValues = {};
+    reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
@@ -87,6 +89,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     }
     
     activate() {
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -127,7 +130,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
             }
             if (days >= 0) {
                 this.updateMRUs();
-                this.downloadReport();
+                showModal('#downloadCommentsModel');
             } else {
                 if (days < 0) {
                     this.tipSharedService.messageDialogBoxService.show("Enter valid date range", MESSAGE_DIALOG_BOX.OK);
@@ -143,6 +146,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     }
 
     downloadReport() {
+        hideModal('#downloadCommentsModel');
         this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'gt/generatePmHistoryReport', fields: this.prepParamsForReport()});
     }
 
@@ -189,6 +193,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
             "groupBy":             this.record.groupBy,
             "showSqlQuery":        this.record.showSqlQuery,
             "businessUnit":        this.userData.businessUnit,
+            "isReportTypePDF":     this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
@@ -293,6 +298,23 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
             this.record.stockRoom = row[0].stockRoom;
         }
     }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues {

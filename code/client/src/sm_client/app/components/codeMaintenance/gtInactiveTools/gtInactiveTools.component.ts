@@ -13,6 +13,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GtInactiveToolsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInactiveToolsRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-inactive-tools',
@@ -21,6 +22,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 export class GtInactiveTools extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     record: QueryValues = {};
+    reportType: ReportType = {};
     assetTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
     stockRoomFindForm = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
 
@@ -49,6 +51,7 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
     }
 
     activate() {
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -71,13 +74,14 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
     triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         if (month >= 0) {
-            this.downloadReport();
+            showModal('#downloadCommentsModel');
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_DATE_RANGE"), MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     downloadReport () {
+        hideModal('#downloadCommentsModel');
         this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'gt/gtInactiveTools', fields: this.prepParamsForReport()});
     }
 
@@ -89,7 +93,8 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
             "stockRoom":       this.record.stockRoom ? this.record.stockRoom : "",
             "businessUnit":    this.userData.businessUnit,
             "activeStatus":    this.record.activeStatus != undefined ? this.record.activeStatus ? 'A' : 'I' : null,
-            "showQuery":       this.record.showQuery
+            "showQuery":       this.record.showQuery,
+            "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
         return params;
@@ -122,6 +127,23 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    trackTabBy(obj: any) {
+		return obj.value;
+	}
+}
+
+export type ReportType = {
+    value?: string,
+    text?: string
 }
 
 interface QueryValues {

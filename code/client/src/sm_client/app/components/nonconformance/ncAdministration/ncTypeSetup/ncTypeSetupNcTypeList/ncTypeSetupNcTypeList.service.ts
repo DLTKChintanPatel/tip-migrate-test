@@ -15,7 +15,7 @@ export class NcTypeSetupNcTypeListService {
     }
 
     getNcTypeList () {
-        let userData = this.tipSharedService.dataService.getUser().getUserData();
+        let userData = this.tipSharedService.angularDataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit
         };
