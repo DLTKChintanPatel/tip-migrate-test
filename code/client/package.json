@@ -21,7 +21,8 @@
     "generate-generic-parent": "python ./generator/genericGenerator/parentGenerator.py"
   },
   "browser": {
-    "net": false
+    "net": false,
+	"fs": false
   },
   "dependencies": {
     "@angular-builders/custom-webpack": "^13.1.0",
@@ -63,6 +64,7 @@
     "concurrently": "^7.2.0",
     "copy-webpack-plugin": "^10.2.4",
     "core-js": "^3.22.5",
+    "crypto-js": "^4.1.1",
     "css-loader": "^6.7.1",
     "devexpress-gantt": "^4.0.21",
     "devextreme-angular": "22.1.5",
