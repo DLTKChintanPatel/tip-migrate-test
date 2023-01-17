@@ -34,7 +34,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { CONDITIONAL_FORMAT_COLUMN_MAP } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 
 @Component({
     templateUrl: './ncList.html',
@@ -1020,12 +1020,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     formatRows(e: RowPreparedEvent<NcSQMListDTO>) {
-        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get("NC");
+        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
         let getterMap: Map<string, Function> = new Map();
         getterMap.set(conditionalFormatMap.get("ncNextEscDate").columnValue, (data) => data.nextEscDate);
         getterMap.set(conditionalFormatMap.get("ncPriority").columnValue, (data) => data.ncPriority);
         getterMap.set(conditionalFormatMap.get("ncStatus").columnValue, (data) => data.ncStatus);
-        this.conditionFormatComponent.formatGridRows(e, getterMap, "NC");
+        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
     }
 
 
