@@ -1,11 +1,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.operationtocommonrelation.operationtocommonquery">{{vm.vari[0].OPERATION_COMMON_RELATION}}</a>
+            <a uiSref="app.operationtocommonrelation.operationtocommonquery">{{vari[0].OPERATION_COMMON_RELATION}}</a>
         </li>
     </ul>
 </div>
@@ -13,61 +13,61 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-4">
-            <h4>{{ vm.vari[0].OPERATION_COMMON_RELATION }}</h4>
+            <h4>{{ vari[0].OPERATION_COMMON_RELATION }}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Beginning" ng-disabled="!vm.isPrevEnabled()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.isPrevEnabled()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.isNextEnabled()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  ng-disabled="!vm.isNextEnabled()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <!-- <button class="btn" title="New" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
+            <button class="btn" title="Beginning" [disabled]="!isPrevEnabled()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" [disabled]="!isPrevEnabled()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" [disabled]="!isNextEnabled()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  [disabled]="!isNextEnabled()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <!-- <button class="btn" title="New" [disabled]="true" (click)=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="true" (click)=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" [disabled]="true" (click)=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" [disabled]="true" (click)=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-                </div>    
+                    <label>{{ vari[0].OPERATION_CODE}}</label>
+                </div>
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedOperationRecord.operationCode" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '2ca2bf101314bec96bee2ff83c82fa78f230d65d6d12d813fda9ee91e0b41cab:0')">
+                    <input type="text"  class="form-control" [(ngModel)]="domain.currentSelectedOperationRecord.operationCode" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '2ca2bf101314bec96bee2ff83c82fa78f230d65d6d12d813fda9ee91e0b41cab:0')">
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
-                </div>    
-                <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2ca2bf101314bec96bee2ff83c82fa78f230d65d6d12d813fda9ee91e0b41cab:1')" >
+                    <label>{{ vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-7"><!--[(ngModel)]=""-->
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedOperationRecord.operationDesc" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '2ca2bf101314bec96bee2ff83c82fa78f230d65d6d12d813fda9ee91e0b41cab:1')" >
                 </div >
             </div>
         </div>
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="operationToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommonquery"
+            <li id="operationToCommonQuery" role="presentation" uiSrefActive="active" style="max-width:6em">
+                <a id="opCommonQuery" attr.title="{{vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="app.operationtocommonrelation.operationtocommonquery"
                     aria-controls="tab_disposition" role="tab">
-                                Query<!-- {{vm.vari[0].SFE_INSTRUCTIONS}} -->
+                                Query<!-- {{vari[0].SFE_INSTRUCTIONS}} -->
                 </a>
             </li>
-            <li id="operationCodeList" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommonlist"
+            <li id="operationCodeList" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="op_code_list" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.operationtocommonrelation.operationtocommonlist"
                     aria-controls="tab_disposition" role="tab">
-                        Operation Code List<!-- {{vm.vari[0].LISTING}} -->
+                        Operation Code List<!-- {{vari[0].LISTING}} -->
                 </a>
             </li>
-            <li id="commonCriteriaRelation" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommoncriteria"
+            <li id="commonCriteriaRelation" role="presentation" uiSrefActive="active" style="max-width:15em">
+                <a id="criteriaRelation" attr.title="{{vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" uiSref="app.operationtocommonrelation.operationtocommoncriteria"
                     aria-controls="tab_disposition" role="tab">
-                        Common Criteria Relation<!-- {{vm.vari[0].SFE_OPERATIONS}} -->
+                        Common Criteria Relation<!-- {{vari[0].SFE_OPERATIONS}} -->
                 </a>
             </li>
         </ul>
