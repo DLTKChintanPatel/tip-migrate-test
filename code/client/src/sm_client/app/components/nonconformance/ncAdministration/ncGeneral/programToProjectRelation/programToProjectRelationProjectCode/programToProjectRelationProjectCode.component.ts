@@ -217,7 +217,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     saveProjectDataRelation() {
         let data = [];
         let param : any = {
-            "gprogramProjectRelPk": 0,
+            "gprogramProjectRelPk": this.selectedRelation.gprogramProjectRelPk,
             "project":              this.selectedRelation.project ? this.selectedRelation.project.toUpperCase() : null,
             "businessUnit":         this.selectedRelation.businessUnit
         };
@@ -353,15 +353,11 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.domain.recordEdited = true;
-            this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveProgramToProjectRel(data) {
-        this.relationDataEdited = false;
-        this.domain.recordEdited = false;
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let params : ProgramProjectRelSaveRequestDTO = {
@@ -381,21 +377,14 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gprogramProjectRelPk != 0) {
                             this.loadProgramToProjectData();
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = result.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    if (this.multiSelectLocationFindForm) {
-                        this.relationDataEdited = false;
-                        this.domain.recordEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectLocationFindForm = false;
-                    }
+                    this.clearFlags();
                     this.programToProjectRelationGridData = result.programProjectData;
                     this.dataGrid.getGridInstance().refresh();
                 }
@@ -420,7 +409,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                 }
                 if (!exists) {
                     var ContractLocationRel = {
-                        "gprogramProjectRelPk": 0,
+                        "gprogramProjectRelPk": data[i].gprogramProjectRelPk ? data[i].gprogramProjectRelPk : 0,
                         "programCode":          this.domain.currentSelectedRecord.programCode,
                         "project":              data[i].project,
                         "whoModified":          this.userData.loginId,
@@ -433,26 +422,24 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    if (data[i].gprogramProjectRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectLocationFindForm = false;
-                    }
+                    this.multiSelectLocationFindForm = false;
+                    break
                 }
                 params.programCode = this.domain.currentSelectedRecord.programCode;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                this.setParamOnError();
             }
         }
         return exists;
     }
 
-    setParamOnError() {
-        this.domain.recordEdited = true;
-        this.relationDataEdited = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectLocationFindForm = false;
     }
 
     onProjectCodeValueChanged(e: ValueChangedEvent) {

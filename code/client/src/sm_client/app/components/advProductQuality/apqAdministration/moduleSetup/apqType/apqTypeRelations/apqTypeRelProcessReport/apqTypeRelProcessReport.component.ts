@@ -207,6 +207,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
                         this.gridData[index] = data.apqTypeReportTypeRelRecord;
+                        this.selectedRelation = this.gridData[index];
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
