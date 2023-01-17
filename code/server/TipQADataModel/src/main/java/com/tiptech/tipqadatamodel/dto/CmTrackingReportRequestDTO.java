@@ -1,4 +1,4 @@
-// LINT_TAG 282803C1F2019051D1212104E35AF94181DBDDD11503837C461AA48DF8AB255A
+// LINT_TAG FF58C47552E8713B1D7E05F17A03214869A05203593FB87F90B3BCC60D15E97B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -40,7 +40,7 @@ public class CmTrackingReportRequestDTO {
     private String productGroup;
     private String programCode;
     private String project;
-    private String poLine;
+    private Long poLine;
     private String cmDrawNum;
     private String groupBy;
     private String includeInactiveTypes;
@@ -211,11 +211,11 @@ public class CmTrackingReportRequestDTO {
         this.project = project;
     }
 
-    public String getPoLine() {
+    public Long getPoLine() {
         return poLine;
     }
 
-    public void setPoLine(String poLine) {
+    public void setPoLine(Long poLine) {
         this.poLine = poLine;
     }
 
