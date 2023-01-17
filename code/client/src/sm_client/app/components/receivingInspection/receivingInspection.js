@@ -1,4 +1,4 @@
-// LINT_TAG C7ED2D7FAB5F9248DED370481BB976F2F0FD45E67613D109897A31388D02A9F
+// LINT_TAG 118E6098EB23032293401153B3805F392F0BEA6029C6E8985D390F957E9A798
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -44,6 +44,7 @@ import emailReport from './../common/emailReport/emailReport';
 import riTraceableElementSelect from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect';
 
 import 'angular-ui-sortable';
+import { PartGroupToCommonRelation } from "./partGroupToCommonCrit/riPartGroupToCommonRelation.component";
 let receivingInspection = angular.module('app.receivinginspection', [
     'ui.router',
     'ui.bootstrap',
@@ -66,7 +67,6 @@ let receivingInspection = angular.module('app.receivinginspection', [
     partFamilyFindForm.name,
     RITraceability.name,
     RiNcHistory.name,
-    RiPartGroupToCommonRelation.name,
     RiAuditTrail.name,
     SourceCreate.name,
     InspectionLevelToLotQty.name,
@@ -78,6 +78,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     riSelectSI.name,
     emailReport.name,
     riTraceableElementSelect.name
+
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -12,6 +12,7 @@ import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncP
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type NcTypeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -37,7 +38,6 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     ncTypeListGridData: NcTypeExtDTO[];
     ncTypeGridResults: NcTypeExtDTO[];
     showHistory: boolean;
-    mapSource: any;
     timeOfDayWarn: boolean;
     
     businessUnit: string;
@@ -62,7 +62,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     causeCodeList: GCauseCodes[];
     defectCodeList: GDefectCodes[];
     disCodeList: GDispCodes[];
-    allAttachmentBars: any[];
+    allAttachmentBars: TipAttachmentBarComponent[];
     accessType: string;
     
     constructor() {

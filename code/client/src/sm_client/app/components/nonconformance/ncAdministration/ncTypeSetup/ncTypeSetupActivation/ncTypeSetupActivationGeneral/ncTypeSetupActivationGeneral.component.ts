@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -28,10 +27,9 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
     warningOkAction: Function;
     @ViewChild("generalActivationWarningMess") warningComponent: ElementRef;
 
-    constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupActivationGeneral", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService,  public tipSharedService: TipSharedService) {
+        super("ncTypeSetupActivationGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -67,7 +65,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
         };
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

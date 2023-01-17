@@ -1,8 +1,7 @@
 // LINT_TAG 3FC9ABCDFA4C40C5F3F4DBA1BA1C268DDC5D72A4CF9E9E9173817A1C268E046F
 'use strict';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupIntegrationTypeService } from './ncTypeSetupIntegrationType.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -20,10 +19,9 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupIntegrationType", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupIntegrationType", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -33,7 +31,7 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
         this.manageScreenAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

@@ -202,7 +202,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                 this.updateHeaderInfo( this.domain.selectedListRow );
             }, 100);
         });
-        
     }
 
     getListGridColumns ( lang ) {

@@ -361,7 +361,7 @@ export class RouteCodeFindFormComponent implements OnInit {
                 routingSequenceId:      this.routeCodeRowData.routingSequenceId,
                 planNumber:             this.routeCodeRowData.planNumber,
                 planRevision:           this.routeCodeRowData.planRevision,
-                businessUnit:           this.userData.businessUnit,
+                businessUnit:           this.routeCodeRowData.businessUnit ? this.routeCodeRowData.businessUnit : this.userData.businessUnit,
                 mrpRouteRev:            this.routeCodeRowData.mrpRouteRev,
                 launchExternalTypeList: this.launchExternalTypeList,
             };

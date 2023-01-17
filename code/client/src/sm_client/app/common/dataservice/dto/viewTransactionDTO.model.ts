@@ -1,0 +1,47 @@
+
+export interface ViewTransactionDTO {
+    message: string;
+    messageType: string;
+    tcmTransactionPk?: number;
+    lotCode?: string;
+    container?: string;
+    inventoryStatus?: string;
+    toolNum?: string;
+    poNumber?: string;
+    poReleaseNum?: number;
+    poLine?: number;
+    dateOfInventory?: string;
+    receivedBy?: string;
+    shelfLifeExpirationDate?: string;
+    requalificationPerformed?: number;
+    remainingRoomMinutes?: number;
+    receiverNumber?: string;
+    dateReceiverCompleted?: Date;
+    inspectedBy?: string;
+    receiverDisposition?: string;
+    certificateNumber?: string;
+    preReleaseNumber?: string;
+    shelfLifeWipExpirationDate?: string;
+    revisedBy?: string;
+    dateRevised?: string;
+    roomTemperatureExpirationDate?: string;
+    businessUnit?: string;
+    inventoryItemNumber?: string;
+    coolerExpirationDate?: string;
+    supplier?: string;
+    siteCode?: string;
+    partNumber?: string;
+    vName?: string;
+    partPlanner?: string;
+    partBuyer?: string;
+    msdsNumber?: string;
+    partDesc?: string;
+    mslLevel?: string;
+    shelfLife?: number;
+    cureType?: string;
+    roomLifeMinutes?: number;
+    requalificationLimit?: number;
+    requalificationsAllowed?: boolean;
+    transactionSn?: number;
+    statusType?: string;
+}

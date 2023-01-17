@@ -198,7 +198,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
 
     defaultUiFields () {
         this.adminDrawerView = [
-            
+
         ];
 
         this.criticalView = [

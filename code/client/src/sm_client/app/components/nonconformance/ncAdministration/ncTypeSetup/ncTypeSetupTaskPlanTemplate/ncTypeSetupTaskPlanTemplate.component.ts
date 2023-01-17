@@ -68,8 +68,8 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
 
     constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupTaskPlanTemplate", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+        super("ncTypeSetupTaskPlanTemplate", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -91,7 +91,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         this.warningMessOkAction = () => {};
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
 
