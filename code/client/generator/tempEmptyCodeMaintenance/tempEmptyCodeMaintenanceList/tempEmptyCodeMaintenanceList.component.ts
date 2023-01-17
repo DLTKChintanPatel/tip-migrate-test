@@ -27,10 +27,9 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService, dataService: DataService,
-        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceList", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+    constructor(tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService, 
+            tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenanceList", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceListService = tempEmptyCodeMaintenanceListService;
 
@@ -39,7 +38,7 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TEMP_EMPTY_CODE_MAINTENANCE_GRID_GENERIC_NAME;
 
         this.domain = tempEmptyCodeMaintenanceDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
 
         this.vari = this.dataService.languageObject;
     }
