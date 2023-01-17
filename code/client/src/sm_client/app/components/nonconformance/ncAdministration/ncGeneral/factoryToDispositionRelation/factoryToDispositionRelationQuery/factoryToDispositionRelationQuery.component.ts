@@ -2,10 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import DataService from '../../../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../components/common/enums-angular';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationQueryService } from './factoryToDispositionRelationQuery.svc';
@@ -21,23 +18,15 @@ import { FactoryToDispositionRelationService } from '../factoryToDispositionRela
 })
 
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {
-    factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService;
-    dataService: DataService;
-    domain: FactoryToDispositionRelationDomain;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
+    factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService;
+    domain: FactoryToDispositionRelationDomain;
 
-    constructor(factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService, dataService: DataService, uiRouter: UIRouter, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super('factoryToDispositionRelationQuery', factoryToDispositionRelationService, dataService, uiRouter, factoryToDispositionRelationDomain, tipSharedService, messageDialogBoxService);
-        this.dataService = dataService;
+    constructor(factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
+        super('factoryToDispositionRelationQuery', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationQueryService = factoryToDispositionRelationQueryService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
-        this.userData = this.dataService.getUser().getUserData();
     }
 
     ngOnInit(): void {

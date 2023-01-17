@@ -21,7 +21,7 @@ import { FactoryFindFormModule } from "src/sm_client/app/components/common/findF
       ]
     }),
   ],
-  declarations: [FactoryToDispositionRelationQuery]
+  declarations: [ FactoryToDispositionRelationQuery ]
 })
 class FactoryToDispositionRelationQueryModule { }
 

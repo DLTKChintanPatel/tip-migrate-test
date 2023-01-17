@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceListModule } from "../../../../../codeMaintenance
       ]
     }),
   ],
-  declarations: [FactoryToDispositionRelationList]
+  declarations: [ FactoryToDispositionRelationList ]
 })
 class FactoryToDispositionRelationListModule { }
 

@@ -1,24 +1,23 @@
+import lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
-import DataService from '../../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
 import { FactoryToDispositionRelationDomain } from './factoryToDispositionRelation.domain'
 import { FactoryToDispositionRelationService } from './factoryToDispositionRelation.svc'
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
-import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 export class FactoryToDispositionRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    factoryToDispositionRelationService: FactoryToDispositionRelationService;
     domain: FactoryToDispositionRelationDomain;
+    factoryToDispositionRelationService: FactoryToDispositionRelationService;
+    messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, factoryToDispositionRelationService: FactoryToDispositionRelationService, dataService: DataService, uiRouter: UIRouter, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, rootScope: any, messageDialogBoxService: MessageDialogBoxService) {
-        super(name, dataService, uiRouter, factoryToDispositionRelationDomain, rootScope);
+    constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, factoryToDispositionRelationDomain, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationService = factoryToDispositionRelationService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
     getFactoryToDispositionRelData(factoryData: FactoryListRequestDTO) {

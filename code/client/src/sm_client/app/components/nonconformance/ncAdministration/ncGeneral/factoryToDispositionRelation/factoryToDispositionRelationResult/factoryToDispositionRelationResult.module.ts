@@ -24,7 +24,7 @@ import { FactoryToDispositionRelationResult } from './factoryToDispositionRelati
       ]
     }),
   ],
-  declarations: [FactoryToDispositionRelationResult]
+  declarations: [ FactoryToDispositionRelationResult ]
 })
 class FactoryToDispositionRelationResultModule { }
 

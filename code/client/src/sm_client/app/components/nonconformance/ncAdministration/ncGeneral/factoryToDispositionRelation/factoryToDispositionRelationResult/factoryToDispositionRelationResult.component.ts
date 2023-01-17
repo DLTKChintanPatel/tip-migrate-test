@@ -1,30 +1,28 @@
 // LINT_TAG 559ED7932CDCAEBD73AD848E45E60558ECEDB7F41F9A2F707C23C59729A6F9C6
 'use strict';
 import $log from 'hlog';
+import lodash from "lodash";
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationResultService } from './factoryToDispositionRelationResult.svc';
 import { FactoryToDispositionRelationDomain, FactoryToDispositionRelationDomainEventTypes} from '../factoryToDispositionRelation.domain';
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { StandardDispositionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDisposionCommentRelDTO.model';
 import { FactoryDispCommentlRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispCommentlRelDeleteRequestDTO.model';
 import { FactoryDispositionCommentRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from "lodash";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
+import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 
 @Component({
@@ -32,12 +30,11 @@ import { FactoryToDispositionRelationService } from '../factoryToDispositionRela
 	templateUrl: './factoryToDispositionRelationResult.html'
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+    @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
     factoryToDispositionRelationResultService: FactoryToDispositionRelationResultService;
-    dataService: DataService;
     domain: FactoryToDispositionRelationDomain;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
-    messageDialogBoxService: MessageDialogBoxService;
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     gridListConfig: TipGridConfig<FactoryDisposionCommentRelDTO>;
@@ -57,29 +54,20 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
     dispositionGridkey: FactoryDisposionCommentRelDTO;
     dispCommentNotes: string;
 
-    @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-
-    constructor(factoryToDispositionRelationResultService: FactoryToDispositionRelationResultService, dataService: DataService, uiRouter: UIRouter, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super('factoryToDispositionRelationList', factoryToDispositionRelationService, dataService, uiRouter, factoryToDispositionRelationDomain, tipSharedService, messageDialogBoxService);
-        
-        this.dataService = dataService;
+    constructor(factoryToDispositionRelationResultService: FactoryToDispositionRelationResultService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
+        super('factoryToDispositionRelationList', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationResultService = factoryToDispositionRelationResultService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.languageObject;
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITIO_RELATION_GRID_GENERIC_NAME;
         this.factoryToDispositionRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
-        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER;
-        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITIO_RELATION_GRID_GENERIC_NAME;
+        this.newRec = 0;
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectDispCommentFindForm = false;
-        this.newRec = 0;
         this.disableDeleteButton = false;
-
-        //let isAttachmentViewOnly = this.domain.viewOnly || this.disableDeleteButton;
         this.dispCommentAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "NC",
@@ -91,8 +79,6 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-
-        this.setupAttachBars(this.dispCommentAttachSettings);
     }
 
     ngOnInit(): void {
@@ -100,6 +86,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.subscribeToEventQueueService(this.domain, "FACTORY_CHANGED", () => {
             this.refreshFactoryToDispositionRelationGrid(); 
         });
+        this.setupAttachBars(this.dispCommentAttachSettings);
     }
 
     ngOnDestroy(): void {
@@ -128,14 +115,14 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
 
     refreshFactoryToDispositionRelationGrid() {
         this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
-            if (this.factoryToDispositionRelationGridData && this.factoryToDispositionRelationGridData.length > 0) {
-                this.selectedRelationIndex = 0;
-                this.selectedRelation = this.factoryToDispositionRelationGridData[this.selectedRelationIndex];
-                let dataGrid = this.dataGrid.getGridInstance();
-                dataGrid.selectRows([this.selectedRelation], false);
-                this.getDispNotesData(this.selectedRelation);
-            }
-            this.relationDataEdited = false;
+        if (this.factoryToDispositionRelationGridData && this.factoryToDispositionRelationGridData.length > 0) {
+            this.selectedRelationIndex = 0;
+            this.selectedRelation = this.factoryToDispositionRelationGridData[this.selectedRelationIndex];
+            let dataGrid = this.dataGrid.getGridInstance();
+            dataGrid.selectRows([this.selectedRelation], false);
+            this.getDispNotesData(this.selectedRelation);
+        }
+        this.relationDataEdited = false;
     }
 
     addDispCommentRelation() {
@@ -155,7 +142,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
     }
 
     deleteDispCommentRelation() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then((res) => {
             if(res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -310,17 +297,6 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             this.oldRecord.ncStdDspToFctPk = e.data.ncStdDspToFctPk;
             this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.factoryToDispositionRelationGridData);
         };
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-
-            // if (e.dataField == "shortDesc") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.shortDesc = args.value;
-            //         this.relationDataEdited = true;
-            //     };
-            // }
-        };
 
         return gridConfig;
     }
@@ -341,7 +317,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.standardDispositionFindForm.showFindForm(this.multiSelectDispCommentFindForm);
     }
 
-    standardDispositionFindFormGridClickOK(data) {
+    standardDispositionFindFormGridClickOK(data: GStandardDisp[]) {
         if (this.multiSelectDispCommentFindForm) {
             this.saveFactoryToDispositionRel(data);
         } else {
@@ -350,7 +326,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             this.dispositionGridkey.dateModified = this.getCurrentDate();
             this.dispositionGridkey.businessUnit = this.userData.businessUnit;
             this.dispositionGridkey.origBusinessUnit = data[0].businessUnit;
-            this.dispCommentNotes = data.memoText;
+            this.dispCommentNotes = data[0].memoText;
             this.dispCommentAttachSettings.attachmentGrp = data[0].attachmentGrp;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
@@ -358,16 +334,14 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
     }
     //Find Form End
 
-    saveFactoryToDispositionRel(data) {
+    saveFactoryToDispositionRel(data: GStandardDisp[]) {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
-
         let params: FactoryDispositionCommentRelSaveRequestDTO = {
             "gFactoryDispositionRel": [],
             "factoryCode":            null
         };
-
         let exists = false;
 
         for (let i = 0; i < data.length; i++) {
@@ -394,14 +368,11 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
                         "dateModified":     this.getCurrentDate(),
                         "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
-                        // "attachmentGrp": this.selectedRelation.attachmentGrp,
-                        // "memoText": this.dispCommentNotes,
-                        // "textEdited": this.selectedRelation.textEdited
                     };
                     params.gFactoryDispositionRel.push(FactoryDispRel);
                     params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST;
+                    this.warningMessage = this.getVariMessage("DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST");
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     if (data[i].ncStdDspToFctPk == 0) {
                         this.setParamOnError();
@@ -412,7 +383,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
                 params.factoryCode = this.domain.currentSelectedRecord.factoryCode;
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
+                this.warningMessage = this.getVariMessage("ENTER_VALID_DISP_COMMENT");
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 this.setParamOnError();
             }
@@ -423,7 +394,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             this.factoryToDispositionRelationResultService.saveFactoryToDispComment(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_DISP_COMMENT") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
+                        this.warningMessage = this.getVariMessage("ENTER_VALID_DISP_COMMENT");
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.ncStdDspToFctPk != 0) {
                             this.loadFactoryToDispositionData();
@@ -438,7 +409,6 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
                         this.relationNewRecord = false;
                         this.multiSelectDispCommentFindForm = false;
                     }
-                    // this.selectedRelation.textEdited = false;
                     this.factoryToDispositionRelationGridData = result.factoryDispositionData;
                     this.dataGrid.getGridInstance().refresh();
                 }
@@ -450,13 +420,14 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
+
     getCurrentDate() {
         let currentDate = new Date();
         let formattedDate = dateToFrmtDate(currentDate);
         return formattedDate;
     }
 
-    getDispNotesData(data) {
+    getDispNotesData(data: GStandardDisp) {
         if (data) {
             this.dispCommentAttachSettings.attachmentGrp = data.attachmentGrp;
             this.dispCommentAttachSettings.businessUnit = data.origBusinessUnit;
@@ -472,14 +443,14 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.relationDataEdited = true;
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup();
+                super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -491,25 +462,4 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         }
         return true;
     }
-
-    /*Since it is read only
-
-    // updateText() {
-    //     if (this.relationDataEdited == false) {
-    //         this.selectedRelationCopy = lodash.cloneDeep(this.selectedTaskCode);
-    //     }
-    //     this.selectedRelation.memoText = this.dispCommentNotes;
-    //     this.selectedRelation.textEdited = true;
-    //     this.relationDataEdited = true;
-    // }
-
-    // saveAttachments(grp) {
-    //     if (this.relationDataEdited == false) {
-    //         this.selectedRelationCopy = lodash.cloneDeep(this.selectedTaskCode);
-    //     }
-    //     this.selectedRelation.attachmentGrp = grp;
-    //     this.relationDataEdited = true;
-    // }
-
-    */
 }
