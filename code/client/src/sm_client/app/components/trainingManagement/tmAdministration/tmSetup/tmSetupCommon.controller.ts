@@ -22,4 +22,11 @@ export class TmSetupCommonController extends BaseComponentController {
     navToValidationTab() {
         this.uiRouter.stateService.go('app.trainingmanagement.tmsetup.tmsetupvalidation');
     }
+
+    dataChanged() {
+        this.domain.dataChanged = true;
+        this.domain.saveDataDisable = false;
+        this.domain.recordNotEditing = false;
+        this.domain.dispatchEvent("RECORD_EDITABLE");
+    }
 }

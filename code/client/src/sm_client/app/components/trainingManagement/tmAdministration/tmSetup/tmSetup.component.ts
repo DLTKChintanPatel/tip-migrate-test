@@ -77,13 +77,6 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
     }
 
-    dataChanged() {
-        this.domain.dataChanged = true;
-        this.domain.saveDataDisable = false;
-        this.domain.recordNotEditing = false;
-        this.domain.dispatchEvent("RECORD_EDITABLE");
-    }
-
     cancelEdit() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.resetFlags();

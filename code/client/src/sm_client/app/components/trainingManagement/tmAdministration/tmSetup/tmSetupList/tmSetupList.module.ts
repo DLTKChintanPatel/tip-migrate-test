@@ -17,4 +17,4 @@ import { tmSetupListState } from "./tmSetupList.state";
     declarations: [ TmSetupList ]
 })
 
-export class TmSetupListpModule {};
+export class TmSetupListModule {};

@@ -209,7 +209,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.currentSelectedRecord && !transitionInfo.goingToState.includes("tmsetup")) {
+                if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     showModal("#tmParamsListWarningModal");
                     return false;
