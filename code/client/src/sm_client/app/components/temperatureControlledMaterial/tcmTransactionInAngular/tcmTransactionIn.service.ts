@@ -65,7 +65,6 @@ export class TcmTransactionInService {
         );
     }
 
-
     getGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {

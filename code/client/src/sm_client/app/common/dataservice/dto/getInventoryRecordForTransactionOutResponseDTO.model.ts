@@ -19,4 +19,6 @@ export interface GetInventoryRecordForTransactionOutResponseDTO extends BaseRequ
     remainingRoomMinutes?: number;
     roomLifeWarningMinutes?: number;
     loginId?: string;
+    inventoryRecord?: IMInventoryTransactionRecordDTO;
+    dependsOnNextWarning?: boolean;
 }

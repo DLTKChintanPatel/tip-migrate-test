@@ -1,18 +1,17 @@
 import { Injectable } from "@angular/core";
+import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
 
 @Injectable({
     providedIn: 'root'
 })
 export class TcmTransactionInDomain implements DomainInterface {
-    gridSettings(gridSettings: any, arg1: {}) {
-        throw new Error('Method not implemented.');
-    }
     userData: any;
     supplierRestrictionObj: SupplierRestrictionObj;
     supplierRestricted: boolean;
     mapSource: any;
-    gtLocationList: any;
+    gtLocationList: GtLocationResponseDTO[];
+    gridSettings: any;
 
     constructor() { };
 

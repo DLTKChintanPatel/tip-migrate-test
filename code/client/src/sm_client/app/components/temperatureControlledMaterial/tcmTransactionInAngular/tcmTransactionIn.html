@@ -77,7 +77,7 @@
             <label class="ng-binding">{{vari[0].INVENTORY_IN_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
-            <select class="form-control required-field" (ngModelChange)="inventoryStatusChanged()"
+            <select class="form-control required-field"
                 [(ngModel)]="currentRecord.inventoryStatus"
                 [disabled]="screenReadOnly"
                 (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:3')">
@@ -126,7 +126,7 @@
                         (keydown)="keydown($event, 'workOrder')"
                         [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:7')"/>
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
                     <span class="input-group-btn">
                         <button type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
@@ -164,8 +164,8 @@
                  <select id="stockRoomLocation" [(ngModel)]="currentRecord.stockRoomLocation"
                     class="form-control"
                     [ngClass]="{'required-field': tcmSetup.stockRoomLocationValidate === 'V'}"
-                    [disabled]="screenReadOnly"
-                    ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in gtLocationList">
+                    [disabled]="screenReadOnly">
+                    <option *ngFor="let temp of gtLocationList" [value]="temp.location">{{temp.location + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')}}</option>
                 </select>
             </span>
         </div>
@@ -245,162 +245,6 @@
     </div>
 </div>
 
-<!-- <div style="display: none">
-    <style>
-        #bonding-material-label {
-            width: 768px;
-            margin: 0 auto;
-        }
-
-        #material-table {
-            width: 97%;
-            border: 1px solid gray;
-            margin: 0 auto;
-            border-collapse: collapse;
-            table-layout: fixed;
-            overflow-wrap: break-word;
-        }
-
-        #material-table tr {
-            border: 1px solid gray;
-        }
-
-        #material-table th {
-            font-size: 18px;
-            font-family: Helvetica;
-            background-color: lightgray;
-            text-align: center;
-            font-weight: bold;
-            padding: 5px 4px;
-            border-right: 1px solid gray;
-        }
-
-        #material-table td {
-            font-size: 16px;
-            font-family: Helvetica;
-            text-align: center;
-            padding: 5px 4px;
-            border-right: 1px solid gray;
-        }
-
-        div.heading {
-            margin-top: 20px;
-            text-align: left;
-            vertical-align: middle;
-            position: relative;
-        }
-
-        div.heading span {
-            vertical-align: middle;
-        }
-
-        div.heading span.title {
-            font-size: 28px;
-            font-weight: bold;
-            font-family: Helvetica;
-            float: left;
-            margin-left: 15px;
-        }
-
-        div.heading span.print-date {
-            font-size: 16px;
-            font-family: Helvetica;
-            position: absolute;
-            right: 15px;
-        }
-
-        #bonding-material-barcode {
-            width: 40%;
-            height: 50%;
-            float: right;
-            margin-right: 16px;
-            margin-top: 30px;
-            margin-bottom: 10px;
-        }
-
-        .col-1 {
-            width: 100%;
-        }
-
-        .col-2 {
-            width: 50%;
-        }
-
-        .col-3 {
-            width: 33.3%;
-        }
-    </style>
-    <div>
-        <div id="bonding-material-label">
-            <div class="heading">
-                <span class="title">{{vari[0].BONDING_MATERIAL_LABEL}}</span>
-                <span class="print-date">{{vari[0].PRINTED_ON}}
-                    {{dateToFrmtDate(labelData.currentDate)}}</span>
-            </div>
-            <img id="bonding-material-barcode">
-
-            <table id="material-table">
-                <tr>
-                    <th colspan="2" class="col-3">{{vari[0].PART_DESC}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].SUPPLIER_SITE_CODE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].DATE_OF_INVENTORY}}</th>
-                </tr>
-                <tr>
-                    <td colspan="2" class="col-3">{{labelData.partDesc}}</td>
-                    <td colspan="2" class="col-3">{{labelData.concatenatedSupplierSiteCode}}</td>
-                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailed(labelData.dateOfInventory)}}</td>
-                </tr>
-                <tr>
-                    <th colspan="2" class="col-3">{{vari[0].PART_NUMBER}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].SUPPLIER_LOT_CODE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].CONTAINER}}</th>
-                </tr>
-                <tr>
-                    <td colspan="2" class="col-3">{{labelData.partNumber}}</td>
-                    <td colspan="2" class="col-3"><b>{{labelData.lotCode}}</b></td>
-                    <td colspan="2" class="col-3">{{labelData.container}}</td>
-                </tr>
-                <tr>
-                    <th colspan="2" class="col-3">{{vari[0].RECEIVING_INSPECTION_DISPOSITION}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].INSPECTION_COMPLETION_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].INSPECTION_COMPLETED_BY}}</th>
-                </tr>
-                <tr>
-                    <td colspan="2" class="col-3">{{labelData.receiverDisposition}}</td>
-                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.dateReceiverCompleted)}}</td>
-                    <td colspan="2" class="col-3">{{labelData.inspectedBy}}</td>
-                </tr>
-                <tr>
-                    <th colspan="2" class="col-3">{{vari[0].IN_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].OUT_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].CERT_NUMBER}}</th>
-                </tr>
-                <tr>
-                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.inDate)}}</td>
-                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.outDate)}}</td>
-                    <td colspan="2" class="col-3">{{labelData.certificateNumber}}</td>
-                </tr>
-                <tr>
-                    <th colspan="2" class="col-3">{{vari[0].SHELF_EXPIRATION_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].ROOM_TEMP_EXPIRATION_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vari[0].PRE_RELEASE_NUM}}</th>
-                </tr>
-                <tr>
-                    <td colspan="2" class="col-3">{{dateToFrmtDate(labelData.shelfLifeExpirationDate)}}</td>
-                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.roomTemperatureExpirationDate)}}</td>
-                    <td colspan="2" class="col-3">{{labelData.preReleaseNumber}}</td>
-                </tr>
-                <tr>
-                    <th colspan="6" class="col-1">{{vari[0].EXPIRATION_DATE}}</th>
-                </tr>
-                <tr>
-                    <td colspan="6" class="col-1">{{dateToFrmtDateDetailedWithoutAmPm(labelData.expirationTime)}}</td>
-                </tr>
-            </table>
-        </div>
-    </div>
-</div> -->
-
 <!-- Expired Material Authorization Override Modal -->
 <div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -433,7 +277,7 @@
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                        <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" (ngModelChange)="updateResultText()" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                        <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
                         <tip-attachment-bar #resultsAttachment
                             [vari]="vari"
                             [(settings)]="resultsAttachSettings">
@@ -452,15 +296,11 @@
 
 <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
 <tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFindClickOK($event)"></tip-inventory-item-number-find-form>
-<tip-material-expiration-warning-messages [lang]="vari[0]" 
-    *ngIf="materialExpirationWarningMessageComponent.componentLoaded" 
-    (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
-    (onCancelClicked)="cancelClickedFromWarnModal($event)">
-</tip-material-expiration-warning-messages>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormClickOK($event)"></tip-asset-number-find-form>
+<tip-transaction-in-and-out-warning [lang]="vari[0]" 
+    *ngIf="transactionInAndOutWarningComponent.componentLoaded"
+    (onOkClicked)="transactionInAndOutWarningModalClickOk($event)">
+</tip-transaction-in-and-out-warning>
+
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
-
-<!-- <tipworkorderfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipWorkOrderFindForm"></tipworkorderfindform>
-<tipassetnumberfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipAssetNumberFindForm"></tipassetnumberfindform>
-<tipinventoryitemnumberfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipInventoryItemNumberFindForm"></tipinventoryitemnumberfindform>
-<tiptransactioninandoutwarning lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tiptransactioninandoutwarning"></tiptransactioninandoutwarning> -->

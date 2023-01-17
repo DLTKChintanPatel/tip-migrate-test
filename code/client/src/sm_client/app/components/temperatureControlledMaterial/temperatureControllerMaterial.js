@@ -10,7 +10,7 @@ import workorderRelation from './tcmWorkOrderRelation/tcmWorkOrderRelation';
 import viewTransactions from './viewTransactions/viewTransactions';
 import viewAllocations from './viewAllocations/viewAllocations';
 // import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
-import tcmTransactionIn from './tcmTransactionIn/tcmTransactionIn';
+// import tcmTransactionIn from './tcmTransactionIn/tcmTransactionIn';
 import materialAllocation from './imProcess/materialAllocation/materialAllocation';
 // import tcmNotificationTemplate from './tcmNotificationTemplate/tcmNotificationTemplate';
 import tcmHostInventory from './tcmHostInventory/tcmHostInventory';
@@ -20,7 +20,7 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     inventoryMaster.name,
     workorderRelation.name,
     // tcmTransactionOut.name,
-    tcmTransactionIn.name,
+    // tcmTransactionIn.name,
     viewTransactions.name,
     materialAllocation.name,
     viewAllocations.name,
