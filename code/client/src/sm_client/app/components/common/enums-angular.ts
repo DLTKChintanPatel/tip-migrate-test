@@ -750,6 +750,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER = "conditionFormatEmailGridContainer",
   CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME = "conditionFormatEmailGenericName",
 
+  //TM > Personnel Master
+  TM_PERSONNEL_MASTER_LIST_GRID_CONTAINER = "tmPersonnelMasterListGridContainer",
+  TM_PERSONNEL_MASTER_LIST_GRID_GENERIC_NAME = "tmPersonnelMasterListGridGenericName",
+  TM_PM_HISTORY_LIST_GRID_CONTAINER = "tmPmHistoryListGridContainer",
+  TM_PM_HISTORY_LIST_GRID_GENERIC_NAME = "tmPmHistoryListGridGenericName",
+  TM_PERSONNEL_MASTER_BU_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer",
+  TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName",
+  TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER = 'tmPersonnelMasterListPivotContainer',
+  TM_PERSONNEL_MASTER_LIST_PIVOT_GENERIC_NAME = 'tmPersonnelMasterListPivotGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

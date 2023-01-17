@@ -1297,6 +1297,14 @@ import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequ
 import {RiPartGrpToCommonCritListResponseDTO} from "./dto/RiPartGrpToCommonCritListResponseDTO.model";
 import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "./dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
 import {RiPartGrpToCommonCritListRequestDTO} from "./dto/RiPartGrpToCommonCritListRequestDTO.model";
+import { SkillRelationListByPersonnelCommonRequestDTO } from './dto/skillRelationListByPersonnelCommonRequestDTO.model';
+import { SkillRelationRecordsListResponseDTO } from './dto/skillRelationRecordsListResponseDTO.model';
+import { TmPersonnelMasterSaveUpdateDTO } from './dto/tmPersonnelMasterSaveUpdateDTO.model';
+import { TmPersonnelMasterAuditRequestDTO } from './dto/tmPersonnelMasterAuditRequestDTO.model';
+import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditResponseDTO.model';
+import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
+import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
 import { IpTypeSaveDeleteRequestDTO } from './dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpTypeBaseRequestDTO } from './dto/ipTypeBaseRequestDTO.model';
 import { InspectTypeListResponseDTO } from './dto/inspectTypeListResponseDTO.model';
@@ -5458,7 +5466,35 @@ export class AngularDataService {
         return this.doPut<ConditionalFormatSetupResultDTO>('condformat/getSetup', params);
     }
 
-    //Ip Type Setup Start
+    getSkillLevelListByPersonnelAndLoginId(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<SkillRelationRecordsListResponseDTO>('tm/getSkillLevelListByPersonnelAndLoginId', params);
+    }
+
+    updatePersonnelToSkillRealtionByPrompt(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<BaseDTO>('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
+    }
+
+    getTmPmHistoryList(params: TmPersonnelMasterAuditRequestDTO) {
+        return this.doPut<TmPersonnelMasterAuditResponseDTO>("tm/getTmPersonnelMasterHistory", params);
+    }
+
+    queryPersonnelMaster(params: QueryRequestDTO) {
+        return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/queryPersonnelMaster', params);
+    }
+
+    saveOrUpdatePersonnelMaster(params: TmPersonnelMasterSaveUpdateDTO) {
+        return this.doPut<TmPersonnelMasterSaveUpdateDTO>('tm/saveOrUpdatePersonnelMaster', params);
+    }
+
+    saveOrUpdatePersonnelJobCode(params: TmPersonnelJobListDTO) {
+        return this.doPut<TmPersonnelJobListDTO>('tm/saveOrUpdatePersonnelJobCode', params);
+    }
+
+    getPersonnelMasterList(params: TmPersonnelMasterQueryListRequestDTO) {
+        return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+     //Ip Type Setup Start
 
     saveIpdateDeleteIpType(params: IpTypeSaveDeleteRequestDTO) {
         return this.doPut<IpTypeSaveDeleteRequestDTO>('ip/saveIpdateDeleteIpType', params);
@@ -5479,6 +5515,5 @@ export class AngularDataService {
     getOperationStatusList(params: OperationStatusListRequestDTO) {
         return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
     }
-
 }
 

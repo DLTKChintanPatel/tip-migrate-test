@@ -121,6 +121,14 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
                 "cssClass":     'readonly'
             },
             {
+                "alignment":        'center',
+                "dataField":        'locateCode',
+                "allowEditing":     domain.ncType.enableApprovalRelation == "T",
+                "caption":          lang.LOCATION_CODE,
+                "cellTemplate": "locateCodeViewTemplate",
+                "editCellTemplate": "locateCodeEditTemplate",
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,
@@ -128,12 +136,18 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
                 "cssClass":     'readonly'
             },
             {
-                "alignment":        'center',
-                "dataField":        'locateCode',
-                "allowEditing":     domain.ncType.enableApprovalRelation == "T",
-                "caption":          lang.LOCATION_CODE,
-                "cellTemplate": "locateCodeViewTemplate",
-                "editCellTemplate": "locateCodeEditTemplate",
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

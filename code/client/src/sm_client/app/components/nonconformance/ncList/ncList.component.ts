@@ -27,16 +27,13 @@ import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import moment from "moment";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { ConditionFormatColumn, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent, ConditionalFormatItem } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 
 @Component({
@@ -59,7 +56,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     selectedCheckedStatus: string = null;
     clickTimer: number = null;
     lastRowCLickedId: number = null;
-    formattingConditions: ConditionalFormatItem[] = [];
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
@@ -1105,7 +1101,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
-        this.formattingConditions = e.conditionList;
         this.ncListGrid.getGridInstance().refresh();
     }
 }
