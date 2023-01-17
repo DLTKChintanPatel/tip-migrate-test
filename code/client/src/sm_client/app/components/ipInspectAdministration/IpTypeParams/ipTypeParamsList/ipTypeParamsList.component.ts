@@ -109,13 +109,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    for (let type of data.types) {
-                        if (type.labelSn === 0) {
-                            type.labelSn = 0;
-                        } else if (type.labelSn === 1) {
-                            type.labelSn = 1;
-                        }
-                    }
                     this.domain.ipTypeParamsGridData = data.types;
                     this.domain.currentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                     this.domain.refreshMapSource();

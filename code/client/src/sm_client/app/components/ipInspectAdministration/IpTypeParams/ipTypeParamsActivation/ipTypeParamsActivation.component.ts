@@ -8,6 +8,7 @@ import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DropDownObjectType } from 'src/sm_client/app/types/utils';
+import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'ip-type-params-activation',
@@ -61,7 +62,7 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
     }
 
     displayRevisedDate() {
-        this.revisionDate = this.angularDataService.dateToFrmtDateDetailed(this.domain.selectedListRow?.revisionDate);
+        this.revisionDate = this.angularDataService.dateToFrmtDateDetailed(frmtDateToDate(this.domain.selectedListRow?.revisionDate));
     }
 
     ipTypeChanged() {

@@ -42,6 +42,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     }
 
     ngOnInit(): void {
+        super.onInit();
         this.domain.allAttachmentBarSettings = [];
         this.domain.selectedListRow = {};
         this.domain.accessType = this.userData.menuAccessMap?.IPfrmIpType478?.accessType;

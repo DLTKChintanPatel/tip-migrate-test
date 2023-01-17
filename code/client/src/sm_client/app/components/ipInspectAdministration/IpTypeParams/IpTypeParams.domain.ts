@@ -1,15 +1,17 @@
 // LINT_TAG 354A76D61C5897C6CDF234A34A499AE6D7BB846473988D9223D67C2BB095967E
 'use strict';
 import $log from 'hlog';
-
 import lodash from 'lodash';
 import { Injectable } from '@angular/core';
-import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
+import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
-export type NcTypeDomainEventTypes = 
+export type IpTypeDomainEventTypes = 
     'RECORD_CHANGED' |
     'CANCEL_DATA' |
     'NC_SHOW_HISTORY_CHANGED' | 
@@ -22,7 +24,7 @@ export type NcTypeDomainEventTypes =
 @Injectable({
     providedIn: 'root',
   })
-export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface {
+export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes, any> implements DomainInterface {
     
     businessUnit: string;
     useHistory: boolean | null;
@@ -42,7 +44,7 @@ export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes
     isReactivating: boolean;
     
     currentIpTypeParamsRecordIndex: number;
-    criteriaStatusList: any[];
+    criteriaStatusList: string[];
     currentRecordReportMemoFetched: boolean;
     currentRecordCommentMemoFetched: boolean;
     allAttachmentBarSettings: TipAttachmentSettings[];
@@ -50,16 +52,16 @@ export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes
 
     localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
-    ipType : any;
+    ipType : IpTypeSaveDeleteRequestDTO;
     savingRecord: boolean;
 
     gridSettings: any;
-    dataGrid: any;
+    dataGrid: GridComponent;
     ipTypeParamsGridDataSource: TipGridDataSource<any>;
-    ipTypeParamsGridData: any;
-    currentGridResults: any[];
-    selectedListRow: any;
-    originalRecord: any;
+    ipTypeParamsGridData: IpType[];
+    currentGridResults: IpType[];
+    selectedListRow: IpType;
+    originalRecord: IpType;
 
     allowIpTypeValidation: boolean;
 
@@ -147,7 +149,8 @@ export class IpTypeParamsDomain extends EventQueueService<NcTypeDomainEventTypes
         return params;
     }
 
-    saveIpTypeCallback( savedIpType, newIpType ) {
+    // Being Called from IpInspect.controller
+    saveIpTypeCallback( savedIpType: IpTypeSaveDeleteRequestDTO, newIpType: boolean ) {
         this.ipType = savedIpType;
         if ( !newIpType ) {
             this.currentGridResults[this.currentIpTypeParamsRecordIndex] = savedIpType;
