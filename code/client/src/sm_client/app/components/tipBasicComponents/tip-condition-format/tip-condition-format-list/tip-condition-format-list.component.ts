@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, ConditionEditType, ConditionFormatEvent } from '../tip-condition-format.types';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -112,6 +112,7 @@ export class TipConditionFormatListComponent {
     }
 
     deleteCondition(): void {
+        hideModal("#deleteConditionModal");
         var params = {
             "formatName": this.currentCondition.formatName,
             "moduleType": this.moduleType,
@@ -131,4 +132,7 @@ export class TipConditionFormatListComponent {
         return this.savedConditions.find((c) => c.formatName == name);
     }
 
+    deleteCancel() {
+        hideModal("#deleteConditionModal");
+    }
 }
