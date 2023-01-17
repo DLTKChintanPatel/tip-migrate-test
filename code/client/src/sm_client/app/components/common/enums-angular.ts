@@ -669,13 +669,98 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
   NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
 
+  //MD Repair Order
+  MD_REPAIR_ORDER_LIST_GRID_CONTAINER = "mdRepairOrderListGridContainer",
+  MD_REPAIR_ORDER_LIST_GRID_GENERIC_NAME = "mdRepairOrderListGridGenericName",
+
+  //MD Repair Order Work Orders grid
+  REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = "mdRepairOrderWorkOrdersListGridContainer",
+  REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = "mdRepairOrderWorkOrdersListGridGenericName",
+
   // DM > Department To Approval
   DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER = "dmDeptToApprGrpListGridContainer",
   DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
 
-// NC > Factory To Disposition Code 
+  // SM >  Supplier Letter Type
+  SM_LETTER_TYPE_LIST_GENERIC_NAME = "smLetterTypeGenericName",
+  SM_LETTER_TYPE_LIST_GRID_CONTAINER = "smLetterTypeGridContainer",
+
+ //Commodity to Common Relation
+   IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer",
+   IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName",
+   IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer",
+   IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName",
+
+     // IP Common Criteria
+     IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer",
+     IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList",
+     IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer",
+     IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList",
+     IP_COMMON_CRITERIA_CUSTOM_GRID_CONTAINER = 'ipCommonCritCustomDataGridContainer',
+     IP_COMMON_CRITERIA_GRID_GENERIC_NAME = 'ipCommonCritCustomDataGridGeneric',
+
+     REQUIRED_TOOLS_GRID_CONTAINER = "requiredToolsGridContainer",
+     REQUIRED_TOOLS_GENERIC_NAME = "requiredToolsGenericName",
+
+    IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer",
+    IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName",
+
+  // Export License grid
+  EXPORT_LICENSE_LIST_GRID_CONTAINER = "exportLicenseListGridContainer",
+  EXPORT_LICENSE_LIST_GENERIC_NAME = "exportLicenseListGridGenericName",
+  AUDIT_EXPORT_LICENSE_GRID_CONTAINER = "auditExportLicenseGridContainer",
+  AUDIT_EXPORT_LICENSE_GRID_GENERIC_NAME = "auditExportLicenseGridGenericName",
+  AUDIT_LOGIN_ID_RELATION_GRID_CONTAINER = "auditLoginIdRelationListGridContainer",
+  AUDIT_LOGIN_ID_RELATION_GRID_GENERIC_NAME = "auditLoginIdRelationGridGenericeName",
+  AUDIT_COUNTRY_CODE_RELATION_GRID_CONTAINER = "auditCountryCodeRelationListGridContainer",
+  AUDIT_COUNTRY_CODE_RELATION_GRID_GENERIC_NAME = "auditCountryCodeRelationGridGenericeName",
+  AUDIT_UPPER_PART_NUM_RELATION_GRID_CONTAINER = "auditUpperPartNumRelListGridContainer",
+  AUDIT_UPPER_PART_NUM_RELATION_GRID_GENERIC_NAME = "auditUpperLevelPartNumberGridGenericeName",
+  AUDIT_LOWER_PART_NUM_RELATION_GRID_CONTAINER = "auditLowerPartNumRelListGridContainer",
+  AUDIT_LOWER_PART_NUM_RELATION_GRID_GENERIC_NAME = "auditLowerLevelPartNumberGridGenericName",
+  EXPORT_LICENSE_COUNTRY_CODE_REL_LIST_GRID_CONTAINER = "exportLicenseCountryCodeRelListGridContainer",
+  EXPORT_LICENSE_COUNTRY_CODE_REL_LIST_GRID_GENERIC_NAME = "exportLicenseCountryCodeRelListGridGenericName",
+  EXPORT_LICENSE_LOGINID_REL_LIST_GRID_CONTAINER = "exportLicenseLoginIdRelListGridContainer",
+  EXPORT_LICENSE_LOGINID_REL_LIST_GRID_GENERIC_NAME = "exportLicenseLoginIdRelListGridGenericName",
+  EXPORT_LICENSE_PART_NUMBER_REL_LIST_GRID_CONTAINER = "exportLicensePartNumberRelListGridContainer",
+  EXPORT_LICENSE_PART_NUMBER_REL_LIST_GRID_GENERIC_NAME = "exportLicensePartNumberRelListGridGenericName",
+  EXPORT_LICENSE_LOWER_PART_NUMBER_REL_LIST_GRID_CONTAINER = "exportLicenseLowerPartNumberRelListGridContainer",
+  EXPORT_LICENSE_LOWER_PART_NUMBER_REL_LIST_GRID_GENERIC_NAME = "exportLicenseLowerPartNumberRelListGridGenericName",
+  EXPORT_LICENSE_BOM_PART_REV_LIST_GRID_CONTAINER = "exportLicenseBomPartRevListGridContainer",
+  EXPORT_LICENSE_BOM_PART_REV_LIST_GRID_GENERIC_NAME = "exportLicenseBomPartRevListGridGenericName",
+
+  // RI Warning Recipient
+  RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer",
+  RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName",
+
+  // MD > Factory to Operation Relation
+  PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_CONTAINER = 'procedureToCommonRelProcedureGridContainer',
+  PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_GENERIC_NAME = 'procedureToCommonRelProcedureGridGenericName',
+  PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER = 'procedureToCommonRelCommonRelationGridContainer',
+  PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME = 'procedureToCommonRelCommonRelationGridGenericName',
+
+
+//RI > Part Group To Common Relation
+    RI_PART_GROUP_GRID_CONTAINER     = 'riPartGroupListGridContainer',
+    RI_PART_GROUP_GENERIC_NAME  = 'riPartGroupListGenericName',
+
+  // Condition Format
+  CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER = "conditionFormatEmailGridContainer",
+  CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME = "conditionFormatEmailGenericName",
+
+  //TM > Personnel Master
+  TM_PERSONNEL_MASTER_LIST_GRID_CONTAINER = "tmPersonnelMasterListGridContainer",
+  TM_PERSONNEL_MASTER_LIST_GRID_GENERIC_NAME = "tmPersonnelMasterListGridGenericName",
+  TM_PM_HISTORY_LIST_GRID_CONTAINER = "tmPmHistoryListGridContainer",
+  TM_PM_HISTORY_LIST_GRID_GENERIC_NAME = "tmPmHistoryListGridGenericName",
+  TM_PERSONNEL_MASTER_BU_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer",
+  TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName",
+  TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER = 'tmPersonnelMasterListPivotContainer',
+  TM_PERSONNEL_MASTER_LIST_PIVOT_GENERIC_NAME = 'tmPersonnelMasterListPivotGenericName',
+
+  // NC > Factory To Disposition Code 
   FACTORY_TO_DISPOSITION_GRID_CONTAINER = "factoryToDispositionGridContainer",
   FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME = "factoryToDispositionGridGenericName",
   FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER = "factoryToDispositionRelationGridContainer",
@@ -729,4 +814,9 @@ export enum STATUS_CODE_TYPE {
   PART,
   COMMODITY,
   ALL
+}
+
+export enum EMAIL_TEMPLATE_NAMES {
+  CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
+  CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
 }

@@ -41,26 +41,24 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     ncTypeGridHelper: GridHelper;
     dataService: DataService;
     uiRouter: UIRouter;
-    vari: any[];
-    userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ncTypeListGridData: NcTypeListResponseDTO[];
     ncTypeListGridConfig: TipGridConfig<any>;
 
     constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+        super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
         
@@ -179,6 +177,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance(this.ncTypeListGridContainer);
         dataGrid.selectRows(this.domain.ncType, false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.getCurrentSelectedRecord());
         this.getDispositionCodes();
         this.isNcTypeModuleViewOnly();
     }
@@ -197,6 +196,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                     } else {
                         this.domain.dispositionCodeList = data.gNcTypeToDispCodeList ? data.gNcTypeToDispCodeList : (data.gDispCodes ? data.gDispCodes : []);
                     }
+                    return Promise.resolve([]);
                 });
         } else {
             return Promise.resolve([]);

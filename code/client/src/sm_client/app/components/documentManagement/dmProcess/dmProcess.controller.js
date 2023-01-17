@@ -1085,19 +1085,19 @@ class dmProcessController extends ComponentController {
                     }
 
                     // updating dmList child data
-                    if (this.domain.dmData.dmRecord.parentDocument === "T") { 
+                    if (this.domain.dmData.dmRecord.parentDocument === "T") {
                         if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
                             let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
                             let params = {
-                                'childDocSns' : childDocSns,
+                                'childDocSns':  childDocSns,
                                 "businessUnit": this.userData.businessUnit,
-                            }
+                            };
                             this.dataService.documentLoadProcessedChildDocuments(params).then((data) => {
                                 if (data.data.message) {
                                     this.warningMessage = data.message;
                                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    if(data.data.childDocs) {
+                                    if (data.data.childDocs) {
                                         let childDocs = data.data.childDocs;
                                         for (var i = 0; i < childDocs.length; i++) {
                                             let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
@@ -1113,7 +1113,7 @@ class dmProcessController extends ComponentController {
                                         }
                                     }
                                 }
-                            })
+                            });
                         }
                     }
 

@@ -71,10 +71,17 @@ import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGe
 import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
+import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.module";
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
+import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
+import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
+import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
+import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
+import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 
 @NgModule({
   imports: [
@@ -149,10 +156,17 @@ import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepart
     TcSessionVariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
+    RepairOrderModule,
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
-    DmDepartmentToApprovalRelationModule
+    DmDepartmentToApprovalRelationModule,
+  SupplierManagementModule,
+ CommodityToCommonRelationModule,
+    IpCommonCriteriaModule,
+    IpDefaultCriteriaModule,
+    IpGlobalParamsModule,
+    ProcedureToCommonRelationModule
   ],
   entryComponents: []
 })

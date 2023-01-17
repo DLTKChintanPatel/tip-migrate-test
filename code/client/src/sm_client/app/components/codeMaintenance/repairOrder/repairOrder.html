@@ -1,77 +1,25 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-2 col-sm-2">
-            <h4>{{ vm.vari[0].REPAIR_ORDER}}</h4>
-        </div>
-        <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.repairNumber" readonly  name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '2a2314b563bba669a80ba27f1a137441dcd96b3f09737c0781999e8294a492ed:0')"/>
-        </div>
-        <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly  name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '2a2314b563bba669a80ba27f1a137441dcd96b3f09737c0781999e8294a492ed:1')" />
-        </div>
-        <div class="col-md-6 col-sm-4">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.triggerReactivate()"> {{ vm.vari[0].REACTIVATE }} </i></button>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.repairorder.repairorderquery" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.repairorder.repairorderlist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].REPAIR_ORDER}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.repairorder.repairorderformview" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].REPAIR_ORDER}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].WORK_ORDERS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.repairorder.repairorderworkorders" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].WORK_ORDERS}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+<tip-code-maintenance titleLabel="REPAIR_ORDER" [lang]="vari[0]" [domain]="domain">
 
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
+    <div headerFields>
+        <div class="row">
+            <div class="col-md-2 col-sm-3">
+                <label>{{vari[0].REPAIR_NUMBER}}</label>
+                <input type="text" class="form-control" [ngModel]="domain.record.repairNumber" readonly  name="repairNumber" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '2a2314b563bba669a80ba27f1a137441dcd96b3f09737c0781999e8294a492ed:0')"/>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
+            <div class="col-md-2 col-sm-3">
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [ngModel]="domain.record.businessUnit" readonly  name="businessUnit" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2a2314b563bba669a80ba27f1a137441dcd96b3f09737c0781999e8294a492ed:1')" />
             </div>
         </div>
     </div>
-</div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [statusFieldName]="'RStatus'"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

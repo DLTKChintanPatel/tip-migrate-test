@@ -1374,7 +1374,7 @@ class RskIdentificationController extends RiskManagementController {
                 "bindValue":               "rskProject",
                 "ngClickEventName":        "projectFindForm",
                 "ngChangeEventName":       "dataModified",
-                "ngBlurEventName":          "getProjectData",
+                "ngBlurEventName":         "getProjectData",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
