@@ -58,6 +58,13 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         super('factoryToDispositionRelationList', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationResultService = factoryToDispositionRelationResultService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "FACTORY_CHANGED", () => {
+            this.refreshFactoryToDispositionRelationGrid(); 
+        });
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITIO_RELATION_GRID_GENERIC_NAME;
         this.factoryToDispositionRelationGridData = [];
@@ -79,13 +86,6 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-    }
-
-    ngOnInit(): void {
-        super.onInit();
-        this.subscribeToEventQueueService(this.domain, "FACTORY_CHANGED", () => {
-            this.refreshFactoryToDispositionRelationGrid(); 
-        });
         this.setupAttachBars(this.dispCommentAttachSettings);
     }
 

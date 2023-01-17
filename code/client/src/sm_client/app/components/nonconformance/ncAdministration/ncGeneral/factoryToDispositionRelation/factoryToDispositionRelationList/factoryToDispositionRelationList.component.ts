@@ -27,12 +27,12 @@ export class FactoryToDispositionRelationList extends FactoryToDispositionRelati
         super('factoryToDispositionRelationList', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationListService = factoryToDispositionRelationListService;
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITION_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME;
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITION_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME;
     }
 
     ngAfterViewInit() {
