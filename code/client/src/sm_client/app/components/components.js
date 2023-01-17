@@ -1,4 +1,4 @@
-// LINT_TAG 308F7C5545A842B0D4CD12E2E56752F3113235BF7EE000DD9F20D9E4E66AC78B
+// LINT_TAG 1B9BC79C9C5099FDD73047E03228F49A626D38D04EE2FC636B28070BD6701319
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -65,7 +65,6 @@ import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation'
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
@@ -244,7 +243,6 @@ export default angular.module('app.components', [
     'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
-    'app.ridefaultcriteria',
     'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
     'app.riwarning',

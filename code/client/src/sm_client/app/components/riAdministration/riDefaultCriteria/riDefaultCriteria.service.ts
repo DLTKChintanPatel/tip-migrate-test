@@ -2,12 +2,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { RiUpdateDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
@@ -46,6 +46,12 @@ export class RiDefaultCriteriaService {
         );
     }
 
+    updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
+        return this.angularDataService.updateRiDefaultCriteriaRecord(params).pipe(
+            map(response => response.body)
+        );
+    }
+
   getRiSetup(params: BusinessUnitOnlyRequestDTO) {
         return this.angularDataService.getRiSetup(params).pipe(
             map(response => response.body)
@@ -57,7 +63,7 @@ export class RiDefaultCriteriaService {
     }
 
   getListGridColumns(lang: Map<string, string>) {
-    let columns : Array<TipGridColumn> = [
+    let columns : TipGridColumn[] = [
       {
         "alignment": 'center',
         "dataField": 'critRev',
@@ -303,10 +309,7 @@ export class RiDefaultCriteriaService {
         "alignment":    'center',
         "dataField":    'gdtPrimary',
         "caption":      lang["GDT"],
-        "cellTemplate": function (cellElement, cellInfo) {
-            cellElement.append("<div>" + cellInfo.text + "</div>")
-                .css("font-family", "verisurfgdt");
-        },
+        "cellTemplate": "gdtPrimaryViewTemplate",
     },
     {
         "alignment": 'center',

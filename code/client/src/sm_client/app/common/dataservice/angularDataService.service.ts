@@ -1223,6 +1223,7 @@ import { BusinessUnitOnlyRequestDTO } from './dto/businessUnitOnlyRequestDTO.mod
 import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
 import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
+import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -5101,6 +5102,10 @@ export class AngularDataService {
 
     getRiDefaultCriteria(params: GetDefaultCritRequestDTO) {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/getDefaultCriteria', params);
+    }
+
+    updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
+        return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
     }
 }
 

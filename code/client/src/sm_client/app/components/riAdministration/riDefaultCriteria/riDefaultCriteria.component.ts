@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component,  ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import $log from 'hlog';
@@ -10,12 +10,10 @@ import {ExtendedRiCriteria, LabelValueType, RiDefaultCriteriaDomain} from './riD
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import {  GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import { dateToFrmtDate, dateToFrmtDateDetailsWithMilliSeconds, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
@@ -26,16 +24,17 @@ import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSamp
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-
+import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { RiUpdateDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
+import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 
 @Component({
 	selector: 'ri-default-criteria',
     templateUrl: './riDefaultCriteria.html'
   })
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
-inspectLevelChanged() {
-throw new Error('Method not implemented.');
-}
     riDefaultCriteriaService: RiDefaultCriteriaService;
     dataService: DataService;
     vari: any[];
@@ -44,7 +43,6 @@ throw new Error('Method not implemented.');
     uiRouter: UIRouter;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    isScreenReadOnly: boolean;
     recordEdited: boolean;
     dataLoading: boolean;
     dmTemplateAttachmentSettings: TipAttachmentSettings;
@@ -92,30 +90,32 @@ throw new Error('Method not implemented.');
     inspectionLevelDesc: string;
     riDefaultCriteriaHistoryList: ExtendedRiCriteria[];
     htmlEditor: any;
+    drawRedBorder: boolean;
     expanded: boolean;
     toleranceControlDisable: boolean;
     critRecord: ExtendedRiCriteria;
     classCodeList: GClassCode[];
-    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild('criteriaAuditTrailModal', { static: false }) auditTrailElement: ElementRef;
+    @ViewChild("instAttachment") instAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("dmTemplateToolbar") dmTemplateToolBar: TipAttachmentBarComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    element: any;
-    drawRedBorder: any;
     riDefaultCriteriaHistoryListGridContainer: string;
     riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>;
     riDefaultCriteriaHistoryListGenericName: string;
     riDefaultCriteriaHistoryGridHelper: GridHelper;
-    constructor(riDefaultCriteriaService: RiDefaultCriteriaService, dataService: DataService,
-        riDefaultCriteriaDomain: RiDefaultCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riDefaultCriteria", dataService, uiRouter, riDefaultCriteriaDomain, tipSharedService);
+    gdtPrimaryList: string[];
+    constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
+        riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {
+        super("riDefaultCriteria", tipSharedService.dataService, tipSharedService.uiRouter, riDefaultCriteriaDomain, tipSharedService);
 
         this.domain = riDefaultCriteriaDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.riDefaultCriteriaService = riDefaultCriteriaService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
@@ -123,6 +123,11 @@ throw new Error('Method not implemented.');
         this.domain.onBusinessUnitUpdated(this.userData);
         this.riDefaultCriteriaHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_DEFAULT_CRITERIA_LIST_GRID_CONTAINER;
         this.riDefaultCriteriaHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_DEFAULT_CRITERIA_LIST_GRID_GENERIC_NAME;
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.critRecord = {};
+        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBar = [];
+        this.drawRedBorder = false;
     }
 
     ngOnDestroy(): void {
@@ -130,19 +135,32 @@ throw new Error('Method not implemented.');
     }
 
     ngAfterViewInit() {
-        this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
+        this.initAttachmentBars();
         this.riDefaultCriteriaHistoryGridHelper = new GridHelper(this.dataService, this.riDefaultCriteriaHistoryListGridContainer, 
             this.riDefaultCriteriaHistoryListGenericName, this.dataGrid.getGridInstance());
+        this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
+        this.activate();
+        this.setEditorConfig();
     }
 
     activate() {
         super.activate();
         this.getRiSetup();
         this.getDefaultCriteria();
+        this.setAccess();
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
+            this.domain.setViewOnly(false);
+        } else {
+            this.domain.setViewOnly(true);
+        }
     }
 
     getRiSetup() {
-        let params = {
+        let params :BusinessUnitOnlyRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         this.riDefaultCriteriaService.getRiSetup(params).subscribe(data => {
@@ -156,7 +174,7 @@ throw new Error('Method not implemented.');
     }
 
     getDefaultCriteria() {
-        let params = {
+        let params : GetDefaultCritRequestDTO = {
             "critSn":       1,
             "parentBu":     this.userData.masterBusinessUnit,
             "businessUnit": this.userData.businessUnit
@@ -165,7 +183,7 @@ throw new Error('Method not implemented.');
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
-                this.isScreenReadOnly = true;
+                this.domain.viewOnly = true;
                 this.menuAccess();
             } else {
                 this.domain.critRecord = lodash.cloneDeep(this.critRecord);
@@ -209,9 +227,9 @@ throw new Error('Method not implemented.');
     }
 
     menuAccess() {
-        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.isViewOnly = this.domain.isViewOnly();
+        this.visibleAttachmentSettings.isViewOnly = this.domain.isViewOnly();
+        this.instructionAttachSettings.isViewOnly = this.domain.isViewOnly();
     }
 
     initAttachmentBars() {
@@ -265,6 +283,11 @@ throw new Error('Method not implemented.');
             this.dmTemplateAttachmentSettings,
             this.visibleAttachmentSettings,
             this.instructionAttachSettings
+        ];
+        this.domain.allAttachmentBar = [
+            this.instAttachmentBar,
+            this.visibleAttachmentBar,
+            this.dmTemplateToolBar
         ];
     }
 
@@ -341,7 +364,7 @@ throw new Error('Method not implemented.');
     loadInstructionMemoText() {
         return new Promise<string> ((resolve) => {
             // crit instruction
-            let memoTextReqDto = {
+            let memoTextReqDto :MemoRequestDTO = {
                 "moduleType":   "RI",
                 "rStatus":      "A",
                 "mtsn":         this.critRecord.instMtsn,
@@ -384,7 +407,7 @@ throw new Error('Method not implemented.');
         this.saveDataToDb();
     }
 
-    removeHeadAndBodyTagsFromHTML(memoText) {
+    removeHeadAndBodyTagsFromHTML(memoText: string) {
         let htmlText = memoText;
         $log.info('Original text :' + htmlText);
         let wrapped = $("<div>" + htmlText + "</div>");
@@ -396,22 +419,22 @@ throw new Error('Method not implemented.');
     }
 
     saveDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBar).then(() => {
             this.critRecord.dateApproved = dateToFrmtDateDetailsWithMilliSeconds(this.critRecord.dateApproved);
             this.critRecord.dateNextLoad = dateToFrmtDate(this.critRecord.dateNextLoad);
             this.critRecord.hostLastImportDate = dateToFrmtDate(this.critRecord.hostLastImportDate);
             this.critRecord.critDate = dateToFrmtDate(this.critRecord.critDate);
             this.critRecord.dateExpires = this.critRecord.dateExpires ? dateToFrmtDate(this.critRecord.dateExpires) : null;
             $log.info("saveDataToDb");
-            let params = {
-                "critRecord":   this.critRecord,
+            let params : RiUpdateDefaultCritRequestDTO = {
+                "critRecord":   (this.critRecord) as RiCriteria,
                 "businessUnit": this.userData.businessUnit,
                 "parentBu":     this.userData.masterBusinessUnit
             };
-            this.dataService.updateRiDefaultCriteriaRecord(params).then(data => {
+            this.riDefaultCriteriaService.updateRiDefaultCriteriaRecord(params).subscribe(data => {
                 $log.info("saveDataToDb result: ", data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                if (data.message) {
+                    this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.activate();
@@ -421,7 +444,7 @@ throw new Error('Method not implemented.');
     }
 
     cancelEdit() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBar).then(() => {
             this.emptyDescriptionFields();
             this.activate();
         });
@@ -469,7 +492,7 @@ throw new Error('Method not implemented.');
         });
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName: string, fieldDesc: string, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
@@ -516,12 +539,12 @@ throw new Error('Method not implemented.');
         this.dataChanged();
     }
 
-    populateDescriptionField(descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects) {
-        let value = this.getFieldValue(descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects);
-        $log.info("populateDescriptionField: ", value);
-        this[descToBeSet] = value;
-        this.dataChanged();
-    }
+    // populateDescriptionField(descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects) {
+    //     let value = this.getFieldValue(descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects);
+    //     $log.info("populateDescriptionField: ", value);
+    //     this[descToBeSet] = value;
+    //     this.dataChanged();
+    // }
 
     getAqlSampleListByPlanCode() {
         return new Promise<string>((resolve,reject) => {
@@ -550,6 +573,9 @@ throw new Error('Method not implemented.');
                                 "order": index++
                             });
                         }
+                        lodash.sortBy(this.aqlArrayList,(obj)=>{
+                            return obj.order;
+                        });
                         resolve('');
                     }
                 });
@@ -727,7 +753,7 @@ throw new Error('Method not implemented.');
         this.dataChanged();
     }
 
-    getFieldValue(fieldName, value, indexField, listOfObjects) {
+    getFieldValue(fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[]) {
         let val = null;
         if (listOfObjects && value) {
             let row = listOfObjects.find(function (item) {
@@ -803,7 +829,7 @@ throw new Error('Method not implemented.');
         this.dataChanged();
     }
 
-    instAttachmentSaveEvent(attachmentGrp) {
+    instAttachmentSaveEvent(attachmentGrp: number) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
         this.dataChanged();
@@ -820,7 +846,7 @@ throw new Error('Method not implemented.');
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    showModal('#criteriaAuditTrailModal');
+                    ($(this.auditTrailElement.nativeElement) as any).modal('show');
                     this.riDefaultCriteriaHistoryList = [];
                     if (data.riCriteriaRecords) {
                         this.riDefaultCriteriaHistoryList = data.riCriteriaRecords;
@@ -898,31 +924,6 @@ throw new Error('Method not implemented.');
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
-    // getEditorConfig() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.width = '100%';
-    //     // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         self.htmlEditor = instance;
-    //         let quillInstance = instance.getQuillInstance();
-    //         quillInstance.on('text-change', function(delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 self.instTextEdited();
-    //             }
-    //         });
-    //     };
-    //     editorConfig.readOnly = 'vm.isScreenReadOnly';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.critRecord.instText',
-    //         "readOnly": 'vm.isScreenReadOnly',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
     changeExpand() {
         this.expanded = this.expanded ? false : true;
         if (this.expanded) {
@@ -939,12 +940,13 @@ throw new Error('Method not implemented.');
 
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             this.htmlEditor = instance;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (source) => {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.instTextEdited();
                 }
@@ -952,5 +954,4 @@ throw new Error('Method not implemented.');
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-
 }

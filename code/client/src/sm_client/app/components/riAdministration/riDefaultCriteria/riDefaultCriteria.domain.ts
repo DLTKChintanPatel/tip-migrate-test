@@ -3,50 +3,40 @@
 
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
-import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes} from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import { DxoStateStoringModule } from 'devextreme-angular/ui/nested';
+import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type RiDefaultCriteriaDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class RiDefaultCriteriaDomain extends EventQueueService<RiDefaultCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, RiDefaultCriteriaDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+export class RiDefaultCriteriaDomain implements DomainInterface {
+   
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
-    gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
-    tabInfoList: TabInfo[];
     viewOnly: boolean;
-    riSetup: import("d:/Project/TipTech/TipGit/iframe/src/sm_client/app/common/dataservice/domain/riSetup.model").RiSetup;
-    critRecord: any;
-    allAttachmentBarSettings: any[];
-    recordCreationInProcess: any;
+    riSetup: RiSetup;
+    critRecord: ExtendedRiCriteria;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    recordCreationInProcess: boolean;
+    allAttachmentBar: TipAttachmentBarComponent[];
 
     constructor () {
-        super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+       
+        this.buIndependent = false;
         
         // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
+        this.menuAccessKey = 'RIfrmRiDefaultCriteria70';
+    }
 
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.ridefaultcriteria", "RI_DEFAULT_CRITERIA");
-        this.clear();
+    clear() {
+
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -57,58 +47,6 @@ export class RiDefaultCriteriaDomain extends EventQueueService<RiDefaultCriteria
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentSelectedRecord = null;
-    }
-
-    getOriginalGridData() {
-        return this.originalGridData;
-    }
-
-    getCurrentGridResults() {
-        return this.currentGridResults;
-    }
-
-    getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
-    }
-
-    getCurrentRecordIndex() {
-        return this.currentRecordIndex;
-    }
-
-    getGridSetting() {
-        return this.gridSettings;
-    }
-
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
-        this.originalGridData = originalGridData;
-    }
-
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
-        this.currentGridResults = currentGridResults;
-    }
-
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
-        this.currentSelectedRecord = currentSelectedRecord;
-    }
-
-    setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
-    }
-
-    setGridSetting(gridSetting) {
-        this.gridSettings = gridSetting;
-    }
-
     isBuIndependent() {
         return this.buIndependent;
     }
@@ -117,13 +55,8 @@ export class RiDefaultCriteriaDomain extends EventQueueService<RiDefaultCriteria
         return this.menuAccessKey;
     }
 
-    getTabInfoList() {
-        return this.tabInfoList;
-    }
-
     clearFlags() {
         this.recordEdited = false;
-        this.newRecord = false;
     }
 
     getNewRecord(userData: any) {
@@ -154,21 +87,6 @@ export class RiDefaultCriteriaDomain extends EventQueueService<RiDefaultCriteria
 
     isRecordEdited() {
         return this.recordEdited;
-    }
-
-    setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
-    }
-
-    isNewRecord() {
-        return this.newRecord;
-    }
-
-    clearQueryData(){
-        this.queryData = {
-            active: true,
-            usingChildren : false
-        };
     }
 
 }

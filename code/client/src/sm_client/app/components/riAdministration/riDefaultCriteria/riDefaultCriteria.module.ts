@@ -11,6 +11,10 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -19,6 +23,10 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     GridModule,
     DxTextBoxModule,
     TipAttachmentBarModule,
+    PartNumberFindFormModule,
+    CustomerFindFormModule,
+    ProcessFindFormModule,
+    OperationFindFormModule,
     UIRouterModule.forChild({
       states: [
         riDefaultCriteriaState
