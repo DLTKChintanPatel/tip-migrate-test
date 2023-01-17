@@ -7,7 +7,6 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { CommonModule } from "@angular/common";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-file/tip-download-file.module';
-import { TipConditionFormatModule } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.module';
 
 @NgModule({
     imports: [
@@ -16,7 +15,6 @@ import { TipConditionFormatModule } from '../../../tipBasicComponents/tip-condit
         GridModule,
         QueryBuilderModule,
         TipDownloadFileModule,
-        TipConditionFormatModule,
         UIRouterModule.forChild({
             states: [
                 viewTransactionsListState

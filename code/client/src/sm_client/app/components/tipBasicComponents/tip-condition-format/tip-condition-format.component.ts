@@ -1,10 +1,11 @@
-import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipConditionFormatDetailComponent } from './tip-condition-format-detail/tip-condition-format-detail.component';
 import { TipConditionFormatListComponent } from './tip-condition-format-list/tip-condition-format-list.component';
 import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatListRequestDTO.model';
@@ -13,13 +14,12 @@ import { RowPreparedEvent } from "devextreme/ui/data_grid";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_OPERATION_GROUPS } from './tip-condition-format.enums';
 import moment from 'moment';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
   selector: 'tip-condition-format',
   templateUrl: './tip-condition-format.html'
 })
-export class TipConditionFormatComponent implements AfterViewInit {
+export class TipConditionFormatComponent implements OnInit {
     @Input() lang: Map<string, string>;
     @Input() isQueryViewOnly: boolean;
     @Input() moduleType: string;
@@ -31,21 +31,20 @@ export class TipConditionFormatComponent implements AfterViewInit {
 	setupParams: ConditionalFormatSetupResultDTO;
 	columns: ConditionalFieldItem[] = [];
     isNew: boolean;
-    warningMessage: string;
-    @ViewChild('conditionFormatModal', { static: true }) conditionFormatModal: ElementRef;
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;
     @ViewChild(TipConditionFormatListComponent) conditionFormatListComponent: TipConditionFormatListComponent;
 
     constructor(private tipSharedService: TipSharedService) {
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.activate();
     }
 
-	ngAfterViewInit(): void {
+	ngOnInit(): void {
 		this.activate();
 	}
 
     activate(): void {
-		makeModalResizableAndDraggable(this.conditionFormatModal.nativeElement);
+		makeModalResizableAndDraggable('#conditionFormatModal');
     }
 
 	getSetup(): void {
@@ -55,7 +54,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         this.tipSharedService.angularDataService.getConditionalFormatSetup(params).pipe(map(response => response.body)).subscribe(data => {
             $log.info("getSetup: ", data);
             if (data.message) {
-                this.showWarningModal(data.message);
+				this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.setupParams = data;
 				for (let item of this.setupParams.fields) {
@@ -80,31 +79,28 @@ export class TipConditionFormatComponent implements AfterViewInit {
         this.tipSharedService.angularDataService.getConditionalFormatList(params).pipe(map(response => response.body)).subscribe(data => {
             $log.info("getConditionalFormatList: ", data);
             if (data.message) {
-                hideModal(this.conditionFormatModal.nativeElement);
-                this.showWarningModal(data.message);
+                hideModal('#conditionFormatModal');
+                this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
-                if (this.onContentReady) {
-                    this.onContentReady.emit({"conditionList": this.conditionFormatListComponent.getFormattingConditions()});
-                }
+                this.onContentReady.emit({"conditionList": this.conditionFormatListComponent.getFormattingConditions()});
             }
         });
     }
 
     cancelCondition(): void {
         this.showList = true;
-        this.isNew = false;
     }
 
     saveCondition(condition: ConditionalFormatItem): void {
         if (!condition.formatName) {
-            this.showWarningModal("FORMAT_NAME_REQUIRED");
+            this.tipSharedService.messageDialogBoxService.show("FORMAT_NAME_REQUIRED", MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let existingCondition = this.conditionFormatListComponent.getSavedConditionByName(condition.formatName);
 
         if (existingCondition && this.isNew) {
-            this.showWarningModal("FORMAT_NAME_EXISTS");
+            this.tipSharedService.messageDialogBoxService.show("FORMAT_NAME_EXISTS", MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
@@ -139,7 +135,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         this.tipSharedService.angularDataService.saveConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
             $log.info('saveConditionalFormat: ', data);
             if (data.message) {
-                this.showWarningModal(data.message);
+                this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.conditionFormatListComponent.populateConditionsList(data.list, data.recipientList);
                 if (this.onConditionUpdated) {
@@ -167,7 +163,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     }
 
     hideModal(): void {
-        hideModal(this.conditionFormatModal.nativeElement);
+        hideModal('#conditionFormatModal');
     }
 
     editCondition(editParams: ConditionFormatParamType): void {
@@ -197,7 +193,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     }
     
     openConditionFormat() {
-        showModal(this.conditionFormatModal.nativeElement);
+        showModal("#conditionFormatModal");
     }
     
     doesTextCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
@@ -543,7 +539,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
                         e.rowElement.classList.remove("dx-row-alt");
                     }
                     if (cf.textColor) {
-                        e.rowElement.style.color = cf.textColor;
+                        e.rowElement.style.background = cf.textColor;
                     }
                 });
         }
@@ -551,14 +547,5 @@ export class TipConditionFormatComponent implements AfterViewInit {
     
     conditionUpdated($event: ConditionFormatEvent) {
         this.onConditionUpdated.emit($event);
-    }
-
-    hideWarningModal() {
-        hideModal("#cfWarningMess");
-    }
-
-    showWarningModal(message: string) {
-        this.warningMessage = this.lang[message] ? this.lang[message] : message;
-        showModal("#cfWarningMess");
     }
 }

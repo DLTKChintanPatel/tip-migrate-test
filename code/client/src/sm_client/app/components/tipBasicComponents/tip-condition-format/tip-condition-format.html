@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <!-- conditional formatting modal -->
-<div #conditionFormatModal class="modal2" id="conditionFormatModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div #conditionFormatModal class="modal" id="conditionFormatModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="tab-pane;modal-dialog" role="document" style="margin-top: 170px;margin-left: 10%; margin-right:10%; margin-bottom: 10px">
         <div class="modal-content" *ngIf="lang">
             <div class="modal-header">
@@ -23,21 +23,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="cfWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 1090;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="hideWarningModal()" [attr.title]="lang['OK']">
-                    <div class="fixed-length" style="width: 30px;">Ok</div>
-                </button>
+                
             </div>
         </div>
     </div>
