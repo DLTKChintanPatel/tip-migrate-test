@@ -2,23 +2,22 @@
 'use strict';
 import {Injectable} from '@angular/core';
 import {TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
-
 
 @Injectable({
     providedIn: 'root',
 })
 
 export class ValidationService {
-    constructor(private angularDataService: AngularDataService) {
+    constructor() {
     }
 
     getExcludedLocationGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-                "alignment": 'center',
-                "dataField": 'locateCode',
-                "caption":   lang['LOCATIONS']
+                "alignment":    'center',
+                "dataField":    'locateCode',
+                "caption":      lang['LOCATIONS'],
+                "cellTemplate": "locationCodeViewTemplate"
             }
         ];
         return columns;

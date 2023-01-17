@@ -32,6 +32,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     gridHelper: GridHelper;
     excludeLocationDataGrid: GridComponent;
     selectMultipleLocation: boolean;
+    moduleType: string;
 
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
@@ -55,8 +56,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     ngOnInit(): void {
         super.onInit();
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_EXCLUDE_LOCATION_GRID_CONTAINER;
-        this.genericName = GRID_CONTAINERS_GENERIC_NAMES.SM_LETTER_TYPE_LIST_GENERIC_NAME;
+        this.genericName = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME;
         this.domain.currentSelectedRecord.stockRoomLocationValidate = this.domain.currentSelectedRecord.stockRoomLocationValidate || "O";
+        this.moduleType = 'TCM';
     }
 
     ngOnDestroy(): void {
@@ -70,9 +72,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     setupGrid() {
         this.excludeLocationDataGrid = this.dataGrid;
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.genericName, this.dataGrid.getGridInstance());
-        this.getGridConfig();
+        this.gridConfig = this.getGridConfig();
     }
-
 
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
@@ -100,40 +101,6 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
                 e.component.columnOption("locateCode", "allowEditing", true);
             }
         };
-
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'locateCode') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.locateCode) {
-        //                     container.append(`${options.data.locateCode} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.locateCode,
-        //                         "maxLength": 60,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //
-        //                         }
-        //                     });
-        //
-        //             };
-        //         }
-        //     });
-        // };
 
         return gridConfig;
     }
@@ -215,7 +182,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     notificationTemplateGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows) {
             this.domain.currentSelectedRecord.matlOverConsNotifTemplate = rows.description;
         }
     }

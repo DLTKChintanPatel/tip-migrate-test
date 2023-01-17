@@ -40,6 +40,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
     excludedLocationGridData: ExcludeLocationType[];
     previousExcludedLocationGridData: ExcludeLocationType[];
     isAddingNewLocateCode: boolean;
+    isRevisionNew: boolean;
 
     constructor() {
         super();
@@ -97,6 +98,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
         this.excludedLocationGridData = [];
         this.previousExcludedLocationGridData = [];
         this.isAddingNewLocateCode = false;
+        this.isRevisionNew = false;
     }
 
     getOriginalGridData() {

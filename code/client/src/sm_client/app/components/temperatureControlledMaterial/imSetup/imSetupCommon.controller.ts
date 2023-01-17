@@ -3,6 +3,8 @@ import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.s
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ImSetupDomain} from "./imSetup.domain";
 import $log from "hlog";
+import {TcmExcludedLocationCodeRequestDTO} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
+import {map} from "rxjs/operators";
 
 export class ImSetupCommonController extends BaseComponentController {
     domain: ImSetupDomain;
@@ -46,10 +48,31 @@ export class ImSetupCommonController extends BaseComponentController {
         return this.domain.newRecord || this.domain.recordEdited;
     }
 
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.loadExcludedLoactionList();
+        this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
+    }
+
+    loadExcludedLoactionList() {
+        let params : TcmExcludedLocationCodeRequestDTO = {
+            "revision":     this.domain.currentSelectedRecord.revision,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.tipSharedService.angularDataService.getExcludedLocationCodeList(params).pipe(map(result => result.body)).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.domain.excludedLocationGridData = data.locateCodeList.map((element)=> {
+                    return {"locateCode": element};
+                });
+            }
+        });
+    }
+
     checkShouldPreventStateChange(leavingState: string, goingToState: string) {
         let shouldPreventStateChange = false;
-        let supplierLetterTabList = ['commLetterList', 'commHeader', 'commIntro', 'commBody',
-            'commChart', 'commClosing'];
+        let supplierLetterTabList = ['activation', 'validation', 'validation'];
         if (supplierLetterTabList.indexOf(this.name) != -1) {
             let allowedState = ['app.imsetup.activation', 'app.imsetup.comments', 'app.imsetup.validation'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);

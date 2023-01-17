@@ -47,7 +47,7 @@
                                 <tip-grid-angular
                                         [gridContainer]="gridContainer"
                                         [gridConfig]="gridConfig"
-                                        [results]="domain.originalGridData"
+                                        [results]="domain.excludedLocationGridData"
                                         [lang]="vari[0]"
                                         [stateGenericName]="genericName"
                                         [gridHelper]="gridHelper"
@@ -145,7 +145,7 @@
 <ng-template #locationCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isFieldReadOnly() && (options.data.businessUnit == userData.businessUnit)"
+        <i *ngIf="!isFieldReadOnly()"
            class="fa fa-ellipsis-v absolute-icon-middle-right"
            (click)="insertSingleLocationCode(options.rowIndex)">
         </i>
@@ -157,7 +157,7 @@
         <dx-text-box [value]="options.data.locateCode" [maxLength]="60" (onValueChanged)="onLocationCodeValueChanged($event)"
                      [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
-        <i *ngIf="!isFieldReadOnly() && (options.data.businessUnit == userData.businessUnit)"
+        <i *ngIf="!isFieldReadOnly()"
            class="fa fa-ellipsis-v absolute-icon-middle-right"
            (click)="insertSingleLocationCode(options.rowIndex)">
         </i>
@@ -167,7 +167,7 @@
 <!-- find forms-->
 <tip-notification-template-find-form
         [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded"
-        (onOkClicked)="notificationTemplateGridClickOK($event)">
+        [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)">
 </tip-notification-template-find-form>
 <tip-location-find-form
         [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded"

@@ -7,7 +7,6 @@ import {ImSetupCommonController} from "./imSetupCommon.controller";
 import {cancelAttachmentBars, saveAttachmentBars} from "../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {SaveImSetupRequestDTO} from "../../../common/dataservice/dto/saveImSetupRequestDTO.model";
-import {TcmExcludedLocationCodeRequestDTO} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
 
 @Component({
     selector: 'imsetup',
@@ -69,12 +68,6 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         return this.domain.currentGridResults && !this.domain.recordEdited && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
     }
 
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.loadExcludedLoactionList();
-        this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
-    }
-
     canAdd() {
         return !this.domain.viewOnly && !this.domain.recordEdited;
     }
@@ -101,10 +94,12 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
+            this.domain.isRevisionNew = true;
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
+            this.domain.isRevisionNew = true;
             this.startNewSetup();
         }
     }
@@ -222,12 +217,6 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                         if (data.message) {
                             this.showWarningMessage(data.message);
                         } else {
-                            // data.imSetup = {
-                            //     ...data.imSetup,
-                            //     "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
-                            //     "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
-                            //     "matlAllocProjectValidate":      data.imSetup.matlAllocProjectValidate == 'T' ? true : false,
-                            // };
                             this.domain.originalGridData.unshift(data.imSetup);
                             this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
@@ -243,21 +232,4 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         });
     }
 
-
-
-    loadExcludedLoactionList() {
-        let params : TcmExcludedLocationCodeRequestDTO = {
-            "revision":     this.domain.currentSelectedRecord.revision,
-            "businessUnit": this.userData.businessUnit,
-        };
-        this.imSetupService.getExcludedLocationCodeList(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.domain.excludedLocationGridData = data.locateCodeList.map((element)=> {
-                    return {"locateCode": element};
-                });
-            }
-        });
-    }
 }

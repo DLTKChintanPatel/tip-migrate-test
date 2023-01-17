@@ -24,10 +24,4 @@ export class ImSetupService {
         );
     }
 
-    getExcludedLocationCodeList(params: TcmExcludedLocationCodeRequestDTO) {
-        return this.angularDataService.getExcludedLocationCodeList(params).pipe(
-            map(response => response.body)
-        );
-    }
-
 }

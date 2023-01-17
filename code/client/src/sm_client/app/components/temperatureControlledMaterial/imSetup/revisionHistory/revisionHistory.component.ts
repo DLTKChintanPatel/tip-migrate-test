@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {RevisionHistoryService} from './revisionHistory.service';
 import {ImSetupDomain} from '../imSetup.domain';
@@ -22,7 +22,7 @@ import {ImSetup} from "../../../../common/dataservice/domain/imSetup.model";
     selector: 'imsetup-revision-history',
     templateUrl: './revisionHistory.html'
 })
-export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy {
+export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;
     domain: ImSetupDomain;
     gridData: any[];
@@ -46,10 +46,18 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_REVISION_HISTORY_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SM_LETTER_TYPE_LIST_GENERIC_NAME;
         this.loadData();
+
+        this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+        });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.setupGrid();
     }
 
     setupGrid() {
@@ -102,6 +110,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
                     changeRecordSelection: this.changeSelectedRow.bind(this),
                 });
             }
+            this.setRecord(this.domain.currentSelectedRecord);
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
@@ -117,6 +126,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                 }
+                this.setRecord(this.domain.currentSelectedRecord);
                 this.changeSelectedRow();
             }
         };

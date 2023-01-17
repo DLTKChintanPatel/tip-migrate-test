@@ -33,6 +33,7 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
 
     ngOnInit(): void {
         super.onInit();
+        this.getGtLocationsList();
     }
 
     ngOnDestroy(): void {
