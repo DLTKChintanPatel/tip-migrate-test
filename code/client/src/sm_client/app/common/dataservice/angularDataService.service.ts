@@ -1259,6 +1259,11 @@ import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropD
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import {OperationCodeQueryRequestDTO} from "./dto/operationCodeQueryRequestDTO.model";
+import {OperationCodeQueryResponseDTO} from "./dto/operationCodeQueryResponseDTO.model";
+import {OperationToCommonCriteriaRequestDTO} from "./dto/OperationToCommonCriteriaRequestDTO.model";
+import {OperationCodeToCommonCriteriaResponseListDTO} from "./dto/OperationCodeToCommonCriteriaResponseListDTO.model";
+import {OperationToCommonCriteriaListRequestDTO} from "./dto/OperationToCommonCriteriaListRequestDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -2838,7 +2843,7 @@ export class AngularDataService {
     listFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseListDTO>("cm/getFederalSupplyClassification", params);
     }
-    
+
     saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
     }
@@ -2930,7 +2935,7 @@ export class AngularDataService {
     deleteWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/deleteWorkDay', params);
     }
-    
+
     saveWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/saveWorkDay', params);
     }
@@ -3188,7 +3193,7 @@ export class AngularDataService {
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
-    
+
     getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
@@ -4218,7 +4223,7 @@ export class AngularDataService {
     deleteCaSubscriptionRelation(params: CaSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>('subscription/deleteCaSubscriptionRelation', params);
     }
-    
+
     saveCaSubscriptionRelation(params: CaSubscriptionSaveRequestDTO) {
         return this.doPut<BaseDTO>('subscription/saveCaSubscriptionRelation', params);
     }
@@ -4949,7 +4954,7 @@ export class AngularDataService {
     getTraceableBOMDrilldown(params: TcBOMDrilldownRequestDTO) {
         return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMDrilldown', params);
     }
-    
+
     getMemoAudit(memoRequestDto: MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -5020,7 +5025,7 @@ export class AngularDataService {
     createUpdateDeleteNcTypeToDispCodeList(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcTypeToDispCodeList', params);
     }
-    
+
     saveAndCleanupNc(params: NonconformanceCleanupRequestDTO, cleanup: boolean) {
         if (cleanup) {
             return this.doSyncPut<BaseDTO>('nc/cleanup', params);
@@ -5059,7 +5064,7 @@ export class AngularDataService {
     ncMultiCreate(params: CreateMultiNcDTO) {
         return this.doPut<CreateMultiNcDTO>('nc/multicreate', params);
     }
-    
+
     getSrProcessCodes() {
         return this.doPut<ProcessCodeListDTO>('supplierMaster/processCodes');
     }
@@ -5243,11 +5248,11 @@ export class AngularDataService {
     }
 
     saveMultipleIpCommToCommonCriteria(params: IpCommodityToCommonCritListRequestDTO) {
-        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));   
+        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
     getIpCommodityToCommonCriteriaList(params: IpCommodityToCommonCritRequestDTO) {
-        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));   
+        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));
 
     }
 
@@ -5313,6 +5318,27 @@ export class AngularDataService {
     saveUpdateIpSetupRecord(params: IpSetupUpdateRequestDTO) {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
+
+    getOperationCodeQueryResult(params: OperationCodeQueryRequestDTO) {
+        return this.doPut<OperationCodeQueryResponseDTO>('getOperationCodeQueryResult', params);
+    }
+
+    saveOrUpdateOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO){
+        return this.doPut<BaseDTO>('createOrUpdateOperationToCommonCriteria', params);
+    }
+
+    saveMultipleOperationToCommonCriteria(params: OperationToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleOperationToCommonCriteria', params);
+    }
+
+    getOperationToCommonCriteriaList(params: OperationCodeRequestDTO){
+        return this.doPut<OperationCodeToCommonCriteriaResponseListDTO>('getOperationToCommonCriteriaList', params);
+    }
+
+    deleteOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO){
+        return this.doPut<BaseDTO>('deleteOperationToCommonCriteria', params);
+    }
+
 
 }
 
