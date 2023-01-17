@@ -1305,6 +1305,9 @@ import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditR
 import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
 import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
 import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
+import { PopupCodeSetup } from '../../components/codeMaintenance/popupCodeSetup/popupCodeSetup.component';
+import { PopupSetupResponseDTO } from './dto/popupSetupResponseDTO.model';
+import { PopupSetupDataSaveRequestDTO } from './dto/popupSetupDataSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5488,6 +5491,14 @@ export class AngularDataService {
 
     getPersonnelMasterList(params: TmPersonnelMasterQueryListRequestDTO) {
         return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    getPopupCodeSetupData(params: BaseRequestDTO) {
+        return this.doPut<PopupSetupResponseDTO>('cm/getPopupCodeSetupData', params);
+    }
+
+    savePopupCodeSetupData(params: PopupSetupDataSaveRequestDTO) {
+        return this.doPut<PopupSetupResponseDTO>("cm/savePopupCodeSetupData", params);
     }
 
 }

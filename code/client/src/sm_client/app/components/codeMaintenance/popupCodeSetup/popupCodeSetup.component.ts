@@ -1,28 +1,95 @@
-// LINT_TAG 9792837AE1BA69BAB8AF861CF920F28854AD7E35827BED498BB1C691437125EF
-'use strict';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
-import TreeListController, { getTreeListInstance } from "../../treeList/treeList.controller";
+import { PopupCodeSetupDomain } from "./popupCodeSetup.domain";
+import { PopupCodeSetupService } from "./popupCodeSetup.service";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GDllCodes } from "src/sm_client/app/common/dataservice/domain/gDllCodes.model";
+import { TipTreeListConfig } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { GDllForms } from "src/sm_client/app/common/dataservice/domain/gDllForms.model";
+import { GDllCodeTypesDTO } from "src/sm_client/app/common/dataservice/dto/gDllCodeTypesDTO.model";
+import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
+import { TipTreeListComponent } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
+import lodash from 'lodash';
+import dxTreeList from "devextreme/ui/tree_list";
+import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 
-class PopupCodeSetupController extends CodeMaintenanceController {
-    constructor(popupcodesetupservice, dataService, $state, popupcodesetupdomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('popupcodesetup', dataService, popupcodesetupdomain, $state, $stateParams, $q, $scope);
-        this.popupcodesetupservice = popupcodesetupservice;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.domain = popupcodesetupdomain;
-        this.dataService = dataService;
-        this.Scope = $scope.vm;
-        this.popupCodeSetupGridContainer = 'popupCodeSetupGridContainer';
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+@Component({
+    selector: 'popup-code-setup',
+    templateUrl: './popupCodeSetup.html',
+})
+
+export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    dataService: DataService;
+    domain: PopupCodeSetupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    screenIsViewOnly: boolean;
+    gDllCodesData: GDllCodes[];
+    popupCodeSetupGridData: GDllCodes[];
+    selectedPopupCode: GDllCodes;
+    selectedPopupCodeCopy: GDllCodes;
+    gDllFormsData: GDllForms[];
+    currentSelectedPopupName: GDllForms;
+    listOfPopupForms: GDllForms[];
+    currentSelectedPopupCode: GDllCodeTypesDTO;
+    gDllCodeTypesData: GDllCodeTypesDTO[];
+    listOfPopupCodes: GDllCodeTypesDTO[];
+    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>;
+    newPopupCode: boolean;
+    enableAdd: boolean;
+    enableDelete: boolean;
+    popupCodeSetupDataEdited: boolean;
+    displayActiveRecords: TipBooleanType;
+    parentIndex: number;
+    popupCodeSetupGridContainer: string;
+    selectedPopupCodeIndex: number;
+    currentSelectedPopupNameDesc: string;
+    currentSelectedPopupCodeName: string;
+    
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+
+
+    constructor(private popupCodeSetupService: PopupCodeSetupService, popupCodeSetupDomain: PopupCodeSetupDomain,
+                tipSharedService: TipSharedService) {
+        super("popupCodeSetup", tipSharedService.dataService, tipSharedService.uiRouter, popupCodeSetupDomain, tipSharedService);
+        
+        this.popupCodeSetupService = popupCodeSetupService;
+        this.dataService = tipSharedService.dataService;
+        this.domain = popupCodeSetupDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.setAccess();
         this.activate();
+    }
 
-        this.validateUnAuthorizedAccess("MDfrmGDllCodesMaint953", "NOT_AUTHORIZED");
-        this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmGDllCodesMaint953.accessType != 'E';
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.loadTreeConfigAndData();
+    }
+
+    loadTreeConfigAndData() {
+        this.popupCodeSetupGridConfig = this.getPopupCodeSetupGridConfig();
+        this.loadPopupCodeSetupData();
     }
 
     activate() {
-        this.popupCodeSetupGridConfig = this.getPopupCodeSetupGridConfig();
+        this.popupCodeSetupGridContainer = 'popupCodeSetupGridContainer';
         this.currentSelectedPopupName = {};
         this.currentSelectedPopupCode = {};
         this.listOfPopupCodes = [];
@@ -36,16 +103,21 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.enableDelete = false;
         this.displayActiveRecords = "T";
         this.parentIndex = 0;
-        this.loadPopupCodeSetupData();
     }
 
+    setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmGDllCodesMaint953", "NOT_AUTHORIZED");
+        this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmGDllCodesMaint953.accessType != 'E';
+    }
+
+
     getPopupCodeSetupGridConfig() {
-        let treeListConfig = new TreeListController().getGridDefaultConfig();
+        let treeListConfig: TipTreeListConfig<GDllCodes> = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gdllCodesPk';
-        treeListConfig.columns = this.getPopupCodeSetupGridColumns(this.vari[0]);
+        treeListConfig.columns = this.popupCodeSetupService.getPopupCodeSetupGridColumns(this.vari[0], this.screenIsViewOnly);
         treeListConfig.parentIdExpr = 'parentPk';
         treeListConfig.columnAutoWidth = true;
-        treeListConfig.expandedExpr = 'isExpanded';
+        // treeListConfig.expandedExpr = 'isExpanded';
         treeListConfig.focusedRowEnabled = true,
         treeListConfig.editing = {
             "mode":          'cell',
@@ -57,7 +129,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.newPopupCode == false) {
-                e.component.selectRowsByIndexes(0);
+                e.component.selectRowsByIndexes([0]);
                 this.selectedPopupCodeIndex = 0;
                 //this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
                 this.selectedPopupCode = e.component.getSelectedRowsData()[0];
@@ -68,21 +140,19 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         };
         treeListConfig.onSelectionChanged = (e) => {
             if (!this.popupCodeSetupDataEdited) {
-                this.selectedPopupCode = e.selectedRowsData;
+                this.selectedPopupCode = e.selectedRowsData[0];
                 this.selectedPopupCodeIndex = this.popupCodeSetupGridData.indexOf(e.selectedRowsData[0]);
             } else {
-                e.component.selectRowsByIndexes( this.selectedPopupCodeIndex );
+                e.component.selectRowsByIndexes( [this.selectedPopupCodeIndex] );
             }
-            if (this.selectedPopupCode.length > 0  && !this.newPopupCode) {
+            if (!lodash.isEmpty(this.selectedPopupCode) && !this.newPopupCode) {
                 this.enableDelete = true;
             }
         };
         treeListConfig.onCellClick = (e) => {
-            if (this.popupCodeSetupDataEdited) {
-                e.cancel = true;
-            } else {
-                e.component.selectRowsByIndexes(e.rowIndex);
-                this.selectedPopupCodeCopy = angular.copy(this.selectedPopupCode);
+            if(!this.popupCodeSetupDataEdited) {
+                e.component.selectRowsByIndexes([e.rowIndex]);
+                this.selectedPopupCodeCopy = lodash.cloneDeep(this.selectedPopupCode);
             }
             if (this.screenIsViewOnly ) {
                 this.enableDelete = false;
@@ -106,7 +176,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         };
         treeListConfig.onFocusedRowChanged = (e) => {
             if (this.popupCodeSetupDataEdited) {
-                e.cancel = true;
+                // e.cancel = true;
                 e.component.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
             }
         };
@@ -140,63 +210,21 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         return treeListConfig;
     }
 
-    getPopupCodeSetupGridColumns(lang) {
-        let columns = [
-            {
-                "alignment":    'left',
-                "dataField":    'codeId',
-                "caption":      lang.POPUP_CODE,
-                "allowEditing": false,
-                "isExpanded":   true
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'codeDesc',
-                "caption":      lang.DESCRIPTION,
-                "allowEditing": !this.screenIsViewOnly
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'default',
-                "caption":      lang.DEFAULT,
-                "allowEditing": false
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'loginId',
-                "caption":      lang.LOGIN_ID,
-                "allowEditing": false
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "allowEditing": false
-            },
-            // {
-            //     "alignment":    'center',
-            //     "dataField":    'gdllCodesPk',
-            //     "caption":      "CODE",
-            //     "allowEditing": false
-            // }
-        ];
-        return columns;
-    }
 
     loadPopupCodeSetupData() {
-        let params = {
+        let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getPopupCodeSetupData(params)
-            .then(data => {
+        this.popupCodeSetupService.getPopupCodeSetupData(params)
+            .subscribe(data => {
+                let response: PopupSetupResponseDTO = data;
                 $log.info('popupCodeSetupData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (response.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gDllCodeTypesData = data.data.gDllCodeTypes;
-                    this.gDllCodesData = data.data.gDllCodes;
-                    this.gDllFormsData = data.data.gDllForms;
+                    this.gDllCodeTypesData = response.gDllCodeTypes;
+                    this.gDllCodesData = response.gDllCodes;
+                    this.gDllFormsData = response.gDllForms;
                     this.popupCodeSetupDataEdited = false;
                     this.populateListOfPopupForms();
                 }
@@ -204,6 +232,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     }
 
     updatePopupName() {
+        this.currentSelectedPopupName = this.listOfPopupForms.find(forms => forms.formDesc == this.currentSelectedPopupNameDesc);
         this.currentSelectedPopupCode = {};
         this.selectedPopupCode = {};
         this.popupCodeSetupGridData = [];
@@ -213,6 +242,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     }
 
     updatePopupCode() {
+        this.currentSelectedPopupCode = this.listOfPopupCodes.find(code => code.codeName == this.currentSelectedPopupCodeName);
         this.selectedPopupCode = {};
         this.enableAdd = true;
         this.populatePopupCodeSetupGridData();
@@ -233,7 +263,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         filteredCodeTypesData.forEach(item => {
             this.listOfPopupCodes.push(item);
         });
-        this.listOfPopupForms.sort((a, b) => (a.codeName > b.codeName) ? 1 : -1);
+        this.listOfPopupCodes.sort((a, b) => (a.codeName > b.codeName) ? 1 : -1);
     }
 
     populatePopupCodeSetupGridData() {
@@ -246,21 +276,16 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     }
 
     addPopupCode() {
-        let parentPk = 0;
-        let message = this.vari[0].CA_6M_ADD_CODE_PROMPT;
+        let parentPk: number = 0;
+        let message: string = this.getVariMessage("CA_6M_ADD_CODE_PROMPT");
         if (this.currentSelectedPopupName.allowNestedCodes == "T" && this.popupCodeSetupGridData.length > 0) {
-            let codeDesc = null;
-            let popUpRecordPk = null;
-            if (Array.isArray(this.selectedPopupCode) && this.selectedPopupCode.length > 0 )  {
-                codeDesc = this.selectedPopupCode[0].codeDesc;
-                popUpRecordPk = this.selectedPopupCode[0].gdllCodesPk;
-            } else {
-                codeDesc = this.selectedPopupCode.codeDesc;
-                popUpRecordPk = this.selectedPopupCode.gdllCodesPk;
-            }
+            let codeDesc: string = null;
+            let popUpRecordPk: number = null;
+            codeDesc = this.selectedPopupCode.codeDesc;
+            popUpRecordPk = this.selectedPopupCode.gdllCodesPk;
             message = message.replace('%1%', codeDesc);
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     parentPk = popUpRecordPk;
                 }
                 this.addPopupCodeRecord(parentPk);
@@ -270,11 +295,11 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         }
     }
 
-    addPopupCodeRecord(parentPk) {
+    addPopupCodeRecord(parentPk: number) {
         this.popupCodeSetupDataEdited = true;
         this.newPopupCode = true;
-        let params = {
-            "gdllCodesPk":  "new",
+        let params: GDllCodes = {
+            "gdllCodesPk": 0,
             "codetypeSn":   this.currentSelectedPopupCode.codeTypeSn,
             "codeId":       "",
             "codeDesc":     "",
@@ -285,7 +310,6 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             "parentPk":     parentPk
         };
         this.popupCodeSetupGridData.push(params);
-        let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
         //let treeRowIndex;
         if (parentPk > 0) {
             this.parentIndex = this.selectedPopupCodeIndex;
@@ -300,14 +324,13 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         //    treeList.expandRow(treeRowIndex);
         //}
         //treeRowIndex = treeList.getRowIndexByKey(this.selectedPopupCode.gdllCodesPk);
-        let paramList = [];
+        let paramList: GDllCodes[] = [];
         paramList.push(params);
-        setTimeout(() => {
-            //treeList.selectRowsByIndexes(this.selectedPopupCodeIndex);
-            //treeList.navigateToRow(this.selectedPopupCodeIndex);
-            treeList.option("focusedRowKey", "new");
-            treeList.selectRows(paramList);
-        }, 500);
+        this.performGridRowAfterSelectionActions(paramList, false);
+        // setTimeout(() => {
+        //     //treeList.selectRowsByIndexes(this.selectedPopupCodeIndex);
+        //     //treeList.navigateToRow(this.selectedPopupCodeIndex);
+        // }, 500);
     }
 
     rowCancelChanges() {
@@ -324,10 +347,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                     }
                     this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
                 }
-                let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
-                treeList.selectRows(this.selectedPopupCode, false);
-                treeList.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
-                treeList.refresh();
+                this.performGridRowAfterSelectionActions([this.selectedPopupCode], false);
             }
         } else {
             this.selectedPopupCode = this.selectedPopupCodeCopy;
@@ -340,24 +360,25 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.parentIndex = 0;
     }
 
+    performGridRowAfterSelectionActions(rows: GDllCodes[], preserverSelection: boolean) {
+        let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
+        treeList.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
+        treeList.selectRows(rows, preserverSelection);
+        treeList.refresh();
+    }
+
     deletePopupCode() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deletePopupCodeRecord();
                 }
             });
     }
 
     reactivateSelectedRecord() {
-        let popupCodeData;
-        if (this.selectedPopupCode.length > 0) {
-            popupCodeData = this.selectedPopupCode[0];
-        } else {
-            popupCodeData = this.selectedPopupCode;
-        }
-        let params = {
+        let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
+        let params: PopupSetupDataSaveRequestDTO = {
             "gDllCodeRecord":   popupCodeData,
             "isDeleting":       false,
             "isNewRecord":      false,
@@ -368,13 +389,8 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     }
 
     deletePopupCodeRecord() {
-        let popupCodeData;
-        if (this.selectedPopupCode.length > 0) {
-            popupCodeData = this.selectedPopupCode[0];
-        } else {
-            popupCodeData = this.selectedPopupCode;
-        }
-        let params = {
+        let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
+        let params: PopupSetupDataSaveRequestDTO = {
             "gDllCodeRecord":   popupCodeData,
             "isDeleting":       true,
             "isNewRecord":      false,
@@ -385,16 +401,11 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     }
 
     savePopupCode() {
-        let popupCodeData;
-        if (this.selectedPopupCode.length > 0) {
-            popupCodeData = this.selectedPopupCode[0];
+        let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
+        if (lodash.isEmpty(popupCodeData.codeId)) {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_A_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
-            popupCodeData = this.selectedPopupCode;
-        }
-        if (popupCodeData.codeId == "") {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_A_CODE, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            let params = {
+            let params: PopupSetupDataSaveRequestDTO = {
                 "gDllCodeRecord":   popupCodeData,
                 "isDeleting":       false,
                 "isNewRecord":      this.newPopupCode,
@@ -408,16 +419,16 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         }
     }
 
-    savePopupData(params) {
-        this.dataService.savePopupCodeSetupData(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    savePopupData(params: PopupSetupDataSaveRequestDTO) {
+        this.popupCodeSetupService.savePopupCodeSetupData(params).subscribe(data => {
+            let response: PopupSetupResponseDTO = data;
+            if (response.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.popupCodeSetupDataEdited = false;
                 this.newPopupCode = false;
                 this.parentIndex = 0;
-                this.gDllCodesData = data.data.gDllCodes;
+                this.gDllCodesData = response.gDllCodes;
                 this.populatePopupCodeSetupGridData();
                 //let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
                 //treeList.selectRowsByIndexes(this.selectedPopupCodeIndex);
@@ -425,5 +436,24 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             }
         });
     }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.popupCodeSetupDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage: string = this.getVariMessage("SAVE_DATA_WARNING");
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
 }
-export default PopupCodeSetupController;
