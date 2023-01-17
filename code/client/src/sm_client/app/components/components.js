@@ -1,4 +1,4 @@
-// LINT_TAG 1D69121E93044691D6ED2B4612C9C23A7380DA4953D04C6060D09D76070C10AF
+// LINT_TAG D6396D5C17BE16192D7744525F241A1AD4828BFEF5DB5D2C9A55D81457B744E6
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -9,7 +9,6 @@ import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
-import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -65,7 +64,6 @@ import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation'
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
@@ -74,7 +72,6 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
-import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -189,7 +186,6 @@ export default angular.module('app.components', [
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
-    'app.factorytodispositionrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
     'app.auditprocess',
@@ -243,7 +239,6 @@ export default angular.module('app.components', [
     'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
-    'app.ridefaultcriteria',
     'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
     // 'app.riwarning',
@@ -296,7 +291,6 @@ export default angular.module('app.components', [
     // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
-    'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,

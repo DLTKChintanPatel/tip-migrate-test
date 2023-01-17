@@ -1,4 +1,4 @@
-// LINT_TAG BC7A8FF4E8CD0B11A65732C556D1892CE35D127326CEFBA0ADD09C0FB91A606
+// LINT_TAG 3F4B742A7ACD25E53CD5C01DCFA03442094D4DB68B926DE67342BE372FC7D7F3
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -17,6 +17,7 @@ import uiRouter from "@uirouter/angularjs";
 import { upgradeModule } from "@uirouter/angular-hybrid";
 import { downgradeComponent } from '@angular/upgrade/static';
 import { environment } from 'src/environments/environment';
+import { EncryptDecryptService } from './sharedTools/encryptdecrypt.service';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -29,6 +30,49 @@ function ConfigureHttpProvider ( $httpProvider ) {
     // $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache';
     // $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
 }
+
+var requestInterceptor = function ($q) {
+    let ExcludeURLList = [
+        "/sm/login",
+        "/api/"
+    ];
+
+    const encryptDecryptService = new EncryptDecryptService();
+    let requestUrl;
+    return {
+        "request": function (config) {
+            let body = config.data;
+            requestUrl = config.url;
+            let excludedURL = ExcludeURLList.filter(element => {
+                return requestUrl.includes(element);
+            });
+            if (!(excludedURL && excludedURL.length > 0)) {
+                if (body || body.length > 0) {
+                    config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"), body);
+                }
+            }
+            console.log('request started...');
+            return config;
+        },
+        "requestError": function (rejection) {
+            return $q.reject(rejection);
+        },
+        "response": function (result) {
+            let excludedURL = ExcludeURLList.filter(element => {
+                return requestUrl.includes(element);
+            });
+            console.log("result data...", result.data);
+            if (!(excludedURL && excludedURL.length > 0)) {
+                result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != "" ? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;
+            }
+            console.log('response started...');
+            return result;
+        },
+        "responseError": function (response) {
+            return $q.reject(response);
+        }
+    };
+};
 
 let appModule = angular.module( 'app', [
     uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform', 'motdpopup',
@@ -159,6 +203,9 @@ let appModule = angular.module( 'app', [
         /* eslint-enable */
     } )
     .config( [ '$httpProvider', ConfigureHttpProvider ] )
+    .config(function ($httpProvider) {
+        $httpProvider.interceptors.push(requestInterceptor);
+    })
     .directive( 'app', AppComponent )
     .directive( 'ngEnter', function () {
         return function ( scope, element, attrs ) {

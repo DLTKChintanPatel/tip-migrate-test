@@ -244,6 +244,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     enableDisableLocation() {
+        this.domain.relationDataEdited = true;
         this.dataGrid.getGridInstance().columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
         this.dataGrid.getGridInstance().refresh();
     }
@@ -260,11 +261,13 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     activateApprovalRelationCheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'F';
         this.enableDisableLocation();
+        this.domain.relationDataEdited = false;
     }
 
     activateApprovalRelationUncheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'T';
         this.enableDisableLocation();
+        this.domain.relationDataEdited = false;
     }
 
     activateApprovalRelationModalClickYes() {

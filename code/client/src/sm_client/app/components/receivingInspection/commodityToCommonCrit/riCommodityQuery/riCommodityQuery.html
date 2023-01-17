@@ -1,51 +1,47 @@
-<div role="tabpanel" class="tab-pane active" id="tab_commodity_query">
-    <div id="" class="white-bk">
-        <div class="row margin-btn-rows">
-            <div class="col-md-2 col-sm-3">
-                <label>{{vm.vari[0].COMMODITY_CODE}}</label>    
-            </div> 
-            <div class="col-md-4 co-md-6">
-                <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:0')" > <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
-                    <datalist id="commodityCodeMRUList">
-                        <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
-                    </datalist>
-                    <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div> 
-            <div class="col-md-offset-3 col-md-3 co-md-4">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
-                <button class="btn btn-primary" ng-click="vm.query()">{{ vm.vari[0].OK }}</button>  
-            </div>   
-        </div> 
-        <div class="row margin-btn-rows">
-            <div class="col-md-2 col-sm-4">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>    
-            </div> 
-            <div class="col-md-4 co-md-8">
-                <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'DESCRIPTION', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:1')"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:2')" >
-                </div>
-            </div>   
-        </div> 
-    </div>
-</div>
 
-<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+    <tip-code-maintenance-query [domain]="domain">
+    
+        <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
+        </tip-code-maintenance-query-button-row>
+    
+        <div queryFields class="row">
+            <div role="tabpanel" class="tab-pane active" id="tab_commodity_query">
+                <div id="" class="white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-2 col-sm-3">
+                            <label>{{vari[0].COMMODITY_CODE}}</label>    
+                        </div> 
+                        <div class="col-md-4 co-md-6">
+                            <div class="input-group add-on has-feedback">
+                                <input type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="domain.queryData.commodityCode" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:0')" > 
+                                <datalist id="commodityCodeMRUList">
+                                    <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                </datalist>
+                                <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div> 
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-2 col-sm-4">
+                            <label>{{vari[0].DESCRIPTION}}</label>    
+                        </div> 
+                        <div class="col-md-4 co-md-8">
+                            <div class="input-group add-on has-feedback">
+                                <input type="text" class="form-control" [(ngModel)]="domain.queryData.description" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].DESCRIPTION, 'DESCRIPTION', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:1')"
+                                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:2')" >
+                            </div>
+                        </div>   
+                    </div> 
+                </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+        </div> 
+        
+    </tip-code-maintenance-query>
 
-<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>
+    <tip-commodity-find-form *ngIf="commodityFindFormComponent.componentLoaded"
+    [lang]="vari[0]" (onOkClicked)="commodityFindFormGridClickOK($event)">
+    </tip-commodity-find-form>
+    
+    
