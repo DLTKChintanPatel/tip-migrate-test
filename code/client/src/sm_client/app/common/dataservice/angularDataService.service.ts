@@ -1260,14 +1260,10 @@ import { IpCriteriaReqToolListRequestDTO } from './dto/ipCriteriaReqToolListRequ
 import { IpCriteriaReqToolListResponseDTO } from './dto/ipCriteriaReqToolListResponseDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from './dto/defaultListsForCriteriaRequestDTO.model';
 import { IpCriteriaDetailDropDownInfoResponseDTO } from './dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
-import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
-import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
 import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from './dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
 import { ValidatePermissionToDeleteRequestDTO } from './dto/validatePermissionToDeleteRequestDTO.model';
 import { ValidatePermissionToDeleteResponseDTO } from './dto/validatePermissionToDeleteResponseDTO.model';
-import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.model';
-import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
@@ -5370,12 +5366,9 @@ export class AngularDataService {
     getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
         return this.doPut<IpCriteriaReqToolListResponseDTO>("ip/getIpCriteriaReqToolList", params);
     }
+
     getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
         return this.doPut<IpCriteriaDetailDropDownInfoResponseDTO>('ipMaintenance/getSpecCritDetailDropDownInfo', params);
-    }
-
-    getAqlSampleList(params: GetAQLListRequestDTO) {
-        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
     }
 
     getIpCommonCriteriaHistory(params: IpCommonCriteriaBaseRequestDTO) {
