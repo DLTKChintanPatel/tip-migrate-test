@@ -1,10 +1,8 @@
-import { Injectable, ViewChild } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { IpSkipLotSaveUpdateRequestResponseDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 @Injectable({
     providedIn: 'root',
@@ -12,7 +10,6 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 export class IpSkipLotService {
     angularDataService: AngularDataService;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

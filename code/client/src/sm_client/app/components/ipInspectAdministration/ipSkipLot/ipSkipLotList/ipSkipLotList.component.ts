@@ -1,13 +1,9 @@
 // LINT_TAG 2C11CEC106A38B743EB1C1AFCBDD4591C467023A180902A29589D72EAB00EDE9
 'use strict';
 import { gridDoubleClick } from '../../../grid/grid.controller';
-import { OnInit, OnDestroy, Inject, ViewChild, AfterViewInit, Component } from '@angular/core';
+import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpSkipLotService } from '../ipSkipLot.service';
-import { UIRouter, $q } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { IpSkipLotListService } from './ipSkipLotList.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -16,8 +12,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import lodash from 'lodash';
+import $log from 'hlog';
 import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ip-skip-lot-list',
@@ -25,22 +21,19 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpSkipLotDomain;
-    uiRouter: UIRouter;
-    gridListContainer: string;
-    gridListGenericName: string;
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     gridListConfig: TipGridConfig<any>;
     ipSkipLotListGridHelper: GridHelper;
     ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>;
     ipSkipLotListService: IpSkipLotListService;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
     ipSkipLotGridData: IpSkipLot[];
 
 
-    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
-        private ipSkipLotService: IpSkipLotService, @Inject('$rootScope') rootScope: any) {
-        super("ipSkipLotFormView", uiRouter, ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService) {
+        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService);
 
         this.ipSkipLotListService = ipSkipLotListService;
         this.domain = ipSkipLotDomain;
@@ -52,7 +45,6 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     }
     ngOnInit(): void {
         super.onInit();
-        // this.domain.createMapSource();
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.updateGridRow();
@@ -69,12 +61,11 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
 
     ngOnDestroy(): void {
         super.onDestroy();
-        // this.domain.clear();
     }
     
     ngAfterViewInit(): void { 
-        this.domain.dataGrid = this.dataGrid;
-        this.ipSkipLotListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.domain.ipSkipLotGridComponent = this.ipSkipLotGridComponent;
+        this.ipSkipLotListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.ipSkipLotGridComponent.getGridInstance());
         this.ipSkipListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -88,20 +79,22 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     }
 
     loadData() {
-        // dummy code copied from workOrderTypeList.component.ts
         if( !this.domain.originalGridData ) {
             this.domain.originalGridData = [];
         }
         this.ipSkipLotGridData = lodash.cloneDeep(this.domain.originalGridData);
-        this.gridListConfig = this.getListGridConfigs(this);
+        if(this.domain.firstLoad) {
+            this.domain.gridVisibleItems = lodash.cloneDeep(this.domain.originalGridData);
+        }
+        this.gridListConfig = this.getListGridConfigs();
     }
 
     updateGridRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        let ipSkipLotGridComponent = this.domain.ipSkipLotGridComponent.getGridInstance();
+        ipSkipLotGridComponent.selectRows(this.domain.currentSelectedRecord as any[], false);
     }
 
-    getListGridConfigs(self: any) {
+    getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.gridListContainer);
         gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -121,13 +114,9 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            /* start copy secion from workOrderTypeList.component.ts */
             e.component.beginUpdate();
-            /* end copy section */
             superOnContentReady(e);
-            let dataGrid = e.component;
-
-            /* start copy section from workOrderTypeList.component.ts */
+            this.domain.firstLoad = false;
             this.ipSkipListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.updateGridRow.bind(this)
@@ -135,34 +124,26 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
             this.ipSkipListGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.updateGridRow.bind(this)
             });
-            
-            this.domain.gridVisibleItems = lodash.cloneDeep(this.domain.originalGridData);
 
             e.component.endUpdate();
             this.ipSkipListGridDataSource.storeState(e.component, this.domain.setIpSkipLotTypeGridState.bind(this.domain));
-            /* end copy section */
         };
 
-        /* gridConfig.onSelectionChanged = ( e ) => {
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
-                self.domain.currentSelectedRecord = e.selectedRowsData[0];
-                self.domain.currentRecordIndex = self.domain.getCurrentGridResults().indexOf(e.selectedRowsData[0]);
+                this.domain.currentSelectedRecord = e.selectedRowsData[0];
+                this.domain.currentRecordIndex = this.domain.gridVisibleItems.findIndex(item => item.ipSkipLotPk == e.selectedRowsData[0].ipSkipLotPk);
             }
-        }; */
+        };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab();
+                    this.navToFormViewTab();
                 } else {
-                    self.domain.currentSelectedRecord = e.data;
-                    if(isNullOrEmpty(e.data.partGroup)) {
-                        self.domain.currentRecordIndex = self.domain.gridVisibleItems.map(record => record.partNumber).indexOf(e.data.partNumber);
-                    } else {
-                        self.domain.currentRecordIndex = self.domain.gridVisibleItems.map(record => record.partGroup).indexOf(e.data.partGroup);
-                    }
-                    // self.domain.currentRecordIndex = self.domain.gridVisibleItems.indexOf(e.data);
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridVisibleItems.findIndex(item => item.ipSkipLotPk == e.data.ipSkipLotPk);
                     this.updateGridRow();
                 }
             }

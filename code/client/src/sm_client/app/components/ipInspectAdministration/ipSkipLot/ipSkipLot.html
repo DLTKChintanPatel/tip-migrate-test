@@ -24,20 +24,17 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotquery" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="tab_7_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotquery" aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
             <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotlist" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="tab_7_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotlist" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_clause_id" [attr.title]="vari[0].SKIP_LOT" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotformview" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="tab_7_clause_id" [attr.title]="vari[0].SKIP_LOT" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotformview" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SKIP_LOT}}
                 </a>
             </li>
@@ -45,7 +42,3 @@
         <ui-view></ui-view>
     </div>
 </div>
-
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded"></tip-part-number-find-form>
-<tip-operation-find-form [lang]="vari[0]" *ngIf="domain.operationFindForm.componentLoaded"></tip-operation-find-form>
-<tip-part-group-find-form [lang]='vari[0]' *ngIf="domain.partGroupFindForm.componentLoaded"></tip-part-group-find-form>

@@ -13,7 +13,7 @@ export class IpSkipLotListService {
         this.angularDataService = angularDataService;
     }
 
-    getListGridColumns(lang: Map<string, string>) {
+    getListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',

@@ -85,7 +85,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_INSPECTED">{{vari[0].DATE_LAST_INSPECTED}}</label>
-                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.lastIspection" (focus)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
+                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.lastInspection" (focus)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
                             </div>
                         </div>
                     </fieldset>
@@ -123,7 +123,7 @@
 </tip-part-number-find-form>
 
 <tip-operation-find-form
-        [lang]="vari[0]" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
+        [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
 </tip-operation-find-form>
 
 <tip-part-group-find-form

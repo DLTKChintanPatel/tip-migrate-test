@@ -1,22 +1,10 @@
 // LINT_TAG 8943A3AF656C8733B40C23203E0156D8DFF45A6086010C607BDBD001618CE050
 'use strict';
-import $log from 'hlog';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
-import { Component, OnInit, OnDestroy, Inject, ViewChild } from '@angular/core';
-import angular from 'angular';
-import { FindFormParams, IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
-import BaseComponentController from '../../../baseComponent.controller';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { OperationFindFormParams, IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { UIRouter } from '@uirouter/core';
-import MessageDialogBoxController from '../../../messageDialogBox/messageDialogBox.controller';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpSkipLotService } from '../ipSkipLot.service';
 import { IpSkipLotListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
@@ -25,6 +13,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { IpSkipLotQueryService } from './ipSkipLotQuery.service';
 import lodash from 'lodash';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'ip-skip-lot-query',
@@ -38,6 +28,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
     operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();;
     partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();;
     angularDataService: AngularDataService;
+    operationFindFormParams: {};
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormComponentInit(e: PartNumberFindFormComponent) {
         this.partNumberFindFormComponent.componentSetter(e);
@@ -51,18 +42,16 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         this.partGroupFindFormComponent.componentSetter(e);
     }
 
-    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
-        private ipSkipLotService: IpSkipLotService, @Inject('$rootScope') rootScope: any) {
-        super("ipSkipLotQuery", uiRouter, ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService) {
+        super("ipSkipLotQuery", ipSkipLotDomain, tipSharedService);
         this.domain = ipSkipLotDomain;
         this.ipSkipLotQueryService = ipSkipLotQueryService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.partNumberMRUValues = tipSharedService.dataService.getMRUList("partNumberMRU");
     }
 
     ngOnInit(): void {
         super.onInit();
-        // this.domain.clear();
         this.domain.active = true;
     }
 
@@ -90,7 +79,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         });
 
         dateFields.forEach(fieldName => {
-            params[fieldName] = this.dateToFrmtDate(this.domain.queryData[fieldName]);
+            params[fieldName] = dateToFrmtDate(this.domain.queryData[fieldName]);
         });
 
         upperCaseFields.forEach(fieldName => {
@@ -104,7 +93,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         this.ipSkipLotQueryService.getIpSkipLotList(params)
             .subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.firstLoad = true;
                 this.domain.originalGridData = data.ipSkipLotList;
@@ -123,7 +112,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     openPartNumberFindForm() {
         this.partNumberFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(false);
         });
     }
 
@@ -134,8 +123,16 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
     }
 
     openOperationFindForm() {
+        this.operationFindFormParams = {
+            "appliesTo":                [],
+            "unsetAll":                 true,/* 
+            "useFactoryToOperation":    this.ncType.useFactoryToOperation,
+            "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
+            "factory":                  this.ncRecord.ncFactoryCode,
+            "workOrder":                 this.ncRecord.workOrder */
+        };
         this.operationFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(false);
         });
     }
 
@@ -147,7 +144,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     openPartGroupFindForm() {
         this.partGroupFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(true);
         });
     }
 

@@ -1,15 +1,9 @@
 // LINT_TAG CDC3F6CCFDFE917A8F85CAF61EB1878701E5B6A72F669BEB213CEA2CC07BBA18
 'use strict';
 import $log from 'hlog';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
-import GridController from '../../../grid/grid.controller';
-import { initGridStateStoring, getGridInstance, getToolBarConfig } from '../../../grid/grid.controller';
-import { OnInit, OnDestroy, Inject, Component, AfterViewInit, ViewChild, Input } from '@angular/core';
-import { $q, UIRouter } from '@uirouter/core';
-import angular from 'angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController from '../../../baseComponent.controller';
+import { getGridInstance } from '../../../grid/grid.controller';
+import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { IpSkipLotService } from '../ipSkipLot.service';
 import { IpSkipLotFormViewService } from './ipSkipLotFormView.service';
@@ -18,38 +12,23 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import lodash from 'lodash';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import { IpSkipLotAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotAuditTrailRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpSkipLotListService } from '../ipSkipLotList/ipSkipLotList.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { FindFormParams, IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
+import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { IpSkipLotAudit } from 'src/sm_client/app/common/dataservice/domain/ipSkipLotAudit.model';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-
-interface Record {
-    partNumber?: string;
-    partRevision?: string;
-    operationCode?: string;
-    partGroup?: string;
-    lotsSkipped?: any;
-    qualLotsCompl?: any;
-    currentSkipped?: any;
-    lastInspection?: any;
-    overrideDays?: any;
-    lastSkipDate?: any;
-    revision?: any;
-    dateModified?: any;
-    whoModified?: any;
-    qualLotsReq?: any;
-    rStatus?: any;
-    businessUnit?: any;
-}
+import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
     selector: 'ip-skip-lot-form-view',
@@ -58,18 +37,29 @@ interface Record {
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipSkipLotFormViewService: IpSkipLotFormViewService;
     domain: IpSkipLotDomain;
-    ipSkipLotAuditTrailListGridContainer: string;
-    ipSkipLotAuditTrailListGenericName: string;
-    record: Record;
+    messageDialogBoxService: MessageDialogBoxService;
+    ipSkipLotAuditTrailListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ipSkipLotAuditTrailListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    record: IpSkipLot;
     partNumberMRUValues: any;
     ipSkipLotAuditTrailListGridData: any[];
     ipSkipLotFormViewGridHelper: GridHelper;
     ipSkipLotAuditTrailListGridConfig: TipGridConfig<IpSkipLotAudit>;
     partNumberFindFormComponent= new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();;
-    partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();;
+    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
+    partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+    auditTrailGridDataSource: TipGridDataSource<any>;
+    operationFindFormParams: {};
+    /* this.operationFindFormParams = {
+        "appliesTo":                ["APPLIES_TO_NC"],
+        "unsetAll":                 true,
+        "useFactoryToOperation":    this.ncType.useFactoryToOperation,
+        "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
+        "factory":                  this.ncRecord.ncFactoryCode,
+        "workOrder":                 this.ncRecord.workOrder
+    }; */
     
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindFormComponent.componentSetter(e);
@@ -83,12 +73,11 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         this.partGroupFindFormComponent.componentSetter(e);
     }
 
-    constructor(ipSkipLotFormViewService: IpSkipLotFormViewService, ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
-        private ipSkipLotService: IpSkipLotService, private ipSkipLotListService: IpSkipLotListService, @Inject('$rootScope') rootScope: any) {
-        super("ipSkipLotFormView", uiRouter, ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotFormViewService: IpSkipLotFormViewService, ipSkipLotDomain: IpSkipLotDomain,
+        tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService, private ipSkipLotListService: IpSkipLotListService) {
+        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService);
         this.ipSkipLotFormViewService = ipSkipLotFormViewService;
-
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
@@ -133,8 +122,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     ngAfterViewInit(): void {
-        this.domain.dataGrid = this.dataGrid;
-        this.ipSkipLotFormViewGridHelper = new GridHelper(this.dataService, this.ipSkipLotAuditTrailListGridContainer, this.ipSkipLotAuditTrailListGenericName, this.dataGrid.getGridInstance());
+        this.domain.ipSkipLotGridComponent = this.ipSkipLotGridComponent;
+        this.ipSkipLotFormViewGridHelper = new GridHelper(this.dataService, this.ipSkipLotAuditTrailListGridContainer, this.ipSkipLotAuditTrailListGenericName, this.ipSkipLotGridComponent.getGridInstance());
     }
 
     createNewIpSkipLotRecord() {
@@ -158,7 +147,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         }
     }
 
-    validateIpSkipLot(record) {
+    validateIpSkipLot(record: IpSkipLot): boolean {
         let valid = true;
         let message = '';
 
@@ -179,7 +168,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         return valid;
     }
 
-    saveUpdateIpSkipLotRecord(record) {
+    saveUpdateIpSkipLotRecord(record: IpSkipLot) {
         if (this.domain.newRecord && record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', record.partNumber);
         }
@@ -199,7 +188,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                 } else if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU' || message == 'DUPLICATE_PART_NUMBER_OPERATION_CODE') {
                     this.focusInputFieldAfterShowingWarning(message, 'skipLotPartNumber');
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.currentSelectedRecord = data.ipSkipLotRecord;
@@ -218,7 +207,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                 }
 
                 this.domain.saveCancel();
-                this.record = angular.copy(this.formatRecordToView(this.domain.currentSelectedRecord));
+                this.record = lodash.cloneDeep(this.formatRecordToView(this.domain.currentSelectedRecord));
             }
         });
     }
@@ -242,6 +231,14 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     openOperationFindForm() {
+        this.operationFindFormParams = {
+            "appliesTo":                [],
+            "unsetAll":                 true/* ,
+            "useFactoryToOperation":    this.ncType.useFactoryToOperation,
+            "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
+            "factory":                  this.ncRecord.ncFactoryCode,
+            "workOrder":                 this.ncRecord.workOrder */
+        };
         if(this.domain.newRecord) {
             this.operationFindFormComponent.loadComponent().then(component => {
                 component.showFindForm();
@@ -284,7 +281,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     focusInputFieldAfterShowingWarning(message, focusId) {
-        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK)
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK)
             .subscribe(resp => {
             if (focusId) {
                 $('#' + focusId).focus();
@@ -304,107 +301,93 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params)
             .subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.ipSkipLotAuditTrailListGridConfig = this.getIpSkipLotAuditTrailGridConfig(this);
+                this.ipSkipLotAuditTrailListGridConfig = this.getIpSkipLotAuditTrailGridConfig();
                 if (data.ipSkipLotAuditTrailList) {
                     this.ipSkipLotAuditTrailListGridData = data.ipSkipLotAuditTrailList;
                 }
 
-                let dataGrid = getGridInstance(this.ipSkipLotAuditTrailListGridContainer);
-                dataGrid.refresh();
+                let ipSkipLotGridComponent = getGridInstance(this.ipSkipLotAuditTrailListGridContainer);
+                ipSkipLotGridComponent.refresh();
             }
         });
     }
 
-    getIpSkipLotAuditTrailGridConfig(self) {
+    getIpSkipLotAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.ipSkipLotAuditTrailListGridContainer);
         gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
             "enabled": true,
-            "fileName": "DataFile", // write it otherwise error
-            "allowExportSelectedData": true // write it otherwise error
+            "fileName": "DataFile",
+            "allowExportSelectedData": true
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always", // write it otherwise error
-            "useNative":       false, // write it otherwise error
-            "scrollByContent": true, // write it otherwise error
-            "scrollByThumb":   true // write it otherwise error
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
         };
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
+            this.auditTrailGridDataSource.storeState(e.component, this.domain.setAuditTrailGridState.bind(this.domain));
         };
 
-        /* gridConfig.onSelectionChanged = ( e ) => {
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
-                self.domain.currentSelectedRecord = e.selectedRowsData[0];
-                // self.domain.currentRecordIndex = self.domain.getCurrentGridResults().indexOf(e.selectedRowsData[0]);
+                this.domain.currentSelectedAuditTrailRecord = e.selectedRowsData[0];
+                this.domain.currentAuditTrailRecordIndex = this.domain.getCurrentGridResults().indexOf(e.selectedRowsData[0]);
+                // this.record = e.selectedRowsData[0]; // ask before doing
             }
-        }; */
+        };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.ipSkipLotAuditTrailListGridContainer, self.ipSkipLotAuditTrailListGenericName);
+        gridConfig.stateStoring = this.ipSkipLotFormViewGridHelper.initGridStateStoring(this.domain.getAuditTrailGridState());
         gridConfig.toolbar = this.ipSkipLotFormViewGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
-    disableAuditTrail() {
+    disableAuditTrail(): boolean {
         return isNullOrEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ipSkipLotPk;
     }
 
-    populatePartRevision() {
+    populatePartRevision(): void {
         if (this.domain.ipGlobalSetup.ignorePartRev !== "T" && !isNullOrEmpty(this.record.partNumber)) {
-            let params = {
+            let params: ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   this.record.partNumber.toUpperCase()
             };
-            this.dataService.getItemMaster(params).then(data => {
+            this.ipSkipLotFormViewService.getItemMaster(params)
+            .subscribe(data => {
                 $log.info('partValidateAndData: ', data);
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.record.partRevision = data.data.itemMaster.partRevision;
+                    this.record.partRevision = data.itemMaster.partRevision;
                 }
             });
         }
     }
 
-    formatRecordToView(record) {
+    formatRecordToView(record: IpSkipLot): IpSkipLot {
         if (record) {
             let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
 
             dateFields.forEach(fieldName => {
-                record[fieldName] = this.frmtDateToDate(record[fieldName]);
+                record[fieldName] = frmtDateToDate(record[fieldName]);
             });
         }
 
         return record;
     }
 
-    formatRecordToSave(record) {
-        if (record) {
-            let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
-            let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
-
-            dateFields.forEach(fieldName => {
-                record[fieldName] = this.dateToFrmtDate(record[fieldName]);
-            });
-
-            upperCaseFields.forEach(fieldName => {
-                record[fieldName] = isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
-            });
-        }
-
-        return record;
-    }
-
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

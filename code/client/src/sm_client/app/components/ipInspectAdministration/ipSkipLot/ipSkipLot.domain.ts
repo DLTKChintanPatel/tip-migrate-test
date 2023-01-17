@@ -1,37 +1,19 @@
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { PartGroupFindFormComponent } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import $log from 'hlog';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import { Injectable } from "@angular/core";
+import { IpSkipLotListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model";
 
-
-export type IpSkipLotDomainEventTypes = 
+export type IpSkipLotDomainEventTypes =
     'UPDATE_LANG'
     | 'RECORD_CHANGED'
     | 'CREATE_DATA'
     | 'CANCEL_CHANGES'
-    | 'SAVE_DATA'
-    | 'VALIDATE_SAVE_DATA';
+    | 'SAVE_DATA';
 
 const AP: WeakMap<any, any> = new WeakMap();
-interface QueryData {
-    partNumber?: string;
-    operationCode?: string;
-    partGroup?: string;
-    partRevision?: string;
-    currentSkipped?: any;
-    qualLotsCompl?: any;
-    lastSkipDate?: any;
-    lastIspection?: any;
-    lotsSkipped?: any;
-    qualLotsReq?: any;
-    overrideDays?: any;
-}
 
 @Injectable({
     providedIn: 'root',
@@ -39,39 +21,27 @@ interface QueryData {
 export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes, any> implements DomainInterface {
 
     isScreenReadOnly: boolean;
-    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-	ipGlobalSetup: any;
+    ipGlobalSetup: any;
     newRecord: boolean;
     recordEdited: boolean;
-    gridVisibleItems: any[];
+    gridVisibleItems: IpSkipLot[];
     currentRecordIndex: number;
     currentSelectedRecord: IpSkipLot;
     originalGridData: IpSkipLot[];
-    currentGridResults: IpSkipLot[];
+    currentAuditTrailRecordIndex: number;
+    currentSelectedAuditTrailRecord: any;
     mapSource: DataSource<any, any>;
     active: boolean;
-    queryData: QueryData;
+    queryData: IpSkipLotListRequestDTO;
     firstLoad: boolean;
-    dataGrid: GridComponent;
+    ipSkipLotGridComponent: GridComponent;
     businessUnit: string;
     ipSkipLotTypeGridState: any;
+    auditTrailGridState: any;
 
     constructor() {
         super();
         this.clear();
-        this.isScreenReadOnly = false;
-        this.recordEdited = false;
-        this.gridVisibleItems = [];
-        this.originalGridData = [];
-        this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
-        this.queryData = {};
-        this.active = true;
-        this.newRecord = false;
-        this.ipGlobalSetup = {};
-        this.firstLoad = true;
     }
 
     getOriginalGridData() {
@@ -79,11 +49,11 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.gridVisibleItems;
     }
 
-    setCurrentGridResults(currentGridResults: IpSkipLot[]) {
-        this.currentGridResults = currentGridResults;
+    setCurrentGridResults(gridVisibleItems: IpSkipLot[]) {
+        this.gridVisibleItems = gridVisibleItems;
     }
 
     getCurrentSelectedRecord() {
@@ -103,31 +73,48 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
     }
 
     setIpSkipLotTypeGridState(ipSkipLotTypeGridState: any) {
-        this.ipSkipLotTypeGridState = ipSkipLotTypeGridState
+        this.ipSkipLotTypeGridState = ipSkipLotTypeGridState;
     }
 
     getIpSkipLotTypeGridState() {
         return this.ipSkipLotTypeGridState;
     }
 
+    setAuditTrailGridState(auditTrailGridState: any) {
+        this.auditTrailGridState = auditTrailGridState;
+    }
+
+    getAuditTrailGridState() {
+        return this.auditTrailGridState;
+    }
+
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = userData.businessUnit;
     }
 
     shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
-    clear () {
-        AP.set( this, {} );
+    clear() {
+        AP.set(this, {});
         this.queryData = {};
+        this.isScreenReadOnly = false;
+        this.recordEdited = false;
+        this.gridVisibleItems = [];
+        this.originalGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.queryData = {};
+        this.active = true;
+        this.newRecord = false;
+        this.ipGlobalSetup = {};
+        this.firstLoad = true;
     }
 
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
+    resetAuditTrail() {
+        this.currentAuditTrailRecordIndex = -1;
+        this.currentSelectedAuditTrailRecord = null;
     }
 
     createRecord() {
@@ -144,7 +131,7 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
         this.recordEdited = false;
     }
 
-    dumpToLog () {
-        $log.info( 'ipSkipLotDomain ', AP.get( this ) );
+    dumpToLog() {
+        $log.info('ipSkipLotDomain ', AP.get(this));
     }
 }

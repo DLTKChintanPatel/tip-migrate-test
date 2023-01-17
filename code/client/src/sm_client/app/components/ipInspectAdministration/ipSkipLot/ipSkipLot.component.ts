@@ -12,36 +12,29 @@ import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGro
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import lodash from 'lodash';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 
 @Component({
     selector: 'ip-skip-lot',
     templateUrl: './ipSkipLot.html'
 })
-export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDestroy {
+export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
     // dataService: DataService;
     domain: IpSkipLotDomain;
     vari: any[];
-    prevState: any;
     scope: any;
     $state: any;
     ipSkipLotPk: any;
     businessUnit: string;
+    messageDialogBoxService: MessageDialogBoxService;
 
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.domain.partNumberFindForm.componentSetter(element);
-    }
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.domain.operationFindForm.componentSetter(element);
-    }
-    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(element: PartGroupFindFormComponent) {
-        this.domain.partGroupFindForm.componentSetter(element);
-    }
+    constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {
+            super("ipSkipLot", ipSkipLotDomain, tipSharedService);
 
-    constructor(ipSkipLotDomain: IpSkipLotDomain, uiRouter: UIRouter,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService,
-        private ipSkipLotService: IpSkipLotService, @Inject('$rootScope') rootScope: any) {
-            super("ipSkipLot", uiRouter, ipSkipLotDomain, tipSharedService);
-
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -58,7 +51,7 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
             this.domain.isScreenReadOnly = true;
         }
 
-        if (this.objectIsEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
+        if (this.objectIsEmpty(this.domain.ipGlobalSetup)) {
             this.getIpGlobalSetupParam();
         }
     }
@@ -103,7 +96,7 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
         }
     }
 
-    setRecord(record) {
+    setRecord(record: IpSkipLot) { // no type
         this.domain.currentSelectedRecord = record;
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
@@ -123,12 +116,12 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
         this.domain.dispatchEvent('SAVE_DATA');
     }
 
-    formatRecordToView(record) {
+    formatRecordToView(record: IpSkipLot) {
         if (record) {
             let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
 
             dateFields.forEach(fieldName => {
-                record[fieldName] = this.frmtDateToDate(record[fieldName]);
+                record[fieldName] = frmtDateToDate(record[fieldName]);
             });
         }
 
@@ -136,8 +129,8 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_SELECTED_SKIP_LOT_RECORD"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_SELECTED_SKIP_LOT_RECORD"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteIpSkipLotRecord();
             }
         });
@@ -154,7 +147,7 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
         this.ipSkipLotService.saveOrUpdateIpSkipLot(params)
             .subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.gridVisibleItems.splice(this.domain.currentRecordIndex, 1);
                 this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord));
@@ -167,7 +160,7 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
                 } else {
                     this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
                 }
-                this.domain.createMapSource();
+                // this.domain.createMapSource();
                 this.domain.saveCancel();
             }
         });
@@ -180,27 +173,27 @@ export class IpSkipLot extends IpSkipLotCommonController implements OnInit, OnDe
         this.ipSkipLotService.getIpGlobalSetupParam(params)
             .subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ipGlobalSetup = (data.ipSetup) ? data.ipSetup : {};
             }
         });
     }
 
-    formatRecordToSave(record) {
+    /* formatRecordToSave(record) {
         if (record) {
             let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
             let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
             dateFields.forEach(fieldName => {
-                record[fieldName] = this.dateToFrmtDate(record[fieldName]);
+                record[fieldName] = dateToFrmtDate(record[fieldName]);
             });
 
             upperCaseFields.forEach(fieldName => {
-                record[fieldName] = this.isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
+                record[fieldName] = isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
             });
         }
 
         return record;
-    }
+    } */
 }
