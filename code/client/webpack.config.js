@@ -132,7 +132,8 @@ const config = {
             "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js")
         },
         fallback: {
-            net: false
+            net: false,
+			crypto: false
         }
     }
 };

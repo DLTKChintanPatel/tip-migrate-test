@@ -1,284 +1,301 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" maxlength="20" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense"
-            ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:0')" >
-        </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-8 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc"
-            ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:1')" />
-        </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" maxlength="15" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency"
-            ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none" ng-focus="vm.helpModalListener(vm.vari[0].ISSUING_AGENCY, 'Issuing_Agency_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:2')" />
-        </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" maxlength="3" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry"
-            ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESTINATION_COUNTRY, 'Destination_Country', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:3')" />
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_US}}">{{vm.vari[0].EXPORT_CLASSIFICATION_US}}</label>
-                <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
-                    ng-model="vm.domain.currentSelectedRecord.exportClassificationUs" ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION_US, 'Export_Classification_US')" capitalize="true"
-                    name="none" autocomplete="off"><span ng-if="!vm.isScreenReadOnly" ng-click="vm.openExportClassificationUsFind()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
-                    class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" [subscribeEvents]="false" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    
+    <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="equal-margin col-md-6 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].EXPORT_LICENSE}}</label>
+                <input type="text" maxlength="20" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicense" capitalize="true"
+                [disabled]="domain.readOnly" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:0')" >
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}">{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}</label>
-                <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
-                    ng-model="vm.domain.currentSelectedRecord.exportClassificationUk" ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION_UK, 'Export_Classification_UK')" capitalize="true"
-                    name="none" autocomplete="off"><span ng-if="!vm.isScreenReadOnly" ng-click="vm.openExportClassificationUkFind()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
-                    class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+        <div class="row">
+            <div class="equal-margin col-md-8 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicenseDesc"
+                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:1')" />
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDatePrepared" ng-disabled="vm.isScreenReadOnly" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].DATE_PREPARED, 'Date_Prepared', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:4')" />
+        <div class="row">
+            <div class="equal-margin col-md-6 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].ISSUING_AGENCY}}</label>
+                <input type="text" maxlength="15" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportAgency" capitalize="true"
+                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].ISSUING_AGENCY, 'Issuing_Agency_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:2')" />
+            </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDateValid" ng-disabled="vm.isScreenReadOnly" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].LICENSE_VALID_UNTIL, 'License_Valid_Until', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:5')" />
+        <div class="row">
+            <div class="equal-margin col-md-4 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].DESTINATION_COUNTRY}}</label>
+                <input type="text" maxlength="3" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportDestCountry" capitalize="true"
+                [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESTINATION_COUNTRY, 'Destination_Country', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:3')" />
+            </div>
         </div>
-    </div>
-    <!-- License Type Fieldset -->
-    <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LICENSE_TYPE}}">{{vm.vari[0].LICENSE_TYPE}}</legend>
-                <div class="col-md-8 col-sm-12">
-                    <div class="row" id="radioset">
-                        <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="P" ng-disabled="vm.isScreenReadOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PERMANENT_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:6')" >
-                            <label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="T" ng-disabled="vm.isScreenReadOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TEMPORARY_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:7')">
-                            <label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="I" ng-disabled="vm.isScreenReadOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TEMPORARY_IMPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:8')" >
-                            <label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].EXPORT_CLASSIFICATION_US}}</label>
+                    <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
+                        [(ngModel)]="domain.record.exportClassificationUs" (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION_US, 'Export_Classification_US')" capitalize="true"
+                        name="none" autocomplete="off">
+                        <span *ngIf="!domain.readOnly" (click)="openExportClassificationFindForm(true)"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                        class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].EXPORT_CLASSIFICATION_UK}}</label>
+                    <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
+                        [(ngModel)]="domain.record.exportClassificationUk" (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION_UK, 'Export_Classification_UK')" capitalize="true"
+                        name="none" autocomplete="off">
+                        <span *ngIf="!domain.readOnly" (click)="openExportClassificationFindForm(false)"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                        class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="equal-margin col-md-4 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_PREPARED}}</label>
+                <tip-date-field
+                    [readOnly]="domain.readOnly"
+                    type="date" 
+                    class="form-control"
+                    (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                    showMessageInModal="true"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_PREPARED, 'Date_Prepared', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:4')"
+                    [(value)]="domain.record.exportDatePrepared">
+                </tip-date-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="equal-margin col-md-4 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].LICENSE_VALID_UNTIL}}</label>
+                <tip-date-field
+                    [readOnly]="domain.readOnly"
+                    type="date" 
+                    class="form-control"
+                    (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                    showMessageInModal="true"
+                    (onFocusIn)="helpModalListener(vari[0].LICENSE_VALID_UNTIL, 'License_Valid_Until', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:5')"
+                    [(value)]="domain.record.exportDateValid">
+                </tip-date-field>
+            </div>
+        </div>
+        <!-- License Type Fieldset -->
+        <div class="row margin-btn-rows">
+            <div class="col-md-8 col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].LICENSE_TYPE}}</legend>
+                    <div class="col-md-8 col-sm-12">
+                        <div class="row" id="radioset">
+                            <div class="col-md-3 col-sm-6">
+                                <input type="radio" id="radio2" [(ngModel)]="domain.record.exportType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="radio" value="P" [disabled]="domain.readOnly"
+                                (focus)="helpModalListener(vari[0].PERMANENT_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:6')" >
+                                <label>{{vari[0].PERMANENT_EXPORT}}</label>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <input type="radio" id="radio3" [(ngModel)]="domain.record.exportType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="radio" value="T" [disabled]="domain.readOnly"
+                                (focus)="helpModalListener(vari[0].TEMPORARY_EXPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:7')">
+                                <label>{{vari[0].TEMPORARY_EXPORT}}</label>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <input type="radio" id="radio4" [(ngModel)]="domain.record.exportType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="radio" value="I" [disabled]="domain.readOnly"
+                                (focus)="helpModalListener(vari[0].TEMPORARY_IMPORT, 'License_Type_GB', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:8')" >
+                                <label>{{vari[0].TEMPORARY_IMPORT}}</label>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </fieldset>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="equal-margin col-md-6 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
+                <input type="text" maxlength="10" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.pmddtcCode" capitalize="true"
+                [disabled]="domain.readOnly" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:9')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="equal-margin col-md-4 col-sm-12">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.businessUnit" capitalize="true"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:10')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="equal-margin col-md-2 col-sm-6">
+                <button class="btn btn-md  btn-primary" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="objectIsEmpty(domain.currentSelectedRecord)">{{ vari[0].AUDIT_TRAIL }}</button>
+            </div>
+            <div class="equal-margin col-md-3 col-sm-6">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISION}}</label>
+                <input type="text" class="form-control"  [ngModel]="domain.record.revision"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:11')" >
+            </div>
+            <div class="equal-margin col-md-4 col-sm-6">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" [ngModel]="domain.record.dateModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:12')" >
+            </div>
+            <div class="equal-margin col-md-3 col-sm-6 has-feedback">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control"  [ngModel]="domain.record.whoModified"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:13')" >
+                <span (click)="drilldownRevisedBy(domain.record.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="glyphicon glyphicon-info-sign"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <dx-html-editor #commentHtmlEditor [(value)]="domain.memoText" [readOnly]="domain.readOnly"
+                (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
+            </div>
+            <div class="col-sm-12">
+                <tip-attachment-bar 
+                    #commentAttachment
+                    [vari]="vari"
+                    [(settings)]="commentAttachSettings"
+                    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+                    (focus)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:16')"
+                ></tip-attachment-bar>
+            </div>
         </div>
     </div>
-    <div class="row">
-        <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" maxlength="10" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode"
-            ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:9')" >
-        </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:10')" >
-        </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin col-md-2 col-sm-6">
-            <button class="btn btn-md  btn-primary" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
-        </div>
-        <div class="equal-margin col-md-3 col-sm-6">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-            <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.revision"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:11')" >
-        </div>
-        <div class="equal-margin col-md-4 col-sm-6">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:12')" >
-        </div>
-        <div class="equal-margin col-md-3 col-sm-6 has-feedback">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:13')" >
-            <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-        </div>
-    </div>
-    <div class="row">
-        <div class="slimAttachmentBar col-md-12 col-sm-12">
-            <span>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-            </span>
-            <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.memoText"
-            ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:14')"></textarea>
-            <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings" save-parent="vm.updateExportLicesnseAttachentGrp(attachmentGrp)"
-            ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:15')"></attachmentbar>
-        </div>
-    </div>
-</div>
 
+</tip-code-maintenance-form-view>
 
-<!-- Audit Trail model -->
-<div class="modal" id="auditTrailExportLicense" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- Audit Trail Modal -->
+<div class="modal" id="exportLicenseAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].EXPORT_LICENSE_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title">{{vari[0].EXPORT_LICENSE_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-12">
-                        <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
-                            readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:16')" >
+                        <label>{{ vari[0].EXPORT_LICENSE}}</label>
+                        <input type="text" class="form-control" [ngModel]="domain.record.exportLicense"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:16')" >
                     </div>
                     <div class="col-md-3 col-sm-12">
-                        <label>{{ vm.vari[0].REVISION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.currentSelecteAuditExportLicenseRecord.revision"
-                            readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:17')" >
+                        <label>{{ vari[0].REVISION}}</label>
+                        <input type="text" class="form-control" [ngModel]="currentSelecteAuditExportLicenseRecord?.revision"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:17')" >
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
-                        <button class="btn" title="Beginning" ng-disabledd="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabledd="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabledd="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabledd="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="exportLicenseTab" role="presentation" class="tablinks active" onclick="openTab(event, 'auditExportLicense')">
-                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" class="inner_tab wrap-lablel "
-                            aria-controls="" ng-click = "vm.auditSubTabChanged('exportLicense')">
-                            {{vm.vari[0].EXPORT_LICENSE}}
+                    <li id="exportLicenseTab" role="presentation" class="tablinks active" (click)="openTab($event, 'auditExportLicense')">
+                        <a id="mtffresult" class="inner_tab wrap-lablel "
+                            aria-controls="" (click)="auditSubTabChanged('exportLicense')">
+                            {{vari[0].EXPORT_LICENSE}}
                         </a>
                     </li>
-                    <li id="partNumberRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailPartNumRel')">
-                        <a id="mtffopnote" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel "
-                            aria-controls="" ng-click = "vm.auditSubTabChanged('partNumRel')">
-                            {{vm.vari[0].PART_NUMBER_RELATION}}
+                    <li id="partNumberRelTab" role="presentation" class="tablinks" (click)="openTab($event, 'auditTrailPartNumRel')">
+                        <a id="mtffopnote" class="inner_tab wrap-lablel "
+                            aria-controls="" (click)="auditSubTabChanged('partNumRel')">
+                            {{vari[0].PART_NUMBER_RELATION}}
                         </a>
                     </li>
-                    <li id="loginIdRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailLoginIdRel')">
-                        <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" ng-click="vm.refreshTcGrid(); vm.auditSubTabChanged('loginIdRel')"
+                    <li id="loginIdRelTab" role="presentation" class="tablinks" (click)="openTab($event, 'auditTrailLoginIdRel')">
+                        <a id="mtffrtraceability" (click)="auditSubTabChanged('loginIdRel')"
                             class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].LOGIN_ID_RELATION}}
+                            {{vari[0].LOGIN_ID_RELATION}}
                         </a>
                     </li>
-                    <li id="countryCodeRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailCountryCodeRel')">
-                        <a id="mtffquery" ng-attr-title="{{vm.vari[0].COUNTRY_CODE_REL}}" class="inner_tab wrap-lablel "
-                            aria-controls="" ng-click = "vm.auditSubTabChanged('countryCodeRel')">
-                            {{vm.vari[0].COUNTRY_CODE_REL}}
+                    <li id="countryCodeRelTab" role="presentation" class="tablinks" (click)="openTab($event, 'auditTrailCountryCodeRel')">
+                        <a id="mtffquery" class="inner_tab wrap-lablel "
+                            aria-controls="" (click)="auditSubTabChanged('countryCodeRel')">
+                            {{vari[0].COUNTRY_CODE_REL}}
                         </a>
                     </li>
                 </ul>
                 <div id="auditExportLicense" class="tabcontent" style="display: block;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid 
-                                gridcontainer="vm.auditExportLicenseGridContainer" 
-                                gridconfig="vm.auditExportLicenseGridConfig"
-                                results="vm.auditExportLicenseGridData"  
-                                stategenericname="vm.auditExportLicenseGridGenericeName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.auditExportLicenseGridContainer]" 
-                                lang="vm.vari[0]"
-                                securitygroups="vm.securityGroups" 
-                                savestate="vm.saveGridConfigOkClick" 
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea ng-model="vm.currentSelecteAuditMemoText" class="form-control textarea-smaller"
-                                rows="3" readonly></textarea>
+                            <tip-grid-angular 
+                                #auditExportLicenseGrid
+                                [gridContainer]="auditExportLicenseGridContainer"
+                                [gridConfig]="auditExportLicenseGridConfig"
+                                [results]="auditExportLicenseGridData"
+                                [stateGenericName]="auditExportLicenseGridGenericeName"
+                                [gridHelper]="auditExportLicenseListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar settings="vm.auditExportLicenseAttachSettings"></attachmentbar>
+                            <dx-html-editor #auditCommentHtmlEditor [value]="auditMemoText" [readOnly]="true"
+                            (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
+                        </div>
+                        <div class="col-sm-12">
+                            <tip-attachment-bar
+                                #auditCommentAttachment
+                                [vari]="vari"
+                                [(settings)]="auditCommentAttachSettings"
+                                (focus)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:16')"
+                            ></tip-attachment-bar>
                         </div>
                     </div>
                 </div>
                 <div id="auditTrailPartNumRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid 
-                                gridcontainer="vm.auditUpperPartNumRelListGridContainer" 
-                                gridconfig="vm.auditUpperPartNumRelListGridConfig"
-                                results="vm.auditUpperPartNumRelList"  
-                                stategenericname="vm.auditUpperLevelPartNumberGridGridGenericeName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.auditUpperPartNumRelListGridContainer]" 
-                                lang="vm.vari[0]"
-                                securitygroups="vm.securityGroups" 
-                                savestate="vm.saveGridConfigOkClick" 
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
+                            <tip-grid-angular 
+                                #auditUpperPartNumListGrid
+                                [gridContainer]="auditUpperPartNumRelListGridContainer"
+                                [gridConfig]="auditUpperPartNumRelListGridConfig"
+                                [results]="auditUpperPartNumRelList"
+                                [stateGenericName]="auditUpperLevelPartNumberGridGenericeName"
+                                [gridHelper]="auditUpperPartNumberListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid 
-                                gridcontainer="vm.auditLowerPartNumRelListGridContainer" 
-                                gridconfig="vm.auditLowerPartNumRelListGridConfig"
-                                results="vm.auditLowerPartNumRelList"  
-                                stategenericname="vm.auditLowerLevelPartNumberGridGenericName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.auditLowerPartNumRelListGridContainer]" 
-                                lang="vm.vari[0]"
-                                securitygroups="vm.securityGroups" 
-                                savestate="vm.saveGridConfigOkClick" 
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
+                            <tip-grid-angular 
+                                #auditLowerPartNumListGrid
+                                [gridContainer]="auditLowerPartNumRelListGridContainer"
+                                [gridConfig]="auditLowerPartNumRelListGridConfig"
+                                [results]="auditLowerPartNumRelList"
+                                [stateGenericName]="auditLowerLevelPartNumberGridGenericName"
+                                [gridHelper]="auditLowerPartNumberListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
                 <div id="auditTrailLoginIdRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid 
-                                gridcontainer="vm.auditLoginIdRelationListGridContainer" 
-                                gridconfig="vm.auditLoginIdRelationListGridConfig"
-                                results="vm.auditLoginIdRelationListGridData"  
-                                stategenericname="vm.auditLoginIdRelationGridGridGenericeName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.auditLoginIdRelationListGridContainer]" 
-                                lang="vm.vari[0]"
-                                securitygroups="vm.securityGroups" 
-                                savestate="vm.saveGridConfigOkClick" 
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope = "vm">
-                            </tipgrid>
+                            <tip-grid-angular 
+                                #auditLoginIdRelListGrid
+                                [gridContainer]="auditLoginIdRelationListGridContainer"
+                                [gridConfig]="auditLoginIdRelationListGridConfig"
+                                [results]="auditLoginIdRelationListGridData"
+                                [stateGenericName]="auditLoginIdRelationGridGenericeName"
+                                [gridHelper]="auditLoginIdRelationListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
@@ -286,43 +303,25 @@
                 <div id="auditTrailCountryCodeRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid 
-                                gridcontainer="vm.auditCountryCodeRelationListGridContainer" 
-                                gridconfig="vm.auditCountryCodeRelationListGridConfig"
-                                results="vm.auditCountryCodeRelationList"  
-                                stategenericname="vm.auditCountryCodeRelationGridGenericeName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.auditCountryCodeRelationListGridContainer]" 
-                                lang="vm.vari[0]"
-                                securitygroups="vm.securityGroups" 
-                                savestate="vm.saveGridConfigOkClick" 
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
+                            <tip-grid-angular 
+                                #auditCountryCodeRelListGrid
+                                [gridContainer]="auditCountryCodeRelationListGridContainer"
+                                [gridConfig]="auditCountryCodeRelationListGridConfig"
+                                [results]="auditCountryCodeRelationList"
+                                [stateGenericName]="auditCountryCodeRelationGridGenericeName"
+                                [gridHelper]="auditCountryCodeListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
-
-<tipexportclassificationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.exportClassification"></tipexportclassificationfindform>
-
-<!-- Warning Modal -->
-<div class="modal3" id="warningModalFromView" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                <span>{{ vm.warningMessage }}</span>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-export-classification-find-form [lang]="vari[0]" (onOkClicked)="exportClassificationFindFormGridClickOK($event)"></tip-export-classification-find-form>

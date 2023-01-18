@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
-<dx-data-grid 
-    [id]="gridContainer" 
+<dx-data-grid
+    [id]="gridContainer"
     [dataSource]="results"
     [columns]="gridConfig.columns"
     [allowColumnReordering]="gridConfig.allowColumnReordering"
@@ -29,16 +29,17 @@
     (onRowRemoved)="gridConfig.onRowRemoved && gridConfig.onRowRemoved($event)"
     (onRowUpdated)="gridConfig.onRowUpdated && gridConfig.onRowUpdated($event)"
     (onRowUpdating)="gridConfig.onRowUpdating && gridConfig.onRowUpdating($event)"
-    (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)">
+    (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)"
     (onRowPrepared)="gridConfig.onRowPrepared && gridConfig.onRowPrepared($event)"
     (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
     (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
+    (onDisposing)="gridConfig.onDisposing && gridConfig.onDisposing($event)">
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
         [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
     </dxo-column-chooser>
-    
+
     <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating">
     </dxo-editing>
 
@@ -63,8 +64,8 @@
     <dxo-sorting *ngIf="gridConfig.sorting" [mode]="gridConfig.sorting.mode">
     </dxo-sorting>
 
-    <dxo-selection *ngIf="gridConfig.selection" [mode]="gridConfig.selection.mode" 
-        [allowSelectAll]="getAllowSelectAll()" 
+    <dxo-selection *ngIf="gridConfig.selection" [mode]="gridConfig.selection.mode"
+        [allowSelectAll]="getAllowSelectAll()"
         [selectAllMode]="getSelectAllMode()"
         [showCheckBoxesMode]="getShowCheckBoxesMode()">
     </dxo-selection>
@@ -86,7 +87,7 @@
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
     <ng-content></ng-content>
-    
+
     <ng-container *ngIf="templates">
         <ng-container *ngFor="let template of templates">
             <div *dxTemplate="let options of template.templateName">

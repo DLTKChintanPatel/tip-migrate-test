@@ -481,6 +481,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         this.relationNewRecord = true;
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.amPartGroupToCommonCritListGridData.length - 1]);
+        this.dataGrid.getGridInstance().refresh();
     }
 
     rowCancelChanges() {
