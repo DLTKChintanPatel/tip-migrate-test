@@ -4,8 +4,6 @@ import {Injectable} from '@angular/core';
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";
 import {SaveImSetupRequestDTO} from "../../../common/dataservice/dto/saveImSetupRequestDTO.model";
-import {BaseRequestDTO} from "../../../common/dataservice/dto/baseRequestDTO.model";
-import {TcmExcludedLocationCodeRequestDTO} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

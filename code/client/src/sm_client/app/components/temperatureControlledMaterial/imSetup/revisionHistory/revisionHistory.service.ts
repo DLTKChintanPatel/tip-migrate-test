@@ -4,7 +4,6 @@ import {Injectable} from '@angular/core';
 import {TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
 import {map} from "rxjs/operators";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
-import {SupplierCommunicationDetailRequestDTO} from "../../../../common/dataservice/dto/supplierCommunicationDetailRequestDTO.model";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
@@ -26,23 +25,23 @@ export class RevisionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisionDate',
-                "caption":   lang['DATE_REVISED'],
-                "dataType":  'date'
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

@@ -1,9 +1,13 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {
+    TabInfo
+} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ImSetupDomain} from "./imSetup.domain";
 import $log from "hlog";
-import {TcmExcludedLocationCodeRequestDTO} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
+import {
+    TcmExcludedLocationCodeRequestDTO
+} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
 import {map} from "rxjs/operators";
 
 export class ImSetupCommonController extends BaseComponentController {
@@ -55,15 +59,15 @@ export class ImSetupCommonController extends BaseComponentController {
     }
 
     loadExcludedLoactionList() {
-        let params : TcmExcludedLocationCodeRequestDTO = {
-            "revision":     this.domain.currentSelectedRecord.revision,
+        let params: TcmExcludedLocationCodeRequestDTO = {
+            "revision": this.domain.currentSelectedRecord.revision,
             "businessUnit": this.userData.businessUnit,
         };
         this.tipSharedService.angularDataService.getExcludedLocationCodeList(params).pipe(map(result => result.body)).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.domain.excludedLocationGridData = data.locateCodeList.map((element)=> {
+                this.domain.excludedLocationGridData = data.locateCodeList.map((element) => {
                     return {"locateCode": element};
                 });
             }

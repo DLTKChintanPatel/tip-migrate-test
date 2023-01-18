@@ -30,21 +30,21 @@
         <div class="col-md-3 col-sm-3">
             <div class="pull-right">
                 <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
-                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
-                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                    class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
-                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                    class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
-                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
                 <button class="btn" title="New" [disabled]="!canAdd()" (click)="createNewImSetup()"><i
-                        class="glyphicon glyphicon-plus noMargin"></i></button>
+                    class="glyphicon glyphicon-plus noMargin"></i></button>
 
                 <button class="btn" title="Save" [disabled]="!canSaveOrCancel() || domain.isAddingNewLocateCode"
                         (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChanges()"><i
-                        class="glyphicon glyphicon-remove noMargin"></i></button>
+                    class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

@@ -3,7 +3,7 @@
 
 import {Injectable} from '@angular/core';
 import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {SrVendorLetter} from "../../../common/dataservice/domain/srVendorLetter.model";
 import {ImSetup} from "../../../common/dataservice/domain/imSetup.model";

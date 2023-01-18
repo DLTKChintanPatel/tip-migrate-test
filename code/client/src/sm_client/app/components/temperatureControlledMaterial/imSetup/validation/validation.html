@@ -8,16 +8,16 @@
                     <div class="col-md-4">
                         <ul class="no-bullets">
                             <li><label
-                                    (focus)="helpModalListener(vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:0')">{{vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                                (focus)="helpModalListener(vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:0')">{{vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
                             </li>
                             <li><label
-                                    (focus)="helpModalListener(vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:1')">{{vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                (focus)="helpModalListener(vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:1')">{{vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
                             </li>
                             <li><label
-                                    (focus)="helpModalListener(vari[0].V_TO_TURN_V_ALIDATIONS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:2')">{{vari[0].V_TO_TURN_V_ALIDATIONS_ON}}</label>
+                                (focus)="helpModalListener(vari[0].V_TO_TURN_V_ALIDATIONS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:2')">{{vari[0].V_TO_TURN_V_ALIDATIONS_ON}}</label>
                             </li>
                             <li><label
-                                    (focus)="helpModalListener(vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:3')">{{vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                                (focus)="helpModalListener(vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:3')">{{vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
                             </li>
                         </ul>
                         <div class="row">
@@ -45,13 +45,13 @@
                         <div class="row">
                             <div class='col-md-12'>
                                 <tip-grid-angular
-                                        [gridContainer]="gridContainer"
-                                        [gridConfig]="gridConfig"
-                                        [results]="domain.excludedLocationGridData"
-                                        [lang]="vari[0]"
-                                        [stateGenericName]="genericName"
-                                        [gridHelper]="gridHelper"
-                                        [templates]="[
+                                    [gridContainer]="gridContainer"
+                                    [gridConfig]="gridConfig"
+                                    [results]="domain.excludedLocationGridData"
+                                    [lang]="vari[0]"
+                                    [stateGenericName]="genericName"
+                                    [gridHelper]="gridHelper"
+                                    [templates]="[
                                             {templateName: 'locationCodeViewTemplate', template: locationCodeViewTemplate},
                                             {templateName: 'locationCodeEditTemplate', template: locationCodeEditTemplate},
                                         ]">
@@ -64,7 +64,8 @@
                             <div class="col-md-12">
                                 <label>{{vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
                                 <select [(ngModel)]="domain.currentSelectedRecord.toolNumValidate" class="form-control"
-                                        [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:4')">
+                                        [disabled]="isFieldReadOnly()"
+                                        (focus)="helpModalListener(vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:4')">
                                     <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
                                 </select>
                             </div>
@@ -100,7 +101,7 @@
                     <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
                            [(ngModel)]="domain.currentSelectedRecord.reqToolNum"
                            (focus)="helpModalListener(vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER, 'Require_An_Inventory_Master_Storage_Location', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:6')"
-                           >
+                    >
                     {{vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER}}
                 </label>
             </div>
@@ -154,8 +155,9 @@
 
 <ng-template #locationCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.locateCode" [maxLength]="60" (onValueChanged)="onLocationCodeValueChanged($event)"
-                     [inputAttr]="{'style': 'text-transform: uppercase'}">
+        <dx-text-box [value]="options.value" [maxLength]="60"
+                     [inputAttr]="{'style': 'text-transform: uppercase'}"
+                     (onValueChanged)="onLocationCodeValueChanged($event, options.row.rowIndex)">
         </dx-text-box>
         <i *ngIf="!isFieldReadOnly()"
            class="fa fa-ellipsis-v absolute-icon-middle-right"
@@ -166,12 +168,12 @@
 
 <!-- find forms-->
 <tip-notification-template-find-form
-        [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded"
-        [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)">
+    [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded"
+    [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)">
 </tip-notification-template-find-form>
 <tip-location-find-form
-        [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded"
-        (onOkClicked)="locationFindFormGridClickOK($event)">
+    [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded"
+    (onOkClicked)="locationFindFormGridClickOK($event)">
 </tip-location-find-form>
 
 

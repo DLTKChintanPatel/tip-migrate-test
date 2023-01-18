@@ -1,9 +1,11 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import {ValueChangedEvent} from 'devextreme/ui/text_box';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {NotificationTemplateFindFormComponent} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import {
+    NotificationTemplateFindFormComponent
+} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {LocationFindFormComponent} from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
@@ -22,7 +24,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     domain: ImSetupDomain;
     validationService: ValidationService;
 
-    olnvOptions = [ 'O', 'L', 'N', 'V' ];
+    olnvOptions = ['O', 'L', 'N', 'V'];
     updatingIndex = -1;
     allSelectedLocation = [];
     gridContainer: string;
@@ -79,7 +81,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.validationService.getExcludedLocationGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         gridConfig.selection = {
@@ -105,7 +107,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         return gridConfig;
     }
 
-    onLocationCodeValueChanged(e: ValueChangedEvent) {
+    onLocationCodeValueChanged(e: ValueChangedEvent, index: number) {
         let value = e.component.option('value').toUpperCase();
         let locateCodes = this.domain.excludedLocationGridData ? this.domain.excludedLocationGridData.map(row => row.locateCode) : [];
         if (isNullOrEmptyZeroAsNotNull(value)) {
@@ -113,10 +115,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         } else if (locateCodes.includes(value)) {
             this.showWarningMessage(this.vari[0].DUPLICATE_LOCATION_CODE);
         } else {
-            //e.data.locateCode = value;
-            // if (this.domain.isAddingNewLocateCode && e.rowIndex == this.domain.excludedLocationGridData.length - 1) {
-            //     this.domain.isAddingNewLocateCode = false;
-            // }
+            if (this.domain.isAddingNewLocateCode && index == this.domain.excludedLocationGridData.length - 1) {
+                this.domain.isAddingNewLocateCode = false;
+            }
         }
     }
 

@@ -17,6 +17,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     domain: ImSetupDomain;
     tipSharedService: TipSharedService;
     validStockRoomTypeCombination: boolean;
+
     constructor(imSetupService: ImSetupService, supplierCommAdminDomain: ImSetupDomain,
                 tipSharedService: TipSharedService) {
         super("imSetup", supplierCommAdminDomain, tipSharedService);
@@ -60,11 +61,11 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
     }
 
-    allowPrev () {
+    allowPrev() {
         return this.domain.currentGridResults && !this.domain.recordEdited && this.domain.currentRecordIndex > 0;
     }
 
-    allowNext () {
+    allowNext() {
         return this.domain.currentGridResults && !this.domain.recordEdited && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
     }
 
@@ -106,12 +107,12 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
 
     getDefaultSetup() {
         return {
-            "toolNumValidate":               'N',
-            "locateCodeValidate":            'N',
-            "reqToolNum":                    "T",
+            "toolNumValidate": 'N',
+            "locateCodeValidate": 'N',
+            "reqToolNum": "T",
             "allowShelfLifeExpirationEntry": "F",
-            "autoGenLabel":                  'F',
-            "matlAllocProjectValidate":      "T",
+            "autoGenLabel": 'F',
+            "matlAllocProjectValidate": "T",
         };
     }
 
@@ -136,7 +137,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         return data == null || data == '' || data == undefined;
     }
 
-    setFocusForAssetNumberOrStockRoomComb () {
+    setFocusForAssetNumberOrStockRoomComb() {
         if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype)) {
             $("#gtypeTcm").focus();
         }
@@ -146,8 +147,8 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     validateStockRoomTypeCombination() {
-        return !((this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) &&  !this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)) ||
-            (!this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) &&  this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)));
+        return !((this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) && !this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)) ||
+            (!this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) && this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)));
     }
 
     noNeedStockRoomTypeValidation() {
@@ -156,14 +157,14 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     validateCombination() {
-        return new Promise( (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             this.validStockRoomTypeCombination = this.validateStockRoomTypeCombination();
             if (this.validStockRoomTypeCombination == false || this.noNeedStockRoomTypeValidation()) {
                 resolve(true);
             } else {
-                let params : any = {
+                let params: any = {
                     "businessUnit": this.userData.businessUnit,
-                    "gtype":        this.domain.currentSelectedRecord.gtype,
+                    "gtype": this.domain.currentSelectedRecord.gtype,
                 };
                 this.tipSharedService.angularDataService.getGTTypeList(params)
                     .subscribe((data) => {
@@ -188,10 +189,10 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     saveChanges() {
-        this.validateCombination().then( () => {
+        this.validateCombination().then(() => {
             if (!this.validStockRoomTypeCombination) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLS_ENTER_A_VALID_ASSET_TYPE_STOCK_ROOM_COMBINATION"),
-                    this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.setFocusForAssetNumberOrStockRoomComb();
                 });
             } else {
@@ -199,13 +200,13 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                     let locationCodeList = this.domain.excludedLocationGridData.map((element) => {
                         return element.locateCode;
                     });
-                    let params : SaveImSetupRequestDTO = {
+                    let params: SaveImSetupRequestDTO = {
                         "businessUnit": this.userData.businessUnit,
-                        "imSetup":      {
+                        "imSetup": {
                             ...this.domain.currentSelectedRecord,
-                            "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum ,
+                            "reqToolNum": this.domain.currentSelectedRecord.reqToolNum,
                             "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry,
-                            "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate,
+                            "matlAllocProjectValidate": this.domain.currentSelectedRecord.matlAllocProjectValidate,
                         },
                         "locateCodeList": locationCodeList
                     };
@@ -221,7 +222,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                             this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
                             this.domain.commentsTextUpdated = false;
-                            this.domain.excludedLocationGridData = data.locateCodeList.map((element)=> {
+                            this.domain.excludedLocationGridData = data.locateCodeList.map((element) => {
                                 return {"locateCode": element};
                             });
                             this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');

@@ -5,7 +5,9 @@ import {validationState} from './validation.state';
 import {Validation} from './validation.component';
 import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule, DxTextBoxModule} from "devextreme-angular";
-import {NotificationTemplateFindFormModule} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+import {
+    NotificationTemplateFindFormModule
+} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import {LocationFindFormModule} from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {CommonModule} from "@angular/common";

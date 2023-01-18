@@ -7,7 +7,9 @@ import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirec
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {ToolTypeFindFormModule} from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
 import {StockRoomFindFormModule} from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
-import {NotificationTemplateFindFormModule} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+import {
+    NotificationTemplateFindFormModule
+} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import {CommonModule} from "@angular/common";
 
 @NgModule({

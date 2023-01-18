@@ -22,6 +22,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+
     constructor(commentsService: CommentsService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
         super("comments", imSetupDomain, tipSharedService);
 
@@ -52,18 +53,18 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
 
     setCommentsAttachSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isFieldReadOnly(),
-            "moduleType":          "TCM",
+            "isViewOnly": this.isFieldReadOnly(),
+            "moduleType": "TCM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.commentsAttachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord.commentsAttachmentGrp,
+            "viewingDoc": false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
+        this.domain.allAttachmentBarSettings = [this.commentsAttachSettings];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
@@ -98,9 +99,9 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
             return;
         }
         let memoTextReqDto = {
-            "moduleType":   "TCM",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "TCM",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (this.domain.mtsnMap[mtsn]) {
@@ -108,13 +109,13 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
         } else {
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 this.commentsService.getMemoText(memoTextReqDto).subscribe(data => {
-                        if (data.message) {
-                            this.showWarningMessage(data.message);
-                        } else {
-                            this.domain.mtsnMap[mtsn] = data.memoHtml;
-                            this.setMemoText(mtsn, this.domain.mtsnMap[mtsn]);
-                        }
-                    });
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.mtsnMap[mtsn] = data.memoHtml;
+                        this.setMemoText(mtsn, this.domain.mtsnMap[mtsn]);
+                    }
+                });
             } else {
                 this.setMemoText(mtsn, "");
             }

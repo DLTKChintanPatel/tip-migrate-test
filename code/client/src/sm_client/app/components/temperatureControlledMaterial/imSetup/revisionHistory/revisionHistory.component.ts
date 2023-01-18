@@ -7,14 +7,12 @@ import {RevisionHistoryService} from './revisionHistory.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {SupplierCommunicationDetailRequestDTO} from "../../../../common/dataservice/dto/supplierCommunicationDetailRequestDTO.model";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import $log from "hlog";
-import lodash from "lodash";
 import {isNullOrEmpty} from "../../../../utils/objectUtils";
 import {ImSetup} from "../../../../common/dataservice/domain/imSetup.model";
 
@@ -141,14 +139,14 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     }
 
     loadData() {
-        if (!isNullOrEmpty(this.domain.originalGridData) && this.domain.originalGridData.length > 0 ) {
+        if (!isNullOrEmpty(this.domain.originalGridData) && this.domain.originalGridData.length > 0) {
             return;
         }
         this.getImSetupRevisionHistory();
     }
 
     getImSetupRevisionHistory() {
-        let params : BaseRequestDTO = {
+        let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         this.revisionHistoryService.getImSetupRevisionList(params).subscribe(data => {

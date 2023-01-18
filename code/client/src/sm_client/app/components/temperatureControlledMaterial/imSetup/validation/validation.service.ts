@@ -14,10 +14,11 @@ export class ValidationService {
     getExcludedLocationGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-                "alignment":    'center',
-                "dataField":    'locateCode',
-                "caption":      lang['LOCATIONS'],
-                "cellTemplate": "locationCodeViewTemplate"
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption": lang['LOCATIONS'],
+                "cellTemplate": "locationCodeViewTemplate",
+                "editCellTemplate": "locationCodeEditTemplate"
             }
         ];
         return columns;
