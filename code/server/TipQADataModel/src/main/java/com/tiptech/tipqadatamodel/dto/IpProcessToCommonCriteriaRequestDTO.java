@@ -1,4 +1,4 @@
-// LINT_TAG 7A69B147B6BE348899A2D052E5242A70AFD076E6745210C263E66E5498C86201
+// LINT_TAG 177242855901D3B67D15FE7591C77B6BEAD5DFB56891868FC2E38A35C68B1201
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,6 @@ public class IpProcessToCommonCriteriaRequestDTO extends BaseRequestDTO{
     private String businessUnit;
     private String warehouse; //nullable
     private String loginId;
-    private boolean rStatus; //nullable
     private boolean isNew; //nullable
     private Long ipProcessToCritPk;
     private Boolean queryLbu = false;
@@ -85,14 +84,6 @@ public class IpProcessToCommonCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
-    }
-
-    public boolean isrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(boolean rStatus) {
-        this.rStatus = rStatus;
     }
 
     public boolean isIsNew() {
