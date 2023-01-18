@@ -1,3 +1,7 @@
+import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
+import { ViewTransactionDTO } from './dto/viewTransactionDTO.model';
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
@@ -1256,14 +1260,10 @@ import { IpCriteriaReqToolListRequestDTO } from './dto/ipCriteriaReqToolListRequ
 import { IpCriteriaReqToolListResponseDTO } from './dto/ipCriteriaReqToolListResponseDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from './dto/defaultListsForCriteriaRequestDTO.model';
 import { IpCriteriaDetailDropDownInfoResponseDTO } from './dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
-import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
-import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
 import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from './dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
 import { ValidatePermissionToDeleteRequestDTO } from './dto/validatePermissionToDeleteRequestDTO.model';
 import { ValidatePermissionToDeleteResponseDTO } from './dto/validatePermissionToDeleteResponseDTO.model';
-import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.model';
-import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
@@ -1305,6 +1305,29 @@ import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditR
 import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
 import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
 import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
+import { GetRiClauseToCommonCritListRequestDTO } from './dto/getRiClauseToCommonCritListRequestDTO.model';
+import { GetRiClauseToCommonCritListResponseDTO } from './dto/getRiClauseToCommonCritListResponseDTO.model';
+import { RiClauseToCritSaveOrUpdateRequestDTO } from './dto/riClauseToCritSaveOrUpdateRequestDTO.model';
+import { GetRiCommodityToCommonCritListRequestDTO } from './dto/getRiCommodityToCommonCritListRequestDTO.model';
+import { GetRiCommodityToCommonCritListResponseDTO } from './dto/getRiCommodityToCommonCritListResponseDTO.model';
+import { RiCommodityToCritSaveOrUpdateRequestDTO } from './dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
+import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
+import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
+import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
+import { RiSpecCriteriaListResponseDTO } from './dto/riSpecCriteriaListResponseDTO.model';
+import { RiSpecificCriteriaHistoryRequestDTO } from './dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from './dto/businessUnitOnlyRequestDTO.model';
+import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
+import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
+import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
+import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
+import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
+import { SFEClockStateForMultipleStepRequestDTO } from './dto/sFEClockStateForMultipleStepRequestDTO.model';
+import { SFEClockStateForMultipleStepResponseDTO } from './dto/sFEClockStateForMultipleStepResponseDTO.model';
+import { SaveMultipleDataClockOnClockOffRequestDTO } from './dto/saveMultipleDataClockOnClockOffRequestDTO.model';
+import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffResponseDTO.model';
 import { DMTypeRespListResponseDTO } from './dto/dMTypeRespListResponseDTO.model';
 import { DmTypeHistoryRequestDTO } from './dto/dmTypeHistoryRequestDTO.model';
 import { DmTypeHistoryResponseDTO } from './dto/dmTypeHistoryResponseDTO.model';
@@ -3493,6 +3516,14 @@ export class AngularDataService {
         return this.doPut<SFEClockResponseDTO>('sfe/getClockedInForWOStep', params).pipe(map(response => response.body));
     }
 
+    getClockStateForMultipleStep(params: SFEClockStateForMultipleStepRequestDTO) {
+        return this.doPut<SFEClockStateForMultipleStepResponseDTO>('sf/getClockStateForMultipleStep', params).pipe(map(response => response.body));
+    }
+
+    saveMultipleClockOnClockOffData(params: SaveMultipleDataClockOnClockOffRequestDTO) {
+        return this.doPut<SfeMultipleClockOnOffResponseDTO>('sf/saveMultipleClockOnClockOffRecord', params).pipe(map(response => response.body));
+    }
+
     clockOnValidation(params: SFEClockOnValidationsRequestDTO) {
         return this.doPut<SFEClockOnValidationsResponseDTO>('sf/clockOnValidation', params).pipe(map(response => response.body));
     }
@@ -5353,12 +5384,9 @@ export class AngularDataService {
     getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
         return this.doPut<IpCriteriaReqToolListResponseDTO>("ip/getIpCriteriaReqToolList", params);
     }
+
     getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
         return this.doPut<IpCriteriaDetailDropDownInfoResponseDTO>('ipMaintenance/getSpecCritDetailDropDownInfo', params);
-    }
-
-    getAqlSampleList(params: GetAQLListRequestDTO) {
-        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
     }
 
     getIpCommonCriteriaHistory(params: IpCommonCriteriaBaseRequestDTO) {
@@ -5493,6 +5521,65 @@ export class AngularDataService {
         return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/getTmPersonnelMasterQueryList', params);
     }
 
+    getViewTransactionQueryList(params: QueryRequestDTO) {
+        return this.doPut<ViewTransactionQueryResponseDTO>('tcm/getViewTransactionQueryList', params);
+    }
+
+    getMaterialExpirViewOverrideList(params: MaterialExpirSupOverrideRequestDTO) {
+        return this.doPut<MaterialExpirSupOverrideResponseListDTO>('tcm/getMaterialExpirSupOverrideList', params);
+    }
+    riClauseToCommonCritSaveOrUpdate(params: RiClauseToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/riClauseToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiClauseToCommonCritRelList(params: GetRiClauseToCommonCritListRequestDTO) {
+        return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/getRiClauseToCommonCritRelList', params);
+    }
+
+    riCommodityToCommonCritSaveOrUpdate(params: RiCommodityToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<GetRiCommodityToCommonCritListResponseDTO>('ri/riCommodityToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiCommodityToCommonCritRelList(params: GetRiCommodityToCommonCritListRequestDTO) {
+        return this.doPut<GetRiCommodityToCommonCritListResponseDTO>('ri/getRiCommodityToCommonCritRelList', params);
+    }
+
+    getCommCritDescriptionListsData() {
+        return this.doPut<CriteriaDetailDropDownInfoResponseDTO>('ri/getCommonCritDetailDropDownInfo');
+    }
+
+    getAqlSampleList(params: GetAQLListRequestDTO) {
+        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
+    }
+
+    getRiSpecificCriteriaHistory(params: RiSpecificCriteriaHistoryRequestDTO) {
+        return this.doPut<RiSpecCriteriaListResponseDTO>('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    getRiSetup(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>('ri/getRiSetup', params);
+    }
+
+    getRiDefaultCriteria(params: GetDefaultCritRequestDTO) {
+        return this.doPut<RiGetDefaultCritResponseDTO>('ri/getDefaultCriteria', params);
+    }
+
+    updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
+        return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
+    }
+
+    getFactoryDispCommentsData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
+    }
+
+    deleteFactoryToDispositionComment(params: FactoryDispCommentlRelDeleteRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/deleteFactoryToDispositionComment', params);
+    }
+
+    saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
+    }
+
     getDmTypeDocumentList(params: DmTypeListRequestDTO) {
         return this.doPut<DMTypeRespListResponseDTO>("dm/getDmTypeDocumentList", params);
     }
@@ -5500,6 +5587,4 @@ export class AngularDataService {
     getDmTypeHistoryList(params: DmTypeHistoryRequestDTO) {
         return this.doPut<DmTypeHistoryResponseDTO>("dm/getDmTypeHistoryList", params);
     }
-
 }
-

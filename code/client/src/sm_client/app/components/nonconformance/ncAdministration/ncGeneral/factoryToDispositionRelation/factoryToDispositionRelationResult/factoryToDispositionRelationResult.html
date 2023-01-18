@@ -1,24 +1,25 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryToOperation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true || vm.domain.screenIsViewOnly || vm.userData.businessUnit != vm.domain.selectedFactory.businessUnit)" ng-click="vm.openStandardDispositionFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true || domain.viewOnly)" (click)="openStandardDispositionFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true || vm.domain.screenIsViewOnly || vm.userData.businessUnit != vm.domain.selectedFactory.businessUnit)"
-                    ng-click="vm.addDispCommentRelation()">
+                <button class="btn" [attr.title]="vari[0].NEW" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true || domain.viewOnly)"
+                    (click)="addDispCommentRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.selectedFactory || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || vm.userData.businessUnit != vm.selectedRelation.businessUnit)"
-                    ng-click="vm.deleteDispCommentRelation()">
+                <button class="btn" [attr.title]="vari[0].DELETE" [disabled]="(!domain.currentSelectedRecord || relationDataEdited == true  || domain.viewOnly || disableDeleteButton || userData.businessUnit != selectedRelation?.businessUnit)"
+                    (click)="deleteDispCommentRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
-                    ng-click="vm.saveDispCommentRelation()">
+                <button class="btn" [attr.title]="vari[0].SAVE" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="saveDispCommentRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
-                    ng-click="vm.rowCancelChanges()">
+                <button class="btn" [attr.title]="vari[0].CANCEL" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -26,53 +27,58 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.factoryToDispositionRelationGridData"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
-                gridcanedit="vm.domain.screenIsViewOnly" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tipgrid>
+            <tip-grid-angular 
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [results]="factoryToDispositionRelationGridData" 
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [templates]="[
+                    {templateName: 'standardDispositionViewTemplate', template: standardDispositionViewTemplate},
+                    {templateName: 'standardDispositionEditTemplate', template: standardDispositionEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
     <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <div id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.dispCommentNotes"
-                ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly contenteditable="false"
-                style="height:83px; overflow: auto;"></div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.dispCommentAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
-        </div>
-    </div>
-</div>
-
-<!-- General Warning -->
-<div class="modal" id="factoryToDispCommentRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
+        <dx-html-editor
+            [value]="dispCommentNotes"
+            [readOnly]="true"
+            style="height:83px; overflow: auto;">
+        </dx-html-editor>
+        <tip-attachment-bar
+            [vari]="vari"
+            [(settings)]="dispCommentAttachSettings">
+        </tip-attachment-bar>
+        
     </div>
 </div>
 
-<!-- General routing yes model -->
-<div class="modal" id="yesNoDIspCommentRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
+<ng-template #standardDispositionViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openGridStandardDispositionFindForm(options.rowIndex)">
+        </i>
     </div>
-</div>
+</ng-template>
+
+<ng-template #standardDispositionEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="selectedRelation.shortDesc" [maxLength]="30" (onValueChanged)="onStandardDispositionValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" 
+            (click)="openGridStandardDispositionFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
 
 <!-- Find Form -->
-<tipstddispositionfindform lang="vm.vari[0]" pagescope="vm"></tipstddispositionfindform>
+<tip-standard-disposition-find-form 
+    [lang]="vari[0]" (onOkClicked)="standardDispositionFindFormGridClickOK($event)">
+</tip-standard-disposition-find-form>
