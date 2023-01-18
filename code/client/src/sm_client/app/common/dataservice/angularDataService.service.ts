@@ -1342,6 +1342,11 @@ import { StockRoomValidationRequestDTO } from './dto/stockRoomValidationRequestD
 import { SplitInventoryItemTransactionInRequestDTO } from './dto/splitInventoryItemTransactionInRequestDTO.model';
 import { GtAssetToStockRoomDTO } from './dto/gtAssetToStockRoomDTO.model';
 import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from './dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
+import {OperationCodeQueryRequestDTO} from "./dto/operationCodeQueryRequestDTO.model";
+import {OperationCodeQueryResponseDTO} from "./dto/operationCodeQueryResponseDTO.model";
+import {OperationToCommonCriteriaRequestDTO} from "./dto/OperationToCommonCriteriaRequestDTO.model";
+import {OperationToCommonCriteriaListRequestDTO} from "./dto/OperationToCommonCriteriaListRequestDTO.model";
+import {OperationCodeToCommonCriteriaResponseListDTO} from "./dto/OperationCodeToCommonCriteriaResponseListDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -5214,7 +5219,7 @@ export class AngularDataService {
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
-    
+
     getEventList(params: EventListRequestDTO ) {
         return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }
@@ -5495,7 +5500,7 @@ export class AngularDataService {
     deleteConditionalFormat(params: ConditionalFormatDeleteRequestDTO) {
         return this.doPut<ConditionalFormatListResultDTO>('condformat/delete', params);
     }
-    
+
     saveConditionalFormat(params: ConditionalFormatSaveRequestDTO) {
         return this.doPut<ConditionalFormatListResultDTO>('condformat/save', params);
     }
@@ -5636,4 +5641,26 @@ export class AngularDataService {
     getAssetToStockRoomLocationRelList(params: GtAssetToStockRoomDTO) {
         return this.doPut<GtAssetToStockRoomSaveUpdateDeleteRequestDTO>('gt/getGtRoomLocationRelList', params);
     }
+
+
+    getOperationCodeQueryResult(params: OperationCodeQueryRequestDTO) {
+        return this.doPut<OperationCodeQueryResponseDTO>('getOperationCodeQueryResult', params);
+    }
+
+    saveOrUpdateOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO){
+        return this.doPut<BaseDTO>('createOrUpdateOperationToCommonCriteria', params);
+    }
+
+    saveMultipleOperationToCommonCriteria(params: OperationToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleOperationToCommonCriteria', params);
+    }
+
+    getOperationToCommonCriteriaList(params: OperationCodeRequestDTO){
+        return this.doPut<OperationCodeToCommonCriteriaResponseListDTO>('getOperationToCommonCriteriaList', params);
+    }
+
+    deleteOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO){
+        return this.doPut<BaseDTO>('deleteOperationToCommonCriteria', params);
+    }
+
 }
