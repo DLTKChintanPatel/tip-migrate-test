@@ -59,6 +59,13 @@ export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInter
                 "caption":   lang.BUSINESS_UNIT,
                 "allowEditing": false,
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

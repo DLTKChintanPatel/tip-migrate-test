@@ -1,4 +1,4 @@
-// LINT_TAG B308EE549686F3CF8B0B3CCACA36E7E7544F74DB07313C322EFEDF2622D38C62
+// LINT_TAG 1D69121E93044691D6ED2B4612C9C23A7380DA4953D04C6060D09D76070C10AF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -9,7 +9,6 @@ import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
-import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -48,10 +47,10 @@ import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
-import './operationToCommonRelation/operationToCommonRelation';
-import './partGroupToCommonRelation/partGroupToCommonRelation';
+//import './operationToCommonRelation/operationToCommonRelation';
+//import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
-import './processToCommonRelation/processToCommonRelation';
+//import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -59,13 +58,12 @@ import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning';
+import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
@@ -74,7 +72,6 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
-import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -86,7 +83,7 @@ import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
-import './ipInspectAdministration/ipTypeParams/ipTypeParams';
+// import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
@@ -94,7 +91,6 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -190,7 +186,6 @@ export default angular.module('app.components', [
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
-    'app.factorytodispositionrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
     'app.auditprocess',
@@ -221,10 +216,10 @@ export default angular.module('app.components', [
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
-    'app.operationtocommonrelation',
-    'app.partgrouptocommonrelation',
+   // 'app.operationtocommonrelation',
+    //'app.partgrouptocommonrelation',
     // 'app.ipcommoditytocommonrelation',
-    'app.processtocommonrelation',
+    //'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
     'app.workinstruction',
@@ -244,17 +239,16 @@ export default angular.module('app.components', [
     'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
-    'app.ridefaultcriteria',
     'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
-    'app.riwarning',
+    // 'app.riwarning',
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
     // 'app.dmescalation',
     'app.approvalgroup',
     // 'app.ipglobalparams',
-    'app.iptypeparams',
+    // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
     'app.ipmaintenance',
     'app.ipmain',
@@ -264,7 +258,6 @@ export default angular.module('app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.proceduretocommonrelation',
     'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'
@@ -298,7 +291,6 @@ export default angular.module('app.components', [
     // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
-    'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,

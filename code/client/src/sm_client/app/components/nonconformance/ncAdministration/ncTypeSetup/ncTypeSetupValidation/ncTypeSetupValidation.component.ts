@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupValidationService } from './ncTypeSetupValidation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -22,10 +21,9 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
     nmpOptions: NcTypeSetupValidationDropDownType[];
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
-    constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupValidation", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupValidation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -36,7 +34,7 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
         this.prepareDropDownData();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

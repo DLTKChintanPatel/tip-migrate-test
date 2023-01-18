@@ -1,4 +1,4 @@
-// LINT_TAG 115FA08BB36AD04A392F60BFA436DBF1AC049593D1983CB6CFAA5DD405A231A5
+// LINT_TAG 4CB9EFE02AF72607A60C961885C587C55E814A73FB1CDF70CA86CA8B56D41E65
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2450,7 +2450,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
-                                        "url":        "app.processtocommonrelation.processtocommonquery",
+                                        "url":        "app.processtocommonrelation.processtocommonrelationquery",
                                         "parentName": "app.processtocommonrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
                                         "module":     "SFE"
@@ -3228,7 +3228,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
-                                        "url":        "app.processtocommonrelation.processtocommonquery",
+                                        "url":        "app.processtocommonrelation.processtocommonrelationquery",
                                         "parentName": "app.processtocommonrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
                                         "module":     "IP"

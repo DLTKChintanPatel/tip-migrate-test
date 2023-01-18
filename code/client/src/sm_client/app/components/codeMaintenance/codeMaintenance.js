@@ -1,4 +1,4 @@
-// LINT_TAG 28D16215285FEF19CBD248587338C82BAA2BDB9EE7195B3CA4FE283FB608EB91
+// LINT_TAG 5843B9A644FFC73C507FD1274F5C4F0D0F03269230BE9B41ABCC782ECBA2B04C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,7 +27,6 @@ import customerMaster from './customerMaster/customerMaster';
 // import factoryCode from './factoryCode/factoryCode';
 import locationCode from './locationCode1/locationCode';
 import partGroup from './partGroup/partGroup';
-import exportLicense from './exportLicense/exportLicense';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -44,8 +43,7 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
-import repairOrder from './repairOrder/repairOrder';
-import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
+// import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 // import assetFamily from './assetFamily/assetFamily';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 
@@ -69,7 +67,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // commodityCode.name,
     // locationCode.name,
     partGroup.name,
-    exportLicense.name,
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,
@@ -78,10 +75,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleMethodToSampleSize.name,
     // environment.name,
     // customerType.name,
-    repairOrder.name,
     // mdTaskCode.name,
     // productGroup.name,
-    popupCodeSetup.name,
+    // popupCodeSetup.name,
     // assetFamily.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {

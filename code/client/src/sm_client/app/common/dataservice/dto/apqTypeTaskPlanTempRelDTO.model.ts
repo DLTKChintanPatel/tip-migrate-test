@@ -5,4 +5,5 @@ export interface ApqTypeTaskPlanTempRelDTO extends BaseDTO {
     templateName?: string;
     templateDesc?: string;
     businessUnit?: string;
+    origBusinessUnit?: string;
 }

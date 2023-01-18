@@ -17,7 +17,7 @@ import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode
 
 export class CountryCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GCountryCode[]>();
+    @Output() onOkClicked= new EventEmitter<CountryCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData:  CountryCodeFindFormType;
     dataService: DataService;
@@ -109,3 +109,5 @@ type CountryCodeFindFormType = {
     countryCode?: string;
     countryName?: string;
 }
+
+export type CountryCodeFindFormEvent = GCountryCode[];
