@@ -134,7 +134,7 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
-import './accessControl/acAdministration/acGeneral/motd/motd';
+// import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
 //Module specific angular modules
@@ -320,7 +320,7 @@ export default angular.module('app.components', [
     // dmNotificationTemplate.name,
     // caNotificationTemplate.name,
     //  amNotificationTemplate.name,
-    "app.motd",
+    // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",

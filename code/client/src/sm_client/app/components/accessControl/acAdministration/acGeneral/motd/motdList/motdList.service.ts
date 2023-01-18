@@ -1,15 +1,21 @@
-// LINT_TAG F1DD7F45F78991722445C5A83B18466A2C3A683E9E8B5261F394386D20D013BE
-'use strict';
-import $log from 'hlog';
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
-class motdListService {
-    constructor(dataService) {
-        $log.info("motdListService");
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+
+export class MotdListService {
+    angularDataService: AngularDataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getMotdListColumns(lang) {
-        return [
+        let colums:  Array<TipGridColumn> = [
             {
                 "alignment": "center",
                 "dataField": 'motdTitle',
@@ -127,17 +133,12 @@ class motdListService {
                 "caption":   lang.BUSINESS_UNIT
             }
         ];
+        return colums;
     }
 
-    getMemoText ( request ) {
-        return this.dataService.getMemo( request ).then( result => result.data );
-    }
-
-    static factory(dataService) {
-        return new motdListService(dataService);
+    getMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemo(params).pipe(
+            map(response => response.body)
+        );
     }
 }
-
-motdListService.factory.$inject = [ 'dataService' ];
-
-export default motdListService;

@@ -1,67 +1,68 @@
-// LINT_TAG B23BA406FCFD754C7D55D2638EE9C1B5020E8E9BDD41EF1307E1908E1117B89F
-'use strict';
-import $log from 'hlog';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { ExtendedGMotd } from '../motd.domain';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { map } from 'rxjs/operators';
 
-//var parentScope = {};
-var motdChildScope;
-var motdList = [];
-import { getDefaultHtmlEditorConfig } from '../../../../../components.controller';
+@Component({
+    selector: 'motd-popup',
+    templateUrl: './motdPopUp.html'
+})
+export class MotdPopUp implements OnInit, AfterViewInit {
+    motdList: ExtendedGMotd[];
+    dataService: DataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    vari: any[];
+    currMotd: ExtendedGMotd;
+    currentRecordIndex: number;
+    currMotdText: string;
+    motdAttachmentSettings: TipAttachmentSettings;
+    @ViewChild("popMotdMemoContainer") popMotdHtmlEditorComponent: DxHtmlEditorComponent;
+    tipSharedService: TipSharedService;
+    
 
-class MotdPopUpController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
-        this.name = 'motdPopUp';
-        this.dataService = dataService;
-        let self = this;
-        this.scope = $scope;
-        this.motdList = [];
-        this.$compile = $compile;
-        this.dataService = dataService;
+    constructor(tipSharedService: TipSharedService) {
+        this.dataService = tipSharedService.dataService;
+        this.tipSharedService = tipSharedService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.currMotd = {} as ExtendedGMotd;
+    }
+    
+    ngOnInit(): void {
+        this.currMotd = {} as ExtendedGMotd;
+        this.motdList = [] as ExtendedGMotd[];
+        this.currentRecordIndex = 0;
+        this.currMotdText = "";
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
-        motdChildScope = this;
+    }
+    
+    ngAfterViewInit(): void {
+        this.initializeAttachmentBar();
+        this.setEditorConfig();
     }
 
     initialize() {
-        this.currMotd = {};
-        this.motdList = [];
+        this.currMotd = {} as ExtendedGMotd;
         this.currentRecordIndex = 0;
         this.currMotdText = "";
         this.vari = this.dataService.returnLanguage();
-        //this.getPopupData();
         this.fillData();
     }
 
-    // getPopupData() {
-    //     let params = {
-    //         "moduleCode": "AC"
-    //     };
-
-    //     this.dataService.getMotdLastRead(params).then(data => {
-    //         if (data.message) {
-    //             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //             angular.element('#popMotdModal').modal('hide');
-    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.currentRecordIndex = 0;
-    //             if (data.data && data.data.motdList && (data.data.motdList.length > 0)) {
-    //                 this.motdList = data.data.motdList;
-    //                 this.currMotd = this.motdList[this.currentRecordIndex];
-    //                 this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
-    //                 //this.loadMotdMemo(data.data);
-    //             }
-    //         }
-    //     });
-    // }
-
     fillData() {
-        this.motdList = motdList;
         this.currMotd = this.motdList[this.currentRecordIndex];
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
         this.initializeAttachmentBar();
     }
 
-    loadMotdMemo(motdData, index) {
+    loadMotdMemo(motdData: ExtendedGMotd, index) {
         if (motdData) {
             this.userData = this.dataService.getUser().getUserData();
             let motdTextParams = {
@@ -71,9 +72,9 @@ class MotdPopUpController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getMemoText( motdTextParams )
-                .then( data => {
-                    this.currMotdText = data.data.text;
+            this.tipSharedService.angularDataService.getMemoText( motdTextParams )
+                .pipe(map(response => response.body)).subscribe( data => {
+                    this.currMotdText = data.text;
                 } );
         }
     }
@@ -128,28 +129,21 @@ class MotdPopUpController {
         this.currMotd = this.motdList[this.currentRecordIndex];
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
         this.initializeAttachmentBar();
-        //this.scope.$broadcast('MOTD_POP_RECORD_CHANGED');
     }
 
-    getEditorConfig() {
+    setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
-        editorConfig.readOnly = true;
-        editorConfig.bindingOptions = {
-            "value":    'vm.currMotdText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
+        setHtmlConfigToComponent(this.popMotdHtmlEditorComponent, editorConfig);
+    }
+
+    popMotdPopUp(list: ExtendedGMotd[]) {
+        setTimeout(() => { //Timeout will push the execution until modal is loaded in DOM
+            showModal('#popMotdModal');
+        }, 0);
+        if (list.length > 0) {
+            this.motdList = list;
+            this.initialize();
+        }
     }
 }
-
-export function popTheMotdPopUp(pageScope, list) {
-    //parentScope = pageScope;
-    motdList = list;
-    if (list.length > 0) {
-        motdChildScope.initialize();
-    }
-}
-
-export default MotdPopUpController;

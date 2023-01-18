@@ -1,4 +1,4 @@
-// LINT_TAG BC7A8FF4E8CD0B11A65732C556D1892CE35D127326CEFBA0ADD09C0FB91A606
+// LINT_TAG DDEB9128D3FA7A2563FB0D1EC1AD53D665EA3D82B809F9F783900C671FD69327
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -80,7 +80,7 @@ var requestInterceptor = function ($q)
 }  
 
 let appModule = angular.module( 'app', [
-    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform', 'motdpopup',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform',
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
