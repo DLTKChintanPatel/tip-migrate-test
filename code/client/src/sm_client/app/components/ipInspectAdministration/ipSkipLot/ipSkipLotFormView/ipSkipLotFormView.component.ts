@@ -319,18 +319,6 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true,
-            "fileName": "DataFile",
-            "allowExportSelectedData": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
-        };
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;

@@ -99,18 +99,6 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
         gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true,
-            "fileName": "DataFile",
-            "allowExportSelectedData": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard',
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
-        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

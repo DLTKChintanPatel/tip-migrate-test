@@ -20,8 +20,8 @@ export class IpSkipLotService {
             .pipe(map(response => response.body));
     }
 
-    getIpGlobalSetupParam(request: BaseRequestDTO) {
-        return this.angularDataService.getIpGlobalSetupParam(request)
+    getIpGlobalSetupParam(params: BaseRequestDTO) {
+        return this.angularDataService.getIpGlobalSetupParam(params)
             .pipe(map(response => response.body));
     }
 }

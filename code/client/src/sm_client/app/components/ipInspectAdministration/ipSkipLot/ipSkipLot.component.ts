@@ -25,14 +25,15 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
     ipSkipLotPk: any;
     businessUnit: string;
     messageDialogBoxService: MessageDialogBoxService;
+    prevState: string;
 
     constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {
             super("ipSkipLot", ipSkipLotDomain, tipSharedService);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.prevState = tipSharedService.stateInfoService.getPreviousState();
         if(!this.vari) {
             this.initLanguage();
         }
@@ -46,7 +47,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
             this.domain.isScreenReadOnly = true;
         }
 
-        if (this.objectIsEmpty(this.domain.ipGlobalSetup)) {
+        if (this.objectIsEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
             this.getIpGlobalSetupParam();
         }
     }

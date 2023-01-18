@@ -11,12 +11,10 @@ export interface OperationFindFormParams {
 }
 export class IpSkipLotCommonController extends BaseComponentController {
 
-    userData: any;
     domain: IpSkipLotDomain;
     constructor(name: string, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService,) {
         super("ipSkipLot", tipSharedService.dataService, tipSharedService.uiRouter, ipSkipLotDomain, tipSharedService);
         this.domain = ipSkipLotDomain;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
     }
     onInit(): void {
         this.domain.onBusinessUnitUpdated(this.userData);

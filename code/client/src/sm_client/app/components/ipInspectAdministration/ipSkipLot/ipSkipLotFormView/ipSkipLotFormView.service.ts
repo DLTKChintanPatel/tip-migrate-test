@@ -15,13 +15,13 @@ export class IpSkipLotFormViewService {
         this.angularDataService = angularDataService;
     }
 
-    getIpSkipLotAuditTrail(request: IpSkipLotAuditTrailRequestDTO) {
-        return this.angularDataService.getIpSkipLotAuditTrail(request)
+    getIpSkipLotAuditTrail(params: IpSkipLotAuditTrailRequestDTO) {
+        return this.angularDataService.getIpSkipLotAuditTrail(params)
         .pipe(map(response => response.body));
     }
 
-    getItemMaster(request: ItemMasterRequestDTO) {
-        return this.angularDataService.getItemMaster(request)
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params)
         .pipe(map(response => response.body));
     }
 }

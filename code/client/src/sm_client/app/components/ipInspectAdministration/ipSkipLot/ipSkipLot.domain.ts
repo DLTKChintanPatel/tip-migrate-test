@@ -1,6 +1,5 @@
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import $log from 'hlog';
-import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import { Injectable } from "@angular/core";
@@ -30,7 +29,6 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
     originalGridData: IpSkipLot[];
     currentAuditTrailRecordIndex: number;
     currentSelectedAuditTrailRecord: any;
-    mapSource: DataSource<any, any>;
     active: boolean;
     queryData: IpSkipLotListRequestDTO;
     firstLoad: boolean;
