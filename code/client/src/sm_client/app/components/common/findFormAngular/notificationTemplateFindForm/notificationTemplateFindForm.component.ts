@@ -77,10 +77,12 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     }
 
     notificationTemplateGridClickOK() {
+        this.clickCancel();
         this.onOkClicked.emit(this.currentSelectedTemplate);
     }
 
     notificationTemplateGridClickCancel() {
+        this.clickCancel();
         this.clearFields();
     }
 

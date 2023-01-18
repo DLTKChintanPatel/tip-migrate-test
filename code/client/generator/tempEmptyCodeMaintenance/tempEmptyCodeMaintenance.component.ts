@@ -25,18 +25,17 @@ export class TempEmptyCodeMaintenance extends BaseComponentController implements
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService, dataService: DataService,
-        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenance", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+    constructor(tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService,
+        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenance", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.domain = tempEmptyCodeMaintenanceDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.tempEmptyCodeMaintenanceService = tempEmptyCodeMaintenanceService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
