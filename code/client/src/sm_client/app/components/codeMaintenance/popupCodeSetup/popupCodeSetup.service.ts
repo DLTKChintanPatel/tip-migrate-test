@@ -23,14 +23,13 @@ export class PopupCodeSetupService {
         return this.angularDataService.savePopupCodeSetupData(params).pipe(map(response => response.body));
     }
 
-    getPopupCodeSetupGridColumns(lang: any[], screenIsViewOnly: boolean): Array<TipTreeListColumn> {
+    getPopupCodeSetupGridColumns(lang: Map<string, string>, screenIsViewOnly: boolean): Array<TipTreeListColumn> {
         let columns: Array<TipTreeListColumn> = [
             {
                 "alignment":    'left',
                 "dataField":    'codeId',
                 "caption":      lang["POPUP_CODE"],
                 "allowEditing": false,
-                // "isExpanded":   true
             },
             {
                 "alignment":    'center',
