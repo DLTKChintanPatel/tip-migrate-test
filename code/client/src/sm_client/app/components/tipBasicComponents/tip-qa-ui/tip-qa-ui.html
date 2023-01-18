@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <!-- sectionHeader: Label with border below 
 	Available events: 
 		ngClickEvent
@@ -1666,7 +1667,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id="{{element.id}}"  type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 

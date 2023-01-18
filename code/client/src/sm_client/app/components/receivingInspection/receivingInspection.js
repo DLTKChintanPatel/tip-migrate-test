@@ -1,4 +1,4 @@
-// LINT_TAG C7ED2D7FAB5F9248DED370481BB976F2F0FD45E67613D109897A31388D02A9F
+// LINT_TAG 118E6098EB23032293401153B3805F392F0BEA6029C6E8985D390F957E9A798
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,10 +26,7 @@ import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
 import InspectionLevelToLotQty from './inspectionLevelToLotQty/inspectionLevelToLotQty';
 import RIAssociatedSubTierSuppliersListing from './receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing';
 import riSelectSI from './receivingInspectionModals/riSelectSI/riSelectSI';
-
-import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
 import RiPartGroupToCommonRelation from './partGroupToCommonCrit/riPartGroupToCommonRelation';
-import RiClauseToCommonRelation from './clauseToCommonCrit/riClauseToCommonRelation';
 
 import partNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import partGroupFindForm from '../common/partGroupFindForm/partGroupFindForm';
@@ -47,6 +44,7 @@ import emailReport from './../common/emailReport/emailReport';
 import riTraceableElementSelect from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect';
 
 import 'angular-ui-sortable';
+import { PartGroupToCommonRelation } from "./partGroupToCommonCrit/riPartGroupToCommonRelation.component";
 let receivingInspection = angular.module('app.receivinginspection', [
     'ui.router',
     'ui.bootstrap',
@@ -69,9 +67,6 @@ let receivingInspection = angular.module('app.receivinginspection', [
     partFamilyFindForm.name,
     RITraceability.name,
     RiNcHistory.name,
-    RiCommodityToCommonCrit.name,
-    RiPartGroupToCommonRelation.name,
-    RiClauseToCommonRelation.name,
     RiAuditTrail.name,
     SourceCreate.name,
     InspectionLevelToLotQty.name,
@@ -83,6 +78,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     riSelectSI.name,
     emailReport.name,
     riTraceableElementSelect.name
+
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

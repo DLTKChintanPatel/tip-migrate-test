@@ -99,3 +99,7 @@ function letterOfLetterLine (letterLine: string) {
 function lineOfLetterLine (letterLine: string) {
     return letterLine.substring(letterOfLetterLine(letterLine).length, letterLine.length);
 }
+
+export function getListDelimiters() {
+    return ",";
+}

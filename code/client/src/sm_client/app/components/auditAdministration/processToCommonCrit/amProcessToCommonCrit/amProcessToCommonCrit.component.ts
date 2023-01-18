@@ -223,7 +223,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 "parentBusinessUnit":     this.userData.masterBusinessUnit,
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
-                "getAllRecords":          false,
+                "getAllRecords":          true,
                 "queryLbu":               this.domain.queryData.usingChildren,
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params)
@@ -374,7 +374,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

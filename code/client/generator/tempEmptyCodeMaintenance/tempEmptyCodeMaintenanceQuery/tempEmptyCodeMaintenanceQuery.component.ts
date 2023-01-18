@@ -27,15 +27,15 @@ export class TempEmptyCodeMaintenanceQuery extends BaseComponentController imple
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService, dataService: DataService, 
-        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceQuery", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+    constructor(tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService, 
+            tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenanceQuery", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
         
         this.tempEmptyCodeMaintenanceQueryService = tempEmptyCodeMaintenanceQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.domain = tempEmptyCodeMaintenanceDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
 

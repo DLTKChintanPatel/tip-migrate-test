@@ -1,6 +1,5 @@
 // LINT_TAG 36E175A8828B37D82C7DCA177746BBCB7A3A9BE40417972E2CB41EB9CED6384E
 'use strict';
-import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -17,8 +16,8 @@ export class NcTypeSetupCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, ncTypeSetupDomain, tipSharedService);
+        tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
