@@ -191,7 +191,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{detailTaskPlan}!= null && !$F{detailTaskPlan}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement x="4" y="0" width="238" height="14" uuid="86429bca-d3d2-42fe-bc3e-6ffbfe1d6147"/>
-				<text><![CDATA[Detail Task Planning Requiered for this Line Item?]]></text>
+				<text><![CDATA[Detail Task Planning Required for this Line Item?]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="253" y="0" width="305" height="14" uuid="b015cfcf-8eff-497d-a89f-07ef3a709a2e">
