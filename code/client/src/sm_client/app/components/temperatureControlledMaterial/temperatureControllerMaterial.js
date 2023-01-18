@@ -5,7 +5,7 @@
 import angular from 'angular';
 
 import imSetup from './imSetup/imSetup';
-import inventoryMaster from './inventoryMaster/inventoryMaster';
+import inventoryMaster from './inventoryMasterJS/inventoryMaster';
 import workorderRelation from './tcmWorkOrderRelation/tcmWorkOrderRelation';
 import viewAllocations from './viewAllocations/viewAllocations';
 // import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
@@ -16,7 +16,7 @@ import tcmHostInventory from './tcmHostInventory/tcmHostInventory';
 
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
     imSetup.name,
-    inventoryMaster.name,
+    // inventoryMaster.name,
     workorderRelation.name,
     // tcmTransactionOut.name,
     tcmTransactionIn.name,

@@ -1332,6 +1332,7 @@ import { TcmRequalificationRequestDTO } from './dto/tcmRequalificationRequestDTO
 import { TCMInventoryListResponseDTO } from './dto/tCMInventoryListResponseDTO.model';
 import { TCMInventoryGetMaxContainerDTO } from './dto/tCMInventoryGetMaxContainerDTO.model';
 import { RIIdentificationRequestDTO } from './dto/rIIdentificationRequestDTO.model';
+import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5591,6 +5592,10 @@ export class AngularDataService {
     
     getMaxContainerVal(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryGetMaxContainerDTO>('tcm/getMaxContainerVal', params);
+    }
+
+    getModuleSetupDataForTCM(params: ModuleSetupRequestDTO) {
+        return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 }
 
