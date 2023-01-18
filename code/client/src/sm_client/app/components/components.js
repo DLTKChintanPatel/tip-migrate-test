@@ -83,7 +83,7 @@ import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
-import './ipInspectAdministration/ipTypeParams/ipTypeParams';
+// import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
@@ -248,7 +248,7 @@ export default angular.module('app.components', [
     // 'app.dmescalation',
     'app.approvalgroup',
     // 'app.ipglobalparams',
-    'app.iptypeparams',
+    // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
     'app.ipmaintenance',
     'app.ipmain',
