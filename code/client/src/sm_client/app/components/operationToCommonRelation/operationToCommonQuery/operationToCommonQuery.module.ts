@@ -11,9 +11,6 @@ import {OperationFindFormModule} from "../../common/findFormAngular/operationFin
     imports: [
         CommonModule,
         FormsModule,
-        // TipAttributeDirectivesModule,
-        //GenericCodeMaintenanceQueryModule,
-        //GenericCodeMaintenanceQueryButtonRowModule,
         UIRouterModule.forChild({
             states: [
                 operationToCommonQueryState

@@ -1,8 +1,7 @@
 // LINT_TAG B1857D4B5884A095754A5AF52E562D577E0E0B7308FBB457A4106F4124950527
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../grid/grid.controller';
+import { gridDoubleClick } from '../../grid/grid.controller';
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -29,8 +28,8 @@ export class OperationToCommonList extends BaseComponentController implements On
     firstLoad: boolean;
     operationToCommonListGridData: GOperation[];
     ipOperationToCommRelGridHelper: GridHelper;
-    ipOperationToCommRelGridDataSource: TipGridDataSource<any>;
-    operationToCommonListGridConfig:  TipGridConfig<any>;
+    ipOperationToCommRelGridDataSource: TipGridDataSource<GOperation>;
+    operationToCommonListGridConfig:  TipGridConfig<GOperation>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor ( operationToCommonListService:OperationToCommonListService , operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
         super( 'operationToCommonList', tipSharedService.tipHelpModalService.dataService,
@@ -38,8 +37,6 @@ export class OperationToCommonList extends BaseComponentController implements On
         super.activate();
         this.operationToCommonListService = operationToCommonListService;
         this.domain = operationtocommonrelationdomain;
-
-
     }
 
     ngOnInit(): void {
@@ -66,9 +63,9 @@ export class OperationToCommonList extends BaseComponentController implements On
 
         this.ipOperationToCommRelGridHelper = new GridHelper(this.dataService,this.operationToCommonListGridContainer, this.operationToCommonListGenericName, this.dataGrid.getGridInstance());
         this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
-            this.domain.GetOriginalOperationToCommonGridList.bind(this.domain),
-            this.domain.GetCurrentOperationToCommonGridList.bind(this.domain),
-            this.domain.GetCurrentOperationToCommonGridData.bind(this.domain),
+            this.domain.getOriginalOperationToCommonGridList.bind(this.domain),
+            this.domain.getCurrentOperationToCommonGridList.bind(this.domain),
+            this.domain.getCurrentOperationToCommonGridData.bind(this.domain),
             this.domain.getCurrentOperationToCommonRecordIndex.bind(this.domain),
             this.domain.setCurrentOperationToCommonGridList.bind(this.domain),
             this.domain.setCurrentOperationToCommonGridData.bind(this.domain),
@@ -82,7 +79,6 @@ export class OperationToCommonList extends BaseComponentController implements On
         if (!this.domain.operationToCommonGridData) {
             this.domain.operationToCommonGridData = [];
         }
-        //this.createMapSource();
     }
 
     listGetGridConfig ( self ) {
@@ -145,39 +141,13 @@ export class OperationToCommonList extends BaseComponentController implements On
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedOperationRecord);
     }
 
-    // createMapSource() {
-    //     this.domain.mapSource = new DevExpress.data.DataSource({
-    //         "store":    this.domain.operationToCommonGridData.slice(),
-    //         "paginate": false
-    //     });
-    //     this.domain.currentOperationToCommonGridResults = this.domain.mapSource.store()._array.slice();
-    //     this.sortOptions = null;
-    //     this.filter = null;
-    // }
-
-    // setRecordAfterSortOrFilterChanged() {
-    //     this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf(this.domain.currentSelectedOperationRecord);
-    //     if (this.domain.currentRecordIndex == -1) {
-    //         if (this.domain.currentOperationToCommonGridResults.length > 0) {
-    //             this.domain.currentRecordIndex = 0;
-    //             this.domain.currentSelectedOperationRecord = this.domain.currentOperationToCommonGridResults[0];
-    //         } else {
-    //             this.clearGridSelection();
-    //         }
-    //     }
-    //     this.changeSelectedRow();
-    // }
-
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
-        //[this.domain.currentSelectedOperationRecord] = {};
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
         }
     }
-
-
 }
 

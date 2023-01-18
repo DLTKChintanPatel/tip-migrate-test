@@ -1,18 +1,12 @@
 // LINT_TAG 506CEE00A15C53A0B05969909CE3E2D87F97CCC0A0113574E72855195A70BEEF
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
-import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
-import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {OperationToCommonCritService} from "./operationToCommonCrit.service";
-import DataService from "../../../common/dataservice/dataService";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {GOperation} from "../../../common/dataservice/domain/gOperation.model";
 import {OperationCodeToCommonCriteriaResponseListDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
@@ -31,7 +25,6 @@ import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonCritListGridContainer: string;
-   // commonCritListGridContainer: string;
     operationToCommonCritListGridGenericName: string;
     operationToCommonCritService: OperationToCommonCritService;
     gridcanupdate: boolean;
@@ -49,8 +42,8 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     commonCritDescription: string;
     multiSelectCommonCritFindForm: boolean;
     gridDataCopyBeforeInserting: OperationCodeToCommonCriteriaResponseDTO[];
-    operationToCommonCritGridDataSource: TipGridDataSource<any>;
-    operationToCommonCritListGridConfig: TipGridConfig<any>;
+    operationToCommonCritGridDataSource: TipGridDataSource<OperationCodeToCommonCriteriaResponseDTO>;
+    operationToCommonCritListGridConfig: TipGridConfig<OperationCodeToCommonCriteriaResponseDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
@@ -86,7 +79,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.relationDataEdited = false;
         this.loadOpToCritList();
         this.subscribeToEventQueueService(this.domain, "OPERATION_RECORD_CHANGED", (event) => {
-            this.changeSelectedRow()
+            this.loadOpToCritList();
         });
     }
 
@@ -99,9 +92,9 @@ export class OperationToCommonCrit extends BaseComponentController implements On
                                               this.operationToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
 
         this.operationToCommonCritGridDataSource = new TipGridDataSource(
-            this.domain.GetOriginalOperationToCommonCritGridList.bind(this.domain),
-            this.domain.GetCurrentOperationToCommonCritGridList.bind(this.domain),
-            this.domain.GetCurrentOperationToCommonCritGridData.bind(this.domain),
+            this.domain.getOriginalOperationToCommonCritGridList.bind(this.domain),
+            this.domain.getCurrentOperationToCommonCritGridList.bind(this.domain),
+            this.domain.getCurrentOperationToCommonCritGridData.bind(this.domain),
             this.domain.getCurrentOperationToCommonCritRecordIndex.bind(this.domain),
             this.domain.setCurrentOperationToCommonCritGridList.bind(this.domain),
             this.domain.setCurrentOperationToCommonCritGridData.bind(this.domain),
@@ -145,7 +138,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
 
     getOperationToCommonCritGridConfig() {
         const self = this;
-        let gridConfig = GridComponent.getGridDefaultConfig<OperationCodeToCommonCriteriaResponseListDTO>(this.operationToCommonCritListGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig<OperationCodeToCommonCriteriaResponseDTO>(this.operationToCommonCritListGridContainer)
         gridConfig['columns'] = this.operationToCommonCritService.getOperationToCommonCritListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             "pageSize": 10
@@ -290,10 +283,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
 
     closeCommonCritQueryModal() {
         this.clearFields();
-    }
-
-    commonCritGridClickCancel() {
-       // angular.element('#commonCriteriaQueryModal1').modal('hide');
     }
 
     saveOperationToCommonCritData() {

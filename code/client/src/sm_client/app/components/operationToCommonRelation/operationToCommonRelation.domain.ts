@@ -47,14 +47,14 @@ export class OperationToCommonRelationDomain extends EventQueueService<Operation
         return false;
     }
 
-    GetOriginalOperationToCommonGridList(){
+    getOriginalOperationToCommonGridList(){
         return this.operationToCommonGridData;
     }
 
-    GetCurrentOperationToCommonGridList(){
+    getCurrentOperationToCommonGridList(){
         return this.currentOperationToCommonGridResults;
     }
-    GetCurrentOperationToCommonGridData(){
+    getCurrentOperationToCommonGridData(){
         return this.currentSelectedOperationRecord;
     }
 
@@ -76,14 +76,14 @@ export class OperationToCommonRelationDomain extends EventQueueService<Operation
 
     // Common Criteria
 
-    GetOriginalOperationToCommonCritGridList(){
+    getOriginalOperationToCommonCritGridList(){
         return this.operationToCommonCritListGridData;
     }
 
-    GetCurrentOperationToCommonCritGridList(){
+    getCurrentOperationToCommonCritGridList(){
         return this.operationToCommonCritCurrentResults;
     }
-    GetCurrentOperationToCommonCritGridData(){
+    getCurrentOperationToCommonCritGridData(){
         return this.operationToCriteriaCurrentRecord;
     }
 

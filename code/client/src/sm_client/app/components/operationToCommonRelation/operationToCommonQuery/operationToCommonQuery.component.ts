@@ -1,7 +1,6 @@
 // LINT_TAG 1CF9CF7BDEF095DDEF6CAB4DB87705C714D1ED9E8D38FA7578A21A7119BFE2
 'use strict';
 import $log from 'hlog';
-import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import DataService from "../../../common/dataservice/dataService";
@@ -103,6 +102,3 @@ export class OperationToCommonQuery extends BaseComponentController implements O
     }
 }
 
-interface ParameterObjectType{
-    appliesTo?: string[];
-}
