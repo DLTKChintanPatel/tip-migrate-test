@@ -9,7 +9,6 @@ import {RiDefaultCriteriaService} from './riDefaultCriteria.service';
 import {ExtendedRiCriteria, LabelValueType, RiDefaultCriteriaDomain} from './riDefaultCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import {  GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -42,7 +41,6 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     recordEdited: boolean;
     dataLoading: boolean;
     dmTemplateAttachmentSettings: TipAttachmentSettings;
@@ -492,7 +490,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         });
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName: string, fieldDesc: string, includeBlank = true ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted : GClassCode[] | GInspSkillLevel[] | GDefectLocation[] | GSamplePlans[] | GSampleLevels[], resultElementArrayList, fieldName: string, fieldDesc: string, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
@@ -634,7 +632,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         let cls = this.critRecord.classification;
         let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
         let pcode = this.critRecord.planCode;
-        let tarr;
+        let tarr : GSampleLevels[];
         switch (pcode) {
             case "1916": {
                 let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
