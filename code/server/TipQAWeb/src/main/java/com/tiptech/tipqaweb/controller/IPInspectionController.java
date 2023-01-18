@@ -1,4 +1,4 @@
-// LINT_TAG C31C2FEA7E44940E3A6BE536D764106C12E217977F5E94FBFCB573FE2C442639
+// LINT_TAG FA36D4CDF3820C88DFE4D8AC2CA5140E51A0B80062FB8008005758DE6FE84CF5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -21,7 +21,9 @@ import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordResponseDTO;
@@ -912,13 +914,13 @@ public class IPInspectionController {
         return response;
     }
     @RequestMapping(value = "getIpProcessToCommonCriteriaList", method = RequestMethod.PUT)
-    public BaseDTO getIpProcessToCommonCriteriaList(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
-        BaseDTO response = null;
+    public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
+        IpProcessToCommonCriteriaListResponseDTO response = null;
         try {
             response = processCodeService.getIpProcessToCommonCriteriaList(request);
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new BaseDTO();
+            response = new IpProcessToCommonCriteriaListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -926,13 +928,13 @@ public class IPInspectionController {
     }
 
     @RequestMapping(value = "getIpProcessToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO getIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
-        BaseDTO response = null;
+    public IpProcessToCommonCriteriaResponseDTO getIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
+        IpProcessToCommonCriteriaResponseDTO response = null;
         try {
             response = processCodeService.getIpProcessToCommonCriteria(request);
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new BaseDTO();
+            response = new IpProcessToCommonCriteriaResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
