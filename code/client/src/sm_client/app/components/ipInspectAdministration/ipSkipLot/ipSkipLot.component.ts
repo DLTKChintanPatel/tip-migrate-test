@@ -1,20 +1,15 @@
 'use strict';
-import { UIRouter } from '@uirouter/angular';
 import { IpSkipLotDomain } from './ipSkipLot.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpSkipLotService } from './ipSkipLot.service';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 
 @Component({
@@ -96,7 +91,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
         }
     }
 
-    setRecord(record: IpSkipLot) { // no type
+    setRecord(record: IpSkipLot) {
         this.domain.currentSelectedRecord = record;
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
@@ -160,7 +155,6 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
                 } else {
                     this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
                 }
-                // this.domain.createMapSource();
                 this.domain.saveCancel();
             }
         });
@@ -180,20 +174,4 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
         });
     }
 
-    /* formatRecordToSave(record) {
-        if (record) {
-            let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
-            let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
-
-            dateFields.forEach(fieldName => {
-                record[fieldName] = dateToFrmtDate(record[fieldName]);
-            });
-
-            upperCaseFields.forEach(fieldName => {
-                record[fieldName] = isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
-            });
-        }
-
-        return record;
-    } */
 }

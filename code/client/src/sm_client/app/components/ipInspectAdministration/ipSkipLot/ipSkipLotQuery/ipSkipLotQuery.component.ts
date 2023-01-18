@@ -1,7 +1,7 @@
 // LINT_TAG 8943A3AF656C8733B40C23203E0156D8DFF45A6086010C607BDBD001618CE050
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { OperationFindFormParams, IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
+import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model';
