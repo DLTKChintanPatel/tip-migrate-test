@@ -1347,6 +1347,9 @@ import {OperationCodeQueryResponseDTO} from "./dto/operationCodeQueryResponseDTO
 import {OperationToCommonCriteriaRequestDTO} from "./dto/OperationToCommonCriteriaRequestDTO.model";
 import {OperationToCommonCriteriaListRequestDTO} from "./dto/OperationToCommonCriteriaListRequestDTO.model";
 import {OperationCodeToCommonCriteriaResponseListDTO} from "./dto/OperationCodeToCommonCriteriaResponseListDTO.model";
+import { PopupCodeSetup } from '../../components/codeMaintenance/popupCodeSetup/popupCodeSetup.component';
+import { PopupSetupResponseDTO } from './dto/popupSetupResponseDTO.model';
+import { PopupSetupDataSaveRequestDTO } from './dto/popupSetupDataSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5663,4 +5666,14 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('deleteOperationToCommonCriteria', params);
     }
 
+
+    getPopupCodeSetupData(params: BaseRequestDTO) {
+        return this.doPut<PopupSetupResponseDTO>('cm/getPopupCodeSetupData', params);
+    }
+
+    savePopupCodeSetupData(params: PopupSetupDataSaveRequestDTO) {
+        return this.doPut<PopupSetupResponseDTO>("cm/savePopupCodeSetupData", params);
+    }
+
 }
+
