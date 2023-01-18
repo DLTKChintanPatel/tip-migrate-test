@@ -5857,5 +5857,4 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     sampleMethodToSampleSizeSaveOrUpdate(params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO) {
         return this.doPut<GetSampleMethodToSampleSizeListResponseDTO>('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
-}
 
