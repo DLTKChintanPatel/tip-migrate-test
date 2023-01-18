@@ -1329,6 +1329,11 @@ import { SFEClockStateForMultipleStepResponseDTO } from './dto/sFEClockStateForM
 import { SaveMultipleDataClockOnClockOffRequestDTO } from './dto/saveMultipleDataClockOnClockOffRequestDTO.model';
 import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffResponseDTO.model';
 
+import { IpTypeSaveDeleteRequestDTO } from './dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpTypeBaseRequestDTO } from './dto/ipTypeBaseRequestDTO.model';
+import { InspectTypeListResponseDTO } from './dto/inspectTypeListResponseDTO.model';
+import { OperationStatusListRequestDTO } from './dto/operationStatusListRequestDTO.model';
+import { OperationStatusListResponseDTO } from './dto/operationStatusListResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5575,5 +5580,27 @@ export class AngularDataService {
 
     saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
         return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
+    }
+
+     //Ip Type Setup Start
+
+    saveIpdateDeleteIpType(params: IpTypeSaveDeleteRequestDTO) {
+        return this.doPut<IpTypeSaveDeleteRequestDTO>('ip/saveIpdateDeleteIpType', params);
+    }
+
+    getIpTypeHistoryList(params: IpTypeBaseRequestDTO) {
+        return this.doPut<InspectTypeListResponseDTO>('ip/getIpTypeHistoryList', params);
+    }
+
+
+    getIPTypeList() {
+        return this.doPut<InspectTypeListResponseDTO>('IPTypeList');
+    }
+
+    //Ip Type Setup Start End
+
+
+    getOperationStatusList(params: OperationStatusListRequestDTO) {
+        return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
     }
 }
