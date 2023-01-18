@@ -10,6 +10,7 @@ import { TmSetupEscalationService } from "./tmSetupEscalation.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { PersonnelIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
     selector: 'tm-setup-escalation',
@@ -55,9 +56,9 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
             });
     }
 
-    personnelIdFindFormGridClickOK(selectedRow) {
-        if (selectedRow) {
-            this.domain.currentSelectedRecord.trainingCoordinatorId = selectedRow.personnelId;
+    personnelIdFindFormGridClickOK(rows: PersonnelIdResponseDTO[]) {
+        if (rows && rows[0] && rows[0].personnelId) {
+            this.domain.currentSelectedRecord.trainingCoordinatorId = rows[0].personnelId;
             this.dataChanged();
         }
     }
@@ -68,7 +69,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.dataChanged && this.domain.currentSelectedRecord && (!transitionInfo.goingToState.includes("tmsetup") || !transitionInfo.goingToState.includes("tmsetuplist"))) {
+                if (this.domain.dataChanged && this.domain.currentSelectedRecord && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     showModal("#tmParamsListWarningModal");
                     return false;

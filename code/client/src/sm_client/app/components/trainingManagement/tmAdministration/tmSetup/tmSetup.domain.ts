@@ -3,8 +3,10 @@ import lodash from "lodash";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TmSetup } from "src/sm_client/app/common/dataservice/domain/tmSetup.model";
+import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
-export type TmSetupDomainEventTypes = "UPDATE_LANG" | "RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "RECORD_EDITABLE";
+export type TmSetupDomainEventTypes = "UPDATE_LANG" | "RECORD_CHANGED_OR_SAVED_OR_CANCELED" 
+                                       | "RECORD_EDITABLE" | "RECORD_CHANGED";
 
 export interface ExtendedTmSetup extends TmSetup {
     revisionDateString?: string;
@@ -22,14 +24,14 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     currentRecordIndex: number;
     recordNotEditing: boolean;
     firstLoad: boolean;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarComponent: TipAttachmentBarComponent[];
     accessType: string;
-    businessUnit: any;
+    businessUnit: string;
     originalSelectedRecord: ExtendedTmSetup;
     originalGridData: ExtendedTmSetup[];
     mappedGridData: ExtendedTmSetup[];
     gridSettings: any;
-    module: any;
+    module: string;
     dataGrid: GridComponent;
 
     constructor () {
@@ -42,7 +44,7 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         this.currentRecordIndex = 0;
         this.recordNotEditing = true;
         this.firstLoad = true;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponent = [];
     }
     
     onBusinessUnitUpdated(userData: any) {
@@ -57,7 +59,7 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         this.currentSelectedRecord = null;
         this.originalRecord = null;
         this.currentRecordIndex = 0;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponent = [];
     }
 
     getSelectedListRow() {

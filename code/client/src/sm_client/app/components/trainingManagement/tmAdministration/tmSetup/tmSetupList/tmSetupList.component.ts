@@ -113,7 +113,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             .subscribe( data => {
                 $log.info( 'getTmParametersList: ', data );
                 if ( data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     showModal("#warningMess")
                 } else {
                     this.listGridData = data.setupList;

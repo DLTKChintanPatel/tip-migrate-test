@@ -1,17 +1,17 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].TM_PARAMETERS}} </h4>
+            <h4>{{ vari[0].TM_PARAMETERS}} </h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewRevision()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveWarningPrompt()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" (click)="createNewRevision()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Save" (click)="saveWarningPrompt()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
@@ -19,30 +19,30 @@
         <div class="col-md-12 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vm.vari[0].REVISION}}</label>
+                    <label style="float:right" >{{ vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" ng-model="vm.domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
+                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
                 </div>
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vm.vari[0].DATE_REVISED}}</label>
+                    <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" ng-model="vm.domain.currentSelectedRecord.revisionDateString" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:1')">
+                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.revisionDateString" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vm.vari[0].REVISED_BY}}</label>
+                    <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" ng-model="vm.domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
+                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
                 </div>
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label style="float:right" >{{ vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" ng-model="vm.domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
+                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
                 </div>
             </div>
         </div>
@@ -51,28 +51,28 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-        <li role="presentation" ui-sref-active="active">                                                  
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmsetup.tmsetuplist" aria-controls="tab_disposition"
+        <li role="presentation" uiSrefActive="active">                                                  
+                <a id="tab_0" title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetuplist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].REVISION_HISTORY}}
+                    {{vari[0].REVISION_HISTORY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmsetup.tmsetupvalidation" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_1" title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetupvalidation" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].VALIDATION}}
+                    {{vari[0].VALIDATION}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-if="vm.domain.module != 'AC'">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].ESCALATION}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmsetup.tmsetupescalation" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active"  *ngIf="domain.module != 'AC'">
+                <a id="tab_2" title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetupescalation" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].ESCALATION}}
+                    {{vari[0].ESCALATION}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmsetup.tmsetupcomments" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_3" title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetupcomments" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].COMMENTS}}
+                    {{vari[0].COMMENTS}}
                 </a>
             </li>
         </ul>
@@ -85,10 +85,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" >{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}"><div class="fixed-length" >{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -99,11 +99,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
+                {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" title="{{vari[0].NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" >{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" >{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

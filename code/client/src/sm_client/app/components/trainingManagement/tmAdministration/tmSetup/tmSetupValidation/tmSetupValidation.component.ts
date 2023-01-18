@@ -51,7 +51,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || !transitionInfo.goingToState.includes("tmsetuplist"))) {
+                if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     showModal("#tmParamsListWarningModal");
                     return false;

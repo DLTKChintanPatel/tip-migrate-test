@@ -1,10 +1,18 @@
 <div class="container-fluid white-bk">
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
+        <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12">
-                <div id="setupMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar id="attachmentGrpForTmParams" class="dropdown" settings="vm.setupAttachSettings" save-parent="vm.saveSetupAttachments(attachmentGrp)"></attachmentbar>
+                <dx-html-editor #setupMemoContainer
+                    [(value)]="tmComments"
+                    [readOnly]="domain.setScreenAccess()"
+                    [disabled]="false">
+                </dx-html-editor>
+                <tip-attachment-bar #attachmentGrpForTmParams
+                    [vari]="vari"
+                    [(settings)]="setupAttachSettings"
+                    (saveAttachmentGrp)="saveSetupAttachments($event)">
+                </tip-attachment-bar>
             </div>
         </div>
     </fieldset>
@@ -15,10 +23,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

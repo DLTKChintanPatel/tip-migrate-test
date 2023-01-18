@@ -3,7 +3,6 @@ import angular from "angular";
 import lodash from "lodash";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { cancelAttachmentBars, saveAttachmentBars } from "../../../attachmentBar/attachmentBar";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { TmSetupDomain } from "./tmSetup.domain";
 import { TmSetupService } from "./tmSetup.service";
@@ -12,6 +11,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import $log from 'hlog';
+import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 @Component({
     selector: 'tm-setup',
@@ -33,23 +33,11 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         this.domain = tmSetupDomain;
         this.dataService = dataService;
         this.tmSetupService = tmSetupService;
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
     }
     ngOnInit(): void {
         super.onInit();
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.currentSelectedRecord = {};
+        this.domain.allAttachmentBarComponent = [];
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
             this.vari = this.dataService.returnLanguage();
         });
@@ -73,12 +61,12 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.resetFlags();
         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
-        this.parentRecordChanged();
+        this.domain.dispatchEvent('RECORD_CHANGED');
         this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
     }
 
     cancelEdit() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.resetFlags();
             if (this.domain.originalGridData.length > 0) {
                 this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
@@ -139,7 +127,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tmsetupSn > 0) {
             if (this.domain.currentSelectedRecord.isActive == 'F') {
                 this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
-                showModal("tmParamsYesNoParentWarningModal");
+                showModal("#tmParamsYesNoParentWarningModal");
                 this.softWarningMessageClickYes = this.dataChanged;
                 this.softWarningMessageClickNo = null;
             } else {
@@ -158,8 +146,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 .subscribe( data => {
                     $log.info( 'getTmParametersList: ', data );
                     if ( data.message ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
-                        showModal('#warningMess');
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.setupList == null || data.setupList.length == 0 ) {
                         this.domain.originalGridData = [];
                         this.createNewRecord();
@@ -220,7 +207,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     }
 
     saveDataToDb() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             if (this.domain.currentSelectedRecord) {
                 this.domain.currentSelectedRecord.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentsText);
                 let params = {
@@ -253,23 +240,13 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                                 this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                                 this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                             }
-                            this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
+
+                            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
                             
                         }
                     }
                 });
             }
         });
-    }
-
-    validateNumberLen(field) {
-        if (field == 'Escalation' && lodash.get(this, "domain.currentSelectedRecord.escOverdue", null)) {
-            if (this.domain.currentSelectedRecord.escOverdue > 99999) {
-                this.domain.currentSelectedRecord.escOverdue = 99999;
-            } else if (this.domain.currentSelectedRecord.escOverdue < -99999) {
-                this.domain.currentSelectedRecord.escOverdue = -99999;
-            }
-        }
-        this.dataChanged();
     }
 }

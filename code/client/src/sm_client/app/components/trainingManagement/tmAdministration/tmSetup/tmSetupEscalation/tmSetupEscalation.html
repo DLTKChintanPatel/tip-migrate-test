@@ -1,68 +1,68 @@
 <div class="container-fluid white-bk">
-    <fieldset class="scheduler-border" ng-disabled="!vm.domain.setScreenAccess()">
-        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</legend>
+    <fieldset class="scheduler-border" [disabled]="!domain.setScreenAccess()">
+        <legend class="scheduler-border" title="{{vari[0].SKILL_LEVEL}}">{{vari[0].SKILL_LEVEL}}</legend>
         <div class="row">
             <div class="col-md-6">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>{{vm.vari[0].NUMBER_OF_DAYS_FROM_EXPIRATION_DATE_FOR_NOTIFICATION}}</p>
+                        <p>{{vari[0].NUMBER_OF_DAYS_FROM_EXPIRATION_DATE_FOR_NOTIFICATION}}</p>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WARN_USER_SUPERVISOR}}" >{{vm.vari[0].WARN_USER_SUPERVISOR}}</label>
-                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WARN_USER_SUPERVISOR, 'Warn_User_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:0')">
+                            <label class="wrap-lablel" title="{{vari[0].WARN_USER_SUPERVISOR}}" >{{vari[0].WARN_USER_SUPERVISOR}}</label>
+                            <input type="text" validate-number [disabled]="!domain.setScreenAccess()" class="form-control" [(ngModel)]="domain.currentSelectedRecord.escNotify" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].WARN_USER_SUPERVISOR, 'Warn_User_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:0')">
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <p>{{vm.vari[0].NUMBER_OF_DAYS_FROM_LAST_ACTION_FOR_ESCALATION}}</p>
+                        <p>{{vari[0].NUMBER_OF_DAYS_FROM_LAST_ACTION_FOR_ESCALATION}}</p>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}" >{{vm.vari[0].ESCALATION}}</label>
-                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-keydown="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.validateNumberLen('Escalation')" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION, 'Escalation_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:1')">
+                            <label class="wrap-lablel" title="{{vari[0].ESCALATION}}" >{{vari[0].ESCALATION}}</label>
+                            <input type="text" validate-number [disabled]="!domain.setScreenAccess()" class="form-control" (keydown)="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" [(ngModel)]="domain.currentSelectedRecord.escOverdue" (ngModelChange)="validateNumberLen('Escalation')" (focus)="helpModalListener(vari[0].ESCALATION, 'Escalation_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:1')">
                         </div>
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <fieldset class="scheduler-border" ng-disabled="!vm.domain.setScreenAccess()">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}">{{vm.vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}</legend>
+                <fieldset class="scheduler-border" [disabled]="!domain.setScreenAccess()">
+                    <legend class="scheduler-border" title="{{vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}">{{vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="U" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USER, 'Send_Expiration_Notification_To', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:2')"/>
-                            <label>{{vm.vari[0].USER}}</label>
+                            <input type="radio" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.currentSelectedRecord.escSentTo" value="U" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].USER, 'Send_Expiration_Notification_To', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:2')"/>
+                            <label>{{vari[0].USER}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Send_Expiration_Notification_To', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:3')"/>
-                            <label>{{vm.vari[0].SUPERVISOR }}</label>
+                            <input type="radio" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.currentSelectedRecord.escSentTo" value="S" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Send_Expiration_Notification_To', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:3')"/>
+                            <label>{{vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="B" ng-change="vm.dataChanged()"ng-focus="vm.helpModalListener(vm.vari[0].BOTH, 'Send_Expiration_Notification_To', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:4')"/>
-                            <label>{{vm.vari[0].BOTH }}</label>
+                            <input type="radio" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.currentSelectedRecord.escSentTo" value="B" (ngModelChange)="dataChanged()"(focus)="helpModalListener(vari[0].BOTH, 'Send_Expiration_Notification_To', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:4')"/>
+                            <label>{{vari[0].BOTH }}</label>
                         </div>
                     </div>
                 </fieldset>
             </div>
         </div>
     </fieldset>
-    <fieldset class="scheduler-border" ng-disabled="!vm.domain.setScreenAccess()">
-        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_SCHEDULING}}">{{vm.vari[0].CLASS_SCHEDULING}}</legend>
+    <fieldset class="scheduler-border" [disabled]="!domain.setScreenAccess()">
+        <legend class="scheduler-border" title="{{vari[0].CLASS_SCHEDULING}}">{{vari[0].CLASS_SCHEDULING}}</legend>
         <div class="row">
             <div class="col-md-3">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}" >{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
-                    <input type="text" ng-disabled="!vm.domain.setScreenAccess()" maxlength="50" class="form-control" capitalize="true" ng-model="vm.domain.currentSelectedRecord.trainingCoordinatorId" ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO, 'Class_Min_Registration_Notification', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:5')">
-                    <span ng-click="vm.domain.setScreenAccess() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; top: 21px" class="form-control-feedback">
+                    <label class="wrap-lablel" title="{{vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}" >{{vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
+                    <input type="text" [disabled]="!domain.setScreenAccess()" maxlength="50" class="form-control" capitalize="true" [(ngModel)]="domain.currentSelectedRecord.trainingCoordinatorId" (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CLASS_REGISTRATION_NOTIFICATION_TO, 'Class_Min_Registration_Notification', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:5')">
+                    <span (click)="domain.setScreenAccess() && openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; top: 21px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -70,24 +70,24 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <fieldset class="scheduler-border" ng-disabled="vm.domain.viewOnly">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}">{{vm.vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}</legend>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" title="{{vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}">{{vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="U" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USER, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:6')"/>
-                            <label >{{vm.vari[0].USER}}</label>
+                            <input type="radio" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.currentSelectedRecord.absenceNotificationTo" value="U" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].USER, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:6')"/>
+                            <label >{{vari[0].USER}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="S" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:7')"/>
-                            <label >{{vm.vari[0].SUPERVISOR }}</label>
+                            <input type="radio" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.currentSelectedRecord.absenceNotificationTo" value="S" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:7')"/>
+                            <label >{{vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="B" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].BOTH, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:8')"/>
-                            <label >{{vm.vari[0].BOTH }}</label>
+                            <input type="radio" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.currentSelectedRecord.absenceNotificationTo" value="B" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].BOTH, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:8')"/>
+                            <label >{{vari[0].BOTH }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -96,8 +96,8 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}" >{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
-                    <input type="text" validate-number ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.daysToSkillExpire" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS, 'Number_of_Days', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:9')">
+                    <label class="wrap-lablel" title="{{vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}" >{{vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.daysToSkillExpire" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS, 'Number_of_Days', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:9')">
                 </div>
             </div>
         </div>
@@ -109,10 +109,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
