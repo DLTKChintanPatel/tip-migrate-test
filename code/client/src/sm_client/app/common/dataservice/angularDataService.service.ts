@@ -1321,6 +1321,13 @@ import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
 import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
+import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
+import { SFEClockStateForMultipleStepRequestDTO } from './dto/sFEClockStateForMultipleStepRequestDTO.model';
+import { SFEClockStateForMultipleStepResponseDTO } from './dto/sFEClockStateForMultipleStepResponseDTO.model';
+import { SaveMultipleDataClockOnClockOffRequestDTO } from './dto/saveMultipleDataClockOnClockOffRequestDTO.model';
+import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -3506,6 +3513,14 @@ export class AngularDataService {
         return this.doPut<SFEClockResponseDTO>('sfe/getClockedInForWOStep', params).pipe(map(response => response.body));
     }
 
+    getClockStateForMultipleStep(params: SFEClockStateForMultipleStepRequestDTO) {
+        return this.doPut<SFEClockStateForMultipleStepResponseDTO>('sf/getClockStateForMultipleStep', params).pipe(map(response => response.body));
+    }
+
+    saveMultipleClockOnClockOffData(params: SaveMultipleDataClockOnClockOffRequestDTO) {
+        return this.doPut<SfeMultipleClockOnOffResponseDTO>('sf/saveMultipleClockOnClockOffRecord', params).pipe(map(response => response.body));
+    }
+
     clockOnValidation(params: SFEClockOnValidationsRequestDTO) {
         return this.doPut<SFEClockOnValidationsResponseDTO>('sf/clockOnValidation', params).pipe(map(response => response.body));
     }
@@ -5549,5 +5564,16 @@ export class AngularDataService {
     updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
     }
-}
 
+    getFactoryDispCommentsData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
+    }
+
+    deleteFactoryToDispositionComment(params: FactoryDispCommentlRelDeleteRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/deleteFactoryToDispositionComment', params);
+    }
+
+    saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
+    }
+}
