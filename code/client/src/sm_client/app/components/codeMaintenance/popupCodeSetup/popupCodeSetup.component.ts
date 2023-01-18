@@ -313,23 +313,13 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         //let treeRowIndex;
         if (parentPk > 0) {
             this.parentIndex = this.selectedPopupCodeIndex;
-            //treeRowIndex = treeList.getRowIndexByKey(this.selectedPopupCode[0].gdllCodesPk);
-            //treeList.expandRow(treeRowIndex);
         }
-        //treeList.refresh();
-        //treeList.repaint();
         this.selectedPopupCodeIndex = this.popupCodeSetupGridData.indexOf(params);
         this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
-        //if (parentPk > 0) {
-        //    treeList.expandRow(treeRowIndex);
-        //}
-        //treeRowIndex = treeList.getRowIndexByKey(this.selectedPopupCode.gdllCodesPk);
         let paramList: GDllCodes[] = [];
         paramList.push(params);
         setTimeout(() => {
             this.performGridRowAfterSelectionActions(paramList, false);
-            //treeList.selectRowsByIndexes(this.selectedPopupCodeIndex);
-            //treeList.navigateToRow(this.selectedPopupCodeIndex);
         }, 500);
     }
 
@@ -430,8 +420,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 this.parentIndex = 0;
                 this.gDllCodesData = response.gDllCodes;
                 this.populatePopupCodeSetupGridData();
-                //let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
-                //treeList.selectRowsByIndexes(this.selectedPopupCodeIndex);
                 this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
             }
         });
