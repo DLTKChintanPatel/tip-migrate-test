@@ -12,12 +12,14 @@ import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import lodash from 'lodash';
-import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+//import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
 import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
-import DevExpress from "devextreme";
+//import DevExpress from "devextreme";
 import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
+import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+import DevExpress from "devextreme";
 
 @Component({
     selector: 'operation-to-common-criteria',
