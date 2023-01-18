@@ -1328,12 +1328,21 @@ import { SFEClockStateForMultipleStepRequestDTO } from './dto/sFEClockStateForMu
 import { SFEClockStateForMultipleStepResponseDTO } from './dto/sFEClockStateForMultipleStepResponseDTO.model';
 import { SaveMultipleDataClockOnClockOffRequestDTO } from './dto/saveMultipleDataClockOnClockOffRequestDTO.model';
 import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffResponseDTO.model';
-
 import { IpTypeSaveDeleteRequestDTO } from './dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpTypeBaseRequestDTO } from './dto/ipTypeBaseRequestDTO.model';
 import { InspectTypeListResponseDTO } from './dto/inspectTypeListResponseDTO.model';
 import { OperationStatusListRequestDTO } from './dto/operationStatusListRequestDTO.model';
 import { OperationStatusListResponseDTO } from './dto/operationStatusListResponseDTO.model';
+import { GtToolNumRequestDTO } from './dto/gtToolNumRequestDTO.model';
+import { ValidateResponseDTO } from './dto/validateResponseDTO.model';
+import { SaveTcmTransactionInRecordRequestDTO } from './dto/saveTcmTransactionInRecordRequestDTO.model';
+import { GetInventoryRecordListForTransactionRequestDTO } from './dto/getInventoryRecordListForTransactionRequestDTO.model';
+import { GetInventoryRecordListForTransactionResponseDTO } from './dto/getInventoryRecordListForTransactionResponseDTO.model';
+import { StockRoomValidationRequestDTO } from './dto/stockRoomValidationRequestDTO.model';
+import { SplitInventoryItemTransactionInRequestDTO } from './dto/splitInventoryItemTransactionInRequestDTO.model';
+import { GtAssetToStockRoomDTO } from './dto/gtAssetToStockRoomDTO.model';
+import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from './dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5602,5 +5611,29 @@ export class AngularDataService {
 
     getOperationStatusList(params: OperationStatusListRequestDTO) {
         return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
+    }
+
+    tcmWarningOverdueFreezerOrCoolerCalibrations(params: GtToolNumRequestDTO) {
+        return this.doPut<ValidateResponseDTO>('tcm/warningOverdueFreezerOrCoolerCalibrations', params);
+    }
+
+    saveTcmTransactionInRecord(params: SaveTcmTransactionInRecordRequestDTO) {
+        return this.doPut<TcmTransactionSnListResponseDTO>("tcm/saveTcmTransactionInRecord", params);
+    }
+
+    validateStockRoomLocation(params: StockRoomValidationRequestDTO) {
+        return this.doPut<BaseDTO>('tcm/validateStockRoomLocation', params);
+    }
+
+    getInventoryRecordForTransactionIn(params: GetInventoryRecordListForTransactionRequestDTO) {
+        return this.doPut<GetInventoryRecordListForTransactionResponseDTO>("tcm/getInventoryRecordForTransactionIn", params);
+    }
+
+    splitInventoryItemTransactionIn(params: SplitInventoryItemTransactionInRequestDTO) {
+        return this.doPut<GetInventoryRecordForTransactionOutResponseDTO>("tcm/splitInventoryItemTransactionIn", params);
+    }
+
+    getAssetToStockRoomLocationRelList(params: GtAssetToStockRoomDTO) {
+        return this.doPut<GtAssetToStockRoomSaveUpdateDeleteRequestDTO>('gt/getGtRoomLocationRelList', params);
     }
 }

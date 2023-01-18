@@ -34,20 +34,22 @@ import { TcmInventoryStatusByStatusTypeRequestDTO } from 'src/sm_client/app/comm
 import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
+import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
 }
 
-type MaterialExpirSupOverridesType = {
-    modLinkFrom:           string;
-    overrideAttachmentGrp: number;
-    whoApproved:           string;
-    overriddenFor:         string;
-    businessUnit:          string;
-    comments:              string;
-    inventoryItemNumber:   string;
-}
+// type MaterialExpirSupOverridesType = {
+//     modLinkFrom:           string;
+//     overrideAttachmentGrp: number;
+//     whoApproved:           string;
+//     overriddenFor:         string;
+//     businessUnit:          string;
+//     comments:              string;
+//     inventoryItemNumber:   string;
+// }
+
 
 @Component({
     selector: 'tcm-transaction-out',
@@ -67,7 +69,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     tcmTransactionOutGridContainer: string;
     tcmTransactionOutGridConfig: TipGridConfig<IMInventoryTransactionExtendedDTO>;
     tempInventoryGridData: IMInventoryTransactionExtendedDTO[];
-    materialExpirSupOverrides: MaterialExpirSupOverridesType[];
+    materialExpirSupOverrides: MaterialExpirSupOverride[];
     tcmFilteredWorkOrderBomGridContainer: string;
     tcmFilteredWorkOrderBomGridConfig: TipGridConfig<TcmFilteredWorkOrderBomDTO>;
     currentSelectedTcmBomRecord: TcmFilteredWorkOrderBomDTO;
@@ -408,7 +410,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            // "isNotLegacy":         true //TODO:
         };
 
         this.setupAttachBars(this.resultsAttachSettings);
@@ -1037,7 +1038,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     performOverride() {
         TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarComponent).then(() => {
             if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
-                let params: MaterialExpirSupOverridesType = {
+                let params: MaterialExpirSupOverride = {
                     "modLinkFrom":           "TCM_INVENTORY",
                     "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
                     "whoApproved":           this.supervisorLoginId,
