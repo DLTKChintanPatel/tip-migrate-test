@@ -8,6 +8,7 @@ import { TempEmptyCodeMaintenanceDomain } from '../tempEmptyCodeMaintenance.doma
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -29,15 +30,14 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(tempEmptyCodeMaintenanceFormViewService: TempEmptyCodeMaintenanceFormViewService, dataService: DataService,
-        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceFormView", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+    constructor(tempEmptyCodeMaintenanceFormViewService: TempEmptyCodeMaintenanceFormViewService,
+            tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenanceFormView", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceFormViewService = tempEmptyCodeMaintenanceFormViewService;
         this.domain = tempEmptyCodeMaintenanceDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
 
@@ -49,12 +49,12 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
         super.onDestroy();
     }
 
-    validationCheck() {
+    validationCheck(): boolean {
         // Add your validations here
         return false;
     }
 
-    saveData() {
+    saveData(): void {
         if (this.validationCheck()) {
             return;
         }
@@ -74,12 +74,12 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
     * @param  item  each item in gridList
     * example for country code commented.
     */
-    filterBy(record, item) {
+    filterBy(record, item): boolean {
         // return item.countryCode == record.countryCode;
     }
 
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

@@ -1,0 +1,4 @@
+import {BaseDTO} from './baseDTO.model';
+export interface ResponseDTO extends BaseDTO {
+    Response?: any;
+}
