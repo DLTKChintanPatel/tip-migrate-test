@@ -48,7 +48,8 @@
 <ng-template #criteCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i  *ngIf="!screenIsViewOnly && (options.data.businessUnit == userData.businessUnit)"
+            class="fa fa-ellipsis-v absolute-icon-middle-right"
            (click)="openCommonCritGridFindForm(options.rowIndex)">
         </i>
     </div>
@@ -61,7 +62,7 @@
                      (onValueChanged)="criteCodeValueChanged($event, options)"
                      >
         </dx-text-box>
-        <i
+        <i  *ngIf="!screenIsViewOnly && (options.data.businessUnit == userData.businessUnit)"
            class="fa fa-ellipsis-v absolute-icon-middle-right"
            (click)="openCommonCritGridFindForm(options.rowIndex)">
         </i>
