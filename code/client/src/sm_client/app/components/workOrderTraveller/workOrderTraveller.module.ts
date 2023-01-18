@@ -8,7 +8,8 @@ import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm
 import { RouteCodeFindFormModule } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { workOrderTraveller } from "./workOrderTraveller.component";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { WorkOrderTraveller } from "./workOrderTraveller.component";
 import { workOrderTravellerState } from "./workOrderTraveller.state";
 
 @NgModule({
@@ -22,13 +23,14 @@ import { workOrderTravellerState } from "./workOrderTraveller.state";
         WorkCenterFindFormModule,
         RouteCodeFindFormModule,
         DxTemplateModule,
+        TipDownloadFileModule,
         UIRouterModule.forChild({
             states: [
                 workOrderTravellerState
             ]
         }),
     ],
-    declarations: [workOrderTraveller]
+    declarations: [WorkOrderTraveller]
 })
 
 class WorkOrderTravellerModule {  }

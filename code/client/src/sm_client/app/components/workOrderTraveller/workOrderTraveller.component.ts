@@ -3,11 +3,10 @@
 import $log from 'hlog';
 import BaseComponentController from '../baseComponent.controller';
 import DataService from '../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { workordertravellerService } from './workOrderTraveller.service';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { WorkOrderTravellerService } from './workOrderTraveller.service';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -19,59 +18,61 @@ import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../tipBa
 import { WorkOrderTravellerValidationResponseDTO } from '../../common/dataservice/dto/workOrderTravellerValidationResponseDTO.model';
 import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 
 @Component({
     selector: 'work-order-traveller',
     templateUrl: './workordertraveller.html'
 })
-export class workOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
+export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
     dataService: DataService;
-    vari: any[];
-    partNumberMRUValues: any[];
-    workOrderMRUValues: any[];
-    workCenterMRUValues: any[];
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
     includeBatchData: boolean;
     includeInstructions: boolean;
     includeTimeCharges: boolean;
     record: WorkOrderQueryRequestDTO;
     printableWorkOrderList: string[];
     messageDialogBoxService: MessageDialogBoxService;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     routeCodeFindFormComponent = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
 
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindFormComponent.componentSetter(e);
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindFormComponent.componentSetter(element);
     }
 
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
-        this.workOrderFindFormComponent.componentSetter(e);
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(e: WorkCenterFindFormComponent) {
-        this.workCenterFindFormComponent.componentSetter(e);
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(element);
     }
 
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(e: ProjectFindFormComponent) {
-        this.projectFindFormComponent.componentSetter(e);
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindFormComponent.componentSetter(element);
     }
 
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
-        this.routeCodeFindFormComponent.componentSetter(e);
+    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
+        this.routeCodeFindFormComponent.componentSetter(element);
     }
 
-    constructor(tipSharedService: TipSharedService) {
+    constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService) {
         super('workOrderTraveller', tipSharedService.dataService, tipSharedService.uiRouter, null/* no domain */, tipSharedService);
 
         this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.activate();
         this.record = {};
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.record.printOneReportForEachSerial = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -81,12 +82,7 @@ export class workOrderTraveller extends BaseComponentController implements OnIni
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
 
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.printableWorkOrderList = [];
-    }
-    ngOnInit(): void {
-        super.onInit();
-        this.activate();
 
         this.validateUnAuthorizedAccess("SFEfrmSfeWOTravelerRpt858");
     }
@@ -96,7 +92,7 @@ export class workOrderTraveller extends BaseComponentController implements OnIni
 
     openPartNumberFindForm(): void {
         this.partNumberFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(false);
         });
     }
 
@@ -157,12 +153,12 @@ export class workOrderTraveller extends BaseComponentController implements OnIni
 
     async validateData() {
         if (this.record.serialNmber && !this.record.workOrder) {
-            this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED;
+            // this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED;
+            this.warningMessage = this.getVariMessage("ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED");
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (this.isInputEmpty()) {
-            this.messageDialogBoxService
-                .show(this.getVariMessage("SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED"), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED"), MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         let params: WorkOrderQueryRequestDTO = this.prepParamsForReport();
@@ -249,9 +245,5 @@ export class workOrderTraveller extends BaseComponentController implements OnIni
         window.localStorage.setItem('includeBatchData', String(this.includeBatchData));
         window.localStorage.setItem('includeInstructions', String(this.includeInstructions));
         window.localStorage.setItem('includeTimeCharges', String(this.includeTimeCharges));
-    }
-
-    warningClickOk (): void {
-        hideModal('#warningMessWoTraveller');
     }
 }

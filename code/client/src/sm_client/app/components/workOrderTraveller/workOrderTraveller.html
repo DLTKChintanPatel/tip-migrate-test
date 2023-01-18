@@ -17,9 +17,6 @@
             </div>
             <div class="pull-right">
                 <div class="col-md-8 col-sm-12">
-                    <!-- <label>
-                        <div [dx-check-box]='{value: false, text: vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' [(ngModel)]="record.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
-                    </label> -->
                     <dx-check-box [(value)]="record.printOneReportForEachSerial" text="{{vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix"></dx-check-box>
                     <button class="btn btn-md  btn-primary" (click)="processReport()">{{ vari[0].OK }}</button>
                 </div>
@@ -126,19 +123,6 @@
         </div>
         
     </div>
-    <!-- General warning model -->
-<div class="modal" id="warningMessWoTraveller" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <tip-part-number-find-form
 [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
@@ -159,3 +143,5 @@
 <tip-route-code-find-form
 [lang]="vari[0]" *ngIf="routeCodeFindFormComponent.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)">
 </tip-route-code-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

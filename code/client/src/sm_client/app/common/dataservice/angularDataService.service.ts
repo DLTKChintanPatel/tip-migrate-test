@@ -1267,13 +1267,6 @@ import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.m
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
-import { IpSkipLotAuditTrailRequestDTO } from './dto/ipSkipLotAuditTrailRequestDTO.model';
-import { IpSkipLotAuditTrailResponseDTO } from './dto/ipSkipLotAuditTrailResponseDTO.model';
-import { IpSkipLotListRequestDTO } from './dto/ipSkipLotListRequestDTO.model';
-import { IpSkipLotListResponseDTO } from './dto/ipSkipLotListResponseDTO.model';
-import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
-import { WorkOrderQueryRequestDTO } from './dto/workOrderQueryRequestDTO.model';
-import { WorkOrderTravellerValidationResponseDTO } from './dto/workOrderTravellerValidationResponseDTO.model';
 import { ExportLicenseAuditTrailListResponseDTO } from './dto/exportLicenseAuditTrailListResponseDTO.model';
 import { ExportLicenseGetRequestDTO } from './dto/exportLicenseGetRequestDTO.model';
 import { ExportLicenseGetResponseDTO } from './dto/exportLicenseGetResponseDTO.model';
@@ -1385,16 +1378,16 @@ import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsRespons
 import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
 import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
 
-import { IpSkipLotAuditTrailRequestDTO } from './dto/ipSkipLotAuditTrailRequestDTO.model';
-import { IpSkipLotAuditTrailResponseDTO } from './dto/ipSkipLotAuditTrailResponseDTO.model';
-import { IpSkipLotListRequestDTO } from './dto/ipSkipLotListRequestDTO.model';
-import { IpSkipLotListResponseDTO } from './dto/ipSkipLotListResponseDTO.model';
-import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import { WorkOrderQueryRequestDTO } from './dto/workOrderQueryRequestDTO.model';
 import { WorkOrderTravellerValidationResponseDTO } from './dto/workOrderTravellerValidationResponseDTO.model';
 import { GetSampleMethodToSampleSizeListRequestDTO } from './dto/getSampleMethodToSampleSizeListRequestDTO.model';
 import { GetSampleMethodToSampleSizeListResponseDTO } from './dto/getSampleMethodToSampleSizeListResponseDTO.model';
 import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from './dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
+import { IpSkipLotAuditTrailRequestDTO } from './dto/ipSkipLotAuditTrailRequestDTO.model';
+import { IpSkipLotAuditTrailResponseDTO } from './dto/ipSkipLotAuditTrailResponseDTO.model';
+import { IpSkipLotListRequestDTO } from './dto/ipSkipLotListRequestDTO.model';
+import { IpSkipLotListResponseDTO } from './dto/ipSkipLotListResponseDTO.model';
+import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5857,4 +5850,4 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     sampleMethodToSampleSizeSaveOrUpdate(params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO) {
         return this.doPut<GetSampleMethodToSampleSizeListResponseDTO>('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
-
+}

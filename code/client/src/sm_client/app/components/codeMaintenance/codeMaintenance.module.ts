@@ -245,7 +245,7 @@ import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampl
     GtPmHistoryModule,
     RepairOrderModule,
     ExportLicenseModule,
-    PopupCodeSetupModule
+    PopupCodeSetupModule,
     SampleMethodToSampleSizeModule,
   ],
   entryComponents: []
