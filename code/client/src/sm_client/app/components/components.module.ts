@@ -76,6 +76,7 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
+import { ProcessToCommonRelationModule } from "./processToCommonRelation/processToCommonRelation.module";
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
@@ -163,6 +164,8 @@ import {OperationToCommonRelationModule} from "./operationToCommonRelation/opera
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
+    DmDepartmentToApprovalRelationModule,
+    ProcessToCommonRelationModule,
     DmDepartmentToApprovalRelationModule,
   SupplierManagementModule,
  CommodityToCommonRelationModule,

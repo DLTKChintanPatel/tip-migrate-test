@@ -686,6 +686,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer",
   DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName",
 
+  //IP > Process to common relation
+  PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER = "processToCommonCriteriaGridContainer",
+  PROCESS_TO_COMMON_CRITERIA_GENERIC_NAME = "processToCommonCriteria",
   // SM >  Supplier Letter Type
   SM_LETTER_TYPE_LIST_GENERIC_NAME = "smLetterTypeGenericName",
   SM_LETTER_TYPE_LIST_GRID_CONTAINER = "smLetterTypeGridContainer",
