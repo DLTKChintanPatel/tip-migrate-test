@@ -160,8 +160,8 @@ import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCo
     NcReportsModule,
     SnReportsModule,
     DmDepartmentToApprovalRelationModule,
-    ProcessToCommonRelationModule
-    DmDepartmentToApprovalRelationModule
+    ProcessToCommonRelationModule,
+    DmDepartmentToApprovalRelationModule,
   SupplierManagementModule,
  CommodityToCommonRelationModule,
     IpCommonCriteriaModule,

@@ -7,14 +7,13 @@ import { ProcessToCommonRelationListService } from './processToCommonRelationLis
 import {ProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../processToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from '../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 
 @Component({
 	selector: 'process-to-common-relation-list',
@@ -25,13 +24,12 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
     domain: ProcessToCommonRelationDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<GProcessCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(processToCommonRelationListService: ProcessToCommonRelationListService,
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationList", tipSharedService.dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        processToCommonRelationDomain: ProcessToCommonRelationDomain,  tipSharedService: TipSharedService) {
+        super("processToCommonRelationList", tipSharedService.dataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.processToCommonRelationListService = processToCommonRelationListService;
 

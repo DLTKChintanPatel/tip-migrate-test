@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../common/dataservice/dataService';
 
@@ -25,17 +25,13 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(processToCommonRelationService: ProcessToCommonRelationService,
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelation", tipSharedService.dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super("processToCommonRelation", tipSharedService.dataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.domain = processToCommonRelationDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.processToCommonRelationService = processToCommonRelationService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

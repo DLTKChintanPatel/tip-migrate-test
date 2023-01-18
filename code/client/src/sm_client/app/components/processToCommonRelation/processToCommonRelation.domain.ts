@@ -4,22 +4,22 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../common/dataservice/domain/tempEmptyModel.model';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GProcessCode } from '../../common/dataservice/domain/gProcessCode.model';
 
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProcessToCommonRelationDomainEventTypes> {
+export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProcessCode, ProcessToCommonRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (GProcessCode) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: GProcessCode;
+    originalGridData: (GProcessCode) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean, 
         process?: string, processDesc?: string; }; 
@@ -36,11 +36,7 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         super();
         this.buIndependent = false;
         
-        // Set your menu access param key here
         this.menuAccessKey = 'IPfrmIpProcessToCrit121';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = this.getDefaultTabInfoList("app.processtocommonrelation", "COMMON_CRITERIA_RELATION", "PROCESS_LIST");
         this.clear();
     }
@@ -83,15 +79,15 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: GProcessCode[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: GProcessCode[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: GProcessCode) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

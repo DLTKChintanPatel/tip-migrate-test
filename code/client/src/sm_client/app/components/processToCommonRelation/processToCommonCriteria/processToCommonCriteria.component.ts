@@ -36,8 +36,8 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     newProcessToCommonRelationRecord: any;
     vari: any[];
 
-    ipProcessToCommonRelationGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
-    ipProcessToCommonRelationGridGenericName:  string = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
+    ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
+    ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
     ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>;
     ipProcessToCommonRelationGridListHelper: GridHelper;
     ipProcessToCommonCritGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
@@ -63,14 +63,13 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     constructor(processToCommonCriteriaService: ProcessToCommonCriteriaService,
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationFormView", tipSharedService.dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super("processToCommonRelationFormView", tipSharedService.dataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.processToCommonCriteriaService = processToCommonCriteriaService;
         this.domain = processToCommonRelationDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -86,18 +85,18 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.ipProcessToCommonRelationGridListHelper = new GridHelper(this.dataService, this.ipProcessToCommonRelationGridContainer, 
             this.ipProcessToCommonRelationGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }
 
-    loadGridConfigAndData() {
+    loadGridConfigAndData(): void {
         this.ipProcessToCommonRelationGridConfig = this.getGridConfig();
         this.loadProcessCommonCriteriaList();
     }
     
-    loadProcessCommonCriteriaList () {
+    loadProcessCommonCriteriaList (): void {
         if ( this.domain.currentSelectedRecord ) {
             let params: IpProcessToCommonCriteriaRequestDTO = {
                 "processCode":          this.domain.currentSelectedRecord.processCode.toUpperCase(),
@@ -117,7 +116,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
    
-    insertRow ( row: IpProcessToCommonCriteriaResponseDTO) {
+    insertRow ( row: IpProcessToCommonCriteriaResponseDTO): void {
         if (!row.criteriaCode) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_CRITERIA"), MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -147,7 +146,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         }
     }
 
-    deleteRow (  ) {
+    deleteRow (  ): void {
         let row: IpProcessToCommonCriteriaResponseDTO = this.selectedRelation;
         let params: IpProcessToCommonCriteriaRequestDTO = {
             "processCode":  this.domain.currentSelectedRecord.processCode.toUpperCase(),
@@ -165,7 +164,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         } );
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
         this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -174,7 +173,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             });
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (this.ipProcessToCommonCritGridData && this.ipProcessToCommonCritGridData.length > 0) {
             let index: number = this.ipProcessToCommonCritGridData.indexOf(this.selectedRelation);
             if (index !== -1) {
@@ -189,7 +188,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         }
     }
 
-    getGridConfig() {
+    getGridConfig(): TipGridConfig<IpProcessToCommonCriteriaResponseDTO> {
         let self: ProcessToCommonCriteria = this;
         let gridConfig = GridComponent.getGridDefaultConfig<IpProcessToCommonCriteriaResponseDTO>(this.ipProcessToCommonRelationGridContainer);
         gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns(this.vari[0], this.domain.isViewOnly());
@@ -199,10 +198,6 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             "mode":          'cell',
             "allowUpdating": !this.domain.isViewOnly(),
         };
-
-        // gridConfig.bindingOptions = {
-        //     "dataSource": 'vm.results'
-        // };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -286,14 +281,14 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         return gridConfig;
     }
 
-    openCommonCriteriaFormMultiple () {
+    openCommonCriteriaFormMultiple (): void {
         this.selectMultipleRelation = true;
         this.commonCriteriaFindFormComponent.loadComponent().then(commonCriteriaFindForm => {
             commonCriteriaFindForm.showFindForm("IP", this.selectMultipleRelation);
         });
     }
 
-    openCommonCriteriaFindFormSingle ( rowIndex: number ) {
+    openCommonCriteriaFindFormSingle ( rowIndex: number ): void {
         this.currentCriteriaRowIndex = rowIndex;
         this.selectMultipleRelation = false;
         this.commonCriteriaFindFormComponent.loadComponent().then(commonCriteriaFindForm => {
@@ -301,7 +296,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         });
     }
 
-    checkDuplicatedRecordExist( data: IpCommCrit[] ) {
+    checkDuplicatedRecordExist( data: IpCommCrit[] ): boolean {
         let recordExist: boolean = false;
         for (let i = 0; i < data.length; i++) {
             for (let j = 0; j < this.ipProcessToCommonCritGridData.length; j++) {
@@ -317,7 +312,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         return false;
     }
 
-    commonCriteriaFindFormGridClickOK ( selectedCriterias: CommonCriteriaFindFormEvent ) {
+    commonCriteriaFindFormGridClickOK ( selectedCriterias: CommonCriteriaFindFormEvent ): void {
         if (lodash.size(selectedCriterias) > 0) {
             let recordAlreadyExist = this.checkDuplicatedRecordExist(selectedCriterias);
             if (recordAlreadyExist) {
@@ -332,7 +327,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         }
     }
 
-    addMultipleCriteriaRelationToGrid(selectedCriterias: IpCommCrit[]) {
+    addMultipleCriteriaRelationToGrid(selectedCriterias: IpCommCrit[]): void {
         let params: IpProcessToCommonCriteriaListRequestDTO = {
             "processToCritList": []
         };
@@ -357,7 +352,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         });
     }
 
-    addSingleCriteriaRelationToGrid(criteria : IpCommCrit) {
+    addSingleCriteriaRelationToGrid(criteria : IpCommCrit): void {
         if (criteria && criteria.critCode) {
             this.selectedRelation.criteriaCode = criteria.critCode;
             this.selectedRelation.originatingBusinessUnit = criteria.businessUnit;
@@ -366,7 +361,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         }
     }
 
-    addRelation() {
+    addRelation(): void {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: IpProcessToCommonCriteriaResponseDTO = {
@@ -381,11 +376,11 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         this.refreshDataGrid();
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(): void {
         this.insertRow(this.selectedRelation);
     }
 
-    cancelRelationChanges() {
+    cancelRelationChanges(): void {
         this.ipProcessToCommonCritGridData = lodash.cloneDeep(this.processToCommonCriteriaOriginalGridData);
         if (this.ipProcessToCommonCritGridData.length > 0) {
             this.selectedRelation = this.ipProcessToCommonCritGridData[0];
@@ -397,39 +392,39 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         this.refreshDataGrid();
     }
 
-    openWarehouseFindFormModal() {
+    openWarehouseFindFormModal(): void {
         this.warehouseFindFormComponent.loadComponent().then(warehouseFindForm => {
             warehouseFindForm.showFindForm(false);
         });
     }
 
-    warehouseFindFormGridClickOK(selectedWarehouses: GWarehouse[]) {
+    warehouseFindFormGridClickOK(selectedWarehouses: GWarehouse[]): void {
         if (lodash.size(selectedWarehouses) > 0) {
             this.selectedRelation.warehouse = selectedWarehouses[0].warehouse;
             this.domain.relationDataEdited = true;
         }
     }
 
-    onCriteriaCodeValueChanged(e: ValueChangedEvent, options) {
+    onCriteriaCodeValueChanged(e: ValueChangedEvent, options): void {
         options.data.criteriaCode = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
 	}
 
-    onWarehouseValueChanged(e: ValueChangedEvent, options) {
+    onWarehouseValueChanged(e: ValueChangedEvent, options): void {
         options.data.warehouse = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
 	}
 
-    changeSelectedRow() {
+    changeSelectedRow(): void {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.selectedRelation], false);
     }
 
-    refreshDataGrid() {
+    refreshDataGrid(): void {
         this.dataGrid.getGridInstance().refresh();
     }
 
-    showFindForms() {
+    showFindForms(): boolean {
         return !lodash.isEmpty(this.domain) && !this.domain.isViewOnly() 
             && !lodash.isEmpty(this.selectedRelation) && this.selectedRelation.businessUnit == this.userData.businessUnit;
     }

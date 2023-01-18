@@ -38,7 +38,7 @@ export class ProcessToCommonCriteriaService {
         return this.angularDataService.deleteIpProcessToCommonCriteria(params).pipe(map(response => response.body));
     }
 
-    getCriteriaGridColumns(lang: Map<string, string>, isReadOnly: boolean) {
+    getCriteriaGridColumns(lang: Map<string, string>, isReadOnly: boolean): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

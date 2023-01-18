@@ -29,15 +29,15 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, dataService: DataService, 
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationQuery", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+    constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super("processToCommonRelationQuery", tipSharedService.dataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
         
         this.processToCommonRelationQueryService = processToCommonRelationQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.domain = processToCommonRelationDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
 
