@@ -215,6 +215,7 @@ public final class PropertyUtil {
 
             initSystemProperties(contextPath);
             ArrayNode sysPropertyArrayNode = buildAndReturnPropertyObjectAsJSON(systemProperties);
+            //arrayNode
 
             if (arrayNode != null) {
                 JsonNode mergedNode = merge(arrayNode.get(0), sysPropertyArrayNode.get(0));

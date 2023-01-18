@@ -72,6 +72,7 @@ import java.util.concurrent.ExecutionException;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import com.tiptech.tipqaweb.security.EncryptionPassPhraseGenerator;
 
 
 @RestController(value = "LoginController")
@@ -261,13 +262,20 @@ public class LoginController {
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+               EncryptionPassPhraseGenerator encryptionPassPhraseGenerator = new EncryptionPassPhraseGenerator();
+                String passphrase = encryptionPassPhraseGenerator.generatePassPhraseForCurrentSession();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
                 //We do not need to worry about password because user is already authenticated by third party
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
-                setSessionTimeout(response, request);
+                HttpSession currentSession = request.getSession();
+                if(currentSession != null){
+                    currentSession.setAttribute("passphrase", passphrase);
+                    response.setPassPhrase(passphrase);
+                }
+            setSessionTimeout(response, request);
             } else { 
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
