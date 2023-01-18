@@ -39,6 +39,8 @@ import { StockRoomValidationRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
+import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
+import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 
 interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordForTransactionOutResponseDTO {
     inventoryItemNumber?: string;
@@ -721,7 +723,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     reloadForInventoryItemNumber() {
         this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber).then(data =>{
             if (this.currentRecord.partNumber) {
-                let inventoryRecord = {
+                let inventoryRecord: GetInventoryRecordForTransactionOutRequestDTO = {
                     "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
                     "businessUnit":        this.userData.businessUnit,
                     "transactionType":     this.currentRecord.transactionType,
@@ -741,7 +743,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     reloadForWorkOrder() {
-        let workOrder = {
+        let workOrder: GetInventoryRecordForTransactionOutRequestDTO = {
             "workOrder":       this.currentRecord.workOrder,
             "businessUnit":    this.userData.businessUnit,
             "transactionType": this.currentRecord.transactionType
@@ -1094,7 +1096,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     validateSupervisor() {
         if (this.supervisorLoginId && this.supervisorPassword) {
-            let params = {
+            let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":  this.supervisorLoginId,
                 "password": this.supervisorPassword
             };
@@ -1128,7 +1130,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         TipAttachmentBarComponent.saveAttachmentBars([ this.resultsAttachmentBarComponent ]).then(() => {
             if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
                 this.tempInventoryGridData.forEach(record => {
-                    let params = {
+                    let params: MaterialExpirSupOverride = {
                         "modLinkFrom":           "TCM_INVENTORY",
                         "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
                         "whoApproved":           this.supervisorLoginId,
@@ -1286,7 +1288,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         }
     }
 
-    setParamsAndFetchTransactionList(recordsToFetchInventoryList) {
+    setParamsAndFetchTransactionList(recordsToFetchInventoryList: GetInventoryRecordForTransactionOutRequestDTO[]) {
         let params: GetInventoryRecordListForTransactionRequestDTO = {
             "recordsToFetchInventoryList": recordsToFetchInventoryList,
             "transactionType":             this.currentRecord.transactionType,
