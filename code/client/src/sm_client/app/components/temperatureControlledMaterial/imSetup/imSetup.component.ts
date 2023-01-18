@@ -18,11 +18,11 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     tipSharedService: TipSharedService;
     validStockRoomTypeCombination: boolean;
 
-    constructor(imSetupService: ImSetupService, supplierCommAdminDomain: ImSetupDomain,
+    constructor(imSetupService: ImSetupService, imSetupDomain: ImSetupDomain,
                 tipSharedService: TipSharedService) {
-        super("imSetup", supplierCommAdminDomain, tipSharedService);
+        super("imSetup", imSetupDomain, tipSharedService);
 
-        this.domain = supplierCommAdminDomain;
+        this.domain = imSetupDomain;
         this.userData = this.dataService.getUser().getUserData();
         this.imSetupService = imSetupService;
         this.tipSharedService = tipSharedService;

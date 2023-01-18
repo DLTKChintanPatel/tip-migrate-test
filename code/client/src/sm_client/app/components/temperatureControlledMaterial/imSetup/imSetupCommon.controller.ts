@@ -13,9 +13,9 @@ import {map} from "rxjs/operators";
 export class ImSetupCommonController extends BaseComponentController {
     domain: ImSetupDomain;
 
-    constructor(name: string, supplierCommAdminDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, supplierCommAdminDomain, tipSharedService);
-        this.domain = supplierCommAdminDomain;
+    constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, imSetupDomain, tipSharedService);
+        this.domain = imSetupDomain;
         this.setAccess();
     }
 
@@ -76,8 +76,8 @@ export class ImSetupCommonController extends BaseComponentController {
 
     checkShouldPreventStateChange(leavingState: string, goingToState: string) {
         let shouldPreventStateChange = false;
-        let supplierLetterTabList = ['activation', 'validation', 'validation'];
-        if (supplierLetterTabList.indexOf(this.name) != -1) {
+        let tabList = ['activation', 'validation', 'validation'];
+        if (tabList.indexOf(this.name) != -1) {
             let allowedState = ['app.imsetup.activation', 'app.imsetup.comments', 'app.imsetup.validation'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
