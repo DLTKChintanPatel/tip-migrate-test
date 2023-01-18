@@ -42,7 +42,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_REVISION_HISTORY_GRID_CONTAINER;
-        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SM_LETTER_TYPE_LIST_GENERIC_NAME;
+        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_REVISION_HISTORY_GENERIC_NAME;
         this.loadData();
 
         this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
