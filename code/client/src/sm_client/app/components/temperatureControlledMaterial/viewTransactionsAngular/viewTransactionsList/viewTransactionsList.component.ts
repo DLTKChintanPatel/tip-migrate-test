@@ -22,6 +22,11 @@ import GridController from './../../../grid/grid.controller';
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { RowPreparedEvent } from 'devextreme/ui/data_grid';
+import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 
 @Component({
     selector: 'view-transactions-list',
@@ -44,7 +49,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     gridListConfig: TipGridConfig<ViewTransactionDTO>; 
     @ViewChild(GridComponent) viewTransactionsListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-
+    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
+    
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
         public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
         super("viewTransactionsList", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
@@ -68,12 +74,6 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         this.subscribeToEventQueueService(this.domain, "PRINT_LABEL", () => {
             this.printTransactionReport();
         });
-
-        // COMMENTED OUT THE CONDITION-FORMAT CODES
-        // this.subscribeToEventQueueService(this.domain, "CONDITIONFORMAT_READY", () => {
-        //     setupConditionFormat(this, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION);
-        // });
-
         this.subscribeToEventQueueService(this.domain, "VIEW_OVERRIDE", () => {
             this.getMaterialExpirViewOverrideList();
         });
@@ -97,6 +97,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         this.barCodeHandleMethod();
         this.refreshGrid();
         this.getListGridConfigs();
+        this.conditionFormatComponent.setupConditionFormat();
     }
 
     barCodeHandleMethod() {
@@ -130,21 +131,19 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         dataGrid.repaint();
     }
 
-    // COMMENTED OUT THE CONDITION-FORMAT CODES
-    // formatRows(e) {
-    //     let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_VIEW_TRANSACTION;
-    //     let getterMap = {};
-    //     getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
-    //     getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
-    //     getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
-    //     getterMap[conditionalFormatMap.shelfLifeWipExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeWipExpirationDate);
-    //     getterMap[conditionalFormatMap.coolerExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.coolerExpirationDate);
-    //     getterMap[conditionalFormatMap.remainingRoomMinutes.columnValue] = (data) => data.remainingRoomMinutes;
-    //     getterMap[conditionalFormatMap.inventoryStatus.columnValue] = (data) => data.inventoryStatus;
-    //     getterMap[conditionalFormatMap.transactionType.columnValue] = (data) => data.statusType;
-
-    //     formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
-    // }
+    formatRows(e: RowPreparedEvent<ViewTransactionDTO>) {
+        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION);
+        let getterMap: Map<string, Function> = new Map();
+        getterMap.set(conditionalFormatMap.get("partNumber").columnValue, (data) => data.partNumber);
+        getterMap.set(conditionalFormatMap.get("remainingRoomMinutes").columnValue, (data) => data.remainingRoomMinutes);
+        getterMap.set(conditionalFormatMap.get("inventoryStatus").columnValue, (data) => data.inventoryStatus);
+        getterMap.set(conditionalFormatMap.get("transactionType").columnValue, (data) => data.statusType);
+        getterMap.set(conditionalFormatMap.get("shelfLifeExpirationDate").columnValue, (data) => frmtDateToDate(data.shelfLifeExpirationDate));
+        getterMap.set(conditionalFormatMap.get("roomTemperatureExpirationDate").columnValue, (data) => frmtDateToDate(data.roomTemperatureExpirationDate));
+        getterMap.set(conditionalFormatMap.get("shelfLifeWipExpirationDate").columnValue, (data) => frmtDateToDate(data.shelfLifeWipExpirationDate));
+        getterMap.set(conditionalFormatMap.get("coolerExpirationDate").columnValue, (data) => frmtDateToDate(data.coolerExpirationDate));
+        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION);
+    }
 
     updateGridRow() {
         let dataGrid = this.viewTransactionsListGrid.getGridInstance();
@@ -190,32 +189,17 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
         gridConfig.stateStoring = this.viewTransactionsListGridHelper.initGridStateStoring();
 
-        // COMMENTED OUT THE CONDITION-FORMAT CODES
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.gridListContainer, this.gridListGenericName, this.gridConfigList, this.vari[0]);
-        //     //Conditional Formatting
-        //     let settings = {
-        //         "location": "after",
-        //         "widget":   "dxButton",
-        //         "options":  {
-        //             "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-        //             "disabled": true,
-        //             "icon":     "fa fa-dashboard",
-        //             "onClick":  function () {    
-        //                 openConditionFormat();   // COMMENTED OUT THE CONDITION-FORMAT CODES
-        //             },
-        //             "onInitialized": function (e) {
-        //                 this.getTcmImSetup(e);
-        //             }
-        //         }
-        //     };
-        //     e.toolbarOptions.items.unshift(settings);
-        // };
-        // gridConfig.onRowPrepared = (e) => {
-        //     this.formatRows(e);
-        // };
+        gridConfig.toolbar = this.viewTransactionsListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
+        gridConfig.onRowPrepared = (e) => {
+            this.formatRows(e);
+        };
 
         return gridConfig;
+    }
+
+    openConditionalFormattingModal() {
+        this.conditionFormatComponent.openConditionFormat();
     }
 
     queryData(queryParams: QueryParamsType) {
@@ -343,6 +327,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
                 showModal('#materialExpirViewOverrideModal');
             }
         });
+    }
+    
+    formatConditionsUpdated($event: ConditionFormatEvent) {
+        this.viewTransactionsListGrid.getGridInstance().refresh();
     }
 }
 

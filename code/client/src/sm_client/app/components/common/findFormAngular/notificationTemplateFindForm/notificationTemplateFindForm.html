@@ -17,7 +17,7 @@
                 <div class="row" style="margin-top: 50px">
                     <div class="col-md-12">
                         <div class="list-group">
-                            <a class="list-group-item {{currentSelectedTemplate.description == template.description ? 'active': ''}}"
+                            <a class="list-group-item {{currentSelectedTemplate?.description == template.description ? 'active': ''}}"
                                 style="padding-top:5px; padding-bottom:5px;line-height: 30px;" class="form-group"
                                 (click)="clickOnTemplate(template)"
                                 *ngFor='let template of templateList;trackBy: trackTabBy'>
@@ -37,11 +37,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-default " type="button" data-dismiss="modal"
+                <button class="btn btn-default " type="button"
                     (click)="notificationTemplateGridClickCancel()" attr.title="{{lang.CANCEL }}">
                     <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal"
+                <button type="button" class="btn btn-primary"
                     (click)="notificationTemplateGridClickOK()" attr.title="{{lang.OK }}">
                     <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
                 </button>
@@ -58,7 +58,7 @@
             <div class="modal-header">
                 {{newRecord ? lang.ADD_TEMPLATE : lang.EDIT_TEMPLATE}}
             </div>
-            <div class="modal-body" style="height: 560px;">
+            <div class="modal-body" style="height: 560px;" *ngIf="currentSelectedTemplate">
                 <div class="row">
                     <div class="col-md-3 text-right" style="line-height: 34px">
                         <label>{{lang.NOTIFICATION_DESCRIPTION}}</label>
