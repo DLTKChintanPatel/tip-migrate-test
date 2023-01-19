@@ -274,6 +274,14 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
             }
         };
 
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let index = this.domain.programToNotificationData.indexOf(e.data);
+            if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
+                e.cancel = true;
+            }
+        };
+
         return gridConfig;
     }
 
