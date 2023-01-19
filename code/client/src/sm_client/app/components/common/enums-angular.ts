@@ -783,6 +783,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME = "factoryToDispositionGridGenericName",
   FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER = "factoryToDispositionRelationGridContainer",
   FACTORY_TO_DISPOSITIO_RELATION_GRID_GENERIC_NAME = "factoryToDispositionRelationGridGenericName",
+
+    //TM Skill Level
+    TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
+    TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName",
+    TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer";
+    TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName";
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -837,4 +845,11 @@ export enum STATUS_CODE_TYPE {
 export enum EMAIL_TEMPLATE_NAMES {
   CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
   CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
+}
+
+export enum TM_SKILL_LEVEL_TABS  {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW =    "formView",
+  TRAINING =  "training"
 }
