@@ -1,4 +1,4 @@
-// LINT_TAG 1D69121E93044691D6ED2B4612C9C23A7380DA4953D04C6060D09D76070C10AF
+// LINT_TAG 275EFDE6D0925F6A51ACC783B30A78036A5F5CF0B9FFEE9965E46532F3C4CC3A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -216,7 +216,7 @@ export default angular.module('app.components', [
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
-   // 'app.operationtocommonrelation',
+    // 'app.operationtocommonrelation',
     //'app.partgrouptocommonrelation',
     // 'app.ipcommoditytocommonrelation',
     //'app.processtocommonrelation',
