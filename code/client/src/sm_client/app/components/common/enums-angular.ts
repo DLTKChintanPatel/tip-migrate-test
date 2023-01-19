@@ -797,6 +797,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   OPERATION_TO_COMMON_LIST_GRID_CONTAINER = 'operationToCommonListGridContainer',
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
+    // Ip > Ip Master Relation
+    IP_MASTER_RELATION_LIST_GRID_CONTAINER = "ipMasterRelationListGridContainer",
+    IP_MASTER_RELATION_LIST_GENERIC_NAME = "ipMasterRelationListGenericName",
+    IP_MASTER_SAMPLING_LIST_GRID_CONTAINER = "ipMasterRelationSamplingListGridContainer",
+    IP_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListGeneraicName",
+    IP_MASTER_SAMPLING_LIST_HIST_GRID_CONTAINER = "ipMasterRelationSamplingListHistGridContainer",
+    IP_MASTER_SAMPLING_LIST_HIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListHistGeneraicName",
 
 }
 

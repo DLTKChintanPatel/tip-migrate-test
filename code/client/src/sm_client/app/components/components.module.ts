@@ -87,6 +87,7 @@ import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/ri
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
+import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 
 @NgModule({
   imports: [
@@ -179,6 +180,7 @@ RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
+IpMasterRelationModule
   ],
   entryComponents: []
 })
