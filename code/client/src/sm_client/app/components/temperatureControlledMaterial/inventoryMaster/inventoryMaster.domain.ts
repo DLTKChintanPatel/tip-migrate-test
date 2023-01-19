@@ -71,6 +71,9 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     curretnlySelectedInventoryMasterRows: any[];
     qfQuery: any;
     isDataLoading: boolean;
+    partNumberOnly: boolean;
+    allAttachmentBarSettings: any[];
+    risn: any;
 
     constructor() {
         super();

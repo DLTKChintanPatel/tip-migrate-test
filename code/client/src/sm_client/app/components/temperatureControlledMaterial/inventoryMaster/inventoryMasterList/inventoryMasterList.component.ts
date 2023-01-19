@@ -11,7 +11,7 @@ import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -65,6 +65,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
     @ViewChild('massCommentsEditor') massCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('inventoryMassUpdateAttachement') inventoryMassUpdateAttachementComponent: TipAttachmentBarComponent;
 
     
     constructor(public inventoryMasterService: InventoryMasterService,
@@ -152,6 +153,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         };
 
         this.setupAttachBars( this.attachmentSettings );
+        this.domain.allAttachmentBarSettingsComponent = [this.inventoryMassUpdateAttachementComponent];
     }
 
     barCodeHandleMethod() {

@@ -11,6 +11,7 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { InventoryMasterListModule } from "./inventoryMasterList/inventoryMasterList.module";
+import { InventoryModule } from "./inventory/inventory.module";
 
 @NgModule({
     imports: [
@@ -27,6 +28,7 @@ import { InventoryMasterListModule } from "./inventoryMasterList/inventoryMaster
         DxTextBoxModule,
         TipAuditTrailModule,
         InventoryMasterListModule,
+        InventoryModule
     ],
     declarations: [InventoryMasterComponent]
 })
