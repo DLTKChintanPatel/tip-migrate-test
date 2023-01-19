@@ -1,18 +1,16 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
     <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class='col-xs-12'>
-                <tipgrid
-                    gridcontainer="vm.motdListGridContainer"
-                    gridconfig="vm.motdGridConfig"
-                    results="vm.motdListGridData"
-                    stategenericname="vm.motdListGridGenericName"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.motdListGridContainer]"
-                    lang="vm.vari[0]"
-                    savestate="vm.saveGridConfigOkClick"
-                    deletestate="vm.onGridConfigDeleteClick"
-                    pagescope="vm">
-                </tipgrid>
+                <tip-grid-angular 
+                    [gridContainer]="motdListGridContainer" 
+                    [gridConfig]="motdGridConfig" 
+                    [results]="motdListGridData"
+                    [lang]= "vari[0]"
+                    [stateGenericName]="motdListGridGenericName"
+                    [gridHelper]="gridHelper">
+                </tip-grid-angular>  
             </div>
         </div>
     </div>

@@ -1,6 +1,6 @@
 import { DxTreeListComponent } from "devextreme-angular";
 import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoFilterRowComponent, DxoHeaderFilterComponent, DxoSortingComponent, DxoSelectionComponent, DxoPagingComponent, DxoScrollingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import { CellClickEvent, Column, ContentReadyEvent, ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, InitNewRowEvent, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, SelectionChangedEvent } from "devextreme/ui/tree_list";
+import { CellClickEvent, Column, ContentReadyEvent, ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, FocusedRowChangedEvent, InitNewRowEvent, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, SelectionChangedEvent } from "devextreme/ui/tree_list";
 import { ExportingEvent } from "devextreme/viz/chart";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 
@@ -74,6 +74,7 @@ export type TipTreeListConfig<TRowData> = {
 	onRowInserting?: ($event: RowInsertingEvent) => any;
 	onRowRemoved?: ($event: RowRemovedEvent) => any;
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
+    onFocusedRowChanged?: ($event: FocusedRowChangedEvent) => any;
     
     // Other types
     columnChooser?: ColumnChooser,
