@@ -4962,7 +4962,7 @@ public class ManufacturingPlanService {
                 updatedChildOpStep.setWhoModifiedStep(userInfo.getLoginId());
                 updatedChildOpStep.setDateModifiedStep(now);
                 updatedChildOpStep.setPlanApprovalStatus("APPROVED");
-                updatedChildOpStep.setFromHost("F");
+                //updatedChildOpStep.setFromHost("F"); TCS-2981 - Why are we setting it to F
                 updatedChildOpStep.setGWorkOrderOperStepsPk(0);
                 updatedChildOpStep.setStepSn(0);
                 updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
