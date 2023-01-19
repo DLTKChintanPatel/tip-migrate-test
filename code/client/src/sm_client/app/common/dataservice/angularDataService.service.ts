@@ -1,7 +1,3 @@
-import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
-import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
-import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
-import { ViewTransactionDTO } from './dto/viewTransactionDTO.model';
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
@@ -1372,6 +1368,15 @@ import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
 import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
 import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
 import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
+import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
+import { TCMWORelationsRequestDTO } from './dto/tCMWORelationsRequestDTO.model';
+import { TCMWORelationsResponseDTO } from './dto/tCMWORelationsResponseDTO.model';
+import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestDTO.model';
+import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
+import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
+import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5792,5 +5797,16 @@ export class AngularDataService {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
 
+    validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
+        return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
+    }
+
+    patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
+        return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
+    }
+
+    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
+        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
 }
 
