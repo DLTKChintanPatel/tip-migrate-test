@@ -54,7 +54,7 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
         this.gridVisibleItems = gridVisibleItems;
     }
 
-    getCurrentSelectedRecord() {
+    getCurrentSelectedRecord(): IpSkipLot {
         return this.currentSelectedRecord;
     }
 
@@ -62,7 +62,7 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
-    getCurrentRecordIndex() {
+    getCurrentRecordIndex(): number {
         return this.currentRecordIndex;
     }
 

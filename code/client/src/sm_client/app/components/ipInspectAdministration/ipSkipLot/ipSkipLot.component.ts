@@ -11,13 +11,13 @@ import lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ip-skip-lot',
     templateUrl: './ipSkipLot.html'
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
-    // dataService: DataService;
     domain: IpSkipLotDomain;
     vari: any[];
     scope: any;
@@ -28,15 +28,11 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
     prevState: string;
 
     constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {
-            super("ipSkipLot", ipSkipLotDomain, tipSharedService);
+        super("ipSkipLot", ipSkipLotDomain, tipSharedService);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.prevState = tipSharedService.stateInfoService.getPreviousState();
-        if(!this.vari) {
-            this.initLanguage();
-        }
     }
     ngOnInit(): void {
         super.onInit();
@@ -47,7 +43,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
             this.domain.isScreenReadOnly = true;
         }
 
-        if (this.objectIsEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
+        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
             this.getIpGlobalSetupParam();
         }
     }

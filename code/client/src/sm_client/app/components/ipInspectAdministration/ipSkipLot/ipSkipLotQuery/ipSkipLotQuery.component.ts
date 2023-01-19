@@ -22,7 +22,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;
-    partNumberMRUValues: any;
+    partNumberMRUValues: string[];
     ipSkipLotQueryService: IpSkipLotQueryService;
     partNumberFindFormComponent= new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();;

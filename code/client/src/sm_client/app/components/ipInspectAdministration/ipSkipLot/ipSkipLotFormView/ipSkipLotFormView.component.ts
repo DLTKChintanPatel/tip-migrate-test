@@ -50,14 +50,6 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();
     auditTrailGridDataSource: TipGridDataSource<any>;
     operationFindFormParams: {};
-    /* this.operationFindFormParams = {
-        "appliesTo":                ["APPLIES_TO_NC"],
-        "unsetAll":                 true,
-        "useFactoryToOperation":    this.ncType.useFactoryToOperation,
-        "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
-        "factory":                  this.ncRecord.ncFactoryCode,
-        "workOrder":                 this.ncRecord.workOrder
-    }; */
     
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
 
@@ -215,7 +207,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     openPartNumberFindForm() {
         if(this.domain.newRecord) {
             this.partNumberFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(false);
         });
         }
     }
@@ -233,15 +225,11 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     openOperationFindForm() {
         this.operationFindFormParams = {
             "appliesTo":                [],
-            "unsetAll":                 true/* ,
-            "useFactoryToOperation":    this.ncType.useFactoryToOperation,
-            "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
-            "factory":                  this.ncRecord.ncFactoryCode,
-            "workOrder":                 this.ncRecord.workOrder */
+            "unsetAll":                 true
         };
         if(this.domain.newRecord) {
             this.operationFindFormComponent.loadComponent().then(component => {
-                component.showFindForm();
+                component.showFindForm(false);
             });
         }
     }
@@ -256,7 +244,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     openPartGroupFindForm() {
         if(this.domain.newRecord) {
             this.partGroupFindFormComponent.loadComponent().then(component => {
-                component.showFindForm();
+                component.showFindForm(true);
             });
         }
     }

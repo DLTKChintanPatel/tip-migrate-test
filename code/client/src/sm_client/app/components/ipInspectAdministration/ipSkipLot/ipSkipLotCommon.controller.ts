@@ -5,10 +5,6 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
-export interface OperationFindFormParams {
-    appliesTo: any[];
-    unsetAll: boolean;
-}
 export class IpSkipLotCommonController extends BaseComponentController {
 
     domain: IpSkipLotDomain;
@@ -46,7 +42,7 @@ export class IpSkipLotCommonController extends BaseComponentController {
         return record;
     }
 
-    formatRecordToSave(record) {
+    formatRecordToSave(record: IpSkipLot): IpSkipLot {
         if (record) {
             let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
             let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
