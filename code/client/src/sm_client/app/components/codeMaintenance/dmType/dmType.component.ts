@@ -253,10 +253,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         return (this.domain.dmTypeListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex < (this.domain.dmTypeListGridData.length - 1)) ? true : false;
     }
 
-    dataModified(): void {
-        this.domain.saveDataDisable = false;
-    }
-
     setHistoryToData(): void {
         this.useHistory = "T";
         let params: DmTypeHistoryRequestDTO = {
@@ -305,28 +301,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 this.saveData();
             }
         });
-    }
-
-    isDMTypeModuleViewOnly(): boolean {
-        if (this.domain.dmType.dmTypePk != 0 && this.domain.saveDataDisable == true) {
-            if (this.domain.accessType != "E") {
-                this.domain.createNewDisable = false;
-            }
-            if (this.domain.accessType != "E" || this.domain.dmType.businessUnit != this.userData.businessUnit) {
-                this.domain.screenIsViewOnly = true;
-                this.domain.deleteDisable = true;
-                this.domain.saveDataDisable = true;
-                return true;
-            } else {
-                this.domain.deleteDisable = false;
-                this.domain.saveDataDisable = true;
-                this.domain.screenIsViewOnly = false;
-                return false;
-            }
-        } else {
-            this.domain.screenIsViewOnly = false;
-            return false;
-        }
     }
 
     removeHeadAndBodyTagsFromHTML(memoText: string): string {
@@ -391,7 +365,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!transitionInfo.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
-                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.domain.saveDataWarningModalActive = true;
                         this.showWarningMessage("SAVE_DATA_WARNING").then(() => {
                             this.domain.saveDataWarningModalActive = false
@@ -407,9 +380,5 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     isLanguageEdited(): boolean {
         return this.domain.localizationService.edited;
-    }
-
-    showWarningMessage(msg: string): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }

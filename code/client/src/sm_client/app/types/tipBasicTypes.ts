@@ -12,3 +12,8 @@ export type SupplierRestrictionObj = {
     defaultSiteCode?: string;
     supplierRestrictedWithSingleSupplier?: boolean
 }
+
+export type BasicDropdownElement = {
+    id: string;
+    name: string;
+}

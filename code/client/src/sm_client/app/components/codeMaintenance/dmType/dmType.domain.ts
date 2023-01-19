@@ -50,6 +50,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     dmTypeOriginal: any;
     currentRecordIndex: number;
     accessType: string;
+    rptHeaderList: string[];
     
     constructor() {
         super();
@@ -86,6 +87,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.allAttachmentBarComponent = [];
         this.saveDataWarningModalActive = false;
         this.currentRecordIndex = -1;
+        this.rptHeaderList = [];
     }
     
     /**Call on new DM Type creation */

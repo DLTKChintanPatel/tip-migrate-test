@@ -1,6 +1,8 @@
 // LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
 'use strict';
 
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+
 
 
 
@@ -855,3 +857,34 @@ export enum EMAIL_TEMPLATE_NAMES {
   CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
   CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
 }
+
+export const frequencyTypeList: BasicDropdownElement[] = [ {
+      "id":   '',
+      "name": ''
+    }, {
+      "id":   'D',
+      "name": 'Day'
+    }, {
+      "id":   'W',
+      "name": 'Week'
+    }, {
+      "id":   'M',
+      "name": 'Month'
+    }, {
+      "id":   'Y',
+      "name": 'Year'
+    } ];
+
+    export const allowTypeList: BasicDropdownElement[] = [ {
+        "id":   '',
+        "name": ''
+    }, {
+        "id":   'N',
+        "name": this.vari[0].NMP_NO_MESSAGE
+    }, {
+        "id":   'M',
+        "name": this.vari[0].NMP_MESSAGE
+    }, {
+        "id":   'P',
+        "name": this.vari[0].NMP_PREVENT
+    } ];
