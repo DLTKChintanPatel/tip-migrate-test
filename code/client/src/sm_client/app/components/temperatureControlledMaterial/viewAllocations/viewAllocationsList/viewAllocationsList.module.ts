@@ -1,0 +1,37 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+
+import { viewAllocationsListState } from './viewAllocationsList.state';
+import { ViewAllocationsList } from './viewAllocationsList.component';
+import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
+import { CommonModule } from "@angular/common";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { FormsModule } from "@angular/forms";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
+
+@NgModule({
+  imports: [
+    GenericCodeMaintenanceListModule,
+    QueryBuilderModule,
+    CommonModule,
+    GridModule,
+    TipAttachmentBarModule,
+    TipDateFieldModule,
+    FormsModule,
+    TipDownloadFileModule,
+    TipConditionFormatModule,
+    UIRouterModule.forChild({
+      states: [
+        viewAllocationsListState
+      ]
+    }),
+  ],
+  declarations: [ViewAllocationsList]
+})
+class ViewAllocationsListModule { }
+
+export { ViewAllocationsListModule };

@@ -1,4 +1,4 @@
-// LINT_TAG BC7A8FF4E8CD0B11A65732C556D1892CE35D127326CEFBA0ADD09C0FB91A606
+// LINT_TAG DDEB9128D3FA7A2563FB0D1EC1AD53D665EA3D82B809F9F783900C671FD69327
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -18,6 +18,7 @@ import { upgradeModule } from "@uirouter/angular-hybrid";
 import { downgradeComponent } from '@angular/upgrade/static';
 import { environment } from 'src/environments/environment';
 import { EncryptDecryptService } from './sharedTools/encryptdecrypt.service'
+import { isNullOrUndefined } from './utils/objectUtils';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -35,7 +36,9 @@ var requestInterceptor = function ($q)
 {  
     let ExcludeURLList = [
         "/sm/login", 
-        "/api/" 
+        "/api/",
+        "template/modal/backdrop.html",
+        "template/modal/window.html"
     ];
    
     const encryptDecryptService = new EncryptDecryptService();
@@ -45,6 +48,10 @@ var requestInterceptor = function ($q)
         {  
             let body = config.data;
             requestUrl = config.url;
+
+            if (isNullOrUndefined(body)) {
+                body = "{}";
+            } 
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
@@ -80,7 +87,7 @@ var requestInterceptor = function ($q)
 }  
 
 let appModule = angular.module( 'app', [
-    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform', 'motdpopup',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform',
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
