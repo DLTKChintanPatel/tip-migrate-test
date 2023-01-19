@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import javax.servlet.http.HttpSession;
 import com.tiptech.tipqaweb.security.model.FilterResponse;
 import com.fasterxml.jackson.databind.ObjectWriter;
+import org.springframework.http.MediaType;
 
 //Reference link : https://www.baeldung.com/spring-mvc-handlerinterceptor-vs-filter
 @Component("RequestFilter")
@@ -34,20 +35,27 @@ public class RequestFilter implements Filter {
             MyRequestWrapper myRequestWrapper = new MyRequestWrapper((HttpServletRequest) request);
             MyResponseWrapper myResponseWrapper = new MyResponseWrapper((HttpServletResponse) response);
             chain.doFilter(myRequestWrapper, myResponseWrapper);
-           if(currentSession != null ){
+            if (currentSession != null) {
                 String capturedResponse = myResponseWrapper.getCaptureAsString();
-                ObjectMapper mapper = new ObjectMapper();
-                String encryptedData = "";
-                if(capturedResponse != null && !capturedResponse.isEmpty()){
+                String responseType = myResponseWrapper.getContentType();
 
-                    encryptedData = aesUtil.encrypt((String)currentSession.getAttribute("passphrase"), capturedResponse);
+                if ((responseType != null && responseType.equals(MediaType.APPLICATION_JSON_VALUE)) || responseType == null) {
+                    ObjectMapper mapper = new ObjectMapper();
+                    String encryptedData = "";
+                    if (capturedResponse != null && !capturedResponse.isEmpty()) {
+
+                        encryptedData = aesUtil.encrypt((String) currentSession.getAttribute("passphrase"), capturedResponse);
+                    }
+
+                    FilterResponse filterResponse = new FilterResponse();
+                    filterResponse.setResponse(encryptedData);
+                    ObjectWriter writer = mapper.writer().withRootName("Response");
+                    String finalResponse = writer.writeValueAsString(filterResponse);
+                    response.getOutputStream().write(finalResponse.getBytes());
+                } else {
+                    response.getOutputStream().write(myResponseWrapper.getCaptureAsBytes());
                 }
 
-                FilterResponse filterResponse = new FilterResponse();
-                filterResponse.setResponse(encryptedData);
-                ObjectWriter writer = mapper.writer().withRootName("Response");
-                String finalResponse = writer.writeValueAsString(filterResponse);
-                response.getOutputStream().write(finalResponse.getBytes());
             }
         }else{
             chain.doFilter(request, response);
