@@ -1,76 +1,27 @@
-<div class="page-bar">
-    <ul class="page-breadcrumb">
-        <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
-            <i class="fa fa-circle"></i>
-        </li>
-        <li>
-            <a ui-sref="app.processtocommonrelation.processtocommonquery">{{vm.vari[0].PROCESS_TO_COMMON_RELATION}}</a>
-        </li>
-    </ul>
-</div>
+<tip-code-maintenance titleLabel="PROCESS_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain">
 
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-4">
-            <h4>{{vm.vari[0].PROCESS_TO_COMMON_RELATION}}</h4>
+    <div class="row" headerFields>
+        <div class="col-md-2">
+            <label>{{vari[0].AUDIT_TYPE}}</label>
         </div>
-        <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Beginning" ng-disabled="vm.domain.relationDataEdited || !vm.isPrevEnabled()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="vm.domain.relationDataEdited || !vm.isPrevEnabled()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="vm.domain.relationDataEdited || !vm.isNextEnabled()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  ng-disabled="vm.domain.relationDataEdited || !vm.isNextEnabled()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <!-- <button class="btn" title="New" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
+        <div class="col-md-3">
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PROCESS, 'Process_Code', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:0')" >
         </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-5 col-sm-5">
-            <div class="row">
-                <div class="col-md-3">
-                    <label>{{ vm.vari[0].PROCESS}}</label>
-                </div>    
-                <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedProcessRecord.processCode" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS, 'Process_Code', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:0')" >
-                </div>
-            </div>
+        <div class="col-md-2">
+            <label>{{vari[0].DESCRIPTION}}</label>
         </div>
-        <div class="col-md-5 col-sm-5">
-            <div class="row">
-                <div class="col-md-3">
-                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
-                </div>    
-                <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedProcessRecord.processDesc" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:1')" >
-                </div >
-            </div>
+        <div class="col-md-5">
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:1')" >
         </div>
     </div>
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="processToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.processtocommonrelation.processtocommonquery"
-                    aria-controls="tab_disposition" role="tab">
-                                {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li id="processList" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.processtocommonrelation.processtocommonlist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].PROCESS_LIST}}
-                </a>
-            </li>
-            <li id="commonCriteriaRelation" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.processtocommonrelation.processtocommoncriteria"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].COMMON_CRITERIA_RELATION}}
-                </a>
-            </li>
-        </ul>
-    </div>
-</div>
-<ui-view></ui-view>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

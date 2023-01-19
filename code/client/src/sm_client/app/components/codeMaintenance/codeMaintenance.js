@@ -1,4 +1,4 @@
-// LINT_TAG BE9D07E37E350FF2905457A83A91E03D84477A4E1E0439AEEF755B3952BBDFD3
+// LINT_TAG 5843B9A644FFC73C507FD1274F5C4F0D0F03269230BE9B41ABCC782ECBA2B04C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,7 +43,7 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
-import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
+// import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 // import assetFamily from './assetFamily/assetFamily';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 
@@ -77,7 +77,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // customerType.name,
     // mdTaskCode.name,
     // productGroup.name,
-    popupCodeSetup.name,
+    // popupCodeSetup.name,
     // assetFamily.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
