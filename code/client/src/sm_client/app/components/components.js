@@ -47,10 +47,10 @@ import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
-import './operationToCommonRelation/operationToCommonRelation';
+//import './operationToCommonRelation/operationToCommonRelation';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
-import './processToCommonRelation/processToCommonRelation';
+//import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -83,7 +83,7 @@ import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
-import './ipInspectAdministration/ipTypeParams/ipTypeParams';
+// import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
 import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
@@ -134,7 +134,7 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
-import './accessControl/acAdministration/acGeneral/motd/motd';
+// import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
 //Module specific angular modules
@@ -216,10 +216,10 @@ export default angular.module('app.components', [
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
-    'app.operationtocommonrelation',
+   // 'app.operationtocommonrelation',
     //'app.partgrouptocommonrelation',
     // 'app.ipcommoditytocommonrelation',
-    'app.processtocommonrelation',
+    //'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
     'app.workinstruction',
@@ -248,7 +248,7 @@ export default angular.module('app.components', [
     // 'app.dmescalation',
     'app.approvalgroup',
     // 'app.ipglobalparams',
-    'app.iptypeparams',
+    // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
     'app.ipmaintenance',
     'app.ipmain',
@@ -320,7 +320,7 @@ export default angular.module('app.components', [
     // dmNotificationTemplate.name,
     // caNotificationTemplate.name,
     //  amNotificationTemplate.name,
-    "app.motd",
+    // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",

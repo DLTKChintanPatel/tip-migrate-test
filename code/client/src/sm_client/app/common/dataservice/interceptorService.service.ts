@@ -5,6 +5,7 @@ import { map, catchError } from 'rxjs/operators';
 import { EncryptDecryptService } from '../../sharedTools/encryptdecrypt.service';
 import { environment } from '../../../../environments/environment';
 import lodash from 'lodash';
+import { isNullOrUndefined } from '../../utils/objectUtils';
 
 @Injectable()
 export class InterceptorService implements HttpInterceptor {
@@ -14,7 +15,9 @@ export class InterceptorService implements HttpInterceptor {
     }
     ExcludeURLList = [
         "/sm/login",  
-        "/api/"
+        "/api/",
+        "template/modal/backdrop.html",
+        "template/modal/window.html"
     ];
 
     //np: reference taken from https://www.c-sharpcorner.com/blogs/encrypt-encrypt-payload-using-angular-11-and-asp-net-core
@@ -86,6 +89,10 @@ export class InterceptorService implements HttpInterceptor {
     getUpdatedBodyAndHeader(request: HttpRequest<any>, headers: HttpHeaders, excludedURL : string[]){
         let body = request.body;
         let tempHeaders = headers;
+
+        if (isNullOrUndefined(body)) {
+            body = "{}";
+        }
         
         if (!(excludedURL && excludedURL.length > 0)) {
                     if (body || body.length > 0) {

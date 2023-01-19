@@ -1,54 +1,46 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-xs-12">
-            <tipquery lang="vm.vari[0]" pagescope="vm"></tipquery>
+        <div class="col-xs-12" id="QueryParentId">
+            <tip-query-builder 
+                [queryBuilderConfig]="domain.queryArg" 
+                [lang]='vari[0]'
+                [quickFindQuery]='domain.qfQuery'
+                (query)="queryData($event)"
+                (clearQuery)="clearQuery()">
+            </tip-query-builder>
         </div>
     </div>
     <!-- ADD NAVIGATION HERE??? -->
+ 
     <div class="row" style="margin-top: 10px; margin-bottom: 2px">
         <div class="col-md-8 col-sm-6">
-            <!-- Just to add spacing -->
+          <!-- Just to add spacing --> 
         </div>
         <div class="col-md-4 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!vm.allowMassUpdate()" ng-click="vm.massUpdateOpen()" >{{vm.vari[0].MASS_UPDATE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!allowMassUpdate()" (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">   
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            results="vm.domain.viewAllocationsListGridData"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="warningMessViewAllocationsList" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+            <tip-grid-angular
+                [gridContainer]="gridContainer"
+                [gridConfig]="viewAllocationsGridConfig"
+                [results]="domain.originalGridData"
+                [stateGenericName]="gridGenericName"
+                [gridHelper]="viewAllocationsListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
@@ -58,89 +50,104 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].VIEW_OVERRIDE}}</h5>
+                <h5 class="modal-title">{{vari[0].VIEW_OVERRIDE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tipgrid gridcontainer="vm.materialExpirViewOverrideGridContainer"
-                            gridconfig="vm.materialExpirViewOverrideGridConfig" 
-                            results="vm.materialExpirViewOverrideGridData"
-                            stategenericname="vm.materialExpirViewOverrideGridGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.materialExpirViewOverrideGridContainer]"
-                            lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
-                        </tipgrid>
-                        <attachmentbar class="dropdown" settings="vm.viewOverrideAttachSettings"></attachmentbar>
+                        <tip-grid-angular
+                            [gridContainer]="materialExpViewOverGridContainer"
+                            [gridConfig]="matAllocOvrrideGridConfig"
+                            [results]="materialExpirViewOverrideGridData"
+                            [stateGenericName]="materialExpViewOverGridGenericName"
+                            [gridHelper]="matAllocOvrrideGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
+                        <tip-attachment-bar #viewOverrideAttachment
+                                            [vari]="vari"
+                                            [(settings)]="viewOverrideAttachSettings" >
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Mass Update modal -->
+
 <div class="modal" id="viewAllocationsMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static"
      aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">{{vm.vari[0].ALLOCATION_RECORD_MASS_UPDATE}}</h4>
+                <h4 class="modal-title">{{vari[0].ALLOCATION_RECORD_MASS_UPDATE}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newShelfLifeExpirationDate"
-                            min="1900-01-01"
-                            max="9999-12-31"
-                            show-message-in-modal="true"
-                        ></tip-date-field>
+                        <label class="wrap-lablel">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                        <tip-date-field
+                                inputId="newShelfLifeExpirationDate"
+                                className="form-control"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="newShelfLifeExpirationDate">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].ROOM_TEMP_EXPIRATION}}</label>
-                        <tip-date-field type="datetime" class-name="form-control" ng-model="vm.newRoomTempExpirationDate"
-                            min="1900-01-01"
-                            max="9999-12-31"
-                            show-message-in-modal="true"
-                        ></tip-date-field>
+                        <label class="wrap-lablel">{{vari[0].ROOM_TEMP_EXPIRATION}}</label>
+                        <tip-date-field
+                                inputId="newRoomTempExpirationDate"
+                                className="form-control"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="newRoomTempExpirationDate">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].COOLER_EXPIRATION_DATE}}</label>
-                        <tip-date-field type="datetime" class-name="form-control" ng-model="vm.newCoolerExpirationDate"
-                            min="1900-01-01"
-                            max="9999-12-31"
-                            show-message-in-modal="true"
-                        ></tip-date-field>
+                        <label class="wrap-lablel">{{vari[0].COOLER_EXPIRATION_DATE}}</label>
+                        <tip-date-field
+                                inputId="newCoolerExpirationDate"
+                                className="form-control"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="newCoolerExpirationDate">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].MATERIAL_HANDLING_LIFE_EXPIRATION_DATE}}</label>
-                        <tip-date-field type="datetime" class-name="form-control" ng-model="vm.newMatHandLifeExpirationDate"
-                            min="1900-01-01"
-                            max="9999-12-31"
-                            show-message-in-modal="true"
-                        ></tip-date-field>
+                        <label class="wrap-lablel">{{vari[0].MATERIAL_HANDLING_LIFE_EXPIRATION_DATE}}</label>
+                        <tip-date-field
+                                inputId="newMatHandLifeExpirationDate"
+                                className="form-control"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="newMatHandLifeExpirationDate">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                        <tip-date-field type="datetime" class-name="form-control" ng-model="vm.newShelfLifeWipExpirationDate"
-                            min="1900-01-01"
-                            max="9999-12-31"
-                            show-message-in-modal="true"
-                        ></tip-date-field>
+                        <label class="wrap-lablel">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
+                        <tip-date-field
+                                inputId="newShelfLifeWipExpirationDate"
+                                className="form-control"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="newShelfLifeWipExpirationDate">
+                        </tip-date-field>
                     </div>
                     <div class = "col-md-3">
-                        <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES}}</label>
-                        <input type="text" validate-number min="0" max="9999999999" ng-model="vm.newRemainingRoomMinutes"
+                        <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES}}</label>
+                        <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
                             class="form-control" style="width:80%">
                     </div>
                     <div class = "col-md-3">
-                        <label class="formText">{{vm.vari[0].REMAINING_COOLER_MINUTES}}</label>
-                        <input type="text" validate-number min="0" max="9999999999" ng-model="vm.newRemainingCoolerMinutes" 
+                        <label class="formText">{{vari[0].REMAINING_COOLER_MINUTES}}</label>
+                        <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
                             class="form-control" style="width:80%">
                     </div>
                 </div>
@@ -152,32 +159,35 @@
                 <div class="row margin-btn-rows">
                     <div class = "col-md-12">
                         <div>
-                            <tipgrid    
-                                gridcontainer="vm.viewAllocationsMassListGridContainer"
-                                gridconfig="vm.viewAllocationsMassListGridConfig"
-                                results="vm.selectedRowsDataForMassUpdate"
-                                stategenericname="vm.viewAllocationsMassListGenericName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.viewAllocationsMassListGridContainer]"
-                                lang="vm.vari[0]"
-                                securitygroups="vm.securityGroups"
-                                savestate="vm.saveGridConfigOkClick"
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
+                            <tip-grid-angular
+                                [gridContainer]="viewAllocationsMassUpdateGridContainer"
+                                [gridConfig]="viewAllocationsMassUpdateGridConfig"
+                                [results]="selectedRowsDataForMassUpdate"
+                                [stateGenericName]="viewAllocationsMassUpdateGridGenericName"
+                                [gridHelper]="viewAllocationsMassUpdateGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
+                <button type="button" class="btn btn-default" data-dismiss="modal">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.massUpdateClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" (click)="massUpdateClickOk()">
+                    <div  class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK}}
+                    </div>
                 </button>
             </div>
         </div>
     </div>
 </div>
-
-<tipsconditionformat lang='vm.vari[0]' pagescope='vm'></tipsconditionformat>
+<!--
+<tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat>
+-->
+<tip-condition-format [lang]="vari[0]" moduleType="TCM_VIEW_ALLOCATION" [isQueryViewOnly]="false" [currentDate]="currentDate"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>
+<tip-download-file [vari]="vari[0]"></tip-download-file>
