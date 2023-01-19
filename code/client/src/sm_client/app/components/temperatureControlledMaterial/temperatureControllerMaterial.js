@@ -1,4 +1,4 @@
-// LINT_TAG E89C3EA91829CE5443F4B8DA5263FFD2D8F77782520D14E2A09C0EE281CA526C
+// LINT_TAG 49406A782B91254F17570439BF23B4ADD3EB909CDC5DBC4350E4525DF037FE49
 'use strict';
 
 //Module linker for bundling
@@ -6,7 +6,7 @@ import angular from 'angular';
 
 import imSetup from './imSetup/imSetup';
 import inventoryMaster from './inventoryMaster/inventoryMaster';
-import workorderRelation from './tcmWorkOrderRelation/tcmWorkOrderRelation';
+// import workorderRelation from './tcmWorkOrderRelationJS/tcmWorkOrderRelation';
 import viewAllocations from './viewAllocations/viewAllocations';
 // import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
 import tcmTransactionIn from './tcmTransactionIn/tcmTransactionIn';
@@ -17,7 +17,7 @@ import tcmHostInventory from './tcmHostInventory/tcmHostInventory';
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
     imSetup.name,
     inventoryMaster.name,
-    workorderRelation.name,
+    // workorderRelation.name,
     // tcmTransactionOut.name,
     tcmTransactionIn.name,
     materialAllocation.name,
