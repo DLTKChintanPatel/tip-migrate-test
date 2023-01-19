@@ -1321,6 +1321,10 @@ import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
 import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
+import {InternalCustSerialNumRelQueryRequestDTO} from "./dto/internalCustSerialNumRelQueryRequestDTO.model";
+import {InternalCustSerialNumRelQueryResultListResponseDTO} from "./dto/internalCustSerialNumRelQueryResultListResponseDTO.model";
+import {GetTraceStatusInternCustSnRelHistRequestDTO} from "./dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
+import {GetTraceStatusInternCustSnRelHistResponseDTO} from "./dto/getTraceStatusInternCustSnRelHistResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -5185,7 +5189,7 @@ export class AngularDataService {
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
-    
+
     getEventList(params: EventListRequestDTO ) {
         return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }
@@ -5466,7 +5470,7 @@ export class AngularDataService {
     deleteConditionalFormat(params: ConditionalFormatDeleteRequestDTO) {
         return this.doPut<ConditionalFormatListResultDTO>('condformat/delete', params);
     }
-    
+
     saveConditionalFormat(params: ConditionalFormatSaveRequestDTO) {
         return this.doPut<ConditionalFormatListResultDTO>('condformat/save', params);
     }
@@ -5548,6 +5552,14 @@ export class AngularDataService {
 
     updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
+    }
+
+    getInternalCustSerialNumRelQueryResultList(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<InternalCustSerialNumRelQueryResultListResponseDTO>('sn/getInternalCustSerialNumRelQueryResultList', params);
+    }
+
+    getGSerialAssignHistList(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getGSerialAssignHistList', params);
     }
 }
 

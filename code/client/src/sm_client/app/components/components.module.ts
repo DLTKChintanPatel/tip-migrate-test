@@ -83,6 +83,7 @@ import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCrit
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
+import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 
 @NgModule({
   imports: [
@@ -168,7 +169,8 @@ import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/ri
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
     ProcedureToCommonRelationModule,
-RiDefaultCriteriaModule
+RiDefaultCriteriaModule,
+      InternalCustSerialNumRelModule,
   ],
   entryComponents: []
 })
