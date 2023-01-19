@@ -2,6 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { SampleMethodToSampleSizeDomain } from './sampleMethodToSampleSize.domain';
@@ -95,6 +96,15 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
             this.domain.currentSelectedIndex = this.domain.currentSampleMethodListGridData.length - 1;
             this.setRecord(this.domain.currentSampleMethodListGridData[this.domain.currentSelectedIndex]);
         }
+    }
+
+    setRecord(record: GSamplePlans) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalSizeGridData = [];
+        this.domain.currentSampleSizeIndex = 0;
+        this.domain.currentSampleSizeRecord = null;
+        this.domain.currentSampleMethodToSampleSizeGridResults = [];
+        this.domain.dispatchEvent('SAMPLE_METHOD_RECORD_CHANGED');
     }
 
     allowNext() {

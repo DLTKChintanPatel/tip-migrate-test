@@ -1,4 +1,3 @@
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { SampleMethodToSampleSizeDomain } from "./sampleMethodToSampleSize.domain";
@@ -13,14 +12,6 @@ export class SampleMethodToSampleSizeCommonController extends BaseComponentContr
     onInit(): void {
         this.domain.onBusinessUnitUpdated(this.userData);
         super.onInit();
-    }
-
-    setRecord(record: GSamplePlans) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.originalGridData = [];
-        this.domain.currentSelectedIndex = 0;
-        this.domain.currentSampleMethodListGridData = [];
-        this.domain.dispatchEvent('SAMPLE_METHOD_RECORD_CHANGED');
     }
 
     navToFormViewTab() {

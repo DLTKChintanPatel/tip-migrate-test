@@ -32,7 +32,6 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     sampleSizeGridHelper: GridHelper;
     sampleSizeGridDataSource: TipGridDataSource<any>;
     samplePlanTypes: any[];
-    vari: any[];
     domain: SampleMethodToSampleSizeDomain;
 
     @ViewChild(GridComponent) sampleSizeGridComponent: GridComponent;
@@ -43,55 +42,31 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeFormViewService = sampleMethodToSampleSizeFormViewService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, 'SAMPLE_METHOD_RECORD_CHANGED', () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
         this.sampleSizeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER;
         this.sampleSizeGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME;
         this.samplePlanTypes = [ { "samplePlanType": 'A' }, { "samplePlanType": 'V' } ];
-        this.vari = tipSharedService.angularDataService.returnLanguage();
-        // this.sampleMethodToSampleSizeGridConfig = this.getListGridConfig(this);
-
-        /* $scope.$on('SAMPLE_METHOD_RECORD_CHANGED', function (event, arg) {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }); */
-
-        /* if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.planCode && this.domain.currentSelectedRecord.businessUnit) {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        } else {
-            this.domain.originalSizeGridData = [];
-            this.domain.sampleMethodToSampleSizeListData = [];
-            this.domain.currentSizeRecordIndex = 0;
-            this.domain.currentSelectedSizeRecord = null;
-            this.domain.currentSampleMethodToSampleSizeGridResults = [];
-        } */
     }
-    ngOnInit(): void {
-        super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, 'SAMPLE_METHOD_RECORD_CHANGED', () => {
-            this.changeSelectedRow();
-        });
-
-        if(!this.vari) {
-            this.initLanguage();
-        }
-    }
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngAfterViewInit(): void {
-        // throw new Error('Method not implemented.');
         this.domain.sampleSizeGridComponent = this.sampleSizeGridComponent;
         this.sampleSizeGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleSizeGridContainer, this.sampleSizeGenericName, this.sampleSizeGridComponent.getGridInstance());
-        this.sampleSizeGridDataSource = new TipGridDataSource(
-            this.domain.getOriginalSizeGridData.bind(this.domain),
-            this.domain.getCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
-            this.domain.getCurrentSampleSizeRecord.bind(this.domain),
-            this.domain.getCurrentSampleSizeIndex.bind(this.domain),
-            this.domain.setCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
-            this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentSelectedIndex.bind(this.domain)
-        )
+        this.loadData();
+    }
+
+    async loadData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.planCode && this.domain.currentSelectedRecord.businessUnit) {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
+            await this.changeRecordTo(this.domain.currentSelectedRecord);
         } else {
             this.domain.originalSizeGridData = [];
             this.domain.sampleMethodToSampleSizeListData = [];
@@ -99,34 +74,17 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             this.domain.currentSampleSizeRecord = null;
             this.domain.currentSampleMethodToSampleSizeGridResults = [];
         }
-    }
-
-    loadGridData() {
-        /* let sampleMethodToSampleSizeListData;
-        if (this.domain.sampleMethodToSampleSizeListData) {
-            sampleMethodToSampleSizeListData = this.domain.sampleMethodToSampleSizeListData;
-        } else {
-            sampleMethodToSampleSizeListData = [];
-        } */
+        this.updateDataSource();
         this.sampleSizeGridConfig = this.getListGridConfig();
-        /* this.mapSource = new DevExpress.data.DataSource({
-            "store":    sampleMethodToSampleSizeListData.slice(),
-            "paginate": false
-        }); */
-        /* this.timeout(() => {
-            getGridInstance(this.sampleSizeGridContainer).refresh();
-            getGridInstance(this.sampleSizeGridContainer).repaint();
-        }, 0); */
     }
 
-    changeRecordTo(record: GSamplePlans) {
+    async changeRecordTo(record: GSamplePlans) {
         this.gridcanedit = !this.domain.screenReadOnly && (record && record.tipDefault && record.tipDefault != 'T');
         let params: GetSampleMethodToSampleSizeListRequestDTO = {
             "planCode":     record.planCode,
             "businessUnit": record.businessUnit
         };
-        this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params)
-        .subscribe(data => {
+        await this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params).toPromise().then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -135,17 +93,25 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                 this.domain.currentSampleSizeIndex = 0;
                 this.domain.currentSampleSizeRecord = null;
                 this.domain.currentSampleMethodToSampleSizeGridResults = [];
-                // this.loadGridData();
-                this.sampleSizeGridConfig = this.getListGridConfig();
             }
         });
     }
 
+    updateDataSource() {
+        this.sampleSizeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalSizeGridData.bind(this.domain),
+            this.domain.getCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
+            this.domain.getCurrentSampleSizeRecord.bind(this.domain),
+            this.domain.getCurrentSampleSizeIndex.bind(this.domain),
+            this.domain.setCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
+            this.domain.setCurrentSampleSizeRecord.bind(this.domain),
+            this.domain.setCurrentSampleSizeIndex.bind(this.domain)
+        );
+    }
+
     changeSelectedRow() {
         let sampleSizeGridComponent = this.domain.sampleSizeGridComponent.getGridInstance();
-        // let dataGrid = getGridInstance(this.sampleSizeGridContainer);
         sampleSizeGridComponent.selectRows(this.domain.currentSampleSizeRecord as any[], false);
-        // dataGrid.selectRows([ this.domain.currentSelectedSizeRecord ], false);
     }
 
     getListGridConfig(): TipGridConfig<any> {
@@ -160,13 +126,10 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             "mode": 'infinite'
         };
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode": 'cell',
+            "allowUpdating": this.gridcanedit
         };
         gridConfig.height = 500;
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'results',
-            'editing.allowUpdating': 'gridcanedit'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -200,11 +163,6 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                     };
                 }
             });
-        };
-        gridConfig.onEditorPreparing = (e) => {
-            // if(e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord)) {
-            //     e.cancel = true;
-            // }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info("onEditingStart: ", e);
@@ -332,12 +290,12 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             } else {
                 this.domain.originalSizeGridData = data.aqlSampleList;
                 this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
-                this.loadGridData();
                 if (this.domain.currentSampleSizeIndex > 0) {
                     this.domain.currentSampleSizeIndex--;
                 }
                 this.domain.currentSampleSizeRecord = this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex];
                 this.clearDomainFlags();
+                this.updateDataSource();
             }
         });
     }
@@ -359,23 +317,17 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
-        this.domain.sampleMethodToSampleSizeListData.push(newRecord);
+        this.domain.originalSizeGridData.push(newRecord);
         this.domain.currentSampleSizeRecord = newRecord;
-        this.loadGridData();
         this.domain.currentSampleSizeIndex = this.domain.currentSampleMethodToSampleSizeGridResults.findIndex(record => record.gAqlSamplePk === this.domain.currentSampleSizeRecord.gAqlSamplePk);
         this.domain.sampleSizeGridComponent.getGridInstance().selectRows(newRecord as any[], false);
-        /* this.timeout(() => {
-            this.domain.currentSizeRecordIndex = this.domain.currentSampleMethodToSampleSizeGridResults.indexOf(this.domain.currentSelectedSizeRecord);
-            getGridInstance(this.sampleSizeGridContainer).selectRows(newRecord, false);
-        }, 0); */
     }
 
     cancelChangesSize(): void {
         this.clearDomainFlags();
-        this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
+        this.domain.originalSizeGridData = lodash.cloneDeep(this.domain.sampleMethodToSampleSizeListData);
         this.domain.currentSampleSizeRecord = {};
         this.domain.currentSampleSizeIndex = 0;
-        this.loadGridData();
     }
 
     clearDomainFlags(): void {
@@ -407,22 +359,17 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                     let index = this.domain.currentSampleMethodToSampleSizeGridResults.indexOf(this.domain.currentSampleSizeRecord);
                     if (data.message == "PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING" ||
                        data.message == "A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER") {
-                        // getGridInstance(this.sampleSizeGridContainer).editCell(index, 'aql');
                         this.domain.sampleSizeGridComponent.getGridInstance().editCell(index, 'aql');
                     } else if (data.message == "PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING") {
-                        // getGridInstance(this.sampleSizeGridContainer).editCell(index, 'sampleCode');
                         this.domain.sampleSizeGridComponent.getGridInstance().editCell(index, 'sampleCode');
                     }
                 });
             } else {
                 this.domain.originalSizeGridData = data.aqlSampleList;
                 this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
-                this.loadGridData();
                 this.domain.currentSampleSizeRecord = this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex];
                 this.clearDomainFlags();
-                /* this.timeout(() => {
-                    this.clearDomainFlags();
-                }, 0); */
+                this.updateDataSource();
             }
         });
     }
