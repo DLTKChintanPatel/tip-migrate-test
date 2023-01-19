@@ -4,4 +4,5 @@ export interface GTaskPlanTemplateUpperResponseDTO extends BaseDTO {
     taskTemplate?: GTaskPlanTemplateUpper;
     isNew?: boolean;
     businessUnit?: string;
+    isReactivating?: boolean;
 }
