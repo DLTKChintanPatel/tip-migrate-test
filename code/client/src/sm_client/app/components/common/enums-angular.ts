@@ -798,6 +798,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   OPERATION_TO_COMMON_LIST_GRID_CONTAINER = 'operationToCommonListGridContainer',
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
 
+  // GT > Program to Notification Group Relation
+  PROGRAM_TO_NOTIFICATION_GROUP_GRID_CONTAINER = "programToNotificationGridContainer",
+  PROGRAM_TO_NOTIFICATION_GROUP_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
+  PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
+  PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

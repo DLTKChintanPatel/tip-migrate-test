@@ -1372,7 +1372,9 @@ import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
 import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
 import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
 import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
-
+import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
+import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
+import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5788,5 +5790,16 @@ export class AngularDataService {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
 
+    getProgramToLoginRelList(params: GtProgramToLoginRequestDTO) {
+        return this.doPut<GtProgramToLoginResponseListDTO>('cm/getProgramToLogin', params);
+    }
+
+    saveUpdateProgramToLoginRelList(params: GtProgramToLoginRequestListDTO) {
+        return this.doPut<GtProgramToLoginResponseListDTO>('cm/saveorUpdateProgramToLoginRelation', params);
+    }
+
+    deleteGtProgramToLoginRel(params: GtProgramToLoginRequestDTO) {
+        return this.doPut<ResultDTO>('cm/deleteGtProgramToLoginRel', params);
+    }
 }
 
