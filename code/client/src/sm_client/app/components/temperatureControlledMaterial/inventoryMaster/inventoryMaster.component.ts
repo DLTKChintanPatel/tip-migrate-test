@@ -103,7 +103,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.getImSetup();
-        this.getPwAdmin();
+        this.getPwAdmin(); //TODO:
         this.activate();
         this.setAccess();
         this.getActiveStatuses();

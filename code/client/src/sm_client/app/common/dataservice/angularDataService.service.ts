@@ -5799,10 +5799,6 @@ export class AngularDataService {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
 
-    getModuleSetupData(params: ModuleSetupRequestDTO) {
-        return this.doPut<BaseDTO>('getmodulesetupdata', params);
-    }
-
     saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {
         return this.doPut<TCMInventorySaveOrUpdateResponseDTO>('tcm/saveOrUpdateInventory', params);
     }
@@ -5833,6 +5829,10 @@ export class AngularDataService {
 
     getModuleSetupDataForTCM(params: ModuleSetupRequestDTO) {
         return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    massUpdateInventoryList(params: any) {
+        return this.doPut<any>('tcm/massUpdateInventoryList', params);
     }
 }
 

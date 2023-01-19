@@ -10,6 +10,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { InventoryMasterListModule } from "./inventoryMasterList/inventoryMasterList.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         TipDownloadFileModule,
         DxTextBoxModule,
         TipAuditTrailModule,
+        InventoryMasterListModule,
     ],
     declarations: [InventoryMasterComponent]
 })
