@@ -78,22 +78,36 @@
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.APPROVAL_GROUP }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personOnlyFindForm" value="apprGroup" checked> {{ lang.APPROVAL_GROUP }}
+                            <input type="radio" [(ngModel)]="searchBy" value="apprGroup" checked> {{ lang.APPROVAL_GROUP }}
                         </label>
                     </div>
                 </div>
                 <div class="row ">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.COMMODITY_CODE }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
+                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personAndApprovalOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personOnlyFindForm" value="endUsePartOrModelNum"> {{
+                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
                             lang.END_USE_PART_MODEL_NUM }}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-5 ">
+                        <label attr.title="{{lang.SUPPLIER }}" class="fixed-length">
+                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "emptySupplier()" value="supplier"> {{ lang.SUPPLIER }}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-5 ">
+                        <label attr.title="{{lang.CUSTOMER_CONTACT }}" class="fixed-length">
+                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "emptySupplier()" (click)="clickCustomContact()"  value="customerContact"> {{ lang.CUSTOMER_CONTACT }}
                         </label>
                     </div>
                 </div>
@@ -176,6 +190,29 @@
                             <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.description" name="description" autocomplete="off">
                         </div>
                     </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                        </div>
+                        <div class="col-sm-7 input-group">
+                            <button type="button" class="btn btn-primary" (click)="clickAddSupplier()" [disabled]="emptySupplier() || restrictedUser()" attr.title="{lang.ADD_SUPPLIER}}">{{lang.ADD_SUPPLIER }}</button>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label attr.title="{lang.SUPPLIER_NUMBER }}" class="fixed-length">{{lang.SUPPLIER_NUMBER }}</label>
+                        </div>
+                        <div class="col-sm-7 input-group">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.approvalsSupplierNumber"  name="none" autocomplete="off" readonly><span (click)="clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label attr.title="{lang.SITE_CODE }}" class="fixed-length">{{lang.SITE_CODE }}</label>
+                        </div>
+                        <div class="col-sm-7 input-group">
+                            <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.approvalsSiteCode"  name="none" autocomplete="off" readonly>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="col-sm-12 " *ngIf="searchBy == 'commCode'"> 
@@ -209,6 +246,76 @@
                     </div>
                     <div class="col-sm-8">
                         <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.title"  name="title" autocomplete="off">                                    
+                    </div>
+                </div>
+                <div class="col-sm-12 " *ngIf="searchBy == 'supplier'">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.SUPPLIER_NUMBER }}" class="fixed-length">{{lang.SUPPLIER_NUMBER }}</label>
+                        </div>
+                        <div class="col-sm-6 input-group">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.supplier"  name="none" autocomplete="off" readonly>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.SITE_CODE }}" class="fixed-length">{{lang.SITE_CODE }}</label>
+                        </div>
+                        <div class="col-sm-6 input-group">
+                            <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.siteCode"  name="none" autocomplete="off" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 " *ngIf="searchBy == 'customerContact'"> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <label>{{ lang.SELECT_CONTACT_FOR_ASSIGNMENT }}</label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                        </div>
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.LOGIN_ID }}" class="fixed-length">{{lang.LOGIN_ID }}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.FIRST_NAME }}" class="fixed-length">{{lang.FIRST_NAME }}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.LAST_NAME }}" class="fixed-length">{{lang.LAST_NAME }}</label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.PRIMARY_CUSTOMER_CONTACT }}" class="fixed-length">
+                                <input type="radio" [(ngModel)]="assigneeFindForm.primaryOrSecondary" [disabled]="disablePrimary" value="primary"> {{ lang.PRIMARY_CUSTOMER_CONTACT }}
+                            </label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerLoginId" name="none" autocomplete="off" readonly>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerFirstName" name="none" autocomplete="off" readonly>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerLastName" name="none" autocomplete="off" readonly>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label attr.title="{{lang.SECONDARY_CUSTOMER_CONTACT }}" class="fixed-length">
+                                <input type="radio" [(ngModel)]="assigneeFindForm.primaryOrSecondary" [disabled]="disableSecondary" value="secondary"> {{ lang.SECONDARY_CUSTOMER_CONTACT }}
+                            </label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerLoginId" name="none" autocomplete="off" readonly>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerFirstName" name="none" autocomplete="off" readonly>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerLastName" name="none" autocomplete="off" readonly>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -255,6 +362,3 @@
 <tip-model-number-find-form
     [lang]="lang" (onOkClicked)="modelNumberGridClickOK($event)"> 
 </tip-model-number-find-form>
-
-
-

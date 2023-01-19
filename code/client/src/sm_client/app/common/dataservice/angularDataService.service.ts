@@ -2666,6 +2666,10 @@ export class AngularDataService {
         }
     }
 
+    getDefaultContactsWithNames(params: SupplierDefaultContactRequestDTO) {
+        return this.doPut<SupplierDefaultContactResponseDTO>('sm/getDefaultContactsWithNames', params).pipe(map(response => response.body));
+    }
+
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
     }
