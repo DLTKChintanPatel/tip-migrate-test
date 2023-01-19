@@ -1,24 +1,24 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly || (vm.userData.businessUnit != vm.domain.currentSelectedProcessRecord.businessUnit)" ng-click="vm.openCommonCriteriaFormMultiple()">Insert Multiple</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || (userData.businessUnit != domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFormMultiple()">Insert Multiple</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly || (vm.userData.businessUnit != vm.domain.currentSelectedProcessRecord.businessUnit)"
-                        ng-click="vm.addRelation()">
+                <button class="btn" [attr.title]="vari[0].NEW" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || (userData.businessUnit != domain.currentSelectedRecord.businessUnit)"
+                        (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton || vm.gridData.length == 0"
-                        ng-click="vm.openDeleteRelationConfirmation()">
+                <button class="btn" [attr.title]="vari[0].DELETE" [disabled]="domain.relationDataEdited == true  || domain.isViewOnly() || disableDeleteButton || ipProcessToCommonCritGridData.length == 0"
+                        (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly"
-                        ng-click="vm.saveRelationChanges()">
+                <button class="btn" [attr.title]="vari[0].SAVE" [disabled]="domain.relationDataEdited == false || domain.isViewOnly()"
+                        (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly"
-                        ng-mousedown="vm.cancelRelationChanges()">
+                <button class="btn" [attr.title]="vari[0].CANCEL" [disabled]="domain.relationDataEdited == false || domain.isViewOnly()"
+                        (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -26,20 +26,68 @@
     </div>
     <div class="row">        
         <div class="col-xs-12">
-            <tipgrid
-                gridcontainer="vm.gridContainer"
-                gridconfig="vm.gridConfig"
-                results="vm.gridData"
-                stategenericname="vm.gridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
-                lang="vm.vari[0]"
-                securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular
+                [gridContainer]="ipProcessToCommonRelationGridContainer"
+                [gridConfig]="ipProcessToCommonRelationGridConfig"
+                [results]="ipProcessToCommonCritGridData"
+                [gridHelper]="ipProcessToCommonRelationGridListHelper"
+                [stateGenericName]="ipProcessToCommonRelationGridGenericName"
+                [templates]="[
+                    {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
+                    {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate},
+                    {templateName: 'wareHouseViewTemplate', template: wareHouseViewTemplate},
+                    {templateName: 'wareHouseEditTemplate', template: wareHouseEditTemplate}
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
-<tipcommoncriteriafindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipcommoncriteriafindform>
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
+
+
+<ng-template #critCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.criteriaCode}}
+        <i *ngIf="showFindForms()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCriteriaFindFormSingle(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #critCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.criteriaCode" [maxLength]="20" (onValueChanged)="onCriteriaCodeValueChanged($event, options)"
+            [inputAttr]="{'style': 'text-transform: uppercase'}">   
+        </dx-text-box>
+        <i *ngIf="showFindForms()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCriteriaFindFormSingle(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #wareHouseViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.warehouse}}
+        <i *ngIf="showFindForms()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openWarehouseFindFormModal()">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #wareHouseEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.warehouse" [maxLength]="8" (onValueChanged)="onWarehouseValueChanged($event, options)"
+            [inputAttr]="{'style': 'text-transform: uppercase'}">   
+        </dx-text-box>
+        <i *ngIf="showFindForms()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openWarehouseFindFormModal()">
+        </i>
+    </div>
+</ng-template>
+
+<tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindFormComponent.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-warehouse-find-form [lang]="vari[0]" *ngIf="warehouseFindFormComponent.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>

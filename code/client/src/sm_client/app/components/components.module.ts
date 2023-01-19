@@ -76,12 +76,17 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
+import { ProcessToCommonRelationModule } from "./processToCommonRelation/processToCommonRelation.module";
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
+import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
+import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
+import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
+import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 
 @NgModule({
   imports: [
@@ -161,12 +166,19 @@ import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCo
     NcReportsModule,
     SnReportsModule,
     DmDepartmentToApprovalRelationModule,
+    ProcessToCommonRelationModule,
+    DmDepartmentToApprovalRelationModule,
   SupplierManagementModule,
  CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
-    ProcedureToCommonRelationModule
+    ProcedureToCommonRelationModule,
+RiDefaultCriteriaModule,
+RiDefaultCriteriaModule,
+    IpTypeParamsModule,
+    OperationToCommonRelationModule,
+     MotdModule,
   ],
   entryComponents: []
 })
