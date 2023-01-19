@@ -217,7 +217,7 @@ let appModule = angular.module( 'app', [
     .config( [ '$httpProvider', ConfigureHttpProvider ] )
     .config(function ($httpProvider)  
     {  
-        $httpProvider.interceptors.push(requestInterceptor);  
+        // $httpProvider.interceptors.push(requestInterceptor);  
     })
     .directive( 'app', AppComponent )
     .directive( 'ngEnter', function () {
