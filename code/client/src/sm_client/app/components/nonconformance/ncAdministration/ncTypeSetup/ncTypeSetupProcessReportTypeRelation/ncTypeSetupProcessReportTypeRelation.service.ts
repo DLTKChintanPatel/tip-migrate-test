@@ -177,6 +177,20 @@ export class NcTypeSetupProcessReportTypeRelationService implements RelationTabS
                 "caption":      lang.WHO_MODIFIED,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ExportClassificationFindFormService } from './exportClassificationFindForm.service';
+import { AcExportClassification } from 'src/sm_client/app/common/dataservice/domain/acExportClassification.model';
 
 @Component({
   selector: 'tip-export-classification-find-form',
@@ -17,7 +18,7 @@ import { ExportClassificationFindFormService } from './exportClassificationFindF
 
 export class ExportClassificationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<AcExportClassificationFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: ExportClassificationFindFormDataType;
     dataService: DataService;
@@ -25,7 +26,7 @@ export class ExportClassificationFindFormComponent implements OnInit {
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     exportClassificationFindFormService: ExportClassificationFindFormService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<AcExportClassification> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -117,3 +118,5 @@ type ExportClassificationFindFormDataType = {
     description?: string;
 
 }
+
+export type AcExportClassificationFindFormEvent = AcExportClassification[];

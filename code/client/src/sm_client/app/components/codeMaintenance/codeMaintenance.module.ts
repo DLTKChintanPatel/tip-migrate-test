@@ -117,6 +117,9 @@ import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module"
 import { GtOverdueAssetsModule } from "./gtOverdueAssets/gtOverdueAssets.module";
 import { GtPmHistoryModule } from "./gtPmHistory/gtPmHistory.module";
 import { WarehouseModule } from "./warehouse/warehouse.module";
+import { RepairOrderModule } from "./repairOrder/repairOrder.module";
+import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
+import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
 
 
 
@@ -239,6 +242,9 @@ import { WarehouseModule } from "./warehouse/warehouse.module";
     ReorderPointModule,
     GtOverdueAssetsModule,
     GtPmHistoryModule,
+    RepairOrderModule,
+    ExportLicenseModule,
+    PopupCodeSetupModule
   ],
   entryComponents: []
 })

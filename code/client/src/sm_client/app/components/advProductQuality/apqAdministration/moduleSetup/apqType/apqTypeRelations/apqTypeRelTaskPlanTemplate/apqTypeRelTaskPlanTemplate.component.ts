@@ -150,6 +150,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
         if (selectedRows && selectedRows[0] && selectedRows[0].templateName) {
             this.selectedRelation.templateName = selectedRows[0].templateName;
             this.selectedRelation.templateDesc = selectedRows[0].templateDesc;
+            this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
             this.domain.relationDataEdited = true;
         }
     }

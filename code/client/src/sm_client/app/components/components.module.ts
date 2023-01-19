@@ -71,16 +71,23 @@ import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGe
 import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
+import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.module";
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
+import { ProcessToCommonRelationModule } from "./processToCommonRelation/processToCommonRelation.module";
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
+import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
+import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
+import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
+import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
+import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 
 @NgModule({
   imports: [
@@ -155,9 +162,12 @@ import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.mod
     TcSessionVariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
+    RepairOrderModule,
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
+    DmDepartmentToApprovalRelationModule,
+    ProcessToCommonRelationModule,
     DmDepartmentToApprovalRelationModule,
   SupplierManagementModule,
  CommodityToCommonRelationModule,
@@ -165,6 +175,12 @@ import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.mod
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
     IpSkipLotModule,
+    ProcedureToCommonRelationModule,
+RiDefaultCriteriaModule,
+RiDefaultCriteriaModule,
+    IpTypeParamsModule,
+    OperationToCommonRelationModule,
+     MotdModule,
   ],
   entryComponents: []
 })

@@ -1,116 +1,29 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-3">
-            <h4>{{ vm.vari[0].EXPORT_LICENSE}}</h4>
-        </div>
-        <div class="col-sm-3">
-            <span ng-if="vm.domain.currentSelectedRecord.rstatus == 'I' && !vm.domain.viewOnly">
-                <button class="btn btn-primary btn-md" type="button" ng-disabled="vm.domain.accessType != 'E' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.reactivate()">{{vm.vari[0].REACTIVATE}}</button>
-            </span>
-        </div>
-        <div class="col-md-5 col-sm-6">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.createNewDisable || vm.domain.viewOnly || vm.domain.accessType != 'E' || !(vm.userData.menuAccessMap.ACfrmExportLicense330 && vm.userData.menuAccessMap.ACfrmExportLicense330.accessType == 'E')" ng-click="vm.createNewRecord()"><i
-                    class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.deleteDisable || vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.accessType != 'E' || !(vm.userData.menuAccessMap.ACfrmExportLicense330 && vm.userData.menuAccessMap.ACfrmExportLicense330.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.deleteWarning()"><i
-                    class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i
-                    class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-mousedown="vm.cancelData()"><i
-                    class="glyphicon glyphicon-remove noMargin"></i></button>
-        </div>
+<tip-code-maintenance titleLabel="EXPORT_LICENSE" [lang]="vari[0]" [domain]="domain">
 
+    <div headerFields>
+        <div class="row">
+            <div class="col-md-2 col-sm-2">
+                <label style="float: right;">{{ vari[0].EXPORT_LICENSE}}</label>
+            </div>
+            <div class="col-md-3 col-sm-4">
+                <input type="text" class="form-control" [ngModel]="domain.record.exportLicense" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', '806bbb2a561e1f3d63a1621fccfdbc157c45d68857cd671a460c8a830d6744f2:0')" >
+            </div>
+            <div class="col-md-3 col-sm-2">
+                <label style="float: right;">{{ vari[0].EXPORT_LICENSE_DESC}}</label>
+            </div>
+            <div class="col-md-3 col-sm-4">
+                <input type="text" class="form-control" [ngModel]="domain.record.exportLicenseDesc" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].EXPORT_LICENSE_DESC, 'Description', '806bbb2a561e1f3d63a1621fccfdbc157c45d68857cd671a460c8a830d6744f2:1')">
+            </div>
+        </div>
     </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-2 col-sm-2">
-            <label style="float: right;">{{ vm.vari[0].EXPORT_LICENSE}}</label>
-        </div>
-        <div class="col-md-3 col-sm-4">
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_LICENSE, 'Export_License', '806bbb2a561e1f3d63a1621fccfdbc157c45d68857cd671a460c8a830d6744f2:0')" >
-        </div>
-        <div class="col-md-3 col-sm-2">
-            <label style="float: right;">{{ vm.vari[0].EXPORT_LICENSE_DESC}}</label>
-        </div>
-        <div class="col-md-3 col-sm-4">
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_LICENSE_DESC, 'Description', '806bbb2a561e1f3d63a1621fccfdbc157c45d68857cd671a460c8a830d6744f2:1')">
-        </div>
-    </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="query" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.exportlicense.exportlicensequery"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li id="list" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.exportlicense.exportlicensegridview"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li id="formview" role="presentation" ui-sref-active="active" ng-show="vm.userData.menuAccessMap.ACfrmExportLicense330 && vm.userData.menuAccessMap.ACfrmExportLicense330.accessType != 'N'">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" class="inner_tab wrap-lablel" ui-sref="app.exportlicense.exportlicenseformview"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].EXPORT_LICENSE}}
-                </a>
-            </li>
-            <li id="partNumberRel" role="presentation" ui-sref-active="active" ng-show="vm.userData.menuAccessMap.ACtsPartNumber746 && vm.userData.menuAccessMap.ACtsPartNumber746.accessType != 'N'">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.exportlicense.exportlicensepartnumberrel"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PART_NUMBER_RELATION}}
-                </a>
-            </li>
-            <li id="LoginIdRel" role="presentation" ui-sref-active="active" ng-show="vm.userData.menuAccessMap.ACtsLoginID746 && vm.userData.menuAccessMap.ACtsLoginID746.accessType != 'N'">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.exportlicense.exportlicenseloginidrel"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="CountryCodeRel" role="presentation" ui-sref-active="active" ng-show="vm.userData.menuAccessMap.ACtsCountryCode746 && vm.userData.menuAccessMap.ACtsCountryCode746.accessType != 'N'">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].COUNTRY_CODE_REL}}" class="inner_tab wrap-lablel" ui-sref="app.exportlicense.exportlicensecountrycoderel"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].COUNTRY_CODE_REL}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" statusFieldName="RStatus"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-<div class="modal" id="elWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
 
-<!-- Warning YES NO Modal -->
-<div class="modal" id="elWarningYesNoMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-deafult" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickNoSoftWarning()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickYesSoftWarning()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+</tip-code-maintenance>
