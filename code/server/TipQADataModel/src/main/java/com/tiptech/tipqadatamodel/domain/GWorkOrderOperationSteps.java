@@ -74,6 +74,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     }
 
     public GWorkOrderOperationSteps() {
+        super();
     }
 
 
