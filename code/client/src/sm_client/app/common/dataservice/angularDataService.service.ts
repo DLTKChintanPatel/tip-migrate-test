@@ -1370,6 +1370,8 @@ import { GtAllPwadminReqDTO } from './dto/gtAllPwadminReqDTO.model';
 import { GtAllPwadminRespDTO } from './dto/gtAllPwadminRespDTO.model';
 import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
 import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
+import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
+import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5522,6 +5524,18 @@ export class AngularDataService {
 
     getAgentServers() {
         return this.doPut<AgentServersResponseDTO>('interface/getAgentServers');
+    }
+
+    queryViewAllocations(params: QueryRequestDTO) {
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/getViewAllocationQueryList', params);    
+    }
+
+    massUpdateViewAllocationList(params: MaterialExpirSupOverrideRequestDTO) {
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/massUpdateViewAllocationList', params);    
+    }
+
+    getModuleSetupData(params) {
+        return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
     getLoginIdDetailList(params: LoginIdDetailListDTO) {

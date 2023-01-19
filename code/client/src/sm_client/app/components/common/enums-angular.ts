@@ -741,7 +741,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer",
   RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName",
 
-  // MD > Factory to Operation Relation
+  // View Allocations
+  VIEW_ALLOCATIONS_GRID_CONTAINER = 'viewAllocationsGridContainer',
+  VIEW_ALLOCATIONS_GRID_GENERIC_NAME = 'viewAllocationsGridGenericName',
+  MATERIAL_EXP_VIEW_OVER_GRID_CONTAINER = "materialExpViewOverGridContainer",
+  MATERIAL_EXP_VIEW_OVER_GRID_GENERIC_NAME = "materialExpViewOverGridContainer",
+  VIEW_ALLOCATIONS_MASS_UPDATE_GRID_CONTAINER = 'viewAllocMassUpdateGridContainer',
+  VIEW_ALLOCATIONS_MASS_UPDATE_GRID_GENERIC_NAME = 'viewAlloMassUpdateGridGenericName',
+
+  // GT > Procedure to common Relation
   PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_CONTAINER = 'procedureToCommonRelProcedureGridContainer',
   PROCEDURE_TO_COMMON_REL_PROCEDURE_GRID_GENERIC_NAME = 'procedureToCommonRelProcedureGridGenericName',
   PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER = 'procedureToCommonRelCommonRelationGridContainer',
