@@ -18,6 +18,7 @@ import { upgradeModule } from "@uirouter/angular-hybrid";
 import { downgradeComponent } from '@angular/upgrade/static';
 import { environment } from 'src/environments/environment';
 import { EncryptDecryptService } from './sharedTools/encryptdecrypt.service'
+import { isNullOrUndefined } from './utils/objectUtils';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -35,7 +36,9 @@ var requestInterceptor = function ($q)
 {  
     let ExcludeURLList = [
         "/sm/login", 
-        "/api/" 
+        "/api/",
+        "template/modal/backdrop.html",
+        "template/modal/window.html"
     ];
    
     const encryptDecryptService = new EncryptDecryptService();
@@ -45,6 +48,10 @@ var requestInterceptor = function ($q)
         {  
             let body = config.data;
             requestUrl = config.url;
+
+            if (isNullOrUndefined(body)) {
+                body = "{}";
+            } 
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
