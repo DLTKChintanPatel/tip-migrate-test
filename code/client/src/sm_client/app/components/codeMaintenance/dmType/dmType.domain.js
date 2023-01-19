@@ -25,7 +25,7 @@ class dmTypeDomain {
         this.originalGridData = [];
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponent= [];
         this.saveDataWarningModalActive = false;
     }
 

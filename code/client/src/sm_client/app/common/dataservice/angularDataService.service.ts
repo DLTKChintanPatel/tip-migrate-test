@@ -123,7 +123,8 @@ import { ProcessCodeListResponseDTO } from './dto/processCodeListResponseDTO.mod
 import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.model';
 import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
 import { ClassCodeListRequestDTO } from './dto/classCodeListRequestDTO.model';
-import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
+import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';0
+
 import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
 import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';
 import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
@@ -1067,6 +1068,7 @@ import { NcActionHistoryRequestDTO } from './dto/ncActionHistoryRequestDTO.model
 import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
 import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
 import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
+import { DmTypeResponseDTO } from './dto/dmTypeResponseDTO.model';
 import { GetWarehouseListRequestDTO } from './dto/getWarehouseListRequestDTO.model';
 import { GetWarehouseListResponseDTO } from './dto/getWarehouseListResponseDTO.model';
 import { SaveWarehouseRecordRequestDTO } from './dto/saveWarehouseRecordRequestDTO.model';
@@ -1331,6 +1333,18 @@ import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffRes
 import { DMTypeRespListResponseDTO } from './dto/dMTypeRespListResponseDTO.model';
 import { DmTypeHistoryRequestDTO } from './dto/dmTypeHistoryRequestDTO.model';
 import { DmTypeHistoryResponseDTO } from './dto/dmTypeHistoryResponseDTO.model';
+import { DmProcessReport } from './domain/dmProcessReport.model';
+import { DmTypePageHeaderRequestDTO } from './domain/dmTypePageHeaderRequestDTO.model';
+import { DmTypeToAprovals } from './domain/dmTypeToAprovals.model';
+import { DmTypeToCatRel } from './domain/dmTypeToCatRel.model';
+import { DmProcessReportRequestDTO } from './dto/dmProcessReportRequestDTO.model';
+import { DmProcessReportResponseDTO } from './dto/dmProcessReportResponseDTO.model';
+import { DmTypeDeleteRequestDTO } from './dto/dmTypeDeleteRequestDTO.model';
+import { DmTypeToAprovalsRequestDTO } from './dto/dmTypeToAprovalsRequestDTO.model';
+import { DmTypeToAprovalsResponseDTO } from './dto/dmTypeToAprovalsResponseDTO.model';
+import { DmTypeToCatRelRequestDTO } from './dto/dmTypeToCatRelRequestDTO.model';
+import { DmTypeToCategoryRelRequestDTO } from './dto/dmTypeToCategoryRelRequestDTO.model';
+import { StringListResponseDTO } from './dto/stringListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5586,5 +5600,49 @@ export class AngularDataService {
 
     getDmTypeHistoryList(params: DmTypeHistoryRequestDTO) {
         return this.doPut<DmTypeHistoryResponseDTO>("dm/getDmTypeHistoryList", params);
+    }
+
+    saveOrUpdateDmType(params: DmTypePageHeaderRequestDTO) {
+        return this.doPut<DmTypeResponseDTO>("dm/saveOrUpdateDmType", params);
+    }
+
+    deleteDmType(params: DmTypeDeleteRequestDTO) {
+        return this.doPut<ResultDTO>("dm/deleteDmType", params);
+    }
+
+    getDmProcessHeaderList(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<StringListResponseDTO>('dm/getDmProcessHeaderList', params);
+    }
+
+    deleteDmHeaderPage(params: DmProcessReport) {
+        return this.doPut<ResultDTO>('dm/deleteDmProcessReport', params);
+    }
+
+    saveUpdateDmHeaderPage(params: DmProcessReportRequestDTO) {
+        return this.doPut<DmProcessReportResponseDTO>('dm/saveOrUpdateDmProcessReport', params);
+    }
+
+    saveOrUpdateDmTypeToApprovals(params: DmTypeToAprovalsRequestDTO) {
+        return this.doPut<ResultDTO>("dm/saveOrUpdateDmTypeToApprovals", params);
+    }
+
+    getDmTypeToAprovalsList(params: DmTypeRequestDTO) {
+        return this.doPut<DmTypeToAprovalsResponseDTO>("dm/getDmTypeToAprovalsList", params);
+    }
+
+    saveOrUpdateDmTypeToCatRel(params: DmTypeToCatRelRequestDTO) {
+        return this.doPut<ResultDTO>("dm/saveOrUpdateDmTypeToCatRel", params);
+    }
+
+    deleteDmTypeToCatRel(params: DmTypeToCatRel) {
+        return this.doPut<ResultDTO>("dm/deleteDmTypeToCatRel", params);
+    }
+
+    getDmTypeToCatRelList(params: DmTypeRequestDTO) {
+        return this.doPut<DmTypeToCategoryRelRequestDTO[]>("dm/getDmTypeToCatRelList", params);
+    }
+
+    deleteDmTypeToApprovals(params: DmTypeToAprovals) {
+        return this.doPut<ResultDTO>("dm/deleteDmTypeToApprovals", params);
     }
 }

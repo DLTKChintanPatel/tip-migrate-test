@@ -4,13 +4,21 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import lodash from 'lodash';
+import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
 
 export type NcTypeDomainEventTypes = 
-    'RECORD_CHANGED' |
+    'SELECTED_ROW_CHANGED' |
     'CANCEL_DATA' |
-    'NC_SHOW_HISTORY_CHANGED' | 
+    'RECORD_CHANGED' |
     'UI_CONFIG_LANGUAGE_CHANGED' |
     'SAVE_CONFIGURATION';
+
+export interface ExtendedDmType extends Omit<DmTypeHist, "revisionDate"> {
+    revisionDate?: string|Date;
+    requireCompleteCmRecord?: string;
+}
 
 @Injectable({
     providedIn: 'root',
@@ -23,8 +31,8 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     deleteDisable: boolean;
     saveDataDisable: boolean;
     localizationService: LocalizationService;
-    dmType: any;
-    editedDMType: any;
+    dmType: ExtendedDmType;
+    editedDMType: ExtendedDmType;
     dmTypeHist: any;
     dmTypeNameList: any[];
     edited: boolean;
@@ -36,9 +44,12 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     originalGridData: any[];
     dmTypeListGridData: any[];
     validNotificationTemplate: boolean;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarComponent: TipAttachmentBarComponent[];
     saveDataWarningModalActive: boolean;
     relationDataEdited: boolean;
+    dmTypeOriginal: any;
+    currentRecordIndex: number;
+    accessType: string;
     
     constructor() {
         super();
@@ -53,7 +64,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear() {
+    clear(): void {
         this.screenIsViewOnly = false;
         this.createNewDisable = false;
         this.deleteDisable = false;
@@ -72,8 +83,9 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.originalGridData = [];
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponent = [];
         this.saveDataWarningModalActive = false;
+        this.currentRecordIndex = -1;
     }
     
     /**Call on new DM Type creation */
@@ -160,7 +172,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "editDocRevisionWoReverse":  "F",
             "activeViewReleasedNoti":    "F",
             "requireCompleteCmRecord":   "F",
-            "dmTypeExt":                 {
+            "dmTypeExtHist":                 {
                 "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
                 "notiTempltWarnUser":   'Default DM Escalation Template',
                 "notiTempltEscalation": 'Default DM Escalation Template',
@@ -174,14 +186,14 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
 
     setDMType(dmType: any): void {
         this.dmType = dmType;
-        this.dmTypeOriginal = angular.copy( dmType );
+        this.dmTypeOriginal = lodash.cloneDeep( dmType );
         this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
     }
 
     resetDMType() {
-        this.dmType = angular.copy(this.dmTypeOriginal);
+        this.dmType = lodash.cloneDeep(this.dmTypeOriginal);
         this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
@@ -190,54 +202,14 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     }
 
     //used to set message on save
-    setEditedDMType(param, value) {
+    setEditedDMType(param: string, value: any): void {
         this.editedDMType[param] = value;
         this.edited = true;
         this.saveDataDisable = false;
     }
 
-    setDMTypeAndEditedType(param, value) {
+    setDMTypeAndEditedType(param: string, value: any): void {
         this.dmType[param] = value;
         this.setEditedDMType(param, value);
-    }
-
-    //if a param change needs to be called outside the current controller, the method is extended here.
-    //ex: "activation/general activation -- WCL - waiting close" disables activation/auto-assign/task plan,
-    //which in turn alters assignAuthorAfterTaskplan in activation/generalActivation
-    autoAssignTaskplanWclEdit() {
-        if (this.dmType.autoAssignTaskplanWcl == 'F' && this.dmType.assignAuthorAfterTaskplan == 'T') {
-            this.setDMTypeAndEditedType('assignAuthorAfterTaskplan', 'F');
-        }
-    }
-
-    getSaveDMTypeReqDto() {
-        let dmTypeReq = {};
-        dmTypeReq.dmTypePk = this.dmType.dmTypePk ? this.dmType.dmTypePk : 0;
-        dmTypeReq.typeCode = this.dmType.typeCode;
-        dmTypeReq.typeRev = this.dmType.typeRev;
-        dmTypeReq.businessUnit = this.dmType.businessUnit;
-        for (var prop in this.dmType) {
-            if (this.dmType[prop] != this.originalDMType[prop] ) {
-                dmTypeReq[prop] = this.dmType[prop];
-            }
-        }
-        let params = {
-            "dmType":    dmTypeReq,
-            "newDMType": dmTypeReq.dmTypePk ? false : true
-        };
-        return params;
-    }
-
-    saveDMTypeCallback( savedDMType, newDMType ) {
-        this.dmType = savedDMType;
-        if ( !newDMType ) {
-            this.dmTypeListGridData[this.currentRecordIndex] = savedDMType;
-        } else {
-            this.dmTypeListGridData.push( savedDMType );
-            this.currentRecordIndex = this.dmTypeListGridData.length - 1;
-        }
-        this.createNewDisable = false;
-        this.deleteDisable = false;
-        this.saveDataDisable = true;
     }
 }

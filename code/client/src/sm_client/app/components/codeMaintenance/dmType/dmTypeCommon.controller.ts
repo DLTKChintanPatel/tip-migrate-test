@@ -1,11 +1,89 @@
 'use strict';
 
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../baseComponent.controller";
+import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
+import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
+import { DmTypeService } from "./dmType.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { DmTypeDomain } from "./dmType.domain";
+import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
+    dmTypeService: DmTypeService;
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: DmTypeDomain;
+
     constructor(public name: string, domain: DomainInterface|null, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
     
+    deleteDMType(changeSelectedRow?: Function): void {
+        let params: DmTypeDeleteRequestDTO = {};
+        params.dmTypePk = this.domain.dmType.dmTypePk;
+        this.dmTypeService.deleteDmType(params).subscribe(data => {
+            if (!data.success) {
+                this.messageDialogBoxService.show(getVariMessage(this.vari, data.message ? data.message : "DELETE_FAILED"), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.domain.dmTypeListGridData && this.domain.dmTypeListGridData.length > 0) {
+                    let rowIndex = this.domain.dmTypeListGridData.indexOf(this.domain.dmType);
+                    if (rowIndex > -1) {
+                        this.domain.dmTypeListGridData.splice(rowIndex, 1);
+                    }
+                    let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmType.dmTypePk);
+                    if (index > -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    if (this.domain.originalGridData.length) {
+                        if (this.domain.currentRecordIndex > 0) {
+                            this.domain.currentRecordIndex--;
+                        } else {
+                            this.domain.currentRecordIndex = 0;
+                        }
+                        this.domain.setDMType(this.domain.dmTypeListGridData[this.domain.currentRecordIndex]);
+                        if (changeSelectedRow) {
+                            changeSelectedRow();
+                        }
+                    } else {
+                        this.domain.dmType = null;
+                    }
+                    this.uiRouter.stateService.go('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
+                }
+            }
+        });
+    }
+
+    checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
+        let goingToState = transitionInfo.goingToState;
+        if (!goingToState.includes("app.dmtype")) {
+            return true;
+        }
+        return false;
+    }
+
+    validateNotificationTemplate(field: string): Promise<void> {
+        this.domain.validNotificationTemplate = true;
+        if (!this.domain.dmType.dmTypeExtHist[field]) {
+            return;
+        }
+        let params = {
+            "moduleType":   'DM',
+            "businessUnit": this.userData.businessUnit
+        };
+        return firstValueFrom(this.dmTypeService.getNotificationTemplates(params)).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                for (let item of templateList) {
+                    if (this.domain.dmType.dmTypeExtHist[field] == item.description) {
+                        return;
+                    }
+                }
+                this.domain.validNotificationTemplate = false;
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
 }
