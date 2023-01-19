@@ -1,31 +1,38 @@
 // LINT_TAG 981CE7D76B0E7B7EAA24BFE85E9D93E917E0E8B40E98B2E810D55F01A0D71971
 'use strict';
+import { Injectable } from "@angular/core";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-class SampleMethodToSampleSizeListService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+export class SampleMethodToSampleSizeListService {
+    angularDataService: AngularDataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getListGridColumns(lang) {
-        let columns = [{
+    getListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
+        let columns: Array<TipGridColumn> = [{
                 alignment: 'center',
                 dataField: 'planCode',
-                caption: lang.SAMPLE_METHOD
+                caption: lang["SAMPLE_METHOD"]
             },
             {
                 alignment: 'center',
                 dataField: 'planName',
-                caption: lang.DESCRIPTION
+                caption: lang["DESCRIPTION"]
             },
             {
                 alignment: 'center',
                 dataField: 'planOrder',
-                caption: lang.DISPLAY_ORDER
+                caption: lang["DISPLAY_ORDER"]
             },
             {
                 alignment: 'center',
                 dataField: 'samplForRiTrace',
-                caption: lang.APPLIES_TO_RI,
+                caption: lang["APPLIES_TO_RI"],
                 calculateCellValue: (data) => {
                     if(data.samplForRiTrace == 'T' || data.samplForRiTrace == 'F') return data.samplForRiTrace;
                     return data.samplForRiTrace ? 'T' : 'F';
@@ -34,7 +41,7 @@ class SampleMethodToSampleSizeListService {
             {
                 alignment: 'center',
                 dataField: 'samplForIpTrace',
-                caption: lang.APPLIES_TO_IP,
+                caption: lang["APPLIES_TO_IP"],
                 calculateCellValue: (data) => {
                     if(data.samplForIpTrace == 'T' || data.samplForIpTrace == 'F') return data.samplForIpTrace;
                     return data.samplForIpTrace ? 'T' : 'F';
@@ -43,16 +50,9 @@ class SampleMethodToSampleSizeListService {
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang["BUSINESS_UNIT"]
             },
         ]
         return columns;
     }
-
-    static factory(dataService) {
-        return new SampleMethodToSampleSizeListService(dataService);
-    }
 }
-
-SampleMethodToSampleSizeListService.factory.$inject = ['dataService'];
-export default SampleMethodToSampleSizeListService;

@@ -120,6 +120,7 @@ import { WarehouseModule } from "./warehouse/warehouse.module";
 import { RepairOrderModule } from "./repairOrder/repairOrder.module";
 import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
 import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
+import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 
 
 
@@ -245,6 +246,7 @@ import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
     RepairOrderModule,
     ExportLicenseModule,
     PopupCodeSetupModule
+    SampleMethodToSampleSizeModule,
   ],
   entryComponents: []
 })

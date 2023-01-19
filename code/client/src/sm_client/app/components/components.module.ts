@@ -82,11 +82,16 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
+import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
+import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
+import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
+import { SampleMethodToSampleSizeModule } from "./codeMaintenance/sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 
 @NgModule({
   imports: [
@@ -173,12 +178,17 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    IpSkipLotModule,
+    WorkOrderTravellerModule,
     ProcedureToCommonRelationModule,
 RiDefaultCriteriaModule,
 RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
+    IpSkipLotModule,
+    WorkOrderTravellerModule,
+    // SampleMethodToSampleSizeModule,
   ],
   entryComponents: []
 })
