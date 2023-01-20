@@ -1376,6 +1376,8 @@ import {InternalCustSerialNumRelQueryRequestDTO} from "./dto/internalCustSerialN
 import {InternalCustSerialNumRelQueryResultListResponseDTO} from "./dto/internalCustSerialNumRelQueryResultListResponseDTO.model";
 import {GetTraceStatusInternCustSnRelHistRequestDTO} from "./dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
 import {GetTraceStatusInternCustSnRelHistResponseDTO} from "./dto/getTraceStatusInternCustSnRelHistResponseDTO.model";
+import {InternalCustSerialNumRelUpdateRequestDTO} from "./dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import {InternalCustSerialNumRelUpdateResponseDTO} from "./dto/internalCustSerialNumRelUpdateResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -5369,7 +5371,7 @@ export class AngularDataService {
     }
 
     getIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
-        return this.doPut<IpProcessToCommonCriteriaResponseDTO>('getIpProcessToCommonCriteria', params);    
+        return this.doPut<IpProcessToCommonCriteriaResponseDTO>('getIpProcessToCommonCriteria', params);
     }
 
     saveOrUpdateIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListResponseDTO) {
@@ -5378,7 +5380,7 @@ export class AngularDataService {
 
     saveMultipleIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListRequestDTO) {
         return this.doPut<BaseDTO>('insertMultipleIpProcessToCommonCriteria', params);
-    } 
+    }
 
     deleteIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deleteIpProcessToCommonCriteria', params);
@@ -5531,11 +5533,11 @@ export class AngularDataService {
     }
 
     queryViewAllocations(params: QueryRequestDTO) {
-        return this.doPut<ViewAllocationQueryResponseDTO>('im/getViewAllocationQueryList', params);    
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/getViewAllocationQueryList', params);
     }
 
     massUpdateViewAllocationList(params: MaterialExpirSupOverrideRequestDTO) {
-        return this.doPut<ViewAllocationQueryResponseDTO>('im/massUpdateViewAllocationList', params);    
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/massUpdateViewAllocationList', params);
     }
 
     getModuleSetupData(params) {
@@ -5793,14 +5795,16 @@ export class AngularDataService {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
 
- getInternalCustSerialNumRelQueryResultList(params: InternalCustSerialNumRelQueryRequestDTO) {
+    getInternalCustSerialNumRelQueryResultList(params: InternalCustSerialNumRelQueryRequestDTO) {
         return this.doPut<InternalCustSerialNumRelQueryResultListResponseDTO>('sn/getInternalCustSerialNumRelQueryResultList', params);
     }
 
     getGSerialAssignHistList(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
         return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getGSerialAssignHistList', params);
     }
-
+    updateInternalCustSerialNumRel(params: InternalCustSerialNumRelUpdateRequestDTO) {
+        return this.doPut<InternalCustSerialNumRelUpdateResponseDTO>('sn/updateInternalCustSerialNumRel', params);
+    }
 
 }
 
