@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TraceableBOMController } from "../traceableBOM.controller";
+import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMLowerRelService } from "./traceableBOMLowerRel.service";
@@ -24,7 +24,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
     selector: 'traceableBOM-lower-rel',
     templateUrl: './traceableBOMLowerRel.html'
 })
-export class TraceableBOMLowerRel extends TraceableBOMController implements OnInit, AfterViewInit, OnDestroy {
+export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
     traceableBOMLowerRelService: TraceableBOMLowerRelService;
     domain: TraceableBOMDomain;

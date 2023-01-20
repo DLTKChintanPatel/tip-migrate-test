@@ -7,7 +7,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { PartCriticalityFindFormModule } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TraceableBOMQuery } from "./traceableBOMQuery.component";
+import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 import { traceableBOMQueryState } from "./traceableBOMQuery.state";
 
 
@@ -26,7 +26,7 @@ import { traceableBOMQueryState } from "./traceableBOMQuery.state";
             ]
         }),
     ],
-    declarations: [TraceableBOMQuery]
+    declarations: [TraceableBOMQueryComponent]
 })
 
 class TraceableBOMQueryModule {};

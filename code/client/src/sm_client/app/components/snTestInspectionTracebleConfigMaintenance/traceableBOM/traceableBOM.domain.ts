@@ -4,7 +4,6 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
 import { SnPwadmin } from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 type traceableBOMEventType = "TRACEABLE_BOM_RECORD_CHANGED"
@@ -26,15 +25,15 @@ export class TraceableBOMDomain extends EventQueueService<traceableBOMEventType,
     savedIsScreenReadOnly: boolean;
     currentRecordIndex: number;
     currentSelectedRecord: SnBomUpper = {};
-    currentSelectedRecordOriginalData: any;
-    traceableBOMUpperListGridData: any;
-    traceableBOMUpperListOriginalGridData: any;
-    traceableBOMUpperGridResults: any;
+    currentSelectedRecordOriginalData: SnBomUpper;
+    traceableBOMUpperListGridData: SnBomUpper[];
+    traceableBOMUpperListOriginalGridData: SnBomUpper[];
+    traceableBOMUpperGridResults: SnBomUpper[];
     itemConfigRequired: string;
     modKeyMemo: string;
     lowerLevelGridSettings: any = {};
     lowerRelSaveDeleteEnabled: boolean;
-    memoText: any;
+    memoText: string;
     memoTextEdited: boolean;
     modKeyData: boolean;
     query: any;

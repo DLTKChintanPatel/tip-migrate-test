@@ -4,7 +4,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TraceableBOMController } from "../traceableBOM.controller";
+import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMUpperListService } from "./traceableBOMUpperList.service";
@@ -19,7 +19,7 @@ import dxDataGrid from "devextreme/ui/data_grid";
     selector: 'traceableBOM-upper-list',
     templateUrl: './traceableBOMUpperList.html'  
 })
-export class TraceableBOMUpperList extends TraceableBOMController implements OnInit, AfterViewInit, OnDestroy {
+export class TraceableBOMUpperListComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
     traceableBOMUpperListService: TraceableBOMUpperListService;
     domain: TraceableBOMDomain;

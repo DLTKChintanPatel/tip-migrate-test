@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TraceableBOMUpperList } from "./traceableBOMUpperList.component";
+import { TraceableBOMUpperListComponent } from "./traceableBOMUpperList.component";
 import { traceableBOMUpperListState } from "./traceableBOMUpperList.state";
 
 @NgModule({
@@ -17,7 +17,7 @@ import { traceableBOMUpperListState } from "./traceableBOMUpperList.state";
             ]
         }),
     ],
-    declarations: [TraceableBOMUpperList]
+    declarations: [TraceableBOMUpperListComponent]
 })
 
 class TraceableBOMUpperListModule {};

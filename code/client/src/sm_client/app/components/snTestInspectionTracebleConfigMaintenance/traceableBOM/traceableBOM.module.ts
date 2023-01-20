@@ -9,7 +9,7 @@ import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderF
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TraceableBOM } from "./traceableBOM.component";
+import { TraceableBOMComponent } from "./traceableBOM.component";
 import { traceableBOMState } from "./traceableBOM.state";
 import { TraceableBOMLowerRelModule } from "./traceableBOMLowerRel/traceableBOMLowerRel.module";
 import { TraceableBOMQueryModule } from "./traceableBOMQuery/traceableBOMQuery.module";
@@ -38,7 +38,7 @@ import { TraceableBOMUpperListModule } from "./tracedableBOMUpperList/traceableB
             ]
         }),
     ],
-    declarations: [TraceableBOM]
+    declarations: [TraceableBOMComponent]
 })
 
 class TraceableBOMModule {};

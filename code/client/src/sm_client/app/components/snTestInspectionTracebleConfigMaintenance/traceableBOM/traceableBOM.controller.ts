@@ -12,7 +12,7 @@ import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAd
 
 
 
-export class TraceableBOMController extends BaseComponentController {
+export class TraceableBOMCommonController extends BaseComponentController {
 
     traceableBOMService: TraceableBOMService;
     domain: TraceableBOMDomain;

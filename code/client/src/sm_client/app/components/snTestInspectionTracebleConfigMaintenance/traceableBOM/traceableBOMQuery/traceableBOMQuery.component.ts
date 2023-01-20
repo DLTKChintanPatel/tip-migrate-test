@@ -11,7 +11,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 import { PartCriticalityFindFormComponent } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { TraceableBOMController } from "../traceableBOM.controller";
+import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
@@ -24,12 +24,12 @@ import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
     templateUrl: './traceableBOMQuery.html'
     
 })
-export  class TraceableBOMQuery extends TraceableBOMController implements OnInit, OnDestroy {
+export  class TraceableBOMQuery extends TraceableBOMCommonController implements OnInit, OnDestroy {
 
     traceableBOMQueryService: TraceableBOMQueryService
     domain: TraceableBOMDomain
-    softwareTypes: any = {};
-    itemTypes: any = {};
+    softwareTypes: string[];
+    itemTypes: string[];
     screenIsViewOnly: boolean;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -207,8 +207,8 @@ export  class TraceableBOMQuery extends TraceableBOMController implements OnInit
     clear() {
         this.domain.query = {};
         this.domain.query.active = true;
-        this.softwareTypes = {};
-        this.itemTypes = {};
+        this.softwareTypes = [];
+        this.itemTypes = [];
     }
 
     checkBoxToggled(event: any): void {

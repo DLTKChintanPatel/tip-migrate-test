@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TraceableBOMController } from "./traceableBOM.controller";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
 import $log from 'hlog';
@@ -26,12 +25,13 @@ import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMa
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import { TraceableBOMCommonController } from "./traceableBOM.controller";
 
 @Component({
     selector: 'traceableBOM',
     templateUrl: './traceableBOM.html'
 })
-export class TraceableBOM extends TraceableBOMController implements OnInit, AfterViewInit, OnDestroy {
+export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
     domain: TraceableBOMDomain
     traceableBOMService: TraceableBOMService
@@ -302,11 +302,7 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.bindingOptions = {
-            "value":    'ulHistoryMemoText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
+       
         setHtmlConfigToComponent(this.ulHistoryMemoEditorComponent, editorConfig);
         
     }
@@ -315,11 +311,7 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.bindingOptions = {
-            "value":    'llHistoryMemoText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
+       
         setHtmlConfigToComponent(this.llHistoryMemoEditorComponent, editorConfig);
 
     }
@@ -328,11 +320,6 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig(); 
         editorConfig.height = 250;
-        editorConfig.bindingOptions = {
-            "value":    'domain.memoText',
-            "readOnly": 'upperCommentsDisabled()',
-            "disabled": 'false'
-        }
         setHtmlConfigToComponent(this.copyBomMemoEditorComponent, editorConfig);
 
     }
@@ -341,11 +328,6 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.bindingOptions = {
-            "value":    'domain.modKeyMemo',
-            "readOnly": 'false',
-            "disabled": 'false'
-        };
         setHtmlConfigToComponent(this.modifyKeyMemoEditorComponent, editorConfig);
 
     }
@@ -362,11 +344,6 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
                     this.updateMemoText();
                 }
             });
-        };
-        editorConfig.bindingOptions = {
-            "value":    'domain.memoText',
-            "readOnly": 'upperCommentsDisabled()',
-            "disabled": 'false'
         };
         setHtmlConfigToComponent(this.ulCommentsEditorComponent, editorConfig);
 
