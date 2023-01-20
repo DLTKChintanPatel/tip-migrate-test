@@ -82,6 +82,7 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
@@ -174,6 +175,7 @@ import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProce
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    IpSkipLotModule,
     ProcedureToCommonRelationModule,
 RiDefaultCriteriaModule,
     IpTypeParamsModule,

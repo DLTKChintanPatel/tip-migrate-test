@@ -5,7 +5,7 @@ export class GActionCodes implements BaseInterface{
     actionCode?: string;
     businessUnit?: string;
     actionCodeDesc?: string;
-    rstatus?: string;
+    RStatus?: string;
     isReplacementAction?: string;
     revisedBy?: string;
     dateRevised?: string;

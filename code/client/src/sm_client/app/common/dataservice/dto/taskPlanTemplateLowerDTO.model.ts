@@ -19,4 +19,5 @@ export interface TaskPlanTemplateLowerDTO {
     mtsn?: number;
     rstatus?: string;
     memoText?: string;
+    origBusinessUnit?: string;
 }
