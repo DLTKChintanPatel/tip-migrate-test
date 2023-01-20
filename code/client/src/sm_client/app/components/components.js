@@ -1,5 +1,4 @@
-// LINT_TAG 1D69121E93044691D6ED2B4612C9C23A7380DA4953D04C6060D09D76070C10AF
-// LINT_TAG 275EFDE6D0925F6A51ACC783B30A78036A5F5CF0B9FFEE9965E46532F3C4CC3A
+// LINT_TAG 9CED95654A35E2A8ECA6EE971D8290CE5E596299EEE499876F08BBD899819CF5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -66,7 +65,6 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -286,7 +284,6 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.rimasterrelation',
     'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
