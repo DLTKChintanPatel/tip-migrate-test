@@ -152,7 +152,7 @@ import './riskManagement/riskManagement';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
-import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+// import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
@@ -330,11 +330,11 @@ export default angular.module('app.components', [
     // apqType.name,
     //aqpReports.name,
     // apqEscalation.name,
-    ipSkipLot.name,
+    // ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
     //rskReports.name,
-    ipSkipLot.name,
+    // ipSkipLot.name,
     "app.datasegmentexport",
     'app.charmanagement',
     failureModeEffects.name,
