@@ -49,13 +49,10 @@ public class MyRequestWrapper extends HttpServletRequestWrapper {
         String deCryptData = null;
         HttpSession currentSession = ((HttpServletRequest) request).getSession();
 
-        if (encryptData != null && !encryptData.isEmpty() && currentSession != null) {
-            deCryptData = aesUtil.decrypt((String) currentSession.getAttribute("passphrase"), encryptData.replace("\"", ""));
+        if (encryptData != null && !encryptData.isEmpty()  && currentSession != null) {
+            deCryptData =aesUtil.decrypt((String)currentSession.getAttribute("passphrase"),encryptData.replace("\"", ""));
 
-        } else {
-            deCryptData = encryptData;
         }
-
         body = deCryptData;
 
     }
