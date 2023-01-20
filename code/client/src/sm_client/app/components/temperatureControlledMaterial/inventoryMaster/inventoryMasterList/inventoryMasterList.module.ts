@@ -10,6 +10,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
+import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 
 @NgModule({
     imports:[
@@ -25,6 +26,7 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         DxCheckBoxModule,
+        TipConditionFormatModule,
     ],
     declarations: [InventoryMasterListComponent]
 })

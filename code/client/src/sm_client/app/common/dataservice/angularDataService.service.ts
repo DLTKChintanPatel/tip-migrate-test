@@ -1383,6 +1383,13 @@ import { TCMInventoryGetMaxContainerDTO } from './dto/tCMInventoryGetMaxContaine
 import { RIIdentificationRequestDTO } from './dto/rIIdentificationRequestDTO.model';
 import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
 import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
+import { TCMInventoryMassUpdateRequestDTO } from './dto/tCMInventoryMassUpdateRequestDTO.model';
+import { TCMInventoryMassUpdateResponseDTO } from './dto/tCMInventoryMassUpdateResponseDTO.model';
+import { TCMInventoryPartDataDTO } from './dto/tCMInventoryPartDataDTO.model';
+import { TCMInventoryPoValidationDTO } from './dto/tCMInventoryPoValidationDTO.model';
+import { TCMInventoryValidatePoResponseDTO } from './dto/tCMInventoryValidatePoResponseDTO.model';
+import { ToolNumLookUpRequestDTO } from './dto/toolNumLookUpRequestDTO.model';
+import { TCMInventoryPartResponseDTO } from './dto/TCMInventoryPartResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5831,8 +5838,19 @@ export class AngularDataService {
         return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
-    massUpdateInventoryList(params: any) {
-        return this.doPut<any>('tcm/massUpdateInventoryList', params);
+    massUpdateInventoryList(params: TCMInventoryMassUpdateRequestDTO) {
+        return this.doPut<TCMInventoryMassUpdateResponseDTO>('tcm/massUpdateInventoryList', params);
+    }
+
+    getAdditionalPartData(params: TCMInventoryPartDataDTO) {
+        return this.doPut<TCMInventoryPartResponseDTO>('tcm/getAdditionalPartData', params);
+    }
+
+    validatePoData(params: TCMInventoryPoValidationDTO) {
+        return this.doPut<TCMInventoryValidatePoResponseDTO>('tcm/validatePoData', params);
+    }
+
+    toolNumLookUp(params: ToolNumLookUpRequestDTO) {
+        return this.doPut<ValidateResponseDTO>('tcm/validateToolNum', params);
     }
 }
-

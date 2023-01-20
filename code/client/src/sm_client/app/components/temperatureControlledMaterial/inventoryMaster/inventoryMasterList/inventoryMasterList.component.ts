@@ -5,12 +5,12 @@ import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { InventoryMasterCommonController } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
-import { InventoryMasterDomain } from "../inventoryMaster.domain";
+import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
-import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType, ValueSourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -21,6 +21,10 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 import { KeyPressEvent } from 'devextreme/ui/text_box';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { RowPreparedEvent } from 'devextreme/ui/data_grid';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 
 @Component({
     selector: 'inventory-master-list',
@@ -33,8 +37,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     inventoryMasterMassListGenericName: string;
     massAttachmentGrp: number;
     doDeselection: boolean;
-    mapSource: any;
-    inventoryMasterListGridConfig: TipGridConfig<any>;
+    mapSource: DataSource;
+    inventoryMasterListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
     autoLoad: boolean;
     queryArg: QueryBuilderConfig;
     currentDate: Date;
@@ -44,21 +48,21 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     requalificationEnabled: boolean;
     increaseRemRoomMins: boolean;
     decreaseRemRoomMins: boolean;
-    selectedRowsDataForMassUpdate: any[];
+    selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[];
     newInvnStatus: string;
     massCommentsText: string;
     statusUpdateOnly: boolean;
     massUpdateType: string;
     allowShelfLifeExpEdit: boolean;
-    newShelfLifeExpirationDate: any;
-    newShelfLifeWipExpirationDate: any;
-    allowShelfLifeWipExpEdit: any;
-    newRemainingRoomMinutes: any;
-    remainingRoomMinutesUpdate: any;
+    newShelfLifeExpirationDate: string;
+    newShelfLifeWipExpirationDate: string;
+    allowShelfLifeWipExpEdit: boolean;
+    newRemainingRoomMinutes: number;
+    remainingRoomMinutesUpdate: number;
     allowEditRemainingRoomMinutes: boolean;
     showWarningMsgForRequalification: boolean;
-    enabledSelectedRowsForMassReqalification: any;
-    inventoryMasterMassListGridConfig: TipGridConfig<any>;
+    enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[];
+    inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
     inventoryMasterListGridHelper: GridHelper;
     inventoryMasterMassListGridHelper: GridHelper;
 
@@ -66,7 +70,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
     @ViewChild('massCommentsEditor') massCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild('inventoryMassUpdateAttachement') inventoryMassUpdateAttachementComponent: TipAttachmentBarComponent;
-
+    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     
     constructor(public inventoryMasterService: InventoryMasterService,
         private inventoryMasterListService: InventoryMasterListService,
@@ -79,7 +83,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;
         this.doDeselection = false;
-        this.mapSource = new DataSource({
+        this.mapSource = new DataSource({ //TODO:
             "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
             "paginate": false
         });
@@ -89,10 +93,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             "queryType":           'TCM',
             "accessName":          '',
             "useDefault":          true,
-            // "clearFunction":       this.clearQuery,
             "autoLoad":            this.autoLoad,
-            "addCol":              this.domain.addCol,
-            // "barCodeHandleMethod": this.barCodeHandleMethod
+            "addCol":              this.domain.addCol
         };
     }
 
@@ -102,10 +104,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.subscribeToEventQueueService(this.domain, "INVENTORY_MASTER_RECORD_CHANGED", ()=> {
             this.changeSelectedRow();
         });
-
-        this.subscribeToEventQueueService(this.domain, "CONDITIONFORMAT_READY", ()=> {
-            // setupConditionFormat(self, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER); TODO:
-        });
     }
 
     ngOnDestroy(): void {
@@ -113,7 +111,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     ngAfterViewInit(): void {
-        //TODO:
+        this.onAfterViewInit();
         this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, 
             this.inventoryMasterListGridContainer, 
             this.inventoryMasterListGenericName, 
@@ -125,8 +123,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             this.inventoryMasterMassListGridComponent.getGridInstance());
         this.inventoryMasterListGridConfig = this.getListGridConfig();
         this.loadAttachmentSettings();
-
-
+        this.conditionFormatComponent.setupConditionFormat();
     }
 
     getCurrentDate() {
@@ -196,9 +193,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.inventoryMasterListGridData = data.inventoryRecords;
-                    this.updateDateGridColumns(this);
+                    this.updateDateGridColumns();
 
-                    this.mapSource = new DataSource({
+                    this.mapSource = new DataSource({ //TODO:
                         "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData : [],
                         "paginate": false
                     });
@@ -215,7 +212,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.domain.containerOpened = undefined;
     }
 
-    updateDateGridColumns(self) {
+    updateDateGridColumns() {
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
         let columnCount = dataGrid.columnCount();
         let dateFields = [];
@@ -227,10 +224,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         }
 
-        for (let j = 0; j < self.domain.inventoryMasterListGridData.length; j++) {
+        for (let j = 0; j < this.domain.inventoryMasterListGridData.length; j++) {
             for (let k = 0; k < dateFields.length; k++) {
-                if (self.domain.inventoryMasterListGridData[j][dateFields[k]]) {
-                    self.domain.inventoryMasterListGridData[j][dateFields[k]] = new Date(self.domain.inventoryMasterListGridData[j][dateFields[k]]);
+                if (this.domain.inventoryMasterListGridData[j][dateFields[k]]) {
+                    this.domain.inventoryMasterListGridData[j][dateFields[k]] = new Date(this.domain.inventoryMasterListGridData[j][dateFields[k]]);
                 }
             }
         }
@@ -238,9 +235,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     changeSelectedRow() {
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedIM, false);
-
-        // this.updateQRImage(this.domain.currentSelectedIM); TODO: found no such method
+        dataGrid.selectRows([this.domain.currentSelectedIM], false);
+        this.updateQRImage(this.domain.currentSelectedIM);
     }
 
     getListGridConfig() {
@@ -290,11 +286,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentInventoryMasterListGridResults = this.mapSource.store()._array.slice();
+                this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
-                        .done((items) => {
+                        .then((items) => {
                             this.domain.currentInventoryMasterListGridResults = items;
                             this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(this.domain.currentSelectedIM);
                             if (this.domain.currentIMIndex == -1) {
@@ -312,27 +308,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
         gridConfig.stateStoring = this.inventoryMasterListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.inventoryMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        //TODO: Conditional Formating
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.inventoryMasterListGridContainer, this.inventoryMasterListGenericName, this.gridConfigList, this.vari[0]);
-        //     //Add conditional formatting icons
-        //     let settings = {
-        //         "location": "after",
-        //         "widget":   "dxButton",
-        //         "options":  {
-        //             "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-        //             "disabled": true,
-        //             "icon":     "fa fa-dashboard",
-        //             "onClick":  function () {
-        //                 openConditionFormat();
-        //             },
-        //             "onInitialized": function (e) {
-        //                 this.getTcmImSetup(e);
-        //             },
-        //         }
-        //     };
-        //     e.toolbarOptions.items.unshift(settings);
-        // };
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -346,7 +322,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         };
         
-        gridConfig.onRowPrepared = (e) => this.formatRows(e);
+        gridConfig.onRowPrepared = (e) => {
+            this.formatRows(e);  
+        }
 
         return gridConfig;
     }
@@ -399,7 +377,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         inventoryMasterMassUpdateListGridConfig.columnAutoWidth = true;
         inventoryMasterMassUpdateListGridConfig.onRowPrepared = ( e ) => {
             if ( e.rowType == 'data' && e.data.disableRow) {
-                (e.rowElement as any).css('background', '#ababab'); //TODO:
+                $(e.rowElement).css('background', '#ababab');
             }
         };
 
@@ -408,7 +386,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         return inventoryMasterMassUpdateListGridConfig;
     }
 
-    calculateLimitByPerformedRequalification(element) {
+    calculateLimitByPerformedRequalification(element: TCMInventoryRecordDTOExtenedType): string {
         let limitByPerform = '';
         if (!isNullOrEmptyZeroAsNotNull(element.requalificationLimit)) {
             limitByPerform = limitByPerform + element.requalificationLimit;
@@ -423,7 +401,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         return limitByPerform;
     }
 
-    disableRowForMassUpdate(element) {
+    disableRowForMassUpdate(element: TCMInventoryRecordDTOExtenedType): boolean {
         if (isNullOrEmpty(element.requalificationLimit) || isNullOrEmpty(element.requalificationPerformed)) {
             return false;
         }
@@ -431,17 +409,19 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     processSelectedListForRequalification() {
-        this.selectedRowsDataForMassUpdate.forEach ((element) => {
+        this.selectedRowsDataForMassUpdate.forEach((element) => {
             element.reqLimitByPerformed = this.calculateLimitByPerformedRequalification(element);
             element.disableRow = this.disableRowForMassUpdate(element);
-            this.showWarningMsgForRequalification = (this.showWarningMsgForRequalification || element.disableRow); //TODO: boolean OR or math OR 
+            this.showWarningMsgForRequalification = (this.showWarningMsgForRequalification || element.disableRow);
         });
         this.enabledSelectedRowsForMassReqalification = this.selectedRowsDataForMassUpdate.filter(row => !row.disableRow );
     }
 
     massUpdateOpen() {
         this.resetMassUpdateData();
-        this.selectedRowsDataForMassUpdate = lodash.cloneDeep(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
+        let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
+        let rows = dataGrid.getSelectedRowsData();
+        this.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
         if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
@@ -467,9 +447,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     prepareWarningMessageForMassUpdateOrReq() {
         let warningMessage = this.massUpdateType == "update" ? "MASS_UPDATE_SAVE_WARNING" : "MASS_REQUALIFICATION_SAVE_WARNING";
+        let replaceString = (this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.length
+            : this.enabledSelectedRowsForMassReqalification.length) as unknown as string;
         warningMessage = this.getVariMessage(warningMessage);
-        warningMessage = warningMessage.replace("%1%", this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.length
-            : this.enabledSelectedRowsForMassReqalification.length);
+        warningMessage = warningMessage.replace("%1%", replaceString);
         return warningMessage;
     }
 
@@ -558,17 +539,17 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         dataGrid.repaint();
     }
 
-    formatRows(e) {
-        let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_INVENTORY_MASTER;
-        let getterMap = {};
-        getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
-        getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => frmtDateToDate(data.shelfLifeExpirationDate);
+    formatRows(e: RowPreparedEvent<TCMInventoryRecordDTOExtenedType>) {
+        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER);
+        let getterMap: Map<string, Function> = new Map();
+        getterMap.set(conditionalFormatMap.get("partNumber").columnValue, (data) => data.partNumber);
+        getterMap.set(conditionalFormatMap.get("shelfLifeExpirationDate").columnValue, (data) => frmtDateToDate(data.shelfLifeExpirationDate));
 
-        // formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap); //TODO:
+        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER);
     }
 
-    validateAllStatusTypeEqual(selectedRowsDataForMassUpdate) {
-        for (let element = 0;element < selectedRowsDataForMassUpdate.length; element++) {
+    validateAllStatusTypeEqual(selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[]) {
+        for (let element = 0; element < selectedRowsDataForMassUpdate.length; element++) {
             if (!(selectedRowsDataForMassUpdate[element].statusType === selectedRowsDataForMassUpdate[0].statusType)) {
                 return false;
             }
@@ -582,5 +563,13 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    openConditionalFormattingModal() {
+        this.conditionFormatComponent.openConditionFormat();
+    }
+
+    formatConditionsUpdated($event: ConditionFormatEvent) {
+        this.inventoryMasterListGridComponent.getGridInstance().refresh();
     }
 }

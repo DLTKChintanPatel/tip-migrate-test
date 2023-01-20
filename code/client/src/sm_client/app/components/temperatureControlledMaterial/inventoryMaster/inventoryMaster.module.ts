@@ -28,7 +28,7 @@ import { InventoryModule } from "./inventory/inventory.module";
         DxTextBoxModule,
         TipAuditTrailModule,
         InventoryMasterListModule,
-        InventoryModule
+        InventoryModule,
     ],
     declarations: [InventoryMasterComponent]
 })

@@ -28,7 +28,7 @@
                        (focus)="helpModalListener(vari[0].CONTAINER, 'CONTAINER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:1')">
                 <button class="btn btn-default col-xs-2" *ngIf="record.lotCode && domain.newRecord"
                         [disabled]="!domain.newRecord"
-                        (click)="getNextContainerVal()" type="button"
+                        (click)="getNextContainerValue()" type="button"
                         style="display:inline-block"><strong>#</strong></button>
             </div>
         </div>
@@ -615,7 +615,6 @@
 </div>
 <div class="container">
     <fieldset>
-        <label>{{vari[0].COMMENTS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].COMMENTS}}</label>

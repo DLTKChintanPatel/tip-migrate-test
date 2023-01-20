@@ -57,12 +57,12 @@
             <div class="form-group name2 col-md-12">
                 <label class="formText">{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
                 <input [disabled]="true"
-                     [value]="domain.newRecord ? '' : domain.currentSelectedIM.inventoryItemNumber" width = "600px" maxlength = "60" type="text"
+                     [ngModel]="domain.newRecord ? '' : domain.currentSelectedIM.inventoryItemNumber" width = "600px" maxlength = "60" type="text"
                    class="form-control uppercase" name="none" autocomplete="off">
             </div>
             <div class="form-group name1 col-md-3">
                 <label class="formText">{{vari[0].INVENTORY_STATUS}}</label>
-                <input [disabled]="true" [value]=" domain.newRecord ? '' : domain.currentSelectedIM.inventoryStatus"
+                <input [disabled]="true" [ngModel]=" domain.newRecord ? '' : domain.currentSelectedIM.inventoryStatus"
                     type="text" class="form-control uppercase" style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
@@ -255,9 +255,9 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vari[0].INVENTORY_STATUS}}</label>
-                            <select class="form-control" style="width:80%" [disabled] = "domain.isScreenReadOnly"
+                            <select class="form-control" style="width:80%" [disabled]="domain.isScreenReadOnly"
                                 [(ngModel)]="domain.inventoryStatus">
-                                <option *ngFor="x of domain.statusListForChangeStatus" [value]="x">{{x}}</option>
+                                <option *ngFor="let x of domain.statusListForChangeStatus" [value]="x">{{x}}</option>
                             </select>
                         </div>
                     </div>
@@ -500,3 +500,4 @@
 
 <tip-login-id-find-form lang="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-audit-trail [vari]="vari"></tip-audit-trail>

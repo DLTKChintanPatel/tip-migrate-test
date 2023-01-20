@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
+import { TCMInventoryMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -9,7 +10,7 @@ import { map } from "rxjs/operators";
 export class InventoryMasterListService {
     constructor(private angularDataService: AngularDataService) {}
 
-    massUpdateInventoryList(params: any) {
+    massUpdateInventoryList(params: TCMInventoryMassUpdateRequestDTO) {
         return this.angularDataService.massUpdateInventoryList(params).pipe(
             map(res => res.body)
         );

@@ -1,9 +1,11 @@
+'use strict';
 import lodash from 'lodash';
 import moment from 'moment';
+import QRCode from 'qrcode';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { InventoryMasterService } from "./inventoryMaster.service";
-import { InventoryMasterDomain } from "./inventoryMaster.domain";
+import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -11,10 +13,27 @@ import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/da
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
+import { AfterViewInit } from '@angular/core';
+
+type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate";
+
+export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtenedType, modifiedType> {
+    poReleaseNum?: string | number;
+    dateOfInventory?: string | Date;
+    shelfLifeWarningHours?: any;
+    shelfLifeExpirationDate?: string | Date;
+    lifeLimitExpDate?: string | Date;
+    contract?: string;
+    priorityRating?: string;
+};
+
 
 export class InventoryMasterCommonController extends BaseComponentController {
     gtLocationList: GtLocationResponseDTO[];
-    record: any;
+    record: TcmInventoryRecordType;
+    qrOpts: { margin: number; };
+    qrImage: HTMLImageElement;
 
     constructor(public name: string, 
         public inventoryMasterService: InventoryMasterService,
@@ -23,11 +42,19 @@ export class InventoryMasterCommonController extends BaseComponentController {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
+    onAfterViewInit(): void {
+        this.qrImage = $("#inventorymaster-qrcode")[0] as HTMLImageElement;
+        this.qrImage.src = "";
+        this.qrOpts = {
+            "margin": 1,
+        };
+    }
+
     cancelChanges() {
-        // TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettingsComponent).then(() => {
-        //     this.clearFlags();
-        //     this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-        // });
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettingsComponent).then(() => {
+            this.clearFlags();
+            this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
+        });
     }
 
     clearFlags() {
@@ -38,9 +65,9 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     loadGtLocationList() {
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
-            let params = {
+            let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "status":       "A",
+                "rStatus":       "A",
             };
             this.tipSharedService.angularDataService.listStockRoomLocation(params)
                 .subscribe(data => {
@@ -130,5 +157,55 @@ export class InventoryMasterCommonController extends BaseComponentController {
         if (typeof params.inventory.lifeLimitExpDate === 'object') {
             params.inventory.lifeLimitExpDate = dateToFrmtDate(params.inventory.lifeLimitExpDate);
         }
+    }
+
+    createIm() {
+        this.domain.recordEdited = true;
+        this.domain.newRecord = true;
+        this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
+        this.tipSharedService.uiRouter.stateService.go('app.inventorymaster.inventory');
+        if (this.qrImage) {
+            this.qrImage.src = "";
+        }
+    }
+
+    updateQRImage(record: TCMInventoryRecordDTOExtenedType) {
+        let QRString = this.buildQRStringFromRecord(record);
+        QRCode.toDataURL(QRString, this.qrOpts)
+            .then(url => {
+                this.qrImage.src = url;
+            })
+            .catch(error => {
+                this.qrImage.src = "";
+            });
+    }
+
+    buildQRStringFromRecord(record) {
+        let keys = [
+            { "recordKey": "partNumber", "qrKey": "PN" },
+            { "recordKey": "lotCode", "qrKey": "RR" },
+            { "recordKey": "container", "qrKey": "SN" },
+            { "recordKey": "inventoryItemNumber", "qrKey": "INV" },
+            { "recordKey": "shelfLifeExpirationDate", "qrKey": "EXPIR" },
+            { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" },
+        ];
+        let QRString = "";
+        for (let i = 0; i < keys.length; i++) {
+            let val = record[keys[i].recordKey];
+            if (val || keys[i].recordKey == 'remainingRoomMinutes') {
+                if (keys[i].recordKey != 'remainingRoomMinutes') {
+                    if (keys[i].recordKey == "shelfLifeExpirationDate") {
+                        val = dateToFrmtDateDetailedWithoutAmPm(val);
+                    }
+                    QRString += keys[i].qrKey + ":" + val + "; ";
+                } else {
+                    QRString += keys[i].qrKey + ":" + val + " Min ";
+                }
+            } else {
+                val = "";
+                QRString += keys[i].qrKey + ":" + val + "; ";
+            }
+        }
+        return QRString;
     }
 }

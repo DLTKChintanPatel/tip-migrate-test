@@ -1,32 +1,32 @@
 'use strict';
 import lodash, { max } from 'lodash';
 import moment from 'moment';
-import QRCode from 'qrcode';
 import { AfterViewInit, Component, OnDestroy, OnInit, Type, ViewChild } from "@angular/core";
 import { InventoryMasterService } from "./inventoryMaster.service";
-import { InventoryMasterDomain } from "./inventoryMaster.domain";
+import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { InventoryMasterCommonController } from "./inventoryMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import loginIdFindFormComponent from '../../common/loginIdFindForm/loginIdFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TCMInventoryFindFormQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 import { TcmInventoryRequalification } from 'src/sm_client/app/common/dataservice/domain/tcmInventoryRequalification.model';
 import { TCMInventoryDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryDeleteOrReactivateRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { CopyInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -43,18 +43,16 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     requalificationCommentText: string;
     inventoryMasterListGridContainer: string;
     copyRecordGeneratorGridContainer: string;
-    copyRecordGeneratorGridConfig: TipGridConfig<any>;
-    qrOpts: { margin: number; };
-    qrImage: HTMLImageElement ;
+    copyRecordGeneratorGridConfig: TipGridConfig<CopyInventoryRecordDTO>;
+    qrImage: HTMLImageElement;
     yesNoModalMessageList: string[];
     receiveNumberWarnMessages: string[];
-    selectedInventoryData: any[];
+    selectedInventoryData: TCMInventoryRecordDTOExtenedType[];
     requalificationAttachSettings: TipAttachmentSettings;
     changeStatusAttachmentSettings: TipAttachmentSettings;
-    scope: any;
     memoEdited: boolean;
-    warningMessageYesNoCancel: any;
-    associatedRecordValue: any;
+    warningMessageYesNoCancel: string;
+    associatedRecordValue: string;
 
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
     @ViewChild("inventoryMasterMemoContainer") inventoryMasterMemoContainerComponent: DxHtmlEditorComponent;
@@ -92,16 +90,12 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.tipSharedService.dataService.returnLanguage();
         });
-
-        this.qrOpts = {
-            "margin": 1,
-        };
     }
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.getImSetup();
-        this.getPwAdmin(); //TODO:
+        this.getPwAdmin();
         this.activate();
         this.setAccess();
         this.getActiveStatuses();
@@ -113,11 +107,12 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     ngAfterViewInit(): void {
+        this.onAfterViewInit();
         this.copyRecordGeneratorGridConfig = this.getCopyRecordGeneratorGridConfig();
         this.setRequalificationAttachmentConfig();
         this.setChangeStatusAttachmentConfig();
-        this.qrImage = $("#inventorymaster-qrcode")[0] as HTMLImageElement;
-        this.qrImage.src = "";
+        this.getEditorConfigInvMasMemo();
+        this.getEditorConfigChangeStatusMemo();
     }
 
     prepareWarningMessageList() {
@@ -167,23 +162,24 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList = [];
         for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
-            let params = {} as any; //TODO:
-            params.inventoryItemNumber = this.selectedInventoryData[inventoryItem].inventoryItemNumber;
-            params.description = this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '';
-            params.supplier = this.selectedInventoryData[inventoryItem].supplier ? this.selectedInventoryData[inventoryItem].supplier : '';
-            params.siteCode = this.selectedInventoryData[inventoryItem].siteCode ? this.selectedInventoryData[inventoryItem].siteCode : '';
-            params.partNumber = this.selectedInventoryData[inventoryItem].partNumber ? this.selectedInventoryData[inventoryItem].partNumber : '';
-            params.dateOfInventory = this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '';
-            params.supplierLotCode = this.selectedInventoryData[inventoryItem].lotCode ? this.selectedInventoryData[inventoryItem].lotCode : '';
-            params.container = this.selectedInventoryData[inventoryItem].container ? this.selectedInventoryData[inventoryItem].container : '';
-            params.materialExpirationDate = this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
-            params.businessUnit = this.userData.businessUnit;
-            params.remainingRoomMinutes = this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes;
-            params.workOrder = this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '';
-            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLine;
-            params.poNumber = this.selectedInventoryData[inventoryItem].poNumber;
-            params.receiverNumber = this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '';
-            params.dateOfReceiptCompletion = this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : '';
+            let params = {
+                "inventoryItemNumber": this.selectedInventoryData[inventoryItem].inventoryItemNumber,
+                "description": this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '',
+                "supplier": this.selectedInventoryData[inventoryItem].supplier ? this.selectedInventoryData[inventoryItem].supplier : '',
+                "siteCode": this.selectedInventoryData[inventoryItem].siteCode ? this.selectedInventoryData[inventoryItem].siteCode : '',
+                "partNumber": this.selectedInventoryData[inventoryItem].partNumber ? this.selectedInventoryData[inventoryItem].partNumber : '',
+                "dateOfInventory": this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '',
+                "supplierLotCode": this.selectedInventoryData[inventoryItem].lotCode ? this.selectedInventoryData[inventoryItem].lotCode : '',
+                "container": this.selectedInventoryData[inventoryItem].container ? this.selectedInventoryData[inventoryItem].container : '',
+                "materialExpirationDate": this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
+                "businessUnit": this.userData.businessUnit,
+                "remainingRoomMinutes": this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes,
+                "workOrder": this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '',
+                "poLineNumber": this.selectedInventoryData[inventoryItem].poLine,
+                "poNumber": this.selectedInventoryData[inventoryItem].poNumber,
+                "receiverNumber": this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '',
+                "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
+            };
             inventoryList.push(params);
         }
         return inventoryList;
@@ -224,10 +220,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     getImSetup() {
-        let params = {
+        let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-
         this.inventoryMasterService.getTcmImSetup(params)
             .subscribe(data => {
                 if (data.message) {
@@ -250,10 +245,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        // TODO:
                         this.domain.pwAdmin = data.tcmPwadmin;
-                        // $('#inventoryMasterMemo').attr('contenteditable', data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                        // $('#changeStatusMemo').attr('contenteditable', data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
                     }
                 });
         }
@@ -477,16 +469,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         return !(this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T');
     }
 
-    createIm() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-        this.tipSharedService.uiRouter.stateService.go('app.inventorymaster.inventory');
-        if (this.qrImage) {
-            this.qrImage.src = "";
-        }
-    }
-
     openRequalificationPrompt() {
         this.domain.requalificationAttachmentGrp = 0;
         this.requalificationAttachSettings.attachmentGrp = 0;
@@ -498,7 +480,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     getRequalificationMemoText(commentMtsn: number) {
         this.memoEdited = false;
         if (commentMtsn && commentMtsn > 0) {
-            let params = {
+            let params: MemoRequestDTO = {
                 "rStatus":      'A',
                 "mtsn":         commentMtsn,
                 "moduleType":   'TCM',
@@ -507,8 +489,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             this.inventoryMasterService.getMemo(params)
                 .subscribe(data => {
                     if (data.message) {
-                        this.scope.$emit('SET_WARNING_MESS', data.message);
-                        showModal('#warningMess');
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.requalificationCommentText = data.memoHtml;
                     }
@@ -565,7 +546,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "commentUpdated":                true,
                 "businessUnit":                  this.userData.businessUnit,
                 "rStatus":                       'A',
-                "checkCured":                    checkCured
+                "checkCured":                    checkCured,
+                "updateCured":                   updateCured
             };
 
             this.formatRequalificationRecord(params.requalificationRecord);
@@ -754,7 +736,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             });
     }
 
-    deleteOrReactivateSelectedRecord(skipReceiverValidation?) {
+    deleteOrReactivateSelectedRecord(skipReceiverValidation: boolean = false) {
         let params: TCMInventoryDeleteOrReactivateRequestDTO = {
             "tcmInventoryPk":         this.domain.currentSelectedIM.tcmInventoryPk,
             "businessUnit":           this.userData.businessUnit,
@@ -831,7 +813,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         };
         if (this.domain.currentSelectedIM.receiverNumber) {
             if (this.domain.currentSelectedIM.risn) {
-                let params = {
+                let params: RIIdentificationRequestDTO = {
                     "businessUnit": this.userData.businessUnit,
                     "risn":         this.domain.currentSelectedIM.risn
                 };
@@ -872,7 +854,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     return result;
                 });
         }
-        //TODO: any
         return new Promise<any>((resolve, reject) => {
             resolve(result);
         });
@@ -902,7 +883,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         return params;
     }
 
-    prepareConditionForQueryBuilderParams(columnVal, operationVal, criteriaVal) {
+    prepareConditionForQueryBuilderParams(columnVal: string, operationVal: string, criteriaVal: string) {
         let tempCondition = {
             columnValue: columnVal,
             operationValue: operationVal,
@@ -917,7 +898,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             hideModal('#copyRecordModal');
             this.domain.copyRecordWIP = true;
             let dataGrid = this.copyRecordGeneratorGridComponent.getGridInstance();
-            // let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
             dataGrid.saveEditData().then((e) => {
                 this.createIm();
             });
@@ -928,10 +908,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 let rowIndex = numberOfCopiesValidation.duplicateIndex;
                 if (rowIndex >= 0) {
                     let dataGrid = this.copyRecordGeneratorGridComponent.getGridInstance();
-                    // let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
+            // let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
                     let cellElement = dataGrid.getCellElement(rowIndex, 'container');
                     dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, 'container'); //TODO: Jacob
+                    dataGrid.editCell(rowIndex, 'container');
                     dataGrid.selectRowsByIndexes([ rowIndex ]);
                 }
             });
@@ -990,69 +970,15 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.domain.clearCopyModalData();
     }
 
-    updateQRImage(record) {
-        let QRString = this.buildQRStringFromRecord(record);
-        QRCode.toDataURL(QRString, this.qrOpts)
-            .then(url => {
-                this.qrImage.src = url;
-            })
-            .catch(error => {
-                this.qrImage.src = "";
-            });
-    }
-
-    buildQRStringFromRecord(record) {
-        let keys = [
-            { "recordKey": "partNumber", "qrKey": "PN" },
-            { "recordKey": "lotCode", "qrKey": "RR" },
-            { "recordKey": "container", "qrKey": "SN" },
-            { "recordKey": "inventoryItemNumber", "qrKey": "INV" },
-            { "recordKey": "shelfLifeExpirationDate", "qrKey": "EXPIR" },
-            { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" },
-        ];
-        let QRString = "";
-        for (let i = 0; i < keys.length; i++) {
-            let val = record[keys[i].recordKey];
-            if (val || keys[i].recordKey == 'remainingRoomMinutes') {
-                if (keys[i].recordKey != 'remainingRoomMinutes') {
-                    if (keys[i].recordKey == "shelfLifeExpirationDate") {
-                        val = dateToFrmtDateDetailedWithoutAmPm(val);
-                    }
-                    QRString += keys[i].qrKey + ":" + val + "; ";
-                } else {
-                    QRString += keys[i].qrKey + ":" + val + " Min ";
-                }
-            } else {
-                val = "";
-                QRString += keys[i].qrKey + ":" + val + "; ";
-            }
-        }
-        return QRString;
-    }
-
     getEditorConfigInvMasMemo() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        // editorConfig.readOnly = 'vm.domain.pwAdmin.limitChangeInventoryStatusOnly != "F"';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.requalificationCommentText',
-        //     "readOnly": 'vm.domain.pwAdmin.limitChangeInventoryStatusOnly != "F"',
-        //     "disabled": 'false'
-        // };
-        // return editorConfig;
         setHtmlConfigToComponent(this.inventoryMasterMemoContainerComponent, editorConfig);
     }
 
     getEditorConfigChangeStatusMemo() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        // editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === "T"';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.domain.changeStatusComment',
-        //     "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === "T"',
-        //     "disabled": 'false'
-        // };
-        // return editorConfig;
         setHtmlConfigToComponent(this.changeStatusMemoContainerComponent, editorConfig);
     }
 
@@ -1100,13 +1026,16 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             "enabled":                 false,
             "allowExportSelectedData": false
         };
-        // gridConfig.columnChooser = {
-        //     // "visible": false, TODO:
-        //     "enabled": false
-        // },
+        gridConfig.columnChooser = {
+            "enabled": false
+        },
         gridConfig.allowColumnReordering = false;
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'infinite',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
         };
         gridConfig.selection = {
             "mode": 'single'
@@ -1131,31 +1060,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 }
             }
         };
-
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function(index, col) {
-        //         if (col.dataField === 'container') {
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.container,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value.toUpperCase());
-        //                         }
-        //                     });
-        //             };
-        //         }
-        //     });
-        // };
 
         gridConfig.onCellClick = (e) => {
             e.component.selectRowsByIndexes([ e.rowIndex ]);

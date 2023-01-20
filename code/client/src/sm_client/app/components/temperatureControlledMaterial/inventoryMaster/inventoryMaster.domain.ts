@@ -6,8 +6,20 @@ import { TCMInventoryStatus } from "src/sm_client/app/common/dataservice/domain/
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
+import { TCMInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryRecordDTO.model";
+import { QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { CopyInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model";
 
 export type InventoryMasterDomainEventType = "SAVE_CHANGES" | "INVENTORY_MASTER_RECORD_CHANGED";
+
+export interface TCMInventoryRecordDTOExtenedType extends TCMInventoryRecordDTO {
+    changeStatusAttachmentGrp?: number;
+    remaininingRoomMinutes?: number;
+    dateOfReceiptCompletion?: string;
+    reqLimitByPerformed?: string;
+    disableRow?: boolean;
+}
 
 @Injectable({
     providedIn: 'root'
@@ -16,64 +28,61 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     recordEdited: boolean;
     newRecord: boolean;
     isScreenReadOnly: boolean;
-    pwAdmin: any;
+    pwAdmin: TcmPwadmin;
     imSetup: ImSetup;
     activeStatuses: string[];
     allInventoryStatusList: TCMInventoryStatus[];
     statusListForChangeStatus: string[];
     defaultForNewStatus: string;
-    gtLocations: any[];
     allInventoryStatusListForChangeStatus: string[];
-    inventoryStatusListForChangeStatus: any[];
+    inventoryStatusListForChangeStatus: string[];
     outStatusListForChangeStatus: string[];
-    inventoryMasterListGridData: any[];
-    currentInventoryMasterListGridResults: any[];
+    inventoryMasterListGridData: TCMInventoryRecordDTOExtenedType[];
+    currentInventoryMasterListGridResults: TCMInventoryRecordDTOExtenedType[];
     currentIMIndex: number;
-    currentSelectedIM: any;
+    currentSelectedIM: TCMInventoryRecordDTOExtenedType;
     statusChangedBy: string;
     changeStatusComment: string;
     inventoryStatus: string;
-    addCol: { showLine: { val: boolean; display: string; }; };
+    addCol: {[key: string]: QueryBuilderField;};
     allAttachmentBarSettingsComponent: TipAttachmentBarComponent[];
-    containerOpened: any;
+    containerOpened: string;
     copyRecordWIP: boolean;
     disableCopyModalGenerateBtn: boolean;
     numberOfCopies: number;
-    copyRecordGenerateList: any[];
+    copyRecordGenerateList: CopyInventoryRecordDTO[];
     containerCreateMethod: string;
-    receiverTransactionQtySum: any;
     associatedRecordQty: number;
     gridListTotal: number;
     associatedContainerQty: number;
     duplicateAssociatedContainerQty: number;
-    grandTotal: any;
+    grandTotal: number;
     dateOfRequalification: Date;
     newShelfLifeExpirationDate: string;
     newRemainingRoomMinutes: number;
     requalifiedBy: string;
     authorizingDocument: string;
     requalificationAttachmentGrp: number;
-    mapSource: any;
+    mapSource: DataSource;
     isIMTabEdited: boolean;
-
     isImUpdating: boolean;
     isImCreating: boolean;
     supplierRestrictionObj: SupplierRestrictionObj;
     supplierRestricted: boolean;
     gtLocationList: GtLocationResponseDTO[];
-    requalificationCommentText: any;
-    newShelfLifeWipExpirationDate: any;
-    newLifeLimitExpDate: any;
+    requalificationCommentText: string;
+    newShelfLifeWipExpirationDate: string;
+    newLifeLimitExpDate: string;
     requalificationCommentUpdated: boolean;
     copyPRNtoNewRecord: boolean;
     businessUnit: string;
     isBuIndependent: boolean;
-    curretnlySelectedInventoryMasterRows: any[];
-    qfQuery: any;
+    curretnlySelectedInventoryMasterRows: TCMInventoryRecordDTOExtenedType[];
+    qfQuery: QueryBuilderQueryType;
     isDataLoading: boolean;
     partNumberOnly: boolean;
     allAttachmentBarSettings: any[];
-    risn: any;
+    risn: number;
 
     constructor() {
         super();
@@ -99,7 +108,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
         this.allInventoryStatusList = [];
         this.statusListForChangeStatus = [];
         this.defaultForNewStatus = "";
-        this.gtLocations = [];
         this.allInventoryStatusListForChangeStatus = [];
         this.inventoryStatusListForChangeStatus = [];
         this.outStatusListForChangeStatus = [];
@@ -129,7 +137,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
         this.numberOfCopies = 1;
         this.copyRecordGenerateList = [];
         this.containerCreateMethod = "I";
-        this.receiverTransactionQtySum = null;
         this.associatedRecordQty = 0;
         this.gridListTotal = 0;
         this.associatedContainerQty = 0;

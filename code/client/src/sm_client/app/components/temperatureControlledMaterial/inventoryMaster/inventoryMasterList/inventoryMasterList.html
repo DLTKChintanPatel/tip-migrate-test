@@ -14,7 +14,10 @@
     <div id="QueryParentId" class="white-bk">
         <tip-query-builder
             [queryBuilderConfig]="queryArg"
+            [quickFindQuery]="domain.qfQuery"
             (query)="queryData($event)"
+            (barCodeHandle)="barCodeHandleMethod()"
+            (clearQuery)="clearQuery()"
             [lang]="vari[0]">
         </tip-query-builder>
     </div>
@@ -81,7 +84,7 @@
                             </div>
                             <div class = "col-md-6">
                                 <select class="form-control" [(ngModel)]="newInvnStatus">
-                                    <option *ngFor="let option of domain.inventoryStatusListForChangeStatus"></option>
+                                    <option *ngFor="let option of domain.inventoryStatusListForChangeStatus" [value]="option">{{option}}</option>
                                 </select>
                             </div>
                         </div>
@@ -172,4 +175,6 @@
     </div>
 </div>
 
-<!-- <tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat> -->
+<tip-condition-format [lang]="vari[0]" moduleType="TCM_INVENTORY_MASTER" [isQueryViewOnly]="false" [currentDate]="currentDate"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>
