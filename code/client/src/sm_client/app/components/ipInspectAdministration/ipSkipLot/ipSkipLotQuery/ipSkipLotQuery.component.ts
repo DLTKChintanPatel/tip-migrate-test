@@ -125,11 +125,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
     openOperationFindForm() {
         this.operationFindFormParams = {
             "appliesTo":                [],
-            "unsetAll":                 true,/* 
-            "useFactoryToOperation":    this.ncType.useFactoryToOperation,
-            "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
-            "factory":                  this.ncRecord.ncFactoryCode,
-            "workOrder":                 this.ncRecord.workOrder */
+            "unsetAll":                 true,
         };
         this.operationFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
