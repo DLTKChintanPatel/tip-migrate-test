@@ -1388,7 +1388,18 @@ import {GetTraceStatusInternCustSnRelHistRequestDTO} from "./dto/getTraceStatusI
 import {GetTraceStatusInternCustSnRelHistResponseDTO} from "./dto/getTraceStatusInternCustSnRelHistResponseDTO.model";
 import {InternalCustSerialNumRelUpdateRequestDTO} from "./dto/internalCustSerialNumRelUpdateRequestDTO.model";
 import {InternalCustSerialNumRelUpdateResponseDTO} from "./dto/internalCustSerialNumRelUpdateResponseDTO.model";
-
+import { SiPwAdminResponseDTO } from './dto/siPwAdminResponseDTO.model';
+import { RiMasterSaveUpdateDeleteRequestDTO } from './dto/riMasterSaveUpdateDeleteRequestDTO.model';
+import { RiMasterQueryRequestDTO } from './dto/riMasterQueryRequestDTO.model';
+import { RiMasterQueryResultDTO } from './dto/riMasterQueryResultDTO.model';
+import { RiMasterMassUpdateRequestDTO } from './dto/riMasterMassUpdateRequestDTO.model';
+import { RiFirstRcptSkipLotSampleListRequestDTO } from './dto/riFirstRcptSkipLotSampleListRequestDTO.model';
+import { RiSkipLotHistoryListResponseDTO } from './dto/riSkipLotHistoryListResponseDTO.model';
+import { RiFirstReceiptHistoryListResponseDTO } from './dto/riFirstReceiptHistoryListResponseDTO.model';
+import { RiSampleLevelListRequestDTO } from './dto/riSampleLevelListRequestDTO.model';
+import { RiSampleLevelListResponseDTO } from './dto/riSampleLevelListResponseDTO.model';
+import { GetGAutoLevelListResponseDTO } from './dto/getGAutoLevelListResponseDTO.model';
+import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdateRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5847,5 +5858,44 @@ export class AngularDataService {
         return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
     }
 
+    getSiPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SiPwAdminResponseDTO>('si/pwAdmin', params);
+    }
+
+    saveUpdateDeleteRiMasterRecord(params: RiMasterSaveUpdateDeleteRequestDTO) {
+        return this.doPut<RiMasterSaveUpdateDeleteRequestDTO>("ri/saveUpdateDeleteRiMasterRecord", params);
+    }
+
+    getRiMasterRelationQueryResult(params: RiMasterQueryRequestDTO) {
+        return this.doPut<RiMasterQueryResultDTO>("ri/riMasterRelationQuery", params);
+    }
+
+    riMasterMassUpdate(params: RiMasterMassUpdateRequestDTO) {
+        return this.doPut<RiMasterMassUpdateRequestDTO>("ri/riMasterMassUpdate", params);
+    }
+
+    getRiSkipLotHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiSkipLotHistoryListResponseDTO>("ri/getRiSkipLotHistoryList", params);
+    }
+
+    getRiFirstReceiptHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiFirstReceiptHistoryListResponseDTO>("ri/getRiFirstReceiptHistoryList", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params: RiSampleLevelListRequestDTO) {
+        return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getAutoLevelsList() {
+        return this.doPut<GetGAutoLevelListResponseDTO>('getAutoLevelsList');
+    }
+
+    saveUpdateRiSampleLevelList(params: RiSampleLevelSaveUpdateRequestDTO) {
+        return this.doPut<RiSampleLevelSaveUpdateRequestDTO>("ri/saveUpdateRiSampleLevelList", params);
+    }
+
+    getRiSampleLevelHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelHistoryList", params);
+    }
 }
 
