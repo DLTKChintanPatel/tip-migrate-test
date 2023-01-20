@@ -1,4 +1,4 @@
-// LINT_TAG 1CC781C6641FB5BF532E87A5427D3A3F4CA81B4AD2CEB207E0438A01EF7BF083
+// LINT_TAG 8ABFCFA8167CE8E56C89A22FEBE8FE2EAD8ECE21DA7F3A5779EA9390A223ED0D
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -15,7 +15,7 @@ import testInspection  from './serializedTestInspection/TestInspect/testInspect'
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
-import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
+//import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
@@ -65,7 +65,6 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -152,7 +151,7 @@ import './riskManagement/riskManagement';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
-import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+// import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
@@ -285,7 +284,6 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.rimasterrelation',
     'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
@@ -304,7 +302,7 @@ export default angular.module('app.components', [
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
-    'app.internalcustserialnumrel',
+    // 'app.internalcustserialnumrel',
     recordToolUsage.name,
     temperatureControlledMaterial.name,
     recordToolUsage.name,
@@ -330,11 +328,11 @@ export default angular.module('app.components', [
     // apqType.name,
     //aqpReports.name,
     // apqEscalation.name,
-    ipSkipLot.name,
+    // ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
     //rskReports.name,
-    ipSkipLot.name,
+    // ipSkipLot.name,
     "app.datasegmentexport",
     'app.charmanagement',
     failureModeEffects.name,
