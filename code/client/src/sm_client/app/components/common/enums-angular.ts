@@ -801,7 +801,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
 
   DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer",
-  DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList"
+  DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList",
+
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName"
 }
 
 export enum MESSAGE_DIALOG_BOX {

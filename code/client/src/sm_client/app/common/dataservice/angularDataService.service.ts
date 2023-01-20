@@ -1068,7 +1068,7 @@ import { NcActionHistoryRequestDTO } from './dto/ncActionHistoryRequestDTO.model
 import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
 import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
 import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
-import { DmTypeResponseDTO } from './dto/dmTypeResponseDTO.model';
+import { DmTypeResponseDTO } from './dto/dmTypeResponseWithEditDTO.model';
 import { GetWarehouseListRequestDTO } from './dto/getWarehouseListRequestDTO.model';
 import { GetWarehouseListResponseDTO } from './dto/getWarehouseListResponseDTO.model';
 import { SaveWarehouseRecordRequestDTO } from './dto/saveWarehouseRecordRequestDTO.model';

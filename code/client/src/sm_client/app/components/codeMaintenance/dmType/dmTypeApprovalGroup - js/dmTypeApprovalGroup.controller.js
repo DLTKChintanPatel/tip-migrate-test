@@ -479,34 +479,6 @@ class dmTypeApprovalGroupController extends dmTypeController {
         }
     }
 
-    /*
-    openGridPersonApprovalGroupModal(index) {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
-    }
-
-    loginIdFindFormGridClickOK(data) {
-        let exist = false;
-        for (let j = 0; j < this.approvalGroupDMTypeList.length; j++) {
-            if (data[0].loginId === this.approvalGroupDMTypeList[j].approvalGroup) {
-                exist = true;
-                break;
-            } else {
-                exist = false;
-            }
-        }
-        if (!exist) {
-            if (data != null && data[0] != null) {
-                this.approvalGroupDMTypeList[this.selectedRelationIndex].approvalGroup = data[0].loginId;
-            }
-        } else {
-            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
-            angular.element( '#apprWarningMess' ).modal( 'show' );
-        }
-        angular.element('#loginIdQuery').modal('hide');
-    }
-    */
-
     locationChange() {
         getGridInstance(this.approvalGroupDMTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.dmType.enableApprovalRelation == "T" );
         getGridInstance(this.approvalGroupDMTypeListGridContainer).refresh();
