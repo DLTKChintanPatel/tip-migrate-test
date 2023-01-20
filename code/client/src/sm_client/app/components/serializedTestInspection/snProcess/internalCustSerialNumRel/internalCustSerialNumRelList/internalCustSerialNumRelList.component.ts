@@ -3,14 +3,13 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 
-import {  gridDoubleClick} from '../../../../grid/grid.controller';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelListService} from "./internalCustSerialNumRelList.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../../tipBasicComponents/grid/grid.component";
 import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
 import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
@@ -24,18 +23,15 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     gridCanEdit: boolean;
     qyeryButton: boolean;
     repaintGrid: boolean;
-    firstLoad: boolean;
     multipleSelection: boolean;
     internalCustSerialNumRelListGenericName: string;
     internalCustSerialNumRelListGridContainer: string;
-    sortOptions: any;
-    filter: any;
-    internalCustSerialNumRelListGridConfig: TipGridConfig<any>;
-    internalCustSerialNumRelGridDataSource: TipGridDataSource<any>;
+    internalCustSerialNumRelListGridConfig: TipGridConfig<InternalCustSerialNumRelQueryResponseObj>;
+    internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>;
     internalCustSerialNumRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService,internalcustserialnumreldomain: InternalCustSerialNumRelDomain,public tipSharedService: TipSharedService) {
-        super('internalCustSerialNumRelList', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, internalcustserialnumreldomain, tipSharedService);
+        super('internalCustSerialNumRelList', internalcustserialnumreldomain, tipSharedService);
 
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelListService = internalCustSerialNumRelListService;
@@ -46,14 +42,10 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
-        this.firstLoad = true;
         this.multipleSelection = false;
         this.internalCustSerialNumRelListGridContainer = this.enums.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
         this.internalCustSerialNumRelListGenericName = this.enums.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
-        this.filter = null;
-        this.sortOptions = null;
 
-        this.loadListData();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", (event) => {
             this.changeSelectedRow();
         });
@@ -75,12 +67,6 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
             this.domain.setCurrentSelectedIndex.bind(this.domain)
         );
         this.internalCustSerialNumRelListGridConfig = this.listGetGridConfig();
-    }
-
-    loadListData() {
-        this.firstLoad = true;
-        this.sortOptions = null;
-        this.filter = null;
     }
 
     listGetGridConfig ( this ) {
@@ -130,7 +116,6 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
                 }
             }
         };
-
         gridConfig.stateStoring = this.internalCustSerialNumRelGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.internalCustSerialNumRelGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -141,19 +126,6 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         dataGrid.selectRows( [this.domain.selectedListRow], false ).then(()=>{
             GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.selectedListRow);
         });
-    }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-        if (this.domain.currentInternalCustSerialNumRelRecordIndex == -1) {
-            if (this.domain.currentGridResults.length > 0) {
-                this.domain.currentInternalCustSerialNumRelRecordIndex = 0;
-                this.domain.setSelectedListRow(this.domain.currentGridResults[0]);
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
     }
 
     clearGridSelection() {

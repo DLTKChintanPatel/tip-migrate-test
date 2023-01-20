@@ -1,7 +1,7 @@
 // LINT_TAG 75C341C45349941E286B02DD816D26C03808B686F4DA515D69CD1C9297ABA929
 'use strict';
 import $log from 'hlog';
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
@@ -22,7 +22,7 @@ import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNum
     selector: 'internal-cust-serial-num-rel-query',
     templateUrl: './internalCustSerialNumRelQuery.html'
 })
-export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService;
     domain: InternalCustSerialNumRelDomain;
     findFormLoaded: any;
@@ -31,9 +31,9 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
     findFormParams: any = {
         appliesTo: []
     };
-    customerNumberMRUValues:any;
-    workOrderMRUValues: any;
-    partNumberMRUValues: any;
+    customerNumberMRUValues:string[];
+    workOrderMRUValues: string [];
+    partNumberMRUValues: string[];
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
@@ -77,7 +77,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
 
     constructor(internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService,  internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService ) {
-        super('internalCustSerialNumRelQuery', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter,internalcustserialnumreldomain, tipSharedService );
+        super('internalCustSerialNumRelQuery', internalcustserialnumreldomain, tipSharedService );
 
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelQueryService = internalCustSerialNumRelQueryService;
@@ -100,10 +100,6 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    ngAfterViewInit(): void {
-
     }
 
     initializeVariables() {

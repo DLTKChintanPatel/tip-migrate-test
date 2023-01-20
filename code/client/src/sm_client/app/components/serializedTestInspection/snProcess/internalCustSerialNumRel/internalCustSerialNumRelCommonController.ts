@@ -10,8 +10,8 @@ import lodash from "lodash";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 
 export class InternalCustSerialNumRelCommonController extends BaseComponentController {
-    constructor(name:string, public dataService:DataService, public uiRouter: UIRouter, public domain: InternalCustSerialNumRelDomain, public tipSharedService:TipSharedService) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+    constructor(name:string, public domain: InternalCustSerialNumRelDomain, public tipSharedService:TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
     }
 
