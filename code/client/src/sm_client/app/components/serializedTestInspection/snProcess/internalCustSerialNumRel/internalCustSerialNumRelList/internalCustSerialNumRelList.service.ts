@@ -1,109 +1,108 @@
-// LINT_TAG EF72513701075143E6CC08BB6ECAD67C54131011CE0C7E0BF3C36B8C7B641BC3
+
 'use strict';
+import {Injectable} from "@angular/core";
+import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
+import {TipGridColumn} from "../../../../tipBasicComponents/grid/grid.types";
 
-class internalCustSerialNumRelListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
-    }
+@Injectable({
+    providedIn: 'root',
+})
+export class InternalCustSerialNumRelListService {
 
-    getListGridColumns(lang, allowSecControlData){
-        let columns = [
+    constructor ( public angularDataService: AngularDataService) {}
+
+    getListGridColumns(lang: Map<string, string>, allowSecControlData: string) {
+        let columns : Array<TipGridColumn>  = [
             {
                 alignment: 'center',
                 dataField: 'operator',
-                caption: lang.OPERATOR
+                caption: lang["OPERATOR"]
             },
             {
                 alignment: 'center',
                 dataField: 'operatorName',
-                caption: lang.OPERATOR_NAME
+                caption: lang["OPERATOR_NAME"]
             },
-          
+
             {
                 alignment: 'center',
                 dataField: 'serialnum',
-                caption: lang.INTERNAL_SERIAL_NUMBER,
+                caption: lang["INTERNAL_SERIAL_NUMBER"],
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'assignRevision',
-                caption: lang.ASSIGN_REVISION
+                caption: lang["ASSIGN_REVISION"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                caption: lang["PART_NUMBER"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'modelNumber',
-                caption: lang.MODEL_NUMBER
+                caption: lang["MODEL_NUMBER"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+                caption: lang["WORK_ORDER"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'custSerialNumber',
-                caption: lang.CUSTOMER_SERIAL_NUMBER
+                caption: lang["CUSTOMER_SERIAL_NUMBER"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'assetId',
-                caption: lang.ASSET_ID
+                caption: lang["ASSET_ID"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'salesOrderNum',
-                caption: lang.SALES_ORDER_NUMBER
+                caption: lang["SALES_ORDER_NUMBER"]
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'assetNumber',
-                caption: lang.ASSET_NUMBER
+                caption: lang["ASSET_NUMBER"]
             }
         ];
         if(allowSecControlData == "T"){
-            columns.push(  {            
+            columns.push(  {
                 alignment: 'center',
                 dataField: 'project',
-                caption: lang.PROJECT
+                caption: lang["PROJECT"]
             })
-            columns.push({            
+            columns.push({
                 alignment: 'center',
                 dataField: 'contract',
-                caption: lang.CONTRACT
+                caption: lang["CONTRACT"]
             })
-            columns.push( {            
+            columns.push( {
                 alignment: 'center',
                 dataField: 'contractLine',
-                caption: lang.CONTRACT_LINE
+                caption: lang["CONTRACT_LINE"]
             })
-            columns.push({            
+            columns.push({
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption: lang.CUSTOMER_NUMBER
+                caption: lang["CUSTOMER_NUMBER"]
             })
-            columns.push({            
+            columns.push({
                 alignment: 'center',
                 dataField: 'lastOperation',
-                caption: lang.LAST_OPERATION
+                caption: lang["LAST_OPERATION"]
             })
-            columns.push({            
+            columns.push({
                 alignment: 'center',
                 dataField: 'locateCode',
-                caption: lang.LOCATION_CODE
+                caption: lang["LOCATION_CODE"]
             })
         }
         return columns;
     }
 
-    static factory ( dataService ) {
-        return new internalCustSerialNumRelListService( dataService );
-    }
 }
-
-internalCustSerialNumRelListService.factory.$inject = [ 'dataService' ];
-export default internalCustSerialNumRelListService;

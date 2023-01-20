@@ -1,3 +1,4 @@
+// LINT_TAG 1D69121E93044691D6ED2B4612C9C23A7380DA4953D04C6060D09D76070C10AF
 // LINT_TAG 275EFDE6D0925F6A51ACC783B30A78036A5F5CF0B9FFEE9965E46532F3C4CC3A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
@@ -15,7 +16,7 @@ import testInspection  from './serializedTestInspection/TestInspect/testInspect'
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
-import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
+//import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
@@ -304,7 +305,7 @@ export default angular.module('app.components', [
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
-    'app.internalcustserialnumrel',
+    // 'app.internalcustserialnumrel',
     recordToolUsage.name,
     temperatureControlledMaterial.name,
     recordToolUsage.name,
