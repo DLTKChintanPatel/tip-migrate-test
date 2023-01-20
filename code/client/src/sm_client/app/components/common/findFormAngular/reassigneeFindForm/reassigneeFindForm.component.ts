@@ -17,6 +17,7 @@ import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindFo
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -68,7 +69,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     newWhoResp: string;
     appGroup: GApprGroups;
     assigneeRowData: {};
-    assigneeListGridData: {};
+    assigneeListGridData: any;
     ccLoginId: string;
     reassignComntText: string;
     warningMessage: string;
@@ -77,6 +78,13 @@ export class ReassigneeFindFormComponent implements OnInit {
     funcModule: string;
     reassignParams: ReassignParams;
     errorShow2: boolean;
+    supplier: string;
+    siteCode: string;
+    includeInternalContact: boolean;
+    disablePrimary: boolean;
+    contactList: any[];
+    disableSecondary: boolean;
+    personAndApprovalOnlyFindForm: boolean;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.assigneeFindForm = {}
@@ -123,7 +131,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
-                "caption":      this.lang.APPR_GRP,
+                "caption":      this.lang.APPROVAL_GROUP,
                 "cellTemplate": "approvalGroupInfoTemplate"
             },
             {
@@ -223,6 +231,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     queryToFindAssignee() {
         this.gridInfo.gridData = [];
         let apprGroup;
+        this.assigneeFindForm.includeInternalContact = this.includeInternalContact;
         this.mruEntries();
         if (this.assigneeFindForm.apprGrp ) {
             apprGroup = this.assigneeFindForm.apprGrp.toUpperCase();
@@ -233,6 +242,8 @@ export class ReassigneeFindFormComponent implements OnInit {
             "isSearchByApprGrp":               this.searchBy == 'apprGroup' ? true : false,
             "isSearchByCommCode":              this.searchBy == 'commCode' ? true : false,
             "isSearchByEndUsePartModelNumber": this.searchBy == 'endUsePartOrModelNum' ? true : false,
+            "searchBySupplier":                this.searchBy == 'supplier' ? true : false,
+            "searchByCustomerContact":         this.searchBy == 'customerContact' ? true : false,
             "departmentNumber":                this.assigneeFindForm.departmentNumber,
             "loginId":                         this.assigneeFindForm.loginId,
             "apprGrp":                         apprGroup,
@@ -244,11 +255,25 @@ export class ReassigneeFindFormComponent implements OnInit {
             "commodityCode":                   this.assigneeFindForm.commodityCode,
             "title":                           this.assigneeFindForm.title,
             "endUsePartNum":                   this.assigneeFindForm.endUsePartNum,
-            "siteCode":                        this.assigneeFindForm.siteCode,
-            "supplier":                        this.assigneeFindForm.supplier,
+            "siteCode":                        this.restrictedUser() && this.searchBy != 'supplier' ? '' : this.assigneeFindForm.siteCode,
+            "supplier":                        this.restrictedUser() && this.searchBy != 'supplier' ? '' : this.assigneeFindForm.supplier,
             "includeInternalContact":          this.assigneeFindForm.includeInternalContact,
             "supplierSiteCodeMap":             this.userData.supplierSiteCodeMap
         };
+        if (params.searchByCustomerContact) {
+            if (this.assigneeFindForm.primaryOrSecondary == 'primary') {
+                params.loginId = this.assigneeFindForm.primaryCustomerLoginId;
+            } else if (this.assigneeFindForm.primaryOrSecondary == 'secondary') {
+                params.loginId = this.assigneeFindForm.secondaryCustomerLoginId;
+            }
+        } else if (params.isSearchByApprGrp) {
+            params.supplier = this.assigneeFindForm.approvalsSupplierNumber;
+            params.siteCode = this.assigneeFindForm.approvalsSiteCode;
+        } else if (params.isSearchByPerson) {
+            params.supplier = '';
+            params.siteCode = '';
+            params.includeInternalContact = false;
+        }
         this.angularDataService.findAssigneeList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -263,6 +288,10 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
+                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
+                } else if (this.fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
+                    let currentBusinessUnit = this.userData.businessUnit;
+                    this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
                 } else if (this.viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(function (row) {
                         return row.apprGrp ? true : false;
@@ -412,7 +441,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     loadContacts() {
-        this.defaultContacts = this.parentScope.defaultContacts;
+        this.defaultContacts = this.parentScope? this.parentScope.defaultContacts: null;
         if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0) {
             this.newWhoResp = this.defaultContacts[0].id;
             this.isNewAssigneeValid = true;
@@ -834,6 +863,72 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.errorShow = false;
         this.isFromCC = false;
     }
+
+    emptySupplier() {
+        return isNullOrEmpty(this.supplier);
+    }
+
+    restrictedUser() {
+        return this.userData.restrictSupplier ? true : false;
+    }
+
+    clickAddSupplier() {
+        this.assigneeFindForm.approvalsSupplierNumber = this.assigneeFindForm.supplier;
+        this.assigneeFindForm.approvalsSiteCode = this.assigneeFindForm.siteCode;
+    }
+
+    getContactDetails() {
+        this.contactList = [];
+        this.assigneeFindForm.secondaryCustomerLoginId = '';
+        this.assigneeFindForm.secondaryCustomerFirstName = '';
+        this.assigneeFindForm.secondaryCustomerLastName = '';
+        this.assigneeFindForm.primaryCustomerLoginId = '';
+        this.assigneeFindForm.primaryCustomerFirstName = '';
+        this.assigneeFindForm.primaryCustomerLastName = '';
+        this.assigneeFindForm.primaryOrSecondary = '';
+        this.disablePrimary = true;
+        this.disableSecondary = true;
+        let params = {
+            "supplier":     this.assigneeFindForm.supplier,
+            "siteCode":     this.assigneeFindForm.siteCode,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.angularDataService.getDefaultContactsWithNames(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.contactList = data.contactList ? data.contactList : [];
+                if (this.contactList.length == 0) {
+                    this.messageDialogBoxService.show(this.lang.NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.findAssigneeModalClickCancel();
+                    });
+                } else {
+                    if (this.contactList.length > 1 || !this.contactList[0].primary) {
+                        let index = this.contactList[0].primary ? 1 : 0;
+                        this.assigneeFindForm.secondaryCustomerLoginId = this.contactList[index].id;
+                        this.assigneeFindForm.secondaryCustomerFirstName = this.contactList[index].firstName;
+                        this.assigneeFindForm.secondaryCustomerLastName = this.contactList[index].lastName;
+                        this.assigneeFindForm.primaryOrSecondary = 'secondary';
+                        this.disableSecondary = false;
+                    }  
+                    if (this.contactList[0].primary) {
+                        this.assigneeFindForm.primaryCustomerLoginId = this.contactList[0].id;
+                        this.assigneeFindForm.primaryCustomerFirstName = this.contactList[0].firstName;
+                        this.assigneeFindForm.primaryCustomerLastName = this.contactList[0].lastName;
+                        this.assigneeFindForm.primaryOrSecondary = 'primary';
+                        this.disablePrimary = false;
+                    }
+                }
+            }
+        });
+    }
+    
+    clickCustomContact() {
+        if (isNullOrEmpty(this.assigneeFindForm.primaryOrSecondary)) {
+            this.getContactDetails();
+        }
+    }
+
     /**
      * previously was openReassignModal(parentType, pageScope, fromModule, showCCLoginFld) {
      * parentType now needs to be provided as input
@@ -844,21 +939,41 @@ export class ReassigneeFindFormComponent implements OnInit {
      * 
      * @param multiSelect 
      */
-    openReassignModal(multiSelect?: boolean) {
+    openReassignModal(multiSelect?: boolean, supplierRestObj?: any) {
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
-
-        this.personOnlyFindForm = false;
+        this.includeInternalContact = false;
+        this.clearFields();
+        this.findAssignee(false);
+        this.searchBy = "person";
+        this.personAndApprovalOnlyFindForm = false;
         if (this.userData.restrictSupplier) {
-            this.personOnlyFindForm =   true;
+            this.personAndApprovalOnlyFindForm =   true;
+            this.searchBy = "supplier";
             this.defaultContacts = this.parentScope.this.defaultContacts;
             if (this.defaultContacts && this.defaultContacts.length > 0) {
                 this.selectContact = this.defaultContacts[0].id;
             }
         }
+        this.supplier = "";
+        this.siteCode = "";
+        this.includeInternalContact = false;
+        if (supplierRestObj) {
+            this.supplier = supplierRestObj.supplier;
+            this.siteCode = supplierRestObj.siteCode;
+            this.includeInternalContact = supplierRestObj.includeInternalContact;
+        }
+
+        this.assigneeFindForm.supplier = this.supplier ? this.supplier : '';
+        this.assigneeFindForm.siteCode = this.siteCode ? this.siteCode : '';
+        this.assigneeFindForm.approvalsSupplierNumber = this.parentScope.userData.restrictSupplier ? this.assigneeFindForm.supplier : '';
+        this.assigneeFindForm.approvalsSiteCode = this.parentScope.userData.restrictSupplier ? this.assigneeFindForm.siteCode : '';
+        this.contactList = [];
         this.parentType = this.parentType ? lodash.cloneDeep(this.parentType) : {};
         this.showCCLoginFld = false;
-        this.clearFields();
+        if (this.userData.restrictSupplier && this.emptySupplier()) {
+            this.searchBy = "apprGroup";
+        }
         let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
         if (modules.includes(this.fromModuleScreen)) {
             this.showCCLoginFld = this.showCCLoginFld ? true : false;
@@ -866,7 +981,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         setTimeout(() => {
             this.showReassignCommentRequired = false;
         }, 0);
-        this.findAssignee(false);
         $("#reassignCmntTextArea").css("border-color", "");
         switch (this.fromModuleScreen) {
             case "NC":
@@ -986,7 +1100,6 @@ export class ReassigneeFindFormComponent implements OnInit {
 
 
 type PersonApprGrpFindFormDataType = {
-    
     departmentNumber?: string,
     loginId?: string,
     description?: string,
@@ -1000,7 +1113,16 @@ type PersonApprGrpFindFormDataType = {
     siteCode?: string,
     supplier?: string,
     includeInternalContact?: boolean,
-    apprGrp?: string
+    apprGrp?: string;
+    approvalsSiteCode?: string;
+    approvalsSupplierNumber?: string;
+    primaryCustomerLoginId?: string;
+    primaryOrSecondary?: string;
+    secondaryCustomerLoginId?: string;
+    primaryCustomerLastName?: string;
+    primaryCustomerFirstName?: string;
+    secondaryCustomerLastName?: string;
+    secondaryCustomerFirstName?: string;
 }
 
 export type ReassignParams = {

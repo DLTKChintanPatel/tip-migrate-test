@@ -1,4 +1,4 @@
-// LINT_TAG D6396D5C17BE16192D7744525F241A1AD4828BFEF5DB5D2C9A55D81457B744E6
+// LINT_TAG 1CC781C6641FB5BF532E87A5427D3A3F4CA81B4AD2CEB207E0438A01EF7BF083
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -47,10 +47,10 @@ import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
-import './operationToCommonRelation/operationToCommonRelation';
+//import './operationToCommonRelation/operationToCommonRelation';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
-import './processToCommonRelation/processToCommonRelation';
+//import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -134,7 +134,7 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
-import './accessControl/acAdministration/acGeneral/motd/motd';
+// import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
 //Module specific angular modules
@@ -216,10 +216,10 @@ export default angular.module('app.components', [
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
-    'app.operationtocommonrelation',
+    // 'app.operationtocommonrelation',
     //'app.partgrouptocommonrelation',
     // 'app.ipcommoditytocommonrelation',
-    'app.processtocommonrelation',
+    //'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
     'app.workinstruction',
@@ -320,7 +320,7 @@ export default angular.module('app.components', [
     // dmNotificationTemplate.name,
     // caNotificationTemplate.name,
     //  amNotificationTemplate.name,
-    "app.motd",
+    // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",

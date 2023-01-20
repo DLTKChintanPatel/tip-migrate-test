@@ -1,7 +1,9 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance titleLabel="PROCEDURE_TO_COMMON_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
-        <div class="row" headerFields>
-            <div class="col-md-6">
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="row">
+
                 <div class="col-md-5">
                     <label>{{vari[0].PROCEDURE_TO_COMMON_RELATION}}</label>
                     <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.commRefNum" readonly name="none" autocomplete="off">
@@ -12,11 +14,49 @@
                 </div>
             </div>
         </div>
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
-        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
-    </tip-code-maintenance-header-button-row>
-
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
-    </tip-code-maintenance-tabs>
-
-</tip-code-maintenance>
+        <div class="col-md-6">
+            <div class="pull-right">
+                <button class="btn" [disabled]="!allowFirst()" (click)="firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" [disabled]="!allowLast()" (click)="lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="Header-drawable-wrapper">
+    <div class="row">
+        <div class="col-md-12">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.proceduretocommonrelation.proceduretocommonrelationquery"
+                        aria-controls="" role="tab">
+                        {{vari[0].QUERY}}
+                    </a>
+                </li>
+                <li id="list" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.proceduretocommonrelation.proceduretocommonrelationlist"
+                        aria-controls="" role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+                </li>
+                <li id="locationCoderel" role="presentation" uiSrefActive="active" style="max-width:28em">
+                    <a id="tab_2" class="inner_tab wrap-lablel"
+                        uiSref="app.proceduretocommonrelation.proceduretocommonrelationformview"
+                        aria-controls="" role="tab">
+                        {{vari[0].COMMON_CALIBRATION_PM_CRITERIA_RELATION}}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <ui-view></ui-view>
+</div>
