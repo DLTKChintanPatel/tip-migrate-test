@@ -5,7 +5,6 @@ import {Injectable} from '@angular/core';
 import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
 import {TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {SrVendorLetter} from "../../../common/dataservice/domain/srVendorLetter.model";
 import {ImSetup} from "../../../common/dataservice/domain/imSetup.model";
 import {TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
@@ -121,15 +120,15 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: SrVendorLetter[]) {
+    setOriginalGridData(originalGridData: ImSetup[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: SrVendorLetter[]) {
+    setCurrentGridResults(currentGridResults: ImSetup[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: SrVendorLetter) {
+    setCurrentSelectedRecord(currentSelectedRecord: ImSetup) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

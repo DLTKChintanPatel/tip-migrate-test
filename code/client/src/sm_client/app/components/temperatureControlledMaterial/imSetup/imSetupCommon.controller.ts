@@ -76,7 +76,7 @@ export class ImSetupCommonController extends BaseComponentController {
 
     checkShouldPreventStateChange(leavingState: string, goingToState: string) {
         let shouldPreventStateChange = false;
-        let tabList = ['activation', 'validation', 'validation'];
+        let tabList = ['revisionHistory', 'activation', 'validation', 'comments'];
         if (tabList.indexOf(this.name) != -1) {
             let allowedState = ['app.imsetup.activation', 'app.imsetup.comments', 'app.imsetup.validation'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
