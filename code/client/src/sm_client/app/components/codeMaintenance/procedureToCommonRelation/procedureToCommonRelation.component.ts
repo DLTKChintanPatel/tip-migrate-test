@@ -29,7 +29,7 @@ export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonCo
     constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, dataService: DataService,
         procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelation", procedureToCommonRelationService, dataService, messageDialogBoxService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+        super("procedureToCommonRelation", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
 
         this.domain = procedureToCommonRelationDomain;
         this.dataService = dataService;

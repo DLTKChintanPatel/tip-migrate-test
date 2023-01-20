@@ -14,23 +14,26 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
+import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
+import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
 
 @Component({
 	selector: 'procedure-to-common-relation-list',
 	templateUrl: './procedureToCommonRelationList.html'
   })
-export class ProcedureToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     procedureToCommonRelationListService: ProcedureToCommonRelationListService;
     domain: ProcedureToCommonRelationDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(procedureToCommonRelationListService: ProcedureToCommonRelationListService, dataService: DataService,
+    constructor(procedureToCommonRelationListService: ProcedureToCommonRelationListService, procedureToCommonRelationService: ProcedureToCommonRelationService, dataService: DataService,
         procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationList", dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+        super("procedureToCommonRelationList", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
 
         this.procedureToCommonRelationListService = procedureToCommonRelationListService;
 
@@ -50,7 +53,7 @@ export class ProcedureToCommonRelationList extends BaseComponentController imple
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, ProcedureToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCommCodeReponseDTO, ProcedureToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.procedureToCommonRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
