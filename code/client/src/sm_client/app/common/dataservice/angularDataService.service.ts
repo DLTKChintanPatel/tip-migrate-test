@@ -1377,6 +1377,11 @@ import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestD
 import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
 import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
 import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
+import { GProcessCodeByOperationRequestDTO } from './dto/gProcessCodeByOperationRequestDTO.model';
+import { GProcessCodeResponseDTO } from './dto/gProcessCodeResponseDTO.model';
+import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
+import { IpCheckSkipLotRecordRequestDTO } from './dto/ipCheckSkipLotRecordRequestDTO.model';
+import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5807,6 +5812,18 @@ export class AngularDataService {
 
     getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
         return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
+
+    deleteIpRecord(params: IpRecordDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("IPInspection/deleteIpRecord", params);
+    }
+
+    getProcessCodeByOperationStep(params: GProcessCodeByOperationRequestDTO) {
+        return this.doPut<GProcessCodeResponseDTO>('ip/getProcessCodeByOperationStep', params);
+    }
+
+    ipCheckSkipLotRecord(params: IpCheckSkipLotRecordRequestDTO) {
+        return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/ipCheckSkipLotRecord', params);
     }
 }
 

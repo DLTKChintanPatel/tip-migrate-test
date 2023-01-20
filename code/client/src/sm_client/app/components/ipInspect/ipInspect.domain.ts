@@ -1,0 +1,220 @@
+// LINT_TAG 6CE4C2AB25BCFDE43C02848A923B65E987F501CC7A803C42B4F6891FA3AB7557
+'use strict';
+import $log from 'hlog';
+
+import { Injectable } from "@angular/core";
+import { EventQueueService } from "../../appEvent/event.queue.service";
+// import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
+// import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
+// import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
+// import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model';
+// import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
+// import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
+// import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+// import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
+// import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
+// import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
+// import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
+// import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+// import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
+// import { NclineD } from '../../common/dataservice/domain/nclineD.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+// import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
+// import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
+import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
+import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
+
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
+
+export type CreateTcModalRecord = {
+    updateOption?: string;
+    replaceSerialNumber?: string;
+    replacePartNumber?: string;
+    isFromUpdateTcModal?: boolean;
+}
+@Injectable({
+    providedIn: "root"
+})
+export class IpInspectDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
+
+    //
+    memoMap: Map<string, string>;
+    showIpInspectHeader: boolean;
+    isStateFromIpUIConfig: boolean;
+    ipType: any;
+    inspectDetails: any;
+    origDetails: any;
+    ipSelectRow: any;
+    ipInspectListGridData: any[];
+    flagChange: boolean;
+    lockedSn: number;
+    ncPwAdmin: any;
+    ipSetup: any;
+    isShopFloorIP: boolean;
+    queryCheckBoxData: any;
+    allSelectedListRows: any[];
+    ncHoldStatusWorkflow: boolean;
+    validationMap: Map<string, any>;
+    processCodeByOperationStep: any;
+    allAttachmentBarSettings: any[];
+    displayLabelID: {
+        "workOrder":         string,
+        "ncRecNum":          string,
+        "ncPn":              string,
+        "ncFactoryCode":     string,
+        "operationCode":     string,
+        "ncLocation":        string,
+        "ncProgramcode":     string,
+        "ncPartCriticality": string,
+        "workCenter":        string,
+        "ncContract":        string,
+        "manufacturer":      string,
+        "customerNumber":    string,
+        "workSupervisor":    string,
+        "processCode":       string,
+        "partFamily":        string,
+        "ncToolNum":         string,
+        "binLocationCode":   string,
+        "ncPo":              string,
+        "ncProject":         string,
+        "ncSupplier":        string,
+        "siteCode":          string
+    };
+
+    //
+    isStateFromCaUIConfig: boolean;
+    userData: any;
+
+    constructor () {
+        super();
+        this.memoMap = new Map();
+        this.showIpInspectHeader = true;
+        this.isStateFromIpUIConfig = false;
+        this.ipType = null;
+        this.inspectDetails = { "ipRec": {} };
+        this.origDetails = {};
+        this.ipSelectRow = {};
+        this.ipInspectListGridData = [];
+        this.flagChange = false;
+        this.lockedSn = 0;
+        this.ncPwAdmin = {};
+        this.ipSetup = {};
+        this.isShopFloorIP = false;
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
+        this.allSelectedListRows = [];
+        this.ncHoldStatusWorkflow = false;
+        this.validationMap = new Map();
+        this.processCodeByOperationStep = null;
+        this.allAttachmentBarSettings = [];
+        this.displayLabelID = {
+            "workOrder":         'WORK_ORDER',
+            "ncRecNum":          'RECEIVER_NUMBER',
+            "ncPn":              'PART_NUMBER',
+            "ncFactoryCode":     'FACTORY_CODE',
+            "operationCode":     'OPERATION_CODE',
+            "ncLocation":        'LOCATION',
+            "ncProgramcode":     'PROGRAM_CODE',
+            "ncPartCriticality": 'PART_CRITICALITY',
+            "workCenter":        'WORK_CENTER',
+            "ncContract":        'CONTRACT',
+            "manufacturer":      'MANUFACTURER',
+            "customerNumber":    'CUSTOMER_NUMBER',
+            "workSupervisor":    'WORK_SUPERVISOR',
+            "processCode":       'PROCESS_CODE',
+            "partFamily":        'PART_FAMILY',
+            "ncToolNum":         'TOOL_NUMBER',
+            "binLocationCode":   'BIN_LOCATION',
+            "ncPo":              'PO',
+            "ncProject":         'PROJECT',
+            "ncSupplier":        'SUPPLIER',
+            "siteCode":          'SITE_CODE'
+        };
+    }
+
+    onBusinessUnitUpdated(userData: any): void {
+        this.setUserData(userData)
+    }
+
+    setUserData(userData: any): void {
+        this.userData = userData;
+    }   
+
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+    }
+
+    clear () {
+        this.isStateFromCaUIConfig = false;
+        this.inspectDetails = { "ipRec": {} };
+        this.origDetails = {};
+        this.ipSelectRow = {};
+        this.clearMemoText();
+        this.clearQueryCheckBoxData();
+        this.processCodeByOperationStep = null;
+        this.allAttachmentBarSettings = [];
+    }
+
+    clearQueryCheckBoxData() {
+        this.queryCheckBoxData.waitingInspection = true;
+        this.queryCheckBoxData.startedInspection = false;
+        this.queryCheckBoxData.completedInspection = false;
+    }
+
+    getFlagChange () {
+        return this.flagChange;
+    }
+
+    setFlagChange ( newVal ) {
+        this.flagChange = newVal ? true : false;
+    }
+
+    setIsStateFromIpUIConfig ( value ) {
+        this.isStateFromIpUIConfig = value;
+    }
+
+    getIsStateFromIpUIConfig () {
+        return this.isStateFromIpUIConfig;
+    }
+
+    getMemoText ( keyString ) {
+        if ( this.memoMap.has( keyString ) ) {
+            return this.memoMap.get( keyString );
+        } else {
+            return null;
+        }
+    }
+
+    setMemoText ( keyString, keyValue ) {
+        this.memoMap.set( keyString, keyValue );
+    }
+
+    clearMemoText () {
+        this.memoMap.clear();
+    }
+
+    getIpType () {
+        return this.ipType;
+    }
+
+    setIpType ( type ) {
+        this.ipType = type;
+    }
+
+    getNcPwAdmin () {
+        return this.ncPwAdmin;
+    }
+
+    setNcPwAdmin ( ncPwAdmin ) {
+        this.ncPwAdmin = ncPwAdmin;
+    }
+
+    static factory () {
+        return new IpInspectDomain();
+    }
+}
+
+export default IpInspectDomain;
