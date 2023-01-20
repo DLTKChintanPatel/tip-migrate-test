@@ -1,4 +1,4 @@
-// LINT_TAG 1E2D18A143A275020F96675D502490AB5B29752FE98296F0D29C2E24B91A24AC
+// LINT_TAG DD48AA812D65D9373854D0CCACF18A3AEACCBB5878ED7741F111174A003F501B
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -42,18 +42,19 @@ var requestInterceptor = function ($q) {
 
     const encryptDecryptService = new EncryptDecryptService();
     let requestUrl;
-    let responseType;
     return {
         "request": function (config) {
             let body = config.data;
             requestUrl = config.url;
-            responseType = config.responseType;
 
+            if (isNullOrUndefined(body)) {
+                body = "{}";
+            }
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
             if (!(excludedURL && excludedURL.length > 0)) {
-                if (body && body.length > 0) {
+                if (body || body.length > 0) {
                     config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"), body);
                 }
             }
@@ -68,8 +69,7 @@ var requestInterceptor = function ($q) {
                 return requestUrl.includes(element);
             });
             console.log("result data...", result.data);
-
-            if (!(excludedURL && excludedURL.length > 0) && ((responseType && responseType != "blob") || (!responseType))) {
+            if (!(excludedURL && excludedURL.length > 0)) {
                 result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != "" ? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;
             }
             console.log('response started...');
