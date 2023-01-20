@@ -1324,7 +1324,12 @@ import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestD
 import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
 import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
 import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
-
+import { SaveOrUpdateSrLetterDistributionRequestDTO } from './dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
+import { SaveOrUpdateSrLetterDistributionResponseDTO } from './dto/saveOrUpdateSrLetterDistributionResponseDTO.model';
+import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionListRequestDTO.model';
+import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionListResponseDTO.model';
+import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
+import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5563,5 +5568,21 @@ export class AngularDataService {
 
     saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
         return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
+    }
+
+    saveOrUpdateSrLetterDistribution(params: SaveOrUpdateSrLetterDistributionRequestDTO) {
+        return this.doPut<SaveOrUpdateSrLetterDistributionResponseDTO>('/SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params: SrLetterDistributionListRequestDTO) {
+        return this.doPut<SrLetterDistributionListResponseDTO>('/SupplierPerformance/getSrLetterDistributionList', params);
+    }
+
+    sendPerformanceReport(params: SupplierLetterDistributionRequestDTO) {
+        return this.doPut<BaseDTO>('/SupplierPerformance/sendReport', params);
+    }
+
+    getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
+        return this.doPut<SupplierAddressResponseDTO>('/SupplierPerformance/getSupplierAddressForReport', params);
     }
 }

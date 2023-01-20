@@ -1,73 +1,86 @@
 // LINT_TAG FB20C13578EFAAF15793BBBE63D7802F7BBC252D8D4A2EF86DC000BD3D5BB9D5
 'use strict';
 import $log from 'hlog';
-import LetterDistributionController from '../letterDistribution.controller';
-import GridController from '../../../grid/grid.controller';
-import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
-import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import lodash from 'lodash';
+import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { LetterDistributionFormViewService } from './letterDistributionFormView.svc';
+import { LetterDistributionDomain, LetterDistributionGridDataType } from '../letterDistribution.domain';
+import { LetterDistributionService } from '../letterDistribution.svc';
+import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { SupplierLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierLetterDistributionRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 
-class LetterDistributionFormViewController extends LetterDistributionController {
-    constructor(letterDistributionFormViewService, dataService, $state, letterDistributionDomain, $stateParams, $q, $scope, $timeout, restService, letterDistributionService, messageDialogBoxService) {
-        super('letterdistributionformview', letterDistributionService, dataService, $state, letterDistributionDomain,  $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.restService = restService;
-        this.domain = letterDistributionDomain;
-        this.dataService = dataService;
+@Component({
+    selector: 'letter-distribution-form-view',
+    templateUrl: './letterDistributionFormView.html'
+})
+export class LetterDistributionFormViewComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
+    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    letterDistributionFormViewService: LetterDistributionFormViewService;
+    record: LetterDistributionGridDataType;
+    siteCodeList: string[];
+    businessUnit: string;
+
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService) {
+        super('letterdistributionformview', letterDistributionDomain, letterDistributionService, tipSharedService);
         this.letterDistributionFormViewService = letterDistributionFormViewService;
-        this.vari = this.dataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
-        this.timeout = $timeout;
-        this.$scope = $scope;
+    }
 
+    ngOnInit(): void {
+        super.onInit();
+        this.record = {};
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
-            this.domain.saveDataDisable = false;
+            // this.domain.saveDataDisable = false;
             this.defaultNewRecord();
             this.changeRecordTo(this.record);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
             this.updateSiteCode();
         }
-
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus != 'A') {
-            this.domain.readOnly = true;
+            this.domain.viewOnly = true;
         }
-
-        $scope.$on('UPDATE_LANG', (event, arg) => {
-            this.vari = this.dataService.returnLanguage();
-        });
-
-        $scope.$on('LETTER_DISTRIBUTION_RECORD_CHANGED', (event, arg) => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             this.updateSiteCode();
         });
 
-        $scope.$on('CANCEL_LETTER_DISTRIBUTION_CHANGES', () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        });
-
-        $scope.$on('CREATE_LETTER_DISTRIBUTION_RECORD', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
             this.domain.recordEdited = true;
-            this.domain.saveDataDisable = false;
+            // this.domain.saveDataDisable = false;
             this.defaultNewRecord();
             this.changeRecordTo(this.record);
-        } );
+        });
 
-        $scope.$on('DELETE_LETTER_DISTRIBUTION_RECORD', (event, arg) => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        } );
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+        });
 
-        $scope.$on('SAVE_LETTER_DISTRIBUTION_CHANGES', (event) => {
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             this.saveData();
         });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     isScreenActive() {
         return ((this.record && this.record.businessUnit == this.userData.businessUnit) || this.domain.newRecord);
     }
 
-    changeRecordTo(record) {
-        this.record = angular.copy(record);
+    changeRecordTo(record: LetterDistributionGridDataType) {
+        this.record = lodash.cloneDeep(record);
         this.handleRecordDropdowns(this.record);
     }
 
@@ -75,34 +88,38 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.recordIsEdited();
     }
 
-    validateRequestData() {
+    recordIsEdited() {
+        throw new Error('Method not implemented.');
+    }
+
+    validateRequestData(): boolean {
         let isValid = true;
         if (!this.yearValidation()) {
             isValid = false;
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         } else {
             if (!this.monthValidation()) {
                 isValid = false;
-                angular.element('#warningMess').modal('show');
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         }
 
         return isValid;
     }
 
-    yearValidation() {
+    yearValidation(): boolean {
         let isValid = true;
         if (this.record.year == null) {
-            isValid = isValid ? false : isValid;
+            isValid = false;
             this.warningMessage = "Please enter a valid year.";
         } else {
             if (this.record.year.toString().length < 4) {
-                isValid = isValid ? false : isValid;
+                isValid = false;
                 this.warningMessage = "Please enter a 4 digit year.";
             } else {
                 var currDate = new Date();
-                if (this.record.year > currDate.getFullYear()) {
-                    isValid = isValid ? false : isValid;
+                if (Number.parseInt(this.record.year) > currDate.getFullYear()) {
+                    isValid = false;
                     this.warningMessage = "The year cannot be greater than the current year.";
                 }
             }
@@ -113,113 +130,64 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     monthValidation() {
         let isValid = true;
         if (!this.record.month) {
-            isValid = isValid ? false : isValid;
+            isValid = false;
             this.warningMessage = "Please enter a valid month.";
         } else {
             var currDate = new Date();
-            if (this.record.year == currDate.getFullYear() && this.record.month > (currDate.getMonth() + 1)) {
-                isValid = isValid ? false : isValid;
+            if (Number.parseInt(this.record.year) == currDate.getFullYear() && Number.parseInt(this.record.month) > (currDate.getMonth() + 1)) {
+                isValid = false;
                 this.warningMessage = "The month and year combination cannot be greater than the current month and year.";
             }
         }
         return isValid;
     }
 
-    sendRequestForReport() {
-        let params = this.prepParamsForReport(this.record);
-
-        return this.letterDistributionFormViewService.sendReport(params)
-            .then(data => {
-                return data;
-            });
-    }
-
     send() {
         if (this.validateRequestData()) {
-            this.sendRequestForReport()
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMess').modal('show');
+            let params = this.prepParamsForReport();
+            this.letterDistributionFormViewService.sendReport(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.warningMessage = this.vari[0]['PERFORMANCE_REPORT_SENT'];
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage('PERFORMANCE_REPORT_SENT');
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
                 });
         }
     }
 
-    downloadFile(newWindow) {
+    downloadFile() {
         let params = this.prepParamsForReport();
-
-        this.dataService.getSupplierAddressForReport( params ).then( result =>{
-            if (result && result.data && result.data.supplierAddressList) {
-                if (this.validateRequestData()) {
-                    downloadFileFromServer('POST', 'SupplierPerformance/getLetterDistribution', this.prepParamsForReport());
-                }
-                return;
+        this.letterDistributionFormViewService.getSupplierAddressForReport(params).subscribe(data =>{
+            if (data && data.supplierAddressList && this.validateRequestData()) {
+                this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'SupplierPerformance/getLetterDistribution', fields: params});
             } else {
                 let preventionMsg = this.getVariMessage("NO_ADDRESS_HAS_BEEN_SELECTED_FOR_SUPPLIER");
                 preventionMsg = preventionMsg.replace("%1%", this.record.supplier);
-                this.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
-    // constructDownloadForm() {
-    //     this.API_BASE_URL = this.restService.getUrl();
-    //     var url = this.API_BASE_URL + 'SupplierPerformance/getLetterDistribution';
-    //     var form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-
-    //     this.addFieldsToDownloadForm(form);
-
-    //     document.body.appendChild(form);
-
-    //     return form;
-    // }
-
-    // addFieldsToDownloadForm(form) {
-    //     let params = this.prepParamsForReport();
-
-    //     Object.keys(params).forEach(function (key) {
-    //         if (params[key] != null) {
-    //             let value = params[key];
-    //             let hiddenField = document.createElement("input");
-    //             hiddenField.setAttribute("type", "hidden");
-    //             hiddenField.setAttribute("name", key);
-    //             hiddenField.setAttribute("value", value);
-    //             form.appendChild(hiddenField);
-    //         }
-    //     });
-    // }
-
     defaultNewRecord() {
         this.siteCodeList = [ '<ALL>' ];
         this.record = {};
-        this.record.destributionName = "";
         this.record.distributionDesc = "";
         this.businessUnit = "";
 
         this.record.month = (new Date()).getMonth() == 0 ?
             ((new Date()).getMonth() + 1).toString()
             : ((new Date()).getMonth()).toString();
-        this.record.year = new Date().getFullYear();
+        this.record.year = new Date().getFullYear().toString();
         this.record.limitRating = "F";
         this.record.includeMonth = "F";
         this.record.useSupplier = "F";
-        this.record.setupType = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
+        this.record.setupTypeObj = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
             ? this.domain.letterSetupTypeList[0]
-            : "";
+            : {};
         this.record.siteCode = '<ALL>';
-        // this.record.includeGraphic = "T";
         this.record.reportOption = "supplier";
         this.record.automateDistribution = "F";
         this.record.revisedBy = this.userData.loginId;
@@ -246,25 +214,24 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     prepParamsForReport() {
-        let params = {};
+        let params: SupplierLetterDistributionRequestDTO;
         params.month = this.record.month;
         params.year = this.record.year;
         params.limitRating = this.record.limitRating;
         params.includeMonth = this.record.includeMonth;
         params.useSupplier = this.record.useSupplier;
-        params.setupType = this.record.setupType && this.record.setupType.configName ? this.record.setupType.configName : "";
-        // params.includeGraphic = this.record.includeGraphic;
+        params.setupType = (this.record.setupTypeObj && this.record.setupTypeObj.configName) ? this.record.setupTypeObj.configName : "";
         params.reportOption = this.record.reportOption;
-        params.automateDistribution = this.record.automateDistribution;
+        // params.automateDistribution = this.record.automateDistribution;
 
         params.supplier = this.record.supplier;
         params.siteCode = this.record.siteCode;
         params.useAllSiteCodes = this.record.siteCode == '<ALL>' ? "T" : "F";
         params.businessUnit = this.userData.businessUnit;
-        params.supplierType = this.record.supplierType && this.record.supplierType.vendorType && this.record.supplierType.vendorType.trim() !== "" ? this.record.supplierType.vendorType : "";
+        params.supplierType = (this.record.supplierTypeObj && this.record.supplierTypeObj.vendorType && this.record.supplierTypeObj.vendorType.trim() !== "") ? this.record.supplierTypeObj.vendorType : "";
         params.printGroup = this.record.printGroup;
         params.mrpStatus = this.record.mrpStatus && this.record.mrpStatus.trim() !== "" ? this.record.mrpStatus : "";
-        params.srCategory = (this.record.srCategory && (this.record.srCategory.constructor === Object && !jQuery.isEmptyObject(this.record.srCategory))) ? this.record.srCategory.srCategory : "";
+        params.srCategory = (this.record.srCategoryObj && this.record.srCategoryObj.srCategory) ? this.record.srCategoryObj.srCategory : "";
 
         params.qualOneMonth = isNaN(parseInt(this.record.qualOneMonth)) ? this.record.qualOneMonth : '=' + this.record.qualOneMonth;
         params.delOneMonth = isNaN(parseInt(this.record.delOneMonth)) ? this.record.delOneMonth : '=' + this.record.delOneMonth;
@@ -307,7 +274,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         let characterCode = event.which || event.keyCode;
         let character = String.fromCharCode(characterCode);
         let newValue = this.generateNewValueOnEdit(event, value, character);
-        //limit first key press to < or > or a number
+        ////limit first key press to < or > or a number
         if (!this.validateQualityNumber(newValue)) {
             event.preventDefault();
         } else {
@@ -317,7 +284,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
 
     generateNewValueOnEdit(event, previousValue, enteredValue) {
         let newValue = previousValue ? previousValue + enteredValue : enteredValue;
-        if (event.target && !this.isNullOrUndefined(event.target.selectionStart) && !this.isNullOrUndefined(event.target.selectionEnd)) {
+        if (event.target && !isNullOrUndefined(event.target.selectionStart) && !isNullOrUndefined(event.target.selectionEnd)) {
             let curValArr = previousValue.split("");
             curValArr.splice(event.target.selectionStart, (event.target.selectionEnd - event.target.selectionStart), enteredValue);
             newValue = curValArr.join("");
@@ -331,12 +298,11 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     openAmSupplierFindForm() {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
+        this.supplierFindFormComponent.showFindForm();
     }
 
-    supplierFindFormGridClickOK(supplierRowData) {
-        this.record.supplier = supplierRowData.supplierNumber;
+    supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
+        this.record.supplier = supplierRowData[0].supplierNumber;
         this.updateSiteCode();
         this.valueChanged();
     }
@@ -348,11 +314,11 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     updateSiteCode() {
         this.siteCodeList = [ '<ALL>' ];
         if (this.record && this.record.supplier) {
-            let params = {
+            let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.record.supplier
             };
-            this.letterDistributionFormViewService.getSupplierSites(params).then(data=>{
+            this.letterDistributionFormViewService.getSupplierSites(params).subscribe(data=>{
                 if (data.siteCodeList && data.siteCodeList.length > 0) {
                     this.siteCodeList = this.siteCodeList.concat(data.siteCodeList);
                 }
@@ -361,12 +327,12 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     saveData() {
-        if ( this.validationCheck() ) {
+        if (this.validationCheck()) {
             return;
         }
         let letterDistributionRecord = this.prepParamsForReport();
 
-        let params = {
+        let params: SaveOrUpdateSrLetterDistributionRequestDTO = {
             "srLetterDistributionRecord": {
                 ...letterDistributionRecord,
                 "businessUnit":           this.userData.businessUnit,
@@ -378,25 +344,24 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             "isNew": this.domain.newRecord
         };
 
-        this.letterDistributionFormViewService.saveOrUpdateSrLetterDistribution(params).then(data => {
+        this.letterDistributionFormViewService.saveOrUpdateSrLetterDistribution(params).subscribe(data => {
             if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK && this.duplicateRecordMessage(message)) {
-                        $("#distributionName").focus();
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == MESSAGE_DIALOG_BOX.OK && this.duplicateRecordMessage(data.message)) {
+                        $("#distributionName").trigger("focus");
                     }
                 });
             } else if (data.srLetterDistributionRecord) {
                 if (!params.isNew) {
-                    let srLetterDistributionRecord = angular.copy(data.srLetterDistributionRecord);
-                    let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
+                    let srLetterDistributionRecord = lodash.cloneDeep(data.srLetterDistributionRecord);
+                    let index = this.domain.originalGridData.findIndex(row => lodash.isEqual(row, this.domain.currentSelectedRecord));
 
                     if (index != -1) {
                         this.domain.originalGridData[index] = srLetterDistributionRecord;
                     }
-                    if (angular.equals(this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
-                        this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex] = srLetterDistributionRecord;
+                    if (lodash.isEqual(this.domain.currentGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = srLetterDistributionRecord;
                     }
 
                     this.domain.currentSelectedRecord = srLetterDistributionRecord;
@@ -404,58 +369,61 @@ class LetterDistributionFormViewController extends LetterDistributionController 
                     this.record = this.handleRecordDropdowns(this.record);
                 } else {
                     this.record = data.srLetterDistributionRecord;
-                    this.domain.currentLetterDistributionGridResults.push(angular.copy(this.record));
-                    this.domain.originalGridData.push(angular.copy(this.record));
-                    this.domain.currentSelectedRecord = angular.copy(this.record);
-                    this.domain.currentRecordIndex = this.domain.currentLetterDistributionGridResults.length - 1;
+                    this.domain.currentGridResults.push(lodash.cloneDeep(this.record));
+                    this.domain.originalGridData.push(lodash.cloneDeep(this.record));
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     this.record = this.handleRecordDropdowns(this.record);
                 }
                 this.clearDomainFlags();
             }
         });
     }
+    clearDomainFlags() {
+        throw new Error('Method not implemented.');
+    }
 
-    duplicateRecordMessage(message) {
+    duplicateRecordMessage(message: string) {
         return message == 'DUPLICATE_DISTRIBUTION_LETTER_EXISTS' || message == 'DEACTIVE_DISTRIBUTION_LETTER_EXIST';
     }
 
     validationCheck() {
-        if ( !this.record.distributionName ) {
-            let warningMessage = this.vari[0].ENTER_DISTRIBUTION_NAME;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (!this.record.distributionName) {
+            let warningMessage = this.getVariMessage("ENTER_DISTRIBUTION_NAME");
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         } else if (this.domain && (!this.domain.letterSetupTypeList || this.domain.letterSetupTypeList.length == 0)) {
-            let warningMessage = this.vari[0].MISSING_LETTER_SETUP_TYPE;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            let warningMessage = this.getVariMessage("MISSING_LETTER_SETUP_TYPE");
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
     }
 
-    handleRecordDropdowns(record) {
+    handleRecordDropdowns(record: LetterDistributionGridDataType) {
         if (record) {
-            if (!(record.setupType && record.setupType.configName)) {
-                record.setupType = this.handleSetupTypeDropdown(record.setupType);
+            if (!(record.setupTypeObj && record.setupTypeObj.configName)) {
+                record.setupTypeObj = this.handleSetupTypeDropdown(record.setupType);
             }
-            if (!(record.supplierType && record.supplierType.vendorType)) {
-                record.supplierType = this.handleSupplierTypeDropdown(record.supplierType);
+            if (!(record.supplierTypeObj && record.supplierTypeObj.vendorType)) {
+                record.supplierTypeObj = this.handleSupplierTypeDropdown(record.supplierType);
             }
-            if (!(record.srCategory && record.srCategory.srCategory)) {
-                record.srCategory = this.handleSrCategoryDropdown(record.srCategory);
+            if (!(record.srCategoryObj && record.srCategoryObj.srCategory)) {
+                record.srCategoryObj = this.handleSrCategoryDropdown(record.srCategory);
             }
         }
         return record;
     }
 
-    handleSetupTypeDropdown(configName) {
-        let setupType = this.domain.letterSetupTypeList.find(letterSetupType => {
+    handleSetupTypeDropdown(configName: string) {
+        let setupTypeObj = this.domain.letterSetupTypeList.find(letterSetupType => {
             return letterSetupType.configName == configName;
         }) || {};
 
-        return setupType;
+        return setupTypeObj;
     }
 
-    handleSupplierTypeDropdown(supplierType) {
+    handleSupplierTypeDropdown(supplierType: string) {
         let supplierTypeItem = this.domain.supplierTypeList.find(supplierTypeObj => {
             return supplierTypeObj.vendorType == supplierType;
         }) || {};
@@ -463,7 +431,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         return supplierTypeItem;
     }
 
-    handleSrCategoryDropdown(srCategory) {
+    handleSrCategoryDropdown(srCategory: string) {
         let srCategoryItem = this.domain.srCategoryList.find(srCategoryObj => {
             return srCategoryObj.srCategory == srCategory;
         }) || {};
@@ -471,32 +439,24 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         return srCategoryItem;
     }
 
-    cleanup(eventType, event) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
-                    event.preventDefault();
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
-
                 break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
-                break;
-            }
+            case "unloadHandler":
             case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 
     onAutomateDistributionChange() {
@@ -508,6 +468,8 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             this.record.siteCode = '';
         }
     }
-}
 
-export default LetterDistributionFormViewController;
+    getDateToFrmtDateDetailedWithoutAmPm(date: string) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+}

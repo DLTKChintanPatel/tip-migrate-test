@@ -783,6 +783,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME = "factoryToDispositionGridGenericName",
   FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER = "factoryToDispositionRelationGridContainer",
   FACTORY_TO_DISPOSITIO_RELATION_GRID_GENERIC_NAME = "factoryToDispositionRelationGridGenericName",
+  //SM > Letter Distribution
+  SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
+  SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
