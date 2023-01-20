@@ -3,11 +3,6 @@
 import $log from 'hlog';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
-import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
-import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
-import { openZoomMemoForm } from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
-import BaseComponentController, {CleanUpEvents, StateTransitionInfo} from "../../../../baseComponent.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
@@ -55,6 +50,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     snComments:string;
     fromModule:string;
 
+    @ViewChild("commentsAttachment") internalCustRelAttachments: TipAttachmentBarComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("TipAttachmentBarComponent") commentsAttachmentBar: TipAttachmentBarComponent;
@@ -80,7 +76,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService) {
-        super('internalCustSerialNumRelFormView', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, internalcustserialnumreldomain, tipSharedService);
+        super('internalCustSerialNumRelFormView', internalcustserialnumreldomain, tipSharedService);
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelFormViewService = internalCustSerialNumRelFormViewService;
     }
@@ -113,6 +109,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
         this.initAttachmentBars();
+        this.domain.internalCustRelAttachmentBarComponent = this.internalCustRelAttachments;
         this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer,
             this.historyListGenericName, this.dataGrid.getGridInstance());
     }

@@ -1,11 +1,7 @@
 // LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../../components.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
-import BaseComponentController from "../../../baseComponent.controller";
 import {Component,OnDestroy, OnInit} from "@angular/core";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
@@ -13,6 +9,7 @@ import {InternalCustSerialNumRelService} from "./internalCustSerialNumRel.servic
 import lodash from "lodash";
 import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../utils/observableUtils";
+import {TipAttachmentBarComponent} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 @Component({
     selector: 'internal-cust-serial-num-rel',
@@ -22,7 +19,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     domain: InternalCustSerialNumRelDomain;
     internalcustserialnumrelservice: InternalCustSerialNumRelService;
     constructor ( internalcustserialnumreldomain: InternalCustSerialNumRelDomain, internalcustserialnumrelservice: InternalCustSerialNumRelService, public tipSharedService: TipSharedService ) {
-        super( 'InternalCustSerialNumRel', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, internalcustserialnumreldomain, tipSharedService );
+        super( 'InternalCustSerialNumRel', internalcustserialnumreldomain, tipSharedService );
         this.domain = internalcustserialnumreldomain;
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
         super.activate();
@@ -46,7 +43,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.internalcustserialnumrelservice.getSnPwAdmin( params )).then( data => {
+            this.internalcustserialnumrelservice.getSnPwAdmin( params ).subscribe( data => {
                     $log.info( 'getSnPwAdmin: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
@@ -58,7 +55,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
         }
     }
     saveDataToDb () {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.domain.internalCustRelAttachmentBarComponent]).then(() => {
             $log.info( "saveDataToDb" );
             if (this.domain.selectedListRow) {
                 if (this.domain.selectedListRow.customerNumber) {
@@ -94,7 +91,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     }
 
     cancelEdit () {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.domain.internalCustRelAttachmentBarComponent]).then(() => {
             this.domain.saveDataDisable = true;
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;

@@ -6,7 +6,10 @@ import {EventQueueService} from "../../../../appEvent/event.queue.service";
 import {SnPwadmin} from "../../../../common/dataservice/domain/snPwadmin.model";
 import lodash from "lodash";
 import {InternalCustSerialNumRelQueryResponseObj} from "../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
-import {TipAttachmentSettings} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {
+    TipAttachmentBarComponent,
+    TipAttachmentSettings
+} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 const SC = new WeakMap();
 export  type InternalCustSerialNumRelDomainEventTypes = 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
@@ -37,6 +40,7 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
     gridSettings: any;
     allAttachmentBarSettings: TipAttachmentSettings[];
     skillLevelHistoryList: any[];
+    internalCustRelAttachmentBarComponent:TipAttachmentBarComponent;
     constructor () {
         super();
         SC.set( this, {} );
