@@ -1,4 +1,4 @@
-
+<!-- --ignore-html-conversion -->
 <div id="queryScreen" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-offset-9 col-md-3 col-sm-12">
@@ -184,7 +184,7 @@
     [lang]="vari[0]" [lookupParams] = "findFormParams" *ngIf="operationCodeFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"
 ></tip-operation-find-form>
 
-<tip-work-order-find-form  [lang]="vari[0]" *ngIf="findFormLoaded.WorkOrderFindForm" (onOkClicked) = "selectWorkOrderFind($event)"
+<tip-work-order-find-form  [lang]="vari[0]" *ngIf="WorkOrderFindForm.componentLoaded" (onOkClicked) = "selectWorkOrderFind($event)"
 ></tip-work-order-find-form>
 
 <tip-location-find-form [lang]="vari[0]" (moduleType) = "fromModule" *ngIf="LocationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"
@@ -203,7 +203,7 @@
 <tip-contract-find-form [lang]="vari[0]" *ngIf="ContractFindForm.componentLoaded" (onOkClicked) = "contractFindFormGridClickOK($event)"
 ></tip-contract-find-form>
 
-<tip-customer-find-form lang='vari[0]' *ngIf="CustomerFindForm.componentLoaded" (onOkClicked) = "customerFindFormGridClickOK($event)"
+<tip-customer-find-form [lang]="vari[0]" *ngIf="CustomerFindForm.componentLoaded" (onOkClicked) = "customerFindFormGridClickOK($event)"
 ></tip-customer-find-form>
 
 

@@ -2,8 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import BaseComponentController from "../../../../baseComponent.controller";
-
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
@@ -73,7 +71,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.ContractFindForm.componentSetter(e);
     }
     CustomerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e: CustomerFindFormComponent) {
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
         this.CustomerFindForm.componentSetter(e);
     }
 
@@ -130,15 +128,15 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
     }
 
     performQuery() {
-        // if (this.domain.queryObject.workOrder) {
-        //     this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
-        // }
-        // if (this.domain.queryObject.partNumber) {
-        //     this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
-        // }
-        // if (this.domain.queryObject.customer) {
-        //     this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
-        // }
+        if (this.domain.queryObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
+        }
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
+         }
         let params: InternalCustSerialNumRelQueryRequestDTO = {
             "businessUnit":          this.userData.businessUnit,
             "operator":              this.domain.queryObject.operator,
@@ -167,7 +165,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.tipSharedService.uiRouter.stateService.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' );
+                this.tipSharedService.uiRouter.stateService.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' , {});
             }
         });
     }
@@ -180,7 +178,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.findFormLoaded.tipPartNumberFindForm = true;
         this.partNumberFindForm.loadComponent()
             .then(element => {
-                element.showFindForm(true);
+                element.showFindForm(false);
             });
     }
 
@@ -200,7 +198,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     modelNumberFindFormGridClickOK(selectedListRow) {
         if (selectedListRow) {
-            this.domain.queryObject.endUsePartModelNumber = selectedListRow.modelNumber;
+            this.domain.queryObject.endUsePartModelNumber = selectedListRow[0].modelNumber;
         }
     }
 
@@ -303,34 +301,6 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             this.domain.queryObject.customer = selectedRows[0].customer;
         }
     }
-
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
-    //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 angular.element( '#warningMessInternalCustSerialNumRelQueryModal' ).modal( 'show' );
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
 
 
 }

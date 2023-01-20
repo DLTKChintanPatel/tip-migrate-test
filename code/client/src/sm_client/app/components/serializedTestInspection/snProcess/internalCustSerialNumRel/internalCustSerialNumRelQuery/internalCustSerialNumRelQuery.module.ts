@@ -15,9 +15,6 @@ import {ProjectFindFormModule} from "../../../../common/findFormAngular/projectF
 import {ContractFindFormModule} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import {CustomerFindFormModule} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 
-
-
-
 @NgModule({
     imports: [
         CommonModule,
