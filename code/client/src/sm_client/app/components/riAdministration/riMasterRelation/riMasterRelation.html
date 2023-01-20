@@ -1,212 +1,137 @@
+<tip-code-maintenance titleLabel="RI_MASTER_RELATION" [lang]="vari[0]" [domain]="domain">
 
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].RI_MASTER_RELATION}}</h4>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-7 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label>{{ vm.vari[0].PART_NUMBER}}</label>
+    <div headerFields>
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label>{{ vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6 has-feedback">
+                        <input type="text" list="partNumberMRUList" [(ngModel)]="domain.record.partNumber" class="form-control" capitalize="true"
+                         [disabled]="!domain.isNewRecord()" name="none" autocomplete="off"
+                         (blur)="findPartInformation()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:0')" >
+                        <datalist id="partNumberMRUList">
+                            <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}" [disabled]="!domain.isNewRecord()">{{mruData}}</option>
+                        </datalist>
+                        <span (click)="drilldownPartNumber(domain.record.partNumber)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                        <span (click)="openPartNumberFindForm()" *ngIf="domain.isNewRecord()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
                 </div>
-                <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" list="partNumberMRUList" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" capitalize="true"
-                     ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partNumberDisabled" name="none" autocomplete="off"
-                     ng-blur="vm.findPartInformation()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:0')" >
-                     <datalist id="partNumberMRUList" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partNumberDisabled">
-                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
-                    </datalist>
-                    <span ng-click="vm.domain.selectedListRow.partNumber && vm.partNumberDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
-                    <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.partNumberDisabled && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label>{{ vari[0].SUPPLIER}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6 has-feedback">
+                        <input type="text" list="supplierMRUList" [(ngModel)]="domain.record.supplier" class="form-control" capitalize="true"
+                         [disabled]="!domain.isNewRecord()" 
+                         (blur)="(domain.record && domain.record.riMasterPk == 0) && validateSupplierAndGetSiteCodes(true)" name="none" autocomplete="off"
+                         (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:1')">
+                        <datalist id="supplierMRUList">
+                            <option *ngFor="let mruData of domain.supplierMRUValues" [disabled]="!domain.isNewRecord()" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
+                        <span (click)="drilldownSupplier(domain.record.supplier)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                        <span (click)="openSupplierFindForm()" *ngIf="domain.isNewRecord()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label>{{ vm.vari[0].SUPPLIER}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label>{{ vari[0].SITE_CODE}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6" *ngIf="domain.isNewRecord()">
+                        <select [(ngModel)]="domain.record.siteCode" class="form-control"
+                            (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:2')">
+                            <option *ngFor="let obj of domain.siteCodeArray" [value]="obj">{{obj}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8 col-sm-6" *ngIf="!domain.isNewRecord()">
+                        <input type="text" [ngModel]="domain.record.siteCode" class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:3')">
+                    </div>
                 </div>
-                <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" list="supplierMRUList" ng-model="vm.domain.selectedListRow.supplier" class="form-control" capitalize="true"
-                     ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled" 
-                     ng-blur="(vm.domain.selectedListRow && vm.domain.selectedListRow.riMasterPk == 0) && vm.validateSupplierAndGetSiteCodes(true)" name="none" autocomplete="off"
-                     ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:1')">
-                    <datalist id="supplierMRUList" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled">
-                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
-                    </datalist>
-                    <span ng-click="vm.domain.selectedListRow.supplier && vm.supplierDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
-                    <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.supplierSiteCodeDisabled && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label>{{ vari[0].PART_FAMILY}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6 has-feedback">
+                        <input type="text" [(ngModel)]="domain.record.partFamily" class="form-control" capitalize="true"
+                         [disabled]="!domain.isNewRecord() || domain.partFamilyDisabled" name="none" autocomplete="off"
+                         (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:4')" >
+                        <span *ngIf="!domain.isViewOnly() && domain.record && domain.isNewRecord() && !domain.partFamilyDisabled" (click)="openPartFamilyFindFormModal()" 
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label>{{ vm.vari[0].SITE_CODE}}</label>
-                </div>
-                <div class="col-md-8 col-sm-6" ng-hide="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.siteCode"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:2')">
-                        <option ng-repeat="select in vm.domain.siteCodeArray" value="{{select}}">{{select}}</option>
-                    </select> 
-                </div>
-                <div class="col-md-8 col-sm-6" ng-show="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0">
-                    <input type="text" ng-model="vm.domain.selectedListRow.siteCode" class="form-control" ng-disabled="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:3')">
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label>{{ vm.vari[0].PART_FAMILY}}</label>
-                </div>
-                <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" capitalize="true"
-                     ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partFamilyDisabled" name="none" autocomplete="off"
-                     ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:4')" >
-                    <span ng-hide="vm.domain.partFamilyDisabled" ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.partFamilyDisabled && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label>{{ vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                </div>
-                <div class="col-md-8 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partCriticalityCode" capitalize="true"
-                     class="form-control" ng-disabled="true" name="none" autocomplete="off"
-                     ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:5')" >
-                </div>
-            </div>
-        </div>
-        <div class=" col-md-5  col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                            <!-- ||  vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit -->
-                    <button class="btn" title="Beginning" ng-disabled = "vm.disablePrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled = "vm.disablePrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled = "vm.disableNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End"  ng-disabled = "vm.disableNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType !='E' ||vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-click="vm.saveDataToDb()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                    <button class="btn btn-md" title="Reactivate" ng-click="vm.reactivate()" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                      
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label>{{ vari[0].PART_CRITICALITY_CODE}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6">
+                        <input type="text" [ngModel]="domain.record.partCriticalityCode" capitalize="true"
+                         class="form-control" readonly name="none" autocomplete="off"
+                         (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:5')" >
+                    </div>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label style="float:right">{{ vm.vari[0].MANUFACTURER}}</label>
+            <div class=" col-md-5  col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label style="float:right">{{ vari[0].MANUFACTURER}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6 has-feedback">
+                        <input type="text" [(ngModel)]="domain.record.manufacturer" class="form-control" capitalize="true"
+                         [disabled]="!domain.isNewRecord() || domain.manufacturerDisabled" name="none" autocomplete="off"
+                         (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:6')" >
+                        <span *ngIf="!domain.isViewOnly() && domain.record && domain.isNewRecord() && !domain.manufacturerDisabled" (click)="openManufacturerFindForm()" 
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
                 </div>
-                <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.manufacturer" class="form-control" capitalize="true"
-                     ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.manufacturerDisabled" name="none" autocomplete="off"
-                     ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:6')" >
-                    <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.manufacturerDisabled && vm.openManufacturerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label style="float:right">{{ vari[0].PART_REVISION}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6">
+                        <input type="text" maxlength = "20" [ngModel]="domain.record.partRevision"
+                         class="form-control" readonly name="none" autocomplete="off"
+                         (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:7')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label style="float:right">{{ vm.vari[0].PART_REVISION}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label style="float:right">{{ vari[0].BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6">
+                        <input type="text" [ngModel]="domain.record.businessUnit" class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:8')">
+                    </div>
                 </div>
-                <div class="col-md-8 col-sm-6">
-                    <input type="text" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision"
-                     class="form-control" ng-disabled="true" name="none" autocomplete="off"
-                     ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:7')" >
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label style="float:right">{{ vm.vari[0].BUSINESS_UNIT}}</label>
-                </div>
-                <div class="col-md-8 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:8')">
-                </div>
-            </div>
-            
-        </div>
-    </div>
-</div>
-
-<div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tablist">
-        <li id="riMasterQuery" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationquery" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].QUERY}}
-            </a>
-        </li>
-        <li id="riMasterList" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationlist" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].LIST}}
-            </a>
-        </li>
-        <li id="riMasterSkipLot" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationskiplot" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].SKIP_LOT}}
-            </a>
-        </li>
-       <li id="riMasterFirstReceipt" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].FIRST_RECEIPT}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationfirstreceipt" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].FIRST_RECEIPT}}
-            </a>
-        </li>
-        <li id="ipTypeValidation" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].SAMPLING}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationsampling" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].SAMPLING}}
-            </a>
-        </li>
-    </ul>
-    <ui-view></ui-view>
-</div>
-
-
-
-<!-- Warning Modal -->
-<div class="modal2" id="riMasterRelationParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" >{{vm.vari[0].OK}}</div></button>
+                
             </div>
         </div>
     </div>
-</div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-<!-- Yes/No Modal -->
-<div class="modal2" id="riMasterRelationYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
 
-<!-- Find Forms -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+</tip-code-maintenance>
 
-<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipmanufacturerfindform>
-
-<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartfamilyfindform>
-
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipsupplierfindform>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' style="z-index: 1070;"></tipinfodrilldownform>
-
-
-
-
-
-
-
-
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormOkClick($event)"></tip-part-number-find-form>
+<tip-part-family-find-form [lang]="vari[0]" (onOkClicked)="partFamilyFindFormOkClick($event)"></tip-part-family-find-form>
+<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormOkClick($event)"></tip-supplier-find-form>
+<tip-manufacturer-find-form [lang]="vari[0]" (onOkClicked)="manufacturerFindFormOkClick($event)"></tip-manufacturer-find-form>
