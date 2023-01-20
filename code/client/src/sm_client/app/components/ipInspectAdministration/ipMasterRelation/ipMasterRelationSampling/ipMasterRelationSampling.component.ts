@@ -70,12 +70,16 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         this.domain = ipMasterRelationDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.domain.currentSelectedRecord = {};
+        this.record = {};
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.selectedRelationIndex = 0;
             this.newRecIndex = 0;
             this.isGridDataModified = false;
+            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
         });
+        // this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+        //     this.saveData();
+        // });
     }
 
     ngOnInit(): void {
@@ -146,6 +150,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             });
         } else {
             this.orignalGridData = [];
+            this.ipMasterRelationSamplingList = [];
         }
     }
 
@@ -181,7 +186,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        //gridConfig.pageSize = 10;
+        
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
@@ -576,8 +581,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                     }
                     this.userAcceptedAllWarnings = false;
                     this.domain.recordEdited = false;
-                    // this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.ipMaster, this.filterBy.bind(this));
-                    // this.codeMaintenanceFormViewComponent.changeRecordTo(data.ipMaster);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.ipMaster, this.filterBy.bind(this));
+                    //this.codeMaintenanceFormViewComponent.changeRecordTo(data.ipMaster);
                     this.domain.clearFlags();
                 }
             });
@@ -672,8 +677,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     }
 
     recordChanged(record: any) {
-        this.record = record;
+        this.domain.currentSelectedRecord = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
-        //this.loadGridData();
+        this.loadGridData();
     }
 }

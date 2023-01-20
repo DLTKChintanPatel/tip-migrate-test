@@ -29,6 +29,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+    statusFieldName: string;
     
     @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
         this.domain.operationFindFormComponent.componentSetter(element);
@@ -54,6 +55,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.statusFieldName = "rStatus";
     }
 
     ngOnDestroy(): void {
@@ -66,20 +68,18 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
+                    this.deleteOrReactivateSelectedRecord(false,true);
                 }
             });
     }
 
     deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
+        this.deleteOrReactivateSelectedRecord(true,false);
     }
             
 
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
+    deleteOrReactivateSelectedRecord(isDeleting: boolean, isReactivating: boolean) {
+        this.saveDataToDb(isDeleting, isReactivating);
         this.headerButtonRowComponent.removeFromGrid();
         this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
     }

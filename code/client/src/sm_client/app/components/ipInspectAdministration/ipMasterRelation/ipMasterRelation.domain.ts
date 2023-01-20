@@ -16,6 +16,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { IpSampLevel } from 'src/sm_client/app/common/dataservice/domain/ipSampLevel.model';
+import lodash from 'lodash';
 
 export type IpMasterRelationDomainEventTypes = DomainEventTypes;
 
@@ -45,7 +46,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     selectedIpMasterRec: boolean;
     ipMasterRelGridData: IpMaster[];
     currentIpMasterRelRecordIndex: number;
-    originalRecord: any;
+    originalRecord: ExtendedIpMaster;
     ipPwAdmin: IpPwadmin;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -128,7 +129,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
         this.ipSetup = null;
 
         this.partNumberDisabled = true;
-       
+        this.operationCodeDisabled = true;
         this.partInformationList = [];
         this.ipPwAdmin = {};
     }
@@ -191,9 +192,22 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     }
 
     getNewRecord(userData: any) {
-        return {
-            "whoModified": userData.loginId
+        this.originalRecord = lodash.cloneDeep(this.currentSelectedRecord);
+        this.enabledDiabledHeaderFldsBasedOnIpSetup();
+        this.recordCreationInProcess = true;
+        return this.currentSelectedRecord = {
+            "rStatus" : "A",
+            "operationCode" : "",
+            "partNumber" : "",
+            "businessUnit" : userData.businessUnit,
+            "ipMasterPk" : 0,
         };
+        
+    }
+
+    enabledDiabledHeaderFldsBasedOnIpSetup() {
+        this.partNumberDisabled = false;
+        this.operationCodeDisabled = false;
     }
 
     setDataGrid(dataGrid: GridComponent) {

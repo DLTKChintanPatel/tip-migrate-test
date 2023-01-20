@@ -1,6 +1,6 @@
 <tip-code-maintenance titleLabel="IP_MASTER_RELATION" [lang]="vari[0]" [domain]="domain">
     
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [statusFieldName]="statusFieldName"
         (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
@@ -11,13 +11,12 @@
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input type="text" list="partNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.partNumber" class="form-control" capitalize="true"
-                 [disabled]="isNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="none" autocomplete="off"
-                 (blur)="findPartInformation()">
-                <datalist id="partNumberMRUList">
+                 [disabled]="isNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="partNum" autocomplete="off" (blur)="findPartInformation()">
+                 <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
-                <span (click)="domain.currentSelectedRecord.partNumber && partNumberDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
-                <span (click)="!domain.isViewOnly() &&  !domain.currentSelectedRecord.ipMasterPk && openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                 <span (click)="domain.currentSelectedRecord.partNumber && partNumberDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                 <span (click)="!domain.isViewOnly() &&  !domain.currentSelectedRecord.ipMasterPk && openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="row margin-btn-rows">

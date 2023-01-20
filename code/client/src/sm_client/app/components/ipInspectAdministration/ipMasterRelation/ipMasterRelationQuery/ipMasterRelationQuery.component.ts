@@ -71,7 +71,6 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     }
 
     initializeVariables() {
-        this.domain.queryData.rStatus = "T";
         this.domain.queryData.partNumber = "";
         this.domain.queryData.operationCode = "";
 
@@ -126,7 +125,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
             "changeDateTo":         this.domain.queryData.changeDateTo ? dateToFrmtDate(this.domain.queryData.changeDateTo) : this.domain.queryData.changeDateTo,
             "discontinue":          this.domain.queryData.discontinue != undefined ? (this.domain.queryData.discontinue ? "T" : "F") : null,
             "useAsSamp":            this.domain.queryData.useAsSamp != undefined ? (this.domain.queryData.useAsSamp ? "T" : "F") : null,
-            "rStatus":              this.domain.queryData.rStatus == "T" ? "A" : "I"
+            "rStatus":              this.domain.queryData.active ? "A" : "I"
         };
         this.ipMasterRelationQueryService.getIPMasterRelationQueryResult(params)
             .subscribe(data => {
