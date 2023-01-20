@@ -24,12 +24,12 @@ import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
     templateUrl: './traceableBOMQuery.html'
     
 })
-export  class TraceableBOMQuery extends TraceableBOMCommonController implements OnInit, OnDestroy {
+export  class TraceableBOMQueryComponent extends TraceableBOMCommonController implements OnInit, OnDestroy {
 
     traceableBOMQueryService: TraceableBOMQueryService
     domain: TraceableBOMDomain
-    softwareTypes: string[];
-    itemTypes: string[];
+    softwareTypes: any = {};
+    itemTypes: any = {};
     screenIsViewOnly: boolean;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

@@ -90,7 +90,7 @@
                     <label >{{vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" [value]="domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:1')">
+                    <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:1')">
                 </div>
                 <div class="col-sm-2">
                     <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vari[0].AUDIT_TRAIL}}" 
@@ -116,7 +116,7 @@
                     <label >{{vari[0].BOM_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" [value]="domain.currentSelectedRecord.bomRevision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_REVISION, 'BOM_Revision', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:2')">
+                    <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.bomRevision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_REVISION, 'BOM_Revision', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:2')">
                 </div>
             </div>
         </div>
@@ -151,7 +151,7 @@
                     <label >{{vari[0].BOM_CONFIGURATION_ID}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" [value]="domain.currentSelectedRecord.bomConfigId" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:4')">
+                    <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.bomConfigId" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:4')">
                 </div>
             </div>
         </div>
@@ -161,13 +161,13 @@
                     <label >{{vari[0].ALTERNATE}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" maxlength = "60" class="form-control" [value]="domain.currentSelectedRecord.alternate" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:5')">
+                    <input type="text" maxlength = "60" class="form-control" [ngModel]="domain.currentSelectedRecord?.alternate" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:5')">
                 </div>
                 <div class="col-sm-3">
                     <label >{{vari[0].HOST_ORGANIZATION}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" [value]="domain.currentSelectedRecord.hostOrganization" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HOST_ORGANIZATION, 'Host_Organization', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:6')">
+                    <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.hostOrganization" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HOST_ORGANIZATION, 'Host_Organization', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:6')">
                 </div>
             </div>
         </div>
@@ -233,7 +233,7 @@
                     <div class="col-sm-12">
                         <label >{{vari[0].PART_NUMBER}}</label>
                         <input type="text" maxlength="50" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:8')">
-                        <!-- <input type="text" class="form-control"[value]="domain.currentSelectedRecord.ulPartNumber"> -->
+                        <!-- <input type="text" class="form-control"[ngModel]="domain.currentSelectedRecord.ulPartNumber"> -->
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}"></option>
                         </datalist>
@@ -246,14 +246,12 @@
                     <div class="col-sm-6">
                         <label>{{vari[0].DESIGN_REVISION}}</label>
                         <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentSelectedRecord.ulPartRev" name="none" autocomplete="off">
-                        <!-- <input type="text" class="form-control"[value]="domain.currentSelectedRecord.ulPartRev"> -->
                     </div>
                 </div>
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label >{{vari[0].WORK_ORDER}}</label>
                         <input type="text" maxlength="50" class="form-control" list="workOrderMRUList"  [(ngModel)]="domain.currentSelectedRecord.workOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:9')">
-                        <!-- <input type="text" class="form-control"[value]="domain.currentSelectedRecord.workOrder"> -->
                         <datalist id="workOrderMRUList">
                             <option *ngFor="let mruData of domain.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>

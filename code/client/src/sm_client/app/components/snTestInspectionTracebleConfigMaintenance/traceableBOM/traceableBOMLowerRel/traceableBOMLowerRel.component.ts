@@ -37,12 +37,11 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     gridConfig: TipGridConfig<SnBomLower>;
     mapSource: DataSource;
     commentsAttachSettings: TipAttachmentSettings;
-    orgSelectRowStatus: any;
+    orgSelectRowStatus: SnBomLower;
     traceableOnly: any;
     gridHelper: GridHelper;
     rowIndex: number;
     partFindDataField: string;
-    screenIsViewOnly: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("lltemplateAttachment") lowerRelAttachmentBarComponent: TipAttachmentBarComponent;
@@ -191,7 +190,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                         this.commentsAttachSettings.attachmentGrp = 0;
                     }
                 }
-                this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>  {return  data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk });
+                this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>   data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
                 if (this.domain.currentRecordLowerIndex >= 0) {
                     this.changeSelectedRow();
                 }
@@ -202,7 +201,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
             let isFilterOrSortChanged = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
 
-            this.domain.traceableBOMLowerGridResults = this.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
+            this.domain.traceableBOMLowerGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
 
             if (isFilterOrSortChanged) {
@@ -229,7 +228,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             if (this.domain.lowerRelSaveDeleteEnabled && e.selectedRowsData[0]) {
                 e.component.selectRows(e.selectedRowKeys, false);
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
-                this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>  {return  data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk });
+                this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>    data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk );
                 this.orgSelectRowStatus = lodash.cloneDeep(e.selectedRowsData[0]);
                 if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
                     this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
@@ -353,7 +352,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         } else if (this.commentsAttachSettings) {
             this.commentsAttachSettings.attachmentGrp = 0;
         }
-        dataGrid.refresh();
 
     }
 
@@ -428,6 +426,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.length - 1;
             this.domain.lowerRelSaveDeleteEnabled = false;
             this.domain.currentSelectedLowerRecord = newRecord;
+            this.dataGrid.getGridInstance().refresh();
             this.changeSelectedRow();
         }
     }
