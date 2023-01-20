@@ -3,7 +3,6 @@
 import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 import {TipGridColumn} from "../../../../tipBasicComponents/grid/grid.types";
-import {InternalCustSerialNumRelQueryRequestDTO} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model";
 import {map} from "rxjs/operators";
 import {GetTraceStatusInternCustSnRelHistRequestDTO} from "../../../../../common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
 import {MemoRequestDTO} from "../../../../../common/dataservice/dto/memoRequestDTO.model";

@@ -1,4 +1,4 @@
-
+<!-- --ignore-html-conversion -->
 <div id="formViewScreen" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-7 col-sm-12">
@@ -233,13 +233,13 @@
 <tip-contract-find-form [lang]="vari[0]" *ngIf="ContractFindForm.componentLoaded" (onOkClicked) = "contractFindFormGridClickOK($event)"
 ></tip-contract-find-form>
 
-<tip-customer-find-form lang='vari[0]' *ngIf="CustomerFindForm.componentLoaded" (onOkClicked) = "customerFindFormGridClickOK($event)"
+<tip-customer-find-form [lang]="vari[0]" *ngIf="CustomerFindForm.componentLoaded" (onOkClicked) = "customerFindFormGridClickOK($event)"
 ></tip-customer-find-form>
 
 
 
 <!-- Audit Modal -->
-<div class="modal" id="internalCustSnRelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #internalCustSnRelAuditModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

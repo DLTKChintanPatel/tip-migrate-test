@@ -32,6 +32,8 @@ import {frmtDateToDate} from "../../../../../utils/dateUtils";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {TipZoomMemoFormComponent} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
+import {firstValueFrom} from "../../../../../utils/observableUtils";
+
 @Component({
     selector: 'internal-cust-serial-num-rel-form-view',
     templateUrl: './internalCustSerialNumRelFormView.html'
@@ -52,10 +54,16 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     stdTextElement:any;
     snComments:string;
     fromModule:string;
+
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("TipAttachmentBarComponent") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('internalCustSnRelAuditModal', { static: false }) auditTrailElement: ElementRef;
+
+    CustomerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
+        this.CustomerFindForm.componentSetter(e);
+    }
     @ViewChild(LocationFindFormComponent) set LocationFindFormInit(e: LocationFindFormComponent) {
         this.LocationFindForm.componentSetter(e);
     }
@@ -69,10 +77,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     @ViewChild(ContractFindFormComponent) set ContractFindFormInit(e: ContractFindFormComponent) {
         this.ContractFindForm.componentSetter(e);
     }
-    CustomerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e: CustomerFindFormComponent) {
-        this.CustomerFindForm.componentSetter(e);
-    }
+
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService) {
         super('internalCustSerialNumRelFormView', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, internalcustserialnumreldomain, tipSharedService);
@@ -96,7 +101,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             "bindValue":     "snComments"
         };
 
-        this.subscribeToEventQueueService(this.domain, "PART_GROUP_RECORD_CHANGED", (event) => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", (event) => {
             this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
             this.loadCommentData();
         });
@@ -110,7 +115,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.initAttachmentBars();
         this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer,
             this.historyListGenericName, this.dataGrid.getGridInstance());
-        this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig();
     }
 
 
@@ -127,7 +131,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        this.domain.selectedListRow.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
+            "attachmentGrp":       this.domain.selectedListRow.attachmentGrp,
             "viewingDoc":          false,
         };
 
@@ -155,8 +159,8 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return firstValueFrom(this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto))
+                    .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             this.domain.selectedListRow.commentsText = this.snComments;
@@ -179,11 +183,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openZoomMemoForm ( element ) {
-        // $log.info( 'this.openZoomMemoForm' );
-        // this.zoomElement = element;
-        // this.zoomElement.isReadOnly = this.internalCustSerialNumRelViewOnly;
-        // angular.element( "#zoomMemo" ).modal( "show" );
-        // openZoomMemoForm( this );
         this.stdTextElement = {
             "id":            "tastdtext",
             "isReadOnly":    false,
@@ -249,7 +248,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openCustomerFindFormModal() {
-        openCustomerFindForm(this);
         this.CustomerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
@@ -274,11 +272,12 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
             } else {
-                //angular.element("#internalCustSnRelAuditModal").modal("show");
+
                 ($(this.auditTrailElement.nativeElement) as any).modal('show');
-               // this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig(this);
                 this.historyList = lodash.cloneDeep(data.gSerialAssignAuditList);
+                this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig();
                 this.dataGrid.getGridInstance().refresh();
+                this.dataGrid.getGridInstance().repaint();
             }
         });
     }
@@ -310,25 +309,23 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         return gridConfig;
     }
 
-    cleanup ( eventType, event ) {
+    cleanup ( eventType, transitionInfo ) {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                super.cleanup(eventType, event);
-                if (this.domain.dataChanged ) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    //angular.element( '#internalCustSerialNumRelFormViewWarningModal' ).modal( 'show' );
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState);
+                if (this.domain.dataChanged  && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    this.tipSharedService.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    doLogout = false;
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;
                 break;
             case "unloadHandler":
-                super.cleanup("unloadHandler", event);
+                super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
@@ -337,6 +334,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         }
         return doLogout;
     }
+
     setCommentsTextEditor() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;

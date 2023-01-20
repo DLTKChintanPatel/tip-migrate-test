@@ -2,7 +2,6 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipAttributeDirectivesModule} from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {InternalCustSerialNumRelFormViewState} from "./internalCustSerialNumRelFormView.state";
 import {InternalCustSerialNumRelFormView} from "./internalCustSerialNumRelFormView.component";
 import {GridModule} from "../../../../tipBasicComponents/grid/grid.module";
@@ -13,9 +12,6 @@ import {LocationFindFormModule} from "../../../../common/findFormAngular/locatio
 import {ProjectFindFormModule} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.module";
 import {ContractFindFormModule} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import {CustomerFindFormModule} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
-
-
-
 
 @NgModule({
     imports: [
