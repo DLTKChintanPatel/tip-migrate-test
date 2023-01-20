@@ -5368,7 +5368,7 @@ export class AngularDataService {
         return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMAuditList', params);
     }
 
-    getTraceableBOM(params: TcBOMUpperRequestDTO) {
+    getTraceableBOM(params: TcBOMRequestDTO) {
         return this.doPut<TcBOMResponseDTO>('tc/getTraceableBOM', params);
     }
 

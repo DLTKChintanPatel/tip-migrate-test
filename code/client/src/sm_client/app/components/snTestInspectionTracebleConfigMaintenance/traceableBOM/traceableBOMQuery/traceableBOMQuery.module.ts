@@ -1,0 +1,32 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxCheckBoxModule } from "devextreme-angular";
+import { PartCriticalityFindFormModule } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { TraceableBOMQuery } from "./traceableBOMQuery.component";
+import { traceableBOMQueryState } from "./traceableBOMQuery.state";
+
+
+@NgModule({
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        PartCriticalityFindFormModule,
+        UIRouterModule.forChild({
+            states: [
+                traceableBOMQueryState
+            ]
+        }),
+    ],
+    declarations: [TraceableBOMQuery]
+})
+
+class TraceableBOMQueryModule {};
+
+export { TraceableBOMQueryModule };

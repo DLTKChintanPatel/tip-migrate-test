@@ -1,0 +1,46 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { PartCriticalityFindFormModule } from "../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TraceableBOM } from "./traceableBOM.component";
+import { traceableBOMState } from "./traceableBOM.state";
+import { TraceableBOMLowerRelModule } from "./traceableBOMLowerRel/traceableBOMLowerRel.module";
+import { TraceableBOMQueryModule } from "./traceableBOMQuery/traceableBOMQuery.module";
+import { TraceableBOMUpperListModule } from "./tracedableBOMUpperList/traceableBOMUpperList.module";
+
+
+
+
+
+@NgModule({
+    imports: [
+        FormsModule,
+        CommonModule,
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        TraceableBOMQueryModule,
+        TraceableBOMUpperListModule,
+        TraceableBOMLowerRelModule,
+        GridModule,
+        UIRouterModule.forChild({
+            states: [
+                traceableBOMState
+            ]
+        }),
+    ],
+    declarations: [TraceableBOM]
+})
+
+class TraceableBOMModule {};
+
+export { TraceableBOMModule };
