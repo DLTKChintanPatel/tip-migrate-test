@@ -62,23 +62,26 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     
     constructor(procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService, dataService: DataService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain,
         uiRouter: UIRouter, tipSharedService: TipSharedService, procedureToCommonRelationService: ProcedureToCommonRelationService) {
         //super("procedureToCommonRelationFormView", dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
-        super("procedureToCommonRelationFormView", procedureToCommonRelationService, dataService, messageDialogBoxService, 
-        uiRouter, procedureToCommonRelationDomain, tipSharedService);
+        super("procedureToCommonRelationFormView", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
 
         this.procedureToCommonRelationFormViewService = procedureToCommonRelationFormViewService;
         this.domain = procedureToCommonRelationDomain;
-        this.procedureToCommonCodeRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER;
-        this.procedureToCommonCodeRelGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME;        
         this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain, "FACTORY_CHANGED", () => {
+            this.refreshProcedureToCommRelationGrid(); 
+        });
+        this.procedureToCommonCodeRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER;
+        this.procedureToCommonCodeRelGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME;        
+        
     }
 
     ngOnDestroy(): void {
@@ -89,6 +92,16 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         this.procedureToCommCodeRelGridHelper = new GridHelper(this.dataService, this.procedureToCommonCodeRelGridContainer, 
                 this.procedureToCommonCodeRelGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
+    }
+
+    refreshProcedureToCommRelationGrid() {
+        if (this.domain.currentProcedureData && this.domain.currentProcedureData.length > 0) {
+            this.selectedRelationIndex = 0;
+            this.selectedRelation = this.domain.currentProcedureData[this.selectedRelationIndex];
+            let dataGrid = this.dataGrid.getGridInstance();
+            dataGrid.selectRows([this.selectedRelation], false);
+        }
+        this.relationDataEdited = false;
     }
 
     loadGridConfigAndData () {

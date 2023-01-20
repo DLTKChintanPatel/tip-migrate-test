@@ -14,12 +14,14 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { GtCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeRequestDTO.model';
 import lodash from 'lodash';
 import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
+import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 
 @Component({
 	selector: 'procedure-to-common-relation-query',
 	templateUrl: './procedureToCommonRelationQuery.html'
   })
-export class ProcedureToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
     dataService: DataService;
     vari: any[];
@@ -30,14 +32,14 @@ export class ProcedureToCommonRelationQuery extends BaseComponentController impl
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ProcedureCodeFindFormComponent) procedureCodeFindFormComponent: ProcedureCodeFindFormComponent;
-    constructor(procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService, dataService: DataService, 
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationQuery", dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+    constructor(procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService, procedureToCommonRelationService : ProcedureToCommonRelationService, dataService: DataService, 
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("procedureToCommonRelationQuery", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
         
         this.procedureToCommonRelationQueryService = procedureToCommonRelationQueryService;
         this.dataService = dataService;
         this.domain = procedureToCommonRelationDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -58,7 +60,7 @@ export class ProcedureToCommonRelationQuery extends BaseComponentController impl
     }
 
 
-    queryProgram() {
+    queryProcedureCode() {
         let params: GtCommCodeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "commRefNum":  this.domain.queryData.commRefNum,
