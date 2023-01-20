@@ -199,7 +199,6 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
     }
 
     getLowerAuditTrailGridConfig() {
-        let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceableBOMLowerHistoryGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.traceableBOMService.getTraceableBOMLowerHistoryColumns(this.vari[0]);
         gridConfig.height = 350;
@@ -386,7 +385,7 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
         this.domain.newRecord = true;
         this.dataChanged();
         showModal("#copyBOMModal");
-        this.loadUlMemoText('#copyBomCommentsMemo');
+        this.loadUlMemoText();
     }
 
     copyBOMClickOk() {
@@ -550,12 +549,7 @@ export class TraceableBOM extends TraceableBOMController implements OnInit, Afte
     saveUpperLevelRecord() {
         TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBarSettings()).then(() => {
             if (this.domain.currentSelectedRecord.ulPartNumber) {
-                if (this.domain.traceableBOMLowerRelGridData) {
-                    // this.domain.traceableBOMLowerRelGridData.forEach(bmlower => {
-                    //     bmlower.traceByInventoryItemNumber = bmlower.traceByInventoryItemNumber == true ? 'T' : 'F'; // to do
-                    // });
-                }
-
+               
                 let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn;
                 if (this.domain.currentSelectedRecord.workOrder && updateMRU) {
                     this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);

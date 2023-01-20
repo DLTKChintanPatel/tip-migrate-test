@@ -158,7 +158,7 @@ export class TraceableBOMController extends BaseComponentController {
                     this.domain.memoText = '';
                     this.domain.modKeyMemo = '';
                     this.domain.lowerRelDataEdited = false;
-                    this.loadUlMemoText('#ulCommentsMemo');
+                    this.loadUlMemoText();
                     this.domain.ulCommentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
                     this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                     this.isReadOnly();
@@ -168,10 +168,7 @@ export class TraceableBOMController extends BaseComponentController {
         }
     }
 
-    loadUlMemoText (element) {
-        // $(element).attr('contenteditable', !this.domain.isScreenReadOnly &&  this.domain.currentSelectedRecord ? true : false); //this.domain.newRecord // to do
-
-
+    loadUlMemoText () {
         // crit instruction
         let memoTextReqDto = {
             "moduleType":   "SN",
