@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { IpMasterRelationSamplingService } from './ipMasterRelationSampling.service';
-import { ExtendedIpSampLevel, IpMasterRelationDomain } from '../ipMasterRelation.domain';
+import { ExtendedIpMaster, ExtendedIpSampLevel, IpMasterRelationDomain } from '../ipMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -36,7 +36,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newIpMasterRelationRecord: IpSampLevel;
-    record: IpMaster;
+    record: ExtendedIpMaster;
     vari: any[];
     readOnly: boolean;
     @ViewChild('ipSampLevel') dataGrid: GridComponent;
@@ -70,28 +70,12 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         this.domain = ipMasterRelationDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.record = {};
-        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.domain.recordCreationInProcess = true;
-            this.domain.saveDataDisable = false;
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
-    
-            this.domain.currentSelectedRecord = {};
-            this.domain.currentSelectedRecord.isSamplingModified = false;
-            this.domain.currentSelectedRecord.rStatus = "A";
-            this.domain.currentSelectedRecord.operationCode = "";
-            this.domain.currentSelectedRecord.partNumber = "";
-            this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
-            this.domain.currentSelectedRecord.ipMasterPk = 0;
-            this.loadGridData();
-            this.enabledDiabledHeaderFldsBasedOnIpSetup();
+        this.domain.currentSelectedRecord = {};
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.selectedRelationIndex = 0;
+            this.newRecIndex = 0;
+            this.isGridDataModified = false;
         });
-    }
-
-    enabledDiabledHeaderFldsBasedOnIpSetup() {
-        this.domain.partNumberDisabled = false;
-        this.domain.operationCodeDisabled = false;
     }
 
     ngOnInit(): void {
@@ -184,7 +168,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     ipSampleLevelGetGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipMasterRelationSamplingListGridContainer);
-        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.vari[0]);
+        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.vari[0],this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -589,13 +573,21 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                         this.domain.createNewDisable =  false;
                         this.domain.saveDataDisable = true;
                         this.isGridDataModified = false;
-                        this.loadGridData();
                     }
                     this.userAcceptedAllWarnings = false;
+                    this.domain.recordEdited = false;
+                    // this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.ipMaster, this.filterBy.bind(this));
+                    // this.codeMaintenanceFormViewComponent.changeRecordTo(data.ipMaster);
+                    this.domain.clearFlags();
                 }
             });
         }
     }
+
+    filterBy(record: IpMaster, item: IpMaster) {
+        return record.ipMasterPk == item.ipMasterPk;
+    }
+
 
     getSamplingHistory() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk) {
@@ -618,7 +610,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     samplingHistoryListGetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.samplingHistoryListGridContainer);  //Load default config from Grid Component
-        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.vari[0],this );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -682,6 +674,6 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
-        this.loadGridData();
+        //this.loadGridData();
     }
 }

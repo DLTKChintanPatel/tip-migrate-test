@@ -139,7 +139,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
                     this.domain.newQueryExecuted = true;
                     this.domain.originalGridData = data.ipMasterList;
                     this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });

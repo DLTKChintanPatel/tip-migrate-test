@@ -55,25 +55,50 @@ export class IpMasterRelationSamplingService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>) {
+    getListGridColumns(lang: Map<string, string>, self: any) {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'planCode',
-                "caption":   lang["SAMPLE_METHOD"]
+                "caption":   lang["SAMPLE_METHOD"],
+                "lookup" : {
+                            "dataSource": [
+                                { "key": 'AUTO', "value": 'AUTO' },
+                                { "key": 'Z14', "value": 'Z14' },
+                                { "key": '1916', "value": '1916' } ],
+                            "valueExpr":   'key',
+                            "displayExpr": 'value'
+                        }
             },
             {
                 "alignment":    'center',
                 "dataField":    'useAsSamp',
                 "caption":      lang["RECORD_USED_IN_SAMPLING"],
-                "allowEditing": true
+                "allowEditing": true,
+                "lookup" : {
+                                "dataSource": [
+                                    { "key": 'T', "value": 'T' },
+                                    { "key": 'F', "value": 'F' } ],
+                                "valueExpr":   'key',
+                                "displayExpr": 'value'
+                            }
             },
             {
                 "alignment":    'center',
                 "dataField":    'currLevel',
                 "caption":      lang["CURRENT_LEVEL"],
-                "allowEditing": true
+                "allowEditing": true,
+                "lookup" : {
+                                "dataSource": function (options) {
+                                    var dataSourceConfiguration = {
+                                        "store": self.gAutoLevelList
+                                    };
+                                    return dataSourceConfiguration;
+                                },
+                                "valueExpr":   'autoLevel',
+                                "displayExpr": 'autoLevel'
+                            }
 
             },
             {
@@ -118,7 +143,14 @@ export class IpMasterRelationSamplingService {
                 "alignment":    'center',
                 "dataField":    'discontinue',
                 "caption":      lang["DISCONTINUE"],
-                "allowEditing": true
+                "allowEditing": true,
+                "lookup" : {
+                                "dataSource": [
+                                    { "key": 'T', "value": 'T' },
+                                    { "key": 'F', "value": 'F' } ],
+                                "valueExpr":   'key',
+                                "displayExpr": 'value'
+                            }
 
             }
         ]

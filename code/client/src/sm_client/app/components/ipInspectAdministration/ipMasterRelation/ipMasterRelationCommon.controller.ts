@@ -6,7 +6,7 @@ import $log from 'hlog';
 import { IpMasterRelationDomain } from './ipMasterRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
 import lodash from 'lodash';
 
@@ -31,6 +31,36 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         this.getIpSetup();
         super.activate();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.domain.recordCreationInProcess = true;
+            this.domain.saveDataDisable = false;
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+            this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.currentSelectedRecord = {};
+            this.domain.currentSelectedRecord.isSamplingModified = false;
+            this.domain.currentSelectedRecord.rStatus = "A";
+            this.domain.currentSelectedRecord.operationCode = "";
+            this.domain.currentSelectedRecord.partNumber = "";
+            this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
+            this.domain.currentSelectedRecord.ipMasterPk = 0;
+            
+            this.enabledDiabledHeaderFldsBasedOnIpSetup();
+        });
+
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.cancelEdit();
+        });
+    }
+
+    cancelEdit () {
+        this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
+        this.domain.recordCreationInProcess = false;
+        this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
+        this.domain.dataChanged = false;
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CANCEL_CHANGES);
     }
 
     getPwAdmin() {
@@ -108,7 +138,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
 
     setRecord ( record ) {
         this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedIpMasterRec);
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;

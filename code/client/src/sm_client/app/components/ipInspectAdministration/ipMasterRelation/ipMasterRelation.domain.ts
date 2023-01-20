@@ -111,6 +111,26 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.ipMasterRelGridData = [];
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.recordCreationInProcess = false;
+
+        this.newQueryExecuted = false;
+        this.saveDataDisable = true;
+        this.dataChanged = false;
+        
+    
+        this.originalRecord = {};
+        
+        this.currentRecordIndex = 0;
+
+        this.ipSetup = null;
+
+        this.partNumberDisabled = true;
+       
+        this.partInformationList = [];
+        this.ipPwAdmin = {};
     }
 
     getOriginalGridData() {

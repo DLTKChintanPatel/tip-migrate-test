@@ -11,13 +11,13 @@
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input type="text" list="partNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.partNumber" class="form-control" capitalize="true"
-                 [disabled]="!domain.currentSelectedRecord || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="none" autocomplete="off"
+                 [disabled]="isNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="none" autocomplete="off"
                  (blur)="findPartInformation()">
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
                 <span (click)="domain.currentSelectedRecord.partNumber && partNumberDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
-                <span (click)="!domain.isViewOnly() &&  domain.currentSelectedRecord.ipMasterPk > 0 && openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                <span (click)="!domain.isViewOnly() &&  !domain.currentSelectedRecord.ipMasterPk && openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -26,8 +26,8 @@
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input type="text" [(ngModel)]="domain.currentSelectedRecord.operationCode" class="form-control" capitalize="true"
-                 [disabled]="!domain.currentSelectedRecord || domain.currentSelectedRecord.ipMasterPk > 0 || domain.operationCodeDisabled" name="none" autocomplete="off">
-                 <span (click)="!domain.isViewOnly() &&  domain.currentSelectedRecord.ipMasterPk > 0 && openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                 [disabled]="isNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.operationCodeDisabled" name="none" autocomplete="off">
+                 <span (click)="!domain.isViewOnly() &&  !domain.currentSelectedRecord.ipMasterPk && openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
