@@ -1,7 +1,3 @@
-import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
-import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
-import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
-import { ViewTransactionDTO } from './dto/viewTransactionDTO.model';
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
@@ -1271,6 +1267,11 @@ import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.m
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import { IpSkipLotAuditTrailRequestDTO } from './dto/ipSkipLotAuditTrailRequestDTO.model';
+import { IpSkipLotAuditTrailResponseDTO } from './dto/ipSkipLotAuditTrailResponseDTO.model';
+import { IpSkipLotListRequestDTO } from './dto/ipSkipLotListRequestDTO.model';
+import { IpSkipLotListResponseDTO } from './dto/ipSkipLotListResponseDTO.model';
+import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import { ExportLicenseAuditTrailListResponseDTO } from './dto/exportLicenseAuditTrailListResponseDTO.model';
 import { ExportLicenseGetRequestDTO } from './dto/exportLicenseGetRequestDTO.model';
 import { ExportLicenseGetResponseDTO } from './dto/exportLicenseGetResponseDTO.model';
@@ -1372,6 +1373,16 @@ import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
 import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
 import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
 import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
+import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
+import { TCMWORelationsRequestDTO } from './dto/tCMWORelationsRequestDTO.model';
+import { TCMWORelationsResponseDTO } from './dto/tCMWORelationsResponseDTO.model';
+import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestDTO.model';
+import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
+import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
+import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
+
 import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
 import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
 import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
@@ -1562,6 +1573,7 @@ export class AngularDataService {
         let formData = new FormData();
         let ignoredFields = [ fileAttributeName ];
         if (file) { // only send file when file exist, otherwise sending null will give exception
+            console.log("This is the file==>"+file.toBlob);
             formData.append(fileAttributeName, file);
         }
 
@@ -2661,6 +2673,10 @@ export class AngularDataService {
         } else {
             return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateAssignTo', params).pipe(map(response => response.body));
         }
+    }
+
+    getDefaultContactsWithNames(params: SupplierDefaultContactRequestDTO) {
+        return this.doPut<SupplierDefaultContactResponseDTO>('sm/getDefaultContactsWithNames', params).pipe(map(response => response.body));
     }
 
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
@@ -5484,6 +5500,22 @@ export class AngularDataService {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
 
+    saveOrUpdateIpSkipLot(params: IpSkipLotSaveUpdateRequestResponseDTO) {
+        return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/saveOrUpdateIpSkipLot', params);
+    }
+
+    getIpGlobalSetupParam(params: BaseRequestDTO) {
+        return this.doPut<IPSetupResponseDTO>('ipsetup/getIpSetup', params);
+    }
+
+    getIpSkipLotList(params: IpSkipLotListRequestDTO) {
+        return this.doPut<IpSkipLotListResponseDTO>('ip/getIpSkipLotList', params);
+    }
+
+    getIpSkipLotAuditTrail(params: IpSkipLotAuditTrailRequestDTO) {
+        return this.doPut<IpSkipLotAuditTrailResponseDTO>('ip/getIpSkipLotAuditTrail', params);
+    }
+
     saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
         return this.doPut<ExportLicenseUpdateResponseDTO>('exportLicense/update', params);
     }
@@ -5788,6 +5820,17 @@ export class AngularDataService {
 
     getAllGtPwadminList(params: GtAllPwadminReqDTO) {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
+    }
+    validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
+        return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
+    }
+
+    patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
+        return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
+    }
+
+    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
+        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
     }
 
     getProgramToLoginRelList(params: GtProgramToLoginRequestDTO) {

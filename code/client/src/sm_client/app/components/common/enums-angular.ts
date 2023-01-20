@@ -713,6 +713,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer",
     IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName",
 
+  // IP > Skip Lot
+  IP_SKIP_LOT_LIST_GRID_CONTAINER = 'ipSkipLotListGridContainer',
+  IP_SKIP_LOT_LIST_GENERIC_NAME = 'ipSkipLotListGenericName',
+  IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER = 'ipSkipLotAuditTrailListGridContainer',
+  IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME = 'ipSkipLotAuditTrailListGenericName',
   // Export License grid
   EXPORT_LICENSE_LIST_GRID_CONTAINER = "exportLicenseListGridContainer",
   EXPORT_LICENSE_LIST_GENERIC_NAME = "exportLicenseListGridGenericName",

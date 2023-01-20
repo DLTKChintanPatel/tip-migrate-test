@@ -153,6 +153,11 @@ export class PersonnelIdFindFormComponent implements OnInit {
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.personnelIdList;
+                if (this.gridInfo.gridData) {
+                    this.gridInfo.gridData.forEach(element => {
+                        element.deptNum = lodash.toUpper(element.deptNum);
+                    });
+                }
                 this.findFormComponent.navigateToListTab();
             }
         });
