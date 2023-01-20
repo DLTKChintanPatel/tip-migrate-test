@@ -43,14 +43,13 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
 
         this.createNewDisable = false;
         this.deleteDisable = false;
-
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
         this.queryObject = {};
         this.internalCustSerialNumRelGridData = [];
-        this.selectedListRow = null;
-        this.originalRecord = null;
+        this.selectedListRow = {} as InternalCustSerialNumRelQueryResponseObj;
+        this.originalRecord = {} as InternalCustSerialNumRelQueryResponseObj;
         this.currentInternalCustSerialNumRelRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
@@ -62,8 +61,8 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
 
     clear () {
         this.internalCustSerialNumRelGridData = [];
-        this.selectedListRow = null;
-        this.originalRecord = null;
+        this.selectedListRow = {} as InternalCustSerialNumRelQueryResponseObj;
+        this.originalRecord = {} as InternalCustSerialNumRelQueryResponseObj;
         this.currentInternalCustSerialNumRelRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
@@ -114,7 +113,6 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
     dumpToLog () {
         $log.info( 'internalCustSerialNumRelDomain ', SC.get( this ) );
     }
-
 
     onBusinessUnitUpdated(userData: any): any {
     }

@@ -7,12 +7,12 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import BaseComponentController from "../../../baseComponent.controller";
 import {Component,OnDestroy, OnInit} from "@angular/core";
-import DevExpress from "devextreme";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelService} from "./internalCustSerialNumRel.service";
 import lodash from "lodash";
 import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumRelCommonController";
+import {firstValueFrom} from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'internal-cust-serial-num-rel',
@@ -25,49 +25,34 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
         super( 'InternalCustSerialNumRel', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, internalcustserialnumreldomain, tipSharedService );
         this.domain = internalcustserialnumreldomain;
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
-
-
-        // $scope.$on( '$stateChangeStart', function ( event ) {
-        //     if ( this.domain.dataModified && !this.domain.saveDataDisable) {
-        //         event.preventDefault();
-        //         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        //         //angular.element('#warningMessassetRepairFormView').modal('show');
-        //         this.tipSharedService.tipHelpModalService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //     }
-        //     // transitionTo() promise will be rejected with
-        //     // a 'transition prevented' error
-        // } );
-
-        this.getPwadmin();
-
         super.activate();
     }
 
     ngOnInit(): void {
        super.onInit();
+        this.getPwadmin();
         this.domain.allAttachmentBarSettings = [];
         this.userData = this.dataService.getUser().getUserData();
         this.validateUnAuthorizedAccess('SNfrmSNInternal5');
     }
 
     ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     getPwadmin () {
         if (!this.domain.snPwadmin || !this.domain.snPwadmin.businessUnit) {
-            let params = {
+            let params  = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.getSnPwAdmin( params )
-                .subscribe( data => {
-                    $log.info( 'getSnPwAdmin: ', data.data );
-                    if ( data.data.message ) {
-                        this.warningMessage = data.data.message;
-                        //angular.element( "#internalCustSerialNumRelParentWarningModal" ).modal( "show" );
+            return firstValueFrom(this.internalcustserialnumrelservice.getSnPwAdmin( params )).then( data => {
+                    $log.info( 'getSnPwAdmin: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.snPwadmin = data.data.snPwadmin;
+                        this.domain.snPwadmin = data.snPwadmin;
                     }
                 } );
         }
@@ -88,23 +73,36 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                     "isDeleting":          false,
                     "fromScreen":          "INTERNAL_CUST_SN_REL"
                 };
-                this.dataService.updateInternalCustSerialNumRel( params ).subscribe( data =>{
+                this.internalcustserialnumrelservice.updateInternalCustSerialNumRel( params ).subscribe( data =>{
                     $log.info( "saveDataToDb result: ", data );
-                    if ( data.data.message ) {
-                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if ( params.isUpdating) {
                             let rowIndex = this.domain.internalCustSerialNumRelGridData.findIndex(row => row.GSerialAssignPk == this.domain.selectedListRow.GSerialAssignPk );
                             if ( rowIndex > -1 ) {
-                                this.domain.internalCustSerialNumRelGridData[rowIndex] = data.data.gSerialAssignRecord;
+                                this.domain.internalCustSerialNumRelGridData[rowIndex] = data.gSerialAssignRecord;
                             }
-                            this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex] = data.data.gSerialAssignRecord;
+                            this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex] = data.gSerialAssignRecord;
                         }
-                        this.setRecord( data.data.gSerialAssignRecord);
+                        this.setRecord( data.gSerialAssignRecord);
                     }
                 });
             }
+        });
+    }
+
+    cancelEdit () {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.dataChanged = false;
+            this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
+            this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
+            this.domain.selectedListRow.isCustSnTextRevised = "F";
+            this.domain.dispatchEvent( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         });
     }
 
@@ -172,9 +170,5 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     allowNext() {
         return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex < (this.domain.currentGridResults.length - 1));
     }
-
-
-
-
 
 }

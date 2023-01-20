@@ -5,7 +5,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 import DataService from "../../../../common/dataservice/dataService";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {UIRouter} from "@uirouter/core";
-import {cancelAttachmentBars, saveAttachmentBars} from "../../../attachmentBar/attachmentBar";
+import {cancelAttachmentBars} from "../../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 
@@ -25,22 +25,6 @@ export class InternalCustSerialNumRelCommonController extends BaseComponentContr
             isViewOnly = true;
         }
         return isViewOnly;
-    }
-
-
-
-
-    cancelEdit () {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.saveDataDisable = true;
-            this.domain.createNewDisable = false;
-            this.domain.deleteDisable = false;
-            this.domain.dataChanged = false;
-            this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
-            this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
-            this.domain.selectedListRow.isCustSnTextRevised = "F";
-            this.domain.dispatchEvent( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-        });
     }
 
     dataModified() {
@@ -72,32 +56,5 @@ export class InternalCustSerialNumRelCommonController extends BaseComponentContr
         return memoText;
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                if (this.domain.dataChanged ) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    //angular.element( '#internalCustSerialNumRelParentWarningModal' ).modal( 'show' );
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                }
-                doLogout = false;
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
 }
 

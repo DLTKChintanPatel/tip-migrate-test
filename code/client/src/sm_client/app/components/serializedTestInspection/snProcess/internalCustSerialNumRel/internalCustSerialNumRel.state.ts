@@ -5,4 +5,5 @@ export const internalCustSerialNumRelState: Ng2StateDeclaration = { // declares 
     name: "app.internalcustserialnumrel",
     url: "/internalcustserialnumrel",
     component: InternalCustSerialNumRel,
+    abstract: true,
 };
