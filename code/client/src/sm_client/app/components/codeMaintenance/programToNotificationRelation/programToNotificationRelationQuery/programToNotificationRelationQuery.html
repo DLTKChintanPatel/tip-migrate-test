@@ -24,4 +24,4 @@
     </div>
 </tip-code-maintenance-query>
 
-<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-program-find-form *ngIf="programFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

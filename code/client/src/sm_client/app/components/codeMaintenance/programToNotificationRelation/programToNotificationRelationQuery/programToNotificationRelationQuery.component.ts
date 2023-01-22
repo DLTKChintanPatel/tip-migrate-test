@@ -12,14 +12,18 @@ import { ProgramToNotificationRelationCommonController } from '../programToNotif
 import { ProgramToNotificationRelationQueryService } from './programToNotificationRelationQuery.svc';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector:    'program-to-notification-relation-query',
 	templateUrl: './programToNotificationRelationQuery.html'
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
+    programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
+        this.programFindFormComponent.componentSetter(element);
+    }
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
     programToNotificationRelationQueryService: ProgramToNotificationRelationQueryService;
     
     constructor(programToNotificationRelationQueryService: ProgramToNotificationRelationQueryService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
@@ -57,7 +61,9 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.showFindForm();
+        this.programFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
     programFindFormGridClickOK (selectedRow: GProgramCode[]) {
