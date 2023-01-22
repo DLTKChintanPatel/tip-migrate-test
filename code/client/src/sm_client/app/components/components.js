@@ -1,4 +1,4 @@
-// LINT_TAG 275EFDE6D0925F6A51ACC783B30A78036A5F5CF0B9FFEE9965E46532F3C4CC3A
+// LINT_TAG 9CED95654A35E2A8ECA6EE971D8290CE5E596299EEE499876F08BBD899819CF5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -15,7 +15,7 @@ import testInspection  from './serializedTestInspection/TestInspect/testInspect'
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
-import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
+//import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
@@ -65,7 +65,6 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
@@ -285,7 +284,6 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.rimasterrelation',
     'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
@@ -304,7 +302,7 @@ export default angular.module('app.components', [
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
-    'app.internalcustserialnumrel',
+    // 'app.internalcustserialnumrel',
     recordToolUsage.name,
     temperatureControlledMaterial.name,
     recordToolUsage.name,
