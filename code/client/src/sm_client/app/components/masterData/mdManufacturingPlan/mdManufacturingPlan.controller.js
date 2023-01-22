@@ -395,6 +395,9 @@ class MdManufacturingPlanController extends masterDataController {
         this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.domain.clearFlags();
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    
                     let params = {
                         "manufacturingPlan": this.domain.currentSelectedRecord,
                         "businessUnit":      this.userData.businessUnit

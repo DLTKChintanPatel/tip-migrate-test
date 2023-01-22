@@ -1382,7 +1382,24 @@ import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestD
 import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
 import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
 import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
-
+import {InternalCustSerialNumRelQueryRequestDTO} from "./dto/internalCustSerialNumRelQueryRequestDTO.model";
+import {InternalCustSerialNumRelQueryResultListResponseDTO} from "./dto/internalCustSerialNumRelQueryResultListResponseDTO.model";
+import {GetTraceStatusInternCustSnRelHistRequestDTO} from "./dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
+import {GetTraceStatusInternCustSnRelHistResponseDTO} from "./dto/getTraceStatusInternCustSnRelHistResponseDTO.model";
+import {InternalCustSerialNumRelUpdateRequestDTO} from "./dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import {InternalCustSerialNumRelUpdateResponseDTO} from "./dto/internalCustSerialNumRelUpdateResponseDTO.model";
+import { SiPwAdminResponseDTO } from './dto/siPwAdminResponseDTO.model';
+import { RiMasterSaveUpdateDeleteRequestDTO } from './dto/riMasterSaveUpdateDeleteRequestDTO.model';
+import { RiMasterQueryRequestDTO } from './dto/riMasterQueryRequestDTO.model';
+import { RiMasterQueryResultDTO } from './dto/riMasterQueryResultDTO.model';
+import { RiMasterMassUpdateRequestDTO } from './dto/riMasterMassUpdateRequestDTO.model';
+import { RiFirstRcptSkipLotSampleListRequestDTO } from './dto/riFirstRcptSkipLotSampleListRequestDTO.model';
+import { RiSkipLotHistoryListResponseDTO } from './dto/riSkipLotHistoryListResponseDTO.model';
+import { RiFirstReceiptHistoryListResponseDTO } from './dto/riFirstReceiptHistoryListResponseDTO.model';
+import { RiSampleLevelListRequestDTO } from './dto/riSampleLevelListRequestDTO.model';
+import { RiSampleLevelListResponseDTO } from './dto/riSampleLevelListResponseDTO.model';
+import { GetGAutoLevelListResponseDTO } from './dto/getGAutoLevelListResponseDTO.model';
+import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdateRequestDTO.model';
 import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
 import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
 import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
@@ -5383,7 +5400,7 @@ export class AngularDataService {
     }
 
     getIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
-        return this.doPut<IpProcessToCommonCriteriaResponseDTO>('getIpProcessToCommonCriteria', params);    
+        return this.doPut<IpProcessToCommonCriteriaResponseDTO>('getIpProcessToCommonCriteria', params);
     }
 
     saveOrUpdateIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListResponseDTO) {
@@ -5392,7 +5409,7 @@ export class AngularDataService {
 
     saveMultipleIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListRequestDTO) {
         return this.doPut<BaseDTO>('insertMultipleIpProcessToCommonCriteria', params);
-    } 
+    }
 
     deleteIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deleteIpProcessToCommonCriteria', params);
@@ -5561,11 +5578,11 @@ export class AngularDataService {
     }
 
     queryViewAllocations(params: QueryRequestDTO) {
-        return this.doPut<ViewAllocationQueryResponseDTO>('im/getViewAllocationQueryList', params);    
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/getViewAllocationQueryList', params);
     }
 
     massUpdateViewAllocationList(params: MaterialExpirSupOverrideRequestDTO) {
-        return this.doPut<ViewAllocationQueryResponseDTO>('im/massUpdateViewAllocationList', params);    
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/massUpdateViewAllocationList', params);
     }
 
     getModuleSetupData(params) {
@@ -5674,6 +5691,7 @@ export class AngularDataService {
     updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
     }
+
 
     getFactoryDispCommentsData(params: FactoryListRequestDTO) {
         return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
@@ -5828,9 +5846,59 @@ export class AngularDataService {
     patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
         return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
     }
+    getGSerialAssignHistList(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getGSerialAssignHistList', params);
+    }
+    updateInternalCustSerialNumRel(params: InternalCustSerialNumRelUpdateRequestDTO) {
+        return this.doPut<InternalCustSerialNumRelUpdateResponseDTO>('sn/updateInternalCustSerialNumRel', params);
+    }
+
+     getInternalCustSerialNumRelQueryResultList(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<InternalCustSerialNumRelQueryResultListResponseDTO>('sn/getInternalCustSerialNumRelQueryResultList', params);
+    }
 
     getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
         return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
+
+    getSiPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SiPwAdminResponseDTO>('si/pwAdmin', params);
+    }
+
+    saveUpdateDeleteRiMasterRecord(params: RiMasterSaveUpdateDeleteRequestDTO) {
+        return this.doPut<RiMasterSaveUpdateDeleteRequestDTO>("ri/saveUpdateDeleteRiMasterRecord", params);
+    }
+
+    getRiMasterRelationQueryResult(params: RiMasterQueryRequestDTO) {
+        return this.doPut<RiMasterQueryResultDTO>("ri/riMasterRelationQuery", params);
+    }
+
+    riMasterMassUpdate(params: RiMasterMassUpdateRequestDTO) {
+        return this.doPut<RiMasterMassUpdateRequestDTO>("ri/riMasterMassUpdate", params);
+    }
+
+    getRiSkipLotHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiSkipLotHistoryListResponseDTO>("ri/getRiSkipLotHistoryList", params);
+    }
+
+    getRiFirstReceiptHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiFirstReceiptHistoryListResponseDTO>("ri/getRiFirstReceiptHistoryList", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params: RiSampleLevelListRequestDTO) {
+        return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getAutoLevelsList() {
+        return this.doPut<GetGAutoLevelListResponseDTO>('getAutoLevelsList');
+    }
+
+    saveUpdateRiSampleLevelList(params: RiSampleLevelSaveUpdateRequestDTO) {
+        return this.doPut<RiSampleLevelSaveUpdateRequestDTO>("ri/saveUpdateRiSampleLevelList", params);
+    }
+
+    getRiSampleLevelHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelHistoryList", params);
     }
 
     getProgramToLoginRelList(params: GtProgramToLoginRequestDTO) {

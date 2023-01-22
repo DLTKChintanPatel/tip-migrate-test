@@ -1216,9 +1216,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, true, true, true);
         this.reassignFindForm.loadComponent()
             .then(element => {
-                element.showPersonApprovalFindForm(false);
+                element.showPersonApprovalFindForm(false, supplierRestObj);
             })
     }
 

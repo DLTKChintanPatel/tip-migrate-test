@@ -803,6 +803,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   OPERATION_TO_COMMON_LIST_GRID_CONTAINER = 'operationToCommonListGridContainer',
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
 
+  // RI Master Relation grid
+  RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer",
+  RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericNamer",
+  SKIP_LOT_HISTORY_LIST_GRID_CONTAINER = "skipLotHistoryListGridContainer",
+  SKIP_LOT_HISTORY_LIST_GENERIC_NAME = "skipLotHistoryListGenericName",
+  FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER = "firstReceiptHistoryListGridContainer",
+  FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName",
+  RI_MASTER_SAMPLING_LIST_GRID_CONTAINER = "riMasterSamplingListGridContainer",
+  RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterSamplingListGridGenericName",
+  RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "riMasterSamplingHistoryListGridContainer",
+  RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riMasterSamplingHistoryListGridGenericName",
+
   // GT > Program to Notification Group Relation
   PROGRAM_TO_NOTIFICATION_GROUP_GRID_CONTAINER = "programToNotificationGridContainer",
   PROGRAM_TO_NOTIFICATION_GROUP_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
