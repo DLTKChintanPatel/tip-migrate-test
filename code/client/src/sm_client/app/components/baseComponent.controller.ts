@@ -1306,6 +1306,34 @@ class BaseComponentController {
                 break;
         }
     }
+
+    convertToProperDecimalValue(value: number, precision: number) {
+        /**
+             Sometimes Decimal Sum produces invalid result in JavaScript.
+             For Example : .1 + .2 = .300000000000004.
+             To Avoid this type of problem this function will shape the Decimal value.
+         */
+        if (isNullOrEmptyZeroAsNotNull(value)) {
+            return 0;
+        }
+        value = Number(value);
+        return Number(value.toFixed(precision));
+    }
+
+    removeHeadAndBodyTagsFromHTML(memoText: string) {
+        if (memoText) {
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        } else {
+            return memoText;
+        }
+    }
 }
 
 export default BaseComponentController;

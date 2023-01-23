@@ -28,6 +28,7 @@ export interface ApqRecord extends DomainBase {
     alternate?: string;
     apqContract?: string;
     apqProject?: string;
+    apqProjectDesc?: string;
     apqPriority?: string;
     apqProgramcode?: string;
     apqDrawNum?: string;

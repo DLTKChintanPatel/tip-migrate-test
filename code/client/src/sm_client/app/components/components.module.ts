@@ -89,7 +89,12 @@ import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTyp
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
+import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
+import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
+import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
+import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
+
 
 @NgModule({
   imports: [
@@ -182,7 +187,11 @@ RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
-  InternalCustSerialNumRelModule,
+     InternalCustSerialNumRelModule,
+     RiMasterRelationModule,
+ TraceableBOMModule,
+IpMasterRelationModule,
+    StatisticalProcessControlModule,
      IPpartGroupToCommonRelationModule
   ],
   entryComponents: []

@@ -360,10 +360,10 @@ export class ReassigneeFindFormComponent implements OnInit {
         ($(this.reassignModel.nativeElement) as any).modal('show');
     }
 
-    showPersonApprovalFindForm(multiSelect?: boolean) {
+    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any) {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-
+        this.includeInternalContact = false;
         this.isApproval = true;
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
@@ -389,11 +389,25 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.personOnlyFindForm =  this.userData.restrictSupplier ? true : false;
         this.hideSearchOn = false;
         this.viewApprovalGroupOnly = this.approvalOnly;
-        if (this.supplierRestObj) {
-            this.assigneeFindForm.supplier = this.supplierRestObj.supplier;
-            this.assigneeFindForm.siteCode = this.supplierRestObj.siteCode;
-            this.assigneeFindForm.includeInternalContact = this.supplierRestObj.includeInternalContact;
-            this.forceCloseOperationWhenNoData = this.supplierRestObj.forceCloseOperationWhenNoData;
+        this.supplier = "";
+        this.siteCode = "";
+        this.includeInternalContact = false;
+        if (supplierRestObj) {
+            this.assigneeFindForm.supplier = supplierRestObj.supplier;
+            this.assigneeFindForm.siteCode = supplierRestObj.siteCode;
+            this.assigneeFindForm.includeInternalContact = supplierRestObj.includeInternalContact;
+            this.forceCloseOperationWhenNoData = supplierRestObj.forceCloseOperationWhenNoData;
+        }
+        this.assigneeFindForm.supplier = this.supplier ? this.supplier : '';
+        this.assigneeFindForm.siteCode = this.siteCode ? this.siteCode : '';
+        this.assigneeFindForm.approvalsSupplierNumber = this.userData.restrictSupplier ? this.assigneeFindForm.supplier : '';
+        this.assigneeFindForm.approvalsSiteCode = this.userData.restrictSupplier ? this.assigneeFindForm.siteCode : '';
+        this.contactList = [];
+        if (this.userData.restrictSupplier ) {
+            this.searchBy = "supplier";
+            if (this.emptySupplier()) {
+                this.searchBy = "apprGroup";
+            }
         }
         if (this.approvalOnly) {
             this.searchBy = "apprGroup";

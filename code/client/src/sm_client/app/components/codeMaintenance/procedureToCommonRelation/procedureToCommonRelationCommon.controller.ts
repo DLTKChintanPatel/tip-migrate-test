@@ -128,5 +128,13 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
         return result;
     }
 
+    setAccess() {
+        this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
+            this.domain.setViewOnly(false);
+        } else {
+            this.domain.setViewOnly(true);
+        }
+    }
 
 }

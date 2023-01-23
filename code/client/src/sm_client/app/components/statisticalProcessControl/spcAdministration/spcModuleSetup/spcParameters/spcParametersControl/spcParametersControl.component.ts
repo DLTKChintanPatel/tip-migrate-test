@@ -1,0 +1,54 @@
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {SpcParametersDomain} from '../spcParameters.domain';
+import {SpcParametersCommonController} from "../spcParametersCommon.controller";
+import {LazyLoadedChildHelper} from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import {
+    LoginIdFindFormComponent
+} from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+
+@Component({
+    selector: 'spc-parameters-control',
+    templateUrl: './spcParametersControl.html'
+})
+export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
+    domain: SpcParametersDomain;
+    loginIdFor: string;
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(e);
+    }
+
+    constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
+        super("spcParametersControl", spcParametersDomain, tipSharedService);
+        this.domain = spcParametersDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openLoginIdForm(loginIdFor) {
+        if (this.domain.recordEdited && this.domain.currentSelectedRecord.activateControlRules == "T") {
+            this.loginIdFor = loginIdFor;
+            this.loginIdFindForm.loadComponent().then(component => {
+                component.showFindForm();
+            });
+        }
+    }
+
+    loginIdFindFormGridClickOK(selectedRoW) {
+        if (selectedRoW && selectedRoW[0].loginId) {
+            this.domain.currentSelectedRecord[this.loginIdFor] = selectedRoW[0].loginId;
+        }
+    }
+
+    isActiveControlRulesFieldDisabled() {
+        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.activateControlRules == "F";
+    }
+}
