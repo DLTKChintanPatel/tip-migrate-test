@@ -1403,6 +1403,7 @@ import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdate
 import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
 import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
 import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
+import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5911,6 +5912,10 @@ export class AngularDataService {
 
     deleteGtProgramToLoginRel(params: GtProgramToLoginRequestDTO) {
         return this.doPut<ResultDTO>('cm/deleteGtProgramToLoginRel', params);
+    }
+
+    getDataSegmentExportListing(params: QueryRequestDTO) {
+        return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
 }
 
