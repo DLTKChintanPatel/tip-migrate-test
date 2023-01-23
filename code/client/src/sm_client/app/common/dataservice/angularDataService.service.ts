@@ -1425,6 +1425,12 @@ import { SpcSetupSaveResponseDTO } from "./dto/spcSetupSaveResponseDTO.model";
 import { SpcSetupSaveRequestDTO } from "./dto/spcSetupSaveRequestDTO.model";
 import { SpcSetupListRequestDTO } from "./dto/spcSetupListRequestDTO.model";
 import { SpcSetupListResponseDTO } from "./dto/spcSetupListResponseDTO.model";
+import { SaveOrUpdateSrLetterDistributionRequestDTO } from './dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
+import { SaveOrUpdateSrLetterDistributionResponseDTO } from './dto/saveOrUpdateSrLetterDistributionResponseDTO.model';
+import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionListRequestDTO.model';
+import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionListResponseDTO.model';
+import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
+import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5979,6 +5985,22 @@ export class AngularDataService {
 
     getTmParametersList(params: TmParametersListRequestDTO) {
         return this.doPut<TmParametersListResponseDTO>('cm/tmParametersList', params);
+    }
+
+    saveOrUpdateSrLetterDistribution(params: SaveOrUpdateSrLetterDistributionRequestDTO) {
+        return this.doPut<SaveOrUpdateSrLetterDistributionResponseDTO>('SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params: SrLetterDistributionListRequestDTO) {
+        return this.doPut<SrLetterDistributionListResponseDTO>('SupplierPerformance/getSrLetterDistributionList', params);
+    }
+
+    sendPerformanceReport(params: SupplierLetterDistributionRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierPerformance/sendReport', params);
+    }
+
+    getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
+        return this.doPut<SupplierAddressResponseDTO>('SupplierPerformance/getSupplierAddressForReport', params);
     }
 
     getImSetupRevisionList(params: BaseRequestDTO) {
