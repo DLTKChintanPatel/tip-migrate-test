@@ -46,7 +46,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

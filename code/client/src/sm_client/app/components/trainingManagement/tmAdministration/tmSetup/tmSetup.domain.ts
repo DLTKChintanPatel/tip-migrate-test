@@ -62,11 +62,6 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         return this.currentSelectedRecord;
     }
 
-    setSelectedListRow(currentSelectedRecord) {
-        this.originalRecord = lodash.cloneDeep(currentSelectedRecord);
-        this.currentSelectedRecord = currentSelectedRecord;
-    }
-
     setScreenAccess() {
         let isEditable = true;
         if (!this.currentSelectedRecord || this.accessType != 'E' || this.recordNotEditing) {
@@ -91,13 +86,13 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         return this.currentRecordIndex;
     }
 
-    setCurrentGridResults(data: TmSetup[]) {
+    setCurrentGridResults(data: ExtendedTmSetup[]) {
         this.mappedGridData = data;
     }
 
-    setCurrentSelectedRecord(record: TmSetup) {
+    setCurrentSelectedRecord(record: ExtendedTmSetup) {
         this.currentSelectedRecord = record;
-        this.originalRecord =lodash.cloneDeep(this.currentSelectedRecord);
+        this.originalSelectedRecord =lodash.cloneDeep(this.currentSelectedRecord);
     }
 
     setCurrentRecordIndex(index: number) {

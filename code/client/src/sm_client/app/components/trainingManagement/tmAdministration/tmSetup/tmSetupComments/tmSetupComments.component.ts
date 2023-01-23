@@ -37,11 +37,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 this.vari = this.dataService.returnLanguage();
             });
         }
-    }
-    
-    ngAfterViewInit(): void {
-        this.setEditorConfig();
-        this.initAttachmentBars();
+
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', (event) => {
             this.loadTmSetupCommentsData();
         });
@@ -50,6 +46,11 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
             this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
         });
         
+    }
+    
+    ngAfterViewInit(): void {
+        this.setEditorConfig();
+        this.initAttachmentBars();
         if (this.domain.saveDataDisable) {
             this.loadTmSetupCommentsData();
         } else {
@@ -139,7 +140,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged && this.checkGoingIsTotallyNewState(transitionInfo) ) {
-                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     } else {

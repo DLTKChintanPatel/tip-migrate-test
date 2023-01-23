@@ -43,7 +43,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -63,7 +63,9 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.resetFlags();
             if (this.domain.originalGridData.length > 0) {
-                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.originalGridData
+                            .findIndex( row => row.tmSetupPk == this.domain.originalSelectedRecord.tmSetupPk);
+                this.domain.currentSelectedRecord =  this.domain.originalGridData[this.domain.currentRecordIndex];
                 this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
             } else {
                 this.domain.currentSelectedRecord = null;
@@ -120,7 +122,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     createNewRevision() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tmsetupSn > 0) {
             if (this.domain.currentSelectedRecord.isActive == 'F') {
-                this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
+                this.warningYesNoMessage = this.getVariMessage("DO_YOU_WISH_TO_REVERT");
                 this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
                 then(response =>{
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -143,7 +145,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 .subscribe( data => {
                     $log.info( 'getTmParametersList: ', data );
                     if ( data.message ) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.setupList == null || data.setupList.length == 0 ) {
                         this.domain.originalGridData = [];
                         this.createNewRecord();
@@ -182,7 +184,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     saveWarningPrompt() {
         if (this.domain.currentSelectedRecord) {
-            this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_TM_SETUP;
+            this.warningYesNoMessage = this.getVariMessage("DO_YOU_WISH_TO_UPDATE_TM_SETUP");
             this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
             then(response =>{
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -190,7 +192,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 } 
             })
         } else {
-            this.warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
+            this.warningMessage = this.getVariMessage("PLEASER_SELECT_A_RECORD_BEFORE_SAVING");
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -216,7 +218,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 };
                 this.tmSetupService.updateTmSetup(params).subscribe(data =>{
                     if (data.message) {
-                        this.warningMessage = data.message;
+                        this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.tmSetupRecord) {
