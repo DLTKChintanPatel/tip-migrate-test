@@ -26,7 +26,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <div id="appliesToRiDiv">
                             <label>
-                                <dx-check-box  id="appliesToRi" [value]="domain.query.appliesToRi" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:2')" ></dx-check-box>
+                                <dx-check-box  id="appliesToRi" [(value)]="appliesToRi" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:2')" ></dx-check-box>
                                 {{vari[0].APPLIES_TO_RI}}
                             </label>
                         </div>
@@ -34,7 +34,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <div id="appliesToIpDiv">
                             <label>
-                                <dx-check-box  id="appliesToIp" [value]="domain.query.appliesToIp" (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:3')" ></dx-check-box>
+                                <dx-check-box  id="appliesToIp" [(value)]="appliesToIp" (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:3')" ></dx-check-box>
                                 {{vari[0].APPLIES_TO_IP}}
                             </label>
                         </div>
@@ -51,20 +51,4 @@
 <tip-tool-type-find-form
         [lang]="vari[0]" *ngIf="toolTypeFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
 </tip-tool-type-find-form>
-
-<!-- General warning model -->
-<!-- <div class="modal" id="sampleMethodToSampleSizeQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{sampleMethodToSampleSizeQueryWarningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK">
-                    <div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div> -->
 

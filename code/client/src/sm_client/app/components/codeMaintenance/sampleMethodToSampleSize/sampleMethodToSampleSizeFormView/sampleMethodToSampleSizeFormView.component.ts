@@ -18,6 +18,7 @@ import lodash from 'lodash';
 import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
 import { GAqlSampleDTO } from 'src/sm_client/app/common/dataservice/dto/gAqlSampleDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'sample-method-to-sample-size-form-view',
@@ -28,13 +29,13 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService;
     sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleSizeGridConfig: TipGridConfig<any>;
+    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>;
     sampleSizeGridHelper: GridHelper;
-    sampleSizeGridDataSource: TipGridDataSource<any>;
-    samplePlanTypes: any[];
+    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>;
+    samplePlanTypes: GAqlSampleDTO[];
     domain: SampleMethodToSampleSizeDomain;
 
-    @ViewChild(GridComponent) sampleSizeGridComponent: GridComponent;
+    @ViewChild(GridComponent) sampleSizeDataGrid: GridComponent;
     gridcanedit: boolean;
 
     constructor(sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
@@ -51,7 +52,6 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         });
         this.sampleSizeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER;
         this.sampleSizeGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME;
-        this.samplePlanTypes = [ { "samplePlanType": 'A' }, { "samplePlanType": 'V' } ];
     }
 
     ngOnDestroy(): void {
@@ -59,8 +59,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     }
 
     ngAfterViewInit(): void {
-        this.domain.sampleSizeGridComponent = this.sampleSizeGridComponent;
-        this.sampleSizeGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleSizeGridContainer, this.sampleSizeGenericName, this.sampleSizeGridComponent.getGridInstance());
+        this.sampleSizeGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleSizeGridContainer, this.sampleSizeGenericName, this.sampleSizeDataGrid.getGridInstance());
         this.loadData();
     }
 
@@ -84,20 +83,22 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             "planCode":     record.planCode,
             "businessUnit": record.businessUnit
         };
-        await this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params).toPromise().then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.originalSizeGridData = data.aqlSampleList;
-                this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
-                this.domain.currentSampleSizeIndex = 0;
-                this.domain.currentSampleSizeRecord = null;
-                this.domain.currentSampleMethodToSampleSizeGridResults = lodash.cloneDeep(this.domain.originalSizeGridData);
+        await firstValueFrom(this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params)).then(response => {
+            if(response) {
+                if (response.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalSizeGridData = response.aqlSampleList;
+                    this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
+                    this.domain.currentSampleSizeIndex = 0;
+                    this.domain.currentSampleSizeRecord = null;
+                    this.domain.currentSampleMethodToSampleSizeGridResults = lodash.cloneDeep(this.domain.originalSizeGridData);
+                }
             }
         });
     }
 
-    updateDataSource() {
+    updateDataSource(): void {
         this.sampleSizeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalSizeGridData.bind(this.domain),
             this.domain.getCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
@@ -109,13 +110,13 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         );
     }
 
-    changeSelectedRow() {
-        let sampleSizeGridComponent = this.domain.sampleSizeGridComponent.getGridInstance();
-        sampleSizeGridComponent.selectRows(this.domain.currentSampleSizeRecord as any[], false);
+    changeSelectedRow(): void {
+        let sampleSizeDataGrid = this.sampleSizeDataGrid.getGridInstance();
+        sampleSizeDataGrid.selectRows([this.domain.currentSampleSizeRecord], false);
     }
 
-    getListGridConfig(): TipGridConfig<any> {
-        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig<any>(this.sampleSizeGridContainer);
+    getListGridConfig(): TipGridConfig<GAqlSampleDTO> {
+        let gridConfig: TipGridConfig<GAqlSampleDTO> = GridComponent.getGridDefaultConfig<GAqlSampleDTO>(this.sampleSizeGridContainer);
         gridConfig.columns = this.sampleMethodToSampleSizeFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -152,17 +153,6 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns, (index, col) => {
-                if (col.dataField === 'samplePlanType') {
-                    col.lookup = {
-                        "dataSource": (options) => {
-                            return { "store": this.samplePlanTypes };
-                        },
-                        "valueExpr":   'samplePlanType',
-                        "displayExpr": 'samplePlanType'
-                    };
-                }
-            });
         };
         gridConfig.onEditingStart = (e) => {
             $log.info("onEditingStart: ", e);
@@ -205,37 +195,45 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         return gridConfig;
     }
 
-    prevRecordSize() {
-        if (this.domain.recordEdited) return;
+    prevRecordSize(): void {
+        if (this.domain.recordEdited) {
+            return;
+        }
 
-        if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1 && this.domain.currentSampleSizeIndex > 0) {
+        if (lodash.size(this.domain.currentSampleMethodToSampleSizeGridResults) && this.domain.currentSampleSizeIndex > 0) {
             this.domain.currentSampleSizeIndex--;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex]);
         }
     }
 
-    nextRecordSize() {
-        if (this.domain.recordEdited) return;
+    nextRecordSize(): void {
+        if (this.domain.recordEdited) {
+            return;
+        }
 
-        if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1 && this.domain.currentSampleSizeIndex < this.domain.currentSampleMethodToSampleSizeGridResults.length - 1) {
+        if (lodash.size(this.domain.currentSampleMethodToSampleSizeGridResults) && this.domain.currentSampleSizeIndex < this.domain.currentSampleMethodToSampleSizeGridResults.length - 1) {
             this.domain.currentSampleSizeIndex++;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex]);
         }
     }
 
-    firstRecordSize() {
-        if (this.domain.recordEdited) return;
+    firstRecordSize(): void {
+        if (this.domain.recordEdited) {
+            return;
+        }
 
-        if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1) {
+        if (lodash.size(this.domain.currentSampleMethodToSampleSizeGridResults)) {
             this.domain.currentSampleSizeIndex = 0;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex]);
         }
     }
 
-    lastRecordSize() {
-        if (this.domain.recordEdited) return;
+    lastRecordSize(): void {
+        if (this.domain.recordEdited) {
+            return;
+        }
 
-        if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1) {
+        if (lodash.size(this.domain.currentSampleMethodToSampleSizeGridResults)) {
             this.domain.currentSampleSizeIndex = this.domain.currentSampleMethodToSampleSizeGridResults.length - 1;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex]);
         }
@@ -294,7 +292,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                     this.domain.currentSampleSizeIndex--;
                 }
                 this.domain.currentSampleSizeRecord = this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex];
-                this.clearDomainFlags();
+                this.domain.clearDomainFlags();
                 this.updateDataSource();
             }
         });
@@ -320,24 +318,14 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         this.domain.originalSizeGridData.push(newRecord);
         this.domain.currentSampleSizeRecord = newRecord;
         this.domain.currentSampleSizeIndex = this.domain.currentSampleMethodToSampleSizeGridResults.findIndex(record => record.gAqlSamplePk === this.domain.currentSampleSizeRecord.gAqlSamplePk);
-        this.domain.sampleSizeGridComponent.getGridInstance().selectRows(newRecord as any[], false);
+        this.sampleSizeDataGrid.getGridInstance().selectRows([newRecord], false);
     }
 
     cancelChangesSize(): void {
-        this.clearDomainFlags();
+        this.domain.clearDomainFlags();
         this.domain.originalSizeGridData = lodash.cloneDeep(this.domain.sampleMethodToSampleSizeListData);
         this.domain.currentSampleSizeRecord = {};
         this.domain.currentSampleSizeIndex = 0;
-    }
-
-    clearDomainFlags(): void {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    saveChangesSize(): void {
-        this.saveData();
     }
 
     valueChanged(): void {
@@ -359,16 +347,16 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                     let index = this.domain.currentSampleMethodToSampleSizeGridResults.indexOf(this.domain.currentSampleSizeRecord);
                     if (data.message == "PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING" ||
                        data.message == "A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER") {
-                        this.domain.sampleSizeGridComponent.getGridInstance().editCell(index, 'aql');
+                        this.sampleSizeDataGrid.getGridInstance().editCell(index, 'aql');
                     } else if (data.message == "PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING") {
-                        this.domain.sampleSizeGridComponent.getGridInstance().editCell(index, 'sampleCode');
+                        this.sampleSizeDataGrid.getGridInstance().editCell(index, 'sampleCode');
                     }
                 });
             } else {
                 this.domain.originalSizeGridData = data.aqlSampleList;
                 this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
                 this.domain.currentSampleSizeRecord = this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSampleSizeIndex];
-                this.clearDomainFlags();
+                this.domain.clearDomainFlags();
                 this.updateDataSource();
             }
         });

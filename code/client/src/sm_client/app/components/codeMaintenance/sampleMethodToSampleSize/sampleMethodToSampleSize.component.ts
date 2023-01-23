@@ -2,6 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
@@ -24,67 +25,74 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeService = sampleMethodToSampleSizeService;
 
-        /* let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        }); */
     }
     ngOnInit(): void {
         super.onInit();
-        if (!this.vari) {
-            this.initLanguage();
-        }
         if(!this.tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.samplemethodtosamplesize')) {
             this.domain.clear();
         }
 
-        this.domain.screenReadOnly = true;
-        this.validateUnAuthorizedAccess("MDfrmSampleMethodToSize953", "NOT_AUTHORIZED");
-        if (this.domain.accessType == 'E') {
-            this.domain.screenReadOnly = false;
-        }
+        this.setScreenAccess();
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    prevRecord() {
-        if (!this.checkNavigationValidity()) return;
+    setScreenAccess(): void {
+        this.domain.screenReadOnly = true;
+        this.validateUnAuthorizedAccess(this.domain.menuAccessKey, "NOT_AUTHORIZED");
+        this.domain.accessType = this.userData && this.userData.menuAccessMap[this.domain.menuAccessKey]
+            ? this.userData.menuAccessMap[this.domain.menuAccessKey].accessType : "N";
+        if (this.domain.accessType == 'E') {
+            this.domain.screenReadOnly = false;
+        }
+    }
 
-        if (this.domain.currentSampleMethodListGridData && this.domain.currentSampleMethodListGridData.length > 1 && this.domain.currentSelectedIndex > 0) {
+    prevRecord(): void {
+        if (!this.checkNavigationValidity()){
+            return;
+        }
+
+        if (lodash.size(this.domain.currentSampleMethodListGridData) && this.domain.currentSelectedIndex > 0) {
             this.domain.currentSelectedIndex--;
             this.setRecord(this.domain.currentSampleMethodListGridData[this.domain.currentSelectedIndex]);
         }
     }
 
-    nextRecord() {
-        if (!this.checkNavigationValidity()) return;
+    nextRecord(): void {
+        if (!this.checkNavigationValidity()){
+            return;
+        }
 
-        if (this.domain.currentSampleMethodListGridData && this.domain.currentSampleMethodListGridData.length > 1 && this.domain.currentSelectedIndex < this.domain.currentSampleMethodListGridData.length - 1) {
+        if (lodash.size(this.domain.currentSampleMethodListGridData) && this.domain.currentSelectedIndex < this.domain.currentSampleMethodListGridData.length - 1) {
             this.domain.currentSelectedIndex++;
             this.setRecord(this.domain.currentSampleMethodListGridData[this.domain.currentSelectedIndex]);
         }
     }
 
-    firstRecord() {
-        if (!this.checkNavigationValidity()) return;
+    firstRecord(): void {
+        if (!this.checkNavigationValidity()){
+            return;
+        }
 
-        if (this.domain.currentSampleMethodListGridData && this.domain.currentSampleMethodListGridData.length > 1) {
+        if (lodash.size(this.domain.currentSampleMethodListGridData)) {
             this.domain.currentSelectedIndex = 0;
             this.setRecord(this.domain.currentSampleMethodListGridData[this.domain.currentSelectedIndex]);
         }
     }
 
-    lastRecord() {
-        if (!this.checkNavigationValidity()) return;
+    lastRecord(): void {
+        if (!this.checkNavigationValidity()){
+            return;
+        }
 
-        if (this.domain.currentSampleMethodListGridData && this.domain.currentSampleMethodListGridData.length > 1) {
+        if (lodash.size(this.domain.currentSampleMethodListGridData)) {
             this.domain.currentSelectedIndex = this.domain.currentSampleMethodListGridData.length - 1;
             this.setRecord(this.domain.currentSampleMethodListGridData[this.domain.currentSelectedIndex]);
         }
     }
 
-    setRecord(record: GSamplePlans) {
+    setRecord(record: GSamplePlans): void {
         this.domain.currentSelectedRecord = record;
         this.domain.originalSizeGridData = [];
         this.domain.currentSampleSizeIndex = 0;
@@ -93,26 +101,15 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
         this.domain.dispatchEvent('SAMPLE_METHOD_RECORD_CHANGED');
     }
 
-    allowNext() {
+    allowNext(): boolean {
         return this.domain.saveDataDisable && this.domain.currentSampleMethodListGridData.length && this.domain.currentSelectedIndex != this.domain.currentSampleMethodListGridData.length - 1;
     }
 
-    allowPrev() {
-        return this.domain.saveDataDisable && this.domain.currentSampleMethodListGridData.length && this.domain.currentSelectedIndex;
+    allowPrev(): boolean {
+        return this.domain.saveDataDisable && this.domain.currentSampleMethodListGridData.length && this.domain.currentSelectedIndex > 0;
     }
 
-    clearDomainFlags() {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    recordIsEdited() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-    }
-
-    checkNavigationValidity() {
+    checkNavigationValidity(): boolean {
         if (this.domain.recordEdited) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
             return false;
@@ -122,7 +119,7 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
-        let doLogout = true;
+        let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()

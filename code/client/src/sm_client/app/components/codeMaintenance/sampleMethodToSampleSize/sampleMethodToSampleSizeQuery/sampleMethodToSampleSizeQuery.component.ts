@@ -4,8 +4,13 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSizeQuery.service';
@@ -17,26 +22,26 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    appliesToRi: TipTriStateCheckbox;
+    appliesToIp: TipTriStateCheckbox;
 
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     toolTypeFindFormComponent = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
 
-    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormComponentInit(e: SkillLevelFindFormComponent) {
-        this.skillLevelFindFormComponent.componentSetter(e);
+    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormComponentInit(element: SkillLevelFindFormComponent) {
+        this.skillLevelFindFormComponent.componentSetter(element);
     }
-    @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormComponentInit(e: ToolTypeFindFormComponent) {
-        this.toolTypeFindFormComponent.componentSetter(e);
+    @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormComponentInit(element: ToolTypeFindFormComponent) {
+        this.toolTypeFindFormComponent.componentSetter(element);
     }
 
     constructor(sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
         super('sampleMethodToSampleSizeQuery', sampleMethodToSampleSizeDomain, tipSharedService);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeQueryService = sampleMethodToSampleSizeQueryService;
-        /* if ($stateParams && $stateParams.accessType) {
-            this.domain.accessType = $stateParams.accessType;
-        } */
-        this.domain.accessType = 'E';
-        this.domain.screenReadOnly = this.domain.accessType != 'E';
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -44,22 +49,24 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    activate() {
+    activate(): void {
         super.activate();
     }
 
-    queryOk() {
+    queryOk(): void {
+        this.domain.query.appliesToIp = getStringValueForTriStateCheckbox(this.appliesToIp);
+        this.domain.query.appliesToRi = getStringValueForTriStateCheckbox(this.appliesToRi);
         let params: SampleMethodListRequestDTO = {
             "planCode":     this.domain.query.planCode,
             "planName":     this.domain.query.planName,
-            "appliesToRi":  this.domain.query.appliesToRi ? this.domain.query.appliesToRi : null,
-            "appliesToIp":  this.domain.query.appliesToIp ? this.domain.query.appliesToIp : null,
+            "appliesToRi":  this.domain.query.appliesToRi,
+            "appliesToIp":  this.domain.query.appliesToIp,
             "businessUnit": this.userData.businessUnit
         };
         this.sampleMethodToSampleSizeQueryService.getFullSampleMethodListForCodeMaintenance(params)
         .subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.firstLoad = true;
                 this.domain.originalGridData = data.sampleMethodList;
@@ -70,7 +77,7 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         });
     }
 
-    queryClear() {
+    queryClear(): void {
         this.domain.query = {};
     }
 

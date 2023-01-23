@@ -9,8 +9,8 @@ import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 export type SampleMethodToSampleSizeEventTypes =
-    'UPDATE_LANG'
-    | 'SAMPLE_METHOD_RECORD_CHANGED';
+    'UPDATE_LANG' |
+    'SAMPLE_METHOD_RECORD_CHANGED';
 
 const AP = new WeakMap();
 
@@ -41,10 +41,12 @@ export class SampleMethodToSampleSizeDomain extends EventQueueService<SampleMeth
     firstLoad: boolean;
     sampleMethodGridListState: any;
     sampleSizeGridListState: any;
+    menuAccessKey: string;
 
     constructor () {
         super();
         this.clear();
+        this.menuAccessKey = "MDfrmSampleMethodToSize953";
     }
 
     getOriginalGridData(): GSamplePlans[] {

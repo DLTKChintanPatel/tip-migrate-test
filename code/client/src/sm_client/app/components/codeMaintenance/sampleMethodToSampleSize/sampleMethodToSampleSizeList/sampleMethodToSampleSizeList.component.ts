@@ -14,6 +14,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import lodash from 'lodash';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 
 @Component({
     selector: 'sample-method-to-sample-size-list',
@@ -24,21 +25,18 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
     sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService;
     sampleMethodGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sampleMethodGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleMethodGridConfig: TipGridConfig<any>;
+    sampleMethodGridConfig: TipGridConfig<GSamplePlans>;
     sampleMethodGridHelper: GridHelper;
-    sampleMethodGridDataSource: TipGridDataSource<any>;
+    sampleMethodGridDataSource: TipGridDataSource<GSamplePlans>;
 
-    @ViewChild(GridComponent) sampleMethodGridComponent: GridComponent;
+    @ViewChild(GridComponent) sampleMethodDataGrid: GridComponent;
     sampleMethodGridData: GSamplePlansDTO[];
 
     constructor(sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
         super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeDomain, tipSharedService);
-
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeListService = sampleMethodToSampleSizeListService;
 
-        this.sampleMethodGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER;
-        this.sampleMethodGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME;
     }
     ngOnInit(): void {
         super.onInit();
@@ -46,15 +44,15 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         this.subscribeToEventQueueService(this.domain, 'SAMPLE_METHOD_RECORD_CHANGED', () => {
             this.changeSelectedRow();
         });
-
-        // this.loadGridData();
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.domain.sampleMethodGridComponent = this.sampleMethodGridComponent;
-        this.sampleMethodGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleMethodGridContainer, this.sampleMethodGenericName, this.sampleMethodGridComponent.getGridInstance());
+        this.sampleMethodGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER;
+        this.sampleMethodGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME;
+        this.sampleMethodDataGrid = this.sampleMethodDataGrid;
+        this.sampleMethodGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleMethodGridContainer, this.sampleMethodGenericName, this.sampleMethodDataGrid.getGridInstance());
         this.sampleMethodGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentSampleMethodListGridData.bind(this.domain),
@@ -67,8 +65,8 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         this.loadGridData();
     }
 
-    loadGridData() {
-        if( !this.domain.originalGridData ) {
+    loadGridData(): void {
+        if( !lodash.size(this.domain.originalGridData) ) { // lodash.size
             this.domain.originalGridData = [];
         }
         if(this.domain.firstLoad) {
@@ -77,24 +75,14 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         this.sampleMethodGridConfig = this.getListGridConfig();
     }
 
-    changeSelectedRow() {
-        let sampleMethodGridComponent = this.domain.sampleMethodGridComponent.getGridInstance();
-        sampleMethodGridComponent.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowStandard(sampleMethodGridComponent);
+    changeSelectedRow(): void {
+        let sampleMethodDataGrid = this.sampleMethodDataGrid.getGridInstance();
+        sampleMethodDataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowStandard(sampleMethodDataGrid);
     }
 
-    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number) {
-        if(rowIndex >= 0) {
-            dataGrid.beginUpdate();
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            dataGrid.pageIndex(pageIndex);
-            dataGrid.endUpdate();
-        }
-    }
-
-    getListGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig<any>(this.sampleMethodGridContainer);
+    getListGridConfig(): TipGridConfig<GSamplePlans> {
+        let gridConfig: TipGridConfig<GSamplePlans> = GridComponent.getGridDefaultConfig<GSamplePlans>(this.sampleMethodGridContainer);
         gridConfig.columns = this.sampleMethodToSampleSizeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -128,12 +116,12 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
                     this.navToFormViewTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentSelectedIndex = this.domain.currentSampleMethodListGridData.findIndex(item => item.planCode == e.data.planCode);
+                    // check below line. maybe banan vul ase.
+                    this.domain.currentSelectedIndex = this.domain.currentSampleMethodListGridData.findIndex(item => item.gSamplePlansPk == e.data.gSamplePlansPk);
                     this.changeSelectedRow();
                 }
             }
         };
-
         gridConfig.stateStoring = this.sampleMethodGridHelper.initGridStateStoring(this.domain.getSampleMethodGridListState());
         gridConfig.toolbar = this.sampleMethodGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;

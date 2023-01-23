@@ -13,7 +13,7 @@
                 <button class="btn" title="Delete" [disabled]="!canDeleteSize()" (click)="openDeleteConfirmModal()"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
     
-                <button class="btn" title="Save" [disabled]="!canSaveOrCancelSize()" (click)="saveChangesSize()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="!canSaveOrCancelSize()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!canSaveOrCancelSize()" (mousedown)="cancelChangesSize()"><i
                         class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>

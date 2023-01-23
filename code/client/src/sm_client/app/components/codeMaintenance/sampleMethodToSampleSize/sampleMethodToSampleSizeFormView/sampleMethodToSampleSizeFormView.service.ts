@@ -58,7 +58,16 @@ export class SampleMethodToSampleSizeFormViewService {
             "alignment":    'center',
             "dataField":    'samplePlanType',
             "caption":      lang['SAMPLE_PLAN_TYPE'],
-            "allowEditing": true
+            "allowEditing": true,
+            "lookup":       {
+                "dataSource": {
+                    "store": [
+                        { "key": "A", "value": "A" },
+                        { "key": "V", "value": "V" } ],
+                },
+                "valueExpr":   'value',
+                "displayExpr": 'key'
+            }
         },
         {
             "alignment":    'center',

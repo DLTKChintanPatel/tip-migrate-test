@@ -6,7 +6,7 @@ export class SampleMethodToSampleSizeCommonController extends BaseComponentContr
 
     domain: SampleMethodToSampleSizeDomain;
     constructor(name: string, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super("sampleMethodToSampleSize", tipSharedService.dataService, tipSharedService.uiRouter, sampleMethodToSampleSizeDomain, tipSharedService)
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, sampleMethodToSampleSizeDomain, tipSharedService)
         this.domain = sampleMethodToSampleSizeDomain;
     }
     onInit(): void {
@@ -14,15 +14,15 @@ export class SampleMethodToSampleSizeCommonController extends BaseComponentContr
         super.onInit();
     }
 
-    navToFormViewTab() {
+    navToFormViewTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview');
     }
 
-    navToQueryTab() {
+    navToQueryTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery');
     }
 
-    navToListTab() {
+    navToListTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizelist');
     }
 }
