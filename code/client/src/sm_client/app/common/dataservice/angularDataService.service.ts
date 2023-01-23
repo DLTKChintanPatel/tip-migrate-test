@@ -1400,6 +1400,9 @@ import { RiSampleLevelListRequestDTO } from './dto/riSampleLevelListRequestDTO.m
 import { RiSampleLevelListResponseDTO } from './dto/riSampleLevelListResponseDTO.model';
 import { GetGAutoLevelListResponseDTO } from './dto/getGAutoLevelListResponseDTO.model';
 import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdateRequestDTO.model';
+import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
+import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
+import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5896,6 +5899,18 @@ export class AngularDataService {
 
     getRiSampleLevelHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
         return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getProgramToLoginRelList(params: GtProgramToLoginRequestDTO) {
+        return this.doPut<GtProgramToLoginResponseListDTO>('cm/getProgramToLogin', params);
+    }
+
+    saveUpdateProgramToLoginRelList(params: GtProgramToLoginRequestListDTO) {
+        return this.doPut<GtProgramToLoginResponseListDTO>('cm/saveorUpdateProgramToLoginRelation', params);
+    }
+
+    deleteGtProgramToLoginRel(params: GtProgramToLoginRequestDTO) {
+        return this.doPut<ResultDTO>('cm/deleteGtProgramToLoginRel', params);
     }
 }
 
