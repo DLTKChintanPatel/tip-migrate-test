@@ -90,7 +90,7 @@ import {OperationToCommonRelationModule} from "./operationToCommonRelation/opera
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
-import { DataSegmentExportModule } from "./dataSegmentExport/dataSegmentExport.module";
+import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 
 @NgModule({
   imports: [
