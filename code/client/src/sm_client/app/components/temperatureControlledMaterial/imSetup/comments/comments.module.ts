@@ -6,9 +6,6 @@ import {Comments} from './comments.component';
 import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
-import {
-    FindFormTextAttachmentModule
-} from "../../../common/findFormAngular/FindForm/findFormTextAttachment/findFormTextAttachment.module";
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
@@ -22,7 +19,6 @@ import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment
             ]
         }),
         DxHtmlEditorModule,
-        FindFormTextAttachmentModule,
         TipAttachmentBarModule,
     ],
     declarations: [Comments]

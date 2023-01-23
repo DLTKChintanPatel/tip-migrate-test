@@ -29,7 +29,6 @@ import {
         RevisionHistoryModule,
         ValidationModule,
         GenericCodeMaintenanceTabsModule,
-        GenericCodeMaintenanceHeaderButtonRowModule,
     ],
     declarations: [ImSetup],
     entryComponents: []
