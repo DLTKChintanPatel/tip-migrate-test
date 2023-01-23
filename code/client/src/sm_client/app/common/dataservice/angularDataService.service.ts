@@ -1370,6 +1370,17 @@ import { GtAllPwadminReqDTO } from './dto/gtAllPwadminReqDTO.model';
 import { GtAllPwadminRespDTO } from './dto/gtAllPwadminRespDTO.model';
 import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
 import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
+import { InvAndInStatusResponseDTO } from './dto/invAndInStatusResponseDTO.model';
+import { ModuleSetupRequestDTO } from './dto/moduleSetupRequestDTO.model';
+import { RIIdentificationRecordDTO } from './dto/rIIdentificationRecordDTO.model';
+import { TCMInventoryDeleteOrReactivateRequestDTO } from './dto/tCMInventoryDeleteOrReactivateRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from './dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { TCMInventorySaveOrUpdateResponseDTO } from './dto/tCMInventorySaveOrUpdateResponseDTO.model';
+import { TcmReQualificationResponseDTO } from './dto/tcmReQualificationResponseDTO.model';
+import { TcmRequalificationRequestDTO } from './dto/tcmRequalificationRequestDTO.model';
+import { TCMInventoryListResponseDTO } from './dto/tCMInventoryListResponseDTO.model';
+import { TCMInventoryGetMaxContainerDTO } from './dto/tCMInventoryGetMaxContainerDTO.model';
+import { RIIdentificationRequestDTO } from './dto/rIIdentificationRequestDTO.model';
 import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
 import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
 import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
@@ -1417,6 +1428,13 @@ import { IpSampLevelQueryResponseDTO } from './dto/ipSampLevelQueryResponseDTO.m
 import { TmSetupUpdateRequestDTO } from './dto/tmSetupUpdateRequestDTO.model';
 import { TmParametersListRequestDTO } from './dto/tmParametersListRequestDTO.model';
 import { TmParametersListResponseDTO } from './dto/tmParametersListResponseDTO.model';
+import { TCMInventoryMassUpdateRequestDTO } from './dto/tCMInventoryMassUpdateRequestDTO.model';
+import { TCMInventoryMassUpdateResponseDTO } from './dto/tCMInventoryMassUpdateResponseDTO.model';
+import { TCMInventoryPartDataDTO } from './dto/tCMInventoryPartDataDTO.model';
+import { TCMInventoryPoValidationDTO } from './dto/tCMInventoryPoValidationDTO.model';
+import { TCMInventoryValidatePoResponseDTO } from './dto/tCMInventoryValidatePoResponseDTO.model';
+import { ToolNumLookUpRequestDTO } from './dto/toolNumLookUpRequestDTO.model';
+import { TCMInventoryPartResponseDTO } from './dto/TCMInventoryPartResponseDTO.model';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from './dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { SaveOrUpdateSrLetterDistributionResponseDTO } from './dto/saveOrUpdateSrLetterDistributionResponseDTO.model';
 import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionListRequestDTO.model';
@@ -5993,6 +6011,54 @@ export class AngularDataService {
 
     getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
         return this.doPut<SupplierAddressResponseDTO>('SupplierPerformance/getSupplierAddressForReport', params);
+    }
+
+    saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {
+        return this.doPut<TCMInventorySaveOrUpdateResponseDTO>('tcm/saveOrUpdateInventory', params);
+    }
+
+    getInvAndInInventoryStatuses(params: BaseRequestDTO) {
+        return this.doPut<InvAndInStatusResponseDTO>("tcm/getInvAndInInventoryStatuses", params);
+    }
+    
+    requalifyInventory(params: TcmRequalificationRequestDTO) {
+        return this.doPut<TcmReQualificationResponseDTO>('tcm/requalification', params);
+    }
+    
+    deleteOrReactivateInventory(params: TCMInventoryDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('tcm/deleteOrReactivateInventory', params);
+    }
+    
+    getRIIdent(params: RIIdentificationRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/getRiIdentRecord", params);
+    }
+    
+    getTcmInventoryList(params: QueryRequestDTO) {
+        return this.doPut<TCMInventoryListResponseDTO>('tcm/queryTcmInventoryList', params);
+    }
+    
+    getMaxContainerVal(params: TCMInventoryFindFormQueryRequestDTO) {
+        return this.doPut<TCMInventoryGetMaxContainerDTO>('tcm/getMaxContainerVal', params);
+    }
+
+    getModuleSetupDataForTCM(params: ModuleSetupRequestDTO) {
+        return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    massUpdateInventoryList(params: TCMInventoryMassUpdateRequestDTO) {
+        return this.doPut<TCMInventoryMassUpdateResponseDTO>('tcm/massUpdateInventoryList', params);
+    }
+
+    getAdditionalPartData(params: TCMInventoryPartDataDTO) {
+        return this.doPut<TCMInventoryPartResponseDTO>('tcm/getAdditionalPartData', params);
+    }
+
+    validatePoData(params: TCMInventoryPoValidationDTO) {
+        return this.doPut<TCMInventoryValidatePoResponseDTO>('tcm/validatePoData', params);
+    }
+
+    toolNumLookUp(params: ToolNumLookUpRequestDTO) {
+        return this.doPut<ValidateResponseDTO>('tcm/validateToolNum', params);
     }
 }
 
