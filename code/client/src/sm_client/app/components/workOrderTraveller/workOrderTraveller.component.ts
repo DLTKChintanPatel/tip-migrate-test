@@ -74,13 +74,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         this.activate();
         this.record = {};
         this.record.printOneReportForEachSerial = false;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-
-        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
-        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
-        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
+        this.initializeMRULists();
+        this.initializeVariables();
 
         this.printableWorkOrderList = [];
 
@@ -88,6 +83,19 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     }
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    initializeMRULists() {
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+    }
+
+    initializeVariables() {
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
+
     }
 
     openPartNumberFindForm(): void {
@@ -153,9 +161,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
     async validateData() {
         if (this.record.serialNmber && !this.record.workOrder) {
-            // this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED;
-            this.warningMessage = this.getVariMessage("ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED");
-            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED"), MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (this.isInputEmpty()) {
             this.messageDialogBoxService.show(this.getVariMessage("SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED"), MESSAGE_DIALOG_BOX.OK);
