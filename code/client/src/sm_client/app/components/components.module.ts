@@ -94,6 +94,7 @@ import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
+import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 
 
 @NgModule({
@@ -192,7 +193,8 @@ RiDefaultCriteriaModule,
  TraceableBOMModule,
 IpMasterRelationModule,
     StatisticalProcessControlModule,
-     IPpartGroupToCommonRelationModule
+     IPpartGroupToCommonRelationModule,
+     DataSegmentExportModule
   ],
   entryComponents: []
 })
