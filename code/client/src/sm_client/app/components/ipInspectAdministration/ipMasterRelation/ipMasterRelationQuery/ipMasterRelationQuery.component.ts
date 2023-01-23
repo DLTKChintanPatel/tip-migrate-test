@@ -159,18 +159,6 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
         });
     }
 
-    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
-        if (rowData && rowData[0].partNumber) {
-            this.domain.queryData.partNumber = rowData[0].partNumber;
-        }
-    }
-
-    selectOperationFind(selectRow: OperationFindFormEvent) {
-        if (selectRow && selectRow.length > 0) {
-            this.domain.queryData.operationCode = selectRow[0].operationCode;
-        }
-    }
-
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }

@@ -1,6 +1,8 @@
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -8,11 +10,23 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 })
 
 export class IpMasterRelationListService {
-    constructor() {
+  angularDataService: AngularDataService;
+  constructor(angularDataService: AngularDataService) {
+    this.angularDataService = angularDataService;
+  }
+    getIpSetup() {
+      return this.angularDataService.getIpSetup().pipe(
+        map(response => response.body)
+      );
+  }
+
+    getIPPwAdmin() {
+        return this.angularDataService.getIPPwAdmin().pipe(
+          map(response => response.body)
+        );
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
             "alignment": 'center',

@@ -70,7 +70,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
-        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.selectedRelationIndex = 0;
             this.newRecIndex = 0;
             this.isGridDataModified = false;
@@ -201,54 +201,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             }
         };
 
-        // gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-        //     superCustomizeColumns( columns );
-        //     if ( refreshColumnOnly ) {
-        //         return;
-        //     }
-        //     $.each( columns, function ( index, col ) {
-        //         if ( col.dataField === 'planCode' ) {
-        //             col.lookup = {
-        //                 "dataSource": [
-        //                     { "key": 'AUTO', "value": 'AUTO' },
-        //                     { "key": 'Z14', "value": 'Z14' },
-        //                     { "key": '1916', "value": '1916' } ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //         if ( col.dataField === 'useAsSamp' ) {
-        //             col.lookup = {
-        //                 "dataSource": [
-        //                     { "key": 'T', "value": 'T' },
-        //                     { "key": 'F', "value": 'F' } ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //         if ( col.dataField === 'currLevel' ) {
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     var dataSourceConfiguration = {
-        //                         "store": self.gAutoLevelList
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'autoLevel',
-        //                 "displayExpr": 'autoLevel'
-        //             };
-        //         }
-        //         if ( col.dataField === 'discontinue' ) {
-        //             col.lookup = {
-        //                 "dataSource": [
-        //                     { "key": 'T', "value": 'T' },
-        //                     { "key": 'F', "value": 'F' } ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //     } );
-        // };
+
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {

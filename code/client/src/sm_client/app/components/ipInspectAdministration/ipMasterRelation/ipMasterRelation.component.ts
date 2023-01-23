@@ -46,9 +46,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         this.domain = ipMasterRelationDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.ipMasterRelationService = ipMasterRelationService;
-        this.vari = this.dataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -99,12 +97,6 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
             this.domain.partNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm();
             });
-        }
-    }
-
-    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
-        if (rowData && rowData[0].partNumber) {
-            this.domain.currentSelectedRecord.partNumber = rowData[0].partNumber;
         }
     }
 

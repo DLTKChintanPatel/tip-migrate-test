@@ -55,6 +55,18 @@ export class IpMasterRelationSamplingService {
         );
     }
 
+    getIpSetup() {
+        return this.angularDataService.getIpSetup().pipe(
+          map(response => response.body)
+        );
+    }
+
+    getIPPwAdmin() {
+        return this.angularDataService.getIPPwAdmin().pipe(
+          map(response => response.body)
+        );
+    }
+
     getListGridColumns(lang: Map<string, string>, self: any) {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [

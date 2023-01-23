@@ -9,6 +9,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
 import lodash from 'lodash';
+import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 
 export class IpMasterRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,6 +29,10 @@ export class IpMasterRelationCommonController extends BaseComponentController {
             this.domain.ipSetup = null;
             this.domain.partInformationList = null;
         }
+    }
+
+    onInit(): void {
+        super.onInit();
         this.getPwAdmin();
         this.getIpSetup();
         super.activate();
@@ -35,8 +41,8 @@ export class IpMasterRelationCommonController extends BaseComponentController {
 
     getPwAdmin() {
         if (this.objectIsEmpty(this.domain.ipPwAdmin)) {
-            return this.dataService.getIPPwAdmin()
-                .then(data => {
+            return this.ipMasterRelationService.getIPPwAdmin()
+                .subscribe(data => {
                     $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -49,7 +55,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
 
     getIpSetup () {
         if ( !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup().then( data => {
+            this.ipMasterRelationService.getIpSetup().subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -143,6 +149,26 @@ export class IpMasterRelationCommonController extends BaseComponentController {
             }
         } else {
             this.domain.currentSelectedRecord.partRevision = "";
+        }
+    }
+
+    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
+        if (rowData && rowData[0].partNumber) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes('ipmasterrelationquery')) {
+                this.domain.queryData.partNumber = rowData[0].partNumber;
+            } else {
+                this.domain.currentSelectedRecord.partNumber = rowData[0].partNumber;
+            }
+        }
+    }
+
+    selectOperationFind(selectRow: OperationFindFormEvent) {
+        if (selectRow && selectRow.length > 0) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes('ipmasterrelationquery')) {
+                this.domain.queryData.operationCode = selectRow[0].operationCode;
+            } else {
+                this.domain.currentSelectedRecord.operationCode = selectRow[0].operationCode;
+            }
         }
     }
 }

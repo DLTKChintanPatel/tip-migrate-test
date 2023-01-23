@@ -12,11 +12,24 @@ import { IpMasterRelationQueryDTO } from '../../../../common/dataservice/dto/ipM
 export class IpMasterRelationQueryService {
   angularDataService: AngularDataService;
 
-  constructor(angularDataService: AngularDataService) {
-    this.angularDataService = angularDataService;
-  }
-  getIPMasterRelationQueryResult(params: IpMasterRelationQueryDTO) {
-    return this.angularDataService.getIPMasterRelationQueryResult(params).pipe(
-      map(res => res.body));
-  }
+    constructor(angularDataService: AngularDataService) {
+      this.angularDataService = angularDataService;
+    }
+    
+    getIPMasterRelationQueryResult(params: IpMasterRelationQueryDTO) {
+      return this.angularDataService.getIPMasterRelationQueryResult(params).pipe(
+        map(res => res.body));
+    }
+
+    getIpSetup() {
+      return this.angularDataService.getIpSetup().pipe(
+        map(response => response.body)
+      );
+    }
+
+    getIPPwAdmin() {
+        return this.angularDataService.getIPPwAdmin().pipe(
+          map(response => response.body)
+        );
+    }
 }
