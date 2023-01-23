@@ -65,7 +65,7 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
+
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
@@ -282,7 +282,6 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',

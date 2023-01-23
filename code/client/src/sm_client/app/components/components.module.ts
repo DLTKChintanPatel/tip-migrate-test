@@ -91,6 +91,7 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
+import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 
 
 @NgModule({
@@ -187,6 +188,7 @@ RiDefaultCriteriaModule,
      InternalCustSerialNumRelModule,
      RiMasterRelationModule,
  TraceableBOMModule,
+IpMasterRelationModule,
   ],
   entryComponents: []
 })
