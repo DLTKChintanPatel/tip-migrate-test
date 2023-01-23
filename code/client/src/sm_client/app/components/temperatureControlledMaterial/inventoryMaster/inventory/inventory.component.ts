@@ -490,7 +490,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.dataChanged();
     }
 
-    saveData(validationSuppress?, acceptedWarn?) {
+    saveData(validationSuppress?: boolean, acceptedWarn?: boolean) {
         let initConainerQtyValidation = this.validateInitContainerQty(this.record.initialContainerQty);
         if (initConainerQtyValidation.validation == false) {
             this.tipSharedService.messageDialogBoxService.show(initConainerQtyValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -520,9 +520,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     ? this.domain.copyRecordGenerateList[0].initialContainerQty
                     : this.record.initialContainerQty,
                 "dateOfInventory": this.record.dateOfInventory as string,
-                "shelfLifeExpirationDate": this.record.shelfLifeExpirationDate as string,
+                "shelfLifeExpirationDate": dateToFrmtDate(this.record.shelfLifeExpirationDate),
                 "poReleaseNum": this.record.poReleaseNum as number,
-                "lifeLimitExpDate": this.record.lifeLimitExpDate as string
+                "lifeLimitExpDate": dateToFrmtDate(this.record.lifeLimitExpDate),
+                "manufactureDate": dateToFrmtDate(this.record.manufactureDate)
             },
             "businessUnit":            this.userData.businessUnit,
             "commentUpdated":          this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
@@ -533,11 +534,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "numberOfCopies":          this.domain.numberOfCopies,
             "copyInventoryRecordList": this.domain.copyRecordGenerateList
         };
-        //TODO:
-        // params.inventory.dateOfInventory = this.record.dateOfInventory as string;
-        // params.inventory.shelfLifeExpirationDate = this.record.shelfLifeExpirationDate as string;
-        // params.inventory.poReleaseNum = this.record.poReleaseNum as number;
-        // params.inventory.lifeLimitExpDate = this.record.lifeLimitExpDate as string;
 
         this.queryCurrentReceiverNumber(receiverData => {
             if (receiverData && receiverData.inspStatus.toUpperCase() == "C") {
@@ -920,11 +916,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false, gtData);
         });
-        // angular.element('#assetNumberQuery').modal('show');
-        // angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
-        //     angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
-        //     });
-        // });
     }
 
     assetNumberFindFormGridClickOK(data: AssetNumberFindFormResponseType) {
@@ -941,10 +932,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.poNumberFindForm.loadComponent().then(component => {
             component.showFindForm(this, false);
         });
-        // angular.element('#poNumberQuery').on('hide.bs.modal', () => {
-        //     angular.element('#poNumberQuery').on('hide.bs.modal', () => {
-        //     });
-        // });
     }
 
     poNumberFindFormGridClickOK(data: PoNumberFindFormEvent) {
@@ -1083,7 +1070,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         return this.generateCopyOfAttachments(this.record);
     }
 
-    generateCopyOfAttachments(record) {
+    generateCopyOfAttachments(record: TcmInventoryRecordType) {
         let attachmentPromise = Promise.resolve();
         if (record.attachmentGrp && record.attachmentGrp > 0) {
             let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
@@ -1123,7 +1110,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         });
     }
 
-    queryCurrentReceiverNumber(onQuerySuccess) {
+    queryCurrentReceiverNumber(onQuerySuccess: any) {
         if (!this.receiverNumberList) {
             let receiverQueryParams: FindFormReceiverRequestDTO = {
                 "receiverNumber":  "",
@@ -1419,7 +1406,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.memoEdit();
                 }
@@ -1469,7 +1456,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         return this.isOnlyNullOrEmpty(this.record.poNumber) && this.isOnlyNullOrEmpty(this.record.poReleaseNum) && this.isOnlyNullOrEmpty(this.record.poLine);
     }
 
-    validateInitContainerQty(value) {
+    validateInitContainerQty(value: number) {
         let validateResult = {
             "validation":     true,
             "warningMessage": ""

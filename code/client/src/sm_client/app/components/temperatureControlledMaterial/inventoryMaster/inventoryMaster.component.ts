@@ -503,12 +503,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.loginIdFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
-        // showModal('#loginIdQuery');
-        // openLoginIdFindForm(this);
-        // angular.element('#loginIdQuery').on('hide.bs.modal', () => {
-        //     angular.element('#loginIdQuery').on('hide.bs.modal', () => {
-        //     });
-        // });
     }
 
     loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent) {

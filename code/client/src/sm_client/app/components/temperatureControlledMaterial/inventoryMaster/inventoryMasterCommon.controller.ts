@@ -21,7 +21,7 @@ type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDat
 export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtenedType, modifiedType> {
     poReleaseNum?: string | number;
     dateOfInventory?: string | Date;
-    shelfLifeWarningHours?: any;
+    shelfLifeWarningHours?: number;
     shelfLifeExpirationDate?: string | Date;
     lifeLimitExpDate?: string | Date;
     contract?: string;

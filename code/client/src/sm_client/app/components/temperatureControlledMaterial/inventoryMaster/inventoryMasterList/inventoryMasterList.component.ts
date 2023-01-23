@@ -83,7 +83,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;
         this.doDeselection = false;
-        this.mapSource = new DataSource({ //TODO:
+        this.mapSource = new DataSource({
             "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
             "paginate": false
         });
@@ -195,7 +195,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.domain.inventoryMasterListGridData = data.inventoryRecords;
                     this.updateDateGridColumns();
 
-                    this.mapSource = new DataSource({ //TODO:
+                    this.mapSource = new DataSource({
                         "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData : [],
                         "paginate": false
                     });
@@ -248,11 +248,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite',
-            "showScrollbar": 'always',
-            "useNative": false,
-            "scrollByContent": true,
-            "scrollByThumb": true
+            "mode": 'infinite'
+            // "showScrollbar": 'always',
+            // "useNative": false,
+            // "scrollByContent": true,
+            // "scrollByThumb": true
         };
         gridConfig.selection = {
             "mode": 'multiple'
