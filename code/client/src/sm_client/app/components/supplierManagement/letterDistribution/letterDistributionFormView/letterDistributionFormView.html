@@ -80,7 +80,7 @@
                 </div>
                 <div class="col-sm-6">
                     <select type="text" class="form-control input-sm" id="setupType" [(ngModel)]="record.setupTypeObj" (change)="valueChanged()" (disabled)="domain.viewOnly || !isScreenActive()" (focus)="helpModalListener(vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')">
-                        <option *ngFor="let item of domain.letterSetupTypeList; trackBy: trackBySrVendorLetterPk" [value]="item">{{item.configName}}</option>
+                        <option *ngFor="let item of domain.letterSetupTypeList; trackBy: trackBySrVendorLetterPk" [ngValue]="item">{{item.configName}}</option>
                     </select>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                     <label for="revisedBy">{{vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="revisedBy" placeholder="" [(value)]="record.revisedBy" readonly name="revisedBy" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:11')">
+                    <input type="text" class="form-control input-sm" id="revisedBy" placeholder="" [value]="record.revisedBy" readonly name="revisedBy" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:11')">
                 </div>
             </div>
             <div class="col-sm-8">
@@ -121,7 +121,7 @@
                     <label for="dateRevised">{{vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="dateRevised" placeholder="" [(value)]="record.dateRevised" readonly name="dateRevised" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:12')">
+                    <input type="text" class="form-control input-sm" id="dateRevised" placeholder="" [value]="getDateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="dateRevised" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:12')">
                 </div>
             </div>
         </div>
@@ -139,7 +139,7 @@
             </div>
             <div class="col-sm-4" *ngIf="record.reportOption == 'siteCode'">
                 <select type="text" class="form-control input-sm" id="siteCode" [(ngModel)]="record.siteCode" (change)="valueChanged()" (disabled)="domain.viewOnly || !isScreenActive() || record.automateDistribution == 'T'" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:14')">
-                    <option *ngFor="let item of siteCodeList" [value]="item">{{item}}</option>
+                    <option *ngFor="let item of siteCodeList" [ngValue]="item">{{item}}</option>
                 </select>
             </div>
         </div>
@@ -149,7 +149,7 @@
             </div>
             <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="supplierType" [(ngModel)]="record.supplierTypeObj"  (change)="valueChanged()" (disabled)="domain.viewOnly || !isScreenActive()" (focus)="helpModalListener(vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')">
-                    <option *ngFor="let item of domain.supplierTypeList; trackBy: trackBySrVendorTypePk" [value]="item">{{item.vendorTypeDesc}}</option>
+                    <option *ngFor="let item of domain.supplierTypeList; trackBy: trackBySrVendorTypePk" [ngValue]="item">{{item.vendorTypeDesc}}</option>
                 </select>
             </div>
         </div>
@@ -168,7 +168,7 @@
             </div>
             <div class="col-sm-1">
                 <select type="text" class="form-control input-sm" id='mrpStatus' [(ngModel)]="record.mrpStatus" (change)="valueChanged()" (disabled)="domain.viewOnly || !isScreenActive()" (focus)="helpModalListener(vari[0].SM_MRP_STATUS, 'MRP_Status', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:17')">
-                    <option *ngFor="let item of domain.mrpStatusList" [value]="item">{{item}}</option>
+                    <option *ngFor="let item of domain.mrpStatusList" [ngValue]="item">{{item}}</option>
                 </select>
             </div>
         </div>
@@ -178,7 +178,7 @@
             </div>
             <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="srCategory" [(ngModel)]="record.srCategoryObj" (change)="valueChanged()" (disabled)="domain.viewOnly || !isScreenActive()" (focus)="helpModalListener(vari[0].SM_SR_CATEGORY, 'SR_Category', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:18')">
-                    <option *ngFor="let item of domain.srCategoryList; trackBy: trackBySrSetupPk" [value]="item">{{item.srCategory}}</option>
+                    <option *ngFor="let item of domain.srCategoryList; trackBy: trackBySrSetupPk" [ngValue]="item">{{item.srCategory}}</option>
                 </select>
             </div>
         </div>
@@ -286,5 +286,5 @@
     </div>
 </div>
 
-<!-- Supplier Find Form -->
-<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-supplier-find-form *ngIf="supplierFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

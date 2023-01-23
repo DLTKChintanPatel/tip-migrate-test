@@ -11,14 +11,18 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { SrLetterDistributionListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srLetterDistributionListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'letter-distribution-query',
     templateUrl: './letterDistributionQuery.html'
 })
 export class LetterDistributionQueryComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
+    }
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     letterDistributionQueryService: LetterDistributionQueryService;
 
     constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionQueryService: LetterDistributionQueryService, tipSharedService: TipSharedService) {
@@ -69,7 +73,9 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     }
 
     openSupplierFindForm() {
-        this.supplierFindFormComponent.showFindForm();
+        this.supplierFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {

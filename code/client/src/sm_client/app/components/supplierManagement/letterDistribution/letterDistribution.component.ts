@@ -1,9 +1,7 @@
-//// LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
+// LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
-import { SrLetterDistribution } from 'src/sm_client/app/common/dataservice/domain/srLetterDistribution.model';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';

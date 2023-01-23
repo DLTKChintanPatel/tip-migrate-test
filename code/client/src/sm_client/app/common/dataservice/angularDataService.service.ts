@@ -5905,19 +5905,19 @@ export class AngularDataService {
     }
 
     saveOrUpdateSrLetterDistribution(params: SaveOrUpdateSrLetterDistributionRequestDTO) {
-        return this.doPut<SaveOrUpdateSrLetterDistributionResponseDTO>('/SupplierPerformance/saveOrUpdateLetterDistribution', params);
+        return this.doPut<SaveOrUpdateSrLetterDistributionResponseDTO>('SupplierPerformance/saveOrUpdateLetterDistribution', params);
     }
 
     getSrLetterDistributionList(params: SrLetterDistributionListRequestDTO) {
-        return this.doPut<SrLetterDistributionListResponseDTO>('/SupplierPerformance/getSrLetterDistributionList', params);
+        return this.doPut<SrLetterDistributionListResponseDTO>('SupplierPerformance/getSrLetterDistributionList', params);
     }
 
     sendPerformanceReport(params: SupplierLetterDistributionRequestDTO) {
-        return this.doPut<BaseDTO>('/SupplierPerformance/sendReport', params);
+        return this.doPut<BaseDTO>('SupplierPerformance/sendReport', params);
     }
 
     getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
-        return this.doPut<SupplierAddressResponseDTO>('/SupplierPerformance/getSupplierAddressForReport', params);
+        return this.doPut<SupplierAddressResponseDTO>('SupplierPerformance/getSupplierAddressForReport', params);
     }
 }
 

@@ -14,7 +14,7 @@ export interface SrLetterDistribution extends DomainBase {
     reportOption?: string;
     automateDistribution?: string;
     revisedBy?: string;
-    dateRevised?: string;
+    dateRevised?: Date;
     supplier?: string;
     siteCode?: string;
     supplierType?: string;

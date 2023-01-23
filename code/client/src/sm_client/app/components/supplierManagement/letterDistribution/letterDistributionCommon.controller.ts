@@ -1,4 +1,3 @@
-import $log from 'hlog';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';

@@ -17,13 +17,18 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { SupplierLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierLetterDistributionRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'letter-distribution-form-view',
     templateUrl: './letterDistributionFormView.html'
 })
 export class LetterDistributionFormViewComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
+    
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
+    }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     letterDistributionFormViewService: LetterDistributionFormViewService;
     record: LetterDistributionGridDataType;
@@ -37,29 +42,27 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     ngOnInit(): void {
         super.onInit();
-        this.record = {};
+
         if (this.domain.newRecord) {
-            this.domain.recordEdited = true;
-            // this.domain.saveDataDisable = false;
-            this.defaultNewRecord();
-            this.changeRecordTo(this.record);
+            this.siteCodeList = [ '<ALL>' ];
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
         } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             this.updateSiteCode();
         }
+
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus != 'A') {
             this.domain.viewOnly = true;
         }
+
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             this.updateSiteCode();
         });
 
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.domain.recordEdited = true;
-            // this.domain.saveDataDisable = false;
-            this.defaultNewRecord();
-            this.changeRecordTo(this.record);
+            this.siteCodeList = [ '<ALL>' ];
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
         });
 
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
@@ -80,7 +83,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     }
 
     changeRecordTo(record: LetterDistributionGridDataType) {
-        this.record = lodash.cloneDeep(record);
+        this.record = record ? lodash.cloneDeep(record) : {};
         this.handleRecordDropdowns(this.record);
     }
 
@@ -89,7 +92,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     }
 
     recordIsEdited() {
-        throw new Error('Method not implemented.');
+        this.domain.setRecordEdited(true);
     }
 
     validateRequestData(): boolean {
@@ -117,7 +120,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
                 isValid = false;
                 this.warningMessage = "Please enter a 4 digit year.";
             } else {
-                var currDate = new Date();
+                let currDate = new Date();
                 if (Number.parseInt(this.record.year) > currDate.getFullYear()) {
                     isValid = false;
                     this.warningMessage = "The year cannot be greater than the current year.";
@@ -133,7 +136,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
             isValid = false;
             this.warningMessage = "Please enter a valid month.";
         } else {
-            var currDate = new Date();
+            let currDate = new Date();
             if (Number.parseInt(this.record.year) == currDate.getFullYear() && Number.parseInt(this.record.month) > (currDate.getMonth() + 1)) {
                 isValid = false;
                 this.warningMessage = "The month and year combination cannot be greater than the current month and year.";
@@ -144,7 +147,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     send() {
         if (this.validateRequestData()) {
-            let params = this.prepParamsForReport();
+            let params: SupplierLetterDistributionRequestDTO = this.prepParamsForReport();
             this.letterDistributionFormViewService.sendReport(params)
                 .subscribe(data => {
                     if (data.message) {
@@ -159,7 +162,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     }
 
     downloadFile() {
-        let params = this.prepParamsForReport();
+        let params: SupplierLetterDistributionRequestDTO = this.prepParamsForReport();
         this.letterDistributionFormViewService.getSupplierAddressForReport(params).subscribe(data =>{
             if (data && data.supplierAddressList && this.validateRequestData()) {
                 this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'SupplierPerformance/getLetterDistribution', fields: params});
@@ -171,50 +174,8 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         });
     }
 
-    defaultNewRecord() {
-        this.siteCodeList = [ '<ALL>' ];
-        this.record = {};
-        this.record.distributionDesc = "";
-        this.businessUnit = "";
-
-        this.record.month = (new Date()).getMonth() == 0 ?
-            ((new Date()).getMonth() + 1).toString()
-            : ((new Date()).getMonth()).toString();
-        this.record.year = new Date().getFullYear().toString();
-        this.record.limitRating = "F";
-        this.record.includeMonth = "F";
-        this.record.useSupplier = "F";
-        this.record.setupTypeObj = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
-            ? this.domain.letterSetupTypeList[0]
-            : {};
-        this.record.siteCode = '<ALL>';
-        this.record.reportOption = "supplier";
-        this.record.automateDistribution = "F";
-        this.record.revisedBy = this.userData.loginId;
-        this.record.dateRevised = "";
-
-        this.record.supplier = "";
-        this.record.supplierType = "";
-        this.record.printGroup = "";
-        this.record.mrpStatus = "";
-        this.record.srCategory = "";
-
-        this.record.qualOneMonth = "";
-        this.record.delOneMonth = "";
-        this.record.overallOneMonth = "";
-        this.record.qualThreeMonth = "";
-        this.record.delThreeMonth = "";
-        this.record.overallThreeMonth = "";
-        this.record.qualSixMonth = "";
-        this.record.delSixMonth = "";
-        this.record.overallSixMonth = "";
-        this.record.qualTwelveMonth = "";
-        this.record.delTwelveMonth = "";
-        this.record.overallTwelveMonth = "";
-    }
-
-    prepParamsForReport() {
-        let params: SupplierLetterDistributionRequestDTO;
+    prepParamsForReport(): SupplierLetterDistributionRequestDTO {
+        let params: SupplierLetterDistributionRequestDTO = {};
         params.month = this.record.month;
         params.year = this.record.year;
         params.limitRating = this.record.limitRating;
@@ -222,7 +183,6 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         params.useSupplier = this.record.useSupplier;
         params.setupType = (this.record.setupTypeObj && this.record.setupTypeObj.configName) ? this.record.setupTypeObj.configName : "";
         params.reportOption = this.record.reportOption;
-        // params.automateDistribution = this.record.automateDistribution;
 
         params.supplier = this.record.supplier;
         params.siteCode = this.record.siteCode;
@@ -250,31 +210,8 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     }
 
     onPaste(event) {
-        let value = event.originalEvent.clipboardData.getData('text/plain');
+        let value = event.clipboardData.getData('text/plain');
         let newValue = this.generateNewValueOnEdit(event, event.target ? event.target.value : "", value);
-        if (!this.validateQualityNumber(newValue)) {
-            event.preventDefault();
-        } else {
-            this.valueChanged();
-        }
-    }
-
-    validateQualityNumber(value) {
-        let numbers = /^[0-9]+$/;
-        let symbols = [ '<', '>', '=' ];
-        let firstChar = String(value).charAt(0);
-        let remaining = String(value).substring(1);
-
-        return this.isAllowedValue(value)
-            && (!firstChar || symbols.indexOf(firstChar) >= 0 || numbers.test(firstChar))
-            && (!remaining || numbers.test(remaining));
-    }
-
-    limitKeypress(event, value) {
-        let characterCode = event.which || event.keyCode;
-        let character = String.fromCharCode(characterCode);
-        let newValue = this.generateNewValueOnEdit(event, value, character);
-        ////limit first key press to < or > or a number
         if (!this.validateQualityNumber(newValue)) {
             event.preventDefault();
         } else {
@@ -292,23 +229,44 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         return newValue;
     }
 
+    validateQualityNumber(value) {
+        let numbers = /^[0-9]+$/;
+        let symbols = [ '<', '>', '=' ];
+        let firstChar = String(value).charAt(0);
+        let remaining = String(value).substring(1);
+
+        return this.isAllowedValue(value)
+            && (!firstChar || symbols.indexOf(firstChar) >= 0 || numbers.test(firstChar))
+            && (!remaining || numbers.test(remaining));
+    }
+
     isAllowedValue(value) {
         let newValue = isNaN(parseInt(value)) ? value : '=' + value;
         return newValue && newValue.length <= 20;
     }
 
+    limitKeypress(event, value) {
+        let characterCode = event.which || event.keyCode;
+        let character = String.fromCharCode(characterCode);
+        let newValue = this.generateNewValueOnEdit(event, value, character);
+        //limit first key press to < or > or a number
+        if (!this.validateQualityNumber(newValue)) {
+            event.preventDefault();
+        } else {
+            this.valueChanged();
+        }
+    }
+
     openAmSupplierFindForm() {
-        this.supplierFindFormComponent.showFindForm();
+        this.supplierFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
         this.record.supplier = supplierRowData[0].supplierNumber;
         this.updateSiteCode();
         this.valueChanged();
-    }
-
-    validateSupplierAndGetSiteCodes() {
-        $log.info("validateSupplierAndGetSiteCodes");
     }
 
     updateSiteCode() {
@@ -330,12 +288,13 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         if (this.validationCheck()) {
             return;
         }
-        let letterDistributionRecord = this.prepParamsForReport();
+        let letterDistributionRecord: SupplierLetterDistributionRequestDTO = this.prepParamsForReport();
 
         let params: SaveOrUpdateSrLetterDistributionRequestDTO = {
             "srLetterDistributionRecord": {
                 ...letterDistributionRecord,
                 "businessUnit":           this.userData.businessUnit,
+                "automateDistribution":   this.record.automateDistribution,
                 "distributionName":       this.record.distributionName,
                 "distributionDesc":       this.record.distributionDesc,
                 "rStatus":                this.domain.newRecord ? "A" : this.record.rStatus,
@@ -375,12 +334,9 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
                     this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     this.record = this.handleRecordDropdowns(this.record);
                 }
-                this.clearDomainFlags();
+                this.domain.clearFlags();
             }
         });
-    }
-    clearDomainFlags() {
-        throw new Error('Method not implemented.');
     }
 
     duplicateRecordMessage(message: string) {
@@ -469,7 +425,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         }
     }
 
-    getDateToFrmtDateDetailedWithoutAmPm(date: string) {
+    getDateToFrmtDateDetailedWithoutAmPm(date: Date) {
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 }

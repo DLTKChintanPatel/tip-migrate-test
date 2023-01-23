@@ -39,28 +39,27 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
     recordEdited: boolean;
     queryData: {
         active: boolean;
-        distributionName: any;
-        description: any;
-        supplier: any;
-        supplierType: any;
-        srCategory: any;
-        printGroup: any;
-        mrpStatus: any;
+        distributionName: string;
+        description: string;
+        supplier: string;
+        supplierType: SrVendorType;
+        srCategory: SrCategoryDTO;
+        printGroup: string;
+        mrpStatus: string;
         automateDistribution: boolean;
-        usingChildren: any;
+        usingChildren: boolean;
     };
     mrpStatusList: string[] = [ '', 'A', 'U', 'D' ];
     letterSetupTypeList: SrVendorLetter[];
     supplierTypeList: SrVendorType[];
     srCategoryList: SrCategoryDTO[];
-    readOnly: boolean;
 
     constructor () {
         super();
         this.clear();
         this.buIndependent = true;
         this.menuAccessKey = 'SRfrmSRMonthlyLetter35';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.suppliermanagement.letterdistribution.letterdistribution", "LETTER_DISTRIBUTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.suppliermanagement.letterdistribution", "LETTER_DISTRIBUTION");
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -76,8 +75,7 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
-        this.readOnly = false;
+        this.currentSelectedRecord = {};
         this.letterSetupTypeList = [];
         this.supplierTypeList = [];
         this.srCategoryList = [];
@@ -90,8 +88,8 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
             "distributionName":     "",
             "description":          "",
             "supplier":             "",
-            "supplierType":         this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : "",
-            "srCategory":           "",
+            "supplierType":         this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
+            "srCategory":           {},
             "printGroup":           "",
             "mrpStatus":            "",
             "automateDistribution": undefined,
@@ -158,7 +156,36 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            "distributionDesc":     "",
+            "businessUnit":         userData.businessUnit,
+            "month":                (new Date()).getMonth() == 0 ? ((new Date()).getMonth() + 1).toString(): ((new Date()).getMonth()).toString(),
+            "year":                 new Date().getFullYear().toString(),
+            "limitRating":          "F",
+            "includeMonth":         "F",
+            "useSupplier":          "F",
+            "setupTypeObj":         this.letterSetupTypeList && this.letterSetupTypeList.length > 0 ? this.letterSetupTypeList[0] : {},
+            "siteCode":             "<ALL>",
+            "reportOption":         "supplier",
+            "automateDistribution": "F",
+            "revisedBy":            userData.loginId,
+            "dateRevised":          new Date(),
+            "supplier":             "",
+            "supplierType":         "",
+            "printGroup":           "",
+            "mrpStatus":            "",
+            "srCategory":           "",
+            "qualOneMonth":         "",
+            "delOneMonth":          "",
+            "overallOneMonth":      "",
+            "qualThreeMonth":       "",
+            "delThreeMonth":        "",
+            "overallThreeMonth":    "",
+            "qualSixMonth":         "",
+            "delSixMonth":          "",
+            "overallSixMonth":      "",
+            "qualTwelveMonth":      "",
+            "delTwelveMonth":       "",
+            "overallTwelveMonth":   "",
         };
     }
 
