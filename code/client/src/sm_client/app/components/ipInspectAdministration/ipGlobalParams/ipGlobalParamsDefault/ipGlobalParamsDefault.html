@@ -25,7 +25,7 @@
                                 <span>
                                     <select class="form-control" [(ngModel)]="domain.selectedListRow.aqlDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                                     (focus)="helpModalListener(vari[0].AQL, 'AQL', '677f31287efcd3d722db9b63c30a397e8ec00688480111ca1d9e4cd278137cc0:1')" >
-                                    <options *ngFor="let temp of orderByAqlList()" value="{{temp.aql}}">{{temp.aql}}</options>
+                                    <option *ngFor="let temp of orderByAqlList()" value="{{temp.aql}}">{{temp.aql}}</option>
                                     </select> 
                                 </span>
                             </div>

@@ -27,13 +27,13 @@ export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonCo
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, dataService: DataService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("procedureToCommonRelation", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
 
         this.domain = procedureToCommonRelationDomain;
         this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.procedureToCommonRelationService = procedureToCommonRelationService;
         this.vari = this.dataService.returnLanguage();
@@ -43,6 +43,7 @@ export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonCo
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.setAccess();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.getProcedureCodeRelData(this.domain.currentSelectedRecord);
         });
@@ -51,28 +52,4 @@ export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonCo
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    /*reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCEDURE_TO_COMMON_RELATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
-    }
-
-    deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
-    }
-            
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-    } */
 }

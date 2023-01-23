@@ -44,7 +44,6 @@
                     <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <button class="btn" title="New" (click)="createNewRevision()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E'"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <!-- <button class="btn" title="Delete" (click)="deleteWarning()"  [disabled]="domain.deleteDisable || domain.accessType != 'E' || !domain.selectedListRow || !(domain.selectedListRow.critRev > 0) || domain.selectedListRow.businessUnit != userData.businessUnit" ><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
                     <button class="btn" title="Save" (click)="saveRecord()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                 </div>
