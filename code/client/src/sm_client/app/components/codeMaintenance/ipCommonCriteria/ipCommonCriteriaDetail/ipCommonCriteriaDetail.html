@@ -979,6 +979,6 @@
 
 
 
-<tip-asset-number-find-form  lang="vari[0]" *ngIf="assetNumberFindForm.componentLoaded"  (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form  lang="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-asset-number-find-form  [lang]="vari[0]"  (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form  [lang]="vari[0]"  (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
 <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
