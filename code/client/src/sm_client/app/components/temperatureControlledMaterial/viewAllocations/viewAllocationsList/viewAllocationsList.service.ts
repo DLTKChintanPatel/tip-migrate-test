@@ -16,7 +16,7 @@ export class ViewAllocationsListService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-    getListGridColumns(lang: Map<string, string>) {
+    getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
       let columns: Array<TipGridColumn> = [
           {
               "alignment": 'center',
@@ -285,7 +285,7 @@ export class ViewAllocationsListService {
       return columns;
   }
 
-  getMaterialExpirViewOverrideGridColumns(lang) {
+  getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
     let columns: Array<TipGridColumn> = [
         {
             "alignment": 'center',
@@ -307,7 +307,7 @@ export class ViewAllocationsListService {
     return columns;
 }
 
-getViewAllocationsrMassUpdateListColumns(lang) {
+getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipGridColumn> {
     let columns : Array<TipGridColumn>  =  [
         {
             "alignment": 'center',
