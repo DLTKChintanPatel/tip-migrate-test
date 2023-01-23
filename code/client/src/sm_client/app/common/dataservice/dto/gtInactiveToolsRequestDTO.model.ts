@@ -6,4 +6,5 @@ export interface GtInactiveToolsRequestDTO extends BaseRequestDTO {
     stockRoom?: string;
     activeStatus?: string;
     showQuery?: boolean;
+    isReportTypePDF?: boolean;
 }

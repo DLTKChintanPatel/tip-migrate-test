@@ -40,6 +40,14 @@
                         <input type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/>
                         <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                     </div>
+                    <div class="col-sm-5 has-feedback pull-right" ng-hide="!fromAppHeader">
+                        <label>{{lang.SFE_CURRENT_WORK_ORDER_TOGGLE}}</label>
+                        <label class="switch" style="vertical-align: middle;">
+                            <input id="currentWorkOrderSlider" type="checkbox" (click)="toggleCurrentWorkOrder()" [checked]="currentWorkOrderChargesOnly"
+                            [disabled]="currentWorkOrderChargesOnlyViewOnly"/>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -53,7 +61,7 @@
 <tip-nonconformance-find-form lang='lang' *ngIf="formLoaded.nonconformance" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
 <tip-two-pane-form lang='lang'></tip-two-pane-form>
 
-<div #sfeClockMultiModal class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div #sfeClockMultiModal class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1049">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:80%;">
         <div class="modal-content" *ngIf="sfeClockGridData">
             <div class="modal-header">

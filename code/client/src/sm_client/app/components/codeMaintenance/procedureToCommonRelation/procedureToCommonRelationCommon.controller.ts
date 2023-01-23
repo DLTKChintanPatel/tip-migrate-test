@@ -11,18 +11,19 @@ import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
+import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     domain: ProcedureToCommonRelationDomain;
 
-    constructor(name: string, procedureToCommonRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(name: string, procedureToCommonRelationService: any, dataService: DataService, 
         uiRouter : UIRouter, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
         super(name, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
         this.domain = procedureToCommonRelationDomain;
         this.procedureToCommonRelationService = procedureToCommonRelationService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     
    getProcedureCodeRelData(procedureData: GtCommCodeReponseDTO) {
@@ -53,6 +54,86 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
                         return Promise.resolve(true);
                     }
                 });
+        }
+    }
+
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record: GtCommCodeReponseDTO) {
+        this.domain.setCurrentSelectedRecord(record);
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+    }
+
+    allowFirst() {
+        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if (this.domain.currentGridResults) {
+            result = (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            if (this.domain.recordEdited == true) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if (this.domain.currentGridResults) {
+            result = (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            if (this.domain.recordEdited == true) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
+            this.domain.setViewOnly(false);
+        } else {
+            this.domain.setViewOnly(true);
         }
     }
 

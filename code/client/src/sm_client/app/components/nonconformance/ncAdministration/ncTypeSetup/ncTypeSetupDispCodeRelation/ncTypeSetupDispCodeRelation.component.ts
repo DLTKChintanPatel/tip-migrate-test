@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupDispCodeRelationService } from './ncTypeSetupDispCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -43,8 +42,8 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
 
     constructor(relationService: NcTypeSetupDispCodeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTypeSetupDispCodeRelation", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+        super("ncTypeSetupDispCodeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -61,7 +60,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         

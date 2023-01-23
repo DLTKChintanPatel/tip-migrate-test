@@ -117,3 +117,5 @@ export class PartFamilyFindFormComponent implements OnInit {
 type PartFamilyFindFormType = {
     partFamily?: string;
 }
+
+export type PartFamilyFindFormEvent = GItemMaster[];

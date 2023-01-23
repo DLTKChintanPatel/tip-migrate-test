@@ -27,14 +27,14 @@ import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import moment from "moment";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
+import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 
 @Component({
     templateUrl: './ncList.html',
@@ -56,7 +56,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     selectedCheckedStatus: string = null;
     clickTimer: number = null;
     lastRowCLickedId: number = null;
-    formattingConditions: any[] = [];
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
@@ -105,6 +104,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     @ViewChild(CopyMultiNcFormComponent) set copyMultiNcFormInit(element: CopyMultiNcFormComponent) {
         this.copyMultiNcForm.componentSetter(element);
     }
+
+    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -248,10 +249,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.ncTypeKeyList = new Map();
             this.getNcTypeKeyList();
         }
-        // TODO MIgration -> after Condition Format
-        // $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
-        //     setupConditionFormat(self, "NC");
-        // });
+        this.conditionFormatComponent.setupConditionFormat();
     }
 
     getCurrentModule(current: string): string {
@@ -502,37 +500,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
         };
         gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push({
-            "location": "after",
-            "widget":   "dxButton",
-            "options":  {
-                "hint":    this.vari[0].REFRESH,
-                "icon":    "refresh",
-                "onClick": () => {
-                    this.refreshData();
-                }
-            }
-        });
-        gridConfig.toolbar.items.unshift({
-            "location": "after",
-            "widget":   "dxButton",
-            "options":  {
-                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-                "disabled": false,
-                "icon":     "fa fa-dashboard",
-                "onClick":  function () {
-                    this.openConditionalFormattingModal();
-                },
-            }
-        });
-
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         return gridConfig;
     }
 
     openConditionalFormattingModal() {
-        // TODO: Migration
-        // openConditionFormat();
+        this.conditionFormatComponent.openConditionFormat();
     }
 
     loadNcListGrid(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
@@ -1044,184 +1019,15 @@ export class NcListComponent extends NonconformanceCommonController implements O
         showModal('#physicalAccountabilityConfirmation');
     }
 
-    // TODO Migration: need to move condition format related codes to condition format util
-    formatRows(e: RowPreparedEvent): void {
-        $log.info("formatRows", e);
-        if (e.rowType == 'data') {
-            for (let i = 0; i < this.formattingConditions.length; i++) {
-                let cf = this.formattingConditions[i];
-                if ( cf.enabled == 'T') {
-                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
-                    //If condition conflicts with each other than later condition will override previous condition
-                    if (appliesToRow && cf.fillColor) {
-                        e.rowElement.style.background = cf.fillColor;
-                        e.rowElement.classList.remove("dx-row-alt");
-                    }
-                    if (appliesToRow && cf.textColor) {
-                        e.rowElement.style.color = cf.textColor;
-                    }
-                }
-            }
-        }
+    formatRows(e: RowPreparedEvent<NcSQMListDTO>) {
+        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
+        let getterMap: Map<string, Function> = new Map();
+        getterMap.set(conditionalFormatMap.get("ncNextEscDate").columnValue, (data) => data.nextEscDate);
+        getterMap.set(conditionalFormatMap.get("ncPriority").columnValue, (data) => data.ncPriority);
+        getterMap.set(conditionalFormatMap.get("ncStatus").columnValue, (data) => data.ncStatus);
+        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
     }
 
-    processFormatGroup(group: any, data: NcSQMListDTO): boolean {
-        $log.info("processFormatGroup", group);
-        let relation = group.relation;
-        let conditions = group.conditions;
-        if (relation == 'AND') {
-            for (let i = 0; i < conditions.length; i++) {
-                let obj = conditions[i];
-                let res: boolean;
-                if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
-                } else {
-                    res = this.processFormatCriteria(obj, data);
-                }
-                if (!res) {
-                    return false;
-                }
-            }
-            return true;
-        } else {
-            for (let i = 0; i < conditions.length; i++) {
-                let obj = conditions[i];
-                let res: boolean;
-                if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
-                } else {
-                    res = this.processFormatCriteria(obj, data);
-                }
-                if (res) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-
-    nextEscDateProcess(lval: string, compare: string, rarr: any[]): boolean {
-        let res = false;
-        for (let i = 0; i < rarr.length; i++) {
-            let val = rarr[i];
-            this.currentDate = new Date();
-            this.currentDate.setHours(0, 0, 0, 0);
-            let currentDate = moment(dateToFrmtDate(this.currentDate));
-            let expirationDate = moment(dateToFrmtDate(lval)).toDate();
-            let updatedDate = currentDate.add(val, 'days').toDate();
-            switch (compare) {
-                case "EQUALS2":
-                    if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                        return true;
-                    }
-                    break;
-                case "NOTEQ2":
-                    if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                        return true;
-                    }
-                    break;
-                case "GTEQ2":
-                    if (updatedDate <= expirationDate) {
-                        return true;
-                    }
-                    break;
-                case "LTEQ2":
-                    if (updatedDate >= expirationDate ) {
-                        return true;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return res;
-    }
-
-    numberProcess(lval: string, compare: string, rarr: any[]): boolean {
-        let res = false;
-        for (let i = 0; i < rarr.length; i++) {
-            let val = rarr[i];
-            switch (compare) {
-                case "EQUALS":
-                    if (lval == val) {
-                        res = true;
-                    }
-                    break;
-                case "NOTEQ":
-                    if (lval != val) {
-                        res = true;
-                    }
-                    break;
-                case "GTEQ":
-                    if (lval >= val) {
-                        res = true;
-                    }
-                    break;
-                case "LTEQ":
-                    if (lval <= val) {
-                        res = true;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return res;
-    }
-
-    processFormatCriteria(crit: any, data: NcSQMListDTO): boolean {
-        $log.info("processFormatCriteria: ", crit, data);
-        let arr = crit.criteriaValue;
-        if (isNullOrUndefined(arr)) {
-            return false;
-        }
-        switch (crit.columnValue) {
-            case "ncNextEscDate":
-                if (data.nextEscDate) {
-                    for (let i = 0; i < arr.length; i++) {
-                        let val = arr[i];
-                        if (data.nextEscDate) {
-                            data.nextEscDate = dateToFrmtDate(data.nextEscDate);
-                            return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
-                        }
-                    }
-                } else {
-                    return false;
-                }
-                break;
-            case "ncPriority":
-                if (data.ncDocumentPriority) {
-                    return this.numberProcess(data.ncDocumentPriority, crit.operationValue, arr);
-                } else {
-                    return false;
-                }
-            case "ncStatus":
-                if (data.ncStatus) {
-                    let obj = arr.find(function (o) {
-                        return o == data.ncStatus;
-                    });
-                    switch (crit.operationValue) {
-                        case "INLIST6":
-                            if (obj) {
-                                return true;
-                            } else {
-                                return false;
-                            }
-                        case "NOTINLIST6":
-                            if (obj) {
-                                return false;
-                            } else {
-                                return true;
-                            }
-                        default:
-                            break;
-                    }
-                }
-                return false;
-            default:
-                return false;
-        }
-    }
 
     setPivotGridConfig(): void {
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
@@ -1292,5 +1098,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         }
         return true;
+    }
+
+    formatConditionsUpdated(e: ConditionFormatEvent) {
+        this.ncListGrid.getGridInstance().refresh();
     }
 }

@@ -1,155 +1,127 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">   
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="row margin-btn-rows" style="margin-bottom: 5px">
-                <div class=" col-md-12 col-sm-12">
-                    <div class="pull-right">
-                        <button class="btn btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRIAL}}" ng-disabled="!vm.domain.selectedListRow"
-                            ng-click="vm.getSamplingHistory()">
-                            {{ vm.vari[0].AUDIT_TRAIL }}
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'"
-                            ng-click="vm.addRow()">
-                            <i class="glyphicon glyphicon-plus noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.selectedRelationIndex > vm.riMasterRelationSamplingList.length"
-                            ng-click="vm.deleteRow()">
-                            <i class="glyphicon glyphicon-minus noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'"
-                            ng-click="vm.saveData()">
-                            <i class="glyphicon glyphicon-ok noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'"
-                            ng-mousedown="vm.cancelChange()">
-                            <i class="glyphicon glyphicon-remove noMargin"></i>
-                        </button>
-                    </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <button class="btn btn-default" title="New" [disabled]="!domain.record || domain.isNewRecord()" (click)="getSamplingHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">
+                        {{ vari[0].AUDIT_TRAIL }}
+                    </button>
+                    <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
-            <tipgrid 
-                gridcontainer= "vm.riMasterRelationSamplingListGridContainer" 
-                gridconfig= "vm.riMasterRelationSamplingListGridConfig" 
-                results= "vm.riMasterRelationSamplingList" 
-                gridcanedit= "vm.gridCanEdit"
-                stategenericname= "vm.riMasterRelationSamplingListGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riMasterRelationSamplingListGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    #samplingDataGrid
+                    [gridContainer]="riMasterRelationSamplingGridContainer"
+                    [gridConfig]="riMasterRelationSamplingListGridConfig"
+                    [results]="riMasterRelationRelationGridData"
+                    [stateGenericName]="riMasterRelationSamplingGridGenericName"
+                    [gridHelper]="riMasterRelationSamplingGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+            </div>
         </div>
     </div>
-</div>
+</tip-code-maintenance-form-view>
 
-
+<!-- Audit Trail -->
 <div class="modal" id="samplingAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].RI_SAMPLING_HISTORY}}</h5>
+                <h5 class="modal-title">{{vari[0].RI_SAMPLING_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="float: right">{{vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:0')" >
+                        <input type="text" class="form-control" [ngModel]="domain.record.partNumber" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:0')" >
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{ vm.vari[0].MANUFACTURER }}</label>
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].MANUFACTURER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:1')" >
+                        <input type="text" class="form-control" [ngModel]="domain.record.manufacturer" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:1')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                        <label class="wrap-lablel" style="float: right">{{vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:2')" >
+                        <input type="text" class="form-control" maxlength = "20" [ngModel]="domain.record.partRevision" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:2')" >
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{ vm.vari[0].SUPPLIER }}</label>
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].SUPPLIER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:3')" >
+                        <input type="text" class="form-control" [ngModel]="domain.record.supplier" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:3')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                        <label class="wrap-lablel" style="float: right">{{vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:4')" >
+                        <input type="text" class="form-control" [ngModel]="domain.record.siteCode" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:4')" >
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{ vm.vari[0].REVISION }}</label>
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'replace', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:5')" >
+                        <input type="text" validateNumber class="form-control" [ngModel]="domain.record.partRevision" readonly
+                        (focus)="helpModalListener(vari[0].REVISION, 'replace', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:5')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
+                        <label class="wrap-lablel" style="float: right">{{vari[0].STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Status_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:6')" > 
+                        <input type="text" class="form-control" [ngModel]="domain.record.rstatus" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:6')" > 
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{ vm.vari[0].ASSIGNED_TO }}</label>
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:7')" >
+                        <input type="text" validateNumber class="form-control" [ngModel]="domain.record.frstRcptWhoMod" readonly
+                        (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:7')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tipgrid 
-                            gridcontainer= "vm.samplingHistoryListGridContainer" 
-                            gridconfig= "vm.samplingHistoryListGridConfig" 
-                            results= "vm.samplingHistoryList" 
-                            gridcanedit= "vm.gridCanEdit"
-                            stategenericname= "vm.samplingHistoryListGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.samplingHistoryListGridContainer]" 
-                            lang= "vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                            #samplingDataGridHist
+                            [gridContainer]="riMasterRelationSamplingHistoryGridContainer"
+                            [gridConfig]="samplingHistoryListGridConfig"
+                            [results]="samplingHistoryList"
+                            [stateGenericName]="riMasterRelationSamplingHistoryGridGenericName"
+                            [gridHelper]="riMasterRelationSamplingHistoryGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-    
-<!-- Warning Modal -->
-<div class="modal" id="riMasterRelationSamplingWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
