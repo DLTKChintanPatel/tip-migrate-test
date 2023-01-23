@@ -1740,7 +1740,8 @@ public class ManufacturingPlanService {
                     manufacturinPlan.setChangeCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getChangeCommentsText(), manufacturinPlan.getChangeCommentsMtsn(), false));
                 }
                 if(request.isPlanCommentsUpdated()) {
-                    manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
+                    // TCS-2982 We pass 0 into saveMemoHtml to prevent application from inactivating the previous Memo associated with Plan Comments.
+                    manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), 0L, false));
                 }
                 if (request.isShopFloorHeaderTextUpdated()) {
                     manufacturinPlan.setShopFloorHeaderMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getShopFloorHeaderText(), manufacturinPlan.getShopFloorHeaderMtsn(), false));
@@ -4962,7 +4963,7 @@ public class ManufacturingPlanService {
                 updatedChildOpStep.setWhoModifiedStep(userInfo.getLoginId());
                 updatedChildOpStep.setDateModifiedStep(now);
                 updatedChildOpStep.setPlanApprovalStatus("APPROVED");
-                updatedChildOpStep.setFromHost("F");
+                //updatedChildOpStep.setFromHost("F"); TCS-2981 - Why are we setting it to F
                 updatedChildOpStep.setGWorkOrderOperStepsPk(0);
                 updatedChildOpStep.setStepSn(0);
                 updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
