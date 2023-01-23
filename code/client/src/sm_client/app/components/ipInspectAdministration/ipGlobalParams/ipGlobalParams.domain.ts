@@ -88,23 +88,6 @@ export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventT
         this.gridSettings = {};
     }
 
-    getSelectedListRow() {
-        return this.selectedListRow;
-    }
-
-    setSelectedListRow(selectedListRow) {
-        this.originalRecord = lodash.cloneDeep(selectedListRow);
-        this.selectedListRow = selectedListRow;
-    }
-
-    getCurrentGridResults() {
-        return this.currentGridResults;
-    }
-
-    setCurrentGridResults(data) {
-        this.currentGridResults = data;
-    }
-
     setScreenAccess() {
         let isEditable = true;
         if (!this.selectedListRow || !this.screenEditable || this.accessType != 'E') {
