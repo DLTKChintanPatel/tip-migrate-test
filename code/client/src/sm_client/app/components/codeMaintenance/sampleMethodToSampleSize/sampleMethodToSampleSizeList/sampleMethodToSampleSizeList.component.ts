@@ -75,14 +75,6 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             this.domain.currentSampleMethodListGridData = lodash.cloneDeep(this.domain.originalGridData);
         }
         this.sampleMethodGridConfig = this.getListGridConfig();
-        /* this.mapSource = new DevExpress.data.DataSource({
-            "store":    sampleMethodListData.slice(),
-            "paginate": false
-        });
-        this.timeout(() => {
-            getGridInstance(this.sampleMethodGridContainer).refresh();
-            getGridInstance(this.sampleMethodGridContainer).repaint();
-        }, 0); */
     }
 
     changeSelectedRow() {
@@ -129,69 +121,16 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             });
             e.component.endUpdate();
             this.sampleMethodGridDataSource.storeState(e.component, this.domain.setSampleMethodGridListState.bind(this.domain));
-            /* let dataGrid = getGridInstance(this.sampleMethodGridContainer);
-
-            if (this.domain.originalGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
-
-                let lastSelectedRow = this.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || this.objectIsEmpty(lastSelectedRow))) {
-                    e.component.selectRowsByIndexes(0);
-                    let sampleMethodRowData = e.component.getSelectedRowsData(0)[0];
-                    if (sampleMethodRowData) {
-                        this.domain.currentSelectedRecord = sampleMethodRowData;
-                    }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
-                }
-
-                this.mapSource.filter(filter ? filter : null);
-                this.mapSource.sort(sortOptions ? sortOptions : null);
-
-                this.domain.currentSampleMethodGridResults = this.mapSource.store()._array;
-
-                if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            this.domain.currentSampleMethodGridResults = items;
-                            if (!this.domain.firstLoad && (lastSelectedRow == null || this.objectIsEmpty(lastSelectedRow))) {
-                                this.domain.currentRecordIndex = 0;
-                                this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
-                                this.changeSelectedRow();
-                            } else {
-                                this.domain.firstLoad = false;
-                                this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
-                                this.changeSelectedRow();
-                            }
-                        });
-                }
-            } */
         };
-        // gridConfig.stateStoring = initGridStateStoring(this, this.sampleMethodGridContainer, this.sampleMethodGenericName);
-        /* gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, this, this.sampleMethodGridContainer, this.sampleMethodGenericName, this.gridConfigList, this.vari[0]);
-        }; */
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    // this.uiRouter.stateService.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview');
                     this.navToFormViewTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedIndex = this.domain.currentSampleMethodListGridData.findIndex(item => item.planCode == e.data.planCode);
                     this.changeSelectedRow();
                 }
-                //this.domain.currentSelectedRecord = e.data;
-                //this.setRecord(e.data);
-                //this.domain.currentRecordIndex = this.domain.currentSampleMethodGridResults.indexOf(e.data);
-                // this.domain.currentRecordIndex = e.rowIndex;
-                // this.domain.currentSelectedRecord = this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex];
-                // this.setRecord(this.domain.currentSelectedRecord);
-                // this.changeSelectedRow();
             }
         };
 

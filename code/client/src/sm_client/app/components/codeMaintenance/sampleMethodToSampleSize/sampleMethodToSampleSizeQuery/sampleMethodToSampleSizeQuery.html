@@ -24,12 +24,7 @@
                         <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:1')" >
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <!-- <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.query.appliesToRi" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:2')" ></div> -->
-                        <!-- <label [attr.title]="{{vari[0].APPLIES_TO_RECEIVING_INSPECTION}}">{{vari[0].APPLIES_TO_RI}}</label> -->
                         <div id="appliesToRiDiv">
-                            <!-- <dx-check-box id="appliesToRi" [value]="domain.query.appliesToRi">
-                                <label for="appliesToRi" [attr.title]="vari[0].APPLIES_TO_RECEIVING_INSPECTION">{{vari[0].APPLIES_TO_RI}}</label>
-                            </dx-check-box> -->
                             <label>
                                 <dx-check-box  id="appliesToRi" [value]="domain.query.appliesToRi" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:2')" ></dx-check-box>
                                 {{vari[0].APPLIES_TO_RI}}
@@ -49,9 +44,6 @@
         </div>
     </div>
 </div>
-<!-- <tipskilllevelfindform lang='vari[0]' pagescope='vm'></tipskilllevelfindform> -->
-<!-- <tip-skill-level-find-form [lang]="vari[0]" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)">
-</tip-skill-level-find-form> -->
 
 <tip-skill-level-find-form
         [lang]="vari[0]" *ngIf="skillLevelFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
@@ -59,8 +51,6 @@
 <tip-tool-type-find-form
         [lang]="vari[0]" *ngIf="toolTypeFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
 </tip-tool-type-find-form>
-
-<!-- <tiptooltypefindform lang="vari[0]" pagescope="vm"></tiptooltypefindform> -->
 
 <!-- General warning model -->
 <!-- <div class="modal" id="sampleMethodToSampleSizeQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

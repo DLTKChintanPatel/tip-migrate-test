@@ -267,7 +267,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     }
 
     openDeleteConfirmModal(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_SELECTED_SAMPLE_METHOD_RECORD, MESSAGE_DIALOG_BOX.YESNO).then(option => {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_SELECTED_SAMPLE_METHOD_RECORD'), MESSAGE_DIALOG_BOX.YESNO).then(option => {
             if (option == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecordSize();
             }

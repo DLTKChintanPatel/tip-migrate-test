@@ -37,26 +37,11 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         } */
         this.domain.accessType = 'E';
         this.domain.screenReadOnly = this.domain.accessType != 'E';
-
-       /*  $scope.$on('tip:logout', () => {
-            $log.info("comminCrit tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        }); */
     }
     ngOnInit(): void {
         super.onInit();
     }
     ngOnDestroy(): void {
-        // throw new Error('Method not implemented.');
         super.onDestroy();
     }
     activate() {
@@ -78,8 +63,6 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
             } else {
                 this.domain.firstLoad = true;
                 this.domain.originalGridData = data.sampleMethodList;
-                /* this.domain.sampleMethodListData = lodash.cloneDeep(this.domain.originalGridData);
-                this.domain.currentSampleMethodGridResults = this.domain.sampleMethodListData; */
                 this.domain.currentSelectedIndex = -1;
                 this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.navToListTab();

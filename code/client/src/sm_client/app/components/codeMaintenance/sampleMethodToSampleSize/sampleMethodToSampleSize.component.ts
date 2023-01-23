@@ -5,6 +5,7 @@ import $log from 'hlog';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SampleMethodToSampleSizeDomain } from './sampleMethodToSampleSize.domain';
 import { SampleMethodToSampleSizeService } from './sampleMethodToSampleSize.service';
 import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSampleSizeCommon.controller';
@@ -16,31 +17,16 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeService: SampleMethodToSampleSizeService;
-    vari: any[];
 
     constructor(sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain,
         tipSharedService: TipSharedService, sampleMethodToSampleSizeService: SampleMethodToSampleSizeService) {
         super('sampleMethodToSampleSize', sampleMethodToSampleSizeDomain, tipSharedService);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeService = sampleMethodToSampleSizeService;
-        this.vari = tipSharedService.angularDataService.returnLanguage();
 
         /* let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
         }); */
     }
     ngOnInit(): void {
@@ -128,7 +114,7 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
 
     checkNavigationValidity() {
         if (this.domain.recordEdited) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;
@@ -142,12 +128,10 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.checkNavigationValidity() && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    // return false;
+                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }
-                // doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;
