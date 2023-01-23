@@ -246,7 +246,6 @@ import { ProgramToNotificationRelationModule } from "./programToNotificationRela
     GtPmHistoryModule,
     RepairOrderModule,
     ExportLicenseModule,
-    PopupCodeSetupModule
     PopupCodeSetupModule,
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,

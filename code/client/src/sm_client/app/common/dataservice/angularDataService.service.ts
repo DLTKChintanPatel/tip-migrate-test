@@ -1267,11 +1267,6 @@ import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.m
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
-import { IpSkipLotAuditTrailRequestDTO } from './dto/ipSkipLotAuditTrailRequestDTO.model';
-import { IpSkipLotAuditTrailResponseDTO } from './dto/ipSkipLotAuditTrailResponseDTO.model';
-import { IpSkipLotListRequestDTO } from './dto/ipSkipLotListRequestDTO.model';
-import { IpSkipLotListResponseDTO } from './dto/ipSkipLotListResponseDTO.model';
-import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import { ExportLicenseAuditTrailListResponseDTO } from './dto/exportLicenseAuditTrailListResponseDTO.model';
 import { ExportLicenseGetRequestDTO } from './dto/exportLicenseGetRequestDTO.model';
 import { ExportLicenseGetResponseDTO } from './dto/exportLicenseGetResponseDTO.model';
@@ -5529,22 +5524,6 @@ export class AngularDataService {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
 
-    saveOrUpdateIpSkipLot(params: IpSkipLotSaveUpdateRequestResponseDTO) {
-        return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/saveOrUpdateIpSkipLot', params);
-    }
-
-    getIpGlobalSetupParam(params: BaseRequestDTO) {
-        return this.doPut<IPSetupResponseDTO>('ipsetup/getIpSetup', params);
-    }
-
-    getIpSkipLotList(params: IpSkipLotListRequestDTO) {
-        return this.doPut<IpSkipLotListResponseDTO>('ip/getIpSkipLotList', params);
-    }
-
-    getIpSkipLotAuditTrail(params: IpSkipLotAuditTrailRequestDTO) {
-        return this.doPut<IpSkipLotAuditTrailResponseDTO>('ip/getIpSkipLotAuditTrail', params);
-    }
-
     saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
         return this.doPut<ExportLicenseUpdateResponseDTO>('exportLicense/update', params);
     }
@@ -5854,6 +5833,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
         return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
     }
+    
+    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
+        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
 
     patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
         return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
@@ -5867,14 +5850,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
      getInternalCustSerialNumRelQueryResultList(params: InternalCustSerialNumRelQueryRequestDTO) {
         return this.doPut<InternalCustSerialNumRelQueryResultListResponseDTO>('sn/getInternalCustSerialNumRelQueryResultList', params);
-    }
-
-    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
-        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
-    }
-
-    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
-        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
     }
 
     saveOrUpdateIpSkipLot(params: IpSkipLotSaveUpdateRequestResponseDTO) {
