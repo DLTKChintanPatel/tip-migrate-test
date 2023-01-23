@@ -840,6 +840,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SM > Letter Distribution
   SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
   SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName",
+    // TCM > TCM Parameters
+    IM_SETUP_REVISION_HISTORY_GRID_CONTAINER = "imSetupRevisionHistoryGridContainer",
+    IM_SETUP_REVISION_HISTORY_GENERIC_NAME = "imSetupRevisionHistoryGenericName",
+    IM_SETUP_EXCLUDE_LOCATION_GRID_CONTAINER = "imSetupExcludedLocationGridContainer",
+    IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME = "imSetupExcludedLocationGenericName",
+
+    //Spc Parameters Revision History
+    SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
+    SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

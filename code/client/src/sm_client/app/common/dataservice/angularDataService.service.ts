@@ -1435,6 +1435,14 @@ import { TCMInventoryPoValidationDTO } from './dto/tCMInventoryPoValidationDTO.m
 import { TCMInventoryValidatePoResponseDTO } from './dto/tCMInventoryValidatePoResponseDTO.model';
 import { ToolNumLookUpRequestDTO } from './dto/toolNumLookUpRequestDTO.model';
 import { TCMInventoryPartResponseDTO } from './dto/TCMInventoryPartResponseDTO.model';
+import { ImSetupListResponseDTO } from "./dto/imSetupListResponseDTO.model";
+import { SaveImSetupRequestDTO } from "./dto/saveImSetupRequestDTO.model";
+import { TcmExcludedLocationCodeRequestDTO } from "./dto/tcmExcludedLocationCodeRequestDTO.model";
+import { TcmExcludedLocationCodeResponseDTO } from "./dto/tcmExcludedLocationCodeResponseDTO.model";
+import { SpcSetupSaveResponseDTO } from "./dto/spcSetupSaveResponseDTO.model";
+import { SpcSetupSaveRequestDTO } from "./dto/spcSetupSaveRequestDTO.model";
+import { SpcSetupListRequestDTO } from "./dto/spcSetupListRequestDTO.model";
+import { SpcSetupListResponseDTO } from "./dto/spcSetupListResponseDTO.model";
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from './dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { SaveOrUpdateSrLetterDistributionResponseDTO } from './dto/saveOrUpdateSrLetterDistributionResponseDTO.model';
 import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionListRequestDTO.model';
@@ -6011,6 +6019,26 @@ export class AngularDataService {
 
     getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
         return this.doPut<SupplierAddressResponseDTO>('SupplierPerformance/getSupplierAddressForReport', params);
+    }
+
+    getImSetupRevisionList(params: BaseRequestDTO) {
+        return this.doPut<ImSetupListResponseDTO>('tcm/getImSetupRevisionList', params);
+    }
+
+    saveImSetup(params: SaveImSetupRequestDTO) {
+        return this.doPut<SaveImSetupRequestDTO>('tcm/saveImSetup', params);
+    }
+
+    getExcludedLocationCodeList(params: TcmExcludedLocationCodeRequestDTO) {
+        return this.doPut<TcmExcludedLocationCodeResponseDTO>('tcm/getExcludedLocationCodeList', params);
+    }
+
+    saveSpcSetup(params: SpcSetupSaveRequestDTO) {
+        return this.doPut<SpcSetupSaveResponseDTO>('spc/saveSpcSetup', params);
+    }
+
+    listSpcSetups(params: SpcSetupListRequestDTO) {
+        return this.doPut<SpcSetupListResponseDTO>('spc/listSpcSetups', params);
     }
 
     saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {

@@ -4,7 +4,7 @@
 //Module linker for bundling
 import angular from 'angular';
 
-import imSetup from './imSetup/imSetup';
+//import imSetup from './imSetup/imSetup';
 // import inventoryMaster from './inventoryMaster/inventoryMaster';
 // import workorderRelation from './tcmWorkOrderRelation/tcmWorkOrderRelation';
 // import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
@@ -14,8 +14,8 @@ import materialAllocation from './imProcess/materialAllocation/materialAllocatio
 import tcmHostInventory from './tcmHostInventory/tcmHostInventory';
 
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
-    imSetup.name,
-    // inventoryMaster.name,
+    //imSetup.name,
+    //inventoryMaster.name,
     // workorderRelation.name,
     // tcmTransactionOut.name,
     // tcmTransactionIn.name,
