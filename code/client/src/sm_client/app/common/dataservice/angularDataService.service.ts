@@ -1402,6 +1402,10 @@ import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdate
 import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
 import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
 import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
+import { TcBOMRequestDTO } from './dto/tcBOMRequestDTO.model';
+import { TcBOMUpdateRequestDTO } from './dto/tcBOMUpdateRequestDTO.model';
+import { TcBOMResponseDTO } from './dto/tcBOMResponseDTO.model';
+import { TcBOMUpperQueryRequestDTO } from './dto/tcBOMUpperQueryRequestDTO.model';
 import { IpMasterRelationQueryDTO } from './dto/ipMasterRelationQueryDTO.model';
 import { IpMasterRelationQueryResultDTO } from './dto/ipMasterRelationQueryResultDTO.model';
 import { IpSampLevelSaveUpdateRequestDTO } from './dto/ipSampLevelSaveUpdateRequestDTO.model';
@@ -1410,6 +1414,7 @@ import { isNullOrUndefined } from '../../utils/objectUtils';
 import { IpSampleLevelListResponseDTO } from './dto/ipSampleLevelListResponseDTO.model';
 import { IpSampLevelQueryRequestDTO } from './dto/ipSampLevelQueryRequestDTO.model';
 import { IpSampLevelQueryResponseDTO } from './dto/ipSampLevelQueryResponseDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5921,6 +5926,22 @@ export class AngularDataService {
 
     deleteGtProgramToLoginRel(params: GtProgramToLoginRequestDTO) {
         return this.doPut<ResultDTO>('cm/deleteGtProgramToLoginRel', params);
+    }
+
+    getTraceableBOMAuditList(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMAuditList', params);
+    }
+
+    getTraceableBOM(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/getTraceableBOM', params);
+    }
+
+    updateTraceableBOM(params: TcBOMUpdateRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/updateTraceableBOM', params);
+    }
+
+    getTraceableBOMUpperList(params: TcBOMUpperQueryRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpperList', params);
     }
     getIPMasterRelationQueryResult(params: IpMasterRelationQueryDTO) {
         return this.doPut<IpMasterRelationQueryResultDTO>('ip/ipMasterRelationQuery', params);
