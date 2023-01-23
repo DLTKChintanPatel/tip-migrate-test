@@ -1404,8 +1404,6 @@ import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.mod
 import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
 import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
 import { TcBOMRequestDTO } from './dto/tcBOMRequestDTO.model';
-import { TcBOMUpperResponseDTO } from './dto/tcBOMUpperResponseDTO.model';
-import { TcBOMUpperRequestDTO } from './dto/tcBOMUpperRequestDTO.model';
 import { TcBOMUpdateRequestDTO } from './dto/tcBOMUpdateRequestDTO.model';
 import { TcBOMResponseDTO } from './dto/tcBOMResponseDTO.model';
 import { TcBOMUpperQueryRequestDTO } from './dto/tcBOMUpperQueryRequestDTO.model';
