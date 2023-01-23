@@ -31,7 +31,6 @@ export class ProcedureToCommonRelationList extends ProcedureToCommonRelationComm
 
         this.procedureToCommonRelationListService = procedureToCommonRelationListService;
         this.domain = procedureToCommonRelationDomain;
-        this.vari = this.dataService.languageObject;
     }
     
     ngOnInit(): void {

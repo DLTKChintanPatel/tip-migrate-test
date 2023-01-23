@@ -32,7 +32,6 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     dataService: DataService;
     domain: ProcedureToCommonRelationDomain;
     newProcedureToCommonRelationRecord: any;
-    vari: any[];
     readOnly: boolean;
     procedureToCommonCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     procedureToCommonCodeRelGenericName: GRID_CONTAINERS_GENERIC_NAMES;
