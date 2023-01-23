@@ -12,7 +12,6 @@ import {UIRouter} from '@uirouter/angular';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import lodash from "lodash"
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 
 @Component({

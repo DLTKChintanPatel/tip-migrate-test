@@ -1,4 +1,4 @@
-// LINT_TAG 8ABFCFA8167CE8E56C89A22FEBE8FE2EAD8ECE21DA7F3A5779EA9390A223ED0D
+// LINT_TAG 1AE8DE8A19524EEAA4F90030E2908806791ABCB3788226C3341C8D651F17A7C6
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -65,7 +65,7 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
+
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
@@ -90,7 +90,6 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
@@ -257,7 +256,6 @@ export default angular.module('app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     'app.assetinventory',
@@ -284,7 +282,6 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',

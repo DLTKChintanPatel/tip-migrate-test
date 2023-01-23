@@ -1,4 +1,4 @@
-// LINT_TAG 10AC4528C375182CBEABA81C0598F2C2D15DA53BD3F6D3F3FD20D55BFD20493D
+// LINT_TAG 36B69854878C5243B83EF24E8D5931BD72D005875CE78FA3A951015752C327F3
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -47,6 +47,7 @@ var requestInterceptor = function ($q) {
         "request": function (config) {
             let body = config.data;
             requestUrl = config.url;
+            responseType = config.responseType;
 
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
@@ -208,9 +209,9 @@ let appModule = angular.module( 'app', [
         /* eslint-enable */
     } )
     .config( [ '$httpProvider', ConfigureHttpProvider ] )
-    // .config(function ($httpProvider) {
-    //     $httpProvider.interceptors.push(requestInterceptor);
-    // })
+    .config(function ($httpProvider) {
+        $httpProvider.interceptors.push(requestInterceptor);
+    })
     .directive( 'app', AppComponent )
     .directive( 'ngEnter', function () {
         return function ( scope, element, attrs ) {

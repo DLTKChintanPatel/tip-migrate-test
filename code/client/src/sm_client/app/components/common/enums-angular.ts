@@ -802,6 +802,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   OPERATION_TO_COMMON_LIST_GRID_CONTAINER = 'operationToCommonListGridContainer',
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
+    // Ip > Ip Master Relation
+    IP_MASTER_RELATION_LIST_GRID_CONTAINER = "ipMasterRelationListGridContainer",
+    IP_MASTER_RELATION_LIST_GENERIC_NAME = "ipMasterRelationListGenericName",
+    IP_MASTER_SAMPLING_LIST_GRID_CONTAINER = "ipMasterRelationSamplingListGridContainer",
+    IP_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListGeneraicName",
+    IP_MASTER_SAMPLING_LIST_HIST_GRID_CONTAINER = "ipMasterRelationSamplingListHistGridContainer",
+    IP_MASTER_SAMPLING_LIST_HIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListHistGeneraicName",
 
   // RI Master Relation grid
   RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer",
@@ -814,6 +821,24 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterSamplingListGridGenericName",
   RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "riMasterSamplingHistoryListGridContainer",
   RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riMasterSamplingHistoryListGridGenericName",
+
+  // GT > Program to Notification Group Relation
+  PROGRAM_TO_NOTIFICATION_GROUP_GRID_CONTAINER = "programToNotificationGridContainer",
+  PROGRAM_TO_NOTIFICATION_GROUP_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
+  PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
+  PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
+
+
+  TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer",
+  TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName",
+  TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER = "traceableBOMLowerHistoryGridContainer",
+  TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME = "traceableBOMLowerHistoryGridGenericName",
+  TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER = "traceableBOMUpperListGridContainer",
+  TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName",
+  TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer",
+  TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName",
+
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -836,11 +861,12 @@ export enum CODE_MAINTENANCE_TABS {
   RESULT = "result",
 }
 
+
 export enum DOMAIN_EVENT_TYPES {
-  RECORD_CHANGED =  "RECORD_CHANGED",
-  CREATE_RECORD =   "CREATE_RECORD",
-  CANCEL_CHANGES =  "CANCEL_CHANGES",
-  SAVE_CHANGES =    "SAVE_CHANGES"
+    RECORD_CHANGED = "RECORD_CHANGED",
+    CREATE_RECORD = "CREATE_RECORD",
+    CANCEL_CHANGES = "CANCEL_CHANGES",
+    SAVE_CHANGES = "SAVE_CHANGES",
 }
 
 export enum INFO_DRILLDOWN_TYPE {
