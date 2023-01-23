@@ -5,15 +5,13 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
-import {ViewAllocationsDomain, ViewAllocationsDomainEventTypes} from '../viewAllocations.domain';
+import {ViewAllocationsDomain} from '../viewAllocations.domain';
 import {UIRouter} from '@uirouter/angular';
 
-import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import moment from 'moment';
 import DataSource from 'devextreme/data/data_source';
@@ -116,7 +114,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.materialExpViewOverGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MATERIAL_EXP_VIEW_OVER_GRID_GENERIC_NAME;
         this.viewAllocationsMassUpdateGridContainer = GRID_CONTAINERS_GENERIC_NAMES.VIEW_ALLOCATIONS_MASS_UPDATE_GRID_CONTAINER;
         this.viewAllocationsMassUpdateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.VIEW_ALLOCATIONS_MASS_UPDATE_GRID_GENERIC_NAME;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.dataService.languageObject;//
     }
     
     ngAfterViewInit() {
@@ -140,7 +138,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     printTransactionReport() {
-        let params = this.prepareParamsForLabel();
+        let params = this.prepareParamsForLabel(); /// Type
         if(params) {
             this.printLabel(params);
         }
@@ -154,8 +152,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.loadViewAllocationData(queryParams.params, queryParams.querySource);
     }
 
-    prepareParamsForLabel() {
-        let parentWorkOrderList = [];
+    prepareParamsForLabel() { // Type
+        let parentWorkOrderList = []; // Tyoe
         for (let index = 0 ; index < this.domain.currentSelectedRecordList.length ; index++) {
             if (this.domain.currentSelectedRecordList[index].workOrder != null) {
                 parentWorkOrderList.push(this.domain.currentSelectedRecordList[index].workOrder);
@@ -174,23 +172,13 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         }
     }
 
-    printLabel(params) {
+    printLabel(params) { // TYpe
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printViewAllocationsLabel', fields: params});
     }
 
     clearQuery() {
 
-    }
-
-    getCurrentDate() {
-        this.dataService.getCurrentDBTime().then(data => {
-            if (data.message) {
-                this.currentDate = new Date();
-            } else {
-                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
-            }
-        });
     }
 
     refreshGrid() {
@@ -219,7 +207,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     updateGridRow() {
-        let dataGrid = this.viewAllocationsListGrid.getGridInstance();
+        let dataGrid = this.viewAllocationsListGrid.getGridInstance(); /// ID
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         dataGrid.getSelectedRowsData();
     }
@@ -234,7 +222,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         dataGrid.clearSelection();
     }
 
-    getListGridConfig () {
+    getListGridConfig () { // Return type
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.viewAllocationsListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -248,7 +236,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "useNative":       false,
             "scrollByContent": true,
             "scrollByThumb":   true
-        };
+        };//
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -301,13 +289,13 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             $log.info('getViewAllocationQueryList: ', data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK); // Change Vari
             } else {
                 this.domain.currentGridResults = data.viewAllocationList;
                 this.domain.originalGridData = lodash.cloneDeep(data.viewAllocationList);
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.mapSource = new DataSource({
+                this.mapSource = new DataSource({ // Add methid
                     "store":    this.domain.currentGridResults,
                     "paginate": false
                 });
@@ -331,7 +319,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.setupAttachBars(this.viewOverrideAttachSettings);
     }
 
-    getMaterialExpirViewOverrideGridConfig(self) {
+    getMaterialExpirViewOverrideGridConfig(self) { // Return
         if (!self) {
             self = this;
         }
@@ -433,7 +421,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newRemainingCoolerMinutes = null;
     }
 
-    allowMassUpdate () {
+    allowMassUpdate () { // type
         return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0)  
             && lodash.get(this.domain, 'pwAdmin.allowAllocatedMaterialMassUpdate', 'F'));
     }
@@ -477,7 +465,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         }
     }
 
-    updateGridData(updatedInfo) {
+    updateGridData(updatedInfo) { // Type
         if (this.domain.currentGridResults && updatedInfo) {
             updatedInfo.forEach((element) => {
                 let index = this.domain.currentGridResults.findIndex(item => item.imMaterialAllocationPk == element.imMaterialAllocationPk);

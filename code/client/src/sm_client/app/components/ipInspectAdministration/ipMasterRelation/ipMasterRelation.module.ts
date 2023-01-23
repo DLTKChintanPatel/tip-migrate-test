@@ -1,0 +1,41 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+
+import { IpMasterRelationQueryModule } from './ipMasterRelationQuery/ipMasterRelationQuery.module';
+import { IpMasterRelationListModule } from './ipMasterRelationList/ipMasterRelationList.module';
+import { IpMasterRelation }  from './ipMasterRelation.component';
+import { ipMasterRelationState } from './ipMasterRelation.state';
+import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { FormsModule } from "@angular/forms";
+import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMasterRelationSampling.module";
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    UIRouterModule.forChild({
+      states: [
+        ipMasterRelationState
+      ]
+    }),
+    TipInfoDrilldownModule,
+    PartNumberFindFormModule,
+    OperationFindFormModule,
+    IpMasterRelationQueryModule,
+    IpMasterRelationListModule,
+    IpMasterRelationSamplingModule,
+    GenericCodeMaintenanceModule,
+    GenericCodeMaintenanceHeaderButtonRowModule,
+    GenericCodeMaintenanceTabsModule
+  ],
+  declarations: [ IpMasterRelation ],
+  entryComponents: []
+})
+class IpMasterRelationModule { }
+
+export { IpMasterRelationModule };

@@ -4,13 +4,10 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import { GtCommToCritResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseListDTO.model';
-import { GtCommCodeReponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseListDTO.model';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
 import { GtCommToCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseDTO.model';
 
@@ -27,7 +24,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
     currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [];
     newRecord: boolean;
-    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,14 +37,8 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        
-        // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
+        this.menuAccessKey = 'GTfrmGtCommToCrit477';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.proceduretocommonrelation", "PROCEDURE_TO_COMMON_RELATION");
         this.clear();
     }
@@ -174,28 +165,6 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
             commDesc: '',
             usingChildren: false
         };
-    }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "common", // TO-DO Rename
-                "title":    formViewTitle
-            }
-        ];
     }
 
 }

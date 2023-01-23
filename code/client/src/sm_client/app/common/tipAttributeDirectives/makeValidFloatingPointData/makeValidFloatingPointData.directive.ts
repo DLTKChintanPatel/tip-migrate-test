@@ -18,7 +18,7 @@ export class MakeValidFloatingPointData {
 
 	private makeValidFloatingPoint(): void {
 		
-		if (this.integerLen && this.floatLen) {
+		if (this.integerLen && this.floatLen != null) {
 			let originalData = this.element.nativeElement.value;
 			let negative = false;
 			if(originalData.startsWith('-')){
