@@ -1,14 +1,14 @@
 package com.tiptech.tipqadatamodel.dto;
 
 public class IpSkipLotAuditTrailRequestDTO extends BaseRequestDTO {
-    private String ipSkipLotPk;
+    private long ipSkipLotPk;
     private String businessUnit;
 
-    public String getIpSkipLotPk() {
+    public long getIpSkipLotPk() {
         return ipSkipLotPk;
     }
 
-    public void setIpSkipLotPk(String ipSkipLotPk) {
+    public void setIpSkipLotPk(long ipSkipLotPk) {
         this.ipSkipLotPk = ipSkipLotPk;
     }
 
