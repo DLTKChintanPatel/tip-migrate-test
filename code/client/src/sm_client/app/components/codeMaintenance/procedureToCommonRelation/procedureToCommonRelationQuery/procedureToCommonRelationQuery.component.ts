@@ -22,7 +22,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
     dataService: DataService;
-    vari: any[];
     domain: ProcedureToCommonRelationDomain;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

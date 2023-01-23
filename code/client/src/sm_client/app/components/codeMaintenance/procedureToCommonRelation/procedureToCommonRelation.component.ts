@@ -17,7 +17,6 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     dataService: DataService;
-    vari: any[];
     domain: ProcedureToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

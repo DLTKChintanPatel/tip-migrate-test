@@ -23,6 +23,7 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
         this.dataService = tipSharedService.dataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
     }
     
    getProcedureCodeRelData(procedureData: GtCommCodeReponseDTO) {
