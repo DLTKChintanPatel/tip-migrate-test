@@ -226,6 +226,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
             }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.apqRecord);
+            }
             this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
                 : false);
@@ -807,13 +810,39 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
         if (this.apqRecord) {
             this.apqRecord.apqProject = projectRowData[0].project;
-            this.apqRecord.apqPriority = projectRowData[0].priorityRating;
-            if (projectRowData[0].contract) {
-                this.apqRecord.apqContract = projectRowData[0].contract;
+            this.populateProjectRelatedFields(projectRowData[0]);
+        }
+    }
+
+    lookupProject() {
+        let project = lodash.get(this, "apqRecord.apqProject", null);
+        if (!isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.apqRecord) {
+            this.apqRecord.apqPriority = projectRecord.priorityRating;
+            this.apqRecord.apqProjectDesc = projectRecord.projectDesc;
+            if (projectRecord.contract) {
+                this.apqRecord.apqContract = projectRecord.contract;
             }
             this.dataModified();
-            this.focusId = "apqProject";
-            this.doFocus();
         }
     }
 
@@ -987,7 +1016,26 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "apqProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "apqSummary",
@@ -1387,6 +1435,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "bindValue":               "apqProject",
                 "ngClickEvent":        this.projectFindForm.bind(this),
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
+                "ngBlurEvent":         this.lookupProject.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1628,7 +1677,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.criticalView);
             uiLayoutUtils.disableValidationIcons(this.partView);
@@ -1645,6 +1694,28 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+        }
+    }
+
+    getDefaultContacts( apqRecord) {
+        if ( apqRecord && apqRecord.apqSupplier ) {
+            let params = {
+                "supplier":     apqRecord.apqSupplier,
+                "siteCode":     isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
+                "businessUnit": apqRecord.businessUnit
+            };
+            this.advProductQualityService.getSupplierDefaultContacts(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.contactList[1];
+                        }
+                    }
+                }
+            });
         }
     }
 }

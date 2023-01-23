@@ -11,7 +11,7 @@
             </div>
             <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
                 <select multiple class="form-control" [(ngModel)]="domain.queryData.cmType"
-                (focus)="helpModalListener(vari[0].CM_TYPE, 'CM_Type')" >
+                (focus)="helpModalListener(vari[0].CM_TYPE, 'CM_Type', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:045')" >
                 <option *ngFor="let item of domain.cmTypeList" [value]="item.type">{{ getfullDescription(item) }}</option>
                 </select>
             </div>
@@ -20,7 +20,7 @@
             <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                 <label class="wrap-lablel">{{vari[0].CM_NUMBER}}</label>
                 <input type="text" maxlength="12" class="form-control  has-feedback" [(ngModel)]="domain.queryData.cmNumber"  name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].CM_NUMBER, 'CM_Number')" />
+                (focus)="helpModalListener(vari[0].CM_NUMBER, 'CM_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:046')" />
             </div>
         </div>
         <div class="row">
@@ -30,7 +30,7 @@
                     [min]="'1900-01-01'"
                     [max]="'9999-12-31'"
                     [showMessageInModal]="true"
-                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation')" ></tip-date-field>
+                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:047')" ></tip-date-field>
             </div><br />
         </div><br/>
         <div class="row">
@@ -38,7 +38,7 @@
                 <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br/>
                 <button type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.allOpenStatusSelected ? this.vari[0].CLEAR : this.vari[0].ALL_OPEN}}</button>
                 <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
-                (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection')">
+                (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:048')">
                 <option value="NEW">{{vari[0].NEW}}</option>
                 <option value="WP">{{vari[0].WP}}</option>
                 <option value="WA">{{vari[0].WA}}</option>

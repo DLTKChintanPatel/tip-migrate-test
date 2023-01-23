@@ -239,6 +239,9 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             "mode":          'cell',
             "allowUpdating": !this.readOnly,
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
@@ -353,7 +356,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -649,7 +652,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ncTaskCodeGridClickOK(rows: NcTaskCodeFindFormEvent) {
-        if (this.multiSelectFormViewFindForm) {
+        if (this.multiSelectFormViewFindForm && this.isValidForMultipleInsert(rows)) {
             this.saveNcTaskPlanTemplateLower(rows);
         } else {
             this.selectedRelation.taskCode = rows[0].taskCode;
@@ -661,6 +664,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation.memoText = rows[0].memoText;
             this.memoText = rows[0].memoText;
             this.selectedRelation.businessUnit = this.userData.businessUnit;
+            this.selectedRelation.origBusinessUnit = rows[0].businessUnit;
             this.relationDataEdited = true;
         }
     }
@@ -764,5 +768,13 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         this.record = record ? lodash.cloneDeep(record) : {};
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
             (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit));
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        return true;
     }
 }
