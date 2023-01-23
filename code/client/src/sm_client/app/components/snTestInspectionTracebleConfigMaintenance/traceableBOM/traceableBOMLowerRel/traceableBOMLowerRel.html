@@ -104,11 +104,6 @@
     </div>
         <div class="row">
             <div class="col-sm-12" style="height:24px;">
-                <!-- <attachmentbar class="dropdown" 
-                    settings="commentsAttachSettings" 
-                    save-parent="commentAttachmentSaveEvent(attachmentGrp)" 
-                    [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:1')">
-                </attachmentbar> -->
 
                 <tip-attachment-bar #lltemplateAttachment
                 [vari]="vari"
@@ -124,7 +119,7 @@
 
 <ng-template #partNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="domain.currentSelectedLowerRecord.llPartNumber"   (onValueChanged)="onPartNumValueChanged($event, options)" 
+        <dx-text-box [value]="domain.currentSelectedLowerRecord[options.column.name]"   (onValueChanged)="onPartNumValueChanged($event, options)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i 

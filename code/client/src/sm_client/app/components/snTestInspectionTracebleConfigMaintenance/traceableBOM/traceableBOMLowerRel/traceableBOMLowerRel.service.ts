@@ -249,8 +249,8 @@ export class TraceableBOMLowerRelService {
                 "alignment": 'center',
                 "dataField": 'phantomNextAssembly',
                 "caption":   lang.PHANTOM_NEXT_ASSEMBLY,
-                "editCellTemplate": 'phantomNextAssemEditTemplate',
-                "cellTemplate": "phantomNextAssemViewTemplate",
+                "editCellTemplate": 'partNumberEditTemplate',
+                "cellTemplate": "partNumberViewTemplate",
             },
             {
                 "alignment": 'center',
