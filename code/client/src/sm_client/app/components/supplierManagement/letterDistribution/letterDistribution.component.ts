@@ -90,7 +90,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
         let warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('LETTER_DISTRIBUTION'));
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .subscribe(response => {
+            .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let params: SaveOrUpdateSrLetterDistributionRequestDTO = {
                         "srLetterDistributionRecord": {

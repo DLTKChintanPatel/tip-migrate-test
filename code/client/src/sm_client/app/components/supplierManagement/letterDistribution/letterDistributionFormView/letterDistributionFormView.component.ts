@@ -51,10 +51,6 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
             this.updateSiteCode();
         }
 
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus != 'A') {
-            this.domain.viewOnly = true;
-        }
-
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             this.updateSiteCode();
@@ -79,12 +75,11 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     }
 
     isScreenActive() {
-        return ((this.record && this.record.businessUnit == this.userData.businessUnit) || this.domain.newRecord);
+        return ((this.record && this.record.businessUnit == this.userData.businessUnit && this.record.rStatus == 'A') || this.domain.newRecord);
     }
 
     changeRecordTo(record: LetterDistributionGridDataType) {
-        this.record = record ? lodash.cloneDeep(record) : {};
-        this.handleRecordDropdowns(this.record);
+        this.record = record ? this.handleRecordDropdowns(lodash.cloneDeep(record)) : {};
     }
 
     valueChanged() {
@@ -324,7 +319,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
                     }
 
                     this.domain.currentSelectedRecord = srLetterDistributionRecord;
-                    this.record = srLetterDistributionRecord;
+                    this.record = lodash.cloneDeep(srLetterDistributionRecord);
                     this.record = this.handleRecordDropdowns(this.record);
                 } else {
                     this.record = data.srLetterDistributionRecord;

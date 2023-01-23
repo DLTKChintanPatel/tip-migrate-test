@@ -15,7 +15,6 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     FormsModule,
     SupplierFindFormModule,
     TipDownloadFileModule,
-    GenericCodeMaintenanceFormViewModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
