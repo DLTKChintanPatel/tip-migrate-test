@@ -1,152 +1,172 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">   
-        <div class="col-md-offset-9 col-md-3 col-sm-12">
-            <label>
-                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.queryObject.rstatus">
-                {{vm.vari[0].ACTIVE}}</label> 
-            <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].QUERY }}</button>
-        </div>
-    </div>
-    <div class="row">   
-        <div class="col-md-6 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                </div>
-                <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" list="partNumberMRUList" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off">
-                    <datalist id="partNumberMRUList">
-                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
-                    </datalist>
-                    <span ng-click="vm.openPartFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                </div>
-                <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.operationCode" name="none" autocomplete="off" >
-                    <span ng-click="vm.openOperationFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-6 col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SAMPLING}}">{{vm.vari[0].SAMPLING}}</legend>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL}}">{{vm.vari[0].CURRENT_LEVEL}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currLevel" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PREVISOUS_LEVEL}}">{{vm.vari[0].PREVISOUS_LEVEL}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.previousLevel" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CHANGE_DIRECTION}}">{{vm.vari[0].CHANGE_DIRECTION}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <select class="form-control" ng-model="vm.domain.queryObject.changeDirection">
-                            <option ng-repeat="select in vm.directionArray" value="{{select}}">{{select}}</option>
-                        </select> 
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.changeId" name="none" autocomplete="off">
-                        <span ng-click="vm.openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CHANGE_SOURCE}}">{{vm.vari[0].CHANGE_SOURCE}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <select class="form-control" ng-model="vm.domain.queryObject.changeSource">
-                            <option ng-repeat="select in vm.sourceArray" value="{{select}}">{{select}}</option>
-                        </select> 
-                    </div>
-                </div>             
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.changeReason" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL_REVISION}}">{{vm.vari[0].CURRENT_LEVEL_REVISION}}</label>
-                    </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" validate-number min="0" step="1" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</legend>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div id="reporting" class=" white-bk" style="padding:20px">
+            <div class="row">   
+                <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
-                        <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                         </div>
-                        <div class="col-md-7 col-sm-6 col-xs-12">
-                            <input type="date"  class="form-control" ng-model="vm.domain.queryObject.changeDateFrom"/>
+                        <div class="col-md-5 col-sm-6 has-feedback">
+                            <input type="text" list="partNumberMRUList" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off">
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            </datalist>
+                            <span (click)="openPartFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
+                        </div>
                         <div class="col-md-5 col-sm-6">
-                            <label class="wrap-lablel"  style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                        </div>
-                        <div class="col-md-7 col-sm-6 col-xs-12">
-                            <input type="date" class="form-control" ng-model="vm.domain.queryObject.changeDateTo"/>
+                            <input type="text" class="form-control " [(ngModel)]="domain.queryData.operationCode" name="none" autocomplete="off" >
+                            <span (click)="openOperationFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
-                </fieldset>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-3 col-md-6 col-sm-6">
-                        <div id="disContSampl" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.discontinue"></div>
-                        <label>{{vm.vari[0].DISCONTINUE_SAMPLING}} </label>
-                    </div>
                 </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-3 col-md-6 col-sm-6">
-                        <div id="recordUsedInSampling" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.useAsSamp"></div>
-                        <label>{{vm.vari[0].RECORD_USED_IN_SAMPLING}} </label>
-                    </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].SAMPLING}}">{{vari[0].SAMPLING}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CURRENT_LEVEL}}">{{vari[0].CURRENT_LEVEL}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.currLevel" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PREVISOUS_LEVEL}}">{{vari[0].PREVISOUS_LEVEL}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.prevLevel" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CHANGE_DIRECTION}}">{{vari[0].CHANGE_DIRECTION}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <select class="form-control" [(ngModel)]="domain.queryData.changeDirection">
+                                    <option *ngFor="let temp of directionArray"
+                                        [value]="temp">
+                                        {{temp}}
+                                    </option>
+                                </select> 
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
+                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.changeId" name="none" autocomplete="off">
+                                <span (click)="openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CHANGE_SOURCE}}">{{vari[0].CHANGE_SOURCE}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <select class="form-control" [(ngModel)]="domain.queryData.changeSource">
+                                    <option *ngFor="let temp of sourceArray"
+                                        [value]="temp">
+                                        {{temp}}
+                                    </option>
+                                </select> 
+                            </div>
+                        </div>             
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REASON_CHANGED}}">{{vari[0].REASON_CHANGED}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.changeReason" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CURRENT_LEVEL_REVISION}}">{{vari[0].CURRENT_LEVEL_REVISION}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input type="text" validate-number min="0" step="1" class="form-control " [(ngModel)]="domain.queryData.currentLevelRevision" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-5 col-sm-6">
+                                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-12">
+                                    <tip-date-field
+                                        class-name="form-control"
+                                        class="margin-btn-rows"
+                                        min="1900-01-01"
+                                        max="9999-12-31"
+                                        [showMessageInModal]="true"
+                                        [(value)]="domain.queryData.changeDateFrom"
+                                        [elementTitle]="vari[0].FROM">
+                                    </tip-date-field>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-5 col-sm-6">
+                                    <label class="wrap-lablel"  style="width:170px;float: right" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-12">
+                                    <tip-date-field
+                                        class-name="form-control"
+                                        class="margin-btn-rows"
+                                        min="1900-01-01"
+                                        max="9999-12-31"
+                                        [showMessageInModal]="true"
+                                        [(value)]="domain.queryData.changeDateTo"
+                                        [elementTitle]="vari[0].TO">
+                                    </tip-date-field>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-offset-3 col-md-6 col-sm-6">
+                                <dx-check-box 
+                                    id="disContSampl"
+                                    [(value)]="domain.queryData.discontinue"
+                                    class="dx-check-box-font-fix"
+                                    (onValueChanged)="checkBoxToggled($event)">
+                                </dx-check-box>
+                                <label>{{vari[0].DISCONTINUE_SAMPLING}} </label>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-offset-3 col-md-6 col-sm-6">
+                                <dx-check-box 
+                                    id="recordUsedInSampling"
+                                    [(value)]="domain.queryData.useAsSamp"
+                                    class="dx-check-box-font-fix"
+                                    (onValueChanged)="checkBoxToggled($event)">
+                                </dx-check-box>
+                                <label>{{vari[0].RECORD_USED_IN_SAMPLING}} </label>
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
-            </fieldset>
-        </div>
-    </div>
-</div>
-
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
-
-<!-- Warning Modal -->
-<div class="modal" id="ipMasterRelationQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
+        
+        <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
+                        (onOkClicked)="loginIdFindFormGridClickOK($event)">
+        </tip-login-id-find-form>
     </div>
-</div>
+    
+</tip-code-maintenance-query>

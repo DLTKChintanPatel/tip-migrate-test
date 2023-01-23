@@ -14,6 +14,7 @@ import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Component({
     selector: 'ip-global-params-history',
@@ -32,7 +33,6 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
    sortOptions: any[];
    filter: any;
    mapSource: DataSource;
-   repaintGrid: boolean;
 
    @ViewChild(GridComponent) ipGlobalParamsHistDataGrid: GridComponent;
 
@@ -53,7 +53,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         this.changeSelectedRow();
       })
 
-    this.subscribeToEventQueueService(this.domain,'NAV_TO_ACTIVATION', () => {
+      this.subscribeToEventQueueService(this.domain,'NAV_TO_ACTIVATION', () => {
         this.navigateToActivationPage();      
       })
 
@@ -74,6 +74,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     initiate(): void {
         this.ipGlobalParamsHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_HISTORY_LIST_GRID_CONTAINER;
         this.ipGlobalParamsHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME;
+        
     }
 
     createMapSource() {
@@ -84,7 +85,6 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         } );
         if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
-            this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
@@ -96,12 +96,11 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
     loadListData() {
         this.firstLoad = true;
-        this.tipSharedService.stateInfoService.getPreviousState()
         if (this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("ipglobalparams")) {
             this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? lodash.cloneDeep(this.domain.globalParamsGridData) : [];
             this.createMapSource();
         } else {
-            let params = {
+            let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
             this.ipGlobalParamsHistoryService.getIpGlobalParamsHistoryList(params).subscribe(data =>{
@@ -109,9 +108,6 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // for (let item of data.ipSetupList) {
-                    //     item.aqlDflt = `${item.aqlDflt}`;  // to do
-                    // }
                     this.domain.globalParamsGridData = data.ipSetupList;
                     this.ipGlobalParamsHistory = lodash.cloneDeep(this.domain.globalParamsGridData);
                     this.createMapSource();
@@ -147,11 +143,12 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
+            e.component.beginUpdate();
 
             if ( self.domain.globalParamsGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                    if (!lodash.isEqual(self.domain.gridSettings,{})) {
                         self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
@@ -246,36 +243,20 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
     changeSelectedRow () {
         let dataGrid = this.ipGlobalParamsHistDataGrid.getGridInstance();
-        dataGrid.selectRows( [this.domain.selectedListRow], false );
-        setTimeout(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentIpGlobalParamsRecordIndex);
-        }, 100);
+        let record = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex]
+        dataGrid.selectRows( [record], false );
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentIpGlobalParamsRecordIndex, 
+           record);
     }
 
     setSelectedRow() {
-        // this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt.toString());
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
         this.getAqlSampleListByPlanCode();
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
     }
 
     navigateToActivationPage() {
         this.tipSharedService.uiRouter.stateService.go( 'app.ipglobalparams.ipglobalparamsactivation' );
     }
-
-
-
-
 }
 
 

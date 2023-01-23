@@ -1361,7 +1361,6 @@ import { MotdQueryResponseDTO } from './dto/motdQueryResponseDTO.model';
 import { AmPwadminDTO } from './dto/amPwadminDTO.model';
 import { ApqPwAdminResponseDTO } from './dto/apqPwAdminResponseDTO.model';
 import { ChPwadminResponseDTO } from './dto/chPwadminResponseDTO.model';
-import { IpPwAdminResponseDTO } from './dto/ipPwAdminResponseDTO.model';
 import { RiPwadminResponseDTO } from './dto/riPwadminResponseDTO.model';
 import { RskPwAdminResponseDTO } from './dto/rskPwAdminResponseDTO.model';
 import { sfePwAdminResponseDTO } from './dto/sfePwAdminResponseDTO.model';
@@ -1414,6 +1413,21 @@ import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdate
 import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
 import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
 import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
+import { TcBOMRequestDTO } from './dto/tcBOMRequestDTO.model';
+import { TcBOMUpdateRequestDTO } from './dto/tcBOMUpdateRequestDTO.model';
+import { TcBOMResponseDTO } from './dto/tcBOMResponseDTO.model';
+import { TcBOMUpperQueryRequestDTO } from './dto/tcBOMUpperQueryRequestDTO.model';
+import { IpMasterRelationQueryDTO } from './dto/ipMasterRelationQueryDTO.model';
+import { IpMasterRelationQueryResultDTO } from './dto/ipMasterRelationQueryResultDTO.model';
+import { IpSampLevelSaveUpdateRequestDTO } from './dto/ipSampLevelSaveUpdateRequestDTO.model';
+import { IpPwAdminResponseDTO } from './dto/ipPwAdminResponseDTO.model';
+import { isNullOrUndefined } from '../../utils/objectUtils';
+import { IpSampleLevelListResponseDTO } from './dto/ipSampleLevelListResponseDTO.model';
+import { IpSampLevelQueryRequestDTO } from './dto/ipSampLevelQueryRequestDTO.model';
+import { IpSampLevelQueryResponseDTO } from './dto/ipSampLevelQueryResponseDTO.model';
+import { TmSetupUpdateRequestDTO } from './dto/tmSetupUpdateRequestDTO.model';
+import { TmParametersListRequestDTO } from './dto/tmParametersListRequestDTO.model';
+import { TmParametersListResponseDTO } from './dto/tmParametersListResponseDTO.model';
 import { TCMInventoryMassUpdateRequestDTO } from './dto/tCMInventoryMassUpdateRequestDTO.model';
 import { TCMInventoryMassUpdateResponseDTO } from './dto/tCMInventoryMassUpdateResponseDTO.model';
 import { TCMInventoryPartDataDTO } from './dto/tCMInventoryPartDataDTO.model';
@@ -1486,6 +1500,9 @@ export class AngularDataService {
     }
 
     preProcessPutRequest(queryData, hideLoadPanel: boolean) {
+        if (isNullOrUndefined(queryData)) {
+            queryData = {};
+        }
         let queryJson = JSON.stringify(queryData);
         this.updateLoggedInUsers();
 
@@ -2315,7 +2332,7 @@ export class AngularDataService {
 
     }
 
- listAssetLimitation(params: AssetLimitationRequestDTO) {
+    listAssetLimitation(params: AssetLimitationRequestDTO) {
         return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params).pipe(map(response => response.body));
     }
 
@@ -5930,6 +5947,49 @@ export class AngularDataService {
 
     deleteGtProgramToLoginRel(params: GtProgramToLoginRequestDTO) {
         return this.doPut<ResultDTO>('cm/deleteGtProgramToLoginRel', params);
+    }
+
+    getTraceableBOMAuditList(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMAuditList', params);
+    }
+
+    getTraceableBOM(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/getTraceableBOM', params);
+    }
+
+    updateTraceableBOM(params: TcBOMUpdateRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/updateTraceableBOM', params);
+    }
+
+    getTraceableBOMUpperList(params: TcBOMUpperQueryRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpperList', params);
+    }
+    getIPMasterRelationQueryResult(params: IpMasterRelationQueryDTO) {
+        return this.doPut<IpMasterRelationQueryResultDTO>('ip/ipMasterRelationQuery', params);
+    }
+
+    deleteOrReactiveIpMasterRecord(params: IpSampLevelSaveUpdateRequestDTO) {
+        return this.doPut<IpSampLevelSaveUpdateRequestDTO>('ip/deleteOrReactiveIpMasterRecord', params);
+    }
+
+    getIpSampleLevelHistoryList(params: IpSampLevelQueryRequestDTO) {
+        return this.doPut<IpSampleLevelListResponseDTO>('ip/getIpSampleLevelHistoryList', params);
+    }
+
+    saveUpdateIpSampleLevelList(params: IpSampLevelSaveUpdateRequestDTO) {
+        return this.doPut<IpSampLevelSaveUpdateRequestDTO>('ip/saveUpdateIpSampleLevelList', params);
+    }
+
+    getIpSampleLevelListForIpMaster(params: IpSampLevelQueryRequestDTO) {
+        return this.doPut<IpSampLevelQueryResponseDTO>('ip/ipSampLevelQuery',params);
+    }
+
+    updateTmSetup(params: TmSetupUpdateRequestDTO) {
+        return this.doPut<TmSetupUpdateRequestDTO>('cm/updateTmSetup', params);
+    }
+
+    getTmParametersList(params: TmParametersListRequestDTO) {
+        return this.doPut<TmParametersListResponseDTO>('cm/tmParametersList', params);
     }
 
     saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {

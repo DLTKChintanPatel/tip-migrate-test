@@ -1,0 +1,20 @@
+diff a/src/sm_client/app/common/dataservice/angularDataService.service.ts b/src/sm_client/app/common/dataservice/angularDataService.service.ts	(rejected hunks)
+@@ -1354,7 +1354,7 @@ import {OperationCodeToCommonCriteriaResponseListDTO} from "./dto/OperationCodeT
+ import { PopupCodeSetup } from '../../components/codeMaintenance/popupCodeSetup/popupCodeSetup.component';
+ import { PopupSetupResponseDTO } from './dto/popupSetupResponseDTO.model';
+ import { PopupSetupDataSaveRequestDTO } from './dto/popupSetupDataSaveRequestDTO.model';
+-
++import { isNullOrUndefined } from '../../utils/objectUtils';
+ 
+ const HTTP = new WeakMap();
+ const Q = new WeakMap();
+@@ -1419,6 +1419,9 @@ export class AngularDataService {
+     }
+ 
+     preProcessPutRequest(queryData, hideLoadPanel: boolean) {
++        if (isNullOrUndefined(queryData)) {
++            queryData = {};
++        }
+         let queryJson = JSON.stringify(queryData);
+         this.updateLoggedInUsers();
+ 

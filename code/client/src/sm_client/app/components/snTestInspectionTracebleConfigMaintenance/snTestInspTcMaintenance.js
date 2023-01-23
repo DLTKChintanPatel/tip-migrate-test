@@ -1,4 +1,4 @@
-// LINT_TAG 2A0BBB7C01F465C73FFFF968D0C8ED61465630E1551E5EE5929D5CA21CA191C6
+// LINT_TAG A7ACC817DFF7B7319A27E9474666CC0B9B3A36EC509C8F48145DB45AB4DCDB8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import snTestInspTcMaintenanceService from './snTestInspTcMaintenance.svc';
 import deviceApprovalMaintenance from './deviceApprovalMaintenance/deviceApprovalMaintenance';
-import traceableBOM from './traceableBOM/traceableBOM';
+import traceableBOM from './traceableBOM1/traceableBOM';
 import snTestInspTcMaintenanceDomain from './snTestInspTcMaintenance.domain';
 import 'angular-ui-sortable';
 
@@ -18,7 +18,7 @@ let snTestInspTcMaintenance = angular.module('app.sntestinsptcmaintenance', [
     'ui.router',
     'ui.bootstrap',
     deviceApprovalMaintenance.name,
-    traceableBOM.name
+    // traceableBOM.name
     //  caIdentification.name,
     //  caCauseCorrectiveAction.name,
     //  caClosure.name,
@@ -33,12 +33,12 @@ let snTestInspTcMaintenance = angular.module('app.sntestinsptcmaintenance', [
 
         $stateProvider
             .state('app.sntestinsptcmaintenance', {
-                abstract: true,
-                url: '/sntestinsptcmaintenance',
-                template: '<sntestinsptcmaintenance></sntestinsptcmaintenance>'
+                "abstract": true,
+                "url":      '/sntestinsptcmaintenance',
+                "template": '<sntestinsptcmaintenance></sntestinsptcmaintenance>'
             });
     })
-.directive('sntestinsptcmaintenance', snTestInspTcMaintenanceComponent)
-.factory('sntestinsptcmaintenancedomain', snTestInspTcMaintenanceDomain.factory)
-.factory('sntestinsptcmaintenanceservice', snTestInspTcMaintenanceService.factory);
+    .directive('sntestinsptcmaintenance', snTestInspTcMaintenanceComponent)
+    .factory('sntestinsptcmaintenancedomain', snTestInspTcMaintenanceDomain.factory)
+    .factory('sntestinsptcmaintenanceservice', snTestInspTcMaintenanceService.factory);
 export default snTestInspTcMaintenance;
