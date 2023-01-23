@@ -958,7 +958,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             },
 
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.riskAssessmentView);
             uiLayoutUtils.disableValidationIcons(this.standardView);

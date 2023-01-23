@@ -82,12 +82,15 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
+import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
+import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 
 @NgModule({
   imports: [
@@ -175,14 +178,16 @@ import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTravelle
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
     WorkOrderTravellerModule,
+    IpSkipLotModule,
     ProcedureToCommonRelationModule,
-RiDefaultCriteriaModule,
 RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
+     InternalCustSerialNumRelModule,
+     RiMasterRelationModule,
   ],
   entryComponents: []
 })

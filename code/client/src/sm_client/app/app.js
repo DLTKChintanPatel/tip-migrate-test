@@ -42,40 +42,43 @@ var requestInterceptor = function ($q) {
 
     const encryptDecryptService = new EncryptDecryptService();
     let requestUrl;
-    return {
-        "request": function (config) {
+    let responseType;
+    return {  
+        request: function (config)  
+        {  
             let body = config.data;
             requestUrl = config.url;
+            responseType = config.responseType;
 
-            if (isNullOrUndefined(body)) {
-                body = "{}";
-            }
+             
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
             if (!(excludedURL && excludedURL.length > 0)) {
-                if (body || body.length > 0) {
-                    config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"), body);
+                        if (body && body.length > 0) {
+                           config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
+                        }
                 }
-            }
-            console.log('request started...');
-            return config;
-        },
-        "requestError": function (rejection) {
-            return $q.reject(rejection);
-        },
-        "response": function (result) {
+            console.log('request started...');  
+            return config;  
+        },  
+        requestError: function (rejection)  
+        {  
+            return $q.reject(rejection);  
+        },  
+        response: function (result)  
+        {  
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
             console.log("result data...", result.data);
-            if (!(excludedURL && excludedURL.length > 0)) {
-                result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != "" ? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;
+            if(!(excludedURL && excludedURL.length > 0) && ((responseType && responseType != "blob") || (!responseType))){
+                result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != ""? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;
             }
             console.log('response started...');
             return result;
         },
-        "responseError": function (response) {
+        responseError: function (response) {
             return $q.reject(response);
         }
     };
