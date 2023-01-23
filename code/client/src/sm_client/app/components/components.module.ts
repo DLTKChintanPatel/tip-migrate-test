@@ -92,6 +92,7 @@ import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProce
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
+import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 
 
 @NgModule({
@@ -189,6 +190,7 @@ RiDefaultCriteriaModule,
      RiMasterRelationModule,
  TraceableBOMModule,
 IpMasterRelationModule,
+    StatisticalProcessControlModule,
   ],
   entryComponents: []
 })

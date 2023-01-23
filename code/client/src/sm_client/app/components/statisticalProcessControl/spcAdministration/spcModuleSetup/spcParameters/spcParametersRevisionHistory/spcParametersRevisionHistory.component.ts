@@ -55,7 +55,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
     }
 
     ngAfterViewInit(): void {
-        //this.setupGrid();
+        this.setupGrid();
     }
 
     setupGrid() {

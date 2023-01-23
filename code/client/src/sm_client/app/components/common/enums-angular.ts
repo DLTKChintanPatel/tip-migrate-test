@@ -838,7 +838,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer",
   TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName",
 
+    // TCM > TCM Parameters
+    IM_SETUP_REVISION_HISTORY_GRID_CONTAINER = "imSetupRevisionHistoryGridContainer",
+    IM_SETUP_REVISION_HISTORY_GENERIC_NAME = "imSetupRevisionHistoryGenericName",
+    IM_SETUP_EXCLUDE_LOCATION_GRID_CONTAINER = "imSetupExcludedLocationGridContainer",
+    IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME = "imSetupExcludedLocationGenericName",
 
+    //Spc Parameters Revision History
+    SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
+    SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
