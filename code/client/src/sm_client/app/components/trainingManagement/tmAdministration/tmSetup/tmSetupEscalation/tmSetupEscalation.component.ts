@@ -1,13 +1,9 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "../tmSetup.domain";
 import { TmSetupCommonController } from "../tmSetupCommon.controller";
 import { TmSetupEscalationService } from "./tmSetupEscalation.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { PersonnelIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
@@ -26,17 +22,14 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
         this.personnelIdFindFormComponent.componentSetter(e);
     }
 
-    constructor(tmSetupEscalationService: TmSetupEscalationService, dataService: DataService, tmSetupDomain: TmSetupDomain,
-            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmSetupEscalation', dataService, uiRouter, tmSetupDomain, tipSharedService);
+    constructor(tmSetupEscalationService: TmSetupEscalationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+        super('tmSetupEscalation', tmSetupDomain, tipSharedService);
         this.tmSetupEscalationService = tmSetupEscalationService;
         this.domain = tmSetupDomain;
     }
     ngOnInit(): void {
         super.onInit();
         this.findFormLoaded = {};
-
-        let self = this;
 
         if ( !this.vari ) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
@@ -71,7 +64,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged && this.domain.currentSelectedRecord && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    showModal("#tmParamsListWarningModal");
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -81,7 +74,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                super.cleanup(eventType); // return false?
+                super.cleanup(eventType);
                 break;
         }
         return true;

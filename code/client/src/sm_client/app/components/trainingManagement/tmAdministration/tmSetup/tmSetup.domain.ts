@@ -37,14 +37,6 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     constructor () {
         super();
         this.clear();
-        this.saveDataDisable = true;
-        this.dataChanged = false;
-        this.currentSelectedRecord = null;
-        this.originalRecord = null;
-        this.currentRecordIndex = 0;
-        this.recordNotEditing = true;
-        this.firstLoad = true;
-        this.allAttachmentBarComponent = [];
     }
     
     onBusinessUnitUpdated(userData: any) {
@@ -56,9 +48,13 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     }
 
     clear () {
+        this.saveDataDisable = true;
+        this.dataChanged = false;
         this.currentSelectedRecord = null;
         this.originalRecord = null;
         this.currentRecordIndex = 0;
+        this.recordNotEditing = true;
+        this.firstLoad = true;
         this.allAttachmentBarComponent = [];
     }
 
@@ -100,8 +96,8 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     }
 
     setCurrentSelectedRecord(record: TmSetup) {
-        this.originalSelectedRecord = record;
         this.currentSelectedRecord = record;
+        this.originalRecord =lodash.cloneDeep(this.currentSelectedRecord);
     }
 
     setCurrentRecordIndex(index: number) {

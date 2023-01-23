@@ -1,13 +1,6 @@
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-// LINT_TAG 15E1631EC9AD8A8FFF4B2E882F47E6A8AEF7DDF69493415A30CC548722D3B378
-'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { saveAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
@@ -30,9 +23,8 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     @ViewChild("setupMemoContainer") setupMemoContainerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForTmParams") attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;
 
-    constructor(tmSetupCommentsService: TmSetupCommentsService, dataService: DataService, tmSetupDomain: TmSetupDomain,
-            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmSetupComments', dataService, uiRouter, tmSetupDomain, tipSharedService);
+    constructor(tmSetupCommentsService: TmSetupCommentsService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+        super('tmSetupComments', tmSetupDomain, tipSharedService);
     
         this.tmSetupCommentsService = tmSetupCommentsService;
         this.domain = tmSetupDomain;
@@ -68,7 +60,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     }
 
     ngOnDestroy(): void {
-        throw new Error('Method not implemented.');
+        super.onDestroy();
     }
     
     initAttachmentBars () {
@@ -148,22 +140,20 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged && this.checkGoingIsTotallyNewState(transitionInfo) ) {
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                        showModal("#tmParamsCommentsWarningModal")
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
                     } else {
                         if (!this.hasSavedAttachmentBars) {
-                            event.preventDefault();
                             let goingToState = transitionInfo.goingToState;
                             let goingToStateParams = transitionInfo.goingToStateParams;
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                                 this.hasSavedAttachmentBars = true;
                                 this.uiRouter.stateService.go(goingToState, goingToStateParams);
                             });
-                        } else {
-                            // this.hasSavedAttachmentBars = false;
+                            return false;
                         }
                     }
                 }
-                doLogout = false;
 
                 break;
             case "tip:download":
@@ -174,7 +164,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
-                doLogout = false;
+                super.cleanup();
                 break;
         }
         return doLogout;

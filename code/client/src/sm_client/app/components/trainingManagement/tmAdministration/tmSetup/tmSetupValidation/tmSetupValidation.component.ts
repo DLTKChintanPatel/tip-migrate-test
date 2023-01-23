@@ -1,11 +1,6 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import angular from 'angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupValidationService } from './tmSetupValidation.service';
@@ -23,9 +18,8 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     vari: any;
     dataService: any;
     warningMessage: any;
-    constructor(tmSetupValidationService: TmSetupValidationService, dataService: DataService, tmSetupDomain: TmSetupDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-    super('tmSetupValidation', dataService, uiRouter, tmSetupDomain, tipSharedService);
+    constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+    super('tmSetupValidation', tmSetupDomain, tipSharedService);
 
         this.tmSetupValidationService = tmSetupValidationService;
         this.domain = tmSetupDomain;
@@ -53,7 +47,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    showModal("#tmParamsListWarningModal");
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -63,7 +57,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                super.cleanup(eventType); // return false?
+                super.cleanup(eventType);
                 break;
         }
         return true;

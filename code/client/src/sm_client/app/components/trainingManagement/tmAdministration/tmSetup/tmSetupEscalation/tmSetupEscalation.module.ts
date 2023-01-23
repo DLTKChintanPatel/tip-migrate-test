@@ -5,6 +5,7 @@ import { TmSetupEscalation } from "./tmSetupEscalation.component";
 import { tmSetupEscalation } from "./tmSetupEscalation.state";
 import { FormsModule } from "@angular/forms";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
@@ -12,6 +13,7 @@ import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/f
         CommonModule,
         FormsModule,
         PersonnelIdFindFormModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 tmSetupEscalation

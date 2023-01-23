@@ -1,5 +1,3 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "./tmSetup.domain";
@@ -7,16 +5,10 @@ import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import lodash from "lodash";
 
 export class TmSetupCommonController extends BaseComponentController {
-    getGoingToState(): any {
-        throw new Error('Method not implemented.');
-    }
-    getGoingToStateParams() {
-        throw new Error('Method not implemented.');
-    }
     domain: TmSetupDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, tmSetupDomain, tipSharedService);
+    constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, tmSetupDomain, tipSharedService);
         this.domain = tmSetupDomain;
     }
 
@@ -39,12 +31,14 @@ export class TmSetupCommonController extends BaseComponentController {
 
     validateNumberLen(field) {
         if (field == 'Escalation' && lodash.get(this, "domain.currentSelectedRecord.escOverdue", null)) {
+            console.log(this.domain.currentSelectedRecord.escOverdue, event);
             if (this.domain.currentSelectedRecord.escOverdue > 99999) {
                 this.domain.currentSelectedRecord.escOverdue = 99999;
             } else if (this.domain.currentSelectedRecord.escOverdue < -99999) {
                 this.domain.currentSelectedRecord.escOverdue = -99999;
-            }
-        }
+            } 
+        } 
         this.dataChanged();
     }
+
 }

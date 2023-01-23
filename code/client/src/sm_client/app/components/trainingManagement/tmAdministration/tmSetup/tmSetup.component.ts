@@ -1,14 +1,9 @@
-import { UIRouter } from "@uirouter/core";
-import angular from "angular";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { TmSetupDomain } from "./tmSetup.domain";
 import { TmSetupService } from "./tmSetup.service";
 import { TmSetupCommonController } from "./tmSetupCommon.controller";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import $log from 'hlog';
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -22,16 +17,15 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     tmSetupService: TmSetupService;
     domain: TmSetupDomain;
     warningYesNoMessage: any;
-    softWarningMessageClickYes: () => void;
-    softWarningMessageClickNo: any;
+    softWarningMessageClickYes: Function;
+    softWarningMessageClickNo: Function;
 
-    constructor(tmSetupService: TmSetupService, dataService: DataService, tmSetupDomain: TmSetupDomain,
-            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(tmSetupService: TmSetupService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
 
-        super('tmSetup', dataService, uiRouter, tmSetupDomain, tipSharedService);
+        super('tmSetup', tmSetupDomain, tipSharedService);
 
         this.domain = tmSetupDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
         this.tmSetupService = tmSetupService;
     }
     ngOnInit(): void {
@@ -50,7 +44,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            showModal("#tmParamsParentWarningModal")
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
@@ -69,10 +63,10 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.resetFlags();
             if (this.domain.originalGridData.length > 0) {
-                this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
+                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
                 this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
             } else {
-                this.domain.currentSelectedRecord = {};
+                this.domain.currentSelectedRecord = null;
             }
         });
     }
@@ -127,9 +121,12 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tmsetupSn > 0) {
             if (this.domain.currentSelectedRecord.isActive == 'F') {
                 this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
-                showModal("#tmParamsYesNoParentWarningModal");
-                this.softWarningMessageClickYes = this.dataChanged;
-                this.softWarningMessageClickNo = null;
+                this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
+                then(response =>{
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.dataChanged();
+                    } 
+                })
             } else {
                 this.dataChanged();
             }
@@ -186,12 +183,15 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     saveWarningPrompt() {
         if (this.domain.currentSelectedRecord) {
             this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_TM_SETUP;
-            showModal("#tmParamsYesNoParentWarningModal");
-            this.softWarningMessageClickYes = this.saveDataToDb;
-            this.softWarningMessageClickNo = null;
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
+            then(response =>{
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.saveDataToDb();
+                } 
+            })
         } else {
             this.warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
-            showModal("#tmParamsParentWarningModal");
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -217,28 +217,28 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 this.tmSetupService.updateTmSetup(params).subscribe(data =>{
                     if (data.message) {
                         this.warningMessage = data.message;
-                        showModal("#tmParamsParentWarningModal")
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.tmSetupRecord) {
                             this.resetFlags();
                             if (this.domain.originalGridData.length > 0) {
-                                this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
+                                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
                                 this.domain.currentSelectedRecord.isActive = "F";
-                                this.domain.originalGridData[0] = angular.copy(this.domain.currentSelectedRecord);
+                                this.domain.originalGridData[0] = lodash.cloneDeep(this.domain.currentSelectedRecord);
                                 data.tmSetupRecord.isActive = "T";
                                 this.domain.currentRecordIndex = 0;
-                                this.domain.currentSelectedRecord = {};
+                                this.domain.currentSelectedRecord = null;
                                 this.domain.currentSelectedRecord = data.tmSetupRecord;
                                 this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                                this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                                 this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
                             } else {
                                 this.domain.currentRecordIndex = 0;
-                                this.domain.currentSelectedRecord = {};
+                                this.domain.currentSelectedRecord = null;
                                 this.domain.currentSelectedRecord = data.tmSetupRecord;
                                 this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
                                 this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                                this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                             }
 
                             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});

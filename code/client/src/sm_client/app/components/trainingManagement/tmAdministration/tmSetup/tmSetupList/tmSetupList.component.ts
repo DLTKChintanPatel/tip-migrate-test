@@ -1,12 +1,8 @@
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import $log from 'hlog';
 import { gridDoubleClick } from '../../../../grid/grid.controller';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
-import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedTmSetup, TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupListService } from './tmSetupList.service';
@@ -30,16 +26,14 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     listGridData: ExtendedTmSetup[];
     stateParams: any;
     mapSource;
-    self;
     gridListConfig: TipGridConfig<any>;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
 
-    constructor(tmSetupListService: TmSetupListService, dataService: DataService, tmSetupDomain: TmSetupDomain,
-            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmSetupList', dataService, uiRouter, tmSetupDomain, tipSharedService);
+    constructor(tmSetupListService: TmSetupListService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+        super('tmSetupList', tmSetupDomain, tipSharedService);
 
         this.tmSetupListService = tmSetupListService;
         this.domain = tmSetupDomain;
@@ -114,12 +108,11 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                 $log.info( 'getTmParametersList: ', data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    showModal("#warningMess")
                 } else {
                     this.listGridData = data.setupList;
                     this.domain.originalGridData = data.setupList;
+                    this.domain.mappedGridData = lodash.cloneDeep(data.setupList);
                     this.refreshMapSource();
-                    this.domain.mappedGridData = data.setupList;
                     this.domain.firstLoad = true;
                     this.gridListConfig = this.getListGridConfigs();
                 }
@@ -128,9 +121,9 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
 
     updateGridRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        let key = { "tmsetupSn": this.domain.originalSelectedRecord.tmsetupSn, "businessUnit": this.domain.originalSelectedRecord.businessUnit };
+        let key = { "tmsetupSn": this.domain.currentSelectedRecord.tmsetupSn, "businessUnit": this.domain.currentSelectedRecord.businessUnit };
         dataGrid.selectRows([ key ], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, key);
         dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 
@@ -142,7 +135,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        // gridConfig.keyExpr = [ 'tmsetupSn', 'businessUnit' ]; //for what reason?
+        gridConfig.keyExpr = [ 'tmsetupSn', 'businessUnit' ];
         gridConfig.focusedRowEnabled = true;
         gridConfig.editing = {
             "allowAdding":   false,
@@ -157,7 +150,6 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             $log.info('onContentReady');
             let dataGrid = e.component;
             superOnContentReady(e);
-
             e.component.beginUpdate();
             superOnContentReady(e);
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -169,16 +161,16 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             });
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
-            dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
+            // dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
             this.detailedRevisionDate();
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            this.domain.currentRecordIndex = this.domain.mappedGridData.indexOf(e.selectedRowsData[0]);
-            this.domain.originalSelectedRecord = e.selectedRowsData[0];
-            this.domain.currentSelectedRecord =lodash.cloneDeep(this.domain.originalSelectedRecord);
-            e.component.option("focusedRowIndex", this.domain.currentRecordIndex);
-        };
+        // gridConfig.onSelectionChanged = ( e ) => {
+        //     $log.info( 'onSelectionChanged', e );
+        //     this.domain.currentRecordIndex = this.domain.mappedGridData.findIndex( row => row.tmSetupPk == e.selectedRowsData[0].tmSetupPk);
+        //     this.domain.currentSelectedRecord = e.selectedRowsData[0];
+        //     this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        //     // e.component.option("focusedRowIndex", this.domain.currentRecordIndex);
+        // };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -186,7 +178,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                     this.navToValidationTab();
                     this.detailedRevisionDate();
                 } else {
-                    this.domain.currentRecordIndex = this.domain.mappedGridData.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.mappedGridData.findIndex( row => row.tmSetupPk == e.data.tmSetupPk);
                     this.domain.currentSelectedRecord = e.data;
                     if (this.domain.currentRecordIndex > -1) {
                         this.domain.originalRecord =lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -211,7 +203,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    showModal("#tmParamsListWarningModal");
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

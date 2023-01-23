@@ -36,13 +36,13 @@
                     <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
+                    <input type="text"  [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
                 </div>
                 <div class="col-md-1 col-sm-3">
                     <label style="float:right" >{{ vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
+                    <input type="text"  [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
                 </div>
             </div>
         </div>
@@ -77,34 +77,5 @@
             </li>
         </ul>
         <ui-view></ui-view>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal2" id="tmParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}"><div class="fixed-length" >{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Modal -->
-<div class="modal2" id="tmParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" title="{{vari[0].NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" >{{vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" >{{vari[0].YES}}</div></button>
-            </div>
-        </div>
     </div>
 </div>

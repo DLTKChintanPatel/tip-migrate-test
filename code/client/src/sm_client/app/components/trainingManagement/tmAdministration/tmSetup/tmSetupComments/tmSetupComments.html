@@ -5,7 +5,7 @@
             <div class="col-md-12">
                 <dx-html-editor #setupMemoContainer
                     [(value)]="tmComments"
-                    [readOnly]="domain.setScreenAccess()"
+                    [readOnly]="!domain.setScreenAccess()"
                     [disabled]="false">
                 </dx-html-editor>
                 <tip-attachment-bar #attachmentGrpForTmParams
@@ -16,18 +16,4 @@
             </div>
         </div>
     </fieldset>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="tmParamsCommentsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
 </div>
