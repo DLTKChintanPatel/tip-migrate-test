@@ -92,7 +92,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                 this.domain.sampleMethodToSampleSizeListData = lodash.cloneDeep(this.domain.originalSizeGridData);
                 this.domain.currentSampleSizeIndex = 0;
                 this.domain.currentSampleSizeRecord = null;
-                this.domain.currentSampleMethodToSampleSizeGridResults = [];
+                this.domain.currentSampleMethodToSampleSizeGridResults = lodash.cloneDeep(this.domain.originalSizeGridData);
             }
         });
     }
