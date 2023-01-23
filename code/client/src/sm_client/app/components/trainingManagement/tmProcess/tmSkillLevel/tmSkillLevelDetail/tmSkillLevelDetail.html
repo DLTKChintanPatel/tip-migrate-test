@@ -8,7 +8,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SKILL_LEVEL" >{{vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control required-field" maxlength="10" [(ngModel)]="domain.currentSelectedRecord.skillLevel" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly() || domain.currentSelectedRecord.ginspSkillLevelPk > 0" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:0')">
+                    <input type="text" class="form-control required-field" maxlength="10" [(ngModel)]="domain.currentSelectedRecord.skillLevel" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly() || domain.currentSelectedRecord.ginspSkillLevelPk > 0" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:0')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -16,7 +16,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DESCRIPTION" >{{vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" maxlength="50" [(ngModel)]="domain.currentSelectedRecord.skillDesc" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" [attr.title]="{{ domain.currentSelectedRecord.skillDesc }}" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:1')">
+                    <input type="text" class="form-control" maxlength="50" [(ngModel)]="domain.currentSelectedRecord.skillDesc" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" [attr.title]="domain.currentSelectedRecord.skillDesc " name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -32,7 +32,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].ALLOW_SUPERVISOR_OVERRIDE" >{{vari[0].ALLOW_SUPERVISOR_OVERRIDE}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="checkbox"  [(ngModel)]="domain.currentSelectedRecord.allowSupervisorOverride" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()">
+                    <input type="checkbox"  [(ngModel)]="domain.currentSelectedRecord.allowSupervisorOverride" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()">
                 </div>
             </div>
         </div>
@@ -43,34 +43,34 @@
                         <legend class="scheduler-border" [attr.title]="vari[0].APPLIES_TO_MODULE_OR_SCREEN">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToAm" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:3')"> <label [attr.title]="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}} </label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToAm" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:3')"> <label [attr.title]="vari[0].AUDIT_MANAGEMENT">{{vari[0].AM_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToNc" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:4')"> <label [attr.title]="{{vari[0].NC}}">{{vari[0].NC_MODULE}} </label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToCa" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:5')"> <label [attr.title]="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}} </label>
-                            </div>
-                            <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToRi" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:6')"> <label [attr.title]="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}} </label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToNc" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:4')"> <label [attr.title]="vari[0].NC">{{vari[0].NC_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToGt" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:7')"> <label [attr.title]="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}} </label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToCa" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:5')"> <label [attr.title]="vari[0].CORRECTIVE_ACTION">{{vari[0].CA_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToSn" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:8')"> <label [attr.title]="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}} </label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToRi" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:6')"> <label [attr.title]="vari[0].RECEIVING_INSPECTION">{{vari[0].RI_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToIp" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:9')"> <label [attr.title]="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}} </label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToGt" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:7')"> <label [attr.title]="vari[0].GAGE_AND_TOOL_MANAGEMENT">{{vari[0].GT_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToTm" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:10')"> <label [attr.title]="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}} </label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToSn" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:8')"> <label [attr.title]="vari[0].SERIALIZED_TEST_INSPECTION">{{vari[0].SN_MODULE}} </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToIp" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:9')"> <label [attr.title]="vari[0].INPROCESS_INSPECTION" >{{vari[0].IP_MODULE}} </label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.appliesToTm" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:10')"> <label [attr.title]="vari[0].TRAINING_MANAGEMENT">{{vari[0].TM_MODULE}} </label>
                             </div>
                         </div>
                     </fieldset>
@@ -88,22 +88,22 @@
                                 <legend class="scheduler-border" [attr.title]="vari[0].FREQUENCY_TYPE">{{vari[0].FREQUENCY_TYPE}}</legend>
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="D" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DAYS, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:11')"> <label >{{vari[0].DAYS}} </label>
+                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="D" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DAYS, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:11')"> <label >{{vari[0].DAYS}} </label>
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="W" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].WEEKS, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:12')"> <label >{{vari[0].WEEKS}} </label>    
+                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="W" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].WEEKS, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:12')"> <label >{{vari[0].WEEKS}} </label>    
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="M" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].MONTHS, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:13')"> <label >{{vari[0].MONTHS}} </label>    
+                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="M" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].MONTHS, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:13')"> <label >{{vari[0].MONTHS}} </label>    
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="N" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].NO_EXPIRATION, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:14')"> <label >{{vari[0].NO_EXPIRATION}} </label>        
+                                        <input type="radio" [(ngModel)]="domain.currentSelectedRecord.frequencyType" value="N" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].NO_EXPIRATION, 'Frequency_Type', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:14')"> <label >{{vari[0].NO_EXPIRATION}} </label>        
                                     </div>
                                 </div>
                             </fieldset>
                         </div>   
                         <div class="col-md-3">
-                            <label >{{vari[0].FREQUENCY}} </label> <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.frequency" [(ngModelChange)]="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:15')">
+                            <label >{{vari[0].FREQUENCY}} </label> <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.frequency" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:15')">
                         </div>   
                     </div>
                     <div class="row">
@@ -113,15 +113,15 @@
                                 <div>
                                     <dx-html-editor #skillLevelCommentsTextContainer
                                         [(value)]="commentsText"
-                                        [readOnly]="isTmSkillLevelViewOnly" >
+                                        [readOnly]="isTmSkillLevelViewOnly()" >
                                     </dx-html-editor>
                                 </div>
                                 <div>
                                     <tip-attachment-bar #skillLevelCommentAttach
                                         [vari]="vari"
                                         [(settings)]="commentAttachmentSetting"
-                                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
-                                    </tip-attachment-bar>
+                                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+                                    ></tip-attachment-bar>
                                 </div>
                             </fieldset>
                         </div>

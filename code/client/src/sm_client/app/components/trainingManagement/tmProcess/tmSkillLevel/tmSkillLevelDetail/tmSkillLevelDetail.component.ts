@@ -31,10 +31,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newTmSkillLevelRecord: any;
-    record: any;
     vari: any[];
-    readOnly: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
     commentsText: string;
     dateModified?: string;
@@ -51,7 +48,6 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.domain = tmSkillLevelDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.record = {};
     }
 
     ngOnInit(): void {

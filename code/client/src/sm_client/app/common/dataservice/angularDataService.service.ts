@@ -1337,6 +1337,7 @@ import { OperationStatusListResponseDTO } from './dto/operationStatusListRespons
 import { InspSkillLevelQueryRequestDTO } from './dto/inspSkillLevelQueryRequestDTO.model';
 import { TmSkillLevelSaveUpdateDeleteRequestDTO } from './dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model';
 import { SkillLevelHistoryResponseDTO } from './dto/skillLevelHistoryResponseDTO.model';
+import { GetSkillTrainingGridDataResponseDTO } from './dto/getSkillTrainingGridDataResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5626,5 +5627,9 @@ export class AngularDataService {
 
     getSkillLevelHistoryList(params: FindFormSkillLevelRequestDTO) {
         return this.doPut<SkillLevelHistoryResponseDTO>('tm/getSkillLevelHistoryList', params);
+    }
+
+    getSkillTrainingGridData(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<GetSkillTrainingGridDataResponseDTO>('tm/getSkillTrainingGridData', params);
     }
 }

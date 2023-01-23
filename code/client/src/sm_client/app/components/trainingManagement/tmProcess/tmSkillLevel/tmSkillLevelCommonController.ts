@@ -35,6 +35,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     }
 
     onInit(): void {
+        super.onInit();
         if(lodash.isEmpty(this.domain.startMs)) {
             this.domain.startMs = this.angularDataService.getStartMs();
         }

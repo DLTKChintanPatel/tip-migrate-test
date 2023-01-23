@@ -25,7 +25,7 @@ export interface GInspSkillLevelAudit extends DomainBase {
     refreshReq?: string;
     refreshFreq?: number;
     refreshFreqType?: string;
-    refreshGrace?: Short;
+    refreshGrace?: number;
     refreshTrainDurFreq?: number;
     refreshTrainDurFreqType?: string;
     testingReq?: string;

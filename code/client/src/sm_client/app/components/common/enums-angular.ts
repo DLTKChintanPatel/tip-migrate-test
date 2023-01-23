@@ -787,10 +787,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //TM Skill Level
     TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
     TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName",
-    TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer";
-    TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName";
-    TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
-    TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
+    TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer",
+    TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName",
+    TM_APPLICABLE_PROCEDURES_GRID_CONTAINER = "applicableProcListGridContainer",
+    TM_APPLICABLE_GRID_GENERIC_NAME = "applicableProcListGenericName",
+    PRE_REQ_SKILLS_LIST_GRID_CONTAINER = "preqSkillsReqListGridContainer",
+    PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName",
+    COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
+    COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
