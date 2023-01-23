@@ -14,7 +14,6 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
-import { AfterViewInit } from '@angular/core';
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate";
 

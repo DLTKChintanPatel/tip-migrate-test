@@ -1,5 +1,4 @@
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -15,7 +14,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { GridComponent, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { KeyPressEvent } from 'devextreme/ui/text_box';

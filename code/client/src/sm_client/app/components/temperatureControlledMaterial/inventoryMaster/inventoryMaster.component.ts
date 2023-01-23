@@ -1,7 +1,7 @@
 'use strict';
 import lodash, { max } from 'lodash';
 import moment from 'moment';
-import { AfterViewInit, Component, OnDestroy, OnInit, Type, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { InventoryMasterCommonController } from "./inventoryMasterCommon.controller";
@@ -25,7 +25,6 @@ import { TCMInventoryDeleteOrReactivateRequestDTO } from 'src/sm_client/app/comm
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { CopyInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;

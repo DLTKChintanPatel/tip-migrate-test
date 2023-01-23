@@ -11,7 +11,6 @@ import { TCMInventoryPoValidationDTO } from "src/sm_client/app/common/dataservic
 import { TCMInventorySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model";
 import { ToolNumLookUpRequestDTO } from "src/sm_client/app/common/dataservice/dto/toolNumLookUpRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

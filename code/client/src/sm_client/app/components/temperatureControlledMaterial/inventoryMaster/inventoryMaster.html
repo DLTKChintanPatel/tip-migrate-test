@@ -498,6 +498,6 @@
     </div>
 </ng-template>
 
-<tip-login-id-find-form lang="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
 <tip-audit-trail [vari]="vari"></tip-audit-trail>
