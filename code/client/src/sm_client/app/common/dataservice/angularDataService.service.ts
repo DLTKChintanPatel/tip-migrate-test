@@ -1409,7 +1409,6 @@ import { IpPwAdminResponseDTO } from './dto/ipPwAdminResponseDTO.model';
 import { isNullOrUndefined } from '../../utils/objectUtils';
 import { IpSampleLevelListResponseDTO } from './dto/ipSampleLevelListResponseDTO.model';
 import { IpSampLevelQueryRequestDTO } from './dto/ipSampLevelQueryRequestDTO.model';
-import { GetGAutoLevelListResponseDTO } from './dto/getGAutoLevelListResponseDTO.model';
 import { IpSampLevelQueryResponseDTO } from './dto/ipSampLevelQueryResponseDTO.model';
 
 const HTTP = new WeakMap();
@@ -5937,10 +5936,6 @@ export class AngularDataService {
 
     saveUpdateIpSampleLevelList(params: IpSampLevelSaveUpdateRequestDTO) {
         return this.doPut<IpSampLevelSaveUpdateRequestDTO>('ip/saveUpdateIpSampleLevelList', params);
-    }
-
-    getAutoLevelsList() {
-        return this.doPut<GetGAutoLevelListResponseDTO>('getAutoLevelsList');
     }
 
     getIpSampleLevelListForIpMaster(params: IpSampLevelQueryRequestDTO) {
