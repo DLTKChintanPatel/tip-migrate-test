@@ -82,11 +82,14 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
+import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
+import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 
 @NgModule({
   imports: [
@@ -173,12 +176,14 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    IpSkipLotModule,
     ProcedureToCommonRelationModule,
-RiDefaultCriteriaModule,
 RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
+     InternalCustSerialNumRelModule,
+     RiMasterRelationModule,
   ],
   entryComponents: []
 })

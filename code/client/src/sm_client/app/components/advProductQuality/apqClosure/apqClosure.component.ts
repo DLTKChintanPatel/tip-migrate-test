@@ -516,7 +516,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }

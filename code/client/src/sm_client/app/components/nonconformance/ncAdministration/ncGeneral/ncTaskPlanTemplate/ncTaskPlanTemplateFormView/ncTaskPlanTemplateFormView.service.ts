@@ -142,6 +142,13 @@ export class NcTaskPlanTemplateFormViewService {
                 "cellTemplate": "assignToViewTemplate",
                 "editCellTemplate": "assignToEditTemplate",
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }
