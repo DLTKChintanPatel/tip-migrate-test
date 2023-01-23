@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
-import { BrowserModule } from '@angular/platform-browser';
 
 @NgModule({
   imports: [
@@ -20,7 +19,6 @@ import { BrowserModule } from '@angular/platform-browser';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     CommonCriteriaFindFormModule,
-    BrowserModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationFormViewState

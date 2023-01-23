@@ -1,0 +1,15 @@
+
+export interface TcmInventoryMassUpdateRespObj {
+    inventoryItemNumber?: string;
+    inventoryStatus?: string;
+    commentMtsn?: number;
+    attachmentGrp?: number;
+    revisedBy?: string;
+    dateRevised?: string;
+    revision?: number;
+    tcmInventoryPk?: number;
+    shelfLifeExpirationDate?: string;
+    shelfLifeWipExpirationDate?: string;
+    remainingRoomMinutes?: number;
+    requalificationPerformed?: number;
+}

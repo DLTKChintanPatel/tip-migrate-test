@@ -34,6 +34,7 @@
     <div class="row">
         <div class="col-xs-12">   
             <tip-grid-angular
+                #viewAllocationsListGrid
                 [gridContainer]="gridContainer"
                 [gridConfig]="viewAllocationsGridConfig"
                 [results]="domain.originalGridData"
@@ -56,6 +57,7 @@
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
                         <tip-grid-angular
+                            #viewOverrideGrid
                             [gridContainer]="materialExpViewOverGridContainer"
                             [gridConfig]="matAllocOvrrideGridConfig"
                             [results]="materialExpirViewOverrideGridData"
@@ -148,7 +150,7 @@
                     <div class = "col-md-3">
                         <label class="formText">{{vari[0].REMAINING_COOLER_MINUTES}}</label>
                         <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
-                            class="form-control" style="width:80%">
+                            class="form-control" style="width:80%"> <!-- vakudate bnynver-->
                     </div>
                 </div>
                 <div class = "row margin-btn-rows">
@@ -160,6 +162,7 @@
                     <div class = "col-md-12">
                         <div>
                             <tip-grid-angular
+                                #viewAllocMassUpdateGrid
                                 [gridContainer]="viewAllocationsMassUpdateGridContainer"
                                 [gridConfig]="viewAllocationsMassUpdateGridConfig"
                                 [results]="selectedRowsDataForMassUpdate"

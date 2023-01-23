@@ -1,0 +1,21 @@
+import {NgModule} from "@angular/core";
+import {UIRouterModule} from "@uirouter/angular";
+import {spcParametersRevisionHistoryState} from './spcParametersRevisionHistory.state';
+import {SpcParametersRevisionHistory} from './spcParametersRevisionHistory.component';
+import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
+
+@NgModule({
+    imports: [
+        UIRouterModule.forChild({
+            states: [
+                spcParametersRevisionHistoryState
+            ]
+        }),
+        GridModule,
+    ],
+    declarations: [SpcParametersRevisionHistory]
+})
+class SpcParametersRevisionHistoryModule {
+}
+
+export {SpcParametersRevisionHistoryModule};

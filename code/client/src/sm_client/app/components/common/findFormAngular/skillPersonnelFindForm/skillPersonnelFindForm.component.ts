@@ -8,6 +8,8 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SkillPersonnelDataDTO } from 'src/sm_client/app/common/dataservice/dto/skillPersonnelDataDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import moment from 'moment';
 
 @Component({
   selector: 'tip-skill-personnel-find-form',
@@ -28,6 +30,8 @@ export class SkillPersonnelFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<SkillPersonnelDataDTO> = {};
     @ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    isFromSfeDashboard: boolean;
+    skillParams: any;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.dataService = dataService;
@@ -56,6 +60,12 @@ export class SkillPersonnelFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'loginId',
                 "caption":   this.lang.LOGINID,
+                "cellTemplate": (container, options) => {
+                    container[0].innerText = options.data.loginId;
+                    if (this.skillParams.isFromSfeDashboard && this.isSkillExpired(options.data.dateSkillExpires)) {
+                        container.addClass('tip-red-background');
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -81,6 +91,11 @@ export class SkillPersonnelFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
                 "caption":   this.lang.DATE_SKILL_EXPIRED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   this.lang.DATE_SKILL_EXTENDED,
             }
 
         ];
@@ -93,9 +108,9 @@ export class SkillPersonnelFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
        
         let params = {
-            "skillLevel":    this.skillLevel,
-            "businessUnit":  this.businessUnit,
-            "operationType": this.operationType
+            "skillLevelList": this.skillParams.skillLevelList,
+            "businessUnit": this.skillParams.businessUnit,
+            "operationType": this.skillParams.operationType
         };
 
         this.angularDataService.findSkillPersonnelList(params).subscribe(data =>{
@@ -109,6 +124,10 @@ export class SkillPersonnelFindFormComponent implements OnInit {
         });
     }
 
+    isSkillExpired(dateSkillExpires) {
+        let currentDate = moment();
+        return moment(dateSkillExpires).isBefore(currentDate);
+    }
     clickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.hideFindForm();
@@ -122,8 +141,9 @@ export class SkillPersonnelFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, params?: any) {
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.skillParams = params;
         this.queryFindFormData();
 	}
 

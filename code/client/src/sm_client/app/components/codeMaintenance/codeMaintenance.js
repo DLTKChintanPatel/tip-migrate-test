@@ -1,4 +1,4 @@
-// LINT_TAG 4DB2EFA108D8CAB63A3A0ED317A383856ED3FB39F5570C1801299C13148444B2
+// LINT_TAG 674C2652E9443BEC923B15377EDCE29C3A81ACFF324470B6EE131AF69D114E36
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,7 +39,7 @@ import criteriaClassification from './criteriaClassification/criteriaClassificat
 
 // import standardText from './standardText/standardText';
 //import sampleAdjust from './sampleAdjust/sampleAdjust';
-import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
+// import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
@@ -72,7 +72,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // partCriticalityCode.name,
     // standardText.name,
     //sampleAdjust.name,
-    sampleMethodToSampleSize.name,
+    // sampleMethodToSampleSize.name,
     // environment.name,
     // customerType.name,
     // mdTaskCode.name,

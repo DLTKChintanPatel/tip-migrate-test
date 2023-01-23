@@ -1,4 +1,4 @@
-// LINT_TAG 275EFDE6D0925F6A51ACC783B30A78036A5F5CF0B9FFEE9965E46532F3C4CC3A
+// LINT_TAG 1AE8DE8A19524EEAA4F90030E2908806791ABCB3788226C3341C8D651F17A7C6
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -15,7 +15,7 @@ import testInspection  from './serializedTestInspection/TestInspect/testInspect'
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
-import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
+//import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
@@ -65,8 +65,7 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './riAdministration/riMasterRelation/riMasterRelation';
-import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
+
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
@@ -91,7 +90,6 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
@@ -127,7 +125,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
-import './workOrderTraveller/workOrderTraveller';
+// import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
@@ -152,7 +150,7 @@ import './riskManagement/riskManagement';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
-import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+// import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
@@ -172,7 +170,7 @@ import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
-import './dataSegmentExport/dataSegmentExport';
+// import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
@@ -258,7 +256,6 @@ export default angular.module('app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     'app.assetinventory',
@@ -285,8 +282,6 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.rimasterrelation',
-    'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',
@@ -296,7 +291,7 @@ export default angular.module('app.components', [
     // chEscalation.name,
     'app.dmheaderpage',
     'app.gtprocess',
-    'workordertraveller',
+    // 'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
     // tcSessionVariables.name,
@@ -304,7 +299,7 @@ export default angular.module('app.components', [
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
-    'app.internalcustserialnumrel',
+    // 'app.internalcustserialnumrel',
     recordToolUsage.name,
     temperatureControlledMaterial.name,
     recordToolUsage.name,
@@ -330,12 +325,12 @@ export default angular.module('app.components', [
     // apqType.name,
     //aqpReports.name,
     // apqEscalation.name,
-    ipSkipLot.name,
+    // ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
     //rskReports.name,
-    ipSkipLot.name,
-    "app.datasegmentexport",
+    // ipSkipLot.name,
+    // "app.datasegmentexport",
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
