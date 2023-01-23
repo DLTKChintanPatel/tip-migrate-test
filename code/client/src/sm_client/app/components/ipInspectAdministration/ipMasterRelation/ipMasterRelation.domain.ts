@@ -103,10 +103,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -163,7 +160,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: IpMaster) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord = currentSelectedRecord ? currentSelectedRecord : null;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
@@ -257,6 +254,8 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 }
 
 export interface IpMasterQueryType extends IpMasterRelationQueryDTO {
+    reasonChangedSampling?: string;
+    dateRevised?: string;
     active: boolean; 
     usingChildren: boolean;
 }
@@ -268,4 +267,5 @@ export interface ExtendedIpMaster extends IpMaster {
 
 export interface ExtendedIpSampLevel extends IpSampLevel {
     'isEdited' ?: string;
+    "isNew"?: string
 }

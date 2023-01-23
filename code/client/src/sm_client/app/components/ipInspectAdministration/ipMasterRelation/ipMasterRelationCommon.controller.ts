@@ -3,10 +3,10 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog';
-import { IpMasterRelationDomain } from './ipMasterRelation.domain';
+import { ExtendedIpMaster, IpMasterRelationDomain } from './ipMasterRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
 import lodash from 'lodash';
 
@@ -59,55 +59,52 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         }
     }
 
-    saveDataToDb (isDeleting, isReactivating) {
+    saveDataToDb (isDeleting: boolean, isReactivating: boolean) {
         $log.info( "saveDataToDb" );
-        if (!isDeleting && !isReactivating && this.tipSharedService.stateInfoService.getCurrentState() == "app.ipmasterrelation.ipmasterrelationsampling") {
-            this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.SAVE_CHANGES);
-        } else {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk >= 0) {
-                let params : IpSampLevelSaveUpdateRequestDTO = {
-                    "ipMaster":       this.domain.currentSelectedRecord,
-                    "businessUnit":   this.userData.businessUnit,
-                    "isDeleting":     isDeleting ? true : false,
-                    "isReactivating": isReactivating ? true : false,
-                };
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk >= 0) {
+            let params : IpSampLevelSaveUpdateRequestDTO = {
+                "ipMaster":       this.domain.currentSelectedRecord,
+                "businessUnit":   this.userData.businessUnit,
+                "isDeleting":     isDeleting ? true : false,
+                "isReactivating": isReactivating ? true : false,
+            };
 
-                this.ipMasterRelationService.deleteOrReactiveIpMasterRecord( params ).subscribe( data => {
-                    $log.info( "saveDataToDb result: ", data );
-                    if ( data.message ) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    } 
-                    else {
-                        if (params.isDeleting || params.isReactivating) {
-                            if ( this.domain.ipMasterRelGridData && this.domain.ipMasterRelGridData.length > 0 ) {
-                                let rowIndex = this.domain.ipMasterRelGridData.findIndex( data => data.ipMasterPk == this.domain.currentSelectedRecord.ipMasterPk );
-                                if ( rowIndex > -1 ) {
-                                    this.domain.ipMasterRelGridData.splice( rowIndex, 1 );
-                                }
-                            }
-                            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                                let rowIndex = this.domain.currentGridResults.findIndex( data => data.ipMasterPk == this.domain.currentSelectedRecord.ipMasterPk );
-                                if ( rowIndex > -1 ) {
-                                    this.domain.currentGridResults.splice( rowIndex, 1 );
-                                }
-                            }
-                            if (this.domain.currentIpMasterRelRecordIndex == this.domain.currentGridResults.length) {
-                                this.domain.currentIpMasterRelRecordIndex--;
-                            }
-                            if (this.domain.currentIpMasterRelRecordIndex >= 0 ) {
-                                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentIpMasterRelRecordIndex]);
-                                this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.ipMasterRelationService.deleteOrReactiveIpMasterRecord( params ).subscribe( data => {
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } 
+                else {
+                    if (params.isDeleting || params.isReactivating) {
+                        if ( this.domain.ipMasterRelGridData && this.domain.ipMasterRelGridData.length > 0 ) {
+                            let rowIndex = this.domain.ipMasterRelGridData.findIndex( data => data.ipMasterPk == this.domain.currentSelectedRecord.ipMasterPk );
+                            if ( rowIndex > -1 ) {
+                                this.domain.ipMasterRelGridData.splice( rowIndex, 1 );
                             }
                         }
-                        this.setRecord( this.domain.currentSelectedRecord );
+                        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                            let rowIndex = this.domain.currentGridResults.findIndex( data => data.ipMasterPk == this.domain.currentSelectedRecord.ipMasterPk );
+                            if ( rowIndex > -1 ) {
+                                this.domain.currentGridResults.splice( rowIndex, 1 );
+                            }
+                        }
+                        if (this.domain.currentIpMasterRelRecordIndex == this.domain.currentGridResults.length) {
+                            this.domain.currentIpMasterRelRecordIndex--;
+                        }
+                        if (this.domain.currentIpMasterRelRecordIndex >= 0 ) {
+                            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentIpMasterRelRecordIndex]);
+                            this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        }
                     }
-                });
-            }
+                    this.setRecord( this.domain.currentSelectedRecord );
+                }
+            });
         }
+        
     }
 
-    setRecord ( record ) {
-        this.domain.currentSelectedRecord = record;
+    setRecord ( record: ExtendedIpMaster ) {
+        this.domain.currentSelectedRecord = record ? record : {};
         this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
@@ -116,7 +113,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         this.domain.saveDataDisable = true;
     }
 
-    isEmptyOrNull ( fieldValue ) {
+    isEmptyOrNull ( fieldValue: string ) {
         if ( !fieldValue || fieldValue.trim() == "" ) {
             return true;
         }

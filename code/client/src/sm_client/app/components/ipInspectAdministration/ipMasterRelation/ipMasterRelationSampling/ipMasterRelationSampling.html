@@ -6,23 +6,23 @@
                 <div class="row margin-btn-rows" style="margin-bottom: 5px">
                     <div class=" col-md-12 col-sm-12">
                         <div class="pull-right">
-                            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRIAL}}" [disabled]="!domain.currentSelectedRecord"
+                            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRIAL}}" [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord)"
                                 (click)="getSamplingHistory()">
                                 {{ vari[0].AUDIT_TRAIL }}
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || !domain.currentSelectedRecord || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="addRow()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || !domain.currentSelectedRecord || selectedRelationIndex > ipMasterRelationSamplingList.length || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || selectedRelationIndex > ipMasterRelationSamplingList.length || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="deleteRow()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || !domain.currentSelectedRecord || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="saveData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || !domain.currentSelectedRecord || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (mousedown)="cancelChange()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>

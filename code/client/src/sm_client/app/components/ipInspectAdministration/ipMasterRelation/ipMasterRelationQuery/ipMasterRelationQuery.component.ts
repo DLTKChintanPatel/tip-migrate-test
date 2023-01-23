@@ -80,9 +80,9 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
         this.domain.queryData.changeReason = "";
         this.domain.queryData.changeId = "";
         this.domain.queryData.changeSource = "";
-        //this.domain.queryData.reasonChangedSampling = "";
+        this.domain.queryData.reasonChangedSampling = "";
         this.domain.queryData.currentLevelRevision = null;
-        //this.domain.queryData.dateRevised = null;
+        this.domain.queryData.dateRevised = null;
         this.domain.queryData.changeDateFrom = null;
         this.domain.queryData.changeDateTo = null;
         this.domain.queryData.discontinue = undefined;

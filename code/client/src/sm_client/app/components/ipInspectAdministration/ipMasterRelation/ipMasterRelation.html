@@ -11,7 +11,7 @@
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input type="text" list="partNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.partNumber" class="form-control" capitalize="true"
-                 [disabled]="isNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="partNum" autocomplete="off" (blur)="findPartInformation()">
+                 [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="partNum" autocomplete="off" (blur)="findPartInformation()">
                  <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
@@ -25,7 +25,7 @@
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input type="text" [(ngModel)]="domain.currentSelectedRecord.operationCode" class="form-control" capitalize="true"
-                 [disabled]="isNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.operationCodeDisabled" name="none" autocomplete="off">
+                 [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.operationCodeDisabled" name="none" autocomplete="off">
                  <span (click)="!domain.isViewOnly() &&  !domain.currentSelectedRecord.ipMasterPk && openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

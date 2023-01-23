@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
@@ -16,6 +16,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../comm
 import { IpMasterRelationCommonController } from './ipMasterRelationCommon.controller';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
 	selector: 'ip-master-relation',
@@ -118,9 +119,9 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         this.showInfoDrilldownFrom(this.domain.currentSelectedRecord.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
+    showInfoDrilldownFrom(fieldData, caption: string, type) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            let params = {
+            let params : InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
