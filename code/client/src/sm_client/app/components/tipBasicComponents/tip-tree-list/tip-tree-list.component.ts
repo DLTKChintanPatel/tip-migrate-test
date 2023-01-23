@@ -30,7 +30,7 @@ export class TipTreeListComponent implements OnInit {
   }
 
   getTreeListInstance() {
-    return this.treeListComponent;
+    return this.treeListComponent.instance;
   }
 
   static getTreeListDefaultConfig<T>() {

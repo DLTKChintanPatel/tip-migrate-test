@@ -160,6 +160,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     drilldownRevisedBy() {
+        if ( this.isFromUIConfig ) {
+            return;
+        }
         this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
@@ -766,13 +769,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getApqRecord().apqInspector, this.enums.MODULE_NAME.APQ)))
         );
     }
-
+    
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
         let apqType = lodash.cloneDeep(this.domain.apqData.apqType);
         if (!isNullOrEmpty(apqRecord.apqsn)) {
             this.lockApq(apqRecord.apqsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
                         fromModule: "APQ",
                         parentType: apqType,
@@ -781,7 +785,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
                     this.reassignFindForm.loadComponent()
                         .then(element => {
-                            element.openReassignModal(false);
+                            element.openReassignModal(false, supplierRestObj);
                         })
                 }
             });
@@ -791,7 +795,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     reassignApq(event: ReassignFindFormReassignEvent) {
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let apqRecord = this.domain.getApqRecord();
-        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+        if (!isNullOrEmpty(apqRecord.apqWhoResp) && apqRecord.apqWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.cancelReassignModal();
+        } else if (!isNullOrEmpty(apqRecord.apqsn)) {
             let params: ReassignApqRequestDTO = {
                 "apqsn": apqRecord.apqsn,
                 "businessUnit": apqRecord.businessUnit,

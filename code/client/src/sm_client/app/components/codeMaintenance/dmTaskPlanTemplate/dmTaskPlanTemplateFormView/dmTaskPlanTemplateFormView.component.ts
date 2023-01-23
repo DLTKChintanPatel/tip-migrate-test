@@ -12,7 +12,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DmTaskPlanTemplateDomain } from '../dmTaskPlanTemplate.domain';
 import { DmTaskPlanTemplateFormViewService } from './dmTaskPlanTemplateFormView.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -731,7 +731,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     dmTaskCodeGridClickOK(rows: DmTaskCodeFindFormEvent) {
-        if (this.multiSelectFormViewFindForm) {
+        if (this.multiSelectFormViewFindForm && this.isValidForMultipleInsert(rows)) {
             rows.forEach(item => {
                 item.dateModified = dateToFrmtDateYyyyMmDd(frmtDateToDate(item.dateModified));
             });
@@ -769,7 +769,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     openAssignToFindForm(index?: number) {
         let formViewGridkey = index!=undefined ? this.dataGrid.getGridInstance().getKeyByRowIndex(index) : {};
-        if (formViewGridkey.header == 'T' && this.domain.fromModule != 'CM') {
+        if (formViewGridkey.header == 'T' && this.domain.fromModule == 'APQ') {
             return;
         }
         if(!this.relationDataEdited || lodash.isEqual(formViewGridkey, this.selectedRelation)) {
@@ -827,7 +827,15 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 },
                 "isNew":        this.domain.isNewRecord(),
                 "businessUnit": this.userData.businessUnit,
+                "isReactivating": false
             };
+
+            if(isNullOrEmptyString(params.taskTemplate.templateName)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_VALID_TASK_PLAN_TEMP;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            
             this.dmTaskPlanTemplateFormViewService.saveOrUpdateGTaskPlanTemplateUpper(params)
                 .subscribe(data => {
                     $log.info('saveUpdateDmTaskPlanTemplate: ', data);
@@ -871,5 +879,20 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.record = record ? lodash.cloneDeep(record) : {};
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
             (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit|| record.rstatus == 'I'));
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        // let exist = relationList.some(item => this.gridListData.some(item2 => item2.taskCode == item.taskCode));
+        // if (exist) {
+        //     let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+        //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     return false;
+        // }
+
+        return true;
     }
 }

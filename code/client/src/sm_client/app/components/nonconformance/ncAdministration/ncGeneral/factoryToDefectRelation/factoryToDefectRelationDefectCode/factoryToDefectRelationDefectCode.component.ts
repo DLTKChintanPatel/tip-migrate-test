@@ -285,18 +285,14 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 } else {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    if (this.relationNewRecord) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.multiSelectDefectCodeFindForm = false;
+                    break;
                 }
                 params.factoryCode = lodash.get(this.domain, 'currentSelectedRecord.factoryCode');
             } else {
                 exists = true;
                 let warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_DEFECT_CODE);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                this.setParamOnError();
             }
         }
         return {
@@ -319,17 +315,13 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gfctryDfctRelPk != 0) {
                             this.loadFactoryToDefectRelationData();
+                            this.clearFlags();
                         }
                     } else {
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (!this.multiSelectDefectCodeFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.multiSelectDefectCodeFindForm = false;
+                    this.clearFlags();
                     this.factoryToDefectRelationGridData = lodash.get(data, 'factoryDefectData', []);
                     this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
@@ -338,9 +330,10 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDefectCodeFindForm = false;
     }
 
     onDefectCodeValueChanged(e: ValueChangedEvent) {
@@ -350,7 +343,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

@@ -347,7 +347,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -649,12 +649,13 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     caCodeGridClickOK(rows: CaCodeFindFormEvent) {
-        if (this.multiSelectFormViewFindForm) {
+        if (this.multiSelectFormViewFindForm && this.isValidForMultipleInsert(rows)) {
             this.saveCaTaskPlanTemplateLower(rows);
         } else {
             this.selectedRelation.correctCode = rows[0].correctCode;
             this.selectedRelation.correctLongDesc = rows[0].correctLongDesc;
             this.selectedRelation.businessUnit = this.userData.businessUnit;
+            this.selectedRelation.origBusinessUnit = rows[0].businessUnit;
             this.selectedRelation.codeEdited = true;
             this.relationDataEdited = true;
         }
@@ -759,5 +760,13 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.record = record ? lodash.cloneDeep(record) : {};
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
             (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit));
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+        
+        return true;
     }
 }
