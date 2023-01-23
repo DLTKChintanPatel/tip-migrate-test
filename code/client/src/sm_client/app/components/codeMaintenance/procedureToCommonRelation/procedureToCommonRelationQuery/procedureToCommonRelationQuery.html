@@ -36,4 +36,4 @@
     </div>
     
 </tip-code-maintenance-query>
-<tip-procedure-code-find-form [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)"></tip-procedure-code-find-form>
+<tip-procedure-code-find-form [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)" *ngIf="procedureCodeFindForm.componentLoaded"></tip-procedure-code-find-form>

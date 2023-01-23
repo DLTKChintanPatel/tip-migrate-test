@@ -7,8 +7,6 @@ import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
@@ -18,11 +16,12 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     domain: ProcedureToCommonRelationDomain;
 
-    constructor(name: string, procedureToCommonRelationService: any, dataService: DataService, 
-        uiRouter : UIRouter, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+    constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, procedureToCommonRelationDomain, tipSharedService);
         this.domain = procedureToCommonRelationDomain;
         this.procedureToCommonRelationService = procedureToCommonRelationService;
+        this.dataService = tipSharedService.dataService;
+        this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     
@@ -58,28 +57,28 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
     }
 
     prevRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (lodash.size(this.domain.currentGridResults) > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+        if (lodash.size(this.domain.currentGridResults) > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+        if (lodash.size(this.domain.currentGridResults) > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+        if (lodash.size(this.domain.currentGridResults) > 1) {
             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
@@ -90,24 +89,24 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 
-    allowFirst() {
-        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+    allowFirst(): boolean {
+        let result: boolean = (this.domain.currentRecordIndex > 0 ? true : false);
         if (this.domain.recordEdited == true) {
             result = false;
         }
         return result;
     }
 
-    allowPrev() {
-        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+    allowPrev(): boolean {
+        let result: boolean = (this.domain.currentRecordIndex > 0 ? true : false);
         if (this.domain.recordEdited == true) {
             result = false;
         }
         return result;
     }
 
-    allowNext() {
-        let result = false;
+    allowNext(): boolean {
+        let result: boolean = false;
         if (this.domain.currentGridResults) {
             result = (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
@@ -117,8 +116,8 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
         return result;
     }
 
-    allowLast() {
-        let result = false;
+    allowLast(): boolean {
+        let result: boolean = false;
         if (this.domain.currentGridResults) {
             result = (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {

@@ -4,13 +4,10 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
-import {UIRouter} from '@uirouter/angular';
 import {ProcedureToCommonRelationService} from './procedureToCommonRelation.service';
 import {ProcedureToCommonRelationDomain} from './procedureToCommonRelation.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { ProcedureToCommonRelationCommonController } from './procedureToCommonRelationCommon.controller';
 
 @Component({
@@ -22,22 +19,14 @@ export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonCo
     dataService: DataService;
     vari: any[];
     domain: ProcedureToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, dataService: DataService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelation", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
-
+    constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, 
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) { // Remove dta service
+        super("procedureToCommonRelation", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
         this.domain = procedureToCommonRelationDomain;
-        this.dataService = dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.procedureToCommonRelationService = procedureToCommonRelationService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {

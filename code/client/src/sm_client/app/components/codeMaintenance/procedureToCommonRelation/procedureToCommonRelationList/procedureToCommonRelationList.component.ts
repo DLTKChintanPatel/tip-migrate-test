@@ -3,10 +3,8 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { ProcedureToCommonRelationListService } from './procedureToCommonRelationList.service';
 import {ProcedureToCommonRelationDomain, ProcedureToCommonRelationDomainEventTypes} from '../procedureToCommonRelation.domain';
-import {UIRouter} from '@uirouter/angular';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -23,20 +21,16 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     procedureToCommonRelationListService: ProcedureToCommonRelationListService;
     domain: ProcedureToCommonRelationDomain;
-    dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(procedureToCommonRelationListService: ProcedureToCommonRelationListService, procedureToCommonRelationService: ProcedureToCommonRelationService, dataService: DataService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationList", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+    constructor(procedureToCommonRelationListService: ProcedureToCommonRelationListService, procedureToCommonRelationService: ProcedureToCommonRelationService,
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super("procedureToCommonRelationList", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
 
         this.procedureToCommonRelationListService = procedureToCommonRelationListService;
         this.domain = procedureToCommonRelationDomain;
-        this.dataService = dataService;
-
         this.vari = this.dataService.languageObject;
     }
     

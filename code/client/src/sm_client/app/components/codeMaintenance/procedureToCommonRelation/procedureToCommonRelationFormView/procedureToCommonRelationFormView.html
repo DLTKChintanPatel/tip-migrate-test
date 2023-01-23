@@ -64,4 +64,4 @@
         </i>
     </div>
 </ng-template>
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)" *ngIf="commonCriteriaFindForm.componentLoaded"></tip-common-criteria-find-form>

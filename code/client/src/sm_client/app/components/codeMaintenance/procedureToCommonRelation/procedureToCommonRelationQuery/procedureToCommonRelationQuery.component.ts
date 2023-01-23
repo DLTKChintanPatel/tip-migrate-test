@@ -4,10 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
-import {UIRouter} from '@uirouter/angular';
 import { ProcedureToCommonRelationQueryService } from './procedureToCommonRelationQuery.service';
 import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeRequestDTO.model';
@@ -26,25 +24,18 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
     dataService: DataService;
     vari: any[];
     domain: ProcedureToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
-    @ViewChild(ProcedureCodeFindFormComponent) set workOrderFindFormInit(e: ProcedureCodeFindFormComponent) {
-        this.procedureCodeFindForm.componentSetter(e);
+    @ViewChild(ProcedureCodeFindFormComponent) set workOrderFindFormInit(element: ProcedureCodeFindFormComponent) {
+        this.procedureCodeFindForm.componentSetter(element);
     }
-    constructor(procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService, procedureToCommonRelationService : ProcedureToCommonRelationService, dataService: DataService, 
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationQuery", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
+    constructor(procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService, procedureToCommonRelationService : ProcedureToCommonRelationService,
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super("procedureToCommonRelationQuery", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
         
         this.procedureToCommonRelationQueryService = procedureToCommonRelationQueryService;
-        this.dataService = dataService;
         this.domain = procedureToCommonRelationDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
