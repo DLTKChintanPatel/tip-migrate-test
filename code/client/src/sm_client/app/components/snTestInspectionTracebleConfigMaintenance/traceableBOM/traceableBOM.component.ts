@@ -39,6 +39,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     traceableBOMUpperHistoryGenericName: string;
     traceableBOMLowerHistoryGridContainer: string;
     traceableBOMLowerHistoryGenericName: string;
+    copyBomMemoText: string;
     upperHistoryGridConfig: TipGridConfig<SnBomUpper>;
     lowerHistoryGridConfig: TipGridConfig<SnBomLower>;
     ulHistoryCommentsAttachSettings: TipAttachmentSettings;
@@ -299,35 +300,43 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     }
 
     getEditorConfigUlHistoryCommentsMemo() {
-        let self = this;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-       
         setHtmlConfigToComponent(this.ulHistoryMemoEditorComponent, editorConfig);
         
     }
 
     getEditorConfigLlHistoryCommentsMemo() {
-        let self = this;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-       
         setHtmlConfigToComponent(this.llHistoryMemoEditorComponent, editorConfig);
 
     }
 
     getEditorConfiCopyBomCommentsMemo() {
-        let self = this;
+
         let editorConfig = getDefaultHtmlEditorConfig(); 
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.domain.memoText = this.copyBomMemoText;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.copyBomMemoEditorComponent, editorConfig);
 
     }
 
     getEditorConfiModifyKeyCommentsMemo() {
-        let self = this;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+       
         setHtmlConfigToComponent(this.modifyKeyMemoEditorComponent, editorConfig);
 
     }
@@ -361,12 +370,17 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.length - 1;
         this.domain.newRecord = true;
         this.dataChanged();
+        this.copyBomMemoText = this.domain.memoText;
         showModal("#copyBOMModal");
-        this.loadUlMemoText();
+        // this.loadUlMemoText().then(() => {
+          
+        // });
+      
     }
 
     copyBOMClickOk() {
         this.domain.memoTextEdited = true; //need to store the memo when copying the BOM
+        this.domain.memoText = this.copyBomMemoText;
         this.saveUpperLevelRecord();
         hideModal("#copyBOMModal");
     }
@@ -626,7 +640,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             });
     }
 
-    toggleUpperLevelRecordStatus(status) {
+    toggleUpperLevelRecordStatus(status: string) {
         this.domain.currentSelectedRecord.rstatus = status;
         let params: TcBOMUpdateRequestDTO = {
             "upper":            this.domain.currentSelectedRecord,
