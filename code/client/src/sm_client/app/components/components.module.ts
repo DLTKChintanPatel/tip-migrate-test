@@ -89,6 +89,7 @@ import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTyp
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
+import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 
 @NgModule({
   imports: [
@@ -182,6 +183,7 @@ RiDefaultCriteriaModule,
     OperationToCommonRelationModule,
      MotdModule,
   InternalCustSerialNumRelModule,
+     IPpartGroupToCommonRelationModule
   ],
   entryComponents: []
 })

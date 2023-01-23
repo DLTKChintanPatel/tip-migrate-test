@@ -803,6 +803,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   OPERATION_TO_COMMON_LIST_GRID_CONTAINER = 'operationToCommonListGridContainer',
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
 
+
+    // IP > Part Group to Common Criteria
+    IP_PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'partGroupToCommonCriteriaGridContainer',
+    IP_PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'partGroupToCommonCriteria',
+    IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER = "partGroupToCommonListGridContainer",
+    IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME = "partGroupToCommonList",
 }
 
 export enum MESSAGE_DIALOG_BOX {

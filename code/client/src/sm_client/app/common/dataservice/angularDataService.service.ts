@@ -1388,6 +1388,10 @@ import {GetTraceStatusInternCustSnRelHistRequestDTO} from "./dto/getTraceStatusI
 import {GetTraceStatusInternCustSnRelHistResponseDTO} from "./dto/getTraceStatusInternCustSnRelHistResponseDTO.model";
 import {InternalCustSerialNumRelUpdateRequestDTO} from "./dto/internalCustSerialNumRelUpdateRequestDTO.model";
 import {InternalCustSerialNumRelUpdateResponseDTO} from "./dto/internalCustSerialNumRelUpdateResponseDTO.model";
+import { PartGroupToCommonCriteriaRequestDTO } from './dto/partGroupToCommonCriteriaRequestDTO.model';
+import { PartGroupToCommonCriteriaListRequestDTO } from './dto/partGroupToCommonCriteriaListRequestDTO.model';
+import { PartGroupToCommonCriteriaListResponseDTO } from './dto/partGroupToCommonCriteriaListResponseDTO.model';
+import { PartGroupToCommonCriteriaResponseDTO } from './dto/partGroupToCommonCriteriaResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -1592,6 +1596,7 @@ export class AngularDataService {
             "Content-Type": ""
         });
 
+        
         return this.http.post<T>(url, formData, {headers: headers, observe: "response"})
             .pipe(
                 tap(data => {
@@ -5847,5 +5852,23 @@ export class AngularDataService {
         return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
     }
 
+
+
+    getPartGroupToCommonCriteriaList(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<PartGroupToCommonCriteriaListResponseDTO>('getPartGroupToCommonCriteriaList', params);
+    }
+    getPartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<PartGroupToCommonCriteriaResponseDTO>('getPartGroupToCommonCriteria', params);
+    }
+    saveOrUpdatePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('createOrUpdatePartGroupToCommonCriteria', params);
+    }
+    saveMultiplePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultiplePartGroupToCommonCriteria', params);
+    }
+
+    deletePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('deletePartGroupToCommonCriteria', params);
+    }
 }
 
