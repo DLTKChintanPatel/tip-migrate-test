@@ -46,7 +46,7 @@
 <ng-template #critCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i 
+        <i  *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
            class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openCommonCriteriaFindForm(options.rowIndex)">
         </i>
@@ -55,10 +55,10 @@
 
 <ng-template #critCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.commRefNum" [maxLength]="8" (onValueChanged)="onCommCodeValueChanged($event)" 
+        <dx-text-box [value]="selectedRelation.critCode" [maxLength]="20" (onValueChanged)="onCritCodeValueChanged($event)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
-        <i
+        <i  *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openCommonCriteriaFindForm(options.rowIndex)">
         </i>

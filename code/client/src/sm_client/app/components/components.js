@@ -90,7 +90,6 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
@@ -257,7 +256,6 @@ export default angular.module('app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     'app.assetinventory',
