@@ -1,4 +1,4 @@
-// LINT_TAG A28B13A2F08FAFEAE38C52A225D205E4B9BB5AA21761794DCCAD1CB2DC246CC2
+// LINT_TAG AB51A8D8DB2EE881FBE56BC6A06841FB293BB3933E90D39081887C70B901F5A5
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -395,6 +395,9 @@ class MdManufacturingPlanController extends masterDataController {
         this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.domain.clearFlags();
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+
                     let params = {
                         "manufacturingPlan": this.domain.currentSelectedRecord,
                         "businessUnit":      this.userData.businessUnit

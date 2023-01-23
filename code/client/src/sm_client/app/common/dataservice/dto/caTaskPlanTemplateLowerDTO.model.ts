@@ -17,4 +17,5 @@ export interface CaTaskPlanTemplateLowerDTO {
     memoText?: string;
     textEdited?: boolean;
     codeEdited?: boolean;
+    origBusinessUnit?: string;
 }

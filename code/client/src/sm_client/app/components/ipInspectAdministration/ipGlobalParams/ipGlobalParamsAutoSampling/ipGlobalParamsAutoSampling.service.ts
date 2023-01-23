@@ -1,5 +1,4 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 
 @Injectable({
@@ -7,5 +6,5 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 export class IpGlobalParamsAutoSamplingService {
 
-    constructor(private angularDataService: AngularDataService) {};
+    constructor() {};
 }

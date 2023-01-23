@@ -4,6 +4,7 @@ import { ViewTransactionsModule } from "./viewTransactionsAngular/viewTransactio
 import { TcmTransactionOutModule } from "./tcmTransactionOutAngular/tcmTransactionOut.module";
 import { TcmTransactionInModule } from "./tcmTransactionInAngular/tcmTransactionIn.module";
 import { ViewAllocationsModule } from "./viewAllocations/viewAllocations.module";
+import { TcmWorkOrderRelationModule } from "./tcmWorkOrderRelationAngular/tcmWorkOrderRelation.module";
 
 @NgModule({
   imports: [
@@ -11,7 +12,8 @@ import { ViewAllocationsModule } from "./viewAllocations/viewAllocations.module"
     ViewTransactionsModule,
     TcmTransactionOutModule,
     TcmTransactionInModule,
-    ViewAllocationsModule
+    ViewAllocationsModule,
+    TcmWorkOrderRelationModule
   ],
   entryComponents: []
 })
