@@ -816,6 +816,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'partGroupToCommonCriteria',
     IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER = "partGroupToCommonListGridContainer",
     IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME = "partGroupToCommonList",
+  
+  // MD -> Sample Method To Sample Size
+  SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer",
+  SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName",
+  SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer",
+  SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName",
   // RI Master Relation grid
   RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer",
   RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericNamer",

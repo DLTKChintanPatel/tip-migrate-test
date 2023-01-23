@@ -88,6 +88,7 @@ import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/ri
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
+import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
@@ -181,12 +182,15 @@ import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/p
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    WorkOrderTravellerModule,
     IpSkipLotModule,
     ProcedureToCommonRelationModule,
 RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
+    WorkOrderTravellerModule,
+    // SampleMethodToSampleSizeModule,
      InternalCustSerialNumRelModule,
      RiMasterRelationModule,
  TraceableBOMModule,
