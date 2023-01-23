@@ -828,7 +828,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
 
-
   TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer",
   TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName",
   TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER = "traceableBOMLowerHistoryGridContainer",
@@ -838,7 +837,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer",
   TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName",
 
-
+  //SM > Letter Distribution
+  SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
+  SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
