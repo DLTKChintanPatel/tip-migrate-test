@@ -170,7 +170,7 @@ import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
-import './dataSegmentExport/dataSegmentExport';
+// import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
@@ -330,7 +330,7 @@ export default angular.module('app.components', [
     rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
-    "app.datasegmentexport",
+    // "app.datasegmentexport",
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
