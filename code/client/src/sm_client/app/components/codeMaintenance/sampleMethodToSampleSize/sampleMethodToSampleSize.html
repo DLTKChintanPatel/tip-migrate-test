@@ -1,15 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-7 col-sm-6">
-            <h4>{{ vm.vari[0].SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}<span ng-if="vm.domain.currentSelectedRecord">&nbsp;&mdash; {{vm.domain.currentSelectedRecord.planCode}}</span></h4>
+            <h4>{{ vari[0].SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}<span *ngIf="domain.currentSelectedRecord">&nbsp;&mdash; {{domain.currentSelectedRecord.planCode}}</span></h4>
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
-                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -17,40 +17,22 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_samplemethod_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUERY}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_samplemethod_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_samplemethod_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizelist" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_samplemethod_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizelist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_samplemethod_form" ng-attr-title="{{vm.vari[0].AQL_RELATION}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].AQL_RELATION}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_samplemethod_form" [attr.title]="vari[0].AQL_RELATION" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].AQL_RELATION}}
                 </a>
             </li>
         </ul>
         <ui-view></ui-view>
-    </div>
-</div>
-
-<!-- Warning -->
-<div class="modal" id="warningSampleMethodToSampleSize" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
     </div>
 </div>

@@ -1,0 +1,36 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface SrLetterDistribution extends DomainBase {
+    srLetterDistributionPk?: number;
+    distributionName?: string;
+    distributionDesc?: string;
+    businessUnit?: string;
+    rStatus?: string;
+    month?: string;
+    year?: string;
+    limitRating?: string;
+    includeMonth?: string;
+    useSupplier?: string;
+    setupType?: string;
+    reportOption?: string;
+    automateDistribution?: string;
+    revisedBy?: string;
+    dateRevised?: Date;
+    supplier?: string;
+    siteCode?: string;
+    supplierType?: string;
+    printGroup?: string;
+    mrpStatus?: string;
+    srCategory?: string;
+    qualOneMonth?: string;
+    qualThreeMonth?: string;
+    qualSixMonth?: string;
+    qualTwelveMonth?: string;
+    delOneMonth?: string;
+    delThreeMonth?: string;
+    delSixMonth?: string;
+    delTwelveMonth?: string;
+    overallOneMonth?: string;
+    overallThreeMonth?: string;
+    overallSixMonth?: string;
+    overallTwelveMonth?: string;
+}

@@ -19,6 +19,7 @@ import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.mode
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ReassignApqRequestDTO } from "../../common/dataservice/dto/reassignApqRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 @Injectable({
     providedIn: "root"
 })
@@ -114,5 +115,9 @@ export class AdvProductQualityService {
 
     getApqTaskPlanList ( request: ApqTaskPlanListRequestDTO ) {
         return this.angularDataService.getApqTaskPlanList( request ).pipe(map(result => result.body));
+    }
+
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
     }
 }

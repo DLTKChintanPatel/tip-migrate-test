@@ -82,11 +82,21 @@ import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/c
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
 import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
+import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
+import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
+import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
+import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
+import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
+import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
+import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
+import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
+import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
+
 
 @NgModule({
   imports: [
@@ -138,12 +148,12 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
- AmCommonCriteriaModule,
-  FmeProcessReportTypeModule,
+    AmCommonCriteriaModule,
+    FmeProcessReportTypeModule,
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
-  ComplaintHandlingModule,
+    ComplaintHandlingModule,
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
@@ -168,17 +178,27 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
     DmDepartmentToApprovalRelationModule,
     ProcessToCommonRelationModule,
     DmDepartmentToApprovalRelationModule,
-  SupplierManagementModule,
- CommodityToCommonRelationModule,
+    SupplierManagementModule,
+    CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    WorkOrderTravellerModule,
+    IpSkipLotModule,
     ProcedureToCommonRelationModule,
-RiDefaultCriteriaModule,
-RiDefaultCriteriaModule,
+    RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
-     MotdModule,
+    MotdModule,
+    WorkOrderTravellerModule,
+    // SampleMethodToSampleSizeModule,
+    InternalCustSerialNumRelModule,
+    RiMasterRelationModule,
+    TraceableBOMModule,
+    IpMasterRelationModule,
+    StatisticalProcessControlModule,
+    IPpartGroupToCommonRelationModule,
+    DataSegmentExportModule
   ],
   entryComponents: []
 })

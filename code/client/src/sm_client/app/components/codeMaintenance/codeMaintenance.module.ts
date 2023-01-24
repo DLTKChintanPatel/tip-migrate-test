@@ -120,6 +120,8 @@ import { WarehouseModule } from "./warehouse/warehouse.module";
 import { RepairOrderModule } from "./repairOrder/repairOrder.module";
 import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
 import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
+import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
+import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 
 
 
@@ -244,7 +246,9 @@ import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
     GtPmHistoryModule,
     RepairOrderModule,
     ExportLicenseModule,
-    PopupCodeSetupModule
+    PopupCodeSetupModule,
+    SampleMethodToSampleSizeModule,
+    ProgramToNotificationRelationModule,
   ],
   entryComponents: []
 })
