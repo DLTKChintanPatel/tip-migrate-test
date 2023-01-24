@@ -3,73 +3,73 @@
         <div class="col-xs-10">
             <div class="row">
                 <label>
-                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useDmTypeToCatRel', vm.domain.dmType.useDmTypeToCatRel);"
-                        ng-model="vm.domain.dmType.useDmTypeToCatRel"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION, 'Use_DM_Type_to_DM_Category_Relation', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:0')" />
-                    {{vm.vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION}}
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.setEditedDMType('useDmTypeToCatRel', domain.dmType.useDmTypeToCatRel);"
+                        [(ngModel)]="domain.dmType.useDmTypeToCatRel"
+                        (focus)="helpModalListener(vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION, 'Use_DM_Type_to_DM_Category_Relation', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:0')" />
+                    {{vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION}}
                 </label>
             </div>
             <div class="row">
                 <label>
-                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('appliesToDmViewer', vm.domain.dmType.appliesToDmViewer);"
-                        ng-model="vm.domain.dmType.appliesToDmViewer"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Type_Code_to_be_available', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:1')" />
-                    {{vm.vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN }}
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.setEditedDMType('appliesToDmViewer', domain.dmType.appliesToDmViewer);"
+                        [(ngModel)]="domain.dmType.appliesToDmViewer"
+                        (focus)="helpModalListener(vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Type_Code_to_be_available', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:1')" />
+                    {{vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN }}
                 </label>
             </div>
             <div class="row">
                 <label>
-                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useAsFillInTemplate', vm.domain.dmType.useAsFillInTemplate);"
-                        ng-model="vm.domain.dmType.useAsFillInTemplate"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS, 'Documents_To_Be_Used_As_Templates', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:2')" />
-                    {{vm.vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS}}
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.setEditedDMType('useAsFillInTemplate', domain.dmType.useAsFillInTemplate);"
+                        [(ngModel)]="domain.dmType.useAsFillInTemplate"
+                        (focus)="helpModalListener(vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS, 'Documents_To_Be_Used_As_Templates', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:2')" />
+                    {{vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS}}
                 </label>
             </div>
         </div>
     </div>
     <div class="form-group form-group-sm">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED}}">{{vm.vari[0].REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED}}</legend>
+            <legend class="scheduler-border" title="{{vari[0].REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED}}">{{vari[0].REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED}}</legend>
             <div class="row equal-margin">
                 <div class="col-xs-8">
                     <div class="row">
                         <div class="col-xs-5">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_WE }}">{{vm.vari[0].STATUS_WE}}</legend>
+                                <legend class="scheduler-border" title="{{vari[0].STATUS_WE }}">{{vari[0].STATUS_WE}}</legend>
                                 <label>
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.setEditedDMType('identifierValidate', vm.domain.dmType.identifierValidate);"
-                                        ng-model="vm.domain.dmType.identifierValidate"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].IDENTIFIER, 'Identifier', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:3')" />
-                                    {{vm.vari[0].IDENTIFIER}}
+                                        [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="domain.setEditedDMType('identifierValidate', domain.dmType.identifierValidate);"
+                                        [(ngModel)]="domain.dmType.identifierValidate"
+                                        (focus)="helpModalListener(vari[0].IDENTIFIER, 'Identifier', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:3')" />
+                                    {{vari[0].IDENTIFIER}}
                                 </label><br>
                                 <label>
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.setEditedDMType('titleValidate', vm.domain.dmType.titleValidate);"
-                                        ng-model="vm.domain.dmType.titleValidate"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:4')" />
-                                    {{vm.vari[0].TITLE}}
+                                        [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="domain.setEditedDMType('titleValidate', domain.dmType.titleValidate);"
+                                        [(ngModel)]="domain.dmType.titleValidate"
+                                        (focus)="helpModalListener(vari[0].TITLE, 'Title', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:4')" />
+                                    {{vari[0].TITLE}}
                                 </label><br>
                                 <label>
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.setEditedDMType('referencedocValidate', vm.domain.dmType.referencedocValidate);"
-                                        ng-model="vm.domain.dmType.referencedocValidate"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_DOCUMENT, 'Reference_Document', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:5')" />
-                                    {{vm.vari[0].REFERENCE_DOCUMENT}}
+                                        [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="domain.setEditedDMType('referencedocValidate', domain.dmType.referencedocValidate);"
+                                        [(ngModel)]="domain.dmType.referencedocValidate"
+                                        (focus)="helpModalListener(vari[0].REFERENCE_DOCUMENT, 'Reference_Document', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:5')" />
+                                    {{vari[0].REFERENCE_DOCUMENT}}
                                 </label><br>
                                 <label>
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.setEditedDMType('documentrevValidate', vm.domain.dmType.documentrevValidate);"
-                                        ng-model="vm.domain.dmType.documentrevValidate"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_REVISION, 'Document_Revision', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:6')" />
-                                    {{vm.vari[0].DOCUMENT_REVISION}}
+                                        [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="domain.setEditedDMType('documentrevValidate', domain.dmType.documentrevValidate);"
+                                        [(ngModel)]="domain.dmType.documentrevValidate"
+                                        (focus)="helpModalListener(vari[0].DOCUMENT_REVISION, 'Document_Revision', 'f7cffd898e3c6f6720e4363413d9152663cf64cf890be03bec8ced1931d934f9:6')" />
+                                    {{vari[0].DOCUMENT_REVISION}}
                                 </label>
                             </fieldset>
                         </div>
@@ -77,23 +77,5 @@
                 </div>
             </div>
         </fieldset>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="moduleCodeUsageWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
-                    ng-click="vm.preventWarningMessageClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
     </div>
 </div>

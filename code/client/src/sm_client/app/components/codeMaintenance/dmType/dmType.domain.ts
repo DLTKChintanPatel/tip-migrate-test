@@ -18,6 +18,9 @@ export type NcTypeDomainEventTypes =
 export interface ExtendedDmType extends Omit<DmTypeHist, "revisionDate"> {
     revisionDate?: string|Date;
     requireCompleteCmRecord?: string;
+    isAttachmentModified?: string;
+    isCommentRevised?: string;
+    commentsStringMtsn?: string;
 }
 
 @Injectable({

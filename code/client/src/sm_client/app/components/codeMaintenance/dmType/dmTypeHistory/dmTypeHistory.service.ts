@@ -1,18 +1,32 @@
-// LINT_TAG 8208B76EE61C8DB3FE170E29CBAB8AE6DC87A34B27EA68F1CB78EDB8B43D5D2F
-'use strict';
+import { map } from 'rxjs/operators';
 import $log from 'hlog';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DmTypeHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
-class dmTypeHistoryService {
-    constructor (dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+export class DmTypeHistoryService {
+    constructor (private angularDataService: AngularDataService) {
     }
 
-    dmTypeHistoryList(request){
-        return this.dataService.dmTypeHistoryList(request).then(result => result.data);
+    getDmTypeHistoryList(request: DmTypeHistoryRequestDTO){
+        return this.angularDataService.getDmTypeHistoryList(request).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getMemo ( request: MemoRequestDTO ) {
+        return this.angularDataService.getMemo( request ).pipe(
+            map(response => response.body)
+        );
     }
 
     getDMTypeHistoryListGridColumns(lang){
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'revision',
@@ -227,11 +241,4 @@ class dmTypeHistoryService {
         ];
         return columns;
     }
-
-    static factory (dataService) {
-        return new dmTypeHistoryService(dataService);
-    }
 }
-
-dmTypeHistoryService.factory.$inject = ['dataService'];
-export default dmTypeHistoryService;

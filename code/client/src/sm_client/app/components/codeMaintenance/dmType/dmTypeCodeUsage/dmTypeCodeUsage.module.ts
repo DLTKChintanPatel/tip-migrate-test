@@ -1,0 +1,23 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DmTypeCodeUsage } from "./dmTypeCodeUsage.component";
+import { dmTypeCodeUsageState } from "./dmTypeCodeUsage.state";
+
+@NgModule({
+    imports: [
+      CommonModule,
+      FormsModule,
+      UIRouterModule.forChild({
+        states: [
+            dmTypeCodeUsageState
+        ]
+      })
+    ],
+    declarations: [ DmTypeCodeUsage ],
+  })
+  class DmTypeCodeUsageModule { }
+  
+  export { DmTypeCodeUsageModule };
+  
