@@ -1468,6 +1468,12 @@ import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionL
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
+import { ChReverseRequestDTO } from './dto/chReverseRequestDTO.model';
+import { ChSubscriptionListRequestDTO } from './dto/chSubscriptionListRequestDTO.model';
+import { ChSubscriptionListResponseDTO } from './dto/chSubscriptionListResponseDTO.model';
+import { ChSubscriptionUpdateRequestDTO } from './dto/chSubscriptionUpdateRequestDTO.model';
+import { ChSubscriptionSaveRequestDTO } from './dto/chSubscriptionSaveRequestDTO.model';
+import { ChSubscriptionDeleteRequestDTO } from './dto/chSubscriptionDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6161,7 +6167,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<TCMInventoryPartResponseDTO>('tcm/getAdditionalPartData', params);
     }
 
-    validatePoData(params: TCMInventoryPoValidationDTO) {
+    validatePoData(params: TCMInventoryPoValidationDTO) {   
         return this.doPut<TCMInventoryValidatePoResponseDTO>('tcm/validatePoData', params);
     }
 
@@ -6172,6 +6178,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getDataSegmentExportListing(params: QueryRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
+
     saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
         return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
     }
@@ -6180,4 +6187,24 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<GtTypeRespDTO>('gt/getGtType', params);
     }
 
+    reverseCh(params: ChReverseRequestDTO) {
+        return this.doPut<BaseDTO>('ch/reverse', params);
+    }
+
+    getChSubscriptionList(params: ChSubscriptionListRequestDTO) {
+        return this.doPut<ChSubscriptionListResponseDTO>('subscription/getChSubscriptionList', params);
+    }
+
+    updateChSubscriptionRelation(params: ChSubscriptionUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/updateChSubscriptionRelation', params);
+    }
+
+    saveChSubscriptionRelation(params: ChSubscriptionSaveRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/saveChSubscriptionRelation', params);
+    }
+
+    deleteChSubscriptionRelation(params: ChSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteChSubscriptionRelation', params);
+    }
 }
+

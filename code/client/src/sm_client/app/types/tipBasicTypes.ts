@@ -14,3 +14,8 @@ export type SupplierRestrictionObj = {
 }
 
 export type TipTriStateCheckbox = true | false | undefined;
+
+export type TipPair<T, K> = {
+    left: T;
+    right: K;
+}
