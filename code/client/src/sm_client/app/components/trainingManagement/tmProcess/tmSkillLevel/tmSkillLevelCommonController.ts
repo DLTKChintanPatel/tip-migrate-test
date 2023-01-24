@@ -38,7 +38,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         super.onInit();
         if(lodash.isEmpty(this.domain.startMs)) {
             this.domain.startMs = this.angularDataService.getStartMs();
-        }
+        };
         this.domain.allAttachmentBarComponents = [];
         this.getSetupParams();
     }
@@ -97,6 +97,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                     if ( response.message ) {
                         this.handleValidationErrors(response.message);
                     } else {
+                        this.domain.clearFlags();
                         let index = -1;
                         if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
                             index = this.domain.originalGridData.findIndex(row => row.skillLevel == this.domain.currentSelectedRecord.skillLevel 

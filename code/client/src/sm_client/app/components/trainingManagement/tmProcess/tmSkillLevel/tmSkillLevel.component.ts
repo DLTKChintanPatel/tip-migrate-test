@@ -9,7 +9,7 @@ import {TmSkillLevelDomain} from './tmSkillLevel.domain';
 import { DeleteOrReactivateEventPayload, TmSkillLevelCommonController } from './tmSkillLevelCommonController';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
 import { SkillLevelHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelHistoryResponseDTO.model';
@@ -65,6 +65,14 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         this.subscribeToEventQueueService(this.domain, "DATA_DELETED_OR_REACTIVATED", (event) => {
             let payload: DeleteOrReactivateEventPayload = event.payload;
             this.deleteOrReactivateSelectedRecord(payload.isReactivating);
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+            this.saveDataToDb(false, false);
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.cancelEdit();
         });
     }
 

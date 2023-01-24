@@ -9,6 +9,10 @@ import { DxCheckBoxModule, DxHtmlEditorModule, DxTextBoxModule } from 'devextrem
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { TmSkillLevelTraining } from './tmSkillLevelTraining.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { SkillClassificationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillClassificationFindForm/skillClassificationFindForm.module';
+import { TrainingTypeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/trainingTypeFindForm/trainingTypeFindForm.module';
+import { CourseTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.module';
 
 @NgModule({
   imports: [
@@ -21,6 +25,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     TipAttachmentBarModule,
     GenericCodeMaintenanceFormViewModule,
     GridModule,
+    SkillLevelFindFormModule,
+    SkillClassificationFindFormModule,
+    TrainingTypeFindFormModule,
+    CourseTemplateFindFormModule,
     UIRouterModule.forChild({
       states: [
         tmSkillLevelTrainingState

@@ -46,8 +46,6 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].TRAINING_TYPE_CODE" >{{vari[0].TRAINING_TYPE_CODE}} </label>  
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <!--ng-options="x.id as x.name for x in trainingTypeCodeArray" -->
-                    <!--TODO: Chinmoy: Check while testing-->
                     <select [(ngModel)]="domain.currentSelectedRecord.trainingTypeCode" class="form-control"  [disabled]="isTmSkillLevelViewOnly()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].TRAINING_TYPE_CODE, 'Training_Type_Code', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:4')">
                         <option *ngFor="let typeCode of trainingTypeCodeArray" [value]="typeCode.id">
                             {{typeCode.name}}
@@ -131,7 +129,6 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DURATION_TYPE" >{{vari[0].DURATION_TYPE}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <!--ng-options="x.id as x.name for x in durationTypeArray"-->
                                 <select [(ngModel)]="domain.currentSelectedRecord.initTrainingFreqType" class="form-control"   [disabled]="isTmSkillLevelViewOnly()" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DURATION_TYPE, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:13')">
                                     <option *ngFor="let durationType of durationTypeArray" [value]="durationType.id">
                                         {{durationType.name}}
@@ -178,7 +175,11 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DURATION_TYPE" >{{vari[0].DURATION_TYPE}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <select [(ngModel)]="domain.currentSelectedRecord.refreshFreqType" class="form-control" ng-options="x.id as x.name for x in durationTypeArray" [disabled]="isTmSkillLevelViewOnly()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].DURATION_TYPE, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:17')"></select>
+                                <select [(ngModel)]="domain.currentSelectedRecord.refreshFreqType" class="form-control"   [disabled]="isTmSkillLevelViewOnly()" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DURATION_TYPE, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:13')">
+                                    <option *ngFor="let durationType of durationTypeArray" [value]="durationType.id">
+                                        {{durationType.name}}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

@@ -19,7 +19,7 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import lodash from 'lodash';
 
 @Component({
     selector: 'tm-skill-level-detail',
@@ -57,9 +57,6 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
             this.createNewRecord();
-        });
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            this.saveDataToDb(false, false);
         });
     }
 
@@ -145,6 +142,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
     loadData() {
         if (this.domain.currentSelectedRecord) {
+            this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.dateModified = this.domain.currentSelectedRecord.dateModified ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateModified) : null;
         }
         this.loadCommentData();
