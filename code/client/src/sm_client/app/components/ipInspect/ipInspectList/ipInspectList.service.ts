@@ -1,19 +1,29 @@
 // LINT_TAG E9D4112343945CE370978CE132F27249D71BC5D45B61C532D107421DCF0EE60F
 'use strict';
 import $log from 'hlog';
+import {Injectable} from "@angular/core";
+import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
+import {map} from "rxjs/operators";
+import {InspectListRequestDTO} from "../../../common/dataservice/dto/inspectListRequestDTO.model";
+import {QueryRequestDTO} from "../../../common/dataservice/dto/queryRequestDTO.model";
+@Injectable({
+    providedIn: 'root',
+})
+export class ipInspectListService {
+    constructor ( public angularDataService: AngularDataService) {}
 
-class ipInspectListService {
-    constructor ( dataService ) {
-        $log.info( "ipInspectListService" );
-        this.dataService = dataService;
+    getIpInspectionListing ( params: InspectListRequestDTO ) {
+       // return this.dataService.getIpInspectList( params ).then( result => result.data );
+        return this.angularDataService.getIpInspectList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getIpInspectionListing ( params ) {
-        return this.dataService.getIpInspectList( params ).then( result => result.data );
-    }
-
-    queryIpList(params) {
-        return this.dataService.queryIPInspectList( params ).then( result => result.data );
+    queryIpList(params: QueryRequestDTO) {
+       // return this.dataService.queryIPInspectList( params ).then( result => result.data );
+        return this.angularDataService.queryIPInspectList(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getIpInspectListColumns ( lang ) {
@@ -315,10 +325,5 @@ class ipInspectListService {
         ];
     }
 
-    static factory ( dataService ) {
-        return new ipInspectListService( dataService );
-    }
 }
 
-ipInspectListService.factory.$inject = [ 'dataService' ];
-export default ipInspectListService;

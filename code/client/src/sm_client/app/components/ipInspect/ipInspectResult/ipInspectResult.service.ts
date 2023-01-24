@@ -1,85 +1,161 @@
 // LINT_TAG 9F8C2F13E54ED86909D934F39BF6AB6D3C141C8C2310053B7092D18F116B1439
 'use strict';
 import $log from 'hlog';
+import { Injectable } from "@angular/core";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { map } from "rxjs/operators";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import {GetTotalNcQtyForLinkedNCRequestDTO} from "../../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import {IpNcHistoryRequestDTO} from "../../../common/dataservice/dto/ipNcHistoryRequestDTO.model";
+import {NonconformListByWorkorderRequestDTO} from "../../../common/dataservice/dto/nonconformListByWorkorderRequestDTO.model";
+import {NonconformListRequestDTO} from "../../../common/dataservice/dto/nonconformListRequestDTO.model";
+import {SaveInspectionRowRequestDTO} from "../../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
+import {TcBOMUpperRequestDTO} from "../../../common/dataservice/dto/tcBOMUpperRequestDTO.model";
+import {UpperLowerPartRevRequestDTO} from "../../../common/dataservice/dto/upperLowerPartRevRequestDTO.model";
+import {TcGetLowerRequestDTO} from "../../../common/dataservice/dto/tcGetLowerRequestDTO.model";
+import {NonconformanceListRequestDTO} from "../../../common/dataservice/dto/nonconformanceListRequestDTO.model";
+import {NcTypeRequestDTO} from "../../../common/dataservice/dto/ncTypeRequestDTO.model";
+import {SpcSetupListRequestDTO} from "../../../common/dataservice/dto/spcSetupListRequestDTO.model";
+import {SpcNumResultsRegisterRequestDTO} from "../../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
+import {SaveLabelDataRequestDTO} from "../../../common/dataservice/dto/saveLabelDataRequestDTO.model";
+import {NcWorkflowHoldStatusRequestDTO} from "../../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import {IPInspectionTraceHistRequestDTO} from "../../../common/dataservice/dto/iPInspectionTraceHistRequestDTO.model";
+import {SpcSessionUpdateRequestDTO} from "../../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
+import {TcCreateRequestDTO} from "../../../common/dataservice/dto/tcCreateRequestDTO.model";
+@Injectable({
+    providedIn: 'root',
+})
+export class ipInspectResultService {
+    constructor ( public angularDataService: AngularDataService) {}
 
-class ipInspectResultService {
-    constructor ( dataService, $q ) {
-        this.dataService = dataService;
-        this.$q = $q;
+    getIpMemoText ( request: MemoRequestDTO ) {
+        //return this.dataService.getMemoText( request ).then( result => result.data );
+        return this.angularDataService.getMemoText(request).pipe(
+            map(response => response.body)
+        );
     }
 
-    getIpMemoText ( request ) {
-        return this.dataService.getMemoText( request ).then( result => result.data );
+    getTotalNcQtyForLinkedNC ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+       // return this.dataService.getTotalNcQtyForLinkedNC( params ).then( data => data.data );
+        return this.angularDataService.getTotalNcQtyForLinkedNC(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getTotalNcQtyForLinkedNC ( params ) {
-        return this.dataService.getTotalNcQtyForLinkedNC( params ).then( data => data.data );
+    getIpNcHistory ( params: IpNcHistoryRequestDTO ) {
+        //return this.dataService.getIpNcHistory( params ).then( data => data.data );
+        return this.angularDataService.getIpNcHistory(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getIpNcHistory ( params ) {
-        return this.dataService.getIpNcHistory( params ).then( data => data.data );
+    getNonconformListByWorkorder ( params: NonconformListByWorkorderRequestDTO ) {
+        //return this.dataService.getNonconformListByWorkorder( params ).then( data => data.data );
+        return this.angularDataService.getNonconformListByWorkorder(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getNonconformListByWorkorder ( params ) {
-        return this.dataService.getNonconformListByWorkorder( params ).then( data => data.data );
+    getNonconformList ( params: NonconformListRequestDTO ) {
+        //return this.dataService.getNonconformList( params ).then( data => data.data );
+        return this.angularDataService.getNonconformList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getNonconformList ( params ) {
-        return this.dataService.getNonconformList( params ).then( data => data.data );
+    ipInspectionSave ( request: SaveInspectionRowRequestDTO ) {
+        //return this.dataService.ipInspectionSave( request ).then( result => result.data );
+        return this.angularDataService.ipInspectionSave(request).pipe(
+            map(response => response.body)
+        );
+
     }
 
-    ipInspectionSave ( request ) {
-        return this.dataService.ipInspectionSave( request ).then( result => result.data );
+    getTraceableBOMUpper ( params: TcBOMUpperRequestDTO ) {
+        //return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+        return this.angularDataService.getTraceableBOMUpper(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getTraceableBOMUpper ( params ) {
-        return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+    getConfigurationPartRev ( params: UpperLowerPartRevRequestDTO ) {
+        //return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+        return this.angularDataService.getConfigurationPartRev(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getConfigurationPartRev ( params ) {
-        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
-    }
-
-    getConfigurationForNonTraceableIP ( params ) {
-        return this.dataService.getConfigurationForNonTraceableIP( params ).then ( data => data.data );
+    getConfigurationForNonTraceableIP ( params:TcGetLowerRequestDTO ) {
+        //return this.dataService.getConfigurationForNonTraceableIP( params ).then ( data => data.data );
+        return this.angularDataService.getConfigurationForNonTraceableIP(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getOpenNcData ( orderNum, serialNumber, businessUnit ) {
-        var deferred = this.$q.defer();
-        this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
-            deferred.resolve( response.data );
-        } );
-        return deferred.promise;
+        // var deferred = this.$q.defer();
+        // this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
+        //     deferred.resolve( response.data );
+        // } );
+        // return deferred.promise;
+        let params: NonconformanceListRequestDTO = {
+            "orderNum": orderNum,
+            "serialNumber": serialNumber,
+            "businessUnit": businessUnit,
+            "masterBusinessUnit": this.angularDataService.getUser().getUserData().masterBusinessUnit // to do
+        }
+        return this.angularDataService.getOpenNcData(params).pipe(
+            map(response => response.body)
+        );
+
     }
 
     getNcTypeList ( modLinkFrom, typeSrClass ) {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
+        let userData = this.angularDataService.getUser().getUserData();
+        let params: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
             "modLinkFrom":  modLinkFrom,
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
-        return this.dataService.getNcTypeList( request ).then( result => result.data );
+        //return this.dataService.getNcTypeList( request ).then( result => result.data );
+        return this.angularDataService.getNcTypeList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    saveOrUpdateSpcSession(request) {
-        return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
+    saveOrUpdateSpcSession(params: SpcSessionUpdateRequestDTO) {
+        //return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
+        return this.angularDataService.saveOrUpdateSpcSession(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    registerSpcNumResults(request) {
-        return this.dataService.registerSpcNumResults(request).then(result => result.data);
+    registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
+       //return this.dataService.registerSpcNumResults(request).then(result => result.data);
+        return this.angularDataService.registerSpcNumResults(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getSpcSetup(request) {
-        return this.dataService.getSpcSetup(request).then(result => result.data);
+    getSpcSetup(params: SpcSetupListRequestDTO) {
+       //return this.dataService.getSpcSetup(request).then(result => result.data);
+        return this.angularDataService.getSpcSetup(params).pipe(
+            map(response => response.body)
+        );
+    }
+// to do(arman) -- method is not found in DataService.js
+    listSpcCriteria(params: ) {
+        //return this.dataService.listCriteria(request).then(result => result.data);
+        return this.angularDataService.listCriteria(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    listSpcCriteria(request) {
-        return this.dataService.listCriteria(request).then(result => result.data);
-    }
-
-    saveLabelData(request) {
-        return this.dataService.saveLabelData(request).then(result => result.data);
+    saveLabelData(params: SaveLabelDataRequestDTO) {
+        // return this.dataService.saveLabelData(request).then(result => result.data);
+        return this.angularDataService.saveLabelData(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getDispositionListColumns ( lang, self, $scope, $compile ) {
@@ -319,8 +395,11 @@ class ipInspectResultService {
         ];
     }
 
-    createTc ( params ) {
-        return this.dataService.createTc( params ).then ( data => data.data );
+    createTc ( params: TcCreateRequestDTO ) {
+        //return this.dataService.createTc( params ).then ( data => data.data );
+        return this.angularDataService.createTc(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getTraceHistoryGridColumns(lang) {
@@ -540,18 +619,19 @@ class ipInspectResultService {
         return tccTopView;
     }
 
-    getTraceHistoryList(params) {
-        return this.dataService.getTraceHistoryList(params).then(result => result.data);
+    getTraceHistoryList(params: IPInspectionTraceHistRequestDTO) {
+        //return this.dataService.getTraceHistoryList(params).then(result => result.data);
+        return this.angularDataService.getTraceHistoryList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    checkSerialsForNcHoldStatus ( request ) {
-        return this.dataService.checkSerialsForNcHoldStatus( request ).then( result => result.data );
+    checkSerialsForNcHoldStatus ( params: NcWorkflowHoldStatusRequestDTO ) {
+        //return this.dataService.checkSerialsForNcHoldStatus( request ).then( result => result.data );
+        return this.angularDataService.checkSerialsForNcHoldStatus(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    static factory ( dataService, $q ) {
-        return new ipInspectResultService( dataService, $q );
-    }
 }
 
-ipInspectResultService.factory.$inject = [ 'dataService', '$q' ];
-export default ipInspectResultService;

@@ -1,44 +1,107 @@
 // LINT_TAG C2C7D68C4D2BFD927C4B738B2F9ECD6746DA8F455AEB4F9B56E245307DC5DE6A
 'use strict';
 import $log from 'hlog';
+import { Injectable } from "@angular/core";
+import {IpFaiDetaillistRequestDTO} from "../../../common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
+import {map} from "rxjs/operators";
+import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
+import {AttachmentRequestDTO} from "../../../common/dataservice/dto/attachmentRequestDTO.model";
+import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
+import {InsertCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/insertCommonCriteriaRequestDTO.model";
+import {DeleteInspectionRowRequestDTO} from "../../../common/dataservice/dto/deleteInspectionRowRequestDTO.model";
+import {ActionCodeListRequestDTO} from "../../../common/dataservice/dto/actionCodeListRequestDTO.model";
+import {FindingCodeListRequestDTO} from "../../../common/dataservice/dto/findingCodeListRequestDTO.model";
+import {firstValueFrom} from "../../../utils/observableUtils";
+import {IpToolUsageDTO} from "../../../common/dataservice/dto/ipToolUsageDTO.model";
+import {SaveInspectionRowRequestDTO} from "../../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
+import {SingleCommonCriteriaLookupRequestDTO} from "../../../common/dataservice/dto/singleCommonCriteriaLookupRequestDTO.model";
+import {AddCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/addCommonCriteriaRequestDTO.model";
+import {FindFormIpCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
+import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/dto/saveIpNumCustDataCalcHistRequestDTO.model";
+import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
+@Injectable({
+    providedIn: 'root',
+})
+export  class ipInspectInspectService {
+    constructor ( public angularDataService: AngularDataService) {}
 
-class ipInspectInspectService {
-    constructor(dataService, $q) {
-        this.dataService = dataService;
-        this.$q = $q;
+
+
+    getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
+        return this.angularDataService.getIpFaiDetailList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getIpFaiDetailList(request) {
-        return this.dataService.getIpFaiDetailList(request).then(result => result.data);
+
+
+    getIpMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getIpMemoText(request) {
-        return this.dataService.getMemoText(request).then(result => result.data);
+
+
+    getAttachment(params: AttachmentRequestDTO) {
+        return this.angularDataService.getAttachment(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getAttachment(request) {
-        return this.dataService.getAttachment(request).then(result => result.data);
+    // getMemoHistText(params) {
+    //     return this.dataService.getMemoHistText(params).then(data => data.data);
+    // }
+
+    getMemoHistText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemoHistText(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getMemoHistText(params) {
-        return this.dataService.getMemoHistText(params).then(data => data.data);
+    // ipInsertCommonCriteria(params) {
+    //     return this.dataService.ipInsertCommonCriteria(params).then(data => data.data);
+    // }
+
+    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
+        return this.angularDataService.ipInsertCommonCriteria(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    ipInsertCommonCriteria(params) {
-        return this.dataService.ipInsertCommonCriteria(params).then(data => data.data);
+    // ipDeleteCriteria(params) {
+    //     return this.dataService.ipDeleteCriteria(params).then(data => data.data);
+    // }
+
+    ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
+        return this.angularDataService.ipDeleteCriteria(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    ipDeleteCriteria(params) {
-        return this.dataService.ipDeleteCriteria(params).then(data => data.data);
+
+    // listActionCodes(params) {  //implemented
+    //     return this.dataService.listActionCodes(params).then(result => result.data);
+    // }
+
+    listActionCodes(params: ActionCodeListRequestDTO) {
+        return this.angularDataService.listActionCodes(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    listActionCodes(params) {
-        return this.dataService.listActionCodes(params).then(result => result.data);
+    // listFindingCodes(params) { // implemented
+    //     return this.dataService.listFindingCodes(params).then(result => result.data);
+    // }
+
+
+    listFindingCodes(params: FindingCodeListRequestDTO) {
+        return this.angularDataService.getFindingCodeList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    listFindingCodes(params) {
-        return this.dataService.listFindingCodes(params).then(result => result.data);
-    }
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
         var deferred = this.$q.defer();
@@ -65,8 +128,8 @@ class ipInspectInspectService {
     }
 
     doToolValidation(toolNum, gageValidate, lang) {
-        //call server to validate tool and skill.
-        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result => {
+        //have to check later(arman)
+        return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( result => {
             let message = lang[result.data.message] ? lang[result.data.message] : result.data.message;
             return { "validated": result.data.validated, "message": message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
         });
@@ -98,9 +161,16 @@ class ipInspectInspectService {
             }
         });
     }
-    saveTool(ipToolUsageRec) {
-        return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);
+    // saveTool(ipToolUsageRec) {
+    //     return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);
+    // }
+
+    saveTool(params: IpToolUsageDTO) {
+        return this.angularDataService.ipSaveTool(params).pipe(
+            map(response => response.body)
+        );
     }
+
 
     deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
@@ -119,7 +189,10 @@ class ipInspectInspectService {
             }
         }
         if (index > -1) {
-            this.dataService.ipDeleteTool(ipToolUsageData[index]); //Delete from database.
+            //this.dataService.ipDeleteTool(ipToolUsageData[index]); //Delete from database.
+            this.angularDataService.ipDeleteTool(ipToolUsageData[index]).pipe(
+                map(response => response.body)
+            );
             ipToolUsageData.splice(index, 1); //Delete tool from tool storage array.
         }
     }
@@ -734,42 +807,64 @@ class ipInspectInspectService {
         ];
     }
 
-    ipInspectionSave(request) {
-        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    // ipInspectionSave(request) {
+    //     return this.dataService.ipInspectionSave(request).then(result => result.data);
+    // }
+
+    ipInspectionSave(request: SaveInspectionRowRequestDTO) {
+        this.angularDataService.ipInspectionSave(request).pipe(
+            map(response => response.body)
+        );
     }
 
-    getSingleCommonCriteriaLookup(params) {
-        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    getSingleCommonCriteriaLookup(params: SingleCommonCriteriaLookupRequestDTO) {
+        //return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+        this.angularDataService.getSingleCommonCriteriaLookup(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    setInsertCommonCriteria(params) {
-        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    setInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
+       // return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+        this.angularDataService.setInsertCommonCriteria(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    addIpCommonCriteria(params) {
-        return this.dataService.addIpCommonCriteria(params).then(result => result.data);
+    addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
+       // return this.dataService.addIpCommonCriteria(params).then(result => result.data);
+        this.angularDataService.addIpCommonCriteria(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    findCommonCriteriaIpList(params) {
-        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+    findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
+        //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+        this.angularDataService.findCommonCriteriaIpList(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getCustomDataCalcRunTimeData(params) {
-        return this.dataService.getCustomDataCalcRunTimeData( params ).then(result => result.data);
+    getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
+        //return this.dataService.getCustomDataCalcRunTimeData( params ).then(result => result.data);
+        this.angularDataService.getCustomDataCalcRunTimeData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    saveIpNumCustomDataCalcHist(params) {
-        return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
+    saveIpNumCustomDataCalcHist(params: SaveIpNumCustDataCalcHistRequestDTO) {
+        //return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
+        this.angularDataService.saveIpNumCustomDataCalcHist(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    modifyBlankIpCriteria(params) {
-        return this.dataService.modifyBlankIpCriteria(params).then(result => result.data);
+    modifyBlankIpCriteria(params: IpBlankCritRequestDTO) {
+        //return this.dataService.modifyBlankIpCriteria(params).then(result => result.data);
+        this.angularDataService.modifyBlankIpCriteria(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    static factory ( dataService, $q ) {
-        return new ipInspectInspectService( dataService, $q );
-    }
 }
 
-ipInspectInspectService.factory.$inject = [ 'dataService', '$q' ];
-export default ipInspectInspectService;

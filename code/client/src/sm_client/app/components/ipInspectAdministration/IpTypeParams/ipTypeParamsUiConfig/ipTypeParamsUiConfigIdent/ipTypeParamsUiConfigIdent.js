@@ -5,7 +5,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import ipInspectIdentService from '../../../../ipInspect/ipInspectIdent/ipInspectIdent.svc';
-import controller from '../../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
+import controller from '../../../../ipInspect/ipInspectIdent/ipInspectIdent.component';
 import template from '../../../../ipInspect/ipInspectIdent/ipInspectIdent.html-modified.js';
 
 let ipInspectUiConfigIdentificationComponent = function() {

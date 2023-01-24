@@ -1407,6 +1407,53 @@ import { GProcessCodeByOperationRequestDTO } from './dto/gProcessCodeByOperation
 import { GProcessCodeResponseDTO } from './dto/gProcessCodeResponseDTO.model';
 import { IpCheckSkipLotRecordRequestDTO } from './dto/ipCheckSkipLotRecordRequestDTO.model';
 import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
+import {IPInspectionResponseDTO} from "./dto/IPInspectionResponseDTO.model";
+import {IpFaiDetaillistRequestDTO} from "./dto/ipFaiDetaillistRequestDTO.model";
+import {IpFaiDetaillistResponseDTO} from "./dto/ipFaiDetaillistResponseDTO.model";
+import {AttachmentRequestDTO} from "./dto/attachmentRequestDTO.model";
+import {InsertCommonCriteriaRequestDTO} from "./dto/insertCommonCriteriaRequestDTO.model";
+import {InsertCommonCriteriaResponseDTO} from "./dto/insertCommonCriteriaResponseDTO.model";
+import {DeleteInspectionRowRequestDTO} from "./dto/deleteInspectionRowRequestDTO.model";
+import {ToolNumberEnteredValidateResponseDTO} from "./dto/toolNumberEnteredValidateResponseDTO.model";
+import {ToolNumberEnteredValidateRequestDTO} from "./dto/toolNumberEnteredValidateRequestDTO.model";
+import {IpToolUsageDTO} from "./dto/ipToolUsageDTO.model";
+import {IpToolUsageSaveResponseDTO} from "./dto/ipToolUsageSaveResponseDTO.model";
+import {SaveInspectionRowRequestDTO} from "./dto/saveInspectionRowRequestDTO.model";
+import {SingleCommonCriteriaLookupRequestDTO} from "./dto/singleCommonCriteriaLookupRequestDTO.model";
+import {SingleCommonCriteriaLookupResponseDTO} from "./dto/singleCommonCriteriaLookupResponseDTO.model";
+import {AddCommonCriteriaRequestDTO} from "./dto/addCommonCriteriaRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataRequestDTO} from "./dto/getCustomDataCalcRunTimeDataRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataResponseDTO} from "./dto/getCustomDataCalcRunTimeDataResponseDTO.model";
+import {SaveIpNumCustDataCalcHistRequestDTO} from "./dto/saveIpNumCustDataCalcHistRequestDTO.model";
+import {SaveIpNumCustDataCalcHistResponseDTO} from "./dto/saveIpNumCustDataCalcHistResponseDTO.model";
+import {IpBlankCritRequestDTO} from "./dto/ipBlankCritRequestDTO.model";
+import {IpCriteriaListResponseDTO} from "./dto/ipCriteriaListResponseDTO.model";
+import {InspectListRequestDTO} from "./dto/inspectListRequestDTO.model";
+import {InspectListResponseDTO} from "./dto/inspectListResponseDTO.model";
+import {GetTotalNcQtyForLinkedNCRequestDTO} from "./dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import {GetTotalNcQtyForLinkedNCResponseDTO} from "./dto/getTotalNcQtyForLinkedNCResponseDTO.model";
+import {IpNcHistoryRequestDTO} from "./dto/ipNcHistoryRequestDTO.model";
+import {IpNcHistoryResponseDTO} from "./dto/ipNcHistoryResponseDTO.model";
+import {NonconformListByWorkorderRequestDTO} from "./dto/nonconformListByWorkorderRequestDTO.model";
+import {NonconformListRequestDTO} from "./dto/nonconformListRequestDTO.model";
+import {UpperLowerPartRevRequestDTO} from "./dto/upperLowerPartRevRequestDTO.model";
+import {NonconformListByWorkorderResponseDTO} from "./dto/nonconformListByWorkorderResponseDTO.model";
+import {UpperLowerPartRevResponseDTO} from "./dto/upperLowerPartRevResponseDTO.model";
+import {TcGetResponseDTO} from "./dto/tcGetResponseDTO.model";
+import {TcGetLowerRequestDTO} from "./dto/tcGetLowerRequestDTO.model";
+import NonconformanceListRequestDto from "./dataTransferObject/nonconformanceListRequestDto";
+import {NonconformanceListRequestDTO} from "./dto/nonconformanceListRequestDTO.model";
+import {NonconformanceListResponseDTO} from "./dto/nonconformanceListResponseDTO.model";
+import {SpcSetupListRequestDTO} from "./dto/spcSetupListRequestDTO.model";
+import {SpcSetupListResponseDTO} from "./dto/spcSetupListResponseDTO.model";
+import {SpcNumResultsRegisterResponseDTO} from "./dto/spcNumResultsRegisterResponseDTO.model";
+import {IPInspectionTraceHistListResponseDTO} from "./dto/iPInspectionTraceHistListResponseDTO.model";
+import {SpcNumResultsRegisterRequestDTO} from "./dto/spcNumResultsRegisterRequestDTO.model";
+import {IPInspectionTraceHistRequestDTO} from "./dto/iPInspectionTraceHistRequestDTO.model";
+import {SpcSessionUpdateResponseDTO} from "./dto/spcSessionUpdateResponseDTO.model";
+import {TcCreateResponseDTO} from "./dto/tcCreateResponseDTO.model";
+import {SpcSessionUpdateRequestDTO} from "./dto/spcSessionUpdateRequestDTO.model";
+import {TcCreateRequestDTO} from "./dto/tcCreateRequestDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -5929,5 +5976,138 @@ export class AngularDataService {
     ipCheckSkipLotRecord(params: IpCheckSkipLotRecordRequestDTO) {
         return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/ipCheckSkipLotRecord', params);
     }
+
+    updateIpRecord(params: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/ipCheckSkipLotRecord', params);
+    }
+
+    getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
+        return this.doPut<IpFaiDetaillistResponseDTO>('IPInspection/getIpFaiDetailList', params);
+    }
+
+    getAttachment(params: AttachmentRequestDTO ) {
+        return this.doPut<AttachmentResponseDTO>('getAttachment', params);
+    }
+
+    getMemoHistText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoHist', params);
+    }
+
+    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', params);
+    }
+
+    ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
+        return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
+    }
+
+    validateToolNumber(toolNum : string, gageValidate: string) {
+        const params: ToolNumberEnteredValidateRequestDTO = {
+            "toolNum":            toolNum,
+            "gageValidate":       gageValidate,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+        };
+        return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
+    }
+    ipSaveTool(params: IpToolUsageDTO) {
+        return this.doPut<IpToolUsageSaveResponseDTO>('IPInspection/saveTool', params, true);
+    }
+
+    ipDeleteTool(params: IpToolUsageDTO) {
+        return this.doPut<BaseDTO>('IPInspection/deleteTool', params, true);
+    }
+
+    ipInspectionSave(params: SaveInspectionRowRequestDTO) {
+        return this.doPut<SaveInspectionRowRequestDTO>('IPInspection/save', params);
+    }
+
+    getSingleCommonCriteriaLookup(qryParms : SingleCommonCriteriaLookupRequestDTO) {
+        return this.doPut<SingleCommonCriteriaLookupResponseDTO>('singleCommonCriteriaLookup', qryParms);
+    }
+
+    setInsertCommonCriteria(qryParms: InsertCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', qryParms);
+    }
+
+    addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('ipInspection/addCommonCriteria', params);
+    }
+    getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
+        return this.doPut<GetCustomDataCalcRunTimeDataResponseDTO>('ip/getCustomDataCalcRunTimeData', params);
+    }
+
+    saveIpNumCustomDataCalcHist(params: SaveIpNumCustDataCalcHistRequestDTO) {
+        return this.doPut<SaveIpNumCustDataCalcHistResponseDTO>('ip/saveIpNumCustomDataCalcHist', params);
+    }
+
+    modifyBlankIpCriteria(params: IpBlankCritRequestDTO) {
+        return this.doPut<IpCriteriaListResponseDTO>('ip/modifyBlankIpCrit', params);
+    }
+    getIpInspectList(params: InspectListRequestDTO) {
+        return this.doPut<InspectListResponseDTO>('IPInspectList', params);
+    }
+    queryIPInspectList(params: QueryRequestDTO) {
+        return this.doPut<InspectListResponseDTO>('ip/queryIPInspectList', params);
+    }
+    getTotalNcQtyForLinkedNC(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetTotalNcQtyForLinkedNCResponseDTO>('nc/getTotalNcQtyForLinkedNC', params);
+    }
+
+    getIpNcHistory(params: IpNcHistoryRequestDTO) {
+        return this.doPut<IpNcHistoryResponseDTO>('IPInspection/getIpNcHistory', params);
+    }
+
+    getNonconformListByWorkorder(params: NonconformListByWorkorderRequestDTO) {
+        return this.doPut<NonconformListByWorkorderResponseDTO>('nc/getNonconformListByWorkorder', params);
+    }
+
+    getNonconformList(params: NonconformListRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('nc/getNonconformList', params);
+    }
+
+    getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
+        return this.doPut<UpperLowerPartRevResponseDTO>('tc/getConfigurationPartRev', params);
+    }
+
+    getConfigurationForNonTraceableIP(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getConfigurationForNonTraceableIP', params);
+    }
+
+    getOpenNcData(params: NonconformanceListRequestDTO) {
+       // request: NonconformanceListRequestDto;
+        //request = new NonconformanceListRequestDto();
+        // request.orderNum = orderNum;
+        // request.serialNumber = serialNumber;
+        // request.businessUnit = businessUnit;
+        // request.masterBusinessUnit = this.getUser().getUserData().masterBusinessUnit;
+
+        return this.doPut<NonconformanceListResponseDTO>('getOpenNcData', params, true);
+    }
+
+    saveOrUpdateSpcSession(params : SpcSessionUpdateRequestDTO) {
+        return this.doPut<SpcSessionUpdateResponseDTO>('spc/updateSaveSession', params);
+    }
+
+    registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
+        return this.doPut<SpcNumResultsRegisterResponseDTO>('spc/registerNumResults', params);
+    }
+
+    getSpcSetup(params: SpcSetupListRequestDTO) {
+        return this.doPut<SpcSetupListResponseDTO>('spc/getSpcSetup', params);
+    }
+
+    getTraceHistoryList(params: IPInspectionTraceHistRequestDTO) {
+        return this.doPut<IPInspectionTraceHistListResponseDTO>('ip/getTraceHistoryList', params);
+    }
+    checkSerialsForNcHoldStatus(params: NcWorkflowHoldStatusRequestDTO) {
+        return this.doPut<NcWorkflowHoldStatusResponseDTO>('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    createTc(params: TcCreateRequestDTO) {
+        return this.doPut<TcCreateResponseDTO>('tc/create', params);
+    }
+
+
 }
 

@@ -1,14 +1,22 @@
 // LINT_TAG 76F34441FA0EA50CF7639904B51E4A2EFA3D5D9F9742ACBC2C0DAA284CA7A096
 'use strict';
 import $log from 'hlog';
+import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
+import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/IPInspectionResponseDTO.model";
+import {map} from "rxjs/operators";
+import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import {Injectable} from "@angular/core";
+@Injectable({
+    providedIn: 'root',
+})
+export class IpInspectIdentService {
+    constructor ( public angularDataService: AngularDataService) {}
 
-class ipInspectIdentService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
-    }
 
-    saveIPInspectDTO ( params ) {
-        return this.dataService.updateIpRecord( params ).then( data => data.data );
+    saveIPInspectDTO(params: IPInspectionResponseDTO) {
+        return this.angularDataService.updateIpRecord(params).pipe(
+            map(response => response.body)
+        );
     }
 
     defaultUiFieldsCrit () {
@@ -589,14 +597,11 @@ class ipInspectIdentService {
         return adminDrawerView;
     }
 
-    getItemMaster ( params ) {
-        return this.dataService.getItemMaster( params ).then( result => result.data );
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    static factory ( dataService ) {
-        return new ipInspectIdentService( dataService );
-    }
 }
 
-ipInspectIdentService.factory.$inject = [ 'dataService' ];
-export default ipInspectIdentService;

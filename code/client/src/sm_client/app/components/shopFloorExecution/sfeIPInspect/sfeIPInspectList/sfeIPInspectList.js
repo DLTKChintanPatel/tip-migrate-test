@@ -6,7 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import ipInspectListService from '../../../ipInspect/ipInspectList/ipInspectList.svc';
+import ipInspectListService from '../../../ipInspect/ipInspectList/ipInspectList.service';
 import itemMasterControlForm from '../../../common/itemMasterControlForm/itemMasterControlForm';
 
 import controller from '../../../ipInspect/ipInspectList/ipInspectList.controller';
