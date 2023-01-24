@@ -142,7 +142,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     }
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {
@@ -382,14 +382,9 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         gridConfig.paging =  {
            pageSize: 10
         }
-        // gridConfig.bindingOptions = {
-        //     "dataSource": 'vm.results',
-        // };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
-            // "allowDeleting": this.gridCanEdit,
-            // "allowAdding":   this.gridCanEdit,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
