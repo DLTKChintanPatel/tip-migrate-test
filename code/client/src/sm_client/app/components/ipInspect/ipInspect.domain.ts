@@ -26,7 +26,7 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 
-export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
+export type IpDomainEvents = "UPDATE_LANG" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
 
 export type CreateTcModalRecord = {
@@ -38,7 +38,7 @@ export type CreateTcModalRecord = {
 @Injectable({
     providedIn: "root"
 })
-export class IpInspectDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
+export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
     //
     memoMap: Map<string, string>;
@@ -87,6 +87,14 @@ export class IpInspectDomain extends EventQueueService<NcDomainEvents, any> impl
     //
     isStateFromCaUIConfig: boolean;
     userData: any;
+    IPAccess: string;
+    lockedByOther: boolean;
+    ipPwadmin: any;
+    ipInspectMessage: string;
+    ipInspectYesNoMessage: string;
+    lookupObj: any;
+    ipDto: any;
+    ipTypes: any[];
 
     constructor () {
         super();
