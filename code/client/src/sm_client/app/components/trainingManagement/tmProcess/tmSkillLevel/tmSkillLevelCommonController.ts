@@ -36,6 +36,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
         if(lodash.isEmpty(this.domain.startMs)) {
             this.domain.startMs = this.angularDataService.getStartMs();
         };
@@ -67,7 +68,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         return isViewOnly;
     }
 
-    saveDataToDb (isDeleting?: boolean, isReactivating?: boolean) {
+    saveDataToDb (isDeleting?: boolean, isReactivating?: boolean): void {
         $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
@@ -144,7 +145,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         }
     }
 
-    validateGridData() {
+    validateGridData(): boolean {
         let valid = true;
         if (!this.domain.applicableProcList.every(item => item.appProcedure && item.appProcedure != undefined && item.appProcedure != "")
             || !this.domain.preqSkillsReqList.every(item => item.prereqSkill && item.prereqSkill != undefined && item.prereqSkill != "")
@@ -155,7 +156,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         return valid;
     }
 
-    handleValidationErrors(message: string) {
+    handleValidationErrors(message: string): void {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -205,7 +206,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         return "";
     }
 
-    showNextWarningMessage(savedDataWarningMsgs: string[]) {
+    showNextWarningMessage(savedDataWarningMsgs: string[]): void {
         if (savedDataWarningMsgs.length) {
             let fieldName: string = savedDataWarningMsgs.pop();
             let errorMsg: string = this.getVariMessage("YES_NO_VARIABLE");
@@ -222,7 +223,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         }
     }
 
-    cancelEdit () {
+    cancelEdit (): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.saveDataDisable = true;
             this.domain.createNewDisable = false;
@@ -259,7 +260,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         return isValid;
     }
 
-    setRecord ( record: GInspSkillLevel ) {
+    setRecord ( record: GInspSkillLevel ): void {
         this.domain.setCurrentSelectedRecord(record);
         this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.dataChanged = false;
@@ -269,7 +270,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 
-    navToTab(url: string) {
+    navToTab(url: string): void {
         this.uiRouter.stateService.go(url);
     }
 

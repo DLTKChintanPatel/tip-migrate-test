@@ -46,9 +46,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         this.domain = tmSkillLevelDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.tmSkillLevelService = tmSkillLevelService;
-        this.vari = this.dataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -147,12 +145,6 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         gridConfig.paging = {
             pageSize: 10
         };
-        // gridConfig.bindingOptions = {
-        //     'dataSource':            'vm.results',
-        //     'editing.allowUpdating': false,
-        //     'editing.allowDeleting': false,
-        //     'editing.allowAdding':   false,
-        // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

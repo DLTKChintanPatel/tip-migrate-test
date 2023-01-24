@@ -34,6 +34,7 @@ import { TmTrainingType } from "src/sm_client/app/common/dataservice/domain/tmTr
 import { GInspSkillClass } from "src/sm_client/app/common/dataservice/domain/gInspSkillClass.model";
 import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 interface TypeCodeDropDownItem {
     id: string;
@@ -124,7 +125,6 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     ngOnInit(): void {
         super.onInit();
-
         this.applicableProcListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_APPLICABLE_PROCEDURES_GRID_CONTAINER;
         this.applicableProcListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_APPLICABLE_GRID_GENERIC_NAME;
         this.preqSkillsReqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PRE_REQ_SKILLS_LIST_GRID_CONTAINER;
@@ -287,7 +287,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    trainingAttachmentSaveEvent(attachmentGrp: number) {
+    trainingAttachmentSaveEvent(attachmentGrp: number): void {
         this.domain.currentSelectedRecord.attachmentGrp2 = attachmentGrp;
         this.domain.currentSelectedRecord.isAttachment2Modified = "T";
         this.dataModified();
@@ -299,7 +299,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.dataModified();
     }
 
-    dataModified () {
+    dataModified (): void {
         if (!this.isTmSkillLevelViewOnly() ) {
             this.domain.dataChanged = true;
             // this.domain.recordModified = true;
@@ -311,7 +311,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    loadGridConfigAndGetData() {
+    loadGridConfigAndGetData(): void {
         if (this.domain.currentSelectedRecord) {
             this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.dateModified = this.domain.currentSelectedRecord.dateModified ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateModified) : null;
@@ -345,7 +345,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.domain.isGridDataModifiedCourseTempGrid = false;
     }
 
-    loadGridData() {
+    loadGridData(): void {
         if (this.domain.currentSelectedRecord) {
             let params: FindFormSkillLevelRequestDTO = {
                 "skillLevel":   this.domain.currentSelectedRecord.skillLevel,
@@ -478,7 +478,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.dataChangedInApplicableProcGrid();
     }
 
-    deleteRowAppcProc(self: TmSkillLevelTraining ) {
+    deleteRowAppcProc(self: TmSkillLevelTraining ): void {
         let dataGrid = self.applicableProcListDataGrid.getGridInstance();
         let selectedRows: TmSkillToProc[] = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -492,14 +492,14 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    dataChangedInApplicableProcGrid () {
+    dataChangedInApplicableProcGrid (): void {
         if ( !this.isTmSkillLevelViewOnly() ) {
             this.domain.isGridDataModifiedApplicableGrid = true;
             this.dataModified();
         }
     }
 
-    columnValueChangedForApplicableProc(e, fieldName: string) {
+    columnValueChangedForApplicableProc(e, fieldName: string): void {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -640,14 +640,14 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    dataChangedInPrereqSkillGrid () {
+    dataChangedInPrereqSkillGrid (): void {
         if ( !this.isTmSkillLevelViewOnly() ) {
             this.domain.isGridDataModifiedPreReqGrid = true;
             this.dataModified();
         }
     }
 
-    columnValueChangedForPrereqSkill(e, fieldName: string) {
+    columnValueChangedForPrereqSkill(e, fieldName: string): void {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -786,7 +786,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    columnValueChangedForCourseTemp(e, fieldName) {
+    columnValueChangedForCourseTemp(e, fieldName): void {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -795,7 +795,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         };
     }
 
-    dataChangedInCourseTemplateGrid () {
+    dataChangedInCourseTemplateGrid (): void {
         if ( !this.isTmSkillLevelViewOnly() ) {
             this.domain.isGridDataModifiedCourseTempGrid = true;
             this.dataModified();
@@ -803,7 +803,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     }
 
     // Common delete call
-    deleteWarn (dataGrid, deleteFunction: Function) {
+    deleteWarn (dataGrid: dxDataGrid, deleteFunction: Function): void {
         let selectedRows: TmSkillLevelTrainingGridRecord[] = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
             this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -816,7 +816,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     // Skill Level Find Form
 
-    openSkillLevelFindFormModal(index: number) {
+    openSkillLevelFindFormModal(index: number): void {
         if (!this.isTmSkillLevelViewOnly()) {
             let datagrid = this.preqSkillReqListDataGrid.getGridInstance();
             this.skillToPrereqSkillgridDataKey = datagrid.getKeyByRowIndex(index);
@@ -873,14 +873,14 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    skillClassificationFindFormGridClickOK(selectedRowData: GInspSkillClass[]) {
+    skillClassificationFindFormGridClickOK(selectedRowData: GInspSkillClass[]): void {
         if (lodash.size(selectedRowData) > 0 &&selectedRowData[0].skillClass) {
             this.domain.currentSelectedRecord.skillClass = selectedRowData[0].skillClass;
             this.dataModified();
         }
     }
 
-    openCourseTemplateFindFormModal(index: number) {
+    openCourseTemplateFindFormModal(index: number): void {
         if (!this.isTmSkillLevelViewOnly()) {
             let datagrid = this.courseTempListDataGrid.getGridInstance();
             this.courseTemplateGridDataKey = datagrid.getKeyByRowIndex(index);
@@ -890,7 +890,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    courseTemplateFindFormGridClickOK(selectedRowData: TmCourseTemplates[]) {
+    courseTemplateFindFormGridClickOK(selectedRowData: TmCourseTemplates[]): void {
         if (lodash.size(selectedRowData) > 0 && selectedRowData[0].courseId) {
             if (!this.checkIfSameRecordExist(selectedRowData[0].courseId, this.domain.courseTempList, "courseId")) {
                 this.courseTemplateGridDataKey.courseId = selectedRowData[0].courseId;
@@ -905,21 +905,21 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         }
     }
 
-    openAuditTrail() {
+    openAuditTrail(): void {
        this.domain.dispatchEvent("OPEN_AUDIT_TRAIL");
     }
 
-    onPrereqSkillValueChanged(e: ValueChangedEvent, options) {
+    onPrereqSkillValueChanged(e: ValueChangedEvent, options): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.dataChangedInPrereqSkillGrid();
     }
 
-    onCourseIdValueChanged(e: ValueChangedEvent, options) {
+    onCourseIdValueChanged(e: ValueChangedEvent, options): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.dataChangedInCourseTemplateGrid();
     }
 
-    setEditorConfigForCommentText() {
+    setEditorConfigForCommentText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {

@@ -43,7 +43,6 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
         this.domain = tmSkillLevelDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -57,7 +56,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
         super.onDestroy();
     }
 
-    queryData(){
+    queryData(): void {
         let params: InspSkillLevelQueryRequestDTO = {
             "businessUnit":            this.userData.businessUnit,
             "rStatus":                 this.domain.queryData.active ? "A" : "I",

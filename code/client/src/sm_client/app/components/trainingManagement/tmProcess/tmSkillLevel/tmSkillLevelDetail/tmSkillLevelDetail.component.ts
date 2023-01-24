@@ -88,7 +88,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.domain.allAttachmentBarComponents = [this.commentTextAttachComponent];
     }
 
-    loadCommentData () {
+    loadCommentData (): void {
         if (this.domain && this.domain.currentSelectedRecord) {
             this.commentAttachmentSetting.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             this.commentAttachmentSetting.businessUnit = this.domain.currentSelectedRecord.businessUnit;
@@ -118,19 +118,19 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp: number) {
+    commentAttachmentSaveEvent(attachmentGrp: number): void {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
         this.domain.currentSelectedRecord.isAttachmentModified = "T";
         this.dataModified();
     }
 
-    commentsChanged() {
+    commentsChanged(): void {
         this.domain.currentSelectedRecord.isCommentTextRevised = "T";
         this.domain.currentSelectedRecord.commentText = this.commentsText;
         this.dataModified();
     }
 
-    dataModified () {
+    dataModified (): void {
         if (!this.isTmSkillLevelViewOnly() ) {
             this.domain.dataChanged = true;
             this.domain.saveDataDisable = false;
@@ -140,7 +140,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         }
     }
 
-    loadData() {
+    loadData(): void {
         if (this.domain.currentSelectedRecord) {
             this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.dateModified = this.domain.currentSelectedRecord.dateModified ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateModified) : null;
@@ -148,11 +148,11 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.loadCommentData();
     }
 
-    openAuditTrail() {
+    openAuditTrail(): void {
         this.domain.dispatchEvent("OPEN_AUDIT_TRAIL");
     }
 
-    setEditorConfigForCommentText() {
+    setEditorConfigForCommentText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {

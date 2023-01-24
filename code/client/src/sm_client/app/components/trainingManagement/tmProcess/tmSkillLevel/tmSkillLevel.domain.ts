@@ -47,7 +47,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     originalRecord: GInspSkillLevel;
     originalGridData: (GInspSkillLevel) [];
     newRecord: boolean;
-    queryData: TmSkillLevelQueryData; //Add properties, or create a separate type for queryData
+    queryData: TmSkillLevelQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
