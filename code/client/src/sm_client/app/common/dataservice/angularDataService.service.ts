@@ -1432,7 +1432,6 @@ import { IpMasterRelationQueryDTO } from './dto/ipMasterRelationQueryDTO.model';
 import { IpMasterRelationQueryResultDTO } from './dto/ipMasterRelationQueryResultDTO.model';
 import { IpSampLevelSaveUpdateRequestDTO } from './dto/ipSampLevelSaveUpdateRequestDTO.model';
 import { IpPwAdminResponseDTO } from './dto/ipPwAdminResponseDTO.model';
-import { isNullOrUndefined } from '../../utils/objectUtils';
 import { IpSampleLevelListResponseDTO } from './dto/ipSampleLevelListResponseDTO.model';
 import { IpSampLevelQueryRequestDTO } from './dto/ipSampLevelQueryRequestDTO.model';
 import { IpSampLevelQueryResponseDTO } from './dto/ipSampLevelQueryResponseDTO.model';
@@ -1525,9 +1524,6 @@ export class AngularDataService {
     }
 
     preProcessPutRequest(queryData, hideLoadPanel: boolean) {
-        if (isNullOrUndefined(queryData)) {
-            queryData = {};
-        }
         let queryJson = JSON.stringify(queryData);
         this.updateLoggedInUsers();
 
