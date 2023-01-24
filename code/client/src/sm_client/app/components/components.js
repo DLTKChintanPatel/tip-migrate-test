@@ -91,7 +91,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
 import './codeMaintenance/assetInventory/assetInventory';
-import './codeMaintenance/assetRepair/assetRepair';
+//import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 // import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
@@ -113,7 +113,7 @@ import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
-import './codeMaintenance/assetRepair/assetRepair';
+//import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
@@ -259,7 +259,7 @@ export default angular.module('app.components', [
     //'app.assetfamily',
     //'app.dmtypeescalation'
     'app.assetinventory',
-    'app.assetrepair',
+    //'app.assetrepair',
     //'app.gtpmschedule',
     //'app.gtcertificationletter',
     // 'app.gtcalibrationschedule',
@@ -274,7 +274,7 @@ export default angular.module('app.components', [
     'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
-    'app.assetrepair',
+    //'app.assetrepair',
     'app.assetinventory',
     'app.gttransaction',
     'app.gtintransaction',

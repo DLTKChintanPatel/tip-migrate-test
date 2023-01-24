@@ -1387,6 +1387,10 @@ import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestD
 import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
 import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
 import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
+import { AssetRepairRequestDTO } from './dto/assetRepairRequestDTO.model';
+import { AssetRepairResponseListDTO } from './dto/assetRepairResponseListDTO.model';
+import { GtTypeRespDTO } from './dto/gtTypeRespDTO.model';
+import { GtTypeGetRequestDTO } from './dto/gtTypeGetRequestDTO.model';
 
 
 import { WorkOrderQueryRequestDTO } from './dto/workOrderQueryRequestDTO.model';
@@ -1460,6 +1464,7 @@ import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionL
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5641,6 +5646,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
         return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
     }
+    listAssetRepair(params: AssetRepairRequestDTO) {
+        return this.doPut<AssetRepairResponseListDTO>("gt/getToolRepair", params);
+    }
 
     // Conditional Format
     getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
@@ -6135,5 +6143,13 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getDataSegmentExportListing(params: QueryRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
+    saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
+        return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
+    }
+
+    getGtType(params: GtTypeGetRequestDTO) {
+        return this.doPut<GtTypeRespDTO>('gt/getGtType', params);
+    }
+
 }
 

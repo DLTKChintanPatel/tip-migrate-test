@@ -337,6 +337,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // GT Consumable Item
     CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
     CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+    
+    //GT Asset Repair
+    ASSET_REPAIR_LIST_GRID_CONTAINER = 'assetRepairGridContainer',
+    ASSET_REPAIR_LIST_GENERIC_NAME = 'assetRepairListGenericName',
 
     CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
     CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
@@ -888,7 +892,7 @@ export enum DOMAIN_EVENT_TYPES {
     RECORD_CHANGED = "RECORD_CHANGED",
     CREATE_RECORD = "CREATE_RECORD",
     CANCEL_CHANGES = "CANCEL_CHANGES",
-    SAVE_CHANGES = "SAVE_CHANGES",
+    SAVE_CHANGES = "SAVE_CHANGES"
 }
 
 export enum INFO_DRILLDOWN_TYPE {
