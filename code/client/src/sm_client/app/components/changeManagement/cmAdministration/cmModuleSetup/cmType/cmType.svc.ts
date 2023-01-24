@@ -1,0 +1,30 @@
+// LINT_TAG 376958A865A02709CBD0E43B3A41C5A30FE9CA9358E6F1281B5E7EB1B1E9BB95
+'use strict';
+import { map } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CmTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model';
+import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+
+@Injectable({
+    providedIn: 'root',
+})
+export class CmTypeService {
+    constructor (private angularDataService: AngularDataService) {}
+
+    saveOrUpdateCmType(params: CmTypeSaveOrUpdateRequestDTO) {
+        return this.angularDataService.saveOrUpdateCmType(params).pipe(map(response => response.body));
+    }
+
+    getCmTypeHistList(params: CmTypeRequestDTO) {
+        return this.angularDataService.getCmTypeHistList(params).pipe(map(response => response.body));
+    }
+
+    deleteCmType(params: CmTypeRequestDTO) {
+        return this.angularDataService.deleteCmType(params).pipe(map(response => response.body));
+    }
+
+    validateAssignToData(params: CmTypeRequestDTO, hideLoadPanel: boolean) {
+        return this.angularDataService.validateAssignToData(params, hideLoadPanel);
+    }
+}

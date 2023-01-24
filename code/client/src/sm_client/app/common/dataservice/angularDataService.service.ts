@@ -1423,6 +1423,25 @@ import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionLi
 import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionListResponseDTO.model';
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
+import { CmListResponseDTO } from './dto/cmListResponseDTO.model';
+import { CmTypeHistListResponseDTO } from './dto/cmTypeHistListResponseDTO.model';
+import { CmTypeRequestDTO } from './dto/cmTypeRequestDTO.model';
+import { CmTypeSaveOrUpdateRequestDTO } from './dto/cmTypeSaveOrUpdateRequestDTO.model';
+import { CmTypeSaveOrUpdateResponseDTO } from './dto/cmTypeSaveOrUpdateResponseDTO.model';
+import { CmPwAdminRequestDTO } from './dto/cmPwAdminRequestDTO.model';
+import { CmPwAdminResponseDTO } from './dto/cmPwAdminResponseDTO.model';
+import { CmTypeApprGroupRelListResponseDTO } from './dto/cmTypeApprGroupRelListResponseDTO.model';
+import { CmTypeApprGroupRelUpdateSaveRequestDTO } from './dto/cmTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { CmTypeApprGroupRelUpdateSaveResponseDTO } from './dto/cmTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { CmTypeTaskPlanTempRelListResponseDTO } from './dto/cmTypeTaskPlanTempRelListResponseDTO.model';
+import { CmTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/cmTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
+import { CmTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/cmTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
+import { CmTypeReportTypeRelListResponseDTO } from './dto/cmTypeReportTypeRelListResponseDTO.model';
+import { CmTypeReportTypeRelUpdateSaveRequestDTO } from './dto/cmTypeReportTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeReportTypeRelUpdateSaveResponseDTO } from './dto/cmTypeReportTypeRelUpdateSaveResponseDTO.model';
+import { CmTypeCaTypeRelListResponseDTO } from './dto/cmTypeCaTypeRelListResponseDTO.model';
+import { CmTypeCaTypeRelUpdateSaveRequestDTO } from './dto/cmTypeCaTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeCaTypeRelUpdateSaveResponseDTO } from './dto/cmTypeCaTypeRelUpdateSaveResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -5993,6 +6012,78 @@ export class AngularDataService {
 
     getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
         return this.doPut<SupplierAddressResponseDTO>('SupplierPerformance/getSupplierAddressForReport', params);
+    }
+
+    queryCmList(params: QueryRequestDTO) {
+        return this.doPut<CmListResponseDTO>('cm/queryCmList', params);
+    }
+    
+    getCmTypeList(params: BaseRequestDTO) {
+        return this.doPut<CmTypeListResponseDTO>('cm/getCmTypeList', params);
+    }
+    
+    getCmTypeHistList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeHistListResponseDTO>('cm/getCmTypeHistList', params);
+    }
+    
+    saveOrUpdateCmType(params: CmTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<CmTypeSaveOrUpdateResponseDTO>('cm/saveOrUpdateCmType', params);
+    }
+    
+    deleteCmType(params: CmTypeRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmType', params);
+    }
+    
+    saveOrUpdateChangeManagementModule(params: CmPwAdminRequestDTO) {
+        return this.doPut<CmPwAdminResponseDTO>('saveOrUpdateChangeManagementModule', params);
+    }
+    
+    getCmTypeApprGroupRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeApprGroupRelListResponseDTO>('cm/getCmTypeApprGroupRelList', params);
+    }
+    
+    updateSaveCmApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeApprGroupRelUpdateSaveResponseDTO>('cm/updateSaveCmApprGroupRelRecord', params);
+    }
+    
+    deleteCmTypeApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeApprGroupRelRecord', params);
+    }
+    
+    getCmTypeTaskPlanTempRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeTaskPlanTempRelListResponseDTO>('cm/getCmTypeTaskPlanTempRelList', params);
+    }
+    
+    updateSaveCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeTaskPlanTempRelUpdateSaveResponseDTO>('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
+    }
+    
+    deleteCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeTaskPlanTempRelRecord', params);
+    }
+    
+    getCmTypeReportTypeRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeReportTypeRelListResponseDTO>('cm/getCmTypeReportTypeRelList', params);
+    }
+    
+    updateSaveCmReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeReportTypeRelUpdateSaveResponseDTO>('cm/updateSaveCmReportTypeRelRecord', params);
+    }
+    
+    deleteCmTypeReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeReportTypeRelRecord', params);
+    }
+    
+    getCmTypeToCaTypeList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeCaTypeRelListResponseDTO>('cm/getCmTypeToCaTypeList', params);
+    }
+    
+    saveUpdateCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeCaTypeRelUpdateSaveResponseDTO>('cm/saveUpdateCmTypeToCaType', params);
+    }
+    
+    deleteCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeToCaType', params);
     }
 }
 

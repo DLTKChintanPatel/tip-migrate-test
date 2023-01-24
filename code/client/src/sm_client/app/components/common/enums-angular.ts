@@ -840,6 +840,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SM > Letter Distribution
   SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
   SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName",
+
+  // CM Type
+  CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer',
+  CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

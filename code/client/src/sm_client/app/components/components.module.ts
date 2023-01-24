@@ -92,7 +92,7 @@ import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProce
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
-
+import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.module";
 
 @NgModule({
   imports: [
@@ -174,14 +174,14 @@ import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelati
     DmDepartmentToApprovalRelationModule,
     ProcessToCommonRelationModule,
     DmDepartmentToApprovalRelationModule,
-  SupplierManagementModule,
- CommodityToCommonRelationModule,
+    SupplierManagementModule,
+    CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
     IpSkipLotModule,
     ProcedureToCommonRelationModule,
-RiDefaultCriteriaModule,
+    RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
      MotdModule,
@@ -189,6 +189,10 @@ RiDefaultCriteriaModule,
      RiMasterRelationModule,
  TraceableBOMModule,
 IpMasterRelationModule,
+    MotdModule,
+    InternalCustSerialNumRelModule,
+    RiMasterRelationModule,
+    CmTypeModule
   ],
   entryComponents: []
 })
