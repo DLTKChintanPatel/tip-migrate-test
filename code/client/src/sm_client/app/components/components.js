@@ -125,7 +125,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
-import './workOrderTraveller/workOrderTraveller';
+// import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
@@ -170,7 +170,7 @@ import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
-import './dataSegmentExport/dataSegmentExport';
+// import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
@@ -291,7 +291,7 @@ export default angular.module('app.components', [
     // chEscalation.name,
     'app.dmheaderpage',
     'app.gtprocess',
-    'workordertraveller',
+    // 'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
     // tcSessionVariables.name,
@@ -330,7 +330,7 @@ export default angular.module('app.components', [
     rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
-    "app.datasegmentexport",
+    // "app.datasegmentexport",
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,

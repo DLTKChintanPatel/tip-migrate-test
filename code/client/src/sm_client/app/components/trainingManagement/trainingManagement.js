@@ -1,4 +1,4 @@
-// LINT_TAG AF13BE601ADD58FCAFF06897159DFBA1782AA6D1957BF0CF90336CA8A5B70D92
+// LINT_TAG AFAE57D974348A5EF5055CAE5C6173ED26BA7C9FE790FE5696CB088DD2F2E4E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import trainingManagementService from './trainingManagement.svc';
 import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
-import tmSetup from './tmAdministration/tmSetup/tmSetup';
+// import tmSetup from './tmAdministration/tmSetup/tmSetup';
 // import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
 // import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
@@ -28,7 +28,7 @@ let trainingManagementComponent = function () {
 let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
-    tmSetup.name,
+    // tmSetup.name,
     // tmCourseTemplate.name,
     // tmEscalation.name,
 ] )

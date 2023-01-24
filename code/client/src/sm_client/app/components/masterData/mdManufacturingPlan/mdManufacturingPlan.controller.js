@@ -397,7 +397,7 @@ class MdManufacturingPlanController extends masterDataController {
                 cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                     this.domain.clearFlags();
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-
+                    
                     let params = {
                         "manufacturingPlan": this.domain.currentSelectedRecord,
                         "businessUnit":      this.userData.businessUnit
