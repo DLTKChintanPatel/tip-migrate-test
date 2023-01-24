@@ -1,4 +1,4 @@
-import { DomainBase } from '../domain/domainBase.model';
+import { DomainBase } from './domainBase.model';
 export interface ImSetup extends DomainBase {
     allowShelfLifeExpirationEntry?: string;
     businessUnit?: string;
@@ -18,4 +18,5 @@ export interface ImSetup extends DomainBase {
     stockRoom?: string;
     stockRoomLocation?: string;
     stockRoomLocationValidate?: string;
+    defaultTotalQtyToAllocate?: string;
 }

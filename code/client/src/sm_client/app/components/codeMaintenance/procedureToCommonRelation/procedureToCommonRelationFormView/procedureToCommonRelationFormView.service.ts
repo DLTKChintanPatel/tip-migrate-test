@@ -1,7 +1,6 @@
 // LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
-import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from "rxjs/operators";
@@ -19,7 +18,7 @@ export class ProcedureToCommonRelationFormViewService {
         this.angularDataService = angularDataService;
     }
 
-    getListGridColumns ( lang, userData) {
+    getListGridColumns ( lang ) :  Array<TipGridColumn> { 
         let columns : Array<TipGridColumn> = [
             {
                 "alignment":    'center',

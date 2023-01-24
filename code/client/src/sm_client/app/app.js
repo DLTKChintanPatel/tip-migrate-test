@@ -1,4 +1,4 @@
-// LINT_TAG 79ED88D3D5F5436985130DEF757285516A7FC4F2A2C7A9D19E0BAB2953C46282
+// LINT_TAG 36B69854878C5243B83EF24E8D5931BD72D005875CE78FA3A951015752C327F3
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -43,42 +43,38 @@ var requestInterceptor = function ($q) {
     const encryptDecryptService = new EncryptDecryptService();
     let requestUrl;
     let responseType;
-    return {  
-        request: function (config)  
-        {  
+    return {
+        "request": function (config) {
             let body = config.data;
             requestUrl = config.url;
             responseType = config.responseType;
 
-             
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
             if (!(excludedURL && excludedURL.length > 0)) {
-                        if (body && body.length > 0) {
-                           config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
-                        }
+                if (body && body.length > 0) {
+                    config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"), body);
                 }
-            console.log('request started...');  
-            return config;  
-        },  
-        requestError: function (rejection)  
-        {  
-            return $q.reject(rejection);  
-        },  
-        response: function (result)  
-        {  
+            }
+            console.log('request started...');
+            return config;
+        },
+        "requestError": function (rejection) {
+            return $q.reject(rejection);
+        },
+        "response": function (result) {
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
             console.log("result data...", result.data);
-            if(!(excludedURL && excludedURL.length > 0) && ((responseType && responseType != "blob") || (!responseType))){
-                result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != ""? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;
+            if (!(excludedURL && excludedURL.length > 0) && ((responseType && responseType != "blob") || (!responseType))) {
+                result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != "" ? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;
             }
             console.log('response started...');
             return result;
         },
-        responseError: function (response) {
+        "responseError": function (response) {
             return $q.reject(response);
         }
     };
