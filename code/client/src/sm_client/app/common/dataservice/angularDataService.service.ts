@@ -1333,6 +1333,10 @@ import { IpTypeBaseRequestDTO } from './dto/ipTypeBaseRequestDTO.model';
 import { InspectTypeListResponseDTO } from './dto/inspectTypeListResponseDTO.model';
 import { OperationStatusListRequestDTO } from './dto/operationStatusListRequestDTO.model';
 import { OperationStatusListResponseDTO } from './dto/operationStatusListResponseDTO.model';
+import { InspSkillLevelQueryRequestDTO } from './dto/inspSkillLevelQueryRequestDTO.model';
+import { TmSkillLevelSaveUpdateDeleteRequestDTO } from './dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model';
+import { SkillLevelHistoryResponseDTO } from './dto/skillLevelHistoryResponseDTO.model';
+import { GetSkillTrainingGridDataResponseDTO } from './dto/getSkillTrainingGridDataResponseDTO.model';
 import { GtToolNumRequestDTO } from './dto/gtToolNumRequestDTO.model';
 import { ValidateResponseDTO } from './dto/validateResponseDTO.model';
 import { SaveTcmTransactionInRecordRequestDTO } from './dto/saveTcmTransactionInRecordRequestDTO.model';
@@ -1387,6 +1391,10 @@ import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestD
 import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
 import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
 import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
+import { AssetRepairRequestDTO } from './dto/assetRepairRequestDTO.model';
+import { AssetRepairResponseListDTO } from './dto/assetRepairResponseListDTO.model';
+import { GtTypeRespDTO } from './dto/gtTypeRespDTO.model';
+import { GtTypeGetRequestDTO } from './dto/gtTypeGetRequestDTO.model';
 
 
 import { WorkOrderQueryRequestDTO } from './dto/workOrderQueryRequestDTO.model';
@@ -1461,6 +1469,7 @@ import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistri
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
 
+
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 @Injectable({
@@ -1471,6 +1480,7 @@ export class AngularDataService {
     dataService: DataService;
     gridLayoutConfigCache: any = {};
     xhr: number;
+    startMs: number;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1836,6 +1846,14 @@ export class AngularDataService {
 
     hideLoadPanel() {
         hideModal("#myLoadPanel");
+    }
+
+    initStartMs() {
+        this.startMs = new Date().getTime();
+    }
+
+    getStartMs() {
+        return this.startMs;
     }
 
 
@@ -5641,6 +5659,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
         return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
     }
+    listAssetRepair(params: AssetRepairRequestDTO) {
+        return this.doPut<AssetRepairResponseListDTO>("gt/getToolRepair", params);
+    }
 
     // Conditional Format
     getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
@@ -5767,6 +5788,22 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getOperationStatusList(params: OperationStatusListRequestDTO) {
         return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
+    }
+
+    getTmSkillLevelQueryResult(params: InspSkillLevelQueryRequestDTO) {
+        return this.doPut<InspectionSkillLevelResponseDTO>('tm/getTmSkillLevelQueryResult', params);
+    }
+
+    saveUpdateDeleteSkillLevelRecord(params: TmSkillLevelSaveUpdateDeleteRequestDTO) {
+        return this.doPut<TmSkillLevelSaveUpdateDeleteRequestDTO>('tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    getSkillLevelHistoryList(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<SkillLevelHistoryResponseDTO>('tm/getSkillLevelHistoryList', params);
+    }
+
+    getSkillTrainingGridData(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<GetSkillTrainingGridDataResponseDTO>('tm/getSkillTrainingGridData', params);
     }
 
     tcmWarningOverdueFreezerOrCoolerCalibrations(params: GtToolNumRequestDTO) {
@@ -6135,5 +6172,12 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getDataSegmentExportListing(params: QueryRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
-}
+    saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
+        return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
+    }
 
+    getGtType(params: GtTypeGetRequestDTO) {
+        return this.doPut<GtTypeRespDTO>('gt/getGtType', params);
+    }
+
+}

@@ -122,6 +122,7 @@ import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
 import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
 import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
+import { AssetRepairModule } from './assetRepair/assetRepair.module';
 
 
 
@@ -249,6 +250,7 @@ import { ProgramToNotificationRelationModule } from "./programToNotificationRela
     PopupCodeSetupModule,
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
+    AssetRepairModule
   ],
   entryComponents: []
 })
