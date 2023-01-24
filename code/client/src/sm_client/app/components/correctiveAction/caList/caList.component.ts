@@ -8,7 +8,6 @@ import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.svc';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { NotificationService } from '../../../common/notification/notification.svc';
-import { CaListService } from './caList.svc';
 import { UIRouter } from '@uirouter/core';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
@@ -17,9 +16,21 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { CAListResultDTO } from '../../../common/dataservice/dto/cAListResultDTO.model';
 import { firstValueFrom } from '../../../utils/observableUtils';
-import dxDataGrid from 'devextreme/ui/data_grid';
+import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
 import DataService from '../../../common/dataservice/dataService';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
+import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { MassRecordLockRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model';
+import { CaListService } from './caList.service';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -47,8 +58,23 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     clickTimer: any;
     @ViewChild(GridComponent) caListGrid: GridComponent;
     internalUser: boolean;
+    pivotGridConfig: TipPivotGridConfig = {};
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
+    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    loadPivotGrid: boolean;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
     caRowData: any;
     caPwadmin: any;
+    paramsForRecLock: MassRecordLockRequestDTO;
+
+    massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
+    @ViewChild(MassReassCommForNcCaComponent) set massReassCommForNcCaInit(element: MassReassCommForNcCaComponent) {
+        this.massReassCommForNcCa.componentSetter(element);
+    }
+
+    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
     constructor(private caListService: CaListService, public dataService: DataService, public uiRouter: UIRouter,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -74,6 +100,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         $log.info("internalUser: ", this.internalUser, this.userData.suppliers.length);
         this.domain.sName = this.uiRouter.globals.current.name;
+        this.pivotGridContainer = this.enums.CA_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.CA_LIST_PIVOT_GENERIC_NAME;
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.domain.setIsStateFromCaUIConfig(false);
@@ -94,6 +122,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
 
         this.domain.currentTab = this.name;
+        this.loadPivotGrid = true;
     }
 
     ngOnInit(): void {
@@ -112,9 +141,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 "paginate": false,
                 "pageSize": 8
             });
-            // this.timeout(() => {
-            //     this.setPivotGridConfig();
-            // }, 100);
+            setTimeout(() => {
+                this.updatePivotDataSource();
+                this.setPivotGridConfig();
+            }, 100);
         } else {
             this.refreshData();
         }
@@ -134,6 +164,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 this.caListGridConfig = this.getListGridConfig(this.vari);
             });
         }
+
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.activate();
+        this.conditionFormatComponent.setupConditionFormat();
     }
 
     refreshData() {
@@ -144,17 +178,17 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         }
     }
 
-    // applyMenuItemAccess () {
-    //     this.domain.userHasEditAccess = false;
-    //     if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAfrmCaProcess1 ) ) {
-    //         if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAfrmCaProcess1 ) ) {
-    //             this.domain.userHasEditAccess = true;
-    //         }
-    //     } else {
-    //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-    //         this.$state.go( 'error', { "data": this.warningMessage } );
-    //     }
-    // }
+    applyMenuItemAccess() {
+        this.domain.userHasEditAccess = false;
+        if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
+            if (this.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
+                this.domain.userHasEditAccess = true;
+            }
+        } else {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+        }
+    }
 
     dummyQuery() {
         const params = { "queryType": "CA", "conditions": "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":53,\"operationValue\":\"6\"}]}", "showLine": false, "supplierSiteCodeMap": {} };
@@ -182,7 +216,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
         gridConfig.selection = {
             //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-            mode : 'multiple',
+            mode: 'multiple',
             allowSelectAll: true,
             showCheckBoxesMode: 'always'
         };
@@ -190,17 +224,17 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
             let detailedColumns = self.caListService.getDetailedPartListGridColumns(vari[0]);
-          if (gridConfig.columns) {
-            for (let column of gridConfig.columns) {
-                for (let detailedColumn of detailedColumns) {
-                    if (column['dataField'] == detailedColumn.dataField) {
-                        column['visible'] = self.domain.showDetailed;
-                        break;
+            if (gridConfig.columns) {
+                for (let column of gridConfig.columns) {
+                    for (let detailedColumn of detailedColumns) {
+                        if (column['dataField'] == detailedColumn.dataField) {
+                            column['visible'] = self.domain.showDetailed;
+                            break;
+                        }
                     }
                 }
             }
-          }
-           
+
         };
 
         gridConfig.paging = {
@@ -359,40 +393,17 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
         gridConfig.stateStoring = this.caListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.caListGridHelper.getToolBarConfig(gridConfig.columns);
-            //Add refresh button
-            gridConfig.toolbar?.items?.push({
-                "location": "after",
-                "widget": "dxButton",
-                "options": {
-                    "hint": self.vari[0].REFRESH,
-                    "icon": "refresh",
-                    "onClick": function () {
-                        self.refreshData();
-                    }
-                }
-            });
-
-            //Add conditional formatting icons
-            // gridConfig.toolbar?.items?.unshift({
-            //     "location": "after",
-            //     "widget": "dxButton",
-            //     "options": {
-            //         "hint": self.vari[0].CONDITIONAL_FORMATTING,
-            //         "disabled": false,
-            //         "icon": "fa fa-dashboard",
-            //         "onClick": function () {
-            //             self.openConditionalFormattingModal();
-            //         },
-            //     }
-            // });
-
-            //Add pivot grid button
-            // activatePivotGrid(e, this.vari[0], this.findFormLoaded, 'caListPivot');
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         return gridConfig;
     }
 
+    openConditionalFormattingModal() {
+        this.conditionFormatComponent.openConditionFormat();
+    }
 
-    loadCAList(params?: any, qsource ?:any) {
+    loadCAList(params?: any, qsource?: any) {
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
@@ -410,11 +421,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     if (data.body.message) {
                         this.showWarningMessage(data.body.message);
                     }
-                    // this.pivotGridConfig = {};
-                    // this.loadPivotGrid = false;
+                    this.pivotGridConfig = {};
+                    this.loadPivotGrid = false;
                     $log.info("loadCAList.messageType: " + data.body.messageType);
                     this.caListGridData = data.body.caresponseDTO ? data.body.caresponseDTO : [];
                     this.updateDateGridColumnsToMapSource();
+                    this.updatePivotDataSource();
                     this.domain.setSelectedListRow(null);
                     this.caPwadmin = data.body.caPwadmin;
                     this.domain.setCaPwadmin(this.caPwadmin);
@@ -432,21 +444,39 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
                     this.updateColumns(params.showLine, this.vari);
-                    // this.timeout(() => {
-                    //     this.loadPivotGrid = true;
-                    //     this.setPivotGridConfig();
-                    // }, 100);
+                    setTimeout(() => {
+                        this.loadPivotGrid = true;
+                        this.setPivotGridConfig();
+                    }, 100);
                     // this.setGridOptions();
                 }
             });
     }
 
-    
+    setPivotGridConfig(): void {
+        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
+        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = this.caListGrid.getGridInstance();
+        let columns = this.caListService.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.caListGridData, columns, []);
+        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
+        return additionalColumns;
+    }
+
+    updatePivotDataSource() {
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.caListGridData,
+            this.buildAdditionalGridColumns());
+    }
+
     updateColumns(showDetailed, vari) {
         this.domain.showDetailed = showDetailed;
         let datagrid = this.caListGrid.getGridInstance();
         datagrid.beginUpdate();
-        let detailedColumns = this.caListService.getDetailedPartListGridColumns( vari[0] );
+        let detailedColumns = this.caListService.getDetailedPartListGridColumns(vari[0]);
         if (this.caListGridConfig && this.caListGridConfig.columns) {
             for (let column of this.caListGridConfig.columns) {
                 for (let detailedColumn of detailedColumns) {
@@ -461,20 +491,20 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     getDataAndGo(source) {
-        this.getCA( source ).then( data => {
-            $log.info( 'Received Selected Row Data: ', data );
-            if ( data?.message && data.messageType === 'ERROR' ) {
-                this.uiRouter.stateService.go( 'error', { "data": data.message } );
+        this.getCA(source).then(data => {
+            $log.info('Received Selected Row Data: ', data);
+            if (data?.message && data.messageType === 'ERROR') {
+                this.uiRouter.stateService.go('error', { "data": data.message });
             } else {
-                if ( data ) {
-                    this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf( source );
-                    this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
-                    super.updateDomainData( data );
+                if (data) {
+                    this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(source);
+                    this.domain.setSelectedListRow(this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
+                    super.updateDomainData(data);
                     // this.domain.setDomainData( data );
-                    this.navigateToIdentificationTab( data.caResults );
+                    this.navigateToIdentificationTab(data.caResults);
                 }
             }
-        } );
+        });
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
@@ -482,16 +512,16 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         return firstValueFrom(this.caListService.getCaData(rowData, hideLoadPanel));
     }
 
-    changeSelectedRow (preserve?: any) {
+    changeSelectedRow(preserve?: any) {
         this.domain.clearPreviousStateData();
         let dataGrid = this.caListGrid.getGridInstance();
         if (dataGrid.pageSize() != 8) {
             dataGrid.pageSize(8);
         }
         if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-            dataGrid.selectRows( this.domain.allSelectedListRows, preserve );
+            dataGrid.selectRows(this.domain.allSelectedListRows, preserve);
         } else {
-            dataGrid.selectRows( [this.domain.selectedListRow], preserve );
+            dataGrid.selectRows([this.domain.selectedListRow], preserve);
             dataGrid.selectRowsByIndexes([this.domain.currentCaRecordIndex]);
         }
         this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
@@ -537,256 +567,69 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.loadCAList(queryParams.params);
     }
 
-
-    // openMassCommentReass() {
-    //     this.findFormLoaded.massReassComm = true;
-    //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-    //         let selectRows = gridGetSelectedRowsDataAll(this.caListGridContainer);
-    //         selectRows = this.arrayUnique(selectRows);
-    //         if (selectRows.length > 0) {
-    //             let selectedRowData = [];
-    //             this.paramsForRecLock = {
-    //                 "recordLokingList": [],
-    //                 "operationType":    "LOCK"
-    //             };
-    //             let recListForLockingRecord = [];
-    //             for (let i = 0;i < selectRows.length;i++) {
-    //                 let rec = {
-    //                     "caNumber":     selectRows[i].canumber,
-    //                     "casn":         selectRows[i].casn,
-    //                     "caStatus":     selectRows[i].caStatus,
-    //                     "businessUnit": selectRows[i].businessUnit,
-    //                     "caWhoResp":    selectRows[i].caWhoResp
-    //                 };
-    //                 let rec2 = {
-    //                     "lockSN":       selectRows[i].casn,
-    //                     "moduleCode":   "CA",
-    //                     "businessUnit": selectRows[i].businessUnit,
-    //                     "loginId":      this.userData.loginId
-    //                 };
-    //                 selectedRowData.push(rec);
-    //                 recListForLockingRecord.push(rec2);
-    //             }
-    //             this.paramsForRecLock.recordLokingList = recListForLockingRecord;
-    //             this.dataService.massLockRecords(this.paramsForRecLock);
-    //             openMassReassCommForNcCa(this, "CA", selectedRowData);
-    //         }
-    //     }, 0);
-    // }
-
-    // arrayUnique (arr) {
-    //     return arr.filter(function(item, index) {
-    //         return arr.indexOf(item) >= index;
-    //     });
-    // }
-
-    // cancelMassReassComm() {
-    //     this.paramsForRecLock.operationType = "UNLOCK";
-    //     this.dataService.massLockRecords(this.paramsForRecLock);
-    // }
-
-    // massCommentsReassignEnable() {
-    //     if (this.domain.caPwadmin.allowMassComments == 'T') {
-    //         return true;
-    //     }
-    //     return false;
-    // }
-
-    formatRows(e) {
-        $log.info("formatRows", e);
-        // if (e.rowType == 'data') {
-        //     for (let i = 0; i < this.formattingConditions.length; i++) {
-        //         let cf = this.formattingConditions[i];
-        //         if ( cf.enabled == 'T') {
-        //             let appliesToRow = this.processFormatGroup(cf.details, e.data);
-        //             //If condition conflicts with each other than later condition will override previous condition
-        //             if (appliesToRow && cf.fillColor) {
-        //                 e.rowElement.css('background', cf.fillColor);
-        //                 e.rowElement.removeClass("dx-row-alt");
-        //             }
-        //             if (appliesToRow && cf.textColor) {
-        //                 e.rowElement.css('color', cf.textColor);
-        //             }
-        //         }
-        //     }
-        // }
+    openMassCommentReass(): void {
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let allSelectRows = this.caListGrid.getGridInstance().getSelectedRowsData();
+            let selectRows = this.arrayUnique(allSelectRows);
+            if (!listNullOrEmpty(selectRows)) {
+                let selectedRowData = [];
+                this.paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType": "LOCK"
+                };
+                let recListForLockingRecord = [];
+                for (let i = 0; i < selectRows.length; i++) {
+                    let rec = {
+                        "caNumber": selectRows[i].canumber,
+                        "casn": selectRows[i].casn,
+                        "caStatus": selectRows[i].caStatus,
+                        "businessUnit": selectRows[i].businessUnit,
+                        "caWhoResp": selectRows[i].caWhoResp
+                    };
+                    let rec2 = {
+                        "lockSN": selectRows[i].casn,
+                        "moduleCode": "CA",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId": this.userData.loginId
+                    };
+                    selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
+                }
+                this.paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.caListService.massLockRecords(this.paramsForRecLock);
+                this.massReassCommForNcCa.loadComponent().then(element => {
+                    element.openMassReassCommForNcCa("CA", selectedRowData);
+                });
+            }
+        }, 0);
     }
 
+    arrayUnique(arr: any[]): any[] {
+        return arr.filter((item, index) => arr.indexOf(item) >= index);
+    }
 
-    // processFormatGroup(group, data) {
-    //     $log.info("processFormatGroup", group);
-    //     let relation = group.relation;
-    //     let conditions = group.conditions;
-    //     if (relation == 'AND') {
-    //         for (let i = 0; i < conditions.length; i++) {
-    //             let obj = conditions[i];
-    //             let res;
-    //             if (obj.conditions) {
-    //                 res = this.processFormatGroup(obj, data);
-    //             } else {
-    //                 res = this.processFormatCriteria(obj, data);
-    //             }
-    //             if (!res) {
-    //                 return false;
-    //             }
-    //         }
-    //         return true;
-    //     } else {
-    //         for (let i = 0; i < conditions.length; i++) {
-    //             let obj = conditions[i];
-    //             let res;
-    //             if (obj.conditions) {
-    //                 res = this.processFormatGroup(obj, data);
-    //             } else {
-    //                 res = this.processFormatCriteria(obj, data);
-    //             }
-    //             if (res) {
-    //                 return true;
-    //             }
-    //         }
-    //         return false;
-    //     }
-    // }
+    cancelMassReassComm() {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.dataService.massLockRecords(this.paramsForRecLock);
+    }
 
-    // nextEscDateProcess(lval, compare, rarr) {
-    //     let res = false;
-    //     for (let i = 0; i < rarr.length; i++) {
-    //         let val = rarr[i];
-    //         this.currentDate = new Date();
-    //         this.currentDate.setHours(0, 0, 0, 0);
-    //         let currentDate = moment(this.dateToFrmtDate(this.currentDate));
-    //         let expirationDate = moment(this.dateToFrmtDate(lval)).toDate();
-    //         let updatedDate = currentDate.add(val, 'days').toDate();
-    //         switch (compare) {
-    //             case "EQUALS2":
-    //                 if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
-    //                     return true;
-    //                 }
-    //                 break;
-    //             case "NOTEQ2":
-    //                 if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
-    //                     return true;
-    //                 }
-    //                 break;
-    //             case "GTEQ2":
-    //                 if (updatedDate <= expirationDate) {
-    //                     return true;
-    //                 }
-    //                 break;
-    //             case "LTEQ2":
-    //                 if (updatedDate >= expirationDate) {
-    //                     return true;
-    //                 }
-    //                 break;
-    //             default:
-    //                 break;
-    //         }
-    //     }
-    //     return res;
-    // }
+    massCommentsReassignEnable(): boolean {
+        if (this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowMassComments == 'T') {
+            return true;
+        }
+        return false;
+    }
 
-    // numberProcess(lval, compare, rarr) {
-    //     let res = false;
-    //     for (let i = 0; i < rarr.length; i++) {
-    //         let val = rarr[i];
-    //         switch (compare) {
-    //             case "EQUALS":
-    //                 if (lval == val) {
-    //                     res = true;
-    //                 }
-    //                 break;
-    //             case "NOTEQ":
-    //                 if (lval != val) {
-    //                     res = true;
-    //                 }
-    //                 break;
-    //             case "GTEQ":
-    //                 if (lval >= val) {
-    //                     res = true;
-    //                 }
-    //                 break;
-    //             case "LTEQ":
-    //                 if (lval <= val) {
-    //                     res = true;
-    //                 }
-    //                 break;
-    //             default:
-    //                 break;
-    //         }
-    //     }
-    //     return res;
-    // }
+    formatRows(e: RowPreparedEvent<CAListResultDTO>) {
+        let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.CORRECTIVE_ACTION);
+        let getterMap: Map<string, Function> = new Map();
+        getterMap.set(conditionalFormatMap.get("caNextEscDate").columnValue, (data) => data.nextEscDate);
+        getterMap.set(conditionalFormatMap.get("caPriority").columnValue, (data) => data.Priority);
+        getterMap.set(conditionalFormatMap.get("caStatus").columnValue, (data) => data.caStatus);
+        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.CORRECTIVE_ACTION);
+    }
 
-    // processFormatCriteria(crit, data) {
-    //     $log.info("processFormatCriteria: ", crit, data);
-    //     let arr = crit.criteriaValue;
-    //     if (this.isNullOrUndefined(arr)) {
-    //         return false;
-    //     }
-    //     switch (crit.columnValue) {
-    //         case "caNextEscDate":
-    //             if (data.nextEscDate ) {
-    //                 // return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
-    //                 for (let i = 0; i < arr.length; i++) {
-    //                     let val = arr[i];
-    //                     if (data.nextEscDate) {
-    //                         data.nextEscDate = this.dateToFrmtDate(data.nextEscDate);
-    //                         return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
-    //                     }
-    //                 }
-    //             } else {
-    //                 return false;
-    //             }
-    //             break;
-    //         case "caPriority":
-    //             if (data.caDocumentPriority) {
-    //                 return this.numberProcess(data.caDocumentPriority, crit.operationValue, arr);
-    //             } else {
-    //                 return false;
-    //             }
-    //         case "caStatus":
-    //             if (data.caStatus) {
-    //                 let obj = arr.find(function (o) {
-    //                     return o == data.caStatus;
-    //                 });
-    //                 switch (crit.operationValue) {
-    //                     case "INLIST7":
-    //                         if (obj) {
-    //                             return true;
-    //                         } else {
-    //                             return false;
-    //                         }
-    //                     case "NOTINLIST7":
-    //                         if (obj) {
-    //                             return false;
-    //                         } else {
-    //                             return true;
-    //                         }
-    //                     default:
-    //                         break;
-    //                 }
-    //             }
-    //             return false;
-    //         default:
-    //             return false;
-    //     }
-    // }
-
-    // setPivotGridConfig() {
-    //     let columns = this.buildAdditionalGridColumns();
-    //     this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
-    //     this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
-    //     this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
-    //     this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
-    // }
-
-    // buildAdditionalGridColumns() {
-    //     let dataGrid = getGridInstance(this.caListGridContainer);
-    //     let columns = this.caListService.getListGridColumns(this.vari[0]);
-
-    //     let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.caListGridData, columns, []);
-    //     additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
-    //     return additionalColumns;
-    // }
-
+    formatConditionsUpdated(e: ConditionFormatEvent) {
+        this.caListGrid.getGridInstance().refresh();
+    }
 }
