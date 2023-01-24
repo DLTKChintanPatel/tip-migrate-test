@@ -1333,6 +1333,10 @@ import { IpTypeBaseRequestDTO } from './dto/ipTypeBaseRequestDTO.model';
 import { InspectTypeListResponseDTO } from './dto/inspectTypeListResponseDTO.model';
 import { OperationStatusListRequestDTO } from './dto/operationStatusListRequestDTO.model';
 import { OperationStatusListResponseDTO } from './dto/operationStatusListResponseDTO.model';
+import { InspSkillLevelQueryRequestDTO } from './dto/inspSkillLevelQueryRequestDTO.model';
+import { TmSkillLevelSaveUpdateDeleteRequestDTO } from './dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model';
+import { SkillLevelHistoryResponseDTO } from './dto/skillLevelHistoryResponseDTO.model';
+import { GetSkillTrainingGridDataResponseDTO } from './dto/getSkillTrainingGridDataResponseDTO.model';
 import { GtToolNumRequestDTO } from './dto/gtToolNumRequestDTO.model';
 import { ValidateResponseDTO } from './dto/validateResponseDTO.model';
 import { SaveTcmTransactionInRecordRequestDTO } from './dto/saveTcmTransactionInRecordRequestDTO.model';
@@ -1476,6 +1480,7 @@ export class AngularDataService {
     dataService: DataService;
     gridLayoutConfigCache: any = {};
     xhr: number;
+    startMs: number;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1841,6 +1846,14 @@ export class AngularDataService {
 
     hideLoadPanel() {
         hideModal("#myLoadPanel");
+    }
+
+    initStartMs() {
+        this.startMs = new Date().getTime();
+    }
+
+    getStartMs() {
+        return this.startMs;
     }
 
 
@@ -5777,6 +5790,22 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
     }
 
+    getTmSkillLevelQueryResult(params: InspSkillLevelQueryRequestDTO) {
+        return this.doPut<InspectionSkillLevelResponseDTO>('tm/getTmSkillLevelQueryResult', params);
+    }
+
+    saveUpdateDeleteSkillLevelRecord(params: TmSkillLevelSaveUpdateDeleteRequestDTO) {
+        return this.doPut<TmSkillLevelSaveUpdateDeleteRequestDTO>('tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    getSkillLevelHistoryList(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<SkillLevelHistoryResponseDTO>('tm/getSkillLevelHistoryList', params);
+    }
+
+    getSkillTrainingGridData(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<GetSkillTrainingGridDataResponseDTO>('tm/getSkillTrainingGridData', params);
+    }
+
     tcmWarningOverdueFreezerOrCoolerCalibrations(params: GtToolNumRequestDTO) {
         return this.doPut<ValidateResponseDTO>('tcm/warningOverdueFreezerOrCoolerCalibrations', params);
     }
@@ -6152,4 +6181,3 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
 }
-
