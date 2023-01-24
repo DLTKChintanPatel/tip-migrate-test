@@ -1,0 +1,54 @@
+<div role="tabpanel" class="tab-pane active" id="tab_list" style="margin-bottom: 100px">
+    <div class="white-bk">
+        <div class="row">
+            <div class='col-xs-12'>
+                <div id="QueryParentId" class="white-bk">
+                    <tip-query-builder 
+                        [queryBuilderConfig]="domain.queryArg" 
+                        [lang]='vari[0]'
+                        [quickFindQuery]='domain.qfQuery'
+                        (query)="queryData($event)"
+                        (clearQuery)="clearQuery()">
+                    </tip-query-builder>
+                </div>    
+            </div>
+        </div>
+    </div>
+    <!-- <div class="white-bk">
+        <div class="row">
+            <div class='col-xs-12'>
+                <tipgrid 
+                    gridcontainer= "vm.cmListGridContainer" 
+                    gridconfig= "vm.cmListGridConfig" 
+                    results= "vm.domain.originalCmGridData"
+                    gridcanedit= "vm.cmListgridCanEdit"
+                    stategenericname= "vm.cmListGenericName"
+                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.cmListGridContainer]" 
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate= "vm.saveGridConfigOkClick"
+                    deletestate= "vm.onGridConfigDeleteClick"
+                    pagescope= "vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div> -->
+</div>
+
+<!-- <tippivotgrid
+    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
+    stategenericname="vm.pivotGridConfig.stategenericname"
+    pivotgridconfig="vm.pivotGridConfig.gridConfig"
+    pivotchartconfig="vm.pivotGridConfig.chartConfig"
+    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
+    securitygroups= "vm.securityGroups"
+    savestate="vm.saveGridConfigOkClick"
+    savepivotconfig="vm.pivotGridConfig.savePivConfig"
+    deletestate="vm.onGridConfigDeleteClick"
+    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
+    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
+    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
+    lang= "vm.vari[0]"
+    pagescope= "vm"
+    ng-if= "vm.loadPivotGrid">
+</tippivotgrid> -->
