@@ -6,13 +6,13 @@ import IpInspectDomain from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
 import $log from 'hlog';
 
-export class NonconformanceCommonController extends BaseComponentController {
+export class IpInspectCommonController extends BaseComponentController {
     
     //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
 
 	constructor(public name: string, public domain: IpInspectDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public nonconformanceService: IpInspectService) {
+		public notificationService: NotificationService, public ipInspectService: IpInspectService) {
 		
 			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();

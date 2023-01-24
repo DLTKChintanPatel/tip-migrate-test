@@ -39,7 +39,7 @@ export type CreateTcModalRecord = {
 @Injectable({
     providedIn: "root"
 })
-export class IpInspectDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
+export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
     //
     memoMap: Map<string, string>;
@@ -88,6 +88,14 @@ export class IpInspectDomain extends EventQueueService<NcDomainEvents, any> impl
     //
     isStateFromCaUIConfig: boolean;
     userData: any;
+    IPAccess: string;
+    lockedByOther: boolean;
+    ipPwadmin: any;
+    ipInspectMessage: string;
+    ipInspectYesNoMessage: string;
+    lookupObj: any;
+    ipDto: any;
+    ipTypes: any[];
 
     constructor () {
         super();
