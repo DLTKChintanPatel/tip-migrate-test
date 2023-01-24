@@ -9,6 +9,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -47,9 +48,12 @@ public class GtRepairCdDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-         if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        if(!StringHelper.isNullorEmpty(req.getStatus())) {
+           cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
+
+        cr.addOrder(Order.asc("repairCode"));
+        cr.addOrder(Order.asc("repairDesc"));
         
         List<GtRepairCd> list = cr.list();
         return list;
