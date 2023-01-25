@@ -1449,6 +1449,22 @@ import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionLi
 import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionListResponseDTO.model';
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
+import { AmType } from './domain/amType.model';
+import { AmCustomDataGetRequestDTO } from './dto/amCustomDataGetRequestDTO.model';
+import { AmCustomDataGetResponseDTO } from './dto/amCustomDataGetResponseDTO.model';
+import { AmCustomDataSaveRequestDTO } from './dto/amCustomDataSaveRequestDTO.model';
+import { AmDeleteScheduledAuditRequestDTO } from './dto/amDeleteScheduledAuditRequestDTO.model';
+import { AmReactivateScheduledAuditRequestDTO } from './dto/amReactivateScheduledAuditRequestDTO.model';
+import { AmReverseAuditRequestDTO } from './dto/amReverseAuditRequestDTO.model';
+import { AmReverseAuditResponseDTO } from './dto/amReverseAuditResponseDTO.model';
+import { AmTypeUpdateSaveRequestDTO } from './dto/amTypeUpdateSaveRequestDTO.model';
+import { AmTypeUpdateSaveResponseDTO } from './dto/amTypeUpdateSaveResponseDTO.model';
+import { AuditIdentificationRequestDTO } from './dto/auditIdentificationRequestDTO.model';
+import { AuditListResponseDTO } from './dto/auditListResponseDTO.model';
+import { AuditSaveResponseDTO } from './dto/auditSaveResponseDTO.model';
+import { AuditSchedulingTypeRequestDTO } from './dto/auditSchedulingTypeRequestDTO.model';
+import { SaveAuditRequestDTO } from './dto/saveAuditRequestDTO.model';
+import { LocationCodeRequestDTO } from './dto/locationCodeRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6087,6 +6103,50 @@ export class AngularDataService {
 
     toolNumLookUp(params: ToolNumLookUpRequestDTO) {
         return this.doPut<ValidateResponseDTO>('tcm/validateToolNum', params);
+    }
+
+    deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
+        return this.doPut<AuditListResponseDTO>('audit/deleteScheduledAudit', params);
+    }
+
+    reactivateAudit(params: AmReactivateScheduledAuditRequestDTO) {
+        return this.doPut<AuditListResponseDTO>('audit/reactivateScheduledAudit', params);
+    }
+
+    getAuditSchedulingTypeSelect(params: AuditSchedulingTypeRequestDTO) {
+        return this.doPut<AmType[]>('audit/amSchedulingTypeSelect', params);
+    }
+
+    unlockAudit(params: AuditIdentificationRequestDTO | SaveAuditRequestDTO, cleanup: boolean): Observable<HttpResponse<AuditSaveResponseDTO>> | Observable<HttpResponse<RecordLockingResponseDTO>> {
+        if (cleanup) {
+            return this.doSyncPut<AuditSaveResponseDTO>('audit/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('audit/unlock', params);
+        }
+    }
+
+    reverseAudit(params: AmReverseAuditRequestDTO) {
+        return this.doPut<AmReverseAuditResponseDTO>('audit/reverseAudit', params);
+    }
+
+    getSavedCustomElementDataForAm(params: AmCustomDataGetRequestDTO) {
+        return this.doPut<AmCustomDataGetResponseDTO>('am/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForAm(params: AmCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('am/dataCapture/saveData', params);
+    }
+
+    updateSaveAmTypeRecord(params: AmTypeUpdateSaveRequestDTO) {
+        return this.doPut<AmTypeUpdateSaveResponseDTO>('audit/updateSaveAmTypeRecord', params);
+    }
+
+    getLocationCodeList(params: LocationCodeRequestDTO) {
+        return this.doPut<LocationCodeResponseListDTO>('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getFactoryCodeList(params: FactoryCodeListRequestDTO) {
+        return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesBasedOnModule', params);
     }
 }
 

@@ -93,6 +93,7 @@ import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMa
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
+import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 
 
 @NgModule({
@@ -145,12 +146,12 @@ import { StatisticalProcessControlModule } from "./statisticalProcessControl/sta
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
- AmCommonCriteriaModule,
-  FmeProcessReportTypeModule,
+    AmCommonCriteriaModule,
+    FmeProcessReportTypeModule,
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
-  ComplaintHandlingModule,
+    ComplaintHandlingModule,
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
@@ -175,22 +176,23 @@ import { StatisticalProcessControlModule } from "./statisticalProcessControl/sta
     DmDepartmentToApprovalRelationModule,
     ProcessToCommonRelationModule,
     DmDepartmentToApprovalRelationModule,
-  SupplierManagementModule,
- CommodityToCommonRelationModule,
+    SupplierManagementModule,
+    CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
     IpSkipLotModule,
     ProcedureToCommonRelationModule,
-RiDefaultCriteriaModule,
+    RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
-     MotdModule,
-     InternalCustSerialNumRelModule,
-     RiMasterRelationModule,
- TraceableBOMModule,
-IpMasterRelationModule,
+    MotdModule,
+    InternalCustSerialNumRelModule,
+    RiMasterRelationModule,
+    TraceableBOMModule,
+    IpMasterRelationModule,
     StatisticalProcessControlModule,
+    AuditProcessModule,
   ],
   entryComponents: []
 })
