@@ -19,7 +19,8 @@ import auditSchedulingQuery from './auditSchedulingQuery/auditSchedulingQuery';
 // import auditResult from './auditResult/auditResult';
 import auditProcessDomain from './auditProcess.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-import amType from '../auditAdministration/amType/amType';
+// import amType from '../auditAdministration/amType/amType';
+// import { amTypeListState } from '../auditAdministration/amTypeAngular/amTypeList/amTypeList.state';
 import 'angular-ui-sortable';
 import queryBuilder from './../common/queryBuilder/queryBuilder';
 import emailReport from './../common/emailReport/emailReport';
@@ -34,7 +35,7 @@ let auditProcess = angular.module('app.auditprocess', [
     offlineAudit.name,
     auditSchedulingQuery.name,
     'infodrilldownform',
-    amType.name,
+    // amTypeListState.name,
     queryBuilder.name,
     emailReport.name
 ])
