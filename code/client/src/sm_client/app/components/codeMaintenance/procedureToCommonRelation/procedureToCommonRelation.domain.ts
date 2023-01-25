@@ -24,7 +24,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
     currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [];
     newRecord: boolean;
-    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -165,28 +165,6 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
             commDesc: '',
             usingChildren: false
         };
-    }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "common",
-                "title":    formViewTitle
-            }
-        ];
     }
 
 }

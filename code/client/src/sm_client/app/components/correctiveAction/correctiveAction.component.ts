@@ -35,6 +35,7 @@ import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/a
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { isNullOrEmpty } from "../../utils/objectUtils";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -503,6 +504,31 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         // this.navigateToIdentificationTab();
     }
 
+    reassignCaPrompt (): void {
+        this.caRecord = this.domain.getCaRecord();
+        this.caType = this.domain.getCaType();
+        if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
+            this.lockCa(this.domain.selectedListRow.casn).then(data => {
+                if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.reassignFindFormSettings = {
+                        fromModule: "CA",
+                        parentType: this.caType,
+                        showCCLoginFld: this.domain.getCaPwadmin().allowReassignEmailCc == 'T'
+                    }
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
+                    this.reassignFindForm.loadComponent()
+                    .then(element => {
+                        element.openReassignModal(false, supplierRestObj);
+                    })
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_CA_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
 	getCaTypeListGrid () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeListGridContainer);
         gridConfig.columns = this.correctiveActionService.getCaTypeListGridColumns( this.vari[0] );
@@ -558,7 +584,6 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         return gridConfig;
     }
 
-	
     caTypeSelectOKClick () {
         $log.info( 'Submit CA type' );
         // let dataGrid = getGridInstance( this.caTypeListGridContainer );
@@ -610,7 +635,6 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 } );
         }
     }
-
 
 	drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;

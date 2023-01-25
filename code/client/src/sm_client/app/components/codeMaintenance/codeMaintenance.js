@@ -39,7 +39,7 @@ import criteriaClassification from './criteriaClassification/criteriaClassificat
 
 // import standardText from './standardText/standardText';
 //import sampleAdjust from './sampleAdjust/sampleAdjust';
-import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
+// import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
@@ -72,7 +72,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // partCriticalityCode.name,
     // standardText.name,
     //sampleAdjust.name,
-    sampleMethodToSampleSize.name,
+    // sampleMethodToSampleSize.name,
     // environment.name,
     // customerType.name,
     // mdTaskCode.name,

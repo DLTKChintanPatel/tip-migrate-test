@@ -88,10 +88,15 @@ import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/ri
 import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
+import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
+import { TmSkillLevelModule } from "./trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
+import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
+import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
+import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.module";
 
 @NgModule({
@@ -144,12 +149,12 @@ import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
- AmCommonCriteriaModule,
-  FmeProcessReportTypeModule,
+    AmCommonCriteriaModule,
+    FmeProcessReportTypeModule,
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
-  ComplaintHandlingModule,
+    ComplaintHandlingModule,
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
@@ -179,20 +184,24 @@ import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
+    WorkOrderTravellerModule,
     IpSkipLotModule,
     ProcedureToCommonRelationModule,
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
-     MotdModule,
-     InternalCustSerialNumRelModule,
-     RiMasterRelationModule,
- TraceableBOMModule,
-IpMasterRelationModule,
     MotdModule,
+    WorkOrderTravellerModule,
+    // SampleMethodToSampleSizeModule,
     InternalCustSerialNumRelModule,
     RiMasterRelationModule,
-    CmTypeModule
+    TraceableBOMModule,
+    IpMasterRelationModule,
+    StatisticalProcessControlModule,
+    IPpartGroupToCommonRelationModule,
+    DataSegmentExportModule,
+    TmSkillLevelModule,
+    CmTypeModule,
   ],
   entryComponents: []
 })

@@ -1,5 +1,6 @@
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { Properties } from "devextreme/ui/html_editor";
+import $log from 'hlog';
 
 
 export function getDefaultHtmlEditorConfig() {
@@ -64,4 +65,15 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
         }
     }
     component.instance.repaint();
+}
+
+export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
+    let htmlText = memoText;
+    $log.info( 'Original text :' + htmlText );
+    let wrapped = $( "<div>" + htmlText + "</div>" );
+    wrapped.find( "meta" ).remove();
+    wrapped.find( "title" ).remove();
+    memoText = wrapped.html();
+    $log.info( 'Modified text with Head and Body removed :' + memoText );
+    return memoText;
 }

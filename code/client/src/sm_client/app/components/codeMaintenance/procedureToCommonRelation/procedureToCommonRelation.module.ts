@@ -16,7 +16,6 @@ import { BrowserModule } from "@angular/platform-browser";
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
     UIRouterModule.forChild({
       states: [
         procedureToCommonRelationState
