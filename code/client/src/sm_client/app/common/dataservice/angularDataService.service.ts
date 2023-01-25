@@ -5903,8 +5903,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
 
-}
-
     patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
         return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
     }

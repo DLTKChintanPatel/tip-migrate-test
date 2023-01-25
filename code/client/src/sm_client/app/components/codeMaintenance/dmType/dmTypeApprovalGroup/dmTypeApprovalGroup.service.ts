@@ -34,9 +34,11 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
     getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment": 'center',
-                "dataField": 'approvalGroup',
-                "caption":   lang["LOGIN_ID_APPROVAL_GROUP"],
+                "alignment":        'center',
+                "dataField":        'approvalGroup',
+                "caption":          lang["LOGIN_ID_APPROVAL_GROUP"],
+                "cellTemplate":     "groupIdViewTemplate",
+                "editCellTemplate": "groupIdEditTemplate"
             },
             {
                 "alignment":    'center',

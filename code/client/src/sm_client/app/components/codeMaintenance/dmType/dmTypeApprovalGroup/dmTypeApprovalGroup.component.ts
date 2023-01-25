@@ -3,16 +3,12 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeApprovalGroupService } from './dmTypeApprovalGroup.service';
-import { DmTypeService } from '../dmType.service';
 import { DmTypeDomain } from '../dmType.domain';
-// Module Specific common controler that extends BaseComponentController can be used
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -22,6 +18,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../comm
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { DmTypeToAprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToAprovalsRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
     selector: 'dm-type-approval-group',
@@ -45,13 +44,19 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     gridConfig: TipGridConfig<DmTypeToAprovals>;
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    thisContext: DmTypeApprovalGroup;
     @ViewChild("dmTypeApprovalGroupGrid") dataGrid: GridComponent;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+	@ViewChild(ReassigneeFindFormComponent) set partNumberFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
     
 
     constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, tipSharedService: TipSharedService) {
         super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
+        this.thisContext = this;
     }
 
     ngOnInit(): void {
@@ -103,7 +108,6 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
 
     setEditingAccess(): void {
         this.relationIsScreenReadOnly = this.domain.screenIsViewOnly;
-        // Use Appropriate menu item key for relation tab
         if (!this.domain.dmType || (this.userData.businessUnit != this.domain.dmType.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
             this.relationIsScreenReadOnly = true;
         }
@@ -171,11 +175,11 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         return gridConfig;
     }
 
-    showFindFormEllipsis(data) {
+    showFindFormEllipsis(data: DmTypeToAprovals): boolean {
         return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
     }
 
-    addRelation() {
+    addRelation(): void {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: DmTypeToAprovals = {
@@ -193,7 +197,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
-    cancelRelationChanges() {
+    cancelRelationChanges(): void {
         this.gridData = lodash.cloneDeep(this.originalGridData);
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
@@ -201,18 +205,16 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(): void {
         let params: DmTypeToAprovalsRequestDTO = {
             "dmTypeToAprovalsList": [ this.selectedRelation ],
             "dmTypeCode":           this.domain.dmType.dmTypeCode
         };
-        // Remove validation if not necessary
         if (!params.dmTypeToAprovalsList[0].approvalGroup) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP"), MESSAGE_DIALOG_BOX.OK);
         } else if (params.dmTypeToAprovalsList[0].asmntOrder == 0 || params.dmTypeToAprovalsList[0].asmntOrder < 0 ) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_POSITIVE_ASMNT_ORDER"), MESSAGE_DIALOG_BOX.OK);
         } else {
-            // Use appropriate language key
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
                     this.showSavedFailedWarning(data.message);
@@ -243,7 +245,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.OK);
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -251,8 +253,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         });
     }
 
-    deleteRelation() {
-        // Use appropriate params
+    deleteRelation(): void {
         if (this.selectedRelation) {
             this.relationService.deleteRelationRecord(this.selectedRelation).subscribe(data => {
                 if (data.message) {
@@ -264,7 +265,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         }
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (!listNullOrEmpty(this.gridData)) {
             let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {
@@ -290,25 +291,30 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
         }
     }
 
-    // openGridPersonApprovalGroupModal(index) {
-    //     if (!this.relationIsScreenReadOnly) {      
-    //         let datagrid = this.dataGrid.getGridInstance();
-    //         this.selectedRelation = datagrid.getKeyByRowIndex(index);
-    //         this.selectMultipleRelation = false;
-    //         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-    //             this.reassigneeFindForm.showPersonApprovalFindForm(this.selectMultipleRelation);
-    //         }
-    //     }
-    // }
+    openGridPersonApprovalGroupModal(index: number): void {
+        if (!this.relationIsScreenReadOnly) {      
+            let datagrid = this.dataGrid.getGridInstance();
+            this.selectedRelation = datagrid.getKeyByRowIndex(index);
+            this.selectMultipleRelation = false;
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+                this.reassignFindForm.loadComponent().then(element => {
+                    element.showPersonApprovalFindForm(false, null);
+                });
+            }
+        }
+    }
     
+    approvalGroupClickOk(apprGroup: string): void {
+        if (apprGroup) {
+            this.selectedRelation.approvalGroup = apprGroup;
+            this.domain.relationDataEdited = true;
+        }
+    }
 
-    // approvalGroupClickOk(apprGroup) {
-    //     if (apprGroup) {
-    //         this.selectedRelation.approvalGroup = apprGroup;
-    //         this.selectedRelation.isEdited = "T";
-    //         this.dataChangedInGrid();
-    //     }
-    // }
+    onGroupIdValueChanged(e: ValueChangedEvent): void {
+        this.selectedRelation.approvalGroup = e.value.toUpperCase();
+        this.domain.relationDataEdited = true;
+    }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );

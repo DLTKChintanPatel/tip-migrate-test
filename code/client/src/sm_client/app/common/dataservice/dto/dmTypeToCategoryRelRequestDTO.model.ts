@@ -1,5 +1,6 @@
+import { BaseDTO } from "./baseDTO.model";
 
-export interface DmTypeToCategoryRelRequestDTO {
+export interface DmTypeToCategoryRelRequestDTO extends BaseDTO {
     dmTypeToCatRelPk?: number;
     dmTypeCode?: string;
     dmCategory?: string;

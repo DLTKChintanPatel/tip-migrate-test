@@ -34,15 +34,18 @@
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
                 [lang]="vari[0]" 
-                [templates]="[]">
+                [templates]="[
+                    {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
+                    {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate}
+                ]">
             </tip-grid-angular>
         </div>
     </div>
 </div>
 
-<!-- <tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModuleScreen" [approvalOnly]="true"
-    [parentScope]="parentScope" (onOkClicked)="approvalGroupClickOk($event)">
-</tip-reassignee-find-form> -->
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded"  [lang]="vari[0]" fromModuleScreen="DM_TYPE_APPR" [approvalOnly]="true"
+    [parentScope]="thisContext" (onOkClicked)="approvalGroupClickOk($event)">
+</tip-reassignee-find-form>
 
 
 <ng-template #groupIdViewTemplate let-options="options">
