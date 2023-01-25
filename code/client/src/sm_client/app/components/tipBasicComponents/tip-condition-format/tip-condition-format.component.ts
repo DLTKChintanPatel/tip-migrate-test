@@ -441,12 +441,14 @@ export class TipConditionFormatComponent implements AfterViewInit {
             let obj = (crit.criteriaValue as string[]).find((o) => o == value);
             switch (crit.operationValue) {
                 case "INLIST6":
+                case "INLIST7":
                     if (obj) {
                         return true;
                     } else {
                         return false;
                     }
                 case "NOTINLIST6":
+                case "NOTINLIST7":
                     if (obj) {
                         return false;
                     } else {

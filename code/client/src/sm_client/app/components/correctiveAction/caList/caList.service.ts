@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
+import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import DataService from "../../../common/dataservice/dataService";
 import { CorrectiveActionRequestDTO } from "../../../common/dataservice/dto/correctiveActionRequestDTO.model";
@@ -33,6 +34,10 @@ export class CaListService {
         let columns = this.getSummaryPartListGridColumns(lang);
         let detailedColumns = this.getDetailedPartListGridColumns(lang);
         return columns.concat(detailedColumns);
+    }
+
+    massLockRecords(params: MassRecordLockRequestDTO) {
+        return this.angularDataService.massLockRecords(params);
     }
 
     getSummaryPartListGridColumns(lang) {
