@@ -6,7 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import ipInspectResultService from '../../../ipInspect/ipInspectResult/ipInspectResult.service';
+import ipInspectResultService from '../../../ipInspect/ipInspectResult/ipInspectResult.svc';
 import tcDetailService from '../../../traceableConfiguration/tcDetail/tcDetail.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import MemoTextFindForm from '../../../common/memoTextFindForm/memoTextFindForm';

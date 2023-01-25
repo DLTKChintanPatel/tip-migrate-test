@@ -387,3 +387,15 @@ export function gridGetSelectedRowsDataAll ( containerName ) {
     // $log.info( 'gridGetSelectedRowsDataAll :' + getGridInstance( containerName ).getSelectedRowsData() );
     return getGridInstance( containerName ).getSelectedRowsData();
 }
+
+export function gridGetRowIndexByKey ( containerName, currentRow ) {
+    return getGridInstance( containerName ).getRowIndexByKey( currentRow );
+}
+
+export function gridDeleteRow ( containerName, rowIndex ) {
+    getGridInstance( containerName ).deleteRow( rowIndex );
+}
+
+export function gridSaveEditData ( containerName ) {
+    return getGridInstance( containerName ).saveEditData();
+}

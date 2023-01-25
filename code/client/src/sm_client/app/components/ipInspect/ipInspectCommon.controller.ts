@@ -1,7 +1,7 @@
 import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
+import BaseComponentController from "../baseComponent.controller";
 import IpInspectDomain from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
 import $log from 'hlog';
@@ -14,7 +14,7 @@ export class IpInspectCommonController extends BaseComponentController {
 	constructor(public name: string, public domain: IpInspectDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public ipInspectService: IpInspectService) {
 		
-			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
         // if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
         //     this.scope.$emit('SFE_SPLITTER_LOAD');

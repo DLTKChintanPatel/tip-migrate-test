@@ -102,42 +102,42 @@ export  class ipInspectInspectService {
         );
     }
 
+    //TODO: Need migration check
+    // validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
+    //     var deferred = this.$q.defer();
+    //     let validation = {};
+    //     const dupExits = toolUsage.some(row => {
+    //         return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+    //     });
 
-    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
-        var deferred = this.$q.defer();
-        let validation = {};
-        const dupExits = toolUsage.some(row => {
-            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
-        });
+    //     if (dupExits) {
+    //         validation.validated = false;
+    //         let message = lang.TOOL_ALREADY_ENTERED_ERROR;
+    //         message = message.replace("%1%", toolNum);
+    //         message = message.replace("%2%", criteriaRow.critCode);
+    //         validation.message = message;
+    //         validation.askToContinue = false;
+    //         validation.toolNumDesc = "";
+    //         deferred.resolve(validation);
+    //     } else {
+    //         this.doToolValidation(toolNum, gageValidate, lang).then(result => {
+    //             deferred.resolve(result);
+    //         });
+    //     }
+    //     return deferred.promise;
+    // }
 
-        if (dupExits) {
-            validation.validated = false;
-            let message = lang.TOOL_ALREADY_ENTERED_ERROR;
-            message = message.replace("%1%", toolNum);
-            message = message.replace("%2%", criteriaRow.critCode);
-            validation.message = message;
-            validation.askToContinue = false;
-            validation.toolNumDesc = "";
-            deferred.resolve(validation);
-        } else {
-            this.doToolValidation(toolNum, gageValidate, lang).then(result => {
-                deferred.resolve(result);
-            });
-        }
-        return deferred.promise;
-    }
-
-    doToolValidation(toolNum, gageValidate, lang) {
-        //have to check later(arman)
-        return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( result => {
-            let message = lang[result.data.message] ? lang[result.data.message] : result.data.message;
-            return { "validated": result.data.validated, "message": message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
-        });
-    }
+    // doToolValidation(toolNum, gageValidate, lang) {
+    //     //have to check later(arman)
+    //     return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( result => {
+    //         let message = lang[result.data.message] ? lang[result.data.message] : result.data.message;
+    //         return { "validated": result.data.validated, "message": message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
+    //     });
+    // }
 
     saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
         //add tool to grid.
-        let newTool = {
+        let newTool: IpToolUsageDTO = {
             "usageSn":             0,
             "ipsn":                ipsn,
             "toolNum":             toolNum.toolNum,
@@ -146,7 +146,7 @@ export  class ipInspectInspectService {
             "critType":            currentCriteriaRow.critType,
             "critSn":              currentCriteriaRow.critSN,
             "loginid":             loginId,
-            "dateUsed":            0,
+            "dateUsed":            null,
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",
@@ -154,7 +154,7 @@ export  class ipInspectInspectService {
         };
         $log.info('New Tool entered. ', newTool);
         //Save to database
-        return this.saveTool(newTool).then(result => {
+        return this.saveTool(newTool).subscribe(result => {
             if (result.ipToolUsage) {
                 ipToolUsageData.push(result.ipToolUsage);
                 criteriaToolUsageData.push(result.ipToolUsage);
@@ -840,9 +840,7 @@ export  class ipInspectInspectService {
 
     findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
         //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
-        this.angularDataService.findCommonCriteriaIpList(params).pipe(
-            map(response => response.body)
-        );
+        this.angularDataService.findCommonCriteriaIpList(params);
     }
 
     getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {

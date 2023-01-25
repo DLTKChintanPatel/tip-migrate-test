@@ -15,13 +15,13 @@ import {UpperLowerPartRevRequestDTO} from "../../../common/dataservice/dto/upper
 import {TcGetLowerRequestDTO} from "../../../common/dataservice/dto/tcGetLowerRequestDTO.model";
 import {NonconformanceListRequestDTO} from "../../../common/dataservice/dto/nonconformanceListRequestDTO.model";
 import {NcTypeRequestDTO} from "../../../common/dataservice/dto/ncTypeRequestDTO.model";
-import {SpcSetupListRequestDTO} from "../../../common/dataservice/dto/spcSetupListRequestDTO.model";
 import {SpcNumResultsRegisterRequestDTO} from "../../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
 import {SaveLabelDataRequestDTO} from "../../../common/dataservice/dto/saveLabelDataRequestDTO.model";
 import {NcWorkflowHoldStatusRequestDTO} from "../../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import {IPInspectionTraceHistRequestDTO} from "../../../common/dataservice/dto/iPInspectionTraceHistRequestDTO.model";
 import {SpcSessionUpdateRequestDTO} from "../../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
 import {TcCreateRequestDTO} from "../../../common/dataservice/dto/tcCreateRequestDTO.model";
+import { SpcSetupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -144,12 +144,12 @@ export class ipInspectResultService {
         );
     }
 // to do(arman) -- method is not found in DataService.js
-    listSpcCriteria(params: ) {
-        //return this.dataService.listCriteria(request).then(result => result.data);
-        return this.angularDataService.listCriteria(params).pipe(
-            map(response => response.body)
-        );
-    }
+    // listSpcCriteria(params: ) {
+    //     //return this.dataService.listCriteria(request).then(result => result.data);
+    //     return this.angularDataService.listCriteria(params).pipe(
+    //         map(response => response.body)
+    //     );
+    // }
 
     saveLabelData(params: SaveLabelDataRequestDTO) {
         // return this.dataService.saveLabelData(request).then(result => result.data);

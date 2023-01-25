@@ -25,6 +25,7 @@ import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
 import { SupplierRestrictionObj } from '../types/tipBasicTypes';
+import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -1304,6 +1305,33 @@ class BaseComponentController {
                 break;
             default:
                 break;
+        }
+    }
+
+    generateRecordLockInfoMessage(recordLockInfoObj) {
+        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        message = message.replace('%1%', recordLockInfoObj.lockedBy);
+        message = message.replace('%2%', recordLockInfoObj.lockedByName);
+        message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
+
+        return message;
+    }
+
+    /** Set the screen in view only mode */
+    setScreenViewOnly(allSections) {
+        let tempLayoutArray = allSections;
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
+                        temp[i].isReadOnly = true;
+                        if (temp[i].attachmentSettings) {
+                            temp[i].attachmentSettings.isViewOnly = true;
+                        }
+                    }
+                }
+            }
         }
     }
 }

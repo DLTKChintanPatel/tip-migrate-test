@@ -1,3 +1,4 @@
+import { TraceableCustomData } from '../domain/traceableCustomData.model';
 import { BaseDTO } from '../dto/baseDTO.model';
 export interface LowerLevelResponseDTO extends BaseDTO {
     snLowerLevelPk?: number;
@@ -101,5 +102,5 @@ export interface LowerLevelResponseDTO extends BaseDTO {
     suppressMatAllocToHost?: string;
     treatInventoryAsSingleItem?: string;
     alterOperation?: boolean;
-    customElementDataMap?: Map<Long,;
+    customElementDataMap?: Map<number, TraceableCustomData>;
 }

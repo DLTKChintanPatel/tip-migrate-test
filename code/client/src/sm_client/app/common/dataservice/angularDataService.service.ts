@@ -1407,7 +1407,7 @@ import { GProcessCodeByOperationRequestDTO } from './dto/gProcessCodeByOperation
 import { GProcessCodeResponseDTO } from './dto/gProcessCodeResponseDTO.model';
 import { IpCheckSkipLotRecordRequestDTO } from './dto/ipCheckSkipLotRecordRequestDTO.model';
 import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
-import {IPInspectionResponseDTO} from "./dto/IPInspectionResponseDTO.model";
+import {IPInspectionResponseDTO} from "./dto/iPInspectionResponseDTO.model";
 import {IpFaiDetaillistRequestDTO} from "./dto/ipFaiDetaillistRequestDTO.model";
 import {IpFaiDetaillistResponseDTO} from "./dto/ipFaiDetaillistResponseDTO.model";
 import {AttachmentRequestDTO} from "./dto/attachmentRequestDTO.model";
@@ -1454,6 +1454,19 @@ import {SpcSessionUpdateResponseDTO} from "./dto/spcSessionUpdateResponseDTO.mod
 import {TcCreateResponseDTO} from "./dto/tcCreateResponseDTO.model";
 import {SpcSessionUpdateRequestDTO} from "./dto/spcSessionUpdateRequestDTO.model";
 import {TcCreateRequestDTO} from "./dto/tcCreateRequestDTO.model";
+import { InspectListRequestForPartNumberDTO } from './dto/inspectListRequestForPartNumberDTO.model';
+import { IPFaiRecordRequestDTO } from './dto/iPFaiRecordRequestDTO.model';
+import { IPWorkOrderSerialListRequestDTO } from './dto/iPWorkOrderSerialListRequestDTO.model';
+import { SerialMapDTO } from './dto/serialMapDTO.model';
+import { WorkOrderSnOperationsListRequestDTO } from './dto/workOrderSnOperationsListRequestDTO.model';
+import { WorkOrderSnOperationsListResponseDTO } from './dto/workOrderSnOperationsListResponseDTO.model';
+import { SerialDispositionRequestDTO } from './dto/serialDispositionRequestDTO.model';
+import { SerialListResponseDTO } from './dto/serialListResponseDTO.model';
+import { IpCustomDataGetRequestDTO } from './dto/ipCustomDataGetRequestDTO.model';
+import { IpCustomDataGetResponseDTO } from './dto/ipCustomDataGetResponseDTO.model';
+import { IpCustomDataSaveRequestDTO } from './dto/ipCustomDataSaveRequestDTO.model';
+import { AutoFillInspectionProcessCodeRequestDTO } from './dto/autoFillInspectionProcessCodeRequestDTO.model';
+import { ItemMasterHoldListResponseDTO } from './dto/itemMasterHoldListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6108,6 +6121,56 @@ export class AngularDataService {
         return this.doPut<TcCreateResponseDTO>('tc/create', params);
     }
 
+    findFaiIpRecords(params: IPFaiRecordRequestDTO) {
+        return this.doPut<IpFaiDetaillistResponseDTO>('ip/findFaiRecord', params);
+    }
+
+
+    getIPInspectListForPartNumber(partNumber: string) {
+        const params: InspectListRequestForPartNumberDTO = {
+            "partNumber": partNumber
+        };
+        return this.doPut<InspectListResponseDTO>('ip/getIPInspectListForPartNumber', params, true);
+    }
+
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+        const params: NonconformanceListRequestDTO = {
+            "partNum":            partNumber,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
+        };
+        return this.doPut<NonconformanceListResponseDTO>('getNonconformanceList', params, true);
+    }
+
+    getWorkOrderSerialList(params: IPWorkOrderSerialListRequestDTO) {
+        return this.doPut<SerialMapDTO>('ip/woSerialList', params);
+    }
+
+    getNotCompleteSnOperations(params: WorkOrderSnOperationsListRequestDTO) {
+        return this.doPut<WorkOrderSnOperationsListResponseDTO>('sf/getNoncompleteSnOperations', params);
+    }
+
+    getSerialDispositionFail(params: SerialDispositionRequestDTO) {
+        return this.doPut<SerialListResponseDTO>('serial/dispositionFail', params);
+    }
+
+    getSavedCustomElementDataForIp(params: IpCustomDataGetRequestDTO) {
+        return this.doPut<IpCustomDataGetResponseDTO>('ip/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForIp(params: IpCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ip/dataCapture/saveData', params);
+    }
+
+    getAutoFillingInspectionProcessCodes(params: AutoFillInspectionProcessCodeRequestDTO) {
+        return this.doPut<GetProcessCodesResponseDTO>('ip/getAutoFillingInspectionProcessCodes', params);
+    }
+
+    getItemMasterHoldList(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldListResponseDTO>('itemMaster/getItemMasterHoldList', params);
+    }
 
 }
 

@@ -5,70 +5,77 @@ import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 // import { DxHtmlEditorModule } from "devextreme-angular";
 // import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-// import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-// import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 // import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 // import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 // import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-
-import { ipInspectState } from "./ipInspect.state";
 // import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-// import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
-// import { IpInspectComponent } from "./ipInspect.component";
-// import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
 // import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
-// import { NcListModule } from "./ncList/ncList.module";
-// import { NcIdentificationModule } from "./ncIdentification/ncIdentification.module";
-// import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
-// import { NcDispositionModule } from "./ncDisposition/ncDisposition.module";
-// import { NcCauseCorrectiveActionModule } from "./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module";
-// import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
-// import { NcClosureModule } from "./ncClosure/ncClosure.module";
-// import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
-// import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
-// import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-// import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
-// import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module";
-// import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { ipInspectState } from "./ipInspect.state";
+import { IpInspectComponent } from "./ipInspect.component";
+import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
+import { CommodityFindFormModule } from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { FactoryFindFormModule } from "../common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { LocationFindFormModule } from "../common/findFormAngular/locationFindForm/locationFindForm.module";
+import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
+import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { ProgramFindFormModule } from "../common/findFormAngular/programFindForm/programFindForm.module";
+import { WarehouseFindFormModule } from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+import { TipTwoPaneFormModule } from "../common/tipTwoPaneForm/tipTwoPaneForm.module";
+import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
+import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { ProcessFindFormModule } from "../common/findFormAngular/processFindForm/processFindForm.module";
+import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
+import { ContractFindFormModule } from "../common/findFormAngular/contractFindForm/contractFindForm.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         BrowserModule,
-        GridModule,
-        // TipAuditTrailModule,
-        // NcAdministrationModule,
-        // TipDownloadFileModule,
-        // TipEmailReportModule,
-        // TipSfeClockModule,
-        // DxHtmlEditorModule,
-        // ReassigneeFindFormModule,
-        // TipInfoDrilldownModule,
-        // StepOrderFindFormModule,
-        // SerialAssignFindFormModule,
-        // TipAttachmentBarModule,
-        // DxHtmlEditorModule,
-        // NcListModule,
-        // NcIdentificationModule,
-        // NcDiscrepancyModule,
-        // NcCauseCorrectiveActionModule,
-        // NcDispositionModule,
-        // NcApprovalsModule,
-        // NcClosureModule,
-        // NcTaskPlanModule,
-        // NcSubscriptionModule,
-        // PartNumberFindFormModule,
-        // TipLinkedCaCreationPromptModule,
-        // NcActionHistoryModule,
-        // NcWorkFlowHoldStatusPromptModule,
         UIRouterModule.forChild({
             states: [
                 ipInspectState
             ]
           }),
+        GridModule,
+        PartNumberFindFormModule,
+        PartGroupFindFormModule,
+        CommodityFindFormModule,
+        FactoryFindFormModule,
+        LocationFindFormModule,
+        ProjectFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        WorkCenterFindFormModule,
+        ProgramFindFormModule,
+        WarehouseFindFormModule,
+        ContractFindFormModule,
+        TipTwoPaneFormModule,
+        StepOrderFindFormModule,
+        TipZoomMemoFormModule,
+        ProcessFindFormModule,
+        TipEmailReportModule,
+        NcWorkFlowHoldStatusPromptModule,
+        TipSfeIncompleteOperationModule,
+        TipDownloadFileModule,
+        ItemMasterControlFindFormModule,
+
+        // TipAuditTrailModule,
+        // TipSfeClockModule,
+        // DxHtmlEditorModule,
+        // ReassigneeFindFormModule,
+        // TipInfoDrilldownModule,
+        // TipAttachmentBarModule,
+        // SerialAssignFindFormModule,
     ],
     declarations: [IpInspectComponent],
 })

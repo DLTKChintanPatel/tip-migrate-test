@@ -14,6 +14,7 @@ import { GWorkOrders } from '../domain/gWorkOrders.model';
 import { IpSkipLot } from '../domain/ipSkipLot.model';
 import { IpRecordToProcDTO } from '../dto/ipRecordToProcDTO.model';
 import { IpCritRequiredTools } from '../domain/ipCritRequiredTools.model';
+import { DefectCodeSubsetDTO } from './defectCodeSubsetDTO.model';
 export interface IPInspectionResponseDTO extends BaseDTO {
     ipRec?: IPInspectRecord;
     serialList?: SerialDTO[];
@@ -22,7 +23,7 @@ export interface IPInspectionResponseDTO extends BaseDTO {
     gOperationStatusList?: GOperationStatus[];
     ipTypeObj?: IpType;
     ipPwadmin?: IpPwadmin;
-    defectCodeList?: List;
+    defectCodeList?: DefectCodeSubsetDTO[];
     ipToolUsageData?: IpToolUsageDTO[];
     ipSetup?: IpSetup;
     gSkillsToEmpList?: GSkillsToEmp[];

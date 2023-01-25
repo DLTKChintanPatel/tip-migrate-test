@@ -103,3 +103,15 @@ function lineOfLetterLine (letterLine: string) {
 export function getListDelimiters() {
     return ",";
 }
+
+export function sortSerialNum(snOpList) {
+    snOpList.sort((a, b) => {
+        if (a.serialNum < b.serialNum) {
+            return -1;
+        }
+        if (a.serialNum > b.serialNum) {
+            return 1;
+        }
+    });
+    return snOpList;
+}

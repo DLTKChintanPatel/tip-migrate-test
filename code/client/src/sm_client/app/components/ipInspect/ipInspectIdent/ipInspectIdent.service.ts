@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/IPInspectionResponseDTO.model";
+import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
 import {map} from "rxjs/operators";
 import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 import {Injectable} from "@angular/core";
@@ -10,6 +10,7 @@ import {Injectable} from "@angular/core";
     providedIn: 'root',
 })
 export class IpInspectIdentService {
+    locus: string;
     constructor ( public angularDataService: AngularDataService) {}
 
 
@@ -19,14 +20,14 @@ export class IpInspectIdentService {
         );
     }
 
-    defaultUiFieldsCrit () {
+    defaultUiFieldsCrit (self) {
         let criticalView = [
             {
                 "id":                "typeCode",
-                "elementType":       this.isInitiating ? "input" : "dropdownOper",
+                "elementType":       self.isInitiating ? "input" : "dropdownOper",
                 "displayLabelID":    "IP_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        this.isInitiating ? true : false,
+                "isReadOnly":        self.isInitiating ? true : false,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "newRec",
@@ -39,7 +40,7 @@ export class IpInspectIdentService {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     (this.domain && this.domain.locus && this.domain.locus == "SFE") ? this.isSerialized() : false,
+                "isReadOnly":     (this.locus && this.locus == "SFE") ? self.isSerialized() : false,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -308,7 +309,7 @@ export class IpInspectIdentService {
         return criticalView;
     }
 
-    defaultUiFieldsAdmin() {
+    defaultUiFieldsAdmin(self) {
         let adminDrawerView = [
             {
                 "id":             "ipsn",
@@ -516,7 +517,7 @@ export class IpInspectIdentService {
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "dateInsp",
                 "ngChangeEventName":       "valChanged",
-                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLockIconVisible":       !(self.iptypeparamsdomain && self.iptypeparamsdomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,

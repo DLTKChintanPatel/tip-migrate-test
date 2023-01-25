@@ -3,11 +3,31 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { IpRecordDeleteRequestDTO } from '../../common/dataservice/dto/ipRecordDeleteRequestDTO.model';
 import { GetGWorkOrderOperationStepsListRequestDTO } from '../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { IpCheckSkipLotRecordRequestDTO } from '../../common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
 import { GProcessCodeByOperationRequestDTO } from '../../common/dataservice/dto/gProcessCodeByOperationRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { OperationCodeRequestDTO } from '../../common/dataservice/dto/operationCodeRequestDTO.model';
+import { IPFaiRecordRequestDTO } from '../../common/dataservice/dto/iPFaiRecordRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { WorkOrderRequestDTO } from '../../common/dataservice/dto/workOrderRequestDTO.model';
+import { IPWorkOrderSerialListRequestDTO } from '../../common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model';
+import { WorkOrderSnOperationsListRequestDTO } from '../../common/dataservice/dto/workOrderSnOperationsListRequestDTO.model';
+import { SerialDispositionRequestDTO } from '../../common/dataservice/dto/serialDispositionRequestDTO.model';
+import { SFEClockRequestDTO } from '../../common/dataservice/dto/sfeClockRequestDTO.model';
+import { NonconformanceGetRequestDTO } from '../../common/dataservice/dto/nonconformanceGetRequestDTO.model';
+import { IpCustomDataGetRequestDTO } from '../../common/dataservice/dto/ipCustomDataGetRequestDTO.model';
+import { AttachmentCopyRequestDTO } from '../../common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { ValidateSerialNumbersRequestDTO } from '../../common/dataservice/dto/validateSerialNumbersRequestDTO.model';
+import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { IpCustomDataSaveRequestDTO } from '../../common/dataservice/dto/ipCustomDataSaveRequestDTO.model';
+import { AutoFillInspectionProcessCodeRequestDTO } from '../../common/dataservice/dto/autoFillInspectionProcessCodeRequestDTO.model';
+import { ItemMasterHoldRequestDTO } from '../../common/dataservice/dto/itemMasterHoldRequestDTO.model';
+import { FindFormProjectListRequestDTO } from '../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 
 
 @Injectable({
@@ -22,7 +42,7 @@ export class IpInspectService {
     }
 
     findWorkOrderOperationStepsList(params: GetGWorkOrderOperationStepsListRequestDTO) {
-        return this.angularDataService.findWorkOrderOperationStepsList(params).pipe(map(result => result.body));
+        return this.angularDataService.findWorkOrderOperationStepsList(params);
     }
 
     ipCheckSkipLotRecord(params: IpCheckSkipLotRecordRequestDTO) {
@@ -30,7 +50,144 @@ export class IpInspectService {
     }
 
     getProcessCodeByOperationStep(params: GProcessCodeByOperationRequestDTO) {
-        return this.angularDataService.getProcessCodeByOperationStep(params).pipe(map(result => result.body));
+        return this.angularDataService.getProcessCodeByOperationStep(params).pipe(
+            map(result => result.body));
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
+    }
+
+    getOperation(params: OperationCodeRequestDTO) {
+        return this.angularDataService.getOperation(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getIPInspectListForPartNumber(params: string) {
+        return this.angularDataService.getIPInspectListForPartNumber(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+        return this.angularDataService.getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findFaiIpRecords(params: IPFaiRecordRequestDTO) {
+        return this.angularDataService.findFaiIpRecords(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    lockRecord(params: RecordLockingRequestDTO) {
+        return this.angularDataService.lockRecord(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    recordLockStatus(params: RecordLockingRequestDTO) {
+        return this.angularDataService.recordLockStatus(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    getWorkOrder(params: WorkOrderRequestDTO) {
+        return this.angularDataService.getWorkOrder(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getWorkOrderSerialList(params: IPWorkOrderSerialListRequestDTO) {
+        return this.angularDataService.getWorkOrderSerialList(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    getNotCompleteSnOperations(params: WorkOrderSnOperationsListRequestDTO) {
+        return this.angularDataService.getNotCompleteSnOperations(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSerialDispositionFail(params: SerialDispositionRequestDTO) {
+        return this.angularDataService.getSerialDispositionFail(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSfeClockState(params?: SFEClockRequestDTO) {
+        return this.angularDataService.getSfeClockState(params);
+    }
+    
+    getNcRecord(params: NonconformanceGetRequestDTO) {
+        return this.angularDataService.getNcRecord(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSavedCustomElementDataForIp(params: IpCustomDataGetRequestDTO) {
+        return this.angularDataService.getSavedCustomElementDataForIp(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    copyAttachments(params: AttachmentCopyRequestDTO) {
+        return this.angularDataService.copyAttachments(params);
+    }
+    
+    validateSerialNumbers(params: ValidateSerialNumbersRequestDTO) {
+        return this.angularDataService.validateSerialNumbers(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSerialNumberRange(params: SerialNumberRangeRequestDTO) {
+        return this.angularDataService.getSerialNumberRange(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    saveCustomElementDataForIp(params: IpCustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForIp(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getAutoFillingInspectionProcessCodes(params: AutoFillInspectionProcessCodeRequestDTO) {
+        return this.angularDataService.getAutoFillingInspectionProcessCodes(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    updateRecordLockWithNewSession(params: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getItemMasterHoldList(params: ItemMasterHoldRequestDTO) {
+        return this.angularDataService.getItemMasterHoldList(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getProjectList(params: FindFormProjectListRequestDTO) {
+        return this.angularDataService.getProjectList(params);
     }
 
     getModifyKeyDataColumns(lang: any) {

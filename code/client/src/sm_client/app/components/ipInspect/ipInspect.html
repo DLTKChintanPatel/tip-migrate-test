@@ -103,36 +103,30 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <!-- <li id="ipTypes" role="presentation" *ngIf="userData.isWebAdmin" ui-sref-active="active">
-                <a id="iptype" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.ipinspect.iptypelist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vari[0].UI_CONFIG}}
-                    </a>
-            </li> -->
-            <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectlist"
+            <!-- <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectident"
+            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectident"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectinspect"
+            <li id="ipInspection" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectinspect"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].INSPECTION}}
                     </a>
             </li>
-            <li id="ipResult" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectresult"
+            <li id="ipResult" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectresult"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].RESULT}}
                     </a>
-            </li>
+            </li> -->
             <li style="float:right" *ngIf="domain.locus === 'SFE'">
                 <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" attr.title="{{vari[0].FULL_SCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             </li>
@@ -142,7 +136,7 @@
 </div>
 
 <!-- IP Create Modal -->
-<div class="modal" id="ipCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #ipCreateModal id="ipCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
         <div class="modal-content">
             <div class="modal-header">
@@ -180,7 +174,7 @@
             <div class="modal-body">
                 <div class="tipitem margin-betn-divs" [(ngModel)]="createView">
                     <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4" *ngFor="let element of createView">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
+                        <tipqaui element="element" [lang]="vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
                 </div>
@@ -191,7 +185,7 @@
 </div>
 
 <!-- traceability -->
-<div class="modal" id="ipTraceabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #ipTraceabilityModal id="ipTraceabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
         <div class="modal-content">
             <div class="modal-header">
@@ -252,14 +246,14 @@
                 <div class="container-fluid white-bk" >
                     <div class="row">
                         <div class="col-xs-12">
-                            <tipgrid
-                                gridcontainer= "ipTraceGridContainer" 
-                                gridconfig=    "ipTraceGridConfig" 
-                                results=       "ipTraceGridData" 
-                                gridcanedit=   "canEditIP()"
-                                lang=          "vari[0]"
-                                pagescope=     "vm">
-                            </tipgrid>
+                            <tip-grid-angular
+                                [gridContainer]= "ipTraceGridContainer" 
+                                [gridConfig]=    "ipTraceGridConfig" 
+                                [results]=       "ipTraceGridData" 
+                                [lang]=          "vari[0]"
+                                >
+                                <!-- gridcanedit=   "canEditIP()" -->
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
@@ -268,31 +262,8 @@
     </div>
 </div>
 
-<!-- IP Inspection History/NC History Modal -->
-<!-- <div class="modal" id="historyModal" tabIndex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
-        <div class="modal-content">
-            <div class="modal-body">
-                <div class="row" *ngIf="displayIPInspectList">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="ipInspectGridContainer" gridconfig="ipInspectGridConfig" results="ipInspectGridData" gridcanedit="false"></tipgrid>
-                    </div>
-                </div>
-                <div class="row" *ngIf="displayNCList">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="ncGridContainer" gridconfig="ncGridConfig" results="ncGridData" gridcanedit="false"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-md btn-sm btn-primary" (click)="continueSaveNewIpRecord()" data-dismiss="modal">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <!-- IP/NC History -->
-<div class="modal" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #historyModal id="historyModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -314,12 +285,12 @@
             <div class="modal-body">
                 <div class="row" *ngIf="displayIPInspectList">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="ipInspectGridContainer" gridconfig="ipInspectGridConfig" results="ipInspectGridData" gridcanedit="false"></tipgrid>
+                        <tip-grid-angular [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid-angular>
                     </div>
                 </div>
                 <div class="row" *ngIf="displayNCList">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="ncGridContainer" gridconfig="ncGridConfig" results="ncGridData" gridcanedit="false"></tipgrid>
+                        <tip-grid-angular [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -330,41 +301,41 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tippartnumberfindform>
+<tip-part-number-find-form [lang]="vari[0]" style="z-index: 1090;"></tip-part-number-find-form>
 
-<tippartgroupfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tippartgroupfindform>
+<tip-part-group-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-part-group-find-form>
 
-<tipcommodityfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipcommodityfindform>
+<tip-commodity-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-commodity-find-form>
 
-<tipfactoryfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipfactoryfindform>
+<tip-factory-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-factory-find-form>
 
-<tiplocationfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tiplocationfindform>
+<tip-location-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-location-find-form>
 
-<tipprojectfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipprojectfindform>
+<tip-project-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-project-find-form>
 
-<tipworkorderfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipworkorderfindform>
+<tip-work-order-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-work-order-find-form>
 
-<tipoperationfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipoperationfindform>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" style="z-index: 1090;"></tip-operation-find-form>
 
-<tipworkcenterfind lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipworkcenterfind>
+<tip-work-center-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-work-center-find-form>
 
-<tipprogramfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipprogramfindform>
+<tip-program-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-program-find-form>
 
-<tipcontractfindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipcontractfindform>
+<tip-contract-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-contract-find-form>
 
-<tipwarehousefindform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tipwarehousefindform>
+<tip-warehouse-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-warehouse-find-form>
 
-<tiptwopaneform lang="vari[0]" pagescope="vm" style="z-index: 1090;"></tiptwopaneform>
+<tip-two-pane-form [lang]="vari[0]"  style="z-index: 1090;"></tip-two-pane-form>
 
-<tipsteporderfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.stepOrder"></tipsteporderfindform>
+<tip-step-order-find-form [lang]="vari[0]"  *ngIf="findFormLoaded.stepOrder"></tip-step-order-find-form>
 
-<tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
 <!-- Process Code find Form -->
-<tipprocesscodefindform lang="vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tip-process-find-form [lang]="vari[0]" ></tip-process-find-form>
 
 <!-- General warning modal -->
-<div class="modal2" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal2" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -375,9 +346,9 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
-<div class="modal2" id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #ipInspectWarnWithGrid id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -385,7 +356,12 @@
                 <label (focus)="helpModalListener(vari[0].INCOMPLETE_OPERATIONS, 'Prevent_Processing_if_Prior_Ops', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:9')" ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid id="incompOpGridContainerIpInspect"></tipgrid>
+                        <!-- <tip-grid-angular [lang]="vari[0]" id="incompOpGridContainerIpInspect"></tip-grid-angular> -->
+                        <tip-sfe-incomplete-operation
+                            [lang]="vari[0]"
+                            [gridId]="incompleteOpCodeGridId"
+                            [gridData]="failedOpCodeList">
+                        </tip-sfe-incomplete-operation>
                     </div>
                 </div>
             </div>
@@ -397,7 +373,7 @@
 </div>
 
 <!-- Yes/No Warning Modal -->
-<div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -409,10 +385,10 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- General warning modal -->
-<div class="modal2" id="inspectionWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal2" id="inspectionWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -423,7 +399,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Process Code for new IP modal -->
 <div class="modal2" id="inspectionProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -451,7 +427,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="inspectionProcessCodeGridContainer" gridconfig="inspectionProcessCodeGridConfig" results="inspectionProcessCodeGridData"></tipgrid>
+                        <tip-grid-angular 
+                            [gridContainer]="inspectionProcessCodeGridContainer" 
+                            [gridConfig]="inspectionProcessCodeGridConfig" 
+                            [results]="inspectionProcessCodeGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -559,8 +539,8 @@
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <tipgrid gridcontainer="traceBySerialGridContainer" gridconfig="traceBySerialGridConfig"
-                            results="traceBySerialGridData"></tipgrid>
+                        <tip-grid-angular [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
+                            [results]="traceBySerialGridData"></tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -577,7 +557,7 @@
 </div>
 
 <!-- For Serial warning model -->
-<div class="modal2" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #warningMessForSerialModal id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -595,26 +575,9 @@
     </div>
 </div>
 
-<!-- For Serial warning model -->
-<div class="modal2" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessForSerialRequired}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="warningMessForSerialRequiredClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- IP Inspection Report Modal -->
 
-<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #processReport id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
@@ -622,7 +585,7 @@
                 <h5 class="modal-title text-center">{{vari[0].IP_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
                     <button type="button" class="btn-sm btn-primary" (click)="downloadReport('Report')"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -791,7 +754,7 @@
 </div>
 
 <!-- Modify key data -->
-<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #modifyKeyDataModal id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -811,12 +774,12 @@
                     </div>
                 </div>
                 <div class="row">
-                    <tipgrid 
-                        gridcontainer="keyDataGridContainer" 
-                        gridconfig="keyDataGridConfig" 
-                        results="keyDataList"
-                        gridcanedit="true">
-                    </tipgrid>
+                    <tip-grid-angular #keyDataGrid id="keyDataGrid"
+                        [gridContainer]="keyDataGridContainer" 
+                        [gridConfig]="keyDataGridConfig" 
+                        [results]="keyDataList">
+                    </tip-grid-angular>
+                    <!-- gridcanedit="true"> -->
                 </div>
             </div>
             <div class="modal-footer">
@@ -828,7 +791,7 @@
 </div>
 
 <!-- IP Skip Lot Modal -->
-<div class="modal" id="ipSkipLotModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #ipSkipLotModal id="ipSkipLotModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="width:35%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -910,6 +873,9 @@
     </div>
 </div>
 
-<tipemailreport lang='vari[0]' pagescope='vm'></tipemailreport>
+<tip-email-report [vari]="vari"></tip-email-report>
 
-<tipncworkflowholdstatusprompt lang="vari[0]" pagescope="vm"></tipncworkflowholdstatusprompt>
+<nc-work-flow-hold-status-prompt [lang]="vari[0]" ></nc-work-flow-hold-status-prompt>
+
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginid" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>
