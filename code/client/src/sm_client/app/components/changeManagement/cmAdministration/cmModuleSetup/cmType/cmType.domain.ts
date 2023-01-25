@@ -1,33 +1,27 @@
 // LINT_TAG 60E62B050DD917882DA05BB63CDFD8D124C7A1DBF495D54BDBA7C120246B533F
 'use strict';
 import { Injectable } from '@angular/core';
-import DevExpress from 'devextreme';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
-export type CmTypeDomainEventTypes = DOMAIN_EVENT_TYPES | "CM_SHOW_HISTORY_CHANGED" | "CM_TYPE_RECORD_DELETED";
+export type CmTypeDomainEventTypes = DOMAIN_EVENT_TYPES | "CM_TYPE_RECORD_CHANGED" | "CM_SHOW_HISTORY_CHANGED" | "CM_TYPE_RECORD_DELETED";
 
 @Injectable({
     providedIn: 'root',
 })
-export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmType, CmTypeDomainEventTypes> {
+export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any> implements DomainInterface {
     businessUnit: string;
     originalGridData: CmType [];
-    currentGridResults: CmType [];
     currentSelectedRecord: CmType;
     currentRecordIndex: number;
     gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
     newRecord: boolean;
-    queryData: any;
     dataGrid: GridComponent;
-    viewOnly: boolean;
     recordEdited: boolean;
     
     booleanFields: string[];
@@ -47,13 +41,13 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     isCommentsUpdated: boolean;
     comments: string;
     isStyleEngineering: boolean;
-    mapSource: DevExpress.data.DataSource<any, any>;
     currentSelectedRecordOriginalData: CmType;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    relationDataEdited: boolean;
+    cmTypeGridDataSource: TipGridDataSource<any>;
 
     constructor () {
         super();
-        this.buIndependent = true;
-        this.menuAccessKey = 'CMfrmCmType1135';
         this.clear();
 
         this.booleanFields = this.getBooleanFields();
@@ -158,19 +152,15 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     }
 
     createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.cmTypeGridData.slice(),
-            "paginate": false
-        });
-        this.cmTypeGridResults = (this.mapSource.store() as any)._array.slice();
+        this.cmTypeGridDataSource.refreshMapSource();
     }
 
     getOriginalGridData() {
         return this.originalGridData;
     }
 
-    getCurrentGridResults() {
-        return this.currentGridResults;
+    getCurrentCmTypeGridResults() {
+        return this.cmTypeGridResults;
     }
 
     getCurrentSelectedRecord() {
@@ -189,8 +179,8 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: CmType[]) {
-        this.currentGridResults = currentGridResults;
+    setCurrentCmTypeGridResults(cmTypeGridResults: CmType[]) {
+        this.cmTypeGridResults = cmTypeGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: CmType) {
@@ -205,23 +195,6 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         this.gridSettings = gridSetting;
     }
 
-    isBuIndependent() {
-        return this.buIndependent;
-    }
-
-    getMenuAccessKey() {
-        return this.menuAccessKey;
-    }
-
-    getTabInfoList() {
-        return this.tabInfoList;
-    }
-
-    // clearFlags() {
-    //     this.recordEdited = false;
-    //     this.newRecord = false;
-    // }
-
     getNewRecord(userData: any) {
         return { };
     }
@@ -232,14 +205,6 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
 
     getDataGrid() {
         return this.dataGrid;
-    }
-
-    setViewOnly(viewOnly: boolean) {
-        this.viewOnly = viewOnly;
-    }
-
-    isViewOnly() {
-        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
@@ -256,9 +221,5 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
 
     isNewRecord() {
         return this.newRecord;
-    }
-
-    clearQueryData(){
-        this.queryData = { };
     }
 }

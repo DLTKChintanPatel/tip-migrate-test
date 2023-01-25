@@ -1,24 +1,53 @@
 // LINT_TAG 5FDA145B2CBEFA1811D4678C3D50A957BA29EDF6D5253404C543098C9510B10
 'use strict';
 
-import CmTypeController from '../cmType.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { CmTypeDomain } from "../cmType.domain";
+import { CmTypeService } from "../cmType.svc";
+import { CmTypeCommonController } from "../cmTypeCommon.controller";
+import { CmTypeCommentsService } from "./cmTypeComments.svc";
 
-class CmTypeCommentsController extends CmTypeController {
-    constructor(cmTypeCommentsService, dataService, $state, cmTypeDomain, $q, $scope, $timeout, cmTypeService, messageDialogBoxService) {
-        super("cmTypeComments", dataService, cmTypeService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
+@Component({
+    selector: 'cm-type-comments',
+	templateUrl: './cmTypeComments.html'
+})
+export class CmTypeCommentsComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    cmTypeCommentsService: CmTypeCommentsService;
+    cmTypeAttachmentSettings: TipAttachmentSettings;
+    @ViewChild("cmTypeCommentsEditor") cmTypeCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("cmTypeCommentsAttachments") cmTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
+
+    constructor(cmTypeCommentsService: CmTypeCommentsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+        super("cmTypeComments", cmTypeDomain, cmTypeService, tipSharedService);
         this.cmTypeCommentsService = cmTypeCommentsService;
-        this.initializeAttachmentBar();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         this.loadCmTypeComments();
 
-        this.scope.$on('CM_TYPE_RECORD_CHANGED', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
             this.initializeAttachmentBar();
             this.loadCmTypeComments();
         });
-        this.scope.$on('CM_SHOW_HISTORY_CHANGED', (event, arg) => {
+
+        this.subscribeToEventQueueService(this.domain, "CM_SHOW_HISTORY_CHANGED", () => {
             this.initializeAttachmentBar();
             this.loadCmTypeComments();
         });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.setEditorConfig();
+        this.initializeAttachmentBar();
     }
 
     initializeAttachmentBar() {
@@ -37,7 +66,7 @@ class CmTypeCommentsController extends CmTypeController {
         this.domain.allAttachmentBarSettings = [ this.cmTypeAttachmentSettings ];
     }
 
-    saveCmTypeAttachment(attachmentGrp) {
+    saveCmTypeAttachment(attachmentGrp: number) {
         this.dataModified();
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
@@ -51,7 +80,7 @@ class CmTypeCommentsController extends CmTypeController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (params.mtsn != null && params.mtsn != 0) {
-                this.cmTypeCommentsService.getMemoText(params).then(data => {
+                this.cmTypeCommentsService.getMemoText(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -66,28 +95,19 @@ class CmTypeCommentsController extends CmTypeController {
         }
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    self.domain.isCommentsUpdated = true;
-                    self.dataModified();
+                    this.domain.isCommentsUpdated = true;
+                    this.dataModified();
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
-        editorConfig.bindingOptions = {
-            "value":    'vm.domain.comments',
-            "readOnly": 'vm.domain.isScreenReadOnly',
-            "disabled": 'false'
-        };
-        return editorConfig;
+        setHtmlConfigToComponent(this.cmTypeCommentsEditorComponent, editorConfig);
     }
 }
-
-export default CmTypeCommentsController;

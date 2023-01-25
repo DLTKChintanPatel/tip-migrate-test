@@ -11,7 +11,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 export class CmTypeCommentsService {
     constructor (private angularDataService: AngularDataService) { }
     
-    getCmTypeHistList(params: MemoRequestDTO) {
+    getMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemo(params).pipe(map(response => response.body));
     }
 }

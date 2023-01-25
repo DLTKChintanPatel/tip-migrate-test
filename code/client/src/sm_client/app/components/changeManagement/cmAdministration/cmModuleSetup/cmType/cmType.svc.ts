@@ -5,6 +5,8 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { CmTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -24,7 +26,11 @@ export class CmTypeService {
         return this.angularDataService.deleteCmType(params).pipe(map(response => response.body));
     }
 
-    validateAssignToData(params: CmTypeRequestDTO, hideLoadPanel: boolean) {
+    validateAssignToData(params: NcBaseDTO, hideLoadPanel: boolean) {
         return this.angularDataService.validateAssignToData(params, hideLoadPanel);
+    }
+
+    queryCmList(params: QueryRequestDTO) {
+        return this.angularDataService.queryCmList(params).pipe(map(response => response.body));
     }
 }

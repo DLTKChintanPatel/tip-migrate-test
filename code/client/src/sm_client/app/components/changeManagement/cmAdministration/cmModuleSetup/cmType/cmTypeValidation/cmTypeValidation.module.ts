@@ -19,6 +19,6 @@ import { cmTypeValidationState } from "./cmTypeValidation.state";
   ],
   declarations: [ CmTypeValidationComponent ],
 })
-class CmTypeActivationModule { }
+class CmTypeValidationModule { }
 
-export { CmTypeActivationModule };
+export { CmTypeValidationModule };

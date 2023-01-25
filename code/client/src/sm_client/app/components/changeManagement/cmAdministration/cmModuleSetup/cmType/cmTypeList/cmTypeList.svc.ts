@@ -16,7 +16,7 @@ export class CmTypeListService {
         return this.angularDataService.getCmTypeList(params).pipe(map(response => response.body));
     }
 
-    getCmTypeListCurrentGridColumns(lang): TipGridColumn[] {
+    getCmTypeListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

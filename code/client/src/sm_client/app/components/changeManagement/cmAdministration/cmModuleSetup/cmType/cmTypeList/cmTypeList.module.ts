@@ -1,12 +1,12 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CmTypeListComponent } from "./cmTypeList.component";
 import { cmTypeListState } from "./cmTypeList.state";
 
 @NgModule({
   imports: [
-    GenericCodeMaintenanceListModule,
+    GridModule,
     UIRouterModule.forChild({
       states: [
         cmTypeListState

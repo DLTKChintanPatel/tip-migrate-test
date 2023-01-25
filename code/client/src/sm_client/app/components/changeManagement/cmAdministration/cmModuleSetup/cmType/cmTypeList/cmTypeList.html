@@ -1,3 +1,14 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
-</tip-code-maintenance-list>
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row eqaul-margin">
+        <div class='col-sm-12'>
+            <tip-grid-angular 
+                [gridContainer]="cmTypeListGridContainer"
+                [gridConfig]="cmTypeListGridConfig"
+                [results]="domain.cmTypeGridData"
+                [stateGenericName]="cmTypeListGenericName"
+                [lang]="vari[0]">
+            </tip-grid-angular>
+        </div>
+    </div>
+</div>

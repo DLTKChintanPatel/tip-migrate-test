@@ -37,9 +37,6 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
     ngOnInit(): void {
         super.onInit();
         this.initializeDataFields();
-        // this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_DELETED", () => {
-        //     this.setScreenReadOnly();
-        // });
     }
 
     ngOnDestroy(): void {
