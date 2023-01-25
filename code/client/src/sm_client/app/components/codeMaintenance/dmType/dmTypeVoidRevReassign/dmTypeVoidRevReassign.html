@@ -5,66 +5,46 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <fieldset class="scheduler-border">
-                        <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend> -->
                         <div class="row">
                             <div class="col-xs-12 col-sm-12  col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReassign" ng-change="vm.reassignPromptModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:0')" />
-                                        <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.promptForCommentsReassign" (ngModelChange)="reassignPromptModified();"
+                                            (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:0')" />
+                                        <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.promptForCommentsReassign == 'F'" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.forceReassignComment" ng-change="vm.dataModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:1')"/>
-                                        <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly || domain.dmType.promptForCommentsReassign == 'F'" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.forceReassignComment" (ngModelChange)="dataModified();"
+                                            (focus)="helpModalListener(vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:1')"/>
+                                        <label>{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.reassignResetEscalation == 'F'"
-                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.reassignResetEscalation"
-                                            ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:2')" />
-                                        <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly || domain.dmType.reassignResetEscalation == 'F'"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="domain.dmType.reassignResetEscalation"
+                                            (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:2')" />
+                                        <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReverse" ng-change="vm.reversePromptModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:3')" />
-                                        <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            [(ngModel)]="domain.dmType.promptForCommentsReverse" (ngModelChange)="reversePromptModified();"
+                                            (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:3')" />
+                                        <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox"  ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.promptForCommentsReverse == 'F'" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.forceReverseComment" ng-change="vm.dataModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:4')" />
-                                        <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PARENT_CHILD_ASSOCIATION}}">{{vm.vari[0].PARENT_CHILD_ASSOCIATION}}</legend>
-                        <div class="row">
-                            <div class="col-xs-12 col-sm-12 col-md-12">
-                                <div class="row equal-margin">
-                                    <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.enableLinkedPc" ng-change="vm.dataModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT, 'When_processing_Parent_Doc', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:5')" />
-                                        <label>{{vm.vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT}}</label>
+                                        <input type="checkbox"  [disabled]="screenIsViewOnly || domain.dmType.promptForCommentsReverse == 'F'" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.forceReverseComment" (ngModelChange)="dataModified();"
+                                            (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:4')" />
+                                        <label>{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -75,21 +55,39 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <fieldset class="scheduler-border">
-                        <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REASSIGNMENT}}">{{vm.vari[0].REASSIGNMENT}}</legend> -->
+                        <legend class="scheduler-border" title="{{vari[0].PARENT_CHILD_ASSOCIATION}}">{{vari[0].PARENT_CHILD_ASSOCIATION}}</legend>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.reasCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.forcePriorRevSuperseded"
-                                        ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX, 'When_Releasing_a_Doc', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:6')" />
-                                        <label>{{vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.enableLinkedPc" (ngModelChange)="dataModified();"
+                                            (focus)="helpModalListener(vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT, 'When_processing_Parent_Doc', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:5')" />
+                                        <label>{{vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <fieldset class="scheduler-border">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <div class="row equal-margin">
+                                    <div class="col-md-12 col-sm-12">
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="domain.dmType.forcePriorRevSuperseded"
+                                        (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX, 'When_Releasing_a_Doc', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:6')" />
+                                        <label>{{vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.lockSupersededFld" ng-change="vm.dataModified();"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX, 'When_Releasing_a_Doc', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:7')"/>
-                                        <label>{{vm.vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="domain.dmType.lockSupersededFld" (ngModelChange)="dataModified();"
+                                        (focus)="helpModalListener(vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX, 'When_Releasing_a_Doc', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:7')"/>
+                                        <label>{{vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -102,59 +100,59 @@
     <div class="row">
         <div class="col-xs-12 col-sm-12 col-md-8">
             <fieldset class="scheduler-border">
-                <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOW_EDIT_WITHOUT_REVERSING}}">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOW_EDIT_WITHOUT_REVERSING}}</legend> -->
                 <div class="row">
-
                     <div class="col-xs-12 col-sm-8 col-md-8">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OBSOLETE_DOCUMENTS}}">{{vm.vari[0].OBSOLETE_DOCUMENTS}}</legend>
+                            <legend class="scheduler-border" title="{{vari[0].OBSOLETE_DOCUMENTS}}">{{vari[0].OBSOLETE_DOCUMENTS}}</legend>
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.alwRvrsFromObs"
-                                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_REVERSE_FROM_STATUS_OBS, 'Obsolete_Docs_DM_Type', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:8')" />
-                                        <label>{{vm.vari[0].ALLOW_REVERSE_FROM_STATUS_OBS}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.alwRvrsFromObs" (ngModelChange)="dataModified()" 
+                                             (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_STATUS_OBS, 'Obsolete_Docs_DM_Type', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:8')" />
+                                        <label>{{vari[0].ALLOW_REVERSE_FROM_STATUS_OBS}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.resetObsStatusToWe"
-                                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE, 'Obsolete_Docs_DM_Type', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:9')" />
-                                        <label>{{vm.vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            [(ngModel)]="domain.dmType.resetObsStatusToWe" (ngModelChange)="dataModified()" 
+                                            (focus)="helpModalListener(vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE, 'Obsolete_Docs_DM_Type', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:9')" />
+                                        <label>{{vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE}}</label>
                                     </div>
                                 </div>
+                            </div>
                         </fieldset>
                     </div>
                     <div class="col-xs-12 col-sm-4 col-md-4">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}">{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
+                            <legend class="scheduler-border" title="{{vari[0].ALLOW_VOID_FROM_STATUS}}">{{vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromWe"
-                                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WE, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:10')" />
-                                        <label>{{vm.vari[0].WE}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.alwVdFromWe"
+                                            (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].WE, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:10')" />
+                                        <label>{{vari[0].WE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromApp"
-                                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WA, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:11')" />
-                                        <label>{{vm.vari[0].WA}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.alwVdFromApp"
+                                            (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].WA, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:11')" />
+                                        <label>{{vari[0].WA}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromWrel"
-                                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WR, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:12')" />
-                                        <label>{{vm.vari[0].WR}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.alwVdFromWrel"
+                                            (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].WR, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:12')" />
+                                        <label>{{vari[0].WR}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromRel"
-                                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].REL, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:13')" />
-                                        <label>{{vm.vari[0].REL}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                             [(ngModel)]="domain.dmType.alwVdFromRel"
+                                            (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].REL, 'Allow_Void_From_Status', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:13')" />
+                                        <label>{{vari[0].REL}}</label>
                                     </div>
                                 </div>
+                            </div>
                         </fieldset>
                     </div>
                 </div>
@@ -164,84 +162,67 @@
     <div class="row">
         <div class="col-xs-12 col-sm-12 col-md-8">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS}}">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS}}</legend>
+                <legend class="scheduler-border" title="{{vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS}}">{{vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS}}</legend>
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVALUATION_TAB}}">{{vm.vari[0].EVALUATION_TAB}}</legend>
+                    <legend class="scheduler-border" title="{{vari[0].EVALUATION_TAB}}">{{vari[0].EVALUATION_TAB}}</legend>
                     <div class="row">
-                        <label class="col-md-12 col-sm-12 col-xs-12" ng-focus="vm.helpModalListener(vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:14')" >{{vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
+                        <label class="col-md-12 col-sm-12 col-xs-12" (focus)="helpModalListener(vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:14')" >{{vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editCommentsWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:15')" />
-                                <label>{{vm.vari[0].COMMENTS}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editCommentsWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].COMMENTS, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:15')" />
+                                <label>{{vari[0].COMMENTS}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editKeywordsWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].KEYWORD, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:16')" />
-                                <label>{{vm.vari[0].KEYWORD}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editKeywordsWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].KEYWORD, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:16')" />
+                                <label>{{vari[0].KEYWORD}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editParentdocWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PARENT_DOCUMENT, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:17')" />
-                                <label>{{vm.vari[0].PARENT_DOCUMENT}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editParentdocWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].PARENT_DOCUMENT, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:17')" />
+                                <label>{{vari[0].PARENT_DOCUMENT}}</label>
                             </div>
 
                         </div>
 
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editTitleWoReverse" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:18')"/>
-                                <label>{{vm.vari[0].TITLE}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editTitleWoReverse" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].TITLE, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:18')"/>
+                                <label>{{vari[0].TITLE}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editIdentifierWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].IDENTIFIER, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:19')"/>
-                                <label>{{vm.vari[0].IDENTIFIER}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editIdentifierWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].IDENTIFIER, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:19')"/>
+                                <label>{{vari[0].IDENTIFIER}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editAuthorWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:20')" />
-                                <label>{{vm.vari[0].AUTHOR}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editAuthorWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].AUTHOR, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:20')" />
+                                <label>{{vari[0].AUTHOR}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editOwnerWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:21')" />
-                                <label>{{vm.vari[0].OWNER}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editOwnerWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].OWNER, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:21')" />
+                                <label>{{vari[0].OWNER}}</label>
                             </div>
                              <div>
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editDocRevisionWoReverse" ng-change="vm.dataModified()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_REVISION, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:22')" />
-                                <label>{{vm.vari[0].DOCUMENT_REVISION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                     [(ngModel)]="domain.dmType.editDocRevisionWoReverse" (ngModelChange)="dataModified()"
+                                    (focus)="helpModalListener(vari[0].DOCUMENT_REVISION, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:22')" />
+                                <label>{{vari[0].DOCUMENT_REVISION}}</label>
                             </div> 
                         </div>
                     </div>
                 </fieldset>
             </fieldset>
-        </div>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="voidWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
-                    ng-click="vm.preventWarningMessageClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
         </div>
     </div>
 </div>

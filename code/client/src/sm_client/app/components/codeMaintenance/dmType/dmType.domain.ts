@@ -44,16 +44,17 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     causeCodeList: any[];
     defectCodeList: any[];
     disCodeList: any[];
-    originalGridData: any[];
-    dmTypeListGridData: any[];
+    originalGridData: ExtendedDmType[];
+    dmTypeListGridData: ExtendedDmType[];
     validNotificationTemplate: boolean;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
     saveDataWarningModalActive: boolean;
     relationDataEdited: boolean;
-    dmTypeOriginal: any;
+    dmTypeOriginal: ExtendedDmType;
     currentRecordIndex: number;
     accessType: string;
     rptHeaderList: string[];
+    gridSettings: any;
     
     constructor() {
         super();
@@ -189,7 +190,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         };
     }
 
-    setDMType(dmType: any): void {
+    setDMType(dmType: ExtendedDmType): void {
         this.dmType = dmType;
         this.dmTypeOriginal = lodash.cloneDeep( dmType );
         this.editedDMType = {};
@@ -216,5 +217,41 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     setDMTypeAndEditedType(param: string, value: any): void {
         this.dmType[param] = value;
         this.setEditedDMType(param, value);
+    }
+
+    getOriginalGridData(): ExtendedDmType[] {
+        return this.originalGridData;
+    }
+
+    getCurrentDmTypeGridResults(): ExtendedDmType[] {
+        return this.dmTypeListGridData;
+    }
+
+    getCurrentSelectedRecord(): ExtendedDmType {
+        return this.dmType;
+    }
+
+    getCurrentRecordIndex(): number {
+        return this.currentRecordIndex;
+    }
+
+    setCurrentGridResults(gridResults: ExtendedDmType[]): void {
+        this.dmTypeListGridData = gridResults;
+    }
+
+    setCurrentSelectedRecord(record: ExtendedDmType): void {
+        this.dmType = record;
+    }
+
+    setCurrentRecordIndex(index: number): void {
+        this.currentRecordIndex = index;
+    }
+
+    setGridSetting(gridSettings): void {
+        this.gridSettings = gridSettings;
+    }
+
+    getGridSetting(): any { 
+        return this.gridSettings;
     }
 }

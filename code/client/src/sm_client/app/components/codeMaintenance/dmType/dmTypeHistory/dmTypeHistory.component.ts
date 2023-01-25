@@ -28,7 +28,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 	commentAttachmentSetting: TipAttachmentSettings;
 	commentsForType: string;
 	gridHelper: GridHelper;
-	@ViewChild(GridComponent) dataGrid: GridComponent;
+	@ViewChild("dmTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("dmTypeHistoryAttachment") dmTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 

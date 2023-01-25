@@ -1,29 +1,18 @@
 <div class="row equal-margin">
-    <!-- <div class="col-xs-2">
-        <label ng-attr-title="{{vm.vari[0].DM_TYPE_FILTER}}" class="ng-binding" title="{{vm.vari[0].DM_TYPE_FILTER}}">{{vm.vari[0].DM_TYPE_FILTER}}</label>
-    </div>
-    <div class="col-xs-2">
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.typeOrder" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
-    </div> -->
 </div>
 <div class="container-fluid white-bk">
-    <tipgrid
-        gridcontainer="vm.dmTypeListGridContainer"
-        gridconfig="vm.dmTypeListGridConfig"
-        results="vm.domain.originalGridData"
-        pagescope="vm"
-        lang="vm.vari[0]"
-        stategenericname="vm.dmTypeListGenericName"
-        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dmTypeListGridContainer]"
-        securitygroups= "vm.securityGroups"
-        savestate="vm.saveGridConfigOkClick"
-        deletestate="vm.onGridConfigDeleteClick"
-    >
-    </tipgrid>
+    <tip-grid-angular #dmTypeListGrid 
+        [gridContainer]="dmTypeListGridContainer" 
+        [gridConfig]="dmTypeListGridConfig"
+        [results]="domain.originalGridData" 
+        [stateGenericName]="dmTypeListGenericName" 
+        [gridHelper]="gridHelper"
+        [lang]="vari[0]">
+    </tip-grid-angular>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal" id="dmtypeListWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="dmtypeListWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -36,4 +25,4 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->

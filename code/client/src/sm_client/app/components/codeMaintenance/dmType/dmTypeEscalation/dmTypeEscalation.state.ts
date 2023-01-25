@@ -5,4 +5,4 @@ export const dmTypeEscalationState: Ng2StateDeclaration = {
     name: "app.dmtype.dmtypeescalation",
     url: "/dmtypeescalation",
     component: DmTypeEscalation,
-  };
+};

@@ -9,6 +9,7 @@ import { DmTypeDomain } from "./dmType.domain";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
     dmTypeService: DmTypeService;
@@ -115,5 +116,9 @@ export class DmTypeCommonController extends BaseComponentController {
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    formatDate(): void {
+        this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? frmtDateToDate( this.domain.dmType.revisionDate ) : null;
     }
 }

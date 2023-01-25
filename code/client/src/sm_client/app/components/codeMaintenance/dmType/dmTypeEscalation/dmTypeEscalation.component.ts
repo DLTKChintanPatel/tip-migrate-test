@@ -1,12 +1,7 @@
-// LINT_TAG D54DAD13BDD95254E66F565780FBDA0B0CED4D113188026CAC642FC272A25E63
-'use strict';
 import $log from 'hlog';
-import dmTypeController from '../dmType.controller';
-import { openNotificationTemplateFindForm } from "../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeEscalationService } from './dmTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import angular from 'angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';

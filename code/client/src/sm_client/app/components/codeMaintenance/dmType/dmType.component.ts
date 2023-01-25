@@ -329,10 +329,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? dateToFrmtDate( this.domain.dmType.revisionDate ) : null;
     }
 
-    formatDate(): void {
-        this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? frmtDateToDate( this.domain.dmType.revisionDate ) : null;
-    }
-
     validateDispositionForce(): boolean {
         let isValidationPassed = true;
         if (this.domain.dmType.reqReviewScheduled == "T") {
