@@ -104,6 +104,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     qfQuery: any;
     query: CaProcessQueryParams;
     startMs: number;
+    updateCaType: () => void;
    
     
     constructor () {

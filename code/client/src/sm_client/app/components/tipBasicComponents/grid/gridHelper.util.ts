@@ -4,7 +4,7 @@ import dxDataGrid, { Column, ToolbarItem } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
 import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
-import { GridComponent } from "./grid.component";
+import { getGridInstance, GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 
 export class GridHelper extends TipDxListHelper{
@@ -157,5 +157,9 @@ export class GridHelper extends TipDxListHelper{
                 }
             }
         };
+    }
+
+    static gridGetRowIndexByKey(dataGrid: dxDataGrid, row: any) {
+        return dataGrid.getRowIndexByKey(row);
     }
 }

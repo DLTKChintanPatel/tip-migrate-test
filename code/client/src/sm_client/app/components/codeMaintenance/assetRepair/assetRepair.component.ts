@@ -1,0 +1,119 @@
+// LINT_TAG E31B4367EF1907015F2870C4515DB1684151D660409FBF2B07C0C4F8B2291F44
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import BaseComponentController from '../../baseComponent.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {AssetRepairService} from './assetRepair.service';
+import {AssetRepairDomain} from './assetRepair.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { AssetRepairRequestDTO } from '../../../common/dataservice/dto/assetRepairRequestDTO.model';
+import { GtTypeGetRequestDTO } from '../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+
+@Component({
+	selector: 'asset-repair',
+    templateUrl: './assetRepair.html'
+})
+
+export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{
+    assetRepairService: AssetRepairService;
+    dataService: DataService;
+    vari: any[];
+    domain: AssetRepairDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(assetRepairService: AssetRepairService, dataService: DataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('assetRepair', dataService, uiRouter, assetRepairDomain, tipSharedService);
+        this.domain = assetRepairDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.assetRepairService = assetRepairService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+        if (!tipSharedService.rootScope.previousState.includes("app.assetrepair")) {
+            this.domain.clear();
+        }
+        super.activate();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.getGtType();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_REPAIR);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params: AssetRepairRequestDTO = {
+            "isNew":            false,
+            "businessUnit":     this.userData.businessUnit,
+            "toolNum":          this.domain.currentSelectedRecord.toolNum,
+            "repairStartDate":  dateToFrmtDate(this.domain.currentSelectedRecord.repairStartDate),
+            "repairHrs":        this.domain.currentSelectedRecord.repairHrs,
+            "repairEndDate":    dateToFrmtDate(this.domain.currentSelectedRecord.repairEndDate),
+            "repairCost":       this.domain.currentSelectedRecord.repairCost,
+            "repairCode":       this.domain.currentSelectedRecord.repairCode,
+            "loginid":          this.domain.currentSelectedRecord.loginid,
+            "repairMtsn":       this.domain.currentSelectedRecord.repairMtsn,
+            "ncsn":             this.domain.currentSelectedRecord.ncsn,
+            "repairedBy":       this.domain.currentSelectedRecord.repairedBy,
+            "repairSn":         this.domain.currentSelectedRecord.repairSn,
+            "workOrder":        this.domain.currentSelectedRecord.workOrder,
+            "attachmentGrp":    this.domain.currentSelectedRecord.attachmentGrp,
+            "gtype":            this.domain.currentSelectedRecord.gtype,
+            "replaceByToolNum": this.domain.currentSelectedRecord.replaceByToolNum,
+            "purchaseOrder":    this.domain.currentSelectedRecord.purchaseOrder,
+            "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
+            "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
+            "RStatus":          isReactivating ? "A" : "I",
+            "warningAccepted":  []
+        };
+
+        this.assetRepairService.saveUpdateAssetRepair(params)
+            .subscribe( data => {
+                console.log( 'deleteAssetRepair: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+    getGtType() {
+        let params: GtTypeGetRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "gtType":       this.userData.gtData.gtype
+        };
+        this.assetRepairService.getGtType(params).subscribe(result => {
+            this.domain.gtSetup = result.gtType;
+        });
+    }
+}

@@ -91,6 +91,7 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
 import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
+import { TmSkillLevelModule } from "./trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
@@ -198,7 +199,8 @@ import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentE
     IpMasterRelationModule,
     StatisticalProcessControlModule,
     IPpartGroupToCommonRelationModule,
-    DataSegmentExportModule
+    DataSegmentExportModule,
+    TmSkillLevelModule,
   ],
   entryComponents: []
 })

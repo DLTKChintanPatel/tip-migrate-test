@@ -155,6 +155,21 @@ const ncStatus = {
     "columnValue": 'ncStatus'
 }
 
+const caNextEscDate = {
+    "operation":   'escDate',
+    "columnValue": 'caNextEscDate'
+}
+
+const caPriority = {
+    "operation":   'numeric',
+    "columnValue": 'caPriority'
+}
+
+const caStatus = {
+    "operation":   'list',
+    "columnValue": 'caStatus'
+}
+
 export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFormatColumn>> = new Map([
     ["TCM_INVENTORY_MASTER", new Map([
         ["partNumber", partNumberColumn],
@@ -200,6 +215,12 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["ncNextEscDate", ncNextEscDate],
         ["ncPriority", ncPriority],
         ["ncStatus", ncStatus]
+        ])
+    ],
+    ["CA", new Map([
+        ["caNextEscDate", caNextEscDate],
+        ["caPriority", caPriority],
+        ["caStatus", caStatus]
         ])
     ],
 ]);
