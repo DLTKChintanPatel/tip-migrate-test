@@ -193,7 +193,11 @@ export class IpInspectService {
 
     getMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
-      }
+    }
+
+    getIPPwAdmin() {
+        return this.angularDataService.getIPPwAdmin().pipe(map(response => response.body));
+    }
 
     getModifyKeyDataColumns(lang: any) {
         let columns: TipGridColumn[] = [ {

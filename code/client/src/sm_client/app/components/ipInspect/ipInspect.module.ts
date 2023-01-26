@@ -35,6 +35,7 @@ import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
 import { ContractFindFormModule } from "../common/findFormAngular/contractFindForm/contractFindForm.module";
+import { IpInspectListModule } from "./ipInspectList/ipInspectList.module";
 
 @NgModule({
     imports: [
@@ -68,6 +69,7 @@ import { ContractFindFormModule } from "../common/findFormAngular/contractFindFo
         TipSfeIncompleteOperationModule,
         TipDownloadFileModule,
         ItemMasterControlFindFormModule,
+        IpInspectListModule,
 
         // TipAuditTrailModule,
         // TipSfeClockModule,

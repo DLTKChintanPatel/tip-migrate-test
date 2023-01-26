@@ -127,7 +127,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     lotCode: string;
     heatCode: string;
     operationFindFormParams: {};
-    clockStatePromise: any;
+    
     customDataDivArrayforNC: number[];
     ipInspectIdent: any;
     customElementsDataforNC: any;
@@ -235,9 +235,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild(StepOrderFindFormComponent) set stepOrderFindFormInit(element: StepOrderFindFormComponent) {
         this.stepOrderFindForm.componentSetter(element);
     }
-    itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
-        this.itemMasterControlForm.componentSetter(element);
+        this.domain.itemMasterControlForm.componentSetter(element);
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
@@ -278,6 +277,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.showLimitedRecord = true;
         this.domain.allAttachmentBarSettings = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
+        this.newRec = {};
+        this.domain.ipPwadmin = {};
         // this.aa = true;
         this.setFlagOfIpCreationValidation(true);
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -380,9 +381,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     getIpPwAdmin () {
         if ( !this.domain.ipPwadmin) {
-            this.dataService.getIPPwAdmin().then( data => {
+            this.ipInspectService.getIPPwAdmin().subscribe( data => {
                 $log.info( "getIpPwAdmin: ", data );
-                this.domain.ipPwadmin = data.data.ipPwadmin;
+                this.domain.ipPwadmin = data.ipPwadmin;
             } );
         }
     }
@@ -833,300 +834,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    // setConditionalAttributes ( rec, luobj ) {
-    //     $log.info( "setConditionalAttributes", this.myType );
-    //     let item;
-
-    //     if ( this.myType ) {
-    //         rec.typeRev = this.myType.typeRev;
-    //         //
-    //         // work order
-    //         if (luobj.workOrder) {
-    //             item = luobj.workOrder;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.woValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.woValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //         }
-    //         // part number
-    //         if (luobj.partNumber) {
-    //             item = luobj.partNumber;
-    //             item.isVisible = true;
-    //             if (luobj.partDesc) {
-    //                 luobj.partDesc.isVisible = true;
-    //             }
-    //             if (luobj.partRevision) {
-    //                 luobj.partRevision.isVisible = true;
-    //             }
-    //             item.isRequired = false;
-    //             if ( this.myType.pnValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.pnValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //                 if (luobj.partDesc) {
-    //                     luobj.partDesc.isVisible = false;
-    //                 }
-    //                 if (luobj.partRevision) {
-    //                     luobj.partRevision.isVisible = false;
-    //                 }
-    //             }
-    //             if ( this.myType.editPn === 'T' ) {
-    //                 item.isReadOnly = false;
-    //             } else {
-    //                 item.isReadOnly = true;
-    //             }
-    //         }
-    //         // operation code
-    //         if (luobj.operationCode) {
-    //             item = luobj.operationCode;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.operationValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.operationValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //         }
-    //         // step order
-    //         if (luobj.stepOrder) {
-    //             item = luobj.stepOrder;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.operationValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.requireStepOrder === 'T' ) {
-    //                 item.isRequired = true;
-    //                 item.isVisible = true;
-    //             }
-    //         }
-    //         // sub step order
-    //         if (luobj.stepOrderSub) {
-    //             item = luobj.stepOrderSub;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.operationValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.requireStepOrderSub === 'T' ) {
-    //                 item.isRequired = true;
-    //                 item.isVisible = true;
-    //             }
-    //         }
-    //         // factoryCode
-    //         if (luobj.factoryCode) {
-    //             item = luobj.factoryCode;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.factoryValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.factoryValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //         }
-    //         // warehouse
-    //         if (luobj.warehouse) {
-    //             item = luobj.warehouse;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.warehouseValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.warehouseValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //         }
-    //         // work center
-    //         if (luobj.workCenter) {
-    //             item = luobj.workCenter;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.wcValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.wcValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //         }
-    //         // program
-    //         if (luobj.programCode) {
-    //             item = luobj.programCode;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.programValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.programValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //         }
-    //         // project
-    //         if (luobj.project) {
-    //             item = luobj.project;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.projectValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.projectValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.editProject === 'T' ) {
-    //                 item.isReadOnly = false;
-    //             } else {
-    //                 item.isReadOnly = true;
-    //             }
-    //         }
-    //         // contract
-    //         if (luobj.contract) {
-    //             item = luobj.contract;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.contractValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.contractValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //             if ( this.myType.editContract === 'T' ) {
-    //                 item.isReadOnly = false;
-    //             } else {
-    //                 item.isReadOnly = true;
-    //             }
-    //         }
-    //         // location
-    //         if (luobj.location) {
-    //             item = luobj.location;
-    //             item.isVisible = true;
-    //             item.isRequired = false;
-    //             if ( this.myType.locationValidate === 'D' ) {
-    //                 item.isVisible = false;
-    //             }
-    //             if ( this.myType.locationValidate === 'V' ) {
-    //                 item.isRequired = true;
-    //             }
-    //         }
-    //         // part revision
-    //         if (luobj.partRevision) {
-    //             item = luobj.partRevision;
-    //             if ( this.myType.allowModPartRev === 'T' ) {
-    //                 item.isReadOnly = false;
-    //                 item.isVisible = true;
-    //             } else {
-    //                 item.isReadOnly = true;
-    //             }
-    //         }
-    //         // Host order Number
-    //         if (luobj.hostOrderNumber) {
-    //             item = luobj.hostOrderNumber;
-    //             if ( this.myType.hostOrderNumValidate === 'D' ) {
-    //                 item.isReadOnly = true;
-    //                 item.isVisible = false;
-    //             } else {
-    //                 item.isReadOnly = false;
-    //                 item.isVisible = true;
-    //             }
-    //         }
-
-    //         // Inspection Type
-    //         if ( this.myType.dfltNewInspType && !this.newRec.iptype) {
-    //             this.newRec.iptype = this.myType.dfltNewInspType;
-    //         }
-    //     }
-
-    //     if ( this.domain.locus === 'SFE' ) {
-    //         // part number
-    //         if (luobj.partNumber) {
-    //             item = luobj.partNumber;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.partNumber ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // factory code
-    //         if (luobj.factoryCode) {
-    //             item = luobj.factoryCode;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.factoryCode ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // warehouse
-    //         if (luobj.warehouse) {
-    //             item = luobj.warehouse;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.warehouse ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // project
-    //         if (luobj.project) {
-    //             item = luobj.project;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.project ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // work order
-    //         if (luobj.workOrder) {
-    //             item = luobj.workOrder;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.workOrder ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // operation code
-    //         if (luobj.operationCode) {
-    //             item = luobj.operationCode;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.operationCode ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // step order
-    //         if (luobj.stepOrder) {
-    //             item = luobj.stepOrder;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.stepOrder ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // sub step order
-    //         if (luobj.stepOrderSub) {
-    //             item = luobj.stepOrderSub;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.stepOrderSub ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // work center
-    //         if (luobj.workCenter) {
-    //             item = luobj.workCenter;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.workCenter ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //         // contract
-    //         if (luobj.contract) {
-    //             item = luobj.contract;
-    //             item.isReadOnly = true;
-    //             if ( item.isRequired && !rec.contract ) {
-    //                 item.isReadOnly = false;
-    //             }
-    //         }
-    //     }
-    // }
-
     assignCreateDataSources ( createView ) {
-        uiLayoutUtils.assignUILayoutDataSources( createView );
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( createView );
     }
 
     createUiFields () {
@@ -1742,35 +1451,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    navigateToTab () {
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("ipinspectlist")) {
-            this.domain.setIsStateFromIpUIConfig( false );
-            let ipType = null;
-            if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
-                ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
-            } else if ( this.newRec && this.newRec.typeCode ) {
-                ipType = this.getIPType( this.newRec.typeCode );
-            }
-            // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
-            let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
-            let dest;
-            if ( ipType && ipType.dispIpNcBthHst ) {
-                switch ( ipType.dispIpNcBthHst ) {
-                    case 'N':
-                        dest = base + 'ipinspectident';
-                        break;
-                    case 'I':
-                    case 'C':
-                    case 'B':
-                        dest = base + 'ipinspectident';
-                        break;
-                    default:
-                        break;
-                }
-                this.uiRouter.stateService.go( dest );
-            }
-        }
-    }
+    
 
     openIpNcHistory(self) {
         if (this.savingNewIpRecord && this.newRec) {
@@ -1852,7 +1533,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             //check part hold sfe only atm
             if (this.domain.locus == "SFE") {
                 if (this.newRec && this.domain.externalDomain?.selectedWorkOrderData?.partIsOnHold == 'T') {
-                    this.itemMasterControlForm.loadComponent().then(element => {
+                    this.domain.itemMasterControlForm.loadComponent().then(element => {
                         element.showFindForm(this.newRec.partNumber, null, true);
                     })
                 } else {
@@ -3523,15 +3204,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return columns;
     }
 
-    getIPType ( findType ) {
-        for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
-            let ipType = this.domain.ipTypes[i];
-            if ( ipType.typeCode === findType ) {
-                return ipType;
-            }
-        }
-    }
-
     fullScreenModal () {
         if ( ($('pageContent') as any).hasClass( "no-margin" ) ) {
             ($('stickySidebar') as any).show();
@@ -3914,17 +3586,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    getClockState () {
-        this.clockStatePromise = this.ipInspectService.getSfeClockState().subscribe( data => {
-            $log.info( 'getClockState: ', data );
-            if ( data.message ) {
-                this.ipInspectMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.externalDomain.sfeClockState = data.clock;
-            }
-        } );
-    }
+    
 
     // TODO: Figure out it's use
     // updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
@@ -5592,8 +5254,4 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    isDisabledFromSFE() {
-        return (this.domain.isShopFloorIP && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) 
-        || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
-    }
 }

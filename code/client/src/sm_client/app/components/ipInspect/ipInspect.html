@@ -37,7 +37,7 @@
                 <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" (click)="createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.ipPwadmin.allowInspDelete != 'T' || domain.lockedByOther || !noSaveCancel() || !canEditIP()" (click)="deleteRecord()">
+                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.ipPwadmin?.allowInspDelete != 'T' || domain.lockedByOther || !noSaveCancel() || !canEditIP()" (click)="deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="noSaveCancel()" (click)="saveIpChanges()">
@@ -103,13 +103,13 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <!-- <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
                 <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <!-- <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
                 <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectident"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
@@ -325,7 +325,7 @@
 
 <tip-warehouse-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-warehouse-find-form>
 
-<tip-two-pane-form [lang]="vari[0]"  style="z-index: 1090;"></tip-two-pane-form>
+<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;"></tip-two-pane-form>
 
 <tip-step-order-find-form [lang]="vari[0]"  *ngIf="findFormLoaded.stepOrder"></tip-step-order-find-form>
 

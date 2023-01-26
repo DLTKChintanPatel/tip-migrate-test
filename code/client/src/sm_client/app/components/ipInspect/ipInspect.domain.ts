@@ -31,6 +31,8 @@ import {InspectionSaveCritDTO} from "../../common/dataservice/dto/inspectionSave
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 import { IPInspectRecord } from '../../common/dataservice/dto/iPInspectRecord.model';
 import { DropDownObjectType } from '../../types/utils';
+import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -148,6 +150,13 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     assigned: string[];
     unassigned: string[];
 
+    itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
+    preventIPInspectionCreation: boolean;
+    preventIPInspectionCompletion: boolean;
+    clockState: any;
+    sfeOperation: any;
+    qfQuery: QueryBuilderQueryType;
+    lastQuery: QueryBuilderQueryType;
 
     constructor () {
         super();

@@ -18,7 +18,7 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { showModal } from "../../utils/htmlComponentUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
-
+    
     //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
     myType: any;
@@ -40,6 +40,7 @@ export class IpInspectCommonController extends BaseComponentController {
     validatingSKillLevelValueSn:any;
     allCreateAttachmentBarSettings: TipAttachmentSettings[];
     ipType: any;
+    clockStatePromise: any;
 	constructor(public name: string, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public ipInspectService: IpInspectService) {
 		
@@ -72,6 +73,10 @@ export class IpInspectCommonController extends BaseComponentController {
     updateLockStatus(lockSn, lockByOther) {
         this.domain.lockedSn = lockSn;
         this.domain.lockedByOther = lockByOther;
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorIP && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 
     setConditionalAttributes ( rec, luobj ) {
@@ -857,7 +862,7 @@ export class IpInspectCommonController extends BaseComponentController {
         return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
     }
 
-    cleanup ( eventType, transitionInfo ) {
+    cleanup ( eventType?, transitionInfo? ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -1087,5 +1092,56 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
         }
+    }
+
+    navigateToTab () {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("ipinspectlist")) {
+            this.domain.setIsStateFromIpUIConfig( false );
+            let ipType = null;
+            if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
+                ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
+            } else if ( this.newRec && this.newRec.typeCode ) {
+                ipType = this.getIPType( this.newRec.typeCode );
+            }
+            // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
+            let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
+            let dest;
+            if ( ipType && ipType.dispIpNcBthHst ) {
+                switch ( ipType.dispIpNcBthHst ) {
+                    case 'N':
+                        dest = base + 'ipinspectident';
+                        break;
+                    case 'I':
+                    case 'C':
+                    case 'B':
+                        dest = base + 'ipinspectident';
+                        break;
+                    default:
+                        break;
+                }
+                this.uiRouter.stateService.go( dest );
+            }
+        }
+    }
+
+    getIPType ( findType ) {
+        for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
+            let ipType = this.domain.ipTypes[i];
+            if ( ipType.typeCode === findType ) {
+                return ipType;
+            }
+        }
+    }
+
+    getClockState () {
+        this.clockStatePromise = this.ipInspectService.getSfeClockState().subscribe( data => {
+            $log.info( 'getClockState: ', data );
+            if ( data.message ) {
+                let ipInspectMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.externalDomain.sfeClockState = data.clock;
+            }
+        } );
     }
 }

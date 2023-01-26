@@ -6,6 +6,8 @@ import {AngularDataService} from "../../../common/dataservice/angularDataService
 import {map} from "rxjs/operators";
 import {InspectListRequestDTO} from "../../../common/dataservice/dto/inspectListRequestDTO.model";
 import {QueryRequestDTO} from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -13,21 +15,19 @@ export class ipInspectListService {
     constructor ( public angularDataService: AngularDataService) {}
 
     getIpInspectionListing ( params: InspectListRequestDTO ) {
-       // return this.dataService.getIpInspectList( params ).then( result => result.data );
         return this.angularDataService.getIpInspectList(params).pipe(
             map(response => response.body)
         );
     }
 
     queryIpList(params: QueryRequestDTO) {
-       // return this.dataService.queryIPInspectList( params ).then( result => result.data );
         return this.angularDataService.queryIPInspectList(params).pipe(
             map(response => response.body)
         );
     }
 
     getIpInspectListColumns ( lang ) {
-        return [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": "center",
                 "dataField": 'dateInsp',
@@ -323,6 +323,8 @@ export class ipInspectListService {
                 "caption":   lang.IP_TYPE
             }
         ];
+
+        return columns;
     }
 
 }
