@@ -1,11 +1,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.riparameters.revisionhistory">{{vm.vari[0].RI_PARAMETERS}}</a>
+            <a uiSref="app.riparameters.revisionhistory">{{vari[0].RI_PARAMETERS}}</a>
         </li>
     </ul>
 </div>
@@ -13,126 +13,108 @@
 <h4 class="header-contents" style="margin: 5px;">
     <div class="hidden-xs" style="display: inline-block;">
         <span class="left-menu-icon">
-            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
+            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vari[0].RECEIVING_INSPECTION}}">
         </span>
     </div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}
         : &nbsp;</div>
-    <div class="blue-text" style="display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRevision.risetupSn}}">{{vm.domain.currentSelectedRevision.risetupSn}}</div>
+    <div class="blue-text" style="display: inline-block;" attr.title="{{domain.currentSelectedRevision.risetupSn}}">{{domain.currentSelectedRevision.risetupSn}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}} :
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}} :
         &nbsp;</div>
-    <div class="blue-text" style="display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRevision.revisionDate}}">{{vm.domain.currentSelectedRevision.revisionDate}}</div>
+    <div class="blue-text" style="display: inline-block;" attr.title="{{domain.currentSelectedRevision.revisionDate}}">{{domain.currentSelectedRevision.revisionDate}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}} :
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}} :
         &nbsp;</div>
-    <div class="blue-text" style="display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRevision.revisedBy}}">{{vm.domain.currentSelectedRevision.revisedBy}}</div>
+    <div class="blue-text" style="display: inline-block;" attr.title="{{domain.currentSelectedRevision.revisedBy}}">{{domain.currentSelectedRevision.revisedBy}}</div>
 
     <div class="pull-right">
-        <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <!--<button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.clickPlus()"><i
+        <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <!--<button class="btn" title="New" [disabled]="!canCreate()" (click)="clickPlus()"><i
                 class="glyphicon glyphicon-plus noMargin"></i></button>-->
-        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveAllChanges()"><i
+        <button class="btn" title="Save" [disabled]="!canSave()" (click)="saveAllChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-mousedown="vm.cancelChanges()"><i
+        <button class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
     </div>
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="activationTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.activation"
+        <li id="activationTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_2" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.activation"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].ACTIVATION}}
+                {{vari[0].ACTIVATION}}
             </a>
         </li>
-        <li id="integrationTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.integration"
+        <li id="integrationTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.integration"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].INTEGRATION}}
+                {{vari[0].INTEGRATION}}
             </a>
         </li>
-        <li id="codeusageTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.codeusage"
+        <li id="codeusageTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.codeusage"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].CODE_USAGE}}
+                {{vari[0].CODE_USAGE}}
             </a>
         </li>
-        <li id="criteriaTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.criteria"
+        <li id="criteriaTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.criteria"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].CRITERIA}}
+                {{vari[0].CRITERIA}}
             </a>
         </li>
-        <li id="skiplotTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.skiplot"
+        <li id="skiplotTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.skiplot"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].SKIP_LOT}}
+                {{vari[0].SKIP_LOT}}
             </a>
         </li>
-        <li id="validationTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.validation"
+        <li id="validationTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.validation"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].VALIDATION}}
+                {{vari[0].VALIDATION}}
             </a>
         </li>
-        <li id="uiConfigTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.uiconfiguration.identification"
+        <li id="uiConfigTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.uiconfiguration.identification"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].UI_CONFIG}}
+                {{vari[0].UI_CONFIG}}
             </a>
         </li>
-        <li id="samplingTab" role="presentation" ng-class="{active: $state.includes('app.riparameters.sampling')}" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SAMPLING}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.sampling.general"
+        <li id="samplingTab" role="presentation" [ngClass]="{active: tipSharedService.stateInfoService.getCurrentState().includes('app.riparameters.sampling')}" >
+            <a id="tab_3" attr.title="{{vari[0].SAMPLING}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.sampling.general"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].SAMPLING}}
+                {{vari[0].SAMPLING}}
             </a>
         </li>
-        <li id="defaultTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].DEFAULT}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.default"
+        <li id="defaultTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].DEFAULT}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.default"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].DEFAULT}}
+                {{vari[0].DEFAULT}}
             </a>
         </li>
-        <li id="commentsTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.comments"
+        <li id="commentsTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.comments"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].COMMENTS}}
+                {{vari[0].COMMENTS}}
             </a>
         </li>
-        <li id="reportsetupTab" role="presentation" ui-sref-active="active" >
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.reportsetup"
+        <li id="reportsetupTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.reportsetup"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].REPORT_SETUP}}
+                {{vari[0].REPORT_SETUP}}
             </a>
         </li>
-        <li id="revisionHistory" role="presentation" ui-sref-active="active" >
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.revisionhistory"
+        <li id="revisionHistory" role="presentation" uiSrefActive="active" >
+            <a id="tab_1" attr.title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.revisionhistory"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].REVISION_HISTORY}}
+                {{vari[0].REVISION_HISTORY}}
             </a>
         </li>
     </ul>
     <ui-view></ui-view>
-</div>
-
-<!-- Modal dialogs-->
-<div class="modal3" id="riparameterspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
-                    ng-click="vm.warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
 </div>

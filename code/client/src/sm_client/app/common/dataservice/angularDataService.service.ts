@@ -1460,6 +1460,8 @@ import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionL
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
+import { RISetupVersionRequestDTO } from './dto/rISetupVersionRequestDTO.model';
+import { RISetupRequestDTO } from './dto/rISetupRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6134,6 +6136,14 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getDataSegmentExportListing(params: QueryRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
+    }
+
+    getRiSetupVersion(params: RISetupVersionRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>('ri/getRiSetupVersion', params);
+    }
+
+    saveRiSetup(params: RISetupRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>('ri/saveRiSetup', params);
     }
 }
 

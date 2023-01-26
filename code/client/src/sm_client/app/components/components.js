@@ -61,7 +61,6 @@ import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
@@ -234,7 +233,6 @@ export default angular.module('app.components', [
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
-    'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
     'app.rispecificcriteria',

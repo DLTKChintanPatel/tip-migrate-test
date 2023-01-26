@@ -39,6 +39,9 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
+    getGoingToState() {
+        throw new Error('Method not implemented.');
+    }
     vari:any;
     userData: any;
     messageHandler: any;
