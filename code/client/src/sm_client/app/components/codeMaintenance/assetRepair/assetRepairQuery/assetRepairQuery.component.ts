@@ -109,7 +109,8 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         if (this.domain.queryData.toolNum) {
             let params : GtMasterRequestDTO = {
                 "toolNum":      this.domain.queryData.toolNum,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "RStatus":      "A"
             };
             this.assetRepairQueryService.getGTMasterRecord(params).subscribe(data => {
                 if (data) {

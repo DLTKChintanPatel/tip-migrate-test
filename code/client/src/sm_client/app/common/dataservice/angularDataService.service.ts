@@ -1477,6 +1477,10 @@ import { CaAssociatedPartsListRequestDTO } from './dto/caAssociatedPartsListRequ
 import { CaAssociatedPartsListResponseDTO } from './dto/caAssociatedPartsListResponseDTO.model';
 import { CaAssociatedPartsRequestDTO } from './dto/caAssociatedPartsRequestDTO.model';
 import { CaAssociatedPartsResponseDTO } from './dto/caAssociatedPartsResponseDTO.model';
+import { AssetInventoryRequestDTO } from './dto/assetInventoryRequestDTO.model';
+import { AssetInventoryResponseDTO } from './dto/assetInventoryResponseDTO.model';
+import { GtMasterDeleteReactivetDTO } from './dto/gtMasterDeleteReactiveDTO.model';
+import { AssetInventoryUpdateRequestDTO } from './dto/assetInventoryUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6212,4 +6216,16 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     deleteCaAssociatedPartNumber(params: CaAssociatedPartsRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaAssociatedPartNumber', params);
     }
+    listAssetInventory(params: AssetInventoryRequestDTO) {
+        return this.doPut<AssetInventoryResponseDTO>("gt/getInventory", params);
+    }
+
+    deleteReactiveGtMaster(params: GtMasterDeleteReactivetDTO) {
+        return this.doPut<GtMasterDeleteReactivetDTO>("gt/deleteReactiveGtMaster", params);
+    }
+
+    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO) {
+        return this.doPut<AssetInventoryResponseDTO>("gt/saveOrUpdateInventory", params);
+    }
+
 }
