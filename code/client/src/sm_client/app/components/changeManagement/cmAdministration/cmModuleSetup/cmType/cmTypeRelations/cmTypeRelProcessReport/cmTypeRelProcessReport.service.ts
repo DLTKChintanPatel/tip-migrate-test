@@ -1,36 +1,39 @@
-// LINT_TAG 8CF14114CD2E7AD7457E8DD74F1BBD3321B5447B9270F57746D39F76DFF3AA6A
+// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
 'use strict';
-import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { CmProcessReport } from 'src/sm_client/app/common/dataservice/domain/cmProcessReport.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { CmTypeReportTypeRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeReportTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',
 })
-export class CmTypeRelReportTypeService {
-    constructor (private angularDataService: AngularDataService) {}
+export class CmTypeRelProcessReportService implements RelationTabServiceInterface {
+    constructor(private angularDataService: AngularDataService) {
+    }
 
     getCmProcessReportList(params: BaseRequestDTO) {
         return this.angularDataService.getCmProcessReportList(params).pipe(map(response => response.body));
     }
-    
-    getCmTypeReportTypeRelList(params: CmTypeRequestDTO) {
+
+    getRelationRecordList(params: CmTypeRequestDTO) {
         return this.angularDataService.getCmTypeReportTypeRelList(params).pipe(map(response => response.body));
     }
 
-    updateSaveCmReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
+    updateSaveRelationRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
         return this.angularDataService.updateSaveCmReportTypeRelRecord(params).pipe(map(response => response.body));
     }
 
-    deleteCmTypeReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
+    deleteRelationRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
         return this.angularDataService.deleteCmTypeReportTypeRelRecord(params).pipe(map(response => response.body));
     }
 
-    getGridColumns(lang, processReportList): TipGridColumn[] {
+    getGridColumns(lang, processReportList: string[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

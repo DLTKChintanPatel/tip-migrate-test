@@ -1,36 +1,45 @@
-// LINT_TAG FADE41FEABE76380B0B24728D5B0A2CC17F3BC9CEACA828FE774CFF01CB179B9
+// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
 'use strict';
-import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CmTypeApprGroupRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeApprGroupRelUpdateSaveRequestDTO.model';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',
 })
-export class CmTypeRelApprovalGroupService {
-    constructor (private angularDataService: AngularDataService) {}
+export class CmTypeRelApprovalGroupService implements RelationTabServiceInterface {
+    constructor(private angularDataService: AngularDataService) { }
 
-    getCmTypeApprGroupRelList(params: CmTypeRequestDTO) {
+    getRelationRecordList(params: CmTypeRequestDTO) {
         return this.angularDataService.getCmTypeApprGroupRelList(params).pipe(map(response => response.body));
     }
 
-    updateSaveCmApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
+    updateSaveRelationRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
         return this.angularDataService.updateSaveCmApprGroupRelRecord(params).pipe(map(response => response.body));
     }
 
-    deleteCmTypeApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
+    deleteRelationRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
         return this.angularDataService.deleteCmTypeApprGroupRelRecord(params).pipe(map(response => response.body));
     }
 
     getGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment": 'center',
-                "dataField": 'groupId',
-                "caption":   lang.APPROVAL_GROUP
+                "alignment":        'center',
+                "dataField":        'groupId',
+                "caption":          lang.APPROVAL_GROUP,
+                "cellTemplate":     "groupIdViewTemplate",
+                "editCellTemplate": "groupIdEditTemplate",
+                "validationRules" : [
+                    {
+                        "type":    "required",
+                        "message": lang.ENTER_VALID_APPROVAL_GROUP
+                    }
+                ],
             },
             {
                 "alignment":     'center',
@@ -50,9 +59,17 @@ export class CmTypeRelApprovalGroupService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'locateCode',
-                "caption":   lang.LOCATION_CODE,
+                "alignment":        'center',
+                "dataField":        'locateCode',
+                "caption":          lang.LOCATION_CODE,
+                "cellTemplate":     "locateCodeViewTemplate",
+                "editCellTemplate": "locateCodeEditTemplate",
+                "validationRules" : [
+                    {
+                        "type":    "required",
+                        "message": lang.ENTER_VALID_LOCATION_CODE
+                    }
+                ],
             },
             {
                 "alignment":    'center',

@@ -1,36 +1,37 @@
-// LINT_TAG 6CAE7DDAB3F48EA91A4B974889D1BC3CACA80195DBDD08FE8AB34735BC9B511D
+// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
 'use strict';
-import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
 import { CmTypeCaTypeRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeCaTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',
 })
-export class CmTypeRelCaTypeService {
-    constructor (private angularDataService: AngularDataService) {}
+export class CmTypeRelCaTypeService implements RelationTabServiceInterface {
+    constructor(private angularDataService: AngularDataService) { }
 
-    getCATypeList(params: CaTypeRequestDTO) {
+    getCaTypeList(params: CaTypeRequestDTO) {
         return this.angularDataService.getCaTypeCurrentList(params).pipe(map(response => response.body));
     }
 
-    getCmTypeToCaTypeList(params: CmTypeRequestDTO) {
+    getRelationRecordList(params: CmTypeRequestDTO) {
         return this.angularDataService.getCmTypeToCaTypeList(params).pipe(map(response => response.body));
     }
 
-    saveUpdateCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
+    updateSaveRelationRecord(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
         return this.angularDataService.saveUpdateCmTypeToCaType(params).pipe(map(response => response.body));
     }
 
-    deleteCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
+    deleteRelationRecord(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
         return this.angularDataService.deleteCmTypeToCaType(params).pipe(map(response => response.body));
     }
 
-    getGridColumns(lang, caTypeLookUpData): TipGridColumn[] {
+    getGridColumns(lang, caTypeLookUpData: string[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

@@ -3,113 +3,46 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
-import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
-export type CmTypeDomainEventTypes = DOMAIN_EVENT_TYPES | "CM_TYPE_RECORD_CHANGED" | "CM_SHOW_HISTORY_CHANGED" | "CM_TYPE_RECORD_DELETED";
+export type CmTypeDomainEventTypes = "CM_TYPE_RECORD_CHANGED" | "CM_SHOW_HISTORY_CHANGED" | "CM_TYPE_RECORD_DELETED" | "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST";
 
 @Injectable({
     providedIn: 'root',
 })
 export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any> implements DomainInterface {
     businessUnit: string;
-    originalGridData: CmType [];
-    currentSelectedRecord: CmType;
-    currentRecordIndex: number;
-    gridSettings: any;
-    newRecord: boolean;
-    dataGrid: GridComponent;
-    recordEdited: boolean;
-    
-    booleanFields: string[];
-    detailedDateFields: string[];
-    localizationService: {};
-    showHistory: boolean;
-    saveDataDisable: boolean;
-    isScreenReadOnly: boolean;
     cmTypeGridData: CmType[];
     cmTypeGridResults: CmType[];
-    savedIsScreenReadOnly: boolean;
+    currentSelectedRecord: CmType;
+    currentRecordIndex: number;
+    cmTypeGridDataSource: TipGridDataSource<CmType>;
+    gridSettings: {};
+    savedCmTypeGridData: CmType[];
     savedCmTypeGridResults: CmType[];
     savedCurrentRecordIndex: number;
     savedCurrentSelectedRecord: {};
-    savedCmTypeGridData: CmType[];
     savedGridSettings: {};
+    currentSelectedRecordOriginalData: CmType;
+    showHistory: boolean;
+    newRecord: boolean;
+    recordEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    relationDataEdited: boolean;
     isCommentsUpdated: boolean;
     comments: string;
     isStyleEngineering: boolean;
-    currentSelectedRecordOriginalData: CmType;
-    allAttachmentBarSettings: TipAttachmentSettings[];
-    relationDataEdited: boolean;
-    cmTypeGridDataSource: TipGridDataSource<any>;
+    localizationService: LocalizationService;
+    allAttachmentBars: TipAttachmentBarComponent[];
 
     constructor () {
         super();
         this.clear();
-
-        this.booleanFields = this.getBooleanFields();
-        this.detailedDateFields = [
-            "dateModified",
-        ];
-        this.localizationService = {};
-    }
-
-    getBooleanFields() {
-        return [
-            "autoAssignAuthorWa",
-            "autoAssignAuthorWcl",
-            "restrictTaskCompletion",
-            "editTaskPlanDateComplete",
-            "activateParallelEmails",
-            "loginApprWpPriInterCont",
-            "loginApprWclPriInterCont",
-            "reqlinkedCaClsBefCompCm",
-            "useCmTypeToCaTypeRel",
-            "restrictCls",
-            "alwRvrsFromCls",
-            "rvrsCmntPrmpt",
-            "forceReverseComment",
-            "reasCmntPrmpt",
-            "forceReassignComment",
-            "limitReassignToAuthor",
-            "forceCmSummary",
-            "forceChangeDisposition",
-            "lockSupplierFld",
-            "lockPnFld",
-            "lockContractFld",
-            "lockProjectFld",
-            "lockPoFld",
-            "lockPlannerFld",
-            "lockProgramFld",
-            "lockCustomerNumber",
-            "lockPoLineFld",
-            "lockSiteCode",
-            "lockBuyerFld",
-            "sendTaskEmailPrior",
-            "transferTextGenCA",
-            "reqCategoryCode",
-            "reqChangeClassification",
-            "reqChangeDesc",
-            "reqChangeEffectivity",
-            "reqChangePriority",
-            "reqDmNumber",
-            "reqReasonForChange",
-            "alwVdFromNew",
-            "alwVdFromWp",
-            "alwVdFromWa",
-            "alwVdFromWcl",
-            "alwVdFromCls",
-            "resetEscIfReassign",
-            "reqTaskActionDueDate",
-            "sendTaskEmailAssigned",
-            "sendEmailReassigned",
-            "sendTaskEmailApproved",
-            "usingCaTrace",
-            "useEmailForCm"
-        ];
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -121,26 +54,28 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     }
 
     clear() {
+        this.cmTypeGridData = [];
+        this.cmTypeGridResults = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
+        this.gridSettings = {};
+        this.savedCmTypeGridData = [];
+        this.savedCmTypeGridResults = [];
+        this.savedCurrentRecordIndex = 0;
+        this.savedCurrentSelectedRecord = {};
+        this.savedGridSettings = {};
+        this.currentSelectedRecordOriginalData = {};
         this.showHistory = false;
         this.newRecord = false;
         this.recordEdited = false;
         this.saveDataDisable = true;
         this.isScreenReadOnly = false;
-        this.currentRecordIndex = 0;
-        this.currentSelectedRecord = {};
-        this.cmTypeGridData = [];
-        this.cmTypeGridResults = [];
-        this.gridSettings = {};
-
         this.savedIsScreenReadOnly = false;
-        this.savedCmTypeGridResults = [];
-        this.savedCurrentRecordIndex = 0;
-        this.savedCurrentSelectedRecord = {};
-        this.savedCmTypeGridData = [];
-        this.savedGridSettings = {};
+        this.relationDataEdited = false;
         this.isCommentsUpdated = false;
         this.comments = "";
         this.isStyleEngineering = false;
+        this.allAttachmentBars = [];
     }
 
     clearFlags() {
@@ -151,12 +86,8 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         this.comments = "";
     }
 
-    createMapSource() {
-        this.cmTypeGridDataSource.refreshMapSource();
-    }
-
-    getOriginalGridData() {
-        return this.originalGridData;
+    getCmTypeGridData() {
+        return this.cmTypeGridData;
     }
 
     getCurrentCmTypeGridResults() {
@@ -175,8 +106,16 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: CmType[]) {
-        this.originalGridData = originalGridData;
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
+    }
+
+    setCmTypeGridData(cmTypeGridData: CmType[]) {
+        this.cmTypeGridData = cmTypeGridData;
     }
 
     setCurrentCmTypeGridResults(cmTypeGridResults: CmType[]) {
@@ -195,31 +134,11 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         this.gridSettings = gridSetting;
     }
 
-    getNewRecord(userData: any) {
-        return { };
-    }
-
-    setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid = dataGrid;
-    }
-
-    getDataGrid() {
-        return this.dataGrid;
-    }
-
     setRecordEdited(recordEdited: boolean) {
         this.recordEdited = recordEdited;
     }
 
-    isRecordEdited() {
-        return this.recordEdited;
-    }
-
     setNewRecord(newRecord: boolean) {
         this.newRecord = newRecord;
-    }
-
-    isNewRecord() {
-        return this.newRecord;
     }
 }

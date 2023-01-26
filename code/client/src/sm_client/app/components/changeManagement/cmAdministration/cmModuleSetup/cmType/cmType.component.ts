@@ -6,8 +6,12 @@ import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model
 import { CmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model";
 import { CmTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
+import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { CmTypeDomain } from "./cmType.domain";
 import { CmTypeService } from "./cmType.svc";
@@ -27,8 +31,9 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     ngOnInit(): void {
         super.onInit();
-        this.useHistory = false;
+        this.activate();
         this.setAccess();
+        this.useHistory = false;
         
         this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
             this.setAccess();
@@ -37,6 +42,40 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+    
+    activate() {
+        super.activate();
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.cmtype.cmtypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService();
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService() {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent("UI_CONFIG_LANGUAGE_CHANGED_BROADCAST");
+            }
+        };
+        return this.domain.localizationService = new LocalizationService(this.tipSharedService, options);
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
     }
 
     disablePrevRecord() {
@@ -166,9 +205,9 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     saveAllChanges() {
         let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
-        // if (this.isLanguageEdited()) {
-        //     languageUpdatePromise = this.domain.localizationService.saveChanges();
-        // }
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
         if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
         }
@@ -182,26 +221,27 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
             "isCommentsUpdated": this.domain.isCommentsUpdated,
             "comments":          this.domain.comments
         };
-        this.prepareDataForServer(params.cmType);
 
         if (this.validateCmType(params.cmType)) {
-            this.cmTypeService.saveOrUpdateCmType(params).subscribe(data => {
-                if (data.message == "DUPLICATE_CM_TYPE_USE_HISTORY") {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == MESSAGE_DIALOG_BOX.YES) {
-                            this.useHistory = true;
-                        } else {
-                            this.useHistory = false;
-                        }
-                        this.saveChanges();
-                    });
-                } else if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.useHistory = false;
-                    this.prepareDataForUI(data.cmType);
-                    this.updateCmTypeGridData(data.cmType, true);
-                }
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+                this.cmTypeService.saveOrUpdateCmType(params).subscribe(data => {
+                    if (data.message == "DUPLICATE_CM_TYPE_USE_HISTORY") {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                this.useHistory = true;
+                            } else {
+                                this.useHistory = false;
+                            }
+                            this.saveChanges();
+                        });
+                    } else if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.useHistory = false;
+                        data.cmType.dateModified = dateToFrmtDateDetailed(data.cmType.dateModified);
+                        this.updateCmTypeGridData(data.cmType, true);
+                    }
+                });
             });
         }
     }
@@ -223,10 +263,12 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     }
 
     cancelChanges() {
-        this.useHistory = false;
-        this.domain.clearFlags();
-        // this.domain.localizationService.cancelChanges();
-        this.setRecord(this.domain.currentSelectedRecordOriginalData);
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
+            this.useHistory = false;
+            this.domain.clearFlags();
+            this.domain.localizationService?.cancelChanges();
+            this.setRecord(this.domain.currentSelectedRecordOriginalData);
+        });
     }
 
     toggleHistory() {
@@ -249,12 +291,9 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
                         this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
 
-                        let uiPreparedData = data.cmTypeHistList.map(row => {
-                            this.prepareDataForUI(row);
-                            return row;
-                        });
-                        this.domain.cmTypeGridData = lodash.cloneDeep(uiPreparedData);
-                        this.domain.cmTypeGridResults = lodash.cloneDeep(uiPreparedData);
+                        data.cmTypeHistList.forEach(record => record.dateModified = dateToFrmtDateDetailed(record.dateModified));
+                        this.domain.cmTypeGridData = lodash.cloneDeep(data.cmTypeHistList);
+                        this.domain.cmTypeGridResults = lodash.cloneDeep(data.cmTypeHistList);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[0];
                         this.domain.isScreenReadOnly = true;
@@ -364,51 +403,8 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         return true;
     }
 
-    prepareDataForServer(record: CmType) {
-        if (record) {
-            this.domain.booleanFields.forEach(field => record[field] = (record[field] == 'T' || record[field] == true) ? "T" : "F");
-        }
-    }
-
-    // TODO
-    // checkShouldPreventStateChange() {
-    //     let shouldPreventStateChange = false;
-    //     let goingToState = super.getGoingToState();
-    //     let notificationTabList = [ 'cmNotification', 'cmEscalation' ];
-    //     let relationTabList = [ 'cmTypeRelApprovalGroup', 'cmTypeRelCaType', 'cmTypeRelProcessReport', 'cmTypeRelTaskPlanTemplate' ];
-    //     let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment', 'cmTypeComments' ];
-    //     if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "cmTypeUiConfig") {
-    //         shouldPreventStateChange = this.domain.recordEdited;
-    //     } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-    //         let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment', 'app.cmtype.cmtypecomments' ];
-    //         shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-    //     }
-    //     return shouldPreventStateChange;
-    // }
-
-    // cleanup(eventType, event) {
-    //     let doLogout = true;
-    //     switch (eventType) {
-    //         case "stateChange": {
-    //             super.cleanup();
-    //             let shouldPreventStateChange = this.checkShouldPreventStateChange();
-    //             if (shouldPreventStateChange) {
-    //                 event.preventDefault();
-    //                 this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //             if (!super.getGoingToState().includes("app.cmtype")) {
-    //                 this.domain.clear();
-    //             }
-    //             doLogout = false;
-    //         }
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
-
     isLanguageEdited() {
-        return false; // TODO
-        // return this.domain.localizationService.edited;
+        return this.domain.localizationService?.edited;
     }
 
     showWarningMessage(msg: string) {

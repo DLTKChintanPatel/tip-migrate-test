@@ -15,6 +15,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'cm-type-list',
@@ -44,11 +45,13 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         });
 
         this.subscribeToEventQueueService(this.domain, "CM_SHOW_HISTORY_CHANGED", () => {
+            this.clearSortAndFilter();
             this.cmTypeListGridDataSource.refreshMapSource();
         });
 
         this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_DELETED", () => {
             this.cmTypeListGridDataSource.refreshMapSource();
+            this.changeSelectedRow();
         });
     }
 
@@ -57,10 +60,9 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     }
 
     ngAfterViewInit() {
-        this.domain.dataGrid = this.dataGrid;
         this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListGenericName, this.dataGrid.getGridInstance());
         this.cmTypeListGridDataSource = new TipGridDataSource(
-            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCmTypeGridData.bind(this.domain),
             this.domain.getCurrentCmTypeGridResults.bind(this.domain),
             this.domain.getCurrentSelectedRecord.bind(this.domain),
             this.domain.getCurrentRecordIndex.bind(this.domain),
@@ -82,13 +84,14 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.cmTypeList) {
-                        let modifiedData = data.cmTypeList.map(row => {
-                            this.prepareDataForUI(row);
-                            return row;
-                        });
-                        this.domain.cmTypeGridData = lodash.cloneDeep(modifiedData);
+                        data.cmTypeList.forEach(record => record.dateModified = dateToFrmtDateDetailed(record.dateModified));
+                        this.domain.cmTypeGridData = lodash.cloneDeep(data.cmTypeList);
+                        this.domain.cmTypeGridResults = lodash.cloneDeep(data.cmTypeList);
+
                     } else {
                         this.domain.cmTypeGridData = [];
+                        this.domain.cmTypeGridResults = [];
+
                     }
                     this.cmTypeListGridDataSource.refreshMapSource();
                 }
@@ -152,12 +155,21 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([ this.domain.currentSelectedRecord ], false).then(() => {
             setTimeout(() => {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
             }, 0);
         });
         this.setAccess();
+    }
+
+    clearSortAndFilter() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        if (dataGrid) {
+            dataGrid.clearSorting();
+            dataGrid.clearFilter();
+            this.flashSelectedGridConfig(this.cmTypeListGridContainer, this);
+        }
     }
 }

@@ -1,36 +1,46 @@
-// LINT_TAG 5484426B37BCE9F795727F523AC6C736F092EDB0A3216F1084172B3C94F09F2E
+// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
 'use strict';
-import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { CmTypeTaskPlanTempRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',
 })
-export class CmTypeRelTaskPlanTemplateService {
-    constructor (private angularDataService: AngularDataService) {}
+export class CmTypeRelTaskPlanTemplateService implements RelationTabServiceInterface {
+    constructor(private angularDataService: AngularDataService) {
+    }
 
-    getCmTypeTaskPlanTempRelList(params: CmTypeRequestDTO) {
+    getRelationRecordList(params: CmTypeRequestDTO) {
         return this.angularDataService.getCmTypeTaskPlanTempRelList(params).pipe(map(response => response.body));
     }
 
-    updateSaveCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+    updateSaveRelationRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.angularDataService.updateSaveCmTypeTaskPlanTempRelRecord(params).pipe(map(response => response.body));
     }
 
-    deleteCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+    deleteRelationRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.angularDataService.deleteCmTypeTaskPlanTempRelRecord(params).pipe(map(response => response.body));
     }
 
     getGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment": 'center',
-                "dataField": 'templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
+                "alignment":        'center',
+                "dataField":        'templateName',
+                "caption":          lang.TASK_PLAN_TEMPLATE_NAME,
+                "cellTemplate":     "templateNameViewTemplate",
+                "editCellTemplate": "templateNameEditTemplate",
+                "validationRules" : [
+                    {
+                        "type":    "required",
+                        "message": lang.ENTER_VALID_TASK_PLAN_TEMPLATE
+                    }
+                ],
             },
             {
                 "alignment":    'center',

@@ -63,7 +63,7 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
             "viewingDoc":          false
         };
         this.setupAttachBars(this.cmTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.cmTypeAttachmentSettings ];
+        this.domain.allAttachmentBars = [ this.cmTypeCommentsAttachmentsComponent ];
     }
 
     saveCmTypeAttachment(attachmentGrp: number) {

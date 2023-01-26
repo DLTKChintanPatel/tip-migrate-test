@@ -57,8 +57,8 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
     }
     @ViewChild("cmTypeRelApprovalGroupGrid") dataGrid: GridComponent;
 
-    constructor(relationService: CmTypeRelApprovalGroupService, CmTypeDomain: CmTypeDomain,CmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelApprovalGroup", CmTypeDomain, CmTypeService, tipSharedService);
+    constructor(relationService: CmTypeRelApprovalGroupService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+        super("cmTypeRelApprovalGroup", cmTypeDomain, cmTypeService, tipSharedService);
         this.relationService = relationService;
     }
 
@@ -78,7 +78,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
             this.gridConfig = this.getGridConfig();
         });
         
-        this.subscribeToEventQueueService(this.domain, "TEMP_EMPTY_PARENT_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
             this.loadGridData();
             this.setEditingAccess();
         });
@@ -358,7 +358,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;

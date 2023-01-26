@@ -1,5 +1,6 @@
+import $log from 'hlog';
 import lodash from 'lodash';
-import BaseComponentController from '../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from './cmType.domain';
@@ -8,6 +9,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 export class CmTypeCommonController extends BaseComponentController {
     domain: CmTypeDomain;
@@ -39,21 +41,6 @@ export class CmTypeCommonController extends BaseComponentController {
         }
     }
 
-    navigateToActivationTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypeactivation');
-    }
-
-    navigateToListTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypelist');
-    }
-
-    prepareDataForUI(record: CmType) {
-        if (record) {
-            //this.domain.booleanFields.forEach(field => record[field] = (record[field] == "T"));
-            this.domain.detailedDateFields.forEach(field => record[field] = dateToFrmtDateDetailed(record[field]));
-        }
-    }
-
     dataModified() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
@@ -74,6 +61,54 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     validateNotificationTemplate(field: string) {
-        
+        return true;
+    }
+
+    navigateToActivationTab() {
+        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypeactivation');
+    }
+
+    navigateToListTab() {
+        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypelist');
+    }
+    
+    focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string) {
+        let index = dataGrid.getRowIndexByKey(record);
+        dataGrid.focus(dataGrid.getCellElement(index, cellName));
+        dataGrid.editCell(index, cellName);
+    }
+
+    checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo): boolean {
+        let shouldPreventStateChange = false;
+        let notificationTabList = [ 'cmNotification', 'cmEscalation' ];
+        let relationTabList = [ 'cmTypeRelApprovalGroup', 'cmTypeRelCaType', 'cmTypeRelProcessReport', 'cmTypeRelTaskPlanTemplate' ];
+        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment', 'cmTypeComments' ];
+        if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "cmTypeUiConfig") {
+            shouldPreventStateChange = this.domain.recordEdited;
+        } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment', 'app.cmtype.cmtypecomments' ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.checkShouldPreventStateChange(transitionInfo)) {
+                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }
