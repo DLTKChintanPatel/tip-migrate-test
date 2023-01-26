@@ -203,7 +203,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         this.workOrderFindFormComponent.showFindForm();
     }
     workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
-        this.record.workOrder = rowData[0].workOrder;
+        this.record.workOrder = rowData.workOrder;
         this.recordEdited();
     }
     openCategoryCodeFindForm() {

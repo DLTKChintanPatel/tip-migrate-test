@@ -116,7 +116,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     }
 
     selectWorkOrderFind(rowData: WorkOrderFindFormEvent): void {
-        this.record.workOrder = rowData[0].workOrder;
+        this.record.workOrder = rowData.workOrder;
     }
 
     openWorkCenterFindForm(): void {

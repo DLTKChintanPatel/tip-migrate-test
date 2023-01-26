@@ -108,6 +108,6 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   }
 
   workOrderFindFormClickOK(row: WorkOrderFindFormEvent) {
-      this.params.workOrder = row[0].workOrder;
+      this.params.workOrder = row.workOrder;
   }
 }
