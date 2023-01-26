@@ -2,14 +2,13 @@
 'use strict';
 import $log from 'hlog';
 import { Injectable } from "@angular/core";
-import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
+import {map} from "rxjs/operators";
 @Injectable({
     providedIn: 'root',
 })
 export class IpTypeListService {
-    constructor(public angularDataService: AngularDataService) {
-    }
+    constructor ( public angularDataService: AngularDataService) {}
 
     getIpTypeList() {
         return this.angularDataService.getIPTypeList().pipe(map(response => response.body));

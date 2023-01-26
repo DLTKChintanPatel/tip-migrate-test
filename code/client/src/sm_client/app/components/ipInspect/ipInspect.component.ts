@@ -77,7 +77,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     workOrderLotInteg: boolean;
     showLimitedRecord: boolean;
     defaultIptype: DropDownObjectType[];
-    newRec: any;
     banner: string;
     resP: any;
     ipInspectMessage: string;
@@ -578,13 +577,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         super.activate();
     }
 
-    setHasChanged () {
-        this.setFlagChange( true );
-    }
+    // setHasChanged () {
+    //     this.setFlagChange( true );
+    // }
 
-    setFlagChange ( newVal ) {
-        this.domain.setFlagChange( newVal );
-    }
+    // setFlagChange ( newVal ) {
+    //     this.domain.setFlagChange( newVal );
+    // }
 
     getFlagChange () {
         return this.domain.getFlagChange();
@@ -609,30 +608,30 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.dispatchEvent( 'IP_RECORD_CANCEL' );
         });
     }
+    //
+    // setIpDto ( val ) {
+    //     this.domain.ipDto = val;
+    // }
 
-    setIpDto ( val ) {
-        this.domain.ipDto = val;
-    }
+    // setLookupObj ( val ) {
+    //     this.domain.lookupObj = val;
+    // }
 
-    setLookupObj ( val ) {
-        this.domain.lookupObj = val;
-    }
+    // getLookupObj () {
+    //     return this.domain.lookupObj;
+    // }
 
-    getLookupObj () {
-        return this.domain.lookupObj;
-    }
-
-    setIpInspectMessage ( val ) {
-        this.domain.ipInspectMessage = val;
-    }
+    // setIpInspectMessage ( val ) {
+    //     this.domain.ipInspectMessage = val;
+    // }
 
     getIpInspectMessage () {
         return this.domain.ipInspectMessage;
     }
 
-    setIpInspectYesNoMessage ( val ) {
-        this.domain.ipInspectYesNoMessage = val;
-    }
+    // setIpInspectYesNoMessage ( val ) {
+    //     this.domain.ipInspectYesNoMessage = val;
+    // }
 
     getIpInspectYesNoMessage () {
         return this.domain.ipInspectYesNoMessage;
@@ -2217,54 +2216,54 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    doFocus () {
-        if ( this.domain.focusId ) { //set focus for validation.
-            //this.domain.dispatchEvent('IP_FOCUS',this.domain.focusId);
-            $( '#' + this.domain.focusId ).focus();
-            this.domain.focusId = "";
-        }
-    }
+    // doFocus () {
+    //     if ( this.domain.focusId ) { //set focus for validation.
+    //         //this.scope.$broadcast('IP_FOCUS',this.domain.focusId);
+    //         $( '#' + this.domain.focusId ).focus();
+    //         this.domain.focusId = "";
+    //     }
+    // }
 
     createIpRecord ( params ) {
         return this.dataService.createIpRecord( params ).then( result => result.data );
     }
 
-    getIPInspectDTO ( params ) {
-        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
-    }
+    // getIPInspectDTO ( params ) {
+    //     return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
+    // }
 
-    getInspectionData () {
-        let promise = null;
-        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk ) {
-            let params = {
-                "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
-                "lockRecord": this.canEditIP()
-            };
-            var self = this;
-            promise = this.getIPInspectDTO( params ).then( data => {
-                $log.info( "getInspectionData: ", data );
-                if ( data.message ) {
-                    this.setIpInspectMessage( this.getVariMessage( data.message ) );
-                    this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(()=> {
-                    this.warningClickOk();
-                });
-                } else {
-                    this.domain.inspectDetails = data;
-                    this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate);
-                    this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
-                    this.domain.origDetails = lodash.cloneDeep( this.domain.inspectDetails);
-                    this.domain.ipDto = this.domain.inspectDetails;
-                    this.domain.ipDtoOrig = this.domain.origDetails;
-                    this.domain.setFlagChange( false );
-                    // setTimeout(() => {
-                    //     this.scope.$apply();
-                    // });
-                }
-            } );
-        }
-        return promise;
-    }
+    // getInspectionData () {
+    //     let promise = null;
+    //     if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk ) {
+    //         let params = {
+    //             "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
+    //             "lockRecord": this.canEditIP()
+    //         };
+    //         var self = this;
+    //         promise = this.getIPInspectDTO( params ).then( data => {
+    //             $log.info( "getInspectionData: ", data );
+    //             if ( data.message ) {
+    //                 this.setIpInspectMessage( this.getVariMessage( data.message ) );
+    //                 this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+    //             .then(()=> {
+    //                 this.warningClickOk();
+    //             });
+    //             } else {
+    //                 this.domain.inspectDetails = data;
+    //                 this.domain.inspectDetails.ipRec.orderDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate);
+    //                 this.domain.inspectDetails.ipRec.dueDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
+    //                 angular.copy( this.domain.inspectDetails, this.domain.origDetails );
+    //                 this.domain.ipDto = this.domain.inspectDetails;
+    //                 this.domain.ipDtoOrig = this.domain.origDetails;
+    //                 this.domain.setFlagChange( false );
+    //                 setTimeout(() => {
+    //                     this.scope.$apply();
+    //                 });
+    //             }
+    //         } );
+    //     }
+    //     return promise;
+    // }
 
     localCreateValidate () {
         let list = [];
@@ -2294,29 +2293,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return true;
     }
 
-    subscribeRecordLockUpdate(record) {
-        //GT process is implemented differently than other module.
-        if (this.notificationService) {
-            if (record && record.ipsn > 0) {
-                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
-                this.notificationService.unsubscribe("IP" + record.ipsn + this.userData.businessUnit, this);
-            }
-            this.notificationService.subscribe("IP" + record.ipsn + this.userData.businessUnit, this);
-        }
-    }
+    // subscribeRecordLockUpdate(record) {
+    //     //GT process is implemented differently than other module.
+    //     if (this.notificationService) {
+    //         if (record && record.ipsn > 0) {
+    //             //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+    //             this.notificationService.unsubscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+    //         }
+    //         this.notificationService.subscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+    //     }
+    // }
 
-    unlockIP ( cleanup ) {
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
-            let params = {
-                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       this.domain.inspectDetails.ipRec.ipsn,
-                "moduleCode":   "IP"
-            };
-            this.dataService.unlockIP( params, cleanup );
-            this.updateLockStatus(0, false);
-        }
-    }
 
     lockRecord ( lockSn? ) {
         if (lockSn) {
@@ -3639,20 +3626,22 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    canEditIP () {
-        let returnVal = true;
-        if (this.domain.lockedByOther) {
-            returnVal = false;
-        } else if ( this.domain.IPAccess != 'E' ) {
-            returnVal = false;
-        } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
-                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow;
-        } else if (this.domain.ncHoldStatusWorkflow) {
-            returnVal = false;
-        }
-        return returnVal;
-    }
+    // canEditIP () {
+    //     let returnVal = true;
+    //     if (this.domain.lockedByOther) {
+    //         returnVal = false;
+    //     } else if ( this.domain.IPAccess != 'E' ) {
+    //         returnVal = false;
+    //     } else if ( this.domain.locus === 'SFE' ) {
+    //         returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
+    //             && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow;
+    //     } else if (this.domain.ncHoldStatusWorkflow) {
+    //         returnVal = false;
+    //     }
+    //     return returnVal;
+    // }
+
+
 
     iptypeChange () {
         this.headerText();
@@ -4785,61 +4774,61 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, moduleName?, isFromOtherModule? ) {
-        if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch ( this.lookUpUIElementById[key].elementType ) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
-                                break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
-                                if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "IP").then(data => {
-                                        let previousMemoText = this.customElementData[ dataFromDb[i].elementId ];
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
-                                } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
-                                }
-                                if ( dataFromDb[i].attachmentGrp ) {
-                                    if (isFromOtherModule) {
-                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
-                                            "IP", this.userData.businessUnit).then(data => {
-                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
-                                        });
-                                    } else {
-                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
-                                    }
-                                }
-                                break;
-                            case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
-                                break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
-                                break;
-                            case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
+    //     if ( dataFromDb && dataFromDb.length > 0 ) {
+    //         for ( let i = 0; i < dataFromDb.length; i++ ) {
+    //             for ( let key in this.lookUpUIElementById ) {
+    //                 if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
+    //                     switch ( this.lookUpUIElementById[key].elementType ) {
+    //                         case 'input':
+    //                         case 'checkbox':
+    //                         case 'dropdown':
+    //                         case 'radiogroup':
+    //                             this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+    //                             break;
+    //                         case 'textarea':
+    //                         case 'attachmentbarWithTextarea':
+    //                             if ( dataFromDb[i].textMtsn ) {
+    //                                 this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "IP").then(data => {
+    //                                     let previousMemoText = this.customElementData[ dataFromDb[i].elementId ];
+    //                                     this.customElementData[ dataFromDb[i].elementId ] = data.text;
+    //                                     this.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? angular.copy(previousMemoText) : angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+    //                                 });
+    //                             } else {
+    //                                 this.customElementData[ dataFromDb[i].elementId ] = "";
+    //                             }
+    //                             if ( dataFromDb[i].attachmentGrp ) {
+    //                                 if (isFromOtherModule) {
+    //                                     this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+    //                                         "IP", this.userData.businessUnit).then(data => {
+    //                                         this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+    //                                     });
+    //                                 } else {
+    //                                     this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+    //                                 }
+    //                             }
+    //                             break;
+    //                         case 'number':
+    //                             this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+    //                             break;
+    //                         case 'date':
+    //                         case 'datetime':
+    //                         case 'datetimewithstamp':
+    //                             this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+    //                             break;
+    //                         case 'timeControlled':
+    //                             this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+    //                             this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+    //                             this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+    //                             break;
+    //                         default:
+    //                             break;
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
 
     /**Save custom element data in DB*/
     saveCustomElementsData (ipsn) {
@@ -5561,10 +5550,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         });
     }
 
-    updateLockStatus(lockSn, lockByOther) {
-        this.domain.lockedSn = lockSn;
-        this.domain.lockedByOther = lockByOther;
-    }
 
     updateRecordLockWithNewSession(moduleCode, lockSn) {
         let params = {
@@ -5573,6 +5558,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
+
 
         return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
             if (data) {
@@ -5655,11 +5641,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.findFormLoaded.ncWorkflow = false;
         }, 0);
     }
-
-    checkNcWorkFlowValidation() {
-        this.domain.ncHoldStatusWorkflow = false;
-        return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
-    }
+    //
+    // checkNcWorkFlowValidation() {
+    //     this.domain.ncHoldStatusWorkflow = false;
+    //     return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
+    // }
 
     requirePassFailValidation(rows) {
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
@@ -5771,12 +5757,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             let failedCriterias = "";
 
             for (let i = 0; i < rows.length; i++) {
-                if ( isNullOrEmptyString(rows[i].result) ) {
-                    failedCriterias = isNullOrEmptyString(failedCriterias) ? failedCriterias + rows[i].critCode : failedCriterias + ", " + rows[i].critCode;
+                if ( this.isNullOrEmptyString(rows[i].result) ) {
+                    failedCriterias = this.isNullOrEmptyString(failedCriterias) ? failedCriterias + rows[i].critCode : failedCriterias + ", " + rows[i].critCode;
                 }
             }
 
-            if (ipType.reqResultText == "M" && !isNullOrEmptyString(failedCriterias)) {
+            if (ipType.reqResultText == "M" && !this.isNullOrEmptyString(failedCriterias)) {
                 let message = this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", failedCriterias );
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -5785,7 +5771,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         reject( "" );
                     }
                 });
-            } else if (ipType.reqResultText == "P" && !isNullOrEmptyString(failedCriterias)) {
+            } else if (ipType.reqResultText == "P" && !this.isNullOrEmptyString(failedCriterias)) {
                 let message = this.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", failedCriterias );
                 reject( message );
             } else {

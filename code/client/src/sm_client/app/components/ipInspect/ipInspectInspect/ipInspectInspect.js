@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectInspectComponent from './ipInspectInspect.component';
-import ipInspectInspectService from './ipInspectInspect.svc';
+import ipInspectInspectService from './ipInspectInspect.service';
 import CommonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
