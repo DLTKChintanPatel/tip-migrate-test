@@ -1655,7 +1655,7 @@ export class AngularDataService {
         });
     }
 
-    uploadFileMultipart<T>(api, file, additionalFormAttributes, fileAttributeName, hideLoadPanel) {
+    uploadFileMultipart<T>(api, file, additionalFormAttributes, fileAttributeName?: string, hideLoadPanel?: boolean) {
         const url = this.getBaseApiUrl() + api;
         this.updateLoggedInUsers();
 
@@ -6200,6 +6200,198 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     deleteDmTypeToApprovals(params: DmTypeToAprovals) {
         return this.doPut<ResultDTO>("dm/deleteDmTypeToApprovals", params);
+    }
+
+    saveOrUpdateDmDocument(params) {
+        return this.doPut("dm/saveOrUpdateDmDocument", params);
+    }
+
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit) {
+        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
+    }
+
+    validateDocumentAttachment(params) {
+        return this.doPut('dm/validateFiles', params);
+    }
+
+    linkDmAttachmentToRi(params) {
+        return this.doPut('dm/linkDmAttachmentToRi', params);
+    }
+
+    saveMultipleDmDocuments(params) {
+        return this.doPut('dm/createMultipleDmDocuments', params);
+    }
+
+    documentProcessToNextStatus(params) {
+        return this.doPut("dm/documentProcessToNextStatus", params);
+    }
+
+    documentLoadProcessedChildDocuments(params) {
+        return this.doPut("dm/documentLoadProcessedChildDocuments", params);
+    }
+
+    getDmRecord(params) {
+        return this.doPut('dm/get', params);
+    }
+
+    unlockDocument(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('dm/unlockLogout', params);
+        } else {
+            return this.doPut('dm/unlock', params);
+        }
+    }
+
+    documentReverse(params) {
+        return this.doPut('dm/documentReverse', params);
+    }
+
+    reassignDmDocument(params) {
+        return this.doPut('dm/reassignDmDocument', params);
+    }
+
+    getDocumentSubscriptionRel(params) {
+        return this.doPut('dm/getDocumentSubscriptionRel', params);
+    }
+
+    updateDmSubscription(params) {
+        return this.doPut('dm/updateDmSubscription', params);
+    }
+
+    getDmDocumentActionList(params) {
+        return this.doPut("dm/getDmDocumentActionList", params);
+    }
+
+    getDmDocumentHistoryList(params) {
+        return this.doPut("dm/getDmDocumentHistoryList", params);
+    }
+
+    saveOrUpdateDmChildDocument(params) {
+        return this.doPut("dm/saveOrUpdateDmChildDocument", params);
+    }
+
+    deleteDmChildDocument(params) {
+        return this.doPut("dm/deleteDmChildDocument", params);
+    }
+
+    getDmChildDocumentList(params) {
+        return this.doPut("dm/getDmChildDocumentList", params);
+    }
+
+    getDmAppr(params) {
+        return this.doPut("dm/getDmAppr", params);
+    }
+
+    saveOrUpdateDmAppr(params) {
+        return this.doPut("dm/saveOrUpdateDmAppr", params);
+    }
+
+    saveOrUpdateDmNotifications(params) {
+        return this.doPut("dm/saveOrUpdateDmNotifications", params);
+    }
+
+    getDmDocumentReleasedList(params) {
+        return this.doPut("dm/getDmDocumentReleasedList", params);
+    }
+
+    sortDmApprovals(params) {
+        return this.doPut('dm/sortDmApprovals', params);
+    }
+
+    getDmApprovals(params) {
+        return this.doPut('dm/ApprovalsList', params);
+    }
+
+    addDmDocument(params) {
+        return this.doPut('sm/addDmDocument', params);
+    }
+
+    saveCustomElementDataForDM(params) {
+        return this.doPut('dm/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForDM(params) {
+        return this.doPut('dm/dataCapture/getSavedData', params);
+    }
+
+    updateSaveAssoCustRecord(params) {
+        return this.doPut("dm/saveOrUpdateGDmCustomerRel", params);
+    }
+    
+    deleteAssoCustRecord(params) {
+        return this.doPut('dm/deleteGDmCustomerRel', params);
+    }
+    
+    getAssoCustList(params) {
+        return this.doPut("dm/getGDmCustomerRelList", params);
+    }
+    
+    updateSavedmAssocPartNumberRecord(params) {
+        return this.doPut("dm/saveOrUpdateGDmItemMasterRel", params);
+    }
+    
+    deleteAssociatePartNumRecord(params) {
+        return this.doPut('dm/deleteGDmItemMasterRel', params);
+    }
+
+    getdmAssociateRelList(params) {
+        return this.doPut("dm/getGDmVendorRelList", params);
+    }
+
+    getdmAssocPartNumist(params) {
+        return this.doPut("dm/getGDmItemMasterRelList", params);
+    }
+
+    updateSavedmAssociateRecord(params) {
+        return this.doPut("dm/saveOrUpdateGDmVendorRel", params);
+    }
+    
+    deleteAssociateSuplRecord(params) {
+        return this.doPut('dm/deleteGDmVendorRel', params);
+    }
+    
+    checkInCheckOutDmDocument(params) {
+        return this.doPut("dm/checkInCheckOutDmDocument", params);
+    }
+
+    getDMFamilyViewerList(params) {
+        return this.doPut('dm/getDocumentFamilyView', params);
+    }
+
+    getDMFamilyViewerListAll(params) {
+        return this.doPut('dm/getDocumentFamilyViewAll', params);
+    }
+
+    validateLoginId(params, hideLoadPanel) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut('nc/validateLoginId', params);
+        }
+    }
+
+    updateSecondaryDmDocument(params) {
+        return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    queryDmDocument(params) {
+        return this.doPut('dm/queryDmDocList', params);
+    }
+
+    getAuditTrailDataForSecurityGroup(params) {
+        return this.doPut('getLoginIdSecurityGroupListAuditTrailData', params);
+    }
+
+    saveGTaskPlans(params) {
+        return this.doPut('g/saveGTaskPlans', params);
+    }
+
+    completeOrReopenTasks(params) {
+        return this.doPut('g/completeOrReopenTasks', params);
+    }
+
+    loadGTask(params) {
+        return this.doPut('loadGTask', params);
     }
 }
 
