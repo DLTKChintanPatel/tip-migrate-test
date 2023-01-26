@@ -19,19 +19,16 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
     selector: 'audit-process',
     templateUrl: './auditProcess.html'
 })
-export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;
     findFormLoaded: {};
-    isAmSchedulingDisabled: boolean;
-    $q: any;
-    $state: any;
-    scope: any;
+    // scope: any;
     amTypeListGridConfig: any;
     amTypeListGridData: any;
     messageDialogBoxService: any;
     notificationService: any;
-    sequenceNumber: any;
-    businessUnit: any;
+    // sequenceNumber: any;
+    // businessUnit: any;
     lookUpUIElementById: any;
     adminDrawerView: any;
     hasCustomElement: boolean;
@@ -39,12 +36,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     amTypeDomain: any;
     customElementData: {};
     isFromAmUIConfig: any;
-    assignedTo: string;
+    // assignedTo: string;
 
-    auditStatus: string;
-    revision: any;
-    auditType: any;
-    dateAuditDue: any;
+    // auditStatus: string;
+    // revision: any;
+    // auditType: any;
+    // dateAuditDue: any;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -98,9 +95,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         super.onDestroy();
     }
 
-    ngAfterViewInit(): void {
-        throw new Error("Method not implemented.");
-    }
+    // ngAfterViewInit(): void {
+    //     // throw new Error("Method not implemented.");
+    // }
 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -115,53 +112,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     businessUnit: this.userData.businessUnit
                 });
             });
-    }
-
-    setHeaderInfo(rowData, thisScope) {
-        if (rowData) {
-            thisScope.sequenceNumber = rowData.amsn;
-            thisScope.revision = rowData.revision;
-            thisScope.auditType = rowData.auditType;
-            thisScope.auditStatus = rowData.auditStatus;
-            thisScope.businessUnit = rowData.businessUnit;
-            thisScope.assignedTo = rowData.assignedTo;
-            thisScope.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
-        }
-    }
-
-    clearHeaderInfo(thisScope) {
-        thisScope.sequenceNumber = "";
-        thisScope.revision = "";
-        thisScope.auditType = "";
-        thisScope.auditStatus = "";
-        thisScope.businessUnit = "";
-        thisScope.assignedTo = "";
-        thisScope.dateAuditDue = "";
-    }
-
-    navigateToIdentification(params) {
-        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
-    }
-
-    setPwadmin() {
-        if (!this.domain.amPwadmin) {
-            return this.auditProcessService.getAMPwadmin().subscribe(data => {
-                $log.info('get AMPWADMIN: ', data);
-                if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
-                } else {
-                    this.domain.setAmPwadmin(data.pwadmin);
-                    this.isAmSchedulingDisabled = true;
-                    if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
-                        this.isAmSchedulingDisabled = false;
-                    }
-                }
-            });
-        } else {
-            let deferred = this.$q.defer();
-            deferred.resolve([]);
-            return deferred.promise;
-        }
     }
 
     canDeleteAudit() {
@@ -228,7 +178,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         }
         if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
-                if (this.$state.current.name == 'app.auditprocess.auditresult') {
+                if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
                         res = true;
                     } else {
@@ -335,8 +285,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         } else {
             this.domain.currentAuditRecordIndex = 0;
         }
-
-        this.scope.$broadcast('AM_RELOAD');
+        this.domain.dispatchEvent("AM_RELOAD");
     }
 
     //Schedule Audit
@@ -462,11 +411,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "dateAuditDue":   ""
         };
 
-        this.setHeaderInfo(header, this);
+        this.setHeaderInfo(header);
         this.domain.isFromUIConfiguration = false;
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.$state.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
+        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
     }
 
     //unlockAudit
@@ -608,7 +557,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             this.unlockAudit();
             this.domain.currentAuditRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
-            this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
         }
     }
 
@@ -617,7 +566,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             this.unlockAudit();
             this.domain.currentAuditRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
-            this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
         }
     }
 
@@ -626,7 +575,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             this.unlockAudit();
             this.domain.currentAuditRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
-            this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
         }
     }
 
@@ -635,15 +584,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             this.unlockAudit();
             this.domain.currentAuditRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
-            this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
         }
-    }
-
-    setRecord(record, scope) {
-        this.setHeaderInfo(record, scope);
-        this.domain.setSelectedListRow(record);
-        this.domain.setAuditIdentificationParams(record);
-        this.domain.setAuditResultsParams("");
     }
 
     loadAndPopulateCodesInDomain() {
@@ -702,7 +644,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewInitializeButton() {
         let canView = false;
-        if (this.$state.current.name != 'app.auditprocess.auditidentification') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.auditprocess.auditidentification') {
             return canView;
         }
         if (
@@ -717,33 +659,33 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     clickInitiate() {
-        this.scope.$broadcast('AM_INITIATE');
+        this.domain.dispatchEvent('AM_INITIATE');
     }
 
     clickPreviewCrit() {
-        this.scope.$broadcast('AM_PREVIEW');
+        this.domain.dispatchEvent('AM_PREVIEW');
     }
 
     viewReassignButton() {
         let canView = false;
-        if (this.$state.current.name == 'app.auditprocess.auditlist') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
             //
         }
-        if (this.$state.current.name == 'app.auditprocess.auditidentification') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditidentification') {
             if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;
             }
         }
-        if (this.$state.current.name == 'app.auditprocess.auditresult') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
             //
         }
         return canView;
     }
 
     clickReassign() {
-        this.scope.$broadcast('AM_REASSIGN');
+        this.domain.dispatchEvent('AM_REASSIGN');
     }
 
     setCaRequired(val) {
@@ -752,31 +694,31 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewGenerateCAButton() {
         let canView = false;
-        if (this.$state.current.name == 'app.auditprocess.auditresult' && this.domain.caRequired) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && this.domain.caRequired) {
             canView = true;
         }
         return canView;
     }
 
     clickGenerateCA() {
-        this.scope.$broadcast('AM_GENERATE_CA');
+        this.domain.dispatchEvent('AM_GENERATE_CA');
     }
 
     viewOfflineButton() {
         let canView = false;
-        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
             canView = true;
         }
         return canView;
     }
 
     clickOfflineAudit() {
-        this.scope.$broadcast('AM_OFFLINE_AUDIT');
+        this.domain.dispatchEvent('AM_OFFLINE_AUDIT');
     }
 
     viewCompleteButton() {
         let canView = false;
-        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
             canView = true;
         }
         return canView;
@@ -794,14 +736,14 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     clickComplete () {
-        this.scope.$broadcast('AM_COMPLETE');
+        this.domain.dispatchEvent('AM_COMPLETE');
     }
 
     //reverse Function
 
     viewReverseButton() {
         let canView = false;
-        if (this.$state.current.name == 'app.auditprocess.auditresult') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
             return canView;
         }
         if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow()
@@ -849,7 +791,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.domain.setAuditList(AuditList);
                     this.domain.setSelectedListRow(data.amRecord);
                     this.setRecord(data.amRecord, this);
-                    this.scope.$broadcast('AM_RECORD_CHANGED');
+                    this.domain.dispatchEvent('AM_RECORD_CHANGED');
                 }
             });
     }
@@ -859,12 +801,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
                 this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
-                this.scope.$broadcast('AM_RECORD_CHANGED');
+                this.domain.dispatchEvent('AM_RECORD_CHANGED');
                 this.unlockAudit();
                 this.clearRecordChanged();
             } else {
                 this.clearRecordChanged();
-                this.$state.go('app.auditprocess.auditlist');
+                this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
             }
         // });
     }
@@ -1374,7 +1316,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo = this.domain.stateToReturn;
-            this.$state.go(stateToGo, params);
+            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
         }
     }

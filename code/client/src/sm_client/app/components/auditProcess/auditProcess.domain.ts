@@ -1,8 +1,11 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
-export type AuditProcessDomainEventType = "AM_RECORD_SAVE";
+export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
+    | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
+    | "AM_COMPLETE";
 
 const AP = new WeakMap();
 @Injectable({
@@ -41,6 +44,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     recordLockStatusMessage: any;
     amRecord: any;
     stateToReturn: any;
+    lastQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
     
     constructor() {
         super();

@@ -6148,5 +6148,9 @@ export class AngularDataService {
     getFactoryCodeList(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesBasedOnModule', params);
     }
+
+    queryAuditList(params: QueryRequestDTO) {
+        return this.doPut<AuditListResponseDTO>('audit/queryAuditList', params);
+    }
 }
 

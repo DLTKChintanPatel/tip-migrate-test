@@ -4,6 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { auditProcessState } from "./auditProcess.state";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { AuditProcessComponent } from "./auditProcess.component";
+import { AuditListModule } from "./auditList/auditList.module";
 
 @NgModule({
     imports: [
@@ -12,6 +13,7 @@ import { AuditProcessComponent } from "./auditProcess.component";
             states: [auditProcessState]
         }),
         GridModule,
+        AuditListModule,
     ],
     declarations: [AuditProcessComponent]
 })
