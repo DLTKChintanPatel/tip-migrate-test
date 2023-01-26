@@ -113,7 +113,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     }
 
     selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent) {
-        this.record.workOrder = selectedRow[0].workOrder;
+        this.record.workOrder = selectedRow.workOrder;
     }
     //Find Form End
 }

@@ -74,7 +74,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.workOrderFindFormComponent.showFindForm();
     }
     workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
-        this.domain.queryData.workOrder = rowData[0].workOrder;
+        this.domain.queryData.workOrder = rowData.workOrder;
     }
     openCategoryCodeFindForm() {
         this.categoryFindFormComponent.showFindForm("CA");
