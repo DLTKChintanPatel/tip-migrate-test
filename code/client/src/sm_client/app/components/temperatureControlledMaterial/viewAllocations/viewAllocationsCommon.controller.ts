@@ -2,15 +2,22 @@ import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "../../../common/dataservice/dataService";
 import BaseComponentController from "../../baseComponent.controller";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { ViewAllocationsDomain } from "./viewAllocations.domain";
 import { ViewAllocationsService } from "./viewAllocations.service";
 
 
 export class ViewAllocationsCommonController extends BaseComponentController {
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+    uiRouter: UIRouter;
+    messageDialogBoxService: MessageDialogBoxService;
+    dataService: DataService;
+    constructor(public name: string,
         public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,
         public viewAllocationsService: ViewAllocationsService) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.dataService = tipSharedService.dataService;
     }
     
     prevRecord() {

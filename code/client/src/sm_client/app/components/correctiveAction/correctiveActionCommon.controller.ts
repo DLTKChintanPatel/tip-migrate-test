@@ -13,15 +13,21 @@ import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLock
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { CaProcessHeaderInfo, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
+import { CaData, CaProcessHeaderInfo, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
 import { CorrectiveActionService } from "./correctiveAction.svc";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateDetailedToDate } from "../../utils/dateUtils";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { CaCustomData } from "../../common/dataservice/domain/caCustomData.model";
+import { CaTypeDomain } from "./caAdministration/caModuleSetup/caType/caType.domain";
+import { DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { CaTypeHist } from "../../common/dataservice/domain/caTypeHist.model";
 
 export class CorrectiveActionCommonController extends BaseComponentController {
     focusId: string;
+    caRecord: ExtendedCaRecord;
+    caType: CaTypeHist;
     isFromCaUIConfig: boolean;
     lookUpUIElementById: Map<string | number, TipQaUiElement>;
     adminDrawerView: any[];
@@ -35,6 +41,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     popupView: any;
     isStatusViewOnly: boolean;
     saveCustomDataFromOtherModule: boolean;
+    caTypeDomain: CaTypeDomain;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
@@ -55,10 +64,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     setScreenViewOnly(value: boolean) {
         // this is a placeholder, this child class should implement this
-    }
-
-    updateCaType(self: any) {
-        // this is a placeholder method, the child class should implement this method
     }
 
     setCurrentRecord(record?: CAListResultDTO) {
@@ -102,6 +107,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         // this.domain.setDomainData( data, scope );
         this.domain.setCaData(caData);
         this.domain.setHeaderInfo(caData.caResults);
+    }
+
+    getUserHasEditAccess ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
+    }
+
+    getUserCanViewPage ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
     }
 
     setCaTypeAllowEdit(self: any) {
@@ -573,7 +586,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                this.updateCaType(this);
+                this.domain.updateCaType();
             };
         }
         if (this.name == "caIdentification") {
@@ -847,6 +860,39 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
+        }
+    }
+
+    /**Called when user click on Add Data segment from CA Type setup */
+    addDataSegment() {
+        this.dataSegmentFindForm.loadComponent()
+        .then(element => {
+            let findFormParams = {
+                "appliesTo": "CA"
+            };
+            element.showFindForm(findFormParams, false, false, false, true);
+        });
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElementToAdd =  lodash.cloneDeep(selectedElements[i]);
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                    this.caTypeDomain.saveDataDisable = false;
+                }
+            }
         }
     }
 
