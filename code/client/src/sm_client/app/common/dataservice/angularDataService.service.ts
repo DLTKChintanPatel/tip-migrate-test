@@ -6243,6 +6243,15 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<ResultDTO>("dm/deleteDmTypeToApprovals", params);
     }
 
+    validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
+        return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
+    }
+
+
+    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
+        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
+
     saveOrUpdateDmDocument(params) {
         return this.doPut("dm/saveOrUpdateDmDocument", params);
     }

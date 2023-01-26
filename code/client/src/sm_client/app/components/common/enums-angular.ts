@@ -948,3 +948,27 @@ export enum EMAIL_TEMPLATE_NAMES {
   CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
   CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
 }
+
+export enum TM_SKILL_LEVEL_TABS  {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW =    "formView",
+  TRAINING =  "training"
+}
+
+export const frequencyTypeList: BasicDropdownElement[] = [ {
+  "id":   '',
+  "name": ''
+}, {
+  "id":   'D',
+  "name": 'Day'
+}, {
+  "id":   'W',
+  "name": 'Week'
+}, {
+  "id":   'M',
+  "name": 'Month'
+}, {
+  "id":   'Y',
+  "name": 'Year'
+} ];
