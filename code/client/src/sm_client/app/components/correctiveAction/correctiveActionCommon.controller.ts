@@ -8,7 +8,7 @@ import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
@@ -23,14 +23,24 @@ import { CaTypeDomain } from "./caAdministration/caModuleSetup/caType/caType.dom
 import { DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { CaTypeHist } from "../../common/dataservice/domain/caTypeHist.model";
+import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
+import { Correct } from "../../common/dataservice/domain/correct.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
+import { CaType } from "../../common/dataservice/domain/caType.model";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { hideModal } from "../../utils/htmlComponentUtils";
+import { gridDoubleClick } from "../grid/grid.controller";
 
 export class CorrectiveActionCommonController extends BaseComponentController {
     focusId: string;
     caRecord: ExtendedCaRecord;
     caType: CaTypeHist;
     isFromCaUIConfig: boolean;
-    lookUpUIElementById: Map<string | number, TipQaUiElement>;
-    adminDrawerView: any[];
+    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     customElementData: any;
@@ -42,12 +52,23 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     isStatusViewOnly: boolean;
     saveCustomDataFromOtherModule: boolean;
     caTypeDomain: CaTypeDomain;
+    adminDrawerView: TipQaUiElement[] = [];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
+    originalAdminDrawerView: TipQaUiElement[] = [];
+    caTypeSelect: CaType;
+    caTypeListConfigGenericName: string;
+    caTypeListGridContainer: string;
+	caTypeListGridConfig: TipGridConfig<CaType>;
+	caTypeListGridData?: CaType[] = [];
+	caTypeListGridHelper: GridHelper;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAfrmCaType416.accessType') == 'E';
     }
@@ -182,9 +203,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements() {
+    loadCustomElements(isFieldsReadOnly: boolean = false): Promise<void>  {
         if (this.domain.getCaType()) {
-            let params = {
+            let params: CustomElementGetRequestDTO = {
                 "moduleFk": this.domain.getCaType()?.caTypePk,
                 "moduleRev": this.domain.getCaType()?.typeRev,
                 "moduleSn": this.domain.getCaRecord() ? this.domain.getCaRecord()?.casn : "",
@@ -208,14 +229,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             this.isCustomElementUpdated = false;
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
-                                this.prepareElementToDisplay(data.elements[i]);
-                                if (data.elements[i].carryForwardData) {
-                                    this.popupView = this.popupView ? this.popupView : [];
-                                    this.popupView.push(data.elements[i]);
-                                } else {
-                                    this.adminDrawerView.push(data.elements[i]);
-                                }
-                                this.customDataDivArray.push(data.elements[i].id);
+                                let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
+                            if (newElement.carryForwardData) {
+                                this.popupView = this.popupView ? this.popupView : [];
+                                this.popupView.push(newElement);
+                            } else {
+                                this.adminDrawerView.push(newElement);
+                            }
+                            this.customDataDivArray.push(newElement.id);
                             }
                         }
                     }
@@ -224,8 +245,115 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
     }
 
+	getCaTypeListGrid () {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeListGridContainer);
+        gridConfig.columns = this.correctiveActionService.getCaTypeListGridColumns( this.vari[0] );
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = e.component;
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                if (this.caTypeListGridData && this.caTypeListGridData.length > 0) {
+                    e.component.selectRowsByIndexes( [0]);
+                    // this.caTypeSelect = this.caTypeListGridData[0];
+                }
+            // this.caType = e.component.getSelectedRowsData(0)[0];
+            // if(this.caType){
+            //     this.getCA(this.caType);
+            // }
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.currentSelectedRowKeys.length > 0) {
+                this.caTypeSelect = e.currentSelectedRowKeys[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.caTypeSelectOKClick();
+                }
+            }
+        };
+        gridConfig.onKeyDown = ( e ) => {
+            $log.info( 'onKeyDown', e.event.key );
+            switch ( e.event.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.caTypeSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+					hideModal('#CaTypeSelect');
+                    break;
+            }
+        };
+        gridConfig.stateStoring = this.caTypeListGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.caTypeListGridHelper.getToolBarConfig(gridConfig.columns);
+
+        return gridConfig;
+    }
+
+    caTypeSelectOKClick () {
+        $log.info( 'Submit CA type' );
+        // let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        // let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let selectedRows: any = [];
+        selectedRows.push(this.caTypeSelect);
+        let newCaRecord: ExtendedCaRecord = {
+            "revision":     1,
+            "caStatus":     'NA',
+            "whoModified":  'NA',
+            "caWhoResp":    this.userData.loginId,
+            "caDeptResp":   this.userData.deptResp,
+            "caSupplier":   this.userData.restrictSupplier,
+            "siteCode":     this.userData.restrictSupplierSite,
+            "businessUnit": this.userData.businessUnit,
+            "modLinkFrom":  '',
+            "canumber":     selectedRows[0] ? selectedRows[0].type + '-NEW' : 'CA-NEW'
+        };
+        this.domain.setHeaderInfo( newCaRecord );
+        let self = this;
+		hideModal('#CaTypeSelect');
+
+        if ( selectedRows.length > 0 ) {
+            let caType = selectedRows[0];
+            this.domain.clear();
+            this.domain.setCaData( {} );
+
+            let params = {
+                "casn":         0,
+                "caType":       caType.type,
+                "typeRev":      caType.typeRev,
+                "isCaViewOnly": true,
+                "siteCode":     ""
+            };
+
+            this.getCaData( params )
+                .then( data => {
+                    if ( !data?.message || data.messageType === 'INFO' ) {
+                        self.domain.setCaData( data );
+                        newCaRecord.caDateReq = dateToFrmtDate(data?.caResults?.caDateReq);
+                        self.domain.setCaRecord( newCaRecord );
+                        self.domain.setSelectedListRow( null );
+                        self.domain.setIsCaCreating( true );
+                        self.domain.setIsCaUpdating( false );
+                        self.domain.setCaType( caType );
+                        self.domain.clearPreviousStateData();
+                        self.navigateToIdentificationCreate();
+                    }
+                } );
+        }
+    }
+
     /**Get custom element data from DB */
-    loadCustomElementsData(caLetter) {
+    loadCustomElementsData(caLetter?: string): Promise<void> {
         let elementIdList = [];
         if (this.lookUpUIElementById) {
             for (var key in this.lookUpUIElementById) {
@@ -569,7 +697,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView: TipQaUiElement, isFieldReadOnly = false) {
+    prepareElementToDisplay(element: CustomElementDTO, isFieldReadOnly: boolean = false): TipQaUiElement {
+        let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -638,6 +767,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
             elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
         }
+        return elementToView;
     }
 
     /**Save screen to custom elements relation in database */
@@ -677,6 +807,79 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 }
             });
         }
+    }
+
+    updateCustomElementsValidations(): void {
+        let tmpNCDrawerView = this.originalAdminDrawerView;
+        if (tmpNCDrawerView) {
+            let CADrawerViewDiff = tmpNCDrawerView.filter(x => !this.adminDrawerView.includes(x));
+            CADrawerViewDiff.forEach(diffRecord => {
+                if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
+                    this.isCustomElementUpdated = true;
+                }
+            });
+        }
+        this.originalAdminDrawerView = [];
+        this.adminDrawerView.forEach(drawerRecord => {
+            this.originalAdminDrawerView.push(drawerRecord);
+        });
+        if (this.lookUpUIElementById) {
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
+                    if ( this.name == "caIdentification") {
+                        if (value.orignalIsLocked != value.isLocked) {
+                            value.orignalIsLocked = value.isLocked;
+                            this.isCustomElementUpdated = true;
+                        }
+                        if (value.orignalCanFlowOver != value.canFlowOver) {
+                            value.orignalCanFlowOver = value.canFlowOver;
+                            this.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    canEditThisRecord(record: ExtendedCaRecord): boolean{
+        let setup = this.domain.getCaType();
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
+    }
+
+    // check the view-only user in caType screen
+	isViewOnlyUIConfig(): boolean {
+		return this.isFromCaUIConfig && this.caTypeDomain && ((this.caTypeDomain.isScreenReadOnly ? true : false) || !this.userData.isWebAdmin);
+	}
+
+    getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {
+        return {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    console.log("RECEIVING");
+                    view.map((i)=> {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    updateTypeFunc();
+                }
+                this.updating = false;
+            }
+        };
     }
 
     tipUiDataModified() {
@@ -924,6 +1127,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     isGoingToIdentificationToCreate(goingToState) {
         return goingToState.includes("app.correctiveaction.caidentification") && this.domain.getIsCaCreating();
+    }
+
+    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
+        this.domain.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
