@@ -51,6 +51,8 @@ import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
 } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 var inputElem = null;
 @Component({
@@ -176,7 +178,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
                   public notificationService: NotificationService, public tipSharedService: TipSharedService, public ipTypeParamsDomain: IpTypeParamsDomain ) {
-        super( 'ipInspectInspect', ipinspectdomain, tipSharedService, notificationService, ipInspectService, ipTypeParamsDomain );
+        super( 'ipInspectInspect', ipinspectdomain, ipTypeParamsDomain, tipSharedService, notificationService, ipInspectService );
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipInspectInspectionGridGenericName = 'ipInspectInspectionGridGenericName';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
@@ -317,9 +319,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     activate () {
-        $( "#ipInspectionImageDiv" ).draggable( {
-            "handle": 'img',
-        } );
+        // TODO: find syntax and usecase
+        // $( "#ipInspectionImageDiv" ).draggable( {
+        //     "handle": 'img',
+        // } );
 
         this.restrictCriteriaOpForNotWaitingInsp = this.domain.inspectDetails.ipRec.inspStatus != 'W' && this.domain.inspectDetails.ipPwadmin.insertCriteria == 'F';
 
@@ -1781,27 +1784,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     tryAutoExpandInstructions () {
         if (this.domain.ipSetup.autoExpCritInstr == 'T') {
-
-                let quill:any = $('#instructionsMemoContainer').dxHtmlEditor('instance').getQuillInstance();
-                if (quill.getLines().length > 13) {
-                    this.expandInstructions();
-                }
+                // TODO: Find out usage and migration syntax.
+                // let quill:any = $('#instructionsMemoContainer').dxHtmlEditor('instance').getQuillInstance();
+                // if (quill.getLines().length > 13) {
+                //     this.expandInstructions();
+                // }
 
         }
     }
 
     loadMemoTexts() {
-        /*if (!this.domain.selectedCriteria.isTextRevised) {
-            this.domain.selectedCriteria.result = '';
-            this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
-                this.timeout(() => {
-                    this.domain.selectedCriteria.result = data;
-                }, 0);
-            }, message => {
-                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            });
-        }*/
-
         let params = {
             "critType":        this.domain.selectedCriteria.critType,
             "critSN":          this.domain.selectedCriteria.critSN,
@@ -1825,29 +1817,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         });
     }
-
-    getMemoText(mtsn) {
-        let deferred = this.$q.defer();
-        if (!mtsn || mtsn == 0) {
-            deferred.resolve('');
-        } else {
-            let riMemoTextRequestDTO = {
-                "moduleType":   "IP",
-                "rStatus":      "A",
-                "mtsn":         mtsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).subscribe(data => {
-                if (data.message) {
-                    deferred.reject(data.message);
-                } else {
-                    deferred.resolve(data.memoHtml);
-                }
-            });
-        }
-        return deferred.promise;
-    }
-
     changedMemotext () {
         this.dataModified();
         this.setHasChanged();
@@ -2029,7 +1998,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
         $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
-        return this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).subscribe( result =>{
+        return firstValueFrom(this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
             if (result.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

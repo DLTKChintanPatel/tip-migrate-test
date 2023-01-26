@@ -2,8 +2,6 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {IpInspectIdent} from "./ipInspectIdent.component";
-import {IpInspectIdentState} from "./IpInspectIdentState.state";
 import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {ProgramFindFormModule} from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import {LoginIdFindFormModule} from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";

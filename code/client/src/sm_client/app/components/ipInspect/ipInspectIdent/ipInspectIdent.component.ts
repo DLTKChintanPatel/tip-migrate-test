@@ -14,7 +14,7 @@ import GridController from '../../grid/grid.controller';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
-import IpInspectDomain from "../ipInspect.domain";
+import {IpInspectDomain} from "../ipInspect.domain";
 import {NotificationService} from "../../../common/notification/notification.svc";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {ProgramFindFormComponent} from "../../common/findFormAngular/programFindForm/programFindForm.component";
@@ -51,6 +51,8 @@ import {FactoryFindFormComponent} from "../../common/findFormAngular/factoryFind
 import {IpInspectService} from "../ipInspect.service";
 import {openNcWorkflowHoldStatusPrompt} from "../../common/ncWorkFlowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller";
 import {TipAuditTrailComponent} from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { DropDownObjectType } from 'src/sm_client/app/types/utils';
+import { IPInspectionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -63,7 +65,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     standardView: TipQaUiElement[] = [];
     receiving: boolean;
     updating: boolean;
-    defaultIptype:any;
+    defaultIptype:DropDownObjectType[];
     goingToStateWithoutSaving:string;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
@@ -181,13 +183,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     revisedByLabelElement:TipQaUiElement;
     dateRevisedLabelElement:TipQaUiElement;
     viewlooker: TipQaUiElement[];
-    constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public iptypeparamsdomain: IpTypeParamsDomain,public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-       super( 'ipInspectIdent', domain, tipSharedService, notificationService, ipInspectService, ipTypeParamsDomain);
+    constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain,public notificationService: NotificationService, public tipSharedService: TipSharedService) {
+       super( 'ipInspectIdent', domain, ipTypeParamsDomain, tipSharedService, notificationService, ipInspectService);
         this.name = "ipInspectIdent";
         this.domain = domain;
         this.ipIdentService = ipInspectIdentService;
-        this.iptypeparamsdomain = iptypeparamsdomain;
-
     }
 
     ngOnInit(): void {
@@ -203,7 +203,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
         this.isFromIpUiConfig = false;
         this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
-        this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
+        this.historyRecord = (this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory) ? true : false;
         this.findFormLoaded = {};
         this.domain.setIsStateFromIpUIConfig( false );
         if (this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.iptypeparams")) {
@@ -259,7 +259,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "iptypeparamsdomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "ipTypeParamsDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -284,26 +284,26 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     typeCodeShift () {
-        this.setConditionalAttributes( 'domain.inspectDetails.ipRec' , {},null);
+        this.setConditionalAttributes( 'domain.inspectDetails.ipRec' , {});
     }
 
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
             // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
-            //     self.loadUiLayout(self);
+            //     this.loadUiLayout(self);
             // } else {
 
             this.getInspectionData().subscribe(data => {
                 $log.info("getData: ", data);
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
-                        self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
-                        self.loadUiLayout();
+                        this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                        this.loadUiLayout();
                     });
                 } else {
-                    self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
-                    self.loadUiLayout();
+                    this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                    this.loadUiLayout();
                 }
             });
             // }
@@ -328,37 +328,36 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
-    updateIpType(scope) {
-        let self = scope;
-        self.updateCustomElementValidations(self);
-        self.iptypeparamsdomain.selectedListRow.pnValidate = self.lookUpUIElementById.partNumber.validationType;
-        self.iptypeparamsdomain.selectedListRow.editPn = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
-        self.iptypeparamsdomain.selectedListRow.partgroupValidate = self.lookUpUIElementById.partGroup.validationType;
-        self.iptypeparamsdomain.selectedListRow.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        self.iptypeparamsdomain.selectedListRow.productSubgroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
-        self.iptypeparamsdomain.selectedListRow.locationValidate = self.lookUpUIElementById.location.validationType;
-        self.iptypeparamsdomain.selectedListRow.factoryValidate = self.lookUpUIElementById.factoryCode.validationType;
-        self.iptypeparamsdomain.selectedListRow.warehouseValidate = self.lookUpUIElementById.warehouse.validationType;
-        self.iptypeparamsdomain.selectedListRow.woValidate = self.lookUpUIElementById.workOrder.validationType;
-        self.iptypeparamsdomain.selectedListRow.operationValidate = self.lookUpUIElementById.operationCode.validationType;
-        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.stepOrder.validationType;
-        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.subStepOrder.validationType;
-        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.stepOrder.validationType;
-        self.iptypeparamsdomain.selectedListRow.wcValidate = self.lookUpUIElementById.workCenter.validationType;
-        self.iptypeparamsdomain.selectedListRow.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-        self.iptypeparamsdomain.selectedListRow.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.programValidate = self.lookUpUIElementById.programCode.validationType;
-        self.iptypeparamsdomain.selectedListRow.projectValidate = self.lookUpUIElementById.project.validationType;
-        self.iptypeparamsdomain.selectedListRow.alwDtEntOnLot = self.lookUpUIElementById.dateInsp.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.project.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
+    updateIpType() {
+        this.updateCustomElementValidations();
+        this.ipTypeParamsDomain.selectedListRow.pnValidate = this.lookUpUIElementById["partNumber"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.editPn = this.lookUpUIElementById["partNumber"].isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.commCodeValidate = this.lookUpUIElementById["commRefNum"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.partgroupValidate = this.lookUpUIElementById["partGroup"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.productGroupValidate = this.lookUpUIElementById["productGroup"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.productSubGroupValidate = this.lookUpUIElementById["productSubgroup"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.locationValidate = this.lookUpUIElementById["location"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.factoryValidate = this.lookUpUIElementById["factoryCode"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.warehouseValidate = this.lookUpUIElementById["warehouse"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.woValidate = this.lookUpUIElementById["workOrder"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.operationValidate = this.lookUpUIElementById["operationCode"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById["stepOrder"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById["subStepOrder"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById["stepOrder"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.wcValidate = this.lookUpUIElementById["workCenter"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.workSupervisorValidate = this.lookUpUIElementById["workSupervisor"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.lockWorkSupervisorFld = this.lookUpUIElementById["workSupervisor"].isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.programValidate = this.lookUpUIElementById["programCode"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.projectValidate = this.lookUpUIElementById["project"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.alwDtEntOnLot = this.lookUpUIElementById["dateInsp"].isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.editProject = this.lookUpUIElementById["project"].isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.editContract = this.lookUpUIElementById["contract"].isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.requireStepOrder = this.lookUpUIElementById["stepOrder"].forceRequired ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.requireStepOrderSub = this.lookUpUIElementById["stepOrderSub"].forceRequired ? "T" : "F";
 
-        self.iptypeparamsdomain.saveDataDisable = false;
-        self.iptypeparamsdomain.dataChanged = true;
-        self.iptypeparamsdomain.deleteDisable = true;
+        this.ipTypeParamsDomain.saveDataDisable = false;
+        this.ipTypeParamsDomain.dataChanged = true;
+        this.ipTypeParamsDomain.deleteDisable = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -382,23 +381,23 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     loadUiLayout () {
         let self = this;
         this.defaultUiFields();
-        if (self.iptypeparamsdomain && self.isFromIpUiConfig) {
-            self.myType =  self.iptypeparamsdomain.selectedListRow ? self.iptypeparamsdomain.selectedListRow : null;
+        if (this.ipTypeParamsDomain && this.isFromIpUiConfig) {
+            this.myType =  this.ipTypeParamsDomain.selectedListRow ? this.ipTypeParamsDomain.selectedListRow : null;
         } else {
-            self.myType = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType : self.domain.inspectDetails ? self.domain.inspectDetails.ipTypeObj : null;
+            this.myType = this.domain.getIsStateFromIpUIConfig() ? this.domain.ipType : this.domain.inspectDetails ? this.domain.inspectDetails.ipTypeObj : null;
         }
-        if (self.myType ) {
-            let tcode = self.myType.typeCode;
-            let typeRev = self.myType.typeRev;
+        if (this.myType ) {
+            let tcode = this.myType.typeCode;
+            let typeRev = this.myType.typeRev;
 
             let loadCustomElementPromise = this.loadCustomElements();
             Promise.all([ loadCustomElementPromise ]).then(() => {
                 let params = {
-                    "loginId":      self.userData.loginId,
+                    "loginId":      this.userData.loginId,
                     "screenName":   this.name,
                     "typeCode":     tcode,
                     "typeRev": 		   typeRev,
-                    "businessUnit": self.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 //var self = this;
 
@@ -408,33 +407,33 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         if ( uiLayoutObj ) {
                             $log.info( "Loading custom layout from server" );
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView ]);
-                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ self.criticalView,  self.adminDrawerView ]);
+                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView,  this.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
-                                self.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
+                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                             }
                             if (uiLayoutObj.adminDrawerView) {
-                                self.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allSavedElements, allDefaultElements);
+                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                             }
                         }
                         // else {
-                        //     self.defaultUiFields();
+                        //     this.defaultUiFields();
                         // }
                     } else {
-                        // self.defaultUiFields();
+                        // this.defaultUiFields();
                         $log.info( "using default UI Layout for screen:" + params.screenName );
                         if ( result && result.message ) {
                             $log.warn( "Error from server on uiLoad: ", result.message );
                         }
                     }
 
-                    self.initUISortingOptions();
-                    let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
-                    self.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                    self.enableDisableShowHideFields( self );
-                    self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+                    this.initUISortingOptions();
+                    let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+                    this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                    this.enableDisableShowHideFields( self );
+                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
                     if (!this.canEditIpUiConfig) {
-                        uiLayoutUtils.disableValidationIcons(self.criticalView);
-                        uiLayoutUtils.disableValidationIcons(self.adminDrawerView);
+                        uiLayoutUtils.disableValidationIcons(this.criticalView);
+                        uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                     }
                     if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
@@ -574,11 +573,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngClickEvent":        this.openPartFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngBlurEvent":         this.loadPartNumberDetails.bind(this),
-                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "PART_NUMBER"
             },
             {
@@ -638,9 +637,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "COMMODITY_CODE"
             },
             {
@@ -657,9 +656,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "PART_GROUP"
             },
             {
@@ -706,9 +705,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "LOCATION_CODE"
             },
             {
@@ -725,9 +724,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "FACTORY_CODE"
             },
             {
@@ -744,9 +743,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "WAREHOUSE"
             },
             {
@@ -764,9 +763,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "WORK_ORDER"
             },
             {
@@ -782,9 +781,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "OPERATION_CODE"
             },
             {
@@ -825,7 +824,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "bindValue":               "stepOrder",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isRequiredIconVisible":   !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -845,7 +844,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "bindValue":               "stepOrderSub",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isRequiredIconVisible":   !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -867,9 +866,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "WORK_CENTER"
             },
             {
@@ -912,9 +911,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "PROGRAM_CODE"
             },
             {
@@ -970,7 +969,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "bindValue":         "contract",
                 "ngClickEvent":  this.openContractFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLockIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":       "CONTRACT"
             },
             {
@@ -987,9 +986,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngBlurEvent":         this.getProjectData.bind(this),
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
@@ -1099,7 +1098,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "dateInsp",
                 "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
@@ -1136,11 +1135,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isDrilldown":             true,
                 "drilldownClickEvent": this.drilldownWorkSupervisor.bind(this),
-                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "WORK_SUPERVISOR"
             },
             {
@@ -1203,13 +1202,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
         this.viewlooker = this.criticalView;
 
-        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+        if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
             [ ...this.criticalView
             ]
                 .forEach(element => {
                     if (element) {
                         // to do(arman)
-                       // element.localizationServiceName = "iptypeparamsdomain.localizationService";
+                       // element.localizationServiceName = "ipTypeParamsDomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -1223,9 +1222,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let element =  {
             displayLabelID
         };
-        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+        if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
             // to do(arman)
-           // element.localizationService = this.iptypeparamsdomain.localizationService;
+           // element.localizationService = this.ipTypeParamsDomain.localizationService;
            // element.labelEditEnabled = this.userData.isWebAdmin;
         }
         return element;
@@ -1258,104 +1257,104 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     enableDisableShowHideFields ( self ) {
-        $log.info( "enableDisableShowHideFields", self.myType );
+        $log.info( "enableDisableShowHideFields", this.myType );
 
         // set default readonly and change...
-        Object.keys( self.lookUpUIElementById ).forEach( function ( key ) {
-            let item = self.lookUpUIElementById[key];
+        Object.keys( this.lookUpUIElementById ).forEach( function ( key ) {
+            let item = this.lookUpUIElementById[key];
             item.isReadOnly = false;
             item.ngChangeEventName = "valChanged";
         } );
         // special readonly
-        self.lookUpUIElementById.ipsn.isReadOnly = true;
-        self.lookUpUIElementById.typeCode.isReadOnly = true;
-        self.lookUpUIElementById.inspStatus.isReadOnly = true;
-        self.lookUpUIElementById.projectDesc.isReadOnly = true;
+        this.lookUpUIElementById["ipsn"].isReadOnly = true;
+        this.lookUpUIElementById["typeCode"].isReadOnly = true;
+        this.lookUpUIElementById["inspStatus"].isReadOnly = true;
+        this.lookUpUIElementById["projectDesc"].isReadOnly = true;
 
         // do conditional
         let elem;
-        self.setConditionalAttributes( self, self.domain.inspectDetails.ipRec, self.lookUpUIElementById );
+        this.setConditionalAttributes(this.domain.inspectDetails.ipRec, this.lookUpUIElementById );
 
-        if ( self.myType ) {
-            self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F");
+        if ( this.myType ) {
+            this.setElementState("workSupervisor", this.myType.lockWorkSupervisorFld, this.myType.workSupervisorValidate, "F");
             // partPlanner
-            elem = self.lookUpUIElementById.partPlanner;
+            elem = this.lookUpUIElementById["partPlanner"];
             elem.isVisible = true;
-            if ( self.myType.plannerValidate == 'D' ) {
+            if ( this.myType.plannerValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.plannerValidate, "partPlanner");
+            this.addDisableElementToAdminDrawer(this.myType.plannerValidate, "partPlanner");
 
             // manufacturing process ref
-            elem = self.lookUpUIElementById.mfgProcessRef;
+            elem = this.lookUpUIElementById["mfgProcessRef"];
             elem.isVisible = true;
-            if ( self.myType.manProcessRefValidate == 'D' ) {
+            if ( this.myType.manProcessRefValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.manProcessRefValidate, "mfgProcessRef");
-            if (self.domain.inspectDetails.ipRec) {
-                if ( self.domain.inspectDetails.ipRec.workOrder && self.myType.defaultManProcRefToWo === 'T' ) {
-                    self.domain.inspectDetails.ipRec.mfgProcessRef = self.domain.inspectDetails.ipRec.workOrder;
+            this.addDisableElementToAdminDrawer(this.myType.manProcessRefValidate, "mfgProcessRef");
+            if (this.domain.inspectDetails.ipRec) {
+                if ( this.domain.inspectDetails.ipRec.workOrder && this.myType.defaultManProcRefToWo === 'T' ) {
+                    this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
                 } else {
-                    if (self.domain.origDetails.ipRec) {
-                        self.domain.inspectDetails.ipRec.mfgProcessRef = self.domain.origDetails.ipRec.mfgProcessRef;
+                    if (this.domain.origDetails.ipRec) {
+                        this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.origDetails.ipRec.mfgProcessRef;
                     }
                 }
             }
 
-            self.setElementState("partGroup", "F", self.myType.partgroupValidate, "F");
-            self.setElementState("hostOrderNumber", "T", self.myType.hostOrderNumValidate, "F");
-            self.setElementState("supplierPartNumber", "F", self.myType.supplierPartNumValidate, "F");
-            self.setElementState("mfgPartNumber", "F", self.myType.manPartNumValidate, "F");
-            self.setElementState("fracasIdentifier", "F", self.myType.fracasIdValidate, "F");
-            self.setElementState("productGroup", "F", self.myType.productGroupValidate, "F");
-            self.setElementState("productSubgroup", "F", self.myType.productSubgroupValidate, "F");
-            self.setElementState("salesOrderNumber", "F", self.myType.salesOrdNumValidate, "F");
-            self.setElementState("salesOrderLineNumber", "F", self.myType.salesOrdLineNumValidate, "F");
-            self.setElementState("commRefNum", "F", self.myType.commCodeValidate, "F");
-            self.setElementState("partNumber", self.myType.editPn == 'T' ? 'F' : 'T', self.myType.pnValidate, "F");
-            self.setElementState("location", "F", self.myType.locationValidate, "F");
-            self.setElementState("factoryCode", "F", self.myType.factoryValidate, "F");
-            self.setElementState("warehouse", "F", self.myType.warehouseValidate, "F");
-            self.setElementState("workOrder", "F", self.myType.woValidate, "F");
-            self.setElementState("operationCode", "F", self.myType.operationValidate, "F");
-            self.setElementState("workCenter", "F", self.myType.wcValidate, "F");
-            self.setElementState("programCode", "F", self.myType.programValidate, "F");
-            self.setElementState("project", self.myType.editProject == 'T' ? 'F' : 'T', self.myType.projectValidate, "F");
-            self.setElementState("contract", self.myType.editContract == 'T' ? 'F' : 'T', "O", "F");
-            self.setElementState("dateInsp", self.myType.alwDtEntOnLot, "O", "F");
-            self.setElementState("stepOrder", "F", "O", self.myType.requireStepOrder);
-            self.setElementState("stepOrderSub", "F", "O", self.myType.requireStepOrderSub);
+            this.setElementState("partGroup", "F", this.myType.partgroupValidate, "F");
+            this.setElementState("hostOrderNumber", "T", this.myType.hostOrderNumValidate, "F");
+            this.setElementState("supplierPartNumber", "F", this.myType.supplierPartNumValidate, "F");
+            this.setElementState("mfgPartNumber", "F", this.myType.manPartNumValidate, "F");
+            this.setElementState("fracasIdentifier", "F", this.myType.fracasIdValidate, "F");
+            this.setElementState("productGroup", "F", this.myType.productGroupValidate, "F");
+            this.setElementState("productSubgroup", "F", this.myType.productSubgroupValidate, "F");
+            this.setElementState("salesOrderNumber", "F", this.myType.salesOrdNumValidate, "F");
+            this.setElementState("salesOrderLineNumber", "F", this.myType.salesOrdLineNumValidate, "F");
+            this.setElementState("commRefNum", "F", this.myType.commCodeValidate, "F");
+            this.setElementState("partNumber", this.myType.editPn == 'T' ? 'F' : 'T', this.myType.pnValidate, "F");
+            this.setElementState("location", "F", this.myType.locationValidate, "F");
+            this.setElementState("factoryCode", "F", this.myType.factoryValidate, "F");
+            this.setElementState("warehouse", "F", this.myType.warehouseValidate, "F");
+            this.setElementState("workOrder", "F", this.myType.woValidate, "F");
+            this.setElementState("operationCode", "F", this.myType.operationValidate, "F");
+            this.setElementState("workCenter", "F", this.myType.wcValidate, "F");
+            this.setElementState("programCode", "F", this.myType.programValidate, "F");
+            this.setElementState("project", this.myType.editProject == 'T' ? 'F' : 'T', this.myType.projectValidate, "F");
+            this.setElementState("contract", this.myType.editContract == 'T' ? 'F' : 'T', "O", "F");
+            this.setElementState("dateInsp", this.myType.alwDtEntOnLot, "O", "F");
+            this.setElementState("stepOrder", "F", "O", this.myType.requireStepOrder);
+            this.setElementState("stepOrderSub", "F", "O", this.myType.requireStepOrderSub);
             // r nmbr validate
-            // this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
-            // this.lookUpUIElementById["dateInsp"].isReadOnly = self.myType.alwDtEntOnLot == "T" ? true : false;
-            // this.lookUpUIElementById["dateInsp"].isLocked = self.myType.alwDtEntOnLot == "T" ? true : false;
+            // this.lookUpUIElementById["contract"].isLocked = this.myType.editContract == "T"? true: false;
+            // this.lookUpUIElementById["dateInsp"].isReadOnly = this.myType.alwDtEntOnLot == "T" ? true : false;
+            // this.lookUpUIElementById["dateInsp"].isLocked = this.myType.alwDtEntOnLot == "T" ? true : false;
             // r nmbr validate
 
             // sn validate
 
             // disable if sfe
             if ( this.domain.locus === 'SFE' ) {
-                self.lookUpUIElementById.ipsn.isReadOnly = true;
-                self.lookUpUIElementById.partDesc.isReadOnly = true;
-                self.lookUpUIElementById.partRevision.isReadOnly = true;
-                self.lookUpUIElementById.operationCode.isReadOnly = true;
-                self.lookUpUIElementById.currentOperDesc.isReadOnly = true;
-                self.lookUpUIElementById.customerNumber.isReadOnly = true;
-                self.lookUpUIElementById.lotQty.isReadOnly = true;
-                self.lookUpUIElementById.startedBy.isReadOnly = true;
-                self.lookUpUIElementById.dueDate.isReadOnly = true;
-                self.lookUpUIElementById.orderDate.isReadOnly = true;
-                self.lookUpUIElementById.iptype.isReadOnly = true;
-                self.lookUpUIElementById.inspStatus.isReadOnly = true;
-                self.lookUpUIElementById.stepOrder.isReadOnly = true;
-                self.lookUpUIElementById.stepOrderSub.isReadOnly = true;
+                this.lookUpUIElementById["ipsn"].isReadOnly = true;
+                this.lookUpUIElementById["partDesc"].isReadOnly = true;
+                this.lookUpUIElementById["partRevision"].isReadOnly = true;
+                this.lookUpUIElementById["operationCode"].isReadOnly = true;
+                this.lookUpUIElementById["currentOperDesc"].isReadOnly = true;
+                this.lookUpUIElementById["customerNumber"].isReadOnly = true;
+                this.lookUpUIElementById["lotQty"].isReadOnly = true;
+                this.lookUpUIElementById["startedBy"].isReadOnly = true;
+                this.lookUpUIElementById["dueDate"].isReadOnly = true;
+                this.lookUpUIElementById["orderDate"].isReadOnly = true;
+                this.lookUpUIElementById["iptype"].isReadOnly = true;
+                this.lookUpUIElementById["inspStatus"].isReadOnly = true;
+                this.lookUpUIElementById["stepOrder"].isReadOnly = true;
+                this.lookUpUIElementById["stepOrderSub"].isReadOnly = true;
             }
 
             //
-            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus === 'W' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T')
-                    || self.domain.ncHoldStatusWorkflow || self.isFromIpUiConfig) {
-                self.setScreenViewOnly();
+            if ( this.domain.IPAccess !== 'E' || !this.domain.inspectDetails.ipRec || this.domain.inspectDetails.ipRec.inspStatus === 'W' || (this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T')
+                    || this.domain.ncHoldStatusWorkflow || this.isFromIpUiConfig) {
+                this.setScreenViewOnly();
             }
         }
     }
@@ -1390,23 +1389,17 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let self = this;
         $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
-            "connectWith": '#ipInspectIdentParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "stop":        () => {
-                self.updateIpType(self);
+                this.updateIpType();
             }
         };
         this.sortableOptionsCriticalView = {
             //to do(arman)
-           "connectWith": '#ipInspectIdentParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
             "stop": () => {
-                self.updateIpType(self);
+                this.updateIpType();
             },
             "update":  (  e) => {
                // to do(arman)
@@ -1416,10 +1409,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 //     ui.item.sortable.cancel();
                 // }
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView.map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateIpType(self);
+                            this.updateIpType();
                         }
                         return i.id;
                     });
@@ -1472,8 +1465,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         // this.saveIpType().then(success => {
         //     if (success) {
         this.updateRecordsToElementsRelation();
-        let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
-        let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
+        let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
+        let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
 
@@ -1502,8 +1495,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     updateCreateUi(identAdminDrawerView, identCriticalView) {
         // need to update create UI so hidden elements no longer appear
-        let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
-        let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
+        let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
+        let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
@@ -1522,12 +1515,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ self.criticalView, self.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView && uiLayoutObj.criticalView.length > 0) {
-                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allDefaultElements, allDefaultElements);
+                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allDefaultElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView && uiLayoutObj.adminDrawerView.length > 0) {
-                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allDefaultElements, allDefaultElements);
+                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allDefaultElements, allDefaultElements);
                         }
                         this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                     }
@@ -1537,7 +1530,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                     //need to create ui layout for create
-                    adminDrawerView = this.ipIdentService.defaultUiFieldsAdmin(this.iptypeparamsdomain);
+                    adminDrawerView = this.ipIdentService.defaultUiFieldsAdmin(this.ipTypeParamsDomain);
                     criticalView = this.ipIdentService.defaultUiFieldsCrit(this.isInitiating, this.domain, this.isSerialized);
                     this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                 }
@@ -1587,8 +1580,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
-        let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
-        let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
+        let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
+        let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   'ipInspectCreateUi',
@@ -2077,25 +2070,25 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.ipIdentService.saveIPInspectDTO( params ).subscribe( data => {
             $log.info( "saveIpIdent: ", data );
             if ( data.message ) {
-                this.setLookupObj( self.lookUpUIElementById );
-                this.setIpDto( self.domain.inspectDetails );
-                self.handleValidationErrors( data.message );
+                this.setLookupObj( this.lookUpUIElementById );
+                this.setIpDto( this.domain.inspectDetails );
+                this.handleValidationErrors( data.message );
             } else {
                 if ( data ) {
-                    self.domain.inspectDetails = data;
-                    self.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(self.domain.inspectDetails.ipRec.orderDate);
-                    self.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(self.domain.inspectDetails.ipRec.dueDate);
-                    self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
-                    self.domain.origDetails =lodash.cloneDeep( self.domain.inspectDetails );
-                    self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+                    this.domain.inspectDetails = data;
+                    this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
+                    this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
+                    this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                    this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
+                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
                     this.saveCustomElementsData(null).then(() => {
-                        self.domain.setFlagChange( false );
+                        this.domain.setFlagChange( false );
                         this.unlockIP( false );
                         this.ipDataWasSaved();
                     });
                 }
                 //TODO
-                // self.loadUiLayout( self );
+                // this.loadUiLayout( self );
             }
         } );
     }
@@ -2300,9 +2293,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    this.iptypeparamsdomain.saveDataDisable = false;
-                    this.iptypeparamsdomain.dataChanged = true;
-                    this.iptypeparamsdomain.deleteDisable = true;
+                    this.ipTypeParamsDomain.saveDataDisable = false;
+                    this.ipTypeParamsDomain.dataChanged = true;
+                    this.ipTypeParamsDomain.deleteDisable = true;
                 }
             }
         }

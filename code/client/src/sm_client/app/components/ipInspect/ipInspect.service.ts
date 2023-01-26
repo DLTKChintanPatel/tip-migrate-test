@@ -28,6 +28,7 @@ import { IpCustomDataSaveRequestDTO } from '../../common/dataservice/dto/ipCusto
 import { AutoFillInspectionProcessCodeRequestDTO } from '../../common/dataservice/dto/autoFillInspectionProcessCodeRequestDTO.model';
 import { ItemMasterHoldRequestDTO } from '../../common/dataservice/dto/itemMasterHoldRequestDTO.model';
 import { FindFormProjectListRequestDTO } from '../../common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 
 
 @Injectable({
@@ -189,6 +190,10 @@ export class IpInspectService {
     getProjectList(params: FindFormProjectListRequestDTO) {
         return this.angularDataService.getProjectList(params);
     }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
+      }
 
     getModifyKeyDataColumns(lang: any) {
         let columns: TipGridColumn[] = [ {

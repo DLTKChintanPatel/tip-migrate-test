@@ -6,7 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import ipInspectInspectService from '../../../ipInspect/ipInspectInspect/ipInspectInspect.service';
+import ipInspectInspectService from '../../../ipInspect/ipInspectInspect/ipInspectInspect.svc';
 import CommonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 import MemoTextFindForm from '../../../common/memoTextFindForm/memoTextFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
@@ -15,7 +15,7 @@ import skillLevelOverride from '../../../common/skillLevelOverride/skillLevelOve
 import assetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
-import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.component';
+import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.controller';
 import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html-modified.js';
 
 let ipInspectInspectComponent = function(){

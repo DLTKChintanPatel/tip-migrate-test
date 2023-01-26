@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 
-import { Injectable } from "@angular/core";
+import { ElementRef, Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 // import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
 // import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
@@ -29,6 +29,8 @@ import {IPInspectionResponseDTO} from "../../common/dataservice/dto/iPInspection
 import {InspectionCriteriaDTO} from "../../common/dataservice/dto/inspectionCriteriaDTO.model";
 import {InspectionSaveCritDTO} from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
+import { IPInspectRecord } from '../../common/dataservice/dto/iPInspectRecord.model';
+import { DropDownObjectType } from '../../types/utils';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -39,7 +41,19 @@ export type CreateTcModalRecord = {
     updateOption?: string;
     replaceSerialNumber?: string;
     replacePartNumber?: string;
-    isFromUpdateTcModal?: boolean;
+}
+
+export interface IPInspectRecordExtended extends IPInspectRecord {
+    priority?: string,
+    enums?: DropDownObjectType[],
+    enumTypes?: DropDownObjectType[]
+}
+
+export type IpInspectRecordExtendExcludeKeys = 'ipRec';
+export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionResponseDTO, IpInspectRecordExtendExcludeKeys> {
+    ipRec?: IPInspectRecordExtended,
+    isFromUpdateTcModal?: boolean,
+    isFromIpMaintainance?: boolean
 }
 @Injectable({
     providedIn: "root"
@@ -48,15 +62,14 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
 
     //
     externalDomain: any;
-    sfePwAdmin: any;
     memoMap: Map<string, string>;
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
     ipType: any;
     focusId:string;
     savedDataWarningMsgs: any;
-    inspectDetails: IPInspectionResponseDTO;
-    origDetails: IPInspectionResponseDTO;
+    inspectDetails: IPInspectionResponseDTOExtended;
+    origDetails: IPInspectionResponseDTOExtended;
     ipDtoOrig:any;
     ipSelectRow: any;
     ipInspectListGridData: any[];
@@ -112,19 +125,14 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipDto: any;
     ipTypes: any[];
     ignoreUrl: boolean;
-    focusId: string;
-    savedDataWarningMsgs: any;
     part: any;
     partObj: any;
     locus: string;
     woInfo: any;
-    externalDomain: any;
     alreadyWarnedForClockOn: boolean;
     isSkipDone: boolean;
     currentIpGridResults: any;
     currentIpRecordIndex: number;
-    ipDtoOrig: any;
-    recordLockStatusMessage: string;
     operation: any;
     step: any;
     currentOperationInfo: any;
@@ -136,6 +144,9 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     savedDataConfirmMsgs: Array<string>[];
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
+    ipTraceabilityModal: ElementRef;
+    assigned: string[];
+    unassigned: string[];
 
 
     constructor () {
@@ -264,7 +275,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     getOriginalInspectionGridDataList(){
             return this.ipInspectInspectionGridData;
     }
-    setOriginalInspectionGridDataList(data: InspectionCriteriaDTO){
+    setOriginalInspectionGridDataList(data: InspectionCriteriaDTO[]){
         this.ipInspectInspectionGridData = data;
     }
     getCurrentInspectionGridDataList(){

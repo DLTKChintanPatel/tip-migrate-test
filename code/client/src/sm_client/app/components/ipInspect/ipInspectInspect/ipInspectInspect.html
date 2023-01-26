@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
     <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row" (hide)="instructionsExpanded || resultRemarksExpanded">
@@ -47,18 +48,19 @@
                     <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
                     <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
-                    <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
+                    <!-- TODO -->
+                    <!-- <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
                         <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' >
                             <img [src]="data:image/*;base64,{{inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria.attachment }">
                 <div class="row pull-right" (hide)="resultRemarksExpanded">
-                    <button type="button" class="btn btn-default" (hide)="instructionsExpanded" (click)="expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
-                    <button type="button" class="btn btn-primary" (hide)="!instructionsExpanded" (click)="contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button type="button" class="btn btn-default" (hide)="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button type="button" class="btn btn-primary" (hide)="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Result/Traceability No. -->
                 <div (hide)="ipType.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
@@ -74,7 +76,7 @@
                         <div class="col-sm-12" id="traceabilityContainer">
                             <input type="text" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
                                 (change)="dataModified()" [(ngModel)]="domain.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
-                                (focus)="helpModalListener(vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"></input>
+                                (focus)="helpModalListener(vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"/>
                         </div>
                     </div>
                 </div>
@@ -88,11 +90,12 @@
                     <div class="col-sm-12" id="resultInstructionsContainer">
                          <div id="instructionsMemoContainer"
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" >
-                             <dx-html-editor #InstructionsCommentsTextEditor
+                            <!-- TODO     -->
+                         <!-- <dx-html-editor #InstructionsCommentsTextEditor
                                              [(value)]="domain.selectedCriteria.instructions"
                                              [readOnly]="true"
                                              [disabled]="false">
-                             </dx-html-editor>
+                             </dx-html-editor> -->
                          </div>
                     </div>
                 </div>
@@ -113,11 +116,11 @@
                     <div class="col-sm-12">
                         <div class="row pull-right">
                             <button type="button" class="btn btn-default" (hide)="resultRemarksExpanded"
-                                (click)="expandResultRemarks();" style="pointer-events: auto;cursor:pointer">
+                                (click)="expandResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
                             <button type="button" class="btn btn-primary" (hide)="!resultRemarksExpanded"
-                                (click)="contractResultRemarks();" style="pointer-events: auto;cursor:pointer">
+                                (click)="contractResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
                         </div>
@@ -128,11 +131,12 @@
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div id="resultRemarks"
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" >
-                            <dx-html-editor #ResultsCommentsTextEditor
+                        <!-- TODO     -->
+                        <!-- <dx-html-editor #ResultsCommentsTextEditor
                                             [(value)]="domain.selectedCriteria.result"
                                             [readOnly]="getResultTextEditingState()"
                                             [disabled]="false">
-                            </dx-html-editor>
+                            </dx-html-editor> -->
                         </div>
                     </div>
                 </div>
@@ -161,13 +165,14 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <tipgrid
+                    <!-- TODO -->
+                    <!-- <tipgrid
                         [gridContainer]= "ipFaiDetailGridContainer"
                         [gridConfig]= "ipFaiDetailGridConfig"
                         [results]= "ipFaiDetailGridData"
                         [lang]= "vari[0]"
                         >
-                    </tipgrid>
+                    </tipgrid> -->
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
@@ -211,7 +216,7 @@
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
                             <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:5')"/>
-                            <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>i></span>
                         </div>
                     </div>
                 </div>
@@ -248,8 +253,8 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar  settings="instructionEditAttachSettings" save-parent="saveEditInstructionsAttachments(attachmentGrp)"
-                            (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:9')" ></attachmentbar>
+                            <!-- <attachmentbar  settings="instructionEditAttachSettings" save-parent="saveEditInstructionsAttachments(attachmentGrp)"
+                            (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:9')" ></attachmentbar> -->
                             <tip-attachment-bar #InstructionEditAttachment
                                                 [vari]="vari"
                                                 [(settings)]="instructionEditAttachSettings"
@@ -351,12 +356,13 @@
 
             </div>
             <div class="modal-body">
-                <tipgrid gridcontainer="customDataCalcGridContainer"
+                <!-- TODO -->
+                <!-- <tipgrid gridcontainer="customDataCalcGridContainer"
                 gridconfig="customDataCalcGridConfig"
                 results="customDataCalcGridData"
                 lang= "vari[0]"
                 gridcanedit="ipInspectInspectiongridCanEdit"
-                pagescope= "vm"></tipgrid>
+                pagescope= "vm"></tipgrid> -->
             </div>
             <div class="modal-footer">
             </div>
@@ -395,7 +401,7 @@
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                    <input type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="dataChanged()" class="form-control" capitalize = "true"/>
+                    <input type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="setHasChanged()" class="form-control" capitalize = "true"/>
                 </div>
                 <div *ngIf="customDataMachineFunctioning">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>

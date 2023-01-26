@@ -2,7 +2,7 @@ import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
-import IpInspectDomain from "./ipInspect.domain";
+import { IpInspectDomain } from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
 import $log from 'hlog';
 import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -13,6 +13,9 @@ import {TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/ti
 import {IpTypeParamsDomain} from "../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
 import {isNullOrEmptyString, isNullOrEmptyZeroAsNotNull} from "../../utils/objectUtils";
 import {resolve} from "@angular/compiler-cli";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { showModal } from "../../utils/htmlComponentUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -20,7 +23,6 @@ export class IpInspectCommonController extends BaseComponentController {
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
     myType: any;
     newRec: any;
-    isSerialized:boolean;
     isInitiating: boolean;
     hasCustomElement: boolean;
     validData:boolean;
@@ -36,9 +38,9 @@ export class IpInspectCommonController extends BaseComponentController {
     findFormLoaded: any;
     createFail: boolean;
     validatingSKillLevelValueSn:any;
-    allCreateAttachmentBarSettings: TipAttachmentSettings;
+    allCreateAttachmentBarSettings: TipAttachmentSettings[];
     ipType: any;
-	constructor(public name: string, public domain: IpInspectDomain, public tipSharedService: TipSharedService,
+	constructor(public name: string, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public ipInspectService: IpInspectService) {
 		
 			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -72,7 +74,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.lockedByOther = lockByOther;
     }
 
-    setConditionalAttributes ( self, rec, luobj ) {
+    setConditionalAttributes ( rec, luobj ) {
         $log.info( "setConditionalAttributes", this.myType );
         let item;
 
@@ -388,23 +390,23 @@ export class IpInspectCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "IP"
         };
-        return this.dataService.recordLockStatus(params).then( result => {
-            if (result && result.data) {
-                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+        return firstValueFrom(this.ipInspectService.recordLockStatus(params)).then( data => {
+            if (data) {
+                if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
                     this.updateLockStatus(0, true);
-                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                    if (result.data.lockedInOtherSession === 'T') {
+                } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    if (data.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 return this.updateRecordLockWithNewSession("IP", lockSn).then(() => {
-                                    return result.data;
+                                    return data;
                                 });
                             } else {
                                 this.updateLockStatus(0, true);
                             }
-                            return result.data;
+                            return data;
                         });
                     } else {
                         this.updateLockStatus(lockSn, false);
@@ -412,7 +414,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 } else {
                     this.updateLockStatus(0, false);
                 }
-                return result.data;
+                return data;
             }
             return null;
         });
@@ -438,6 +440,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
+    /**Get custom element data from DB */
     loadCustomElementsData () {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
@@ -461,24 +464,24 @@ export class IpInspectCommonController extends BaseComponentController {
                 "screenName":   this.name,
                 "businessUnit": businessUnit
             };
-            return this.dataService.getSavedCustomElementDataForIp( params ).then( data => {
-                data = data.data;
+            return this.ipInspectService.getSavedCustomElementDataForIp( params ).subscribe( data => {
                 let message = data.message;
                 if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.getVariMessage(message);
+                    // this.displayErrorMessage( this.warningMessage );
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         this.assignCustomDataToElement( data.customElementsData, "",false );
                     } else {
                         //no custom element has been recorded yet, try to flow over data to matching segmetns from item master
-                        this.loadPartNumberDetails(null);
+                        this.loadPartNumberDetails();
                     }
                 }
             } );
         }
     }
-
+    
     assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
@@ -537,13 +540,13 @@ export class IpInspectCommonController extends BaseComponentController {
 
 
 
-    loadPartNumberDetails(populateOnlyCustomFields) {
+    loadPartNumberDetails(populateOnlyCustomFields?) {
         let params = {
             "partNumber":                  this.domain.inspectDetails.ipRec.partNumber,
             "businessUnit":                this.userData.businessUnit,
             "fetchFlowableCustomElements": true
         };
-        this.tipSharedService.angularDataService.getItemMaster(params).subscribe(data => {
+        this.ipInspectService.getItemMaster(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.itemMaster) {
@@ -595,7 +598,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 let data1 = data.data;
                 let message = data1.message;
                 if (message) {
-                    //this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    //this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     //
@@ -668,7 +671,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     });
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( this.domain.savedDataWarningMsgs != [] ) {
+                if (!lodash.isEqual(this.domain.savedDataWarningMsgs, [] )) {
                     this.showNextWarningMessage();
                 }
             }
@@ -811,8 +814,8 @@ export class IpInspectCommonController extends BaseComponentController {
                         });
                 } else {
                     this.domain.inspectDetails = data;
-                    this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate);
-                    this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
+                    this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
+                    this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
                     this.domain.origDetails  = lodash.cloneDeep( this.domain.inspectDetails);
                     this.domain.ipDto = this.domain.inspectDetails;
                     this.domain.ipDtoOrig = this.domain.origDetails;
@@ -830,14 +833,10 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.ncHoldStatusWorkflow = false;
         return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
     }
+    
     checkSerialsForNcHoldStatusWorkflow(ipRec, serialList) {
-        // to do(arman)
-        let deferred = this.$q.defer();
         if (!serialList || serialList.length == 0) {
-            //return this.$q.resolve([]);
-            return new Promise((resolve) => {
-                resolve('');
-            });
+            Promise.resolve([]);
         }
         let params = {
             "workOrder":     ipRec.workOrder,
@@ -849,11 +848,11 @@ export class IpInspectCommonController extends BaseComponentController {
             "businessUnit":  this.userData.businessUnit
         };
         this.findFormLoaded.ncWorkflow = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openNcWorkflowHoldStatusPrompt(this, params, deferred);
-        }, 0);
-        return deferred.promise;
+        return this.domain.ncWorkFlowStatus.loadComponent().then(element => {
+            return element.openNcWorkflowHoldStatusPrompt(params);
+        })
     }
+
     getIPInspectDTO ( params ) {
         return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
     }
@@ -1045,5 +1044,48 @@ export class IpInspectCommonController extends BaseComponentController {
                 resolve( true );
             }
         });
+    }
+
+    // user pushed traceability button on create screen
+    traceability () {
+        this.tipSharedService.rootScope.$broadCast("TRACEABILITY_CLICK");
+        showModal(this.domain.ipTraceabilityModal.nativeElement);
+    }
+
+    isSerialized () {
+        if ( this.domain.locus === 'SFE' ) {
+            return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
+        } else {
+            //TODO figure out for standalone
+            if (this.domain.unassigned && this.domain.unassigned.length > 0) {
+                return true;
+            }
+            if (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                for (let i = 0; i < this.domain.ipDto.serialList.length; i++) {
+                    let item = this.domain.ipDto.serialList[i];
+                    if (item.serialNum) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            }
+            return false;
+        }
+    }
+
+    updateCustomElementValidations() {
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key].isCustomElement) {
+                    if ( this.name == "ipInspectIdent") {
+                        if (this.lookUpUIElementById[key].orignalCanFlowOver != this.lookUpUIElementById[key].canFlowOver) {
+                            this.lookUpUIElementById[key].orignalCanFlowOver = this.lookUpUIElementById[key].canFlowOver;
+                            this.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
     }
 }

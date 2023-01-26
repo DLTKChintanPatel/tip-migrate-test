@@ -114,7 +114,6 @@ export  class IpInspectInspectService {
     //     });
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
-        var deferred = this.$q.defer();
         let validation: any = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
@@ -128,18 +127,18 @@ export  class IpInspectInspectService {
             validation.message = message;
             validation.askToContinue = false;
             validation.toolNumDesc = "";
-            deferred.resolve(validation);
+            return Promise.resolve(validation);
         } else {
-            this.doToolValidation(toolNum, gageValidate, lang).then(result => {
-                deferred.resolve(result);
+            return this.doToolValidation(toolNum, gageValidate, lang).then(result => {
+                return Promise.resolve(validation);
             });
         }
-        return deferred.promise;
     }
 
     doToolValidation(toolNum, gageValidate, lang) {
         //have to check later(arman)
-        return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( result => {
+        return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( response => {
+            let result = response.body;
             let message = lang[result.message] ? lang[result.message] : result.message;
             return { "validated": result.validated, "message": message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
         });
@@ -156,7 +155,7 @@ export  class IpInspectInspectService {
             "critType":            currentCriteriaRow.critType,
             "critSn":              currentCriteriaRow.critSN,
             "loginid":             loginId,
-            "dateUsed":            0,
+            "dateUsed":            null,
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",
@@ -406,7 +405,7 @@ export  class IpInspectInspectService {
     }
 
     getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self){
-        return [
+        let columns: TipGridColumn[] = [
             {
                 "alignment":    "center",
                 "dataField":    'critCode',
@@ -596,7 +595,7 @@ export  class IpInspectInspectService {
                 // }
             },
             {
-                "id":           'defectCode',
+                // "id":           'defectCode',
                 "alignment":    "center",
                 "dataField":    'defectCode',
                 "caption":      lang["DEFECT_CODE"],
@@ -627,7 +626,7 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "id":           'dataCollection',
+                // "id":           'dataCollection',
                 "alignment":    'center',
                 "dataField":    'dataCollection',
                 "caption":      lang["DATA_COLLECTION"],
@@ -644,7 +643,7 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "id":        'dateCapture',
+                // "id":        'dateCapture',
                 "alignment": 'center',
                 "dataField": 'dateCapture',
                 "dataType":  'date',
@@ -686,7 +685,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'kCriterion',
                 "caption":      lang["K_CRITERION"],
                 "cssClass":     'readonly',
@@ -694,7 +693,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'fCriterion',
                 "caption":      lang["F_CRITERION"],
                 "cssClass":     'readonly',
@@ -702,7 +701,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'kQualityIndex',
                 "caption":      lang["K_QUALITY_INDEX"],
                 "cssClass":     'readonly',
@@ -710,7 +709,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'fValue',
                 "caption":      lang["F_VALUE"],
                 "cssClass":     'readonly',
@@ -718,7 +717,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":          'center',
-                "minWidth":           '100',
+                "minWidth":           100,
                 "dataField":          'critIs100PctRequired',
                 "dataType":           'boolean',
                 "caption":            lang["CRIT_IS_100_PCT_REQUIRED"],
@@ -731,7 +730,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'units2',
                 "caption":      lang["UOM"],
                 "allowEditing": false,
@@ -739,7 +738,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'minimumDecimalPrecision',
                 "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
                 "allowEditing": false,
@@ -747,7 +746,7 @@ export  class IpInspectInspectService {
             },
             {
                 "alignment":    'center',
-                "minWidth":     '100',
+                "minWidth":     100,
                 "dataField":    'measurementType',
                 "caption":      lang["AV_TYPE"],
                 "allowEditing": false,
@@ -830,6 +829,8 @@ export  class IpInspectInspectService {
                 }
             }
         ];
+
+        return columns;
     }
 
     // ipInspectionSave(request) {
@@ -865,9 +866,7 @@ export  class IpInspectInspectService {
 
     findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
         //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
-        return this.angularDataService.findCommonCriteriaIpList(params).pipe(
-            map(response => response.body)
-        );
+        return this.angularDataService.findCommonCriteriaIpList(params);
     }
 
     getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
