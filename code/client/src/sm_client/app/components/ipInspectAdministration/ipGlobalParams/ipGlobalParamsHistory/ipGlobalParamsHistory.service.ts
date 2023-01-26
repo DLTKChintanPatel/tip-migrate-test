@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -10,7 +11,7 @@ export class IpGlobalParamsHistoryService {
 
     constructor(private angularDataService: AngularDataService) {};
 
-    getIpGlobalParamsHistoryList(params) {
+    getIpGlobalParamsHistoryList(params: BaseRequestDTO) {
         return this.angularDataService.getIpGlobalParamsHistoryList(params).pipe(
             map(response => response.body)
         );

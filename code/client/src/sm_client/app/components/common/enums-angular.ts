@@ -337,6 +337,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // GT Consumable Item
     CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
     CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+    
+    //GT Asset Repair
+    ASSET_REPAIR_LIST_GRID_CONTAINER = 'assetRepairGridContainer',
+    ASSET_REPAIR_LIST_GENERIC_NAME = 'assetRepairListGenericName',
 
     CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
     CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
@@ -802,7 +806,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   OPERATION_TO_COMMON_LIST_GRID_CONTAINER = 'operationToCommonListGridContainer',
   OPERATION_TO_COMMON_LIST_GENERIC_NAME = 'operationToCommonListGenericName',
+    // Ip > Ip Master Relation
+    IP_MASTER_RELATION_LIST_GRID_CONTAINER = "ipMasterRelationListGridContainer",
+    IP_MASTER_RELATION_LIST_GENERIC_NAME = "ipMasterRelationListGenericName",
+    IP_MASTER_SAMPLING_LIST_GRID_CONTAINER = "ipMasterRelationSamplingListGridContainer",
+    IP_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListGeneraicName",
+    IP_MASTER_SAMPLING_LIST_HIST_GRID_CONTAINER = "ipMasterRelationSamplingListHistGridContainer",
+    IP_MASTER_SAMPLING_LIST_HIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListHistGeneraicName",
 
+
+    // IP > Part Group to Common Criteria
+    IP_PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'partGroupToCommonCriteriaGridContainer',
+    IP_PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'partGroupToCommonCriteria',
+    IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER = "partGroupToCommonListGridContainer",
+    IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME = "partGroupToCommonList",
+  
+  // MD -> Sample Method To Sample Size
+  SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer",
+  SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName",
+  SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer",
+  SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName",
   // RI Master Relation grid
   RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer",
   RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericNamer",
@@ -820,6 +843,42 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_NOTIFICATION_GROUP_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
+
+  TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer",
+  TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName",
+  TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER = "traceableBOMLowerHistoryGridContainer",
+  TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME = "traceableBOMLowerHistoryGridGenericName",
+  TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER = "traceableBOMUpperListGridContainer",
+  TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName",
+  TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer",
+  TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName",
+
+  //SM > Letter Distribution
+  SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
+  SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName",
+    // TCM > TCM Parameters
+    IM_SETUP_REVISION_HISTORY_GRID_CONTAINER = "imSetupRevisionHistoryGridContainer",
+    IM_SETUP_REVISION_HISTORY_GENERIC_NAME = "imSetupRevisionHistoryGenericName",
+    IM_SETUP_EXCLUDE_LOCATION_GRID_CONTAINER = "imSetupExcludedLocationGridContainer",
+    IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME = "imSetupExcludedLocationGenericName",
+
+    //Spc Parameters Revision History
+    SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
+    SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+
+    //TM Skill Level
+    TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
+    TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName",
+    TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer",
+    TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName",
+    TM_APPLICABLE_PROCEDURES_GRID_CONTAINER = "applicableProcListGridContainer",
+    TM_APPLICABLE_GRID_GENERIC_NAME = "applicableProcListGenericName",
+    PRE_REQ_SKILLS_LIST_GRID_CONTAINER = "preqSkillsReqListGridContainer",
+    PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName",
+    COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
+    COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -842,11 +901,12 @@ export enum CODE_MAINTENANCE_TABS {
   RESULT = "result",
 }
 
+
 export enum DOMAIN_EVENT_TYPES {
-  RECORD_CHANGED =  "RECORD_CHANGED",
-  CREATE_RECORD =   "CREATE_RECORD",
-  CANCEL_CHANGES =  "CANCEL_CHANGES",
-  SAVE_CHANGES =    "SAVE_CHANGES"
+    RECORD_CHANGED = "RECORD_CHANGED",
+    CREATE_RECORD = "CREATE_RECORD",
+    CANCEL_CHANGES = "CANCEL_CHANGES",
+    SAVE_CHANGES = "SAVE_CHANGES"
 }
 
 export enum INFO_DRILLDOWN_TYPE {
@@ -874,4 +934,11 @@ export enum STATUS_CODE_TYPE {
 export enum EMAIL_TEMPLATE_NAMES {
   CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
   CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
+}
+
+export enum TM_SKILL_LEVEL_TABS  {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW =    "formView",
+  TRAINING =  "training"
 }

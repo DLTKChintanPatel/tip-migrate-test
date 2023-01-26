@@ -20,26 +20,17 @@ import { ViewAllocationsCommonController } from './viewAllocationsCommon.control
   })
 export class ViewAllocations extends ViewAllocationsCommonController implements OnInit, OnDestroy{
     viewAllocationsService: ViewAllocationsService;
-    dataService: DataService;
-    vari: any[];
     domain: ViewAllocationsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
 
-    constructor(viewAllocationsService: ViewAllocationsService, dataService: DataService,
-        viewAllocationsDomain: ViewAllocationsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewAllocations", dataService, uiRouter, viewAllocationsDomain, tipSharedService, viewAllocationsService);
+    constructor(viewAllocationsService: ViewAllocationsService,
+        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
+        super("viewAllocations", viewAllocationsDomain, tipSharedService, viewAllocationsService);
 
         this.domain = viewAllocationsDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.viewAllocationsService = viewAllocationsService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {

@@ -1,0 +1,38 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { FormsModule } from "@angular/forms";
+import { InventoryComponent } from "./inventory.component";
+import { inventoryState } from "./inventory.state";
+import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { ReceiverFindFormModule } from "../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+
+@NgModule({
+    imports:[
+        CommonModule,
+        FormsModule,
+        UIRouterModule.forChild({
+            states: [inventoryState]
+        }),
+        AssetNumberFindFormModule,
+        PoNumberFindFormModule,
+        ReceiverFindFormModule,
+        WorkOrderFindFormModule,
+        PartNumberFindFormModule,
+        TipInfoDrilldownModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+
+    ],
+    declarations: [InventoryComponent]
+})
+class InventoryModule {};
+export {InventoryModule};

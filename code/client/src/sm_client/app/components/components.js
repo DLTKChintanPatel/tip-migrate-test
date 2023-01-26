@@ -1,4 +1,4 @@
-// LINT_TAG 9CED95654A35E2A8ECA6EE971D8290CE5E596299EEE499876F08BBD899819CF5
+// LINT_TAG 1AE8DE8A19524EEAA4F90030E2908806791ABCB3788226C3341C8D651F17A7C6
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -64,13 +64,13 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
-import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
+
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
-import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
+// import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
@@ -90,7 +90,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
 import './codeMaintenance/assetInventory/assetInventory';
-import './codeMaintenance/assetRepair/assetRepair';
+//import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 // import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
@@ -112,7 +112,7 @@ import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
-import './codeMaintenance/assetRepair/assetRepair';
+//import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
@@ -124,7 +124,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
-import './workOrderTraveller/workOrderTraveller';
+// import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
@@ -169,7 +169,7 @@ import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
-import './dataSegmentExport/dataSegmentExport';
+// import './dataSegmentExport/dataSegmentExport';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
@@ -257,7 +257,7 @@ export default angular.module('app.components', [
     //'app.assetfamily',
     //'app.dmtypeescalation'
     'app.assetinventory',
-    'app.assetrepair',
+    //'app.assetrepair',
     //'app.gtpmschedule',
     //'app.gtcertificationletter',
     // 'app.gtcalibrationschedule',
@@ -272,7 +272,7 @@ export default angular.module('app.components', [
     'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
-    'app.assetrepair',
+    //'app.assetrepair',
     'app.assetinventory',
     'app.gttransaction',
     'app.gtintransaction',
@@ -280,17 +280,16 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',
-    'app.ipmasterrelation',
     'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
-    'app.tmskilllevel',
+    // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
     'app.dmheaderpage',
     'app.gtprocess',
-    'workordertraveller',
+    // 'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
     // tcSessionVariables.name,
@@ -329,7 +328,7 @@ export default angular.module('app.components', [
     rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
-    "app.datasegmentexport",
+    // "app.datasegmentexport",
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,

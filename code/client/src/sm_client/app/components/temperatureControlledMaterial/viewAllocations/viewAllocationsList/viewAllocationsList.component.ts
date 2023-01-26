@@ -3,19 +3,12 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
-import {ViewAllocationsDomain, ViewAllocationsDomainEventTypes} from '../viewAllocations.domain';
-import {UIRouter} from '@uirouter/angular';
+import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
-import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import moment from 'moment';
 import DataSource from 'devextreme/data/data_source';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationDTO.model';
@@ -37,6 +30,7 @@ import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-con
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
+import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wOMaterialInfoRequestDTO.model';
 
 @Component({
 	selector: 'view-allocations-list',
@@ -45,9 +39,6 @@ import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
     viewAllocationsListService: ViewAllocationsListService;
     domain: ViewAllocationsDomain;
-    dataService: DataService;
-    vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     currentDate: Date;
     gridContainer: string;
     gridGenericName: string;
@@ -55,7 +46,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     viewAllocationsGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
     viewAllocationsListGridHelper: GridHelper;
     viewAllocationsRowData: ViewAllocationDTO;
-    @ViewChild(GridComponent) viewAllocationsListGrid: GridComponent;
+    @ViewChild('viewAllocationsListGrid') viewAllocationsListGrid: GridComponent;
     materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
     currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
     viewOverrideAttachSettings: TipAttachmentSettings; 
@@ -73,24 +64,22 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     newRemainingCoolerMinutes: number;
     viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
     viewAllocationsMassUpdateGridHelper: GridHelper;
-    @ViewChild(GridComponent) viewAllocationsMassUpdateGrid: GridComponent;
+    @ViewChild('viewAllocMassUpdateGrid') viewAllocationsMassUpdateGrid: GridComponent;
     matAllocOvrrideGridConfig: TipGridConfig<MaterialExpirSupOverride>;
     matAllocOvrrideGridHelper: GridHelper;
-    @ViewChild(GridComponent) matAllocOvrrideGrid: GridComponent;
+    @ViewChild('viewOverrideGrid') matAllocOvrrideGrid: GridComponent;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     @ViewChild("viewOverrideAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     
-    constructor(viewAllocationsListService: ViewAllocationsListService, dataService: DataService, viewAllocationsService: ViewAllocationsService,
-        viewAllocationsDomain: ViewAllocationsDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewAllocationsList", dataService, uiRouter, viewAllocationsDomain, tipSharedService, viewAllocationsService);
+    constructor(viewAllocationsListService: ViewAllocationsListService, viewAllocationsService: ViewAllocationsService,
+        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
+        super("viewAllocationsList", viewAllocationsDomain, tipSharedService, viewAllocationsService);
 
         this.viewAllocationsListService = viewAllocationsListService;
         this.domain = viewAllocationsDomain;
-        this.dataService = dataService;
     }
     
     ngOnInit(): void {
@@ -116,7 +105,6 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.materialExpViewOverGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MATERIAL_EXP_VIEW_OVER_GRID_GENERIC_NAME;
         this.viewAllocationsMassUpdateGridContainer = GRID_CONTAINERS_GENERIC_NAMES.VIEW_ALLOCATIONS_MASS_UPDATE_GRID_CONTAINER;
         this.viewAllocationsMassUpdateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.VIEW_ALLOCATIONS_MASS_UPDATE_GRID_GENERIC_NAME;
-        this.vari = this.dataService.languageObject;
     }
     
     ngAfterViewInit() {
@@ -140,7 +128,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     printTransactionReport() {
-        let params = this.prepareParamsForLabel();
+        let params : WOMaterialInfoRequestDTO = this.prepareParamsForLabel();
         if(params) {
             this.printLabel(params);
         }
@@ -154,8 +142,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.loadViewAllocationData(queryParams.params, queryParams.querySource);
     }
 
-    prepareParamsForLabel() {
-        let parentWorkOrderList = [];
+    prepareParamsForLabel() : WOMaterialInfoRequestDTO {
+        let parentWorkOrderList : string[] = [];
         for (let index = 0 ; index < this.domain.currentSelectedRecordList.length ; index++) {
             if (this.domain.currentSelectedRecordList[index].workOrder != null) {
                 parentWorkOrderList.push(this.domain.currentSelectedRecordList[index].workOrder);
@@ -163,7 +151,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         }
         if (parentWorkOrderList != null) {
             let screenName = "viewAllocation";
-            let params = {
+            let params : WOMaterialInfoRequestDTO = {
                 "parentWorkOrderList": parentWorkOrderList,
                 "screenName":          screenName,
                 "rStatus":             "A"
@@ -181,16 +169,6 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     clearQuery() {
 
-    }
-
-    getCurrentDate() {
-        this.dataService.getCurrentDBTime().then(data => {
-            if (data.message) {
-                this.currentDate = new Date();
-            } else {
-                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
-            }
-        });
     }
 
     refreshGrid() {
@@ -234,20 +212,13 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         dataGrid.clearSelection();
     }
 
-    getListGridConfig () {
+    getListGridConfig () : TipGridConfig<ViewAllocationQueryResponseDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.viewAllocationsListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
             "mode": 'multiple'
-        };
-        gridConfig.scrolling = {
-            "mode": "standard",
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
         };
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -331,7 +302,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.setupAttachBars(this.viewOverrideAttachSettings);
     }
 
-    getMaterialExpirViewOverrideGridConfig(self) {
+    getMaterialExpirViewOverrideGridConfig(self): TipGridConfig<MaterialExpirSupOverride> {
         if (!self) {
             self = this;
         }
@@ -393,8 +364,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         });
     }
 
-    getViewAllocationsMassUpdateListGridConfig(self) {
-        //Load default config from Grid Component
+    getViewAllocationsMassUpdateListGridConfig(): TipGridConfig<ViewAllocationQueryResponseDTO> {
         let viewAllocationsrMassUpdateListGridConfig = GridComponent.getGridDefaultConfig(this.materialExpViewOverGridContainer);
         viewAllocationsrMassUpdateListGridConfig.columns = this.viewAllocationsListService.getViewAllocationsrMassUpdateListColumns(this.vari[0]);
         viewAllocationsrMassUpdateListGridConfig.wordWrapEnabled = true;
@@ -433,25 +403,25 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newRemainingCoolerMinutes = null;
     }
 
-    allowMassUpdate () {
+    allowMassUpdate (): boolean {
         return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0)  
             && lodash.get(this.domain, 'pwAdmin.allowAllocatedMaterialMassUpdate', 'F'));
     }
 
-    massUpdateOpen() {
+    massUpdateOpen(): void {
         this.resetMassUpdateData();
         this.selectedRowsDataForMassUpdate = lodash.cloneDeep(this.getSelectedRowsForViewAllocationGrid());
-        this.viewAllocationsMassUpdateGridConfig = this.getViewAllocationsMassUpdateListGridConfig(this);
+        this.viewAllocationsMassUpdateGridConfig = this.getViewAllocationsMassUpdateListGridConfig();
         showModal("#viewAllocationsMassUpdateModal");
         this.refreshMassUpdateGrid();
     }
 
-    refreshMassUpdateGrid() {
+    refreshMassUpdateGrid(): void {
         let dataGrid = this.viewAllocationsMassUpdateGrid.getGridInstance();
         dataGrid.refresh();
     }
 
-    massUpdateClickOk() {
+    massUpdateClickOk(): void {
         let params: TCMViewAllocationMassUpdateRequestDTO = {
             "newShelfLifeExpirationDate":    dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeExpirationDate),
             "newRoomTempExpirationDate":     dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
