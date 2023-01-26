@@ -160,5 +160,3 @@ export function openSkillLevelOverride(pageScope, moduleType, moduleType2, sn) {
     parentScope = pageScope;
     childScope.setup(moduleType, moduleType2, sn);
 }
-
-export default SkillLevelOverrideController;

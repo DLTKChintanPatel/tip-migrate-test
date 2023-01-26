@@ -29,7 +29,7 @@ import dataSegmentFindForm from '../../../common/dataSegmentFindForm/dataSegment
 import partCriticalityFindForm from '../../../common/partCriticalityFindForm/partCriticalityFindForm';
 import fracasIdentifierFindForm from '../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm';
 
-import controller from '../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
+import controller from '../../../ipInspect/ipInspectIdent/ipInspectIdent.component';
 import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html-modified.js';
 
 let ipInspectIdentComponent = function () {

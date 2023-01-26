@@ -25,6 +25,9 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 // import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
+import {IPInspectionResponseDTO} from "../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import {InspectionCriteriaDTO} from "../../common/dataservice/dto/inspectionCriteriaDTO.model";
+import {InspectionSaveCritDTO} from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
@@ -44,12 +47,17 @@ export type CreateTcModalRecord = {
 export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
     //
+    externalDomain: any;
+    sfePwAdmin: any;
     memoMap: Map<string, string>;
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
     ipType: any;
-    inspectDetails: any;
-    origDetails: any;
+    focusId:string;
+    savedDataWarningMsgs: any;
+    inspectDetails: IPInspectionResponseDTO;
+    origDetails: IPInspectionResponseDTO;
+    ipDtoOrig:any;
     ipSelectRow: any;
     ipInspectListGridData: any[];
     flagChange: boolean;
@@ -63,6 +71,11 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     validationMap: Map<string, any>;
     processCodeByOperationStep: any;
     allAttachmentBarSettings: any[];
+    recordLockStatusMessage:string;
+    currentIpInspectInspectionGridData:InspectionSaveCritDTO[];
+    selectedCriteria: InspectionSaveCritDTO;
+    selectedRowIndex: number;
+    ipInspectInspectionGridData: InspectionSaveCritDTO[];
     displayLabelID: {
         "workOrder":         string,
         "ncRecNum":          string,
@@ -248,10 +261,30 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     setNcPwAdmin ( ncPwAdmin ) {
         this.ncPwAdmin = ncPwAdmin;
     }
-
-    static factory () {
-        return new IpInspectDomain();
+    getOriginalInspectionGridDataList(){
+            return this.ipInspectInspectionGridData;
     }
+    setOriginalInspectionGridDataList(data: InspectionCriteriaDTO){
+        this.ipInspectInspectionGridData = data;
+    }
+    getCurrentInspectionGridDataList(){
+        return this.currentIpInspectInspectionGridData;
+    }
+    setCurrentInspectionGridDataList(data: InspectionCriteriaDTO[]){
+        this.currentIpInspectInspectionGridData = data;
+    }
+    getSelectedCriteriaRecord(){
+        return this.selectedCriteria;
+    }
+    setSelectedCriteriaRecord(data: InspectionCriteriaDTO){
+        this.selectedCriteria = data;
+    }
+    getSelectedRowIndex(){
+        return this.selectedRowIndex;
+    }
+    setSelectedRowIndex(index: number){
+        this.selectedRowIndex = index;
+    }
+
 }
 
-export default IpInspectDomain;

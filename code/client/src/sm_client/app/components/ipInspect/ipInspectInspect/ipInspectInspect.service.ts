@@ -20,10 +20,13 @@ import {FindFormIpCommonCriteriaRequestDTO} from "../../../common/dataservice/dt
 import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
 import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/dto/saveIpNumCustDataCalcHistRequestDTO.model";
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
+import {isNullOrEmptyString} from "../../../utils/objectUtils";
+import lodash from "lodash";
+import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
 })
-export  class ipInspectInspectService {
+export  class IpInspectInspectService {
     constructor ( public angularDataService: AngularDataService) {}
 
 
@@ -110,34 +113,41 @@ export  class ipInspectInspectService {
     //         return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
     //     });
 
-    //     if (dupExits) {
-    //         validation.validated = false;
-    //         let message = lang.TOOL_ALREADY_ENTERED_ERROR;
-    //         message = message.replace("%1%", toolNum);
-    //         message = message.replace("%2%", criteriaRow.critCode);
-    //         validation.message = message;
-    //         validation.askToContinue = false;
-    //         validation.toolNumDesc = "";
-    //         deferred.resolve(validation);
-    //     } else {
-    //         this.doToolValidation(toolNum, gageValidate, lang).then(result => {
-    //             deferred.resolve(result);
-    //         });
-    //     }
-    //     return deferred.promise;
-    // }
+    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
+        var deferred = this.$q.defer();
+        let validation: any = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+        });
 
-    // doToolValidation(toolNum, gageValidate, lang) {
-    //     //have to check later(arman)
-    //     return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( result => {
-    //         let message = lang[result.data.message] ? lang[result.data.message] : result.data.message;
-    //         return { "validated": result.data.validated, "message": message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
-    //     });
-    // }
+        if (dupExits) {
+            validation.validated = false;
+            let message = lang.TOOL_ALREADY_ENTERED_ERROR;
+            message = message.replace("%1%", toolNum);
+            message = message.replace("%2%", criteriaRow.critCode);
+            validation.message = message;
+            validation.askToContinue = false;
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else {
+            this.doToolValidation(toolNum, gageValidate, lang).then(result => {
+                deferred.resolve(result);
+            });
+        }
+        return deferred.promise;
+    }
+
+    doToolValidation(toolNum, gageValidate, lang) {
+        //have to check later(arman)
+        return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( result => {
+            let message = lang[result.message] ? lang[result.message] : result.message;
+            return { "validated": result.validated, "message": message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
+        });
+    }
 
     saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
         //add tool to grid.
-        let newTool: IpToolUsageDTO = {
+        let newTool:IpToolUsageDTO  = {
             "usageSn":             0,
             "ipsn":                ipsn,
             "toolNum":             toolNum.toolNum,
@@ -146,7 +156,7 @@ export  class ipInspectInspectService {
             "critType":            currentCriteriaRow.critType,
             "critSn":              currentCriteriaRow.critSN,
             "loginid":             loginId,
-            "dateUsed":            null,
+            "dateUsed":            0,
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",
@@ -197,266 +207,245 @@ export  class ipInspectInspectService {
         }
     }
 
-    getIpFaiColumns(lang, $scope, $compile) {
-        return [
+    getIpFaiColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn>  = [
             {
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption":   lang["PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption":   lang["PART_REVISION"]
             },
             {
                 "alignment": "center",
                 "dataField": 'supersededPartNumber',
-                "caption":   lang.SUPERSEDED_BY_PART_NUMBER
+                "caption":   lang["SUPERSEDED_BY_PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'supersededPartRevision',
-                "caption":   lang.SUPERSEDED_BY_PART_REVISION
+                "caption":   lang["SUPERSEDED_BY_PART_REVISION"]
             },
-            // {
-            //     alignment: "center", //workOrder
-            //     dataField: '',
-            //     caption: lang.
-            // },
             {
                 "alignment": "center", //Reactivate first article
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang["OPERATION_CODE"]
             },
-            // {
-            //     alignment: "center",//FactoryCode
-            //     dataField: '',
-            //     caption: lang.
-            // },
             {
                 "alignment": "center",
                 "dataField": 'firstDate',
                 "dataType":  'date',
-                "caption":   lang.DATE_OF_FIRST_ARTICLE_INSPECTION
+                "caption":   lang["DATE_OF_FIRST_ARTICLE_INSPECTION"]
             },
-            // {
-            //     alignment: "center",//REACTIVATE FIRST ARTICLE INSPECTION CHECK
-            //     dataField: '',
-            //     caption: lang.
-            // },
             {
                 "alignment": "center",
                 "dataField": 'reasonForReactivation',
-                "caption":   lang.REASON_FOR_REACTIVATE
+                "caption":   lang["REASON_FOR_REACTIVATE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption":   lang["REVISION"]
             },
             {
                 "alignment":    "center",
                 "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                "caption":      lang["REVISED_BY"],
+                "cellTemplate": "revisedByViewTemplate"
             },
             {
                 "alignment": "center",
                 "dataField": 'partType',
-                "caption":   lang.PART_TYPE
+                "caption":   lang["PART_TYPE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'faiType',
-                "caption":   lang.FAI_TYPE
+                "caption":   lang["FAI_TYPE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang.REASON_FOR_PARTIAL
+                "caption":   lang["REASON_FOR_PARTIAL"]
             },
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption":   lang["SERIAL_NUMBER"]
             },
             {
                 "alignment":    "center",
                 "dataField":    'reviewedBy',
-                "caption":      lang.REVIEWED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.reviewedBy) {
-                        container.append(`${options.data.reviewedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                "caption":      lang["REVIEWED_BY"],
+                "cellTemplate": "reviewedByViewTemplate"
             },
             {
                 "alignment": "center",
                 "dataField": 'reviewDate',
-                "caption":   lang.REVIEWED_DATE
+                "caption":   lang["REVIEWED_DATE"]
             },
-            // {
-            //     alignment: "center", //FAI_SUPPLIER_CODE
-            //     dataField: '',
-            //     caption: lang.
-            // },
             {
                 "alignment": "center",
                 "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
+                "caption":   lang["PO_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang.SEQUENCE_NUMBER
+                "caption":   lang["SEQUENCE_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'faiComplete',
-                "caption":   lang.FIRST_ARTICLE_INSPECTION_COMPLETE
+                "caption":   lang["FIRST_ARTICLE_INSPECTION_COMPLETE"]
             },
             {
                 "alignment":    "center",
                 "dataField":    'completedBy',
-                "caption":      lang.COMPLETED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.completedBy) {
-                        container.append(`${options.data.completedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                "caption":      lang["COMPLETED_BY"],
+                "cellTemplate": "completedByViewTemplate"
             },
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
                 "dataType":  'date',
-                "caption":   lang.DATE_COMPLETED
+                "caption":   lang["DATE_COMPLETED"]
             },
             {
                 "alignment": "center",
                 "dataField": 'hardCopy',
-                "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE
+                "caption":   lang["HARD_COPY_PRINTOUT_ON_FILE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'designChange',
-                "caption":   lang.DESIGN_CHANGE
+                "caption":   lang["DESIGN_CHANGE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'configEffectiveDate',
-                "caption":   lang.CONFIGURATION_EFFECTIVE_DATE
+                "caption":   lang["CONFIGURATION_EFFECTIVE_DATE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgSources',
-                "caption":   lang.MANUFACTURING_SOURCES
+                "caption":   lang["MANUFACTURING_SOURCES"]
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgProcesses',
-                "caption":   lang.MANUFACTURING_PROCESSES
+                "caption":   lang["MANUFACTURING_PROCESSES"]
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgInspMethods',
-                "caption":   lang.MANUFACTURING_INSPECTION_METHODS
+                "caption":   lang["MANUFACTURING_INSPECTION_METHODS"]
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgLocation',
-                "caption":   lang.MANUFACTURING_LOCATION
+                "caption":   lang["MANUFACTURING_LOCATION"]
             },
             {
                 "alignment": "center",
                 "dataField": 'toolingMaterials',
-                "caption":   lang.TOOLING_MATERIALS
+                "caption":   lang["TOOLING_MATERIALS"]
             },
             {
                 "alignment": "center",
                 "dataField": 'naturalManMadeEvent',
-                "caption":   lang.NATURAL_MAN_MADE_EVENT
+                "caption":   lang["NATURAL_MAN_MADE_EVENT"]
             },
             {
                 "alignment": "center",
                 "dataField": 'productionLapse',
-                "caption":   lang.PRODUCTION_LAPSE
+                "caption":   lang["PRODUCTION_LAPSE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'faiOther',
-                "caption":   lang.OTHER
+                "caption":   lang["OTHER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'customerApprovalReq',
-                "caption":   lang.CUSTOMER_APPROVAL_REQUIRED
+                "caption":   lang["CUSTOMER_APPROVAL_REQUIRED"]
             },
             {
                 "alignment": "center",
                 "dataField": 'customerEngEval',
-                "caption":   lang.CUSTOMER_ENGINEERING_EVALUATION
+                "caption":   lang["CUSTOMER_ENGINEERING_EVALUATION"]
             },
             {
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
-                "caption":   lang.CUSTOMER_OVERSIGHT_REQUIRED
+                "caption":   lang["CUSTOMER_OVERSIGHT_REQUIRED"]
             },
         ];
+      return columns;
     }
 
-    getIpToolUsageColumns(lang, $scope, $compile) {
+    getIpToolUsageColumns(lang) {
         return [
             {
                 "alignment":    "center",
                 "allowEditing": false,
-                "caption":      lang.TOOL_NUMBER,
+                "caption":      lang["TOOL_NUMBER"],
                 "dataField":    'toolNum'
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "caption":      lang.DESCRIPTION,
+                "caption":      lang["DESCRIPTION"],
                 "dataField":    'toolNumDesc'
             }
         ];
+
     }
 
-    getIpInspectInspectionColumns(lang, ipType, ipRec, ipPwadmin, $scope, $compile, thisScope) {
+    getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self){
         return [
             {
                 "alignment":    "center",
                 "dataField":    'critCode',
-                "caption":      lang.CRITERIA_CODE,
+                "caption":      lang["CRITERIA_CODE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'critDesc',
-                "caption":      lang.DESCRIPTION,
+                "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'serialNumber',
-                "caption":      lang.SERIAL_NUMBER,
+                "caption":      lang["SERIAL_NUMBER"],
                 "visible":      ipRec.isSerialized == 'T' ? true : false,
-                "cellTemplate": function (container, options) {
+                "lookup": {
+                    "dataSource": (options) => {
+                        let serialList = lodash.cloneDeep(self.inspectionData.serialList);
+                        serialList.push({ "serialNum": '' });
+                        let dataSourceConfiguration = {
+                            "store": serialList
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'serialNum',
+                    "displayExpr": 'serialNum'
+                },
+                "cellTemplate":  (container, options) => {
                     container[0].innerText = options.data.serialNumber ? options.data.serialNumber : "";
                 }
             },
             {
                 "alignment": "center",
                 "dataField": 'piece',
-                "caption":   lang.PIECE,
+                "caption":   lang["PIECE"],
                 //allowEditing: false,
                 //cssClass: 'readonly',
             },
@@ -464,33 +453,21 @@ export  class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "dataType":     'string',
-                "caption":      lang.VARIABLE_ACTUAL,
-                "cellTemplate": function (container, options) {
-                    if (options.data.measure) {
-                        container.append(`${options.data.measure} `);
-                    } else {
-                        container.append(`${""} `);
-                    }
-                    if (options.data.measurementType == 'A') {
-                        container.addClass('readonly');
-                    } else if (options.data.measurementType == 'V') {
-                        if (options.data.toleranceType == 'P' && !thisScope.isNullOrEmptyString(options.data.charDimProperties)) {
-                            container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)($scope));
-                        }
-                        if (options.data.measure !== null && options.data.measure !== undefined) {
-                            if (!options.data.isMeasurementFailed) {
-                                container.addClass('tip-green-background');
-                            } else {
-                                container.addClass('tip-red-background');
-                            }
-                        }
-                    }
-                }
+                "caption":      lang["VARIABLE_ACTUAL"],
+                "cellTemplate": "variableActualViewTemplate"
             },
             {
                 "alignment":    "center",
                 "dataField":    'attribute',
-                "caption":      lang.PASS_FAIL,
+                "caption":      lang["PASS_FAIL"],
+                "lookup": {
+                    "dataSource": [
+                        { "key": 'PASS', "value": 'PASS' },
+                        { "key": 'FAIL', "value": 'FAIL' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                },
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.attribute;
                     if (options.data.attribute == 'PASS') {
@@ -503,7 +480,7 @@ export  class ipInspectInspectService {
             {
                 "alignment":          "center",
                 "dataField":          'faiComplete',
-                "caption":            lang.FAI_COMPLETE,
+                "caption":            lang["FAI_COMPLETE"],
                 "visible":            ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
                 "allowEditing":       true,
                 "dataType":           'boolean',
@@ -545,35 +522,35 @@ export  class ipInspectInspectService {
             {
                 "alignment":    "center",
                 "dataField":    'sampleSize',
-                "caption":      lang.SAMPLE_SIZE,
+                "caption":      lang["SAMPLE_SIZE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'specMin',
-                "caption":      lang.MIN,
+                "caption":      lang["MIN"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'specMax',
-                "caption":      lang.MAX,
+                "caption":      lang["MAX"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'target',
-                "caption":      lang.TARGET,
+                "caption":      lang["TARGET"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'passQty',
-                "caption":      lang.PASS_QUANTITY,
+                "caption":      lang["PASS_QUANTITY"],
                 "allowEditing": true,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.passQty;
@@ -586,7 +563,7 @@ export  class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'failQty',
                 "allowEditing": true,
-                "caption":      lang.FAIL_QUANTITY,
+                "caption":      lang["FAIL_QUANTITY"],
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.failQty;
                     // if (options.data.failQty > 0) {
@@ -597,7 +574,19 @@ export  class ipInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'operationStatus',
-                "caption":   lang.CRITERIA_STATUS,
+                "caption":   lang["CRITERIA_STATUS"],
+                "lookup": {
+                    "dataSource": (options) => {
+                        let gOperationStatusList = lodash.cloneDeep(self.inspectionData.gOperationStatusList);
+                        gOperationStatusList.push({ "statusCode": '' });
+                        let dataSourceConfiguration = {
+                            "store": gOperationStatusList
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'statusCode',
+                    "displayExpr": 'statusCode'
+                },
                 // "cellTemplate": function (container, options) {
                 //     if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
                 //         container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
@@ -610,12 +599,28 @@ export  class ipInspectInspectService {
                 "id":           'defectCode',
                 "alignment":    "center",
                 "dataField":    'defectCode',
-                "caption":      lang.DEFECT_CODE,
+                "caption":      lang["DEFECT_CODE"],
                 "visible":      (ipType.allowDefectCode == 'T') ? true : false,
                 "allowEditing": (ipType.allowDefectCode == "T") ? true : false,
+                "lookup": {
+                    "dataSource": (options) => {
+                        let defectCodeList = lodash.cloneDeep(self.inspectionData.defectCodeList);
+                        defectCodeList.push({ "defectCode": '' });
+                        let dataSourceConfiguration = {
+                            "store": defectCodeList
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'defectCode',
+                    "displayExpr": (item) => {
+                        if (item) {
+                            return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
+                        }
+                    }
+                },
                 "cellTemplate": (container, options) => {
                     if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
-                        container[0].innerText = options.data.defectCode ? thisScope.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
+                        container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
                         container[0].innerText = '';
                     }
@@ -625,8 +630,8 @@ export  class ipInspectInspectService {
                 "id":           'dataCollection',
                 "alignment":    'center',
                 "dataField":    'dataCollection',
-                "caption":      lang.DATA_COLLECTION,
-                "cellTemplate": function (container, options) {
+                "caption":      lang["DATA_COLLECTION"],
+                "cellTemplate":  (container, options) => {
                     container[0].innerText = options.data.dataCollection;
                     if (options.data.measurementType == 'V'
                             && options.data.toleranceType == 'A'
@@ -643,7 +648,7 @@ export  class ipInspectInspectService {
                 "alignment": 'center',
                 "dataField": 'dateCapture',
                 "dataType":  'date',
-                "caption":   lang.DATE_CAPTURE
+                "caption":   lang["DATE_CAPTURE"]
             },
             // {
             //     alignment: "center",
@@ -654,28 +659,28 @@ export  class ipInspectInspectService {
             {
                 "alignment":    "center",
                 "dataField":    'defectLocation',
-                "caption":      lang.DEFECT_LOCATION,
+                "caption":      lang["DEFECT_LOCATION"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'classification',
-                "caption":      lang.CLASSIFICATION_CODE,
+                "caption":      lang["CLASSIFICATION_CODE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'skillLevel',
-                "caption":      lang.SKILL_LEVEL,
+                "caption":      lang["SKILL_LEVEL"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'critType',
-                "caption":      lang.CRITERIA_TYPE,
+                "caption":      lang["CRITERIA_TYPE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
@@ -683,7 +688,7 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'kCriterion',
-                "caption":      lang.K_CRITERION,
+                "caption":      lang["K_CRITERION"],
                 "cssClass":     'readonly',
                 "allowEditing": false
             },
@@ -691,7 +696,7 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'fCriterion',
-                "caption":      lang.F_CRITERION,
+                "caption":      lang["F_CRITERION"],
                 "cssClass":     'readonly',
                 "allowEditing": false
             },
@@ -699,7 +704,7 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'kQualityIndex',
-                "caption":      lang.K_QUALITY_INDEX,
+                "caption":      lang["K_QUALITY_INDEX"],
                 "cssClass":     'readonly',
                 "allowEditing": false
             },
@@ -707,7 +712,7 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'fValue',
-                "caption":      lang.F_VALUE,
+                "caption":      lang["F_VALUE"],
                 "cssClass":     'readonly',
                 "allowEditing": false
             },
@@ -716,10 +721,10 @@ export  class ipInspectInspectService {
                 "minWidth":           '100',
                 "dataField":          'critIs100PctRequired',
                 "dataType":           'boolean',
-                "caption":            lang.CRIT_IS_100_PCT_REQUIRED,
+                "caption":            lang["CRIT_IS_100_PCT_REQUIRED"],
                 "cssClass":           'readonly',
                 "allowEditing":       false,
-                "calculateCellValue": function (data) {
+                "calculateCellValue":  (data) => {
                     let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
                     return cellvalue;
                 }
@@ -728,7 +733,7 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'units2',
-                "caption":      lang.UOM,
+                "caption":      lang["UOM"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
@@ -736,7 +741,7 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'minimumDecimalPrecision',
-                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
@@ -744,15 +749,15 @@ export  class ipInspectInspectService {
                 "alignment":    'center',
                 "minWidth":     '100',
                 "dataField":    'measurementType',
-                "caption":      lang.AV_TYPE,
+                "caption":      lang["AV_TYPE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'gdtPrimary',
-                "caption":      lang.GDT,
-                "cellTemplate": function (cellElement, cellInfo) {
+                "caption":      lang["GDT"],
+                "cellTemplate": (cellElement, cellInfo) => {
                     cellElement.append("<div>" + cellInfo.text + "</div>")
                         .css("font-family", "verisurfgdt");
                 },
@@ -762,47 +767,67 @@ export  class ipInspectInspectService {
             {
                 "alignment":    'center',
                 "dataField":    'gdtDescription',
-                "caption":      lang.GDT_DESC,
+                "caption":      lang["GDT_DESC"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'negativeTolerance',
-                "caption":      lang.NEGATIVE_TOLERANCE,
+                "caption":      lang["NEGATIVE_TOLERANCE"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'bilateralTolerance',
-                "caption":      lang.BILETERAL_TOLERANCE,
+                "caption":      lang["BILETERAL_TOLERANCE"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'positiveTolerance',
-                "caption":      lang.POSITIVE_TOLERANCE,
+                "caption":      lang["POSITIVE_TOLERANCE"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'toleranceType',
-                "caption":      lang.TOLERANCE_CONTROL,
+                "caption":      lang["TOLERANCE_CONTROL"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment": "center",
                 "dataField": 'actionCode',
-                "caption":   lang.ACTION,
+                "caption":   lang["ACTION"],
+                "lookup": {
+                    "dataSource": (options) => {
+                        let dataSourceConfiguration = {
+                            "store": self.actionList ? self.actionList : []
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'actionCode',
+                    "displayExpr": 'actionCode'
+                },
             },
             {
                 "alignment": "center",
                 "dataField": 'findingCode',
-                "caption":   lang.FINDING,
+                "caption": lang["FINDING"],
+                "lookup": {
+                    "dataSource":  (options) => {
+                        let dataSourceConfiguration = {
+                            "store": self.findingList ? self.findingList : []
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr": 'findingCode',
+                    "displayExpr": 'findingCode'
+                }
             }
         ];
     }
@@ -812,54 +837,56 @@ export  class ipInspectInspectService {
     // }
 
     ipInspectionSave(request: SaveInspectionRowRequestDTO) {
-        this.angularDataService.ipInspectionSave(request).pipe(
+        return this.angularDataService.ipInspectionSave(request).pipe(
             map(response => response.body)
         );
     }
 
     getSingleCommonCriteriaLookup(params: SingleCommonCriteriaLookupRequestDTO) {
         //return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
-        this.angularDataService.getSingleCommonCriteriaLookup(params).pipe(
+        return this.angularDataService.getSingleCommonCriteriaLookup(params).pipe(
             map(response => response.body)
         );
     }
 
     setInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
        // return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
-        this.angularDataService.setInsertCommonCriteria(params).pipe(
+        return this.angularDataService.setInsertCommonCriteria(params).pipe(
             map(response => response.body)
         );
     }
 
     addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
        // return this.dataService.addIpCommonCriteria(params).then(result => result.data);
-        this.angularDataService.addIpCommonCriteria(params).pipe(
+        return this.angularDataService.addIpCommonCriteria(params).pipe(
             map(response => response.body)
         );
     }
 
     findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
         //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
-        this.angularDataService.findCommonCriteriaIpList(params);
+        return this.angularDataService.findCommonCriteriaIpList(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
         //return this.dataService.getCustomDataCalcRunTimeData( params ).then(result => result.data);
-        this.angularDataService.getCustomDataCalcRunTimeData(params).pipe(
+        return this.angularDataService.getCustomDataCalcRunTimeData(params).pipe(
             map(response => response.body)
         );
     }
 
     saveIpNumCustomDataCalcHist(params: SaveIpNumCustDataCalcHistRequestDTO) {
         //return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
-        this.angularDataService.saveIpNumCustomDataCalcHist(params).pipe(
+        return this.angularDataService.saveIpNumCustomDataCalcHist(params).pipe(
             map(response => response.body)
         );
     }
 
     modifyBlankIpCriteria(params: IpBlankCritRequestDTO) {
         //return this.dataService.modifyBlankIpCriteria(params).then(result => result.data);
-        this.angularDataService.modifyBlankIpCriteria(params).pipe(
+        return this.angularDataService.modifyBlankIpCriteria(params).pipe(
             map(response => response.body)
         );
     }

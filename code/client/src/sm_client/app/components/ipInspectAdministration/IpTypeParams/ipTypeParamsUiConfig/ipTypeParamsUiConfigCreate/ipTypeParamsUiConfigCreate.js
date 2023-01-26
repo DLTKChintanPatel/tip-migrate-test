@@ -4,7 +4,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import ipInspectCreateUiService from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.svc';
+import ipInspectCreateUiService from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.service';
 import controller from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.controller';
 import template from '../../../../ipInspect/ipInspectCreateUi/ipInspectCreateUi.html-modified.js';
 

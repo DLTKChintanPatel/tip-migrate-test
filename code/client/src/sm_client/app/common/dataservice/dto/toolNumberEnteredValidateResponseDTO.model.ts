@@ -4,4 +4,5 @@ export interface ToolNumberEnteredValidateResponseDTO extends BaseDTO {
     toolNumDesc?: string;
     validated?: boolean;
     askToContinue?: boolean;
+    message:string;
 }

@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 
 import ipTypeListComponent from '../../../ipInspect/ipTypeList/ipTypeList.component';
-import ipTypeListService from '../../../ipInspect/ipTypeList/ipTypeList.svc';
+import ipTypeListService from '../../../ipInspect/ipTypeList/ipTypeList.service';
 
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
 import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html-modified.js';

@@ -6,6 +6,8 @@ import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/iPInspect
 import {map} from "rxjs/operators";
 import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 import {Injectable} from "@angular/core";
+import {IpInspectDomain} from "../ipInspect.domain";
+import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
 @Injectable({
     providedIn: 'root',
 })
@@ -20,14 +22,14 @@ export class IpInspectIdentService {
         );
     }
 
-    defaultUiFieldsCrit (self) {
+    defaultUiFieldsCrit (isInitiating: boolean,domain: IpInspectDomain , isSerialized  ) {
         let criticalView = [
             {
                 "id":                "typeCode",
-                "elementType":       self.isInitiating ? "input" : "dropdownOper",
+                "elementType":       isInitiating ? "input" : "dropdownOper",
                 "displayLabelID":    "IP_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        self.isInitiating ? true : false,
+                "isReadOnly":        isInitiating ? true : false,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "newRec",
@@ -40,7 +42,7 @@ export class IpInspectIdentService {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     (this.locus && this.locus == "SFE") ? self.isSerialized() : false,
+                "isReadOnly":     (domain && domain.locus && domain.locus == "SFE") ? isSerialized() : false,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -309,7 +311,7 @@ export class IpInspectIdentService {
         return criticalView;
     }
 
-    defaultUiFieldsAdmin(self) {
+    defaultUiFieldsAdmin(iptypeparamsdomain: IpTypeParamsDomain) {
         let adminDrawerView = [
             {
                 "id":             "ipsn",
@@ -517,7 +519,7 @@ export class IpInspectIdentService {
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "dateInsp",
                 "ngChangeEventName":       "valChanged",
-                "isLockIconVisible":       !(self.iptypeparamsdomain && self.iptypeparamsdomain.showIpTypeHistory),
+                "isLockIconVisible":       !(iptypeparamsdomain && iptypeparamsdomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
