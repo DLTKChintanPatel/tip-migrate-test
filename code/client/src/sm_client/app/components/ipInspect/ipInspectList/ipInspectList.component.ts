@@ -67,6 +67,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     goingToStateParam: any;
     standardAuditObjectiveAttachSettings: any;
     findFormLoaded: any;
+    pivotGridHelper: TipPivotGridHelper;
+    pivotGridDataSource: PivotGridDataSource;
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlForm.componentSetter(element);
     }
@@ -78,7 +80,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
         public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService, 
         public notificationService: NotificationService) {
-		super('ipInspectList', domain, ipTypeParamsDomain, tipSharedService, notificationService, ipInspectService);
+		super('ipInspectList', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -105,8 +107,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.loadPivotGrid = true;
         this.pivotGridContainer = this.enums.IP_INSPECT_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
-
-        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams) {
+        
+        if (this.tipSharedService.stateInfoService.stateInfo?.currentStateParams) {
             this.passedQuery = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
         }
 
@@ -219,11 +221,11 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     ngAfterViewInit(): void {
-        
+        this.findFormLoaded["pivotGrid"] = true;
     }
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
     activate () {
@@ -271,10 +273,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     });
                     break;
                 } else {
-                    super.cleanup();
+                    super.cleanup(eventType, transitionInfo);
                     this.domain.alreadyWarnedForClockOn = false;
                     $log.info( "goingtostate=", this.goingToStateWithoutSaving );
-                    doLogout = false;
                 }
                 break;
             }

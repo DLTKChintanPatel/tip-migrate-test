@@ -24,7 +24,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
 
     constructor ( public ipTypeListService: IpTypeListService, public notificationService: NotificationService,
                   public ipInspectService: IpInspectService, public ipinspectdomain: IpInspectDomain, tipSharedService: TipSharedService, public ipTypeParamsDomain: IpTypeParamsDomain) {
-        super( 'ipTypeList', ipinspectdomain, tipSharedService,notificationService, ipInspectService, ipTypeParamsDomain );
+        super( 'ipTypeList', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, );
 
         this.ipTypeListService = ipTypeListService;
 

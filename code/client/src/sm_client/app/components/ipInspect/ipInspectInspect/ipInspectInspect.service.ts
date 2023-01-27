@@ -867,9 +867,7 @@ export  class IpInspectInspectService {
 
     findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
         //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
-        return this.angularDataService.findCommonCriteriaIpList(params).pipe(
-            map(response => response.body)
-        );
+        return this.angularDataService.findCommonCriteriaIpList(params);
     }
 
     getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {

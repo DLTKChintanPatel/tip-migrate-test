@@ -2,7 +2,7 @@ import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
-import IpInspectDomain from "./ipInspect.domain";
+import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
 import $log from 'hlog';
 import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -26,7 +26,6 @@ import {firstValueFrom} from "../../utils/observableUtils";
 import {IpFirstReceipt} from "../../common/dataservice/domain/ipFirstReceipt.model";
 import {IpSkipLot} from "../../common/dataservice/domain/ipSkipLot.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { showModal } from "../../utils/htmlComponentUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
     
@@ -34,7 +33,6 @@ export class IpInspectCommonController extends BaseComponentController {
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
     myType: any;
     newRec: any;
-    isSerialized:boolean;
     isInitiating: boolean;
     hasCustomElement: boolean;
     validData:boolean;
@@ -52,13 +50,12 @@ export class IpInspectCommonController extends BaseComponentController {
     validatingSKillLevelValueSn:any;
     allCreateAttachmentBarSettings: TipAttachmentSettings[];
     ipType: any;
-clockStatePromise: any;
+    clockStatePromise: any;
     //traceable modal
     traceabilityTitle: string;
     ipTraceGridData: any[];
     dateCode: string;
     unassigned: string[];
-    isSerialized:boolean;
     lotCode: string;
     heatCode: string;
     ipTraceGridContainer: string;
@@ -82,18 +79,14 @@ clockStatePromise: any;
     banner: string;
     ipSkipLotRecord: IpSkipLot;
     ipSkipLotRecordActual: IpSkipLot;
-    @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
-    @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
-    @ViewChild('historyModal') historyModal: ElementRef;
-    @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
-constructor(public name: string, public domain: IpInspectDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public ipInspectService: IpInspectService, public ipTypeParamsDomain: IpTypeParamsDomain) {
+    constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService, 
+        public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
 
-			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
-        // if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
-        //     this.scope.$emit('SFE_SPLITTER_LOAD');
-        // }
+        if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
+            tipSharedService.rootScope.$broadCast('SFE_SPLITTER_LOAD');
+        }
 	}
 
 
@@ -923,7 +916,8 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
                         transitionInfo.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        doLogout = false;
                         break;
                     }
                 }
@@ -936,7 +930,6 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
-                doLogout = false;
                 break;
             }
             case "tip:download":
@@ -954,7 +947,6 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
                     this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
-                doLogout = false;
                 break;
         }
         return doLogout;
@@ -1107,7 +1099,7 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
 
     traceability () {
         this.tipSharedService.rootScope.$broadCast("TRACEABILITY_CLICK");
-        showModal(this.ipTraceabilityModal.nativeElement);
+        showModal(this.domain.ipTraceabilityModal.nativeElement);
     }
 
     isSerialized () {
@@ -1199,7 +1191,7 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
                 this.newRec.lotQty = this.domain.ipDto.serialList.length;
             }
             $log.info( "serialList: ", this.domain.ipDto.serialList );
-            hideModal(this.ipTraceabilityModal.nativeElement);
+            hideModal(this.domain.ipTraceabilityModal.nativeElement);
             if (this.workOrderLotInteg) {
                 this.workOrderLotInteg = false;
                 this.saveNewIpRecord();
@@ -1313,7 +1305,7 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
         }
         Promise.all(promises).then( () => {
             if ( this.displayIPInspectList || this.displayNCList ) {
-                showModal(this.historyModal.nativeElement);
+                showModal(this.domain.historyModal.nativeElement);
             } else {
                 this.navigateToTab();
             }
@@ -1561,7 +1553,7 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
                             }
                         } else {
                             this.domain.ipDto.userAcceptedWarnings = [];
-                            hideModal(this.ipCreateModal.nativeElement);
+                            hideModal(this.domain.ipCreateModal.nativeElement);
 
                             if (data.ipRec) {
                                 if (this.domain.externalDomain) {
@@ -1808,7 +1800,7 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
                     this.ipSkipLotRecordActual = lodash.cloneDeep(data.ipSkipLotRecord);
                     this.ipSkipLotRecord.lastSkipDate = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
                     this.ipSkipLotRecord.lastInspection = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
-                    showModal(this.ipSkipLotModal.nativeElement);
+                    showModal(this.domain.ipSkipLotModal.nativeElement);
                 } else {
                     this.domain.isSkipDone = true;
                     this.continueSaveNewIpRecord();
@@ -1840,4 +1832,33 @@ constructor(public name: string, public domain: IpInspectDomain, public tipShare
         this.ipTraceGridData.splice( idx, 1 );
         dataGrid.refresh();
     }
+
+    getClockState () {
+        this.clockStatePromise = this.ipInspectService.getSfeClockState().subscribe( data => {
+            $log.info( 'getClockState: ', data );
+            if ( data.message ) {
+                let ipInspectMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.externalDomain.sfeClockState = data.clock;
+            }
+        } );
+    }
+
+    updateCustomElementValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (var key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    if ( self.name == "ipInspectIdent") {
+                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
 }

@@ -69,8 +69,8 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
     ipType: any;
-    inspectDetails: IPInspectionResponseDTO;
-    origDetails: IPInspectionResponseDTO;
+    inspectDetails: IPInspectionResponseDTOExtended;
+    origDetails: IPInspectionResponseDTOExtended;
     ipSelectRow: any;
     ipInspectListGridData: any[];
     flagChange: boolean;
@@ -144,9 +144,11 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     savedDataConfirmMsgs: Array<string>[];
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
-    ipTraceabilityModal: ElementRef;
     assigned: string[];
     unassigned: string[];
+    savedDataWarningMsgs: any[];
+    focusId: string;
+    ipDtoOrig: any;
 
     itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     preventIPInspectionCreation: boolean;
@@ -155,6 +157,10 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     sfeOperation: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
+    ipSkipLotModal: ElementRef;
+    ipCreateModal: ElementRef;
+    historyModal: ElementRef;
+    ipTraceabilityModal: ElementRef;
 
     constructor () {
         super();

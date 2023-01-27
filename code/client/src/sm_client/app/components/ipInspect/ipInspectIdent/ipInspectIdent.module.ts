@@ -28,6 +28,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 
 
 
@@ -36,6 +37,7 @@ import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
+        GridModule,
         UIRouterModule.forChild({
             states: [
                 IpInspectIdentState

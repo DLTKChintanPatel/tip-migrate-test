@@ -183,8 +183,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     revisedByLabelElement:TipQaUiElement;
     dateRevisedLabelElement:TipQaUiElement;
     viewlooker: TipQaUiElement[];
-    constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain,public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-       super( 'ipInspectIdent', domain, ipTypeParamsDomain, tipSharedService, notificationService, ipInspectService);
+    constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
+       super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
         this.name = "ipInspectIdent";
         this.domain = domain;
         this.ipIdentService = ipInspectIdentService;
@@ -329,7 +329,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateIpType() {
-        this.updateCustomElementValidations();
+        this.updateCustomElementValidations(this);
         this.ipTypeParamsDomain.selectedListRow.pnValidate = this.lookUpUIElementById["partNumber"].validationType;
         this.ipTypeParamsDomain.selectedListRow.editPn = this.lookUpUIElementById["partNumber"].isLocked ? "T" : "F";
         this.ipTypeParamsDomain.selectedListRow.commCodeValidate = this.lookUpUIElementById["commRefNum"].validationType;
@@ -1386,7 +1386,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     initUISortingOptions () {
-        let self = this;
         $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
             "stop":        () => {
@@ -1401,12 +1400,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             "stop": () => {
                 this.updateIpType();
             },
-            "update":  (  e,ui) => {
+            "update":  (ui) => {
                // to do(arman)
-                if ( !ui.item.sortable.received &&
-                    ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
-                    ui.item.sortable.model.isRequired ) {
-                    ui.item.sortable.cancel();
+                if ( !ui.received &&
+                    ui.source[0] !== ui.droptarget[0] &&
+                    ui.model.isRequired ) {
+                    ui.cancel();
                 }
                 if (this.receiving) {
                     this.criticalView.map((i) => {
@@ -2322,7 +2321,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //to do(arman)
-                this.updateAmType(this);
+                // this.updateAmType(this);
             };
         }
 

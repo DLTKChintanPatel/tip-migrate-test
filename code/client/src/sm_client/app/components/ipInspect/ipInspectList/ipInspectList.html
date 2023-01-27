@@ -67,14 +67,15 @@
     ng-if= "findFormLoaded.pivotGrid && loadPivotGrid">
 </tip-pivot-grid> -->
 
-<tip-pivot-grid
-    [pivotGridContainer]="pivotGridConfig.pivotgridcontainer"
-    [stateGenericName]="pivotGridConfig.stategenericname"
-    [pivotGridConfig]="pivotGridConfig"
-    [results]="pivotDataSource"
-    [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]"
-    *ngIf= "findFormLoaded.pivotGrid && loadPivotGrid">
-</tip-pivot-grid>
+<!-- <div *ngIf="findFormLoaded.pivotGrid && loadPivotGrid">
+    <tip-pivot-grid
+        [pivotGridContainer]="pivotGridContainer"
+        [stateGenericName]="pivotGridGenericName"
+        [pivotGridConfig]="pivotGridConfig"
+        [results]="pivotGridDataSource"
+        [pivotGridHelper]="pivotGridHelper"
+        [lang]="vari[0]">
+    </tip-pivot-grid>
+</div> -->
 
 <!-- <itemmastercontrolform lang="vari[0]" pagescope="vm" style="z-index: 1070;"></itemmastercontrolform> -->

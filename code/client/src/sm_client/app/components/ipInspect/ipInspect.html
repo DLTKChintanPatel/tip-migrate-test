@@ -303,36 +303,36 @@
 
 <tip-part-number-find-form [lang]="vari[0]" style="z-index: 1090;"></tip-part-number-find-form>
 
-<tip-part-group-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-part-group-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partGroup" style="z-index: 1090;"></tip-part-group-find-form>
 
-<tip-commodity-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-commodity-find-form>
+<tip-commodity-find-form [lang]="vari[0]" *ngIf="findFormLoaded.commodity" style="z-index: 1090;"></tip-commodity-find-form>
 
-<tip-factory-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-factory-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="findFormLoaded.factory" style="z-index: 1090;"></tip-factory-find-form>
 
-<tip-location-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.location" style="z-index: 1090;"></tip-location-find-form>
 
-<tip-project-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-project-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoaded.project" style="z-index: 1090;"></tip-project-find-form>
 
-<tip-work-order-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workOrder" style="z-index: 1090;"></tip-work-order-find-form>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" style="z-index: 1090;"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="findFormLoaded.operation" style="z-index: 1090;"></tip-operation-find-form>
 
-<tip-work-center-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-work-center-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" style="z-index: 1090;"></tip-work-center-find-form>
 
-<tip-program-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-program-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoaded.program" style="z-index: 1090;"></tip-program-find-form>
 
-<tip-contract-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-contract-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoaded.contract" style="z-index: 1090;"></tip-contract-find-form>
 
-<tip-warehouse-find-form [lang]="vari[0]"  style="z-index: 1090;"></tip-warehouse-find-form>
+<tip-warehouse-find-form [lang]="vari[0]" *ngIf="findFormLoaded.warehouse" style="z-index: 1090;"></tip-warehouse-find-form>
 
-<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;"></tip-two-pane-form>
+<tip-two-pane-form [lang]="vari[0]" *ngIf="findFormLoaded.twoPane" style="z-index: 1090;"></tip-two-pane-form>
 
 <tip-step-order-find-form [lang]="vari[0]"  *ngIf="findFormLoaded.stepOrder"></tip-step-order-find-form>
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
 <!-- Process Code find Form -->
-<tip-process-find-form [lang]="vari[0]" ></tip-process-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="findFormLoaded.processCode"></tip-process-find-form>
 
 <!-- General warning modal -->
 <!-- <div class="modal2" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -875,7 +875,7 @@
 
 <tip-email-report [vari]="vari"></tip-email-report>
 
-<nc-work-flow-hold-status-prompt [lang]="vari[0]" ></nc-work-flow-hold-status-prompt>
+<nc-work-flow-hold-status-prompt [lang]="vari" ></nc-work-flow-hold-status-prompt>
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginid" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>

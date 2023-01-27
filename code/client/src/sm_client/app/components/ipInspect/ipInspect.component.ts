@@ -59,7 +59,7 @@ import { IpCustomDataGetRequestDTO } from '../../common/dataservice/dto/ipCustom
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
   })
-export class IpInspectComponent extends IpInspectCommonController  implements OnInit, OnDestroy {
+export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     performNextOperation: any;
@@ -162,16 +162,16 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     keyDataGridConfig: TipGridConfig<any>;
 
 
-    // @ViewChild('historyModal') historyModal: ElementRef;
+    @ViewChild('historyModal') historyModal: ElementRef;
     @ViewChild('inspectionProcessCodeModal') inspectionProcessCodeModal: ElementRef;
-    // @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
+    @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
     @ViewChild('ipInspectWarnWithGrid') ipInspectWarnWithGrid: ElementRef;
-    // @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
+    @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
     @ViewChild('traceBySerial') traceBySerial: ElementRef;
     @ViewChild('warningMessForSerialModal') warningMessForSerialModal: ElementRef;
     @ViewChild('processReport') processReportModal: ElementRef;
     @ViewChild('modifyKeyDataModal') modifyKeyDataModal: ElementRef;
-    // @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
+    @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipTwoPaneFormComponent) twoPaneForm: TipTwoPaneFormComponent;
@@ -247,9 +247,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     scrapStatusBySerial: Map<String, Boolean>;
 
 
-    constructor(public domain: IpInspectDomain, public tipSharedService: TipSharedService, public ipInspectService: IpInspectService,
-        public ipTypeParamsDomain: IpTypeParamsDomain, public notificationService: NotificationService,) {
-		super('ipInspect', domain, ipTypeParamsDomain, tipSharedService, notificationService, ipInspectService);
+    constructor(public domain: IpInspectDomain, public ipInspectService: IpInspectService,
+        public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,) {
+		super('ipInspect', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -259,6 +259,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     ngOnInit(): void {
         super.onInit();
+        this.newRec = {};
+        this.domain.ipPwadmin = {};
+        this.ipSkipLotRecord = {};
         this.incompleteOpCodeGridId = "incompOpGridContainerIpInspect";
         this.performNextOperation = null;
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
@@ -270,7 +273,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.showIpInspectHeader = true;
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
-        this.domain.isShopFloorIP = ( this.stateInfoService.getCurrentState().current.name.includes( 'shopfloorexecution' ) );
+        this.domain.isShopFloorIP = ( this.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
         this.domain.IPAccess = this.isDisabledFromSFE() ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
@@ -279,8 +282,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.showLimitedRecord = true;
         this.domain.allAttachmentBarSettings = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
-        this.newRec = {};
-        this.domain.ipPwadmin = {};
+        
         // this.aa = true;
         this.setFlagOfIpCreationValidation(true);
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -361,6 +363,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], isSerializedData );
             this.ipTraceGridData = this.domain.ipDto && this.domain.ipDto.serialList ? lodash.cloneDeep( this.domain.ipDto.serialList ) : [];
 		});
+    }
+
+    ngAfterViewInit(): void {
+        this.domain.historyModal = this.historyModal;
+        this.domain.ipCreateModal = this.ipCreateModal;
+        this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
+        this.domain.ipSkipLotModal = this.ipSkipLotModal;
     }
 
     ngOnDestroy(): void {
@@ -3128,6 +3137,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     openProcessCodeFindFormModal () {
         this.processFindForm.loadComponent().then(element => {
+            this.findFormLoaded.processCode = true;
             element.showFindForm(null, true);
         });
         this.performNextOperation = this.addProcessCodesToInspectionProcessCode;
@@ -3343,6 +3353,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     openPartFind () {
         this.partNumberFindForm.loadComponent().then(element => {
+            this.findFormLoaded.partNumber = true;
             element.showFindForm(true);
         });
     }
@@ -3652,7 +3663,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.createIPInspect(true);
         }
     }
-
     
 
     // TODO: Figure out it's use
@@ -4497,14 +4507,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     openStepOrderFindForm(stepOrderFromOpCodeField?) {
-        this.findFormLoaded.stepOrder = true;
         let apliesToFilter =  {
             "appliesToIp": stepOrderFromOpCodeField && this.myType && this.myType.filterOpcodeFindForm === 'T' ? 'T' : 'F'
         };
         let workOrder = this.newRec.workOrder;
         let operationCode = stepOrderFromOpCodeField ? null :  this.newRec.operationCode;
-
+        
         this.stepOrderFindForm.loadComponent().then(element => {
+            this.findFormLoaded.stepOrder = true;
             element.showFindForm(workOrder, operationCode, apliesToFilter);
         })
     }

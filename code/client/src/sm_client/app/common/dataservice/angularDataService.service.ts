@@ -6285,7 +6285,7 @@ export class AngularDataService {
             "businessUnit":       this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
         };
-        return firstValueFrom(this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false));
+        return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
     }
     ipSaveTool(params: IpToolUsageDTO) {
         return this.doPut<IpToolUsageSaveResponseDTO>('IPInspection/saveTool', params, true);
