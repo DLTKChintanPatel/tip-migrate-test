@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/gene
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
-import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -319,8 +319,8 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.workOrderFindFormComponent.showFindForm();
     }
 
-    workOrderFindFormClickedOk(data) {
-        this.domain.queryData.workOrder = data[0].workOrder;
+    workOrderFindFormClickedOk(data: WorkOrderFindFormEvent) {
+        this.domain.queryData.workOrder = data.workOrder;
     }
 
     openNcSupplierFindForm() {

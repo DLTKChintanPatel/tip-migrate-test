@@ -208,7 +208,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     selectWorkOrderFind(selectedListRow) {
         if (selectedListRow) {
-            this.domain.queryObject.workOrder = selectedListRow[0].workOrder;
+            this.domain.queryObject.workOrder = selectedListRow.workOrder;
         }
     }
 

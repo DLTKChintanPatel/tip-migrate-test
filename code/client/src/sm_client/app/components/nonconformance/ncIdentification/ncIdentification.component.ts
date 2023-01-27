@@ -5399,11 +5399,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent): void {
         if (this.addingAssociatedWO) {
-            this.addNewAssociatedWO(selectedRow[0]);
+            this.addNewAssociatedWO(selectedRow);
         } else {
-            this.ncRecord.workOrder = selectedRow[0].workOrder;
-            this.ncRecord.ncPriority = selectedRow[0].priorityRating;
-            this.ncRecord.dueDate = (selectedRow[0].schCompleteDate ? frmtDateToDate(selectedRow[0].schCompleteDate) : null);
+            this.ncRecord.workOrder = selectedRow.workOrder;
+            this.ncRecord.ncPriority = selectedRow.priorityRating;
+            this.ncRecord.dueDate = (selectedRow.schCompleteDate ? frmtDateToDate(selectedRow.schCompleteDate) : null);
             this.workOrderModified();
         }
     }

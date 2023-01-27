@@ -8,7 +8,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" id="repairAssetNumber" class="form-control" [(ngModel)]="domain.queryData.toolNum" (blur)="validateAssetNumber()" capitalize="true" name="assetNumber" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')"><span (click)="openToolNumberFindForm()"
+                    <input type="text" id="repairAssetNumber" class="form-control" [(ngModel)]="domain.queryData.toolNum" (blur)="validateAssetNumber()" capitalize="true" name="assetNumber" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')"><span (click)="openToolNumberFindForm('toolNum')"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -126,7 +126,7 @@
                     <label class="wrap-lablel">{{vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
                     <input type="text" class="form-control" [(ngModel)]="domain.queryData.replaceByToolNum" capitalize="true" name="replacedByToolNumber" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:13')" >
-                    <span (click)="openToolNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openToolNumberFindForm('replaceByToolNum')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

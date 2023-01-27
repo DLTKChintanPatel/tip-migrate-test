@@ -26,8 +26,7 @@ export class CaListService {
             return this.angularDataService.getCaRecord(request, false).pipe(map(result => result.body));
         } else {
             return;
-        }
-        
+        } 
     }
 
     getListGridColumns(lang): any[] {
