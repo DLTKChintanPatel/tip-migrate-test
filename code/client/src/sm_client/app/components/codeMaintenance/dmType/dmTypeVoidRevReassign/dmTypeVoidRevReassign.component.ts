@@ -5,6 +5,7 @@ import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeVoidRevReassignService } from './dmTypeVoidRevReassign.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-void-rev-reassign',
@@ -13,8 +14,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 export class DmTypeVoidRevReassign extends  DmTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     
-	constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeVoidRevReassignService: DmTypeVoidRevReassignService) {
-			super("dmTypeVoidRevReassign", domain, tipSharedService);
+	constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+       private dmTypeVoidRevReassignService: DmTypeVoidRevReassignService, dmTypeService: DmTypeService) {
+			super("dmTypeVoidRevReassign", domain, tipSharedService, dmTypeService);
     }
 
     ngOnInit(): void {

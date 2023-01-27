@@ -18,6 +18,8 @@ import { LocalizationServiceType } from "src/sm_client/app/common/localizationSe
 import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
+import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
+import { DmTypeExtHist } from "src/sm_client/app/common/dataservice/domain/dmTypeExtHist.model";
 @Component({
 	selector: 'dm-type',
     templateUrl: './dmType.html'
@@ -29,7 +31,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     newDMType: boolean = false;
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
-        super("dmType", domain, tipSharedService);
+        super("dmType", domain, tipSharedService, dmTypeService);
 
         this.dataService = tipSharedService.dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -39,7 +41,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         this.newDMType = false;
         this.domain.allAttachmentBarComponent = [];
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dmTypeService = dmTypeService;
         this.domain = domain;
 
         if (!this.vari) {
@@ -49,7 +50,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     ngOnInit(): void {
         super.onInit();
-        
+        this.activate();
+        this.domain.dmType = {};
         if (this.userData.menuAccessMap.DMfrmDmType651) {
             if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
                 this.domain.screenIsViewOnly = false;
@@ -67,7 +69,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+        if (!this.uiRouter.globals.current.name.includes('app.dmtype.dmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -268,9 +270,11 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 this.domain.dmType = !listNullOrEmpty(data.dmTypeHistList) ? data.dmTypeHistList[0] : null;
                 this.domain.dmType.revision = this.domain.dmType.revision + 1;
                 if (data.dmTypeExtHistList.length > 0) {
-                    this.domain.dmType.dmTypeExtHist = data.dmTypeExtHistList[0];
+                    let tempDmTypeExt: DmTypeExtHist = data.dmTypeExtHistList[0];
+                    delete tempDmTypeExt.dmTypeHistPk;
+                    this.domain.dmType.dmTypeExt = tempDmTypeExt as DmTypeExt;
                 } else {
-                    this.domain.dmType.dmTypeExtHist = {
+                    this.domain.dmType.dmTypeExt = {
                         "useEmailForDm":        this.userData.businessUnitObj.useEmailForDm,
                         "notiTempltWarnUser":   'Default DM Escalation Template',
                         "notiTempltEscalation": 'Default DM Escalation Template',
@@ -279,7 +283,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                     };
                 }
 
-                delete this.domain.dmType.dmTypeHistPk;
                 this.saveData();
             }
         });
@@ -297,7 +300,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.dmType.revision = data.dmTypeHistList[0].revision + 1;
-                delete this.domain.dmType.dmTypeHistPk;
+                //delete this.domain.dmType.dmTypeHistPk;
                 this.saveData();
             }
         });
@@ -375,6 +378,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     }
 
     isLanguageEdited(): boolean {
-        return this.domain.localizationService.edited;
+        return this.domain.localizationService && this.domain.localizationService.edited;
     }
 }

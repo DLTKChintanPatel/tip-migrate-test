@@ -14,6 +14,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTypeHist } from 'src/sm_client/app/common/dataservice/domain/dmTypeHist.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { DmTypeService } from '../dmType.service';
 
 
 @Component({
@@ -33,8 +34,9 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeHistoryService: DmTypeHistoryService) {
-		super("dmTypeHistory", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeHistoryService: DmTypeHistoryService, dmTypeService: DmTypeService) {
+		super("dmTypeHistory", domain, tipSharedService, dmTypeService);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -42,25 +44,25 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
         this.dmTypeHistoryListGenericName = this.enums.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
 
         this.dmTypeHistoryList = [];
-        this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig();
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-			this.vari = this.dataService.returnLanguage();
+            this.vari = this.dataService.returnLanguage();
 			this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
 			this.loadDmTypeHistory();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-			this.loadDmTypeHistory();
+            this.loadDmTypeHistory();
         });
 		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-			this.loadDmTypeHistory();
+            this.loadDmTypeHistory();
         });
-		this.loadDmTypeHistory();
+        this.loadDmTypeHistory();
 	}
-
+    
 	ngAfterViewInit(): void {
-		this.gridHelper = new GridHelper(this.dataService, this.dmTypeHistoryListGridContainer, this.dmTypeHistoryListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.dataService, this.dmTypeHistoryListGridContainer, this.dmTypeHistoryListGenericName, this.dataGrid.getGridInstance());
+        this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig();
 		this.setEditorConfig();
 		this.initAttachmentBars();
 	}

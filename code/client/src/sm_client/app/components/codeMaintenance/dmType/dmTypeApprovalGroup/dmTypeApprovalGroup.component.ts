@@ -21,6 +21,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-approval-group',
@@ -52,8 +53,9 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     }
     
 
-    constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, tipSharedService: TipSharedService) {
-        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService);
+    constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, 
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
+        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService, dmTypeService);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;
@@ -216,7 +218,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_POSITIVE_ASMNT_ORDER"), MESSAGE_DIALOG_BOX.OK);
         } else {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-                if (data.message) {
+                if (data.message && data.message != "RECORD_UPDATE") {
                     this.showSavedFailedWarning(data.message);
                 } else {
                     this.loadGridData();

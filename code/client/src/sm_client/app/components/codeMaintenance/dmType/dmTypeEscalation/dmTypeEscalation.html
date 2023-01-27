@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row">
         <div class="col-md-10 col-xs-12 col-sm-10">
@@ -154,7 +155,7 @@
                             <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <input type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExtHist.notiTempltWarnUser"
+                            <input type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExt.notiTempltWarnUser"
                                    (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate('notiTempltWarnUser')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                             <span (click)="openNotificationTemplateFindForm('notiTempltWarnUser')"
                                   [hidden]="screenIsViewOnly"
@@ -195,7 +196,7 @@
                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExtHist.notiTempltEscalation"
+                        <input type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExt.notiTempltEscalation"
                                (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate('notiTempltEscalation')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                         <span (click)="openNotificationTemplateFindForm('notiTempltEscalation')"
                               [hidden]="screenIsViewOnly"
@@ -210,6 +211,6 @@
 </div>
 
 <tip-notification-template-find-form 
-    [lang]="lang"  moduleType="DM" [templateDescriptionFromParent]="templateFindFormDataField"
-    (onOkClicked)="notificationTemplateGridClickOK($event)" *ngIf="notificationTemplateFindForm.componentLoaded">
+    [lang]="vari[0]"  moduleType="DM" (onOkClicked)="notificationTemplateGridClickOK($event)" 
+    *ngIf="notificationTemplateFindForm.componentLoaded">
 </tip-notification-template-find-form>

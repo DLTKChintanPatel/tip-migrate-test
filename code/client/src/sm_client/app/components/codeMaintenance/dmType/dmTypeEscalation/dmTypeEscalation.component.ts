@@ -7,6 +7,7 @@ import { DmTypeDomain } from '../dmType.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-escalation',
@@ -22,8 +23,9 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeEscalationService: DmTypeEscalationService) {
-        super("dmTypeEscalation", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeEscalationService: DmTypeEscalationService, dmTypeService: DmTypeService) {
+        super("dmTypeEscalation", domain, tipSharedService, dmTypeService);
         
     }
     ngOnInit(): void {
@@ -66,7 +68,7 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
-            this.domain.dmType.dmTypeExtHist[this.templateFindFormDataField] = template.description;
+            this.domain.dmType.dmTypeExt[this.templateFindFormDataField] = template.description;
             this.dataModified();
             this.validateNotificationTemplate(this.templateFindFormDataField);
         }

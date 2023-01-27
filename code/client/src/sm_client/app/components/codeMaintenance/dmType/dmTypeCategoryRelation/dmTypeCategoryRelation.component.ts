@@ -23,6 +23,7 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 import { DmTypeToCatRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToCatRelRequestDTO.model';
 import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-category-relation',
@@ -55,8 +56,9 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     }
     
 
-    constructor(relationService: DmTypeCategoryRelationService, dmTypeDomain: DmTypeDomain, tipSharedService: TipSharedService) {
-        super("dmTypeCategoryRelation", dmTypeDomain, tipSharedService);
+    constructor(relationService: DmTypeCategoryRelationService, dmTypeDomain: DmTypeDomain,
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
+        super("dmTypeCategoryRelation", dmTypeDomain, tipSharedService, dmTypeService);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;
@@ -225,7 +227,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         };
 
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-            if (data.message) {
+            if (data.message && data.message != "RECORD_UPDATE") {
                 this.showSavedFailedWarning(data.message);
             } else {
                 let index = this.gridData.findIndex(record => record.dmCategory = this.selectedRelation.dmCategory);

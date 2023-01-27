@@ -7,6 +7,7 @@ import { DmTypeCodeUsageService } from './dmTypeCodeUsage.service';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-code-usage',
@@ -15,8 +16,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeCodeUsageService: DmTypeCodeUsageService) {
-        super("dmTypeCodeUsage", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeCodeUsageService: DmTypeCodeUsageService, dmTypeService: DmTypeService) {
+        super("dmTypeCodeUsage", domain, tipSharedService, dmTypeService);
         this.dataService = tipSharedService.dataService;
     }
     ngOnInit(): void {

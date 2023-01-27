@@ -7,6 +7,9 @@ import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relatio
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from 'lodash';
 import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
+import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
+import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export type NcTypeDomainEventTypes = 
     'SELECTED_ROW_CHANGED' |
@@ -15,12 +18,13 @@ export type NcTypeDomainEventTypes =
     'UI_CONFIG_LANGUAGE_CHANGED' |
     'SAVE_CONFIGURATION';
 
-export interface ExtendedDmType extends Omit<DmTypeHist, "revisionDate"> {
+export interface ExtendedDmType extends Omit<DmType, "revisionDate"> {
     revisionDate?: string|Date;
     requireCompleteCmRecord?: string;
     isAttachmentModified?: string;
     isCommentRevised?: string;
     commentsStringMtsn?: string;
+    dmTypeExt?: DmTypeExt
 }
 
 @Injectable({
@@ -120,7 +124,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "escOverdueWr":              null,
             "escOverdueRel":             null,
             "revisedBy":                 userData.loginId,
-            "revisionDate":              new Date(),
+            "revisionDate":              dateToFrmtDateYyyyMmDd(new Date()),
             "commentsMtsn":              null,
             "attachmentGrp":             0,
             "businessUnit":              userData.businessUnit,
@@ -178,7 +182,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "editDocRevisionWoReverse":  "F",
             "activeViewReleasedNoti":    "F",
             "requireCompleteCmRecord":   "F",
-            "dmTypeExtHist":                 {
+            "dmTypeExt":                 {
                 "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
                 "notiTempltWarnUser":   'Default DM Escalation Template',
                 "notiTempltEscalation": 'Default DM Escalation Template',

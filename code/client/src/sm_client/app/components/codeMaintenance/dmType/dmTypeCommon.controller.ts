@@ -12,12 +12,16 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
-    dmTypeService: DmTypeService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: DmTypeDomain;
+    dmTypeService: DmTypeService;
 
-    constructor(public name: string, domain: DomainInterface|null, public tipSharedService: TipSharedService) {
+    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
+            dmTypeService: DmTypeService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.domain = domain;
+        this.dmTypeService = dmTypeService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     
     deleteDMType(changeSelectedRow?: Function): void {
@@ -65,7 +69,7 @@ export class DmTypeCommonController extends BaseComponentController {
 
     validateNotificationTemplate(field: string): Promise<void> {
         this.domain.validNotificationTemplate = true;
-        if (!this.domain.dmType.dmTypeExtHist[field]) {
+        if (!this.domain.dmType.dmTypeExt[field]) {
             return;
         }
         let params = {
@@ -78,7 +82,7 @@ export class DmTypeCommonController extends BaseComponentController {
             } else {
                 let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                 for (let item of templateList) {
-                    if (this.domain.dmType.dmTypeExtHist[field] == item.description) {
+                    if (this.domain.dmType.dmTypeExt[field] == item.description) {
                         return;
                     }
                 }

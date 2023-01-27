@@ -25,6 +25,6 @@ import { BrowserModule } from "@angular/platform-browser";
   declarations: [ DmTypeActivation ],
   entryComponents: []
 })
-class NcTypeSetupModule { }
+class DmTypeActivationModule { }
 
-export { NcTypeSetupModule };
+export { DmTypeActivationModule };

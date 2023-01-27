@@ -7,6 +7,7 @@ import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeValidationService } from './dmTypeValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-validation',
@@ -18,8 +19,9 @@ export class DmTypeValidation extends DmTypeCommonController implements OnInit, 
     priorityRatingTypes: string[];
     codeTypes: string[];
     screenIsViewOnly: boolean;
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeValidationService: DmTypeValidationService) {
-        super("dmTypeValidation", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeValidationService: DmTypeValidationService,  dmTypeService: DmTypeService) {
+        super("dmTypeValidation", domain, tipSharedService, dmTypeService);
     }
     ngOnInit(): void {
         super.onInit();
