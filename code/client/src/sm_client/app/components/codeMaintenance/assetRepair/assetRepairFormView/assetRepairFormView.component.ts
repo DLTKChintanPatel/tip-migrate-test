@@ -203,7 +203,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         this.workOrderFindFormComponent.showFindForm();
     }
     workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
-        this.record.workOrder = rowData[0].workOrder;
+        this.record.workOrder = rowData.workOrder;
         this.recordEdited();
     }
     openCategoryCodeFindForm() {
@@ -234,9 +234,9 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
-        if (rows && rows[0]) {
-            this.record.toolNum = rows[0].toolNum;
-            this.record.gtype = rows[0].gtype;
+        if (rows && rows.selectedRows[0]) {
+            this.record.toolNum = rows.selectedRows[0].toolNum;
+            this.record.gtype = rows.selectedRows[0].gtype;
             this.recordEdited();
         }
     }

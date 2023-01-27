@@ -97,6 +97,7 @@ import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelati
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
+import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.module";
 
 @NgModule({
@@ -201,6 +202,7 @@ import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
     TmSkillLevelModule,
+    AssetInventoryModule,
     CmTypeModule,
   ],
   entryComponents: []
