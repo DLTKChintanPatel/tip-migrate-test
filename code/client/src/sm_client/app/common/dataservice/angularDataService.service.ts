@@ -1470,6 +1470,19 @@ import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionL
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
+import { CaLinkedDocumentListRequestDTO } from './dto/caLinkedDocumentListRequestDTO.model';
+import { CaLinkedDocumentListResponseDTO } from './dto/caLinkedDocumentListResponseDTO.model';
+import { CaFactoryCodeResponseDTO } from './dto/caFactoryCodeResponseDTO.model';
+import { CaFactoryCodeRequestDTO } from './dto/caFactoryCodeRequestDTO.model';
+import { LocationCodeRequestDTO } from './dto/locationCodeRequestDTO.model';
+import { CaAssociatedPartsListRequestDTO } from './dto/caAssociatedPartsListRequestDTO.model';
+import { CaAssociatedPartsListResponseDTO } from './dto/caAssociatedPartsListResponseDTO.model';
+import { CaAssociatedPartsRequestDTO } from './dto/caAssociatedPartsRequestDTO.model';
+import { CaAssociatedPartsResponseDTO } from './dto/caAssociatedPartsResponseDTO.model';
+import { AssetInventoryRequestDTO } from './dto/assetInventoryRequestDTO.model';
+import { AssetInventoryResponseDTO } from './dto/assetInventoryResponseDTO.model';
+import { GtMasterDeleteReactivetDTO } from './dto/gtMasterDeleteReactiveDTO.model';
+import { AssetInventoryUpdateRequestDTO } from './dto/assetInventoryUpdateRequestDTO.model';
 import { DMTypeRespListResponseDTO } from './dto/dMTypeRespListResponseDTO.model';
 import { DmTypeHistoryRequestDTO } from './dto/dmTypeHistoryRequestDTO.model';
 import { DmTypeHistoryResponseDTO } from './dto/dmTypeHistoryResponseDTO.model';
@@ -6246,6 +6259,41 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<GtTypeRespDTO>('gt/getGtType', params);
     }
 
+    getCaLinkedDocumentList(params: CaLinkedDocumentListRequestDTO) {
+        return this.doPut<CaLinkedDocumentListResponseDTO>('linkedDocument/getCaLinkedDocumentList', params);
+    }
+
+    getLocationCodeList(params: LocationCodeRequestDTO) {
+        return this.doPut<LocationCodeResponseListDTO>('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getCaFactoryCodes(params: CaFactoryCodeRequestDTO) {
+        return this.doPut<CaFactoryCodeResponseDTO>('ca/factoryCodeList', params);
+    }
+
+    getCaAssociatedPartNumbersList(params: CaAssociatedPartsListRequestDTO) {
+        return this.doPut<CaAssociatedPartsListResponseDTO>('ca/getCaAssociatedPartNumbersList', params);
+    }
+
+    saveCaAssociatedPartNumber(params: CaAssociatedPartsRequestDTO) {
+        return this.doPut<CaAssociatedPartsResponseDTO>('ca/saveCaAssociatedPartNumber', params);
+    }
+
+    deleteCaAssociatedPartNumber(params: CaAssociatedPartsRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaAssociatedPartNumber', params);
+    }
+    listAssetInventory(params: AssetInventoryRequestDTO) {
+        return this.doPut<AssetInventoryResponseDTO>("gt/getInventory", params);
+    }
+
+    deleteReactiveGtMaster(params: GtMasterDeleteReactivetDTO) {
+        return this.doPut<GtMasterDeleteReactivetDTO>("gt/deleteReactiveGtMaster", params);
+    }
+
+    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO) {
+        return this.doPut<AssetInventoryResponseDTO>("gt/saveOrUpdateInventory", params);
+    }
+
     getDmTypeDocumentList(params: DmTypeListRequestDTO) {
         return this.doPut<DMTypeRespListResponseDTO>("dm/getDmTypeDocumentList", params);
     }
@@ -6498,5 +6546,5 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     loadGTask(params: GTaskLoadRequestDTO) {
         return this.doPut<GTaskLoadResponseDTO>('loadGTask', params);
     }
-}
 
+}

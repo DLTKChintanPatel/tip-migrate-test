@@ -885,10 +885,8 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         });
     }
 
-    selectWorkOrderFindClickOK(rows: WorkOrderFindFormEvent) {
-        if (rows != null && rows.length > 0) {
-            this.currentRecord.workOrder = rows[0].workOrder;
-        }
+    selectWorkOrderFindClickOK(row: WorkOrderFindFormEvent) {
+        this.currentRecord.workOrder = row.workOrder;
     }
 
     clearWorkOrder() {

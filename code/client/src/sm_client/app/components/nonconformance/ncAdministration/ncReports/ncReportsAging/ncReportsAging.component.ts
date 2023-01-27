@@ -480,7 +480,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
     }
 
     selectWorkOrderFind ( selectedRow : WorkOrderFindFormEvent ) {
-        this.record.workOrder = selectedRow[0].workOrder;
+        this.record.workOrder = selectedRow.workOrder;
     }
 
     openWorkCenterFindForm () {
