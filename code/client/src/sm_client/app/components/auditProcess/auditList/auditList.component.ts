@@ -16,6 +16,7 @@ import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 
 @Component({
     selector: 'audit-list',
@@ -24,22 +25,22 @@ import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;
     auditListGenericName: string;
-    gridConfig: TipGridConfig<any>;
-    pivotGridConfig: TipPivotGridConfig;
+    gridConfig: TipGridConfig<AuditListResultDTO>;
+    auditListGridHelper: GridHelper;
+    auditListGridData: AuditListResultDTO[];
     fromState: any;
     passedQuery: any;
     internalUser: boolean;
     qyeryButton: boolean;
     parentScope: any;
-    auditListGridData: any[];
     firstLoad: boolean;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
     autoload: boolean;
     queryArg: QueryBuilderConfig;
     mapSource: DataSource;
-    auditListGridHelper: GridHelper;
+    loadPivotGrid: boolean;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    pivotGridConfig: TipPivotGridConfig;
     pivotDataSource: PivotGridDataSource;
     pivotGridHelper: TipPivotGridHelper;
 
@@ -206,7 +207,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     //     });
     // }
 
-    navigateBasedOnStatus(rowData) {
+    navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
         this.domain.setSelectedListRow(rowData);
         var status = rowData.auditStatus.toLowerCase();
@@ -226,7 +227,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
     }
 
-    navigateToIdentificationTab(rowData) {
+    navigateToIdentificationTab(rowData: AuditListResultDTO) {
         let params = { "auditDTO": rowData, "fromState": this.fromState };
         $log.info('navigateToAuditIdentification', params);
         this.setHeaderInfo(rowData);
@@ -414,7 +415,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     changeSelectedRow() {
         let dataGrid = this.auditListGridComponent.getGridInstance();
-        dataGrid.selectRows(this.domain.selectedListRow, false);
+        dataGrid.selectRows([this.domain.selectedListRow], false);
     }
 
     setPivotGridConfig() {

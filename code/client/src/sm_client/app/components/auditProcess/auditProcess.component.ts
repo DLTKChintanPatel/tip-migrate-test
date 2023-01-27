@@ -403,7 +403,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         let header = {
             "sequenceNumber": "",
-            "revision":       "",
+            "revision":       null,
             "auditType":      selectedRow[0].auditTypeCode,
             "auditStatus":    "W",
             "businessUnit":   this.userData.businessUnit,

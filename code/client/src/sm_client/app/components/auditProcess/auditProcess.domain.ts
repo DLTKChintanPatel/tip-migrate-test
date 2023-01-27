@@ -2,6 +2,9 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { AuditListResultDTO } from "../../common/dataservice/dto/auditListResultDTO.model";
+import { AmPwadmin } from "../../common/dataservice/domain/amPwadmin.model";
+import DataSource from "devextreme/data/data_source";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
@@ -15,33 +18,33 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     businessUnit: string;
     isBuIndependent: boolean;
     locationCodes: any[];
-    fracasIdentifierList: any[];
-    factoryCodes: any[];
-    defaultContacts: any[];
+    fracasIdentifierList: string[];
+    factoryCodes: string[];
+    defaultContacts: string[];
     currentAuditRecordIndex: number;
     lockedSn: number;
-    amPwadmin: any;
+    amPwadmin: AmPwadmin;
     query: any;
     caRequired: boolean;
     auditCriteriaAndDetails: any;
     recordChanged: boolean;
     auditResults: any[];
-    currentGridResults: any[];
+    currentGridResults: AuditListResultDTO[];
     auditListGridState: string;
     auditTypeListGridState: string;
     auditIdentificationTabParams: string;
     auditResultsTabParams: string;
-    selectedListRow: any;
+    selectedListRow: AuditListResultDTO;
     amType: any;
     isFromUIConfiguration: boolean;
-    mapSource: any[];
+    mapSource: DataSource;
     allAttachmentBarSettings: any[];
     supplierRestrictionObj: SupplierRestrictionObj;
     isAuditReadOnly: boolean;
     hasEdit: boolean;
     userHasViewAccessAmType: boolean;
     lockedByOther: any;
-    recordLockStatusMessage: any;
+    recordLockStatusMessage: string;
     amRecord: any;
     stateToReturn: any;
     lastQuery: QueryBuilderQueryType;
@@ -85,12 +88,12 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.selectedListRow = null;
         this.amType = [];
         this.isFromUIConfiguration = false;
-        this.mapSource = [];
+        this.mapSource = {} as DataSource;
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
     }
 
-    setCurrentGridResults(results) {
+    setCurrentGridResults(results: AuditListResultDTO[]) {
         this.currentGridResults = results;
     }
 
@@ -110,14 +113,14 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         return this.amPwadmin;
     }
 
-    setAmPwadmin(amPwadmin) {
+    setAmPwadmin(amPwadmin: AmPwadmin) {
         this.amPwadmin = amPwadmin;
     }
 
     getSelectedListRow() {
         return this.selectedListRow;
     }
-    setSelectedListRow(selectedListRow) {
+    setSelectedListRow(selectedListRow: AuditListResultDTO) {
         this.selectedListRow = selectedListRow;
     }
 

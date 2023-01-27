@@ -5,12 +5,13 @@ import { AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
 import { dateToFrmtDate } from '../../utils/dateUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
     $q: any;
     sequenceNumber: any;
-    revision: string;
+    revision: number;
     auditType: string;
     auditStatus: string;
     businessUnit: string;
@@ -59,7 +60,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     //     }
     // }
 
-    setHeaderInfo(rowData) {
+    setHeaderInfo(rowData: AuditListResultDTO) {
         if (rowData) {
             this.sequenceNumber = rowData.amsn;
             this.revision = rowData.revision;
@@ -73,7 +74,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     clearHeaderInfo(thisScope?) {
         this.sequenceNumber = "";
-        this.revision = "";
+        this.revision = null;
         this.auditType = "";
         this.auditStatus = "";
         this.businessUnit = "";
