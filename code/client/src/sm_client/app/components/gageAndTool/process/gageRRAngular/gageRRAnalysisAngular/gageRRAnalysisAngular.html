@@ -1,0 +1,36 @@
+<!-- --ignore-html-conversion -->
+<!-- <div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
+        <li id="gageRRAppraise" role="presentation" uiSrefActive="active" >
+            <a id="tab_20" attr.title="{{vari[0].APPRAISER}}" class="inner_tab wrap-lablel" uiSref="app.gagerrangular.gagerranalysisangular.gagerrappraiserangular"
+                aria-controls="" role="tab">
+                {{vari[0].FORCE_CODE_USAGE}}
+            </a>
+        </li>
+        <li id="codeUsageGeneral" role="presentation" uiSrefActive="active" >
+            <a id="tab_0" attr.title="codeUsageGeneral" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupcodeusage.general"
+                aria-controls="" role="tab">
+                {{vari[0].CODE_USAGE}}
+            </a>
+        </li>
+    </ul>
+</div>
+<ui-view></ui-view> -->
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="gageRRAppraise" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_20" attr.title="{{vari[0].APPRAISER}}" class="inner_tab wrap-lablel" uiSref="app.gagerrangular.gagerranalysisangular.gagerrappraiserangular" 
+                role="tab">
+                {{vari[0].APPRAISER}}
+            </a>
+        </li>
+        <li id="gageRRSummary" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_21" attr.title="{{vari[0].SUMMARY}}" class="inner_tab wrap-lablel" uiSref="app.gagerrangular.gagerranalysisangular.gagerrsummaryangular"
+                role="tab">
+                {{vari[0].SUMMARY}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
