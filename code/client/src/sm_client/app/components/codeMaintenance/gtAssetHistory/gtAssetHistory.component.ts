@@ -472,7 +472,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
 
     workOrderFindOkClicked(selectedRow: WorkOrderFindFormEvent) {
         if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
-            this.record.workOrder = selectedRow[0].workOrder;
+            this.record.workOrder = selectedRow.workOrder;
         }
     }
 

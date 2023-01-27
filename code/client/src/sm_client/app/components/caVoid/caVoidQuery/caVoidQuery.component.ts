@@ -328,7 +328,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     workOrderFindFormClickOk(data) {
-        this.domain.queryData.workOrder = data[0].workOrder;
+        this.domain.queryData.workOrder = data.workOrder;
     }
 
     lookupSupplier() {

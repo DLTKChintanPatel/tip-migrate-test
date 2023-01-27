@@ -12,7 +12,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../componen
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtInventoryTransListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryTransListRequestDTO.model';
-import { WorkOrderFindFormComponent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ConsumableInventoryFindFormComponent } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
 
 @Component({
@@ -57,8 +57,8 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
         this.workOrderFindForm.showFindForm()
     }
 
-    workOrderFindFormClickOk(data) {
-        this.domain.queryData.workOrder = data[0].workOrder;
+    workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
+        this.domain.queryData.workOrder = data.workOrder;
     }
 
     openConsumableInventoryFindForm() {

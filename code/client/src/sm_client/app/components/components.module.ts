@@ -97,6 +97,7 @@ import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelati
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
+import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 
 
@@ -202,6 +203,7 @@ import { AuditProcessModule } from "./auditProcess/auditProcess.module";
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
     TmSkillLevelModule,
+    AssetInventoryModule,
     AuditProcessModule,
   ],
   entryComponents: []

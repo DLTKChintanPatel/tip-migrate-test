@@ -34,6 +34,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     workOrderMRUValues: string[];
+    toolQueryFieldName: string;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -74,13 +75,13 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.workOrderFindFormComponent.showFindForm();
     }
     workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
-        this.domain.queryData.workOrder = rowData[0].workOrder;
+        this.domain.queryData.workOrder = rowData.workOrder;
     }
     openCategoryCodeFindForm() {
         this.categoryFindFormComponent.showFindForm("CA");
     }
     categoryCodeFindFormGridClickOK(rowData) {
-        this.domain.queryData.categoryCode = rowData[0].caCategory;
+        this.domain.queryData.categoryCode = rowData[0].category;
     }
 
     openPoNumberFindForm() {
@@ -91,7 +92,8 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.domain.queryData.purchaseOrder = rows[0].poNumber;
     }
 
-    openToolNumberFindForm() {
+    openToolNumberFindForm(fieldName: string) {
+        this.toolQueryFieldName = fieldName;
         let gtData = {
             "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T',
             "gtype":         this.userData.gtData.gtype,
@@ -102,14 +104,15 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
-        this.domain.queryData.toolNum = rows[0].toolNum;
+        this.domain.queryData[this.toolQueryFieldName] = rows.selectedRows[0].toolNum;
     }
 
     validateAssetNumber() {
         if (this.domain.queryData.toolNum) {
             let params : GtMasterRequestDTO = {
                 "toolNum":      this.domain.queryData.toolNum,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "RStatus":      "A"
             };
             this.assetRepairQueryService.getGTMasterRecord(params).subscribe(data => {
                 if (data) {
