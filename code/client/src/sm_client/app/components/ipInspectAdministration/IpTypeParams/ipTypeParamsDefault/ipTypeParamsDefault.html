@@ -1,44 +1,31 @@
+<!-- --ignore-html-conversion -->
 <div id="default" class=" white-bk" style="padding:20px">
     <div class="row">   
         <div class="col-md-6 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].IN_PROCESS_INSPECTION}}">{{vm.vari[0].IN_PROCESS_INSPECTION}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].IN_PROCESS_INSPECTION}}">{{vari[0].IN_PROCESS_INSPECTION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label>{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
+                        <label>{{vari[0].DEFAULT_INSPECTION_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6  ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltNewInspType" ng-options="x.id as x.name for x in vm.defaultInspTypeArray"
-                        ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_INSPECTION_TYPE, 'Default_Inspection_Type', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:0')">
-                            <!-- <option ng-repeat="select in vm.defaultInspTypeArray" value="{{select}}">{{select}}</option> -->
+                        <select class="form-control" [(ngModel)]="domain.selectedListRow.dfltNewInspType"
+                        [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                        (focus)="helpModalListener(vari[0].DEFAULT_INSPECTION_TYPE, 'Default_Inspection_Type', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:0')">
+                            <option *ngFor="let select of defaultInspTypeArray" [value]="select.id">{{select.name}}</option>
                         </select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
+                        <label>{{vari[0].COUNTRY_OF_ORIGIN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input maxlength="3" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.country"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:1')" />
+                        <input maxlength="3" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.country"
+                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:1')" />
                     </div>
                 </div>
             </fieldset>
-        </div>
-    </div>
-</div>
-    
-<!-- Warning Modal -->
-<div class="modal" id="ipTypeParamsDefaultWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
         </div>
     </div>
 </div>

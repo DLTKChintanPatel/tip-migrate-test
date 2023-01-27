@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <ng-container *ngIf="!multiple; else mutipleSelection">
     <select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
         [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 

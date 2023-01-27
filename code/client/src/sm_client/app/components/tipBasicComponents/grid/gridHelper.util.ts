@@ -4,7 +4,7 @@ import dxDataGrid, { Column, ToolbarItem } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
 import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
-import { GridComponent } from "./grid.component";
+import { getGridInstance, GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 
 export class GridHelper extends TipDxListHelper{
@@ -128,5 +128,38 @@ export class GridHelper extends TipDxListHelper{
                 }
             }
         };
+    }
+
+    static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":     lang["CONDITIONAL_FORMATTING"],
+                "disabled": false,
+                "icon":     "fa fa-dashboard",
+                "onClick":  () => {
+                    openConditionFormat();
+                },
+            }
+        };
+    }
+
+    static getRefreshConfig(lang: Map<string, string>, refreshData?: Function): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang["REFRESH"],
+                "icon":    "refresh",
+                "onClick": () => {
+                    refreshData();
+                }
+            }
+        };
+    }
+
+    static gridGetRowIndexByKey(dataGrid: dxDataGrid, row: any) {
+        return dataGrid.getRowIndexByKey(row);
     }
 }

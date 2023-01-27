@@ -1,11 +1,12 @@
 import { DxDataGridComponent } from "devextreme-angular";
 import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, 
-    ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, 
-    ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent, 
-    RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, 
-    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent, RowValidatingEvent, ExportedEvent } from "devextreme/ui/data_grid";
+import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
+    ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent,
+    ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
+    RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
+    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent, RowValidatingEvent, ExportedEvent, DisposingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
+import DevExpress from "devextreme";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0]
 
@@ -91,6 +92,7 @@ export type TipGridConfig<TRowData> = {
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     showBorders?: DxDataGridComponent["showBorders"];
+    keyExpr?: DxDataGridComponent["keyExpr"];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
@@ -110,7 +112,7 @@ export type TipGridConfig<TRowData> = {
 	onRowPrepared?: ($event: RowPreparedEvent) => any;
 	onCellPrepared?: ($event: CellPreparedEvent) => any;
 	onRowValidating?: ($event: RowValidatingEvent) => any;
-    
+    onDisposing?:($event: DisposingEvent) => any;
     // Other types
     columnChooser?: ColumnChooser,
     export?: ExportConfig,

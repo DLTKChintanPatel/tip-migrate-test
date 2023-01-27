@@ -1,0 +1,34 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface TmPersonnelAudit extends DomainBase {
+    tmPersonnelAuditPk?: number;
+    pisn?: number;
+    personnelId?: string;
+    loginid?: string;
+    rstatus?: string;
+    firstname?: string;
+    firstInitial?: string;
+    lastname?: string;
+    phone?: string;
+    phoneExtension?: string;
+    email?: string;
+    personnelType?: string;
+    personnelClass?: string;
+    dateHired?: string;
+    dateAssigned?: string;
+    validDl?: string;
+    devPlanCreated?: string;
+    inspStampId?: string;
+    workCenter?: string;
+    assessedBy?: string;
+    dateAssessed?: string;
+    nextAssessmentDate?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: string;
+    commentsText?: any;
+    tmPersonnelPk?: number;
+    commentsTextString?: string;
+    hostLastImportDate?: Date;
+    hostMrpType?: string;
+    hostOrganization?: string;
+}

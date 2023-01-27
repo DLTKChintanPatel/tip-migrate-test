@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { IpGlobalParamsAutoSampling } from "./ipGlobalParamsAutoSampling.component";
 import { ipGlobalParamsAutoSamplingState } from "./ipGlobalParamsAutoSampling.state";
 
@@ -10,6 +11,7 @@ import { ipGlobalParamsAutoSamplingState } from "./ipGlobalParamsAutoSampling.st
     imports: [
        CommonModule,
        FormsModule,
+       TipAttributeDirectivesModule,
        UIRouterModule.forChild({
         states: [
             ipGlobalParamsAutoSamplingState    

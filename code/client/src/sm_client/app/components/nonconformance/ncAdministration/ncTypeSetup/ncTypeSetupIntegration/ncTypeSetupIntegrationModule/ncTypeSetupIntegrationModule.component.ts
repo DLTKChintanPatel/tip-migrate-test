@@ -1,8 +1,7 @@
 // LINT_TAG B77DFA8FFD0F46EC415979797A2B4EE38A79DB43B9205A7B86B9D51A083B3288
 'use strict';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupIntegrationModuleService } from './ncTypeSetupIntegrationModule.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -22,10 +21,9 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
-        public tipSharedService: TipSharedService) {
-        super("ncTypeSetupIntegrationModule", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, ncTypeSetupDomain: NcTypeSetupDomain, 
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupIntegrationModule", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -48,7 +46,7 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
         // this.$stateParams = $stateParams;
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

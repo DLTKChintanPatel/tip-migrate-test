@@ -41,8 +41,8 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     @ViewChild("ncTypeSetupProcessReportTypeRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: NcTypeSetupProcessReportTypeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupProcessReportTypeRelation", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        super("ncTypeSetupProcessReportTypeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -59,7 +59,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
 

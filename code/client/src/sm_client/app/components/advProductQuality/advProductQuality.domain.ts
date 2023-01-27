@@ -86,6 +86,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
     lockedByOther: any;
     supplierRestrictionObj: any;
+    defaultContacts: any[];
     constructor () {
         super();
         this.userData = {};
@@ -107,6 +108,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
         this.currentTab = "";
+        this.defaultContacts = [];
         this.clear ();
     }
     onBusinessUnitUpdated(userData: any) {

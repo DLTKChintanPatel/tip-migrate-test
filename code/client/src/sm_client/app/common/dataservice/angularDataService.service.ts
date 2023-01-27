@@ -1186,6 +1186,14 @@ import { CaTypeDefectLocRelListResponseDTO } from './dto/caTypeDefectLocRelListR
 import { CaTypeDefectLocRelUpdateSaveRequestDTO } from './dto/caTypeDefectLocRelUpdateSaveRequestDTO.model';
 import { CaTypeDefectLocRelUpdateSaveResponseDTO } from './dto/caTypeDefectLocRelUpdateSaveResponseDTO.model';
 import { CaTypeDefectLocRelRequestDTO } from './dto/caTypeDefectLocRelRequestDTO.model';
+import { RepairOrderUpdateRequestDTO } from './dto/repairOrderUpdateRequestDTO.model';
+import { RepairOrderUpdateResponseDTO } from './dto/repairOrderUpdateResponseDTO.model';
+import { RepairOrderListRequestDTO } from './dto/repairOrderListRequestDTO.model';
+import { RepairOrderListResponseDTO } from './dto/repairOrderListResponseDTO.model';
+import { RepairOrderCloseCheckRequestDTO } from './dto/repairOrderCloseCheckRequestDTO.model';
+import { RepairOrderCloseCheckResponseDTO } from './dto/repairOrderCloseCheckResponseDTO.model';
+import { WorkOrderRepairNumListRequestDTO } from './dto/workOrderRepairNumListRequestDTO.model';
+import { WorkOrderRepairNumListResponseDTO } from './dto/workOrderRepairNumListResponseDTO.model';
 import { NcTypesForReportResponseDTO } from './dto/ncTypesForReportResponseDTO.model';
 import { RiRecordResponseDTO } from './dto/riRecordResponseDTO.model';
 import { RiRecordRequestDTO } from './dto/riRecordRequestDTO.model';
@@ -1230,6 +1238,10 @@ import { CaTypeTaskPlanTempRelRequestDTO } from './dto/caTypeTaskPlanTempRelRequ
 import { CaTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
 import { CaTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/caTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
 import { CaTypeTaskPlanTempRelListResponseDTO } from './dto/caTypeTaskPlanTempRelListResponseDTO.model';
+import { IpProcessToCommonCriteriaRequestDTO } from './dto/ipProcessToCommonCriteriaRequestDTO.model';
+import { IpProcessToCommonCriteriaListResponseDTO } from './dto/ipProcessToCommonCriteriaListResponseDTO.model';
+import { IpProcessToCommonCriteriaResponseDTO } from './dto/ipProcessToCommonCriteriaResponseDTO.model';
+import { IpProcessToCommonCriteriaListRequestDTO } from './dto/ipProcessToCommonCriteriaListRequestDTO.model';
 import { SkillLevelOverrideDTO } from './dto/skillLevelOverrideDTO.model';
 import { SupplierCommunicationDuplicateCheckRequestDTO } from "./dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 import { SupplierCommunicationSaveResponseDTO } from "./dto/supplierCommunicationSaveResponseDTO.model";
@@ -1248,17 +1260,24 @@ import { IpCriteriaReqToolListRequestDTO } from './dto/ipCriteriaReqToolListRequ
 import { IpCriteriaReqToolListResponseDTO } from './dto/ipCriteriaReqToolListResponseDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from './dto/defaultListsForCriteriaRequestDTO.model';
 import { IpCriteriaDetailDropDownInfoResponseDTO } from './dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
-import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
-import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
 import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from './dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
 import { ValidatePermissionToDeleteRequestDTO } from './dto/validatePermissionToDeleteRequestDTO.model';
 import { ValidatePermissionToDeleteResponseDTO } from './dto/validatePermissionToDeleteResponseDTO.model';
-import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { IpGetDefaultCritResponseDTO } from './dto/ipGetDefaultCritResponseDTO.model';
-import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
 import { IpUpdateDefaultCritRequestDTO } from './dto/ipUpdateDefaultCritRequestDTO.model';
 import { IpSetupListResponseDTO } from './dto/ipSetupListResponseDTO.model';
 import { IpSetupUpdateRequestDTO } from './dto/ipSetupUpdateRequestDTO.model';
+import { ExportLicenseAuditTrailListResponseDTO } from './dto/exportLicenseAuditTrailListResponseDTO.model';
+import { ExportLicenseGetRequestDTO } from './dto/exportLicenseGetRequestDTO.model';
+import { ExportLicenseGetResponseDTO } from './dto/exportLicenseGetResponseDTO.model';
+import { ExportLicenseListDTO } from './dto/exportLicenseListDTO.model';
+import { ExportLicenseQueryRequestDTO } from './dto/exportLicenseQueryRequestDTO.model';
+import { ExportLicenseUpdateRequestDTO } from './dto/exportLicenseUpdateRequestDTO.model';
+import { ExportLicenseUpdateResponseDTO } from './dto/exportLicenseUpdateResponseDTO.model';
+import { SnBomLowerRequestDTO } from './dto/snBomLowerRequestDTO.model';
+import { SnBOMResponseListDTO } from './dto/snBOMResponseListDTO.model';
+import { TcBOMUpperRequestDTO } from './dto/tcBOMUpperRequestDTO.model';
+import { TcBOMUpperResponseDTO } from './dto/tcBOMUpperResponseDTO.model';
 import { AgentsInfoRequestDTO } from './dto/agentsInfoRequestDTO.model';
 import { AgentInfoListResponseDTO } from './dto/agentInfoListResponseDTO.model';
 import { UpdateAgentStatusViewRequestDTO } from './dto/updateAgentStatusViewRequestDTO.model';
@@ -1270,6 +1289,198 @@ import { LoginIdDetailListDTO } from './dto/loginIdDetailListDTO.model';
 import { GtCommToCritRequestDTO } from './dto/gtCommToCritRequestDTO.model';
 import { GtCommToCritResponseListDTO } from './dto/gtCommToCritResponseListDTO.model';
 import { GtCommToCritRequestListDTO } from './dto/gtCommToCritRequestListDTO.model';
+import { ConditionalFormatListRequestDTO } from './dto/conditionalFormatListRequestDTO.model';
+import { ConditionalFormatListResultDTO } from './dto/conditionalFormatListResultDTO.model';
+import { ConditionalFormatSetupResultDTO } from './dto/conditionalFormatSetupResultDTO.model';
+import { ConditionalFormatDeleteRequestDTO } from './dto/conditionalFormatDeleteRequestDTO.model';
+import { ConditionalFormatSaveRequestDTO } from './dto/conditionalFormatSaveRequestDTO.model';
+import {RiPartGrpToCommonCritListResponseDTO} from "./dto/RiPartGrpToCommonCritListResponseDTO.model";
+import {RiPartGrpToCritSaveOrUpdateRequestDTO} from "./dto/RiPartGrpToCritSaveOrUpdateRequestDTO.model";
+import {RiPartGrpToCommonCritListRequestDTO} from "./dto/RiPartGrpToCommonCritListRequestDTO.model";
+import { SkillRelationListByPersonnelCommonRequestDTO } from './dto/skillRelationListByPersonnelCommonRequestDTO.model';
+import { SkillRelationRecordsListResponseDTO } from './dto/skillRelationRecordsListResponseDTO.model';
+import { TmPersonnelMasterSaveUpdateDTO } from './dto/tmPersonnelMasterSaveUpdateDTO.model';
+import { TmPersonnelMasterAuditRequestDTO } from './dto/tmPersonnelMasterAuditRequestDTO.model';
+import { TmPersonnelMasterAuditResponseDTO } from './dto/tmPersonnelMasterAuditResponseDTO.model';
+import { TmPersonnelJobListDTO } from './dto/tmPersonnelJobListDTO.model';
+import { TmPersonnelMasterQueryListResponseDTO } from './dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { TmPersonnelMasterQueryListRequestDTO } from './dto/tmPersonnelMasterQueryListRequestDTO.model';
+import { GetRiClauseToCommonCritListRequestDTO } from './dto/getRiClauseToCommonCritListRequestDTO.model';
+import { GetRiClauseToCommonCritListResponseDTO } from './dto/getRiClauseToCommonCritListResponseDTO.model';
+import { RiClauseToCritSaveOrUpdateRequestDTO } from './dto/riClauseToCritSaveOrUpdateRequestDTO.model';
+import { GetRiCommodityToCommonCritListRequestDTO } from './dto/getRiCommodityToCommonCritListRequestDTO.model';
+import { GetRiCommodityToCommonCritListResponseDTO } from './dto/getRiCommodityToCommonCritListResponseDTO.model';
+import { RiCommodityToCritSaveOrUpdateRequestDTO } from './dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
+import { CriteriaDetailDropDownInfoResponseDTO } from './dto/criteriaDetailDropDownInfoResponseDTO.model';
+import { GetAQLListRequestDTO } from './dto/getAQLListRequestDTO.model';
+import { GetAQLListResponseDTO } from './dto/getAQLListResponseDTO.model';
+import { RiSpecCriteriaListResponseDTO } from './dto/riSpecCriteriaListResponseDTO.model';
+import { RiSpecificCriteriaHistoryRequestDTO } from './dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from './dto/businessUnitOnlyRequestDTO.model';
+import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
+import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
+import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
+import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
+import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
+import { SFEClockStateForMultipleStepRequestDTO } from './dto/sFEClockStateForMultipleStepRequestDTO.model';
+import { SFEClockStateForMultipleStepResponseDTO } from './dto/sFEClockStateForMultipleStepResponseDTO.model';
+import { SaveMultipleDataClockOnClockOffRequestDTO } from './dto/saveMultipleDataClockOnClockOffRequestDTO.model';
+import { SfeMultipleClockOnOffResponseDTO } from './dto/sfeMultipleClockOnOffResponseDTO.model';
+import { IpTypeSaveDeleteRequestDTO } from './dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpTypeBaseRequestDTO } from './dto/ipTypeBaseRequestDTO.model';
+import { InspectTypeListResponseDTO } from './dto/inspectTypeListResponseDTO.model';
+import { OperationStatusListRequestDTO } from './dto/operationStatusListRequestDTO.model';
+import { OperationStatusListResponseDTO } from './dto/operationStatusListResponseDTO.model';
+import { InspSkillLevelQueryRequestDTO } from './dto/inspSkillLevelQueryRequestDTO.model';
+import { TmSkillLevelSaveUpdateDeleteRequestDTO } from './dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model';
+import { SkillLevelHistoryResponseDTO } from './dto/skillLevelHistoryResponseDTO.model';
+import { GetSkillTrainingGridDataResponseDTO } from './dto/getSkillTrainingGridDataResponseDTO.model';
+import { GtToolNumRequestDTO } from './dto/gtToolNumRequestDTO.model';
+import { ValidateResponseDTO } from './dto/validateResponseDTO.model';
+import { SaveTcmTransactionInRecordRequestDTO } from './dto/saveTcmTransactionInRecordRequestDTO.model';
+import { GetInventoryRecordListForTransactionRequestDTO } from './dto/getInventoryRecordListForTransactionRequestDTO.model';
+import { GetInventoryRecordListForTransactionResponseDTO } from './dto/getInventoryRecordListForTransactionResponseDTO.model';
+import { StockRoomValidationRequestDTO } from './dto/stockRoomValidationRequestDTO.model';
+import { SplitInventoryItemTransactionInRequestDTO } from './dto/splitInventoryItemTransactionInRequestDTO.model';
+import { GtAssetToStockRoomDTO } from './dto/gtAssetToStockRoomDTO.model';
+import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from './dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
+import {OperationCodeQueryRequestDTO} from "./dto/operationCodeQueryRequestDTO.model";
+import {OperationCodeQueryResponseDTO} from "./dto/operationCodeQueryResponseDTO.model";
+import {OperationToCommonCriteriaRequestDTO} from "./dto/OperationToCommonCriteriaRequestDTO.model";
+import {OperationToCommonCriteriaListRequestDTO} from "./dto/OperationToCommonCriteriaListRequestDTO.model";
+import {OperationCodeToCommonCriteriaResponseListDTO} from "./dto/OperationCodeToCommonCriteriaResponseListDTO.model";
+import { PopupCodeSetup } from '../../components/codeMaintenance/popupCodeSetup/popupCodeSetup.component';
+import { PopupSetupResponseDTO } from './dto/popupSetupResponseDTO.model';
+import { PopupSetupDataSaveRequestDTO } from './dto/popupSetupDataSaveRequestDTO.model';
+import { SaveMotdDTO } from './dto/saveMotdDTO.model';
+import { MotdQueryRequestDTO } from './dto/motdQueryRequestDTO.model';
+import { MotdQueryResponseDTO } from './dto/motdQueryResponseDTO.model';
+import { AmPwadminDTO } from './dto/amPwadminDTO.model';
+import { ApqPwAdminResponseDTO } from './dto/apqPwAdminResponseDTO.model';
+import { ChPwadminResponseDTO } from './dto/chPwadminResponseDTO.model';
+import { RiPwadminResponseDTO } from './dto/riPwadminResponseDTO.model';
+import { RskPwAdminResponseDTO } from './dto/rskPwAdminResponseDTO.model';
+import { sfePwAdminResponseDTO } from './dto/sfePwAdminResponseDTO.model';
+import { SpcPwAdminResponseDTO } from './dto/spcPwAdminResponseDTO.model';
+import { SrPwAdminResponseDTO } from './dto/srPwAdminResponseDTO.model';
+import { GtAllPwadminReqDTO } from './dto/gtAllPwadminReqDTO.model';
+import { GtAllPwadminRespDTO } from './dto/gtAllPwadminRespDTO.model';
+import { MotdLastReadRequestDTO } from './dto/motdLastReadRequestDTO.model';
+import { MotdLastReadResponseDTO } from './dto/motdLastReadResponseDTO.model';
+import { InvAndInStatusResponseDTO } from './dto/invAndInStatusResponseDTO.model';
+import { ModuleSetupRequestDTO } from './dto/moduleSetupRequestDTO.model';
+import { RIIdentificationRecordDTO } from './dto/rIIdentificationRecordDTO.model';
+import { TCMInventoryDeleteOrReactivateRequestDTO } from './dto/tCMInventoryDeleteOrReactivateRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from './dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { TCMInventorySaveOrUpdateResponseDTO } from './dto/tCMInventorySaveOrUpdateResponseDTO.model';
+import { TcmReQualificationResponseDTO } from './dto/tcmReQualificationResponseDTO.model';
+import { TcmRequalificationRequestDTO } from './dto/tcmRequalificationRequestDTO.model';
+import { TCMInventoryListResponseDTO } from './dto/tCMInventoryListResponseDTO.model';
+import { TCMInventoryGetMaxContainerDTO } from './dto/tCMInventoryGetMaxContainerDTO.model';
+import { RIIdentificationRequestDTO } from './dto/rIIdentificationRequestDTO.model';
+import { TcmPwAdminResponseDTO } from './dto/tcmPwAdminResponseDTO.model';
+import { ViewAllocationQueryResponseDTO } from './dto/viewAllocationQueryResponseDTO.model';
+import { ViewTransactionQueryResponseDTO } from './dto/viewTransactionQueryResponseDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from './dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideResponseListDTO } from './dto/materialExpirSupOverrideResponseListDTO.model';
+import { TCMWORelationsRequestDTO } from './dto/tCMWORelationsRequestDTO.model';
+import { TCMWORelationsResponseDTO } from './dto/tCMWORelationsResponseDTO.model';
+import { TCMWOPatchRelationsRequestDTO } from './dto/tCMWOPatchRelationsRequestDTO.model';
+import { TCMWOPatchRelationsResponseDTO } from './dto/tCMWOPatchRelationsResponseDTO.model';
+import { TCMWOValidateResponseDTO } from './dto/tCMWOValidateResponseDTO.model';
+import { TCMWOValidateRequestDTO } from './dto/tCMWOValidateRequestDTO.model';
+import { AssetRepairRequestDTO } from './dto/assetRepairRequestDTO.model';
+import { AssetRepairResponseListDTO } from './dto/assetRepairResponseListDTO.model';
+import { GtTypeRespDTO } from './dto/gtTypeRespDTO.model';
+import { GtTypeGetRequestDTO } from './dto/gtTypeGetRequestDTO.model';
+
+
+import { WorkOrderQueryRequestDTO } from './dto/workOrderQueryRequestDTO.model';
+import { WorkOrderTravellerValidationResponseDTO } from './dto/workOrderTravellerValidationResponseDTO.model';
+import { GetSampleMethodToSampleSizeListRequestDTO } from './dto/getSampleMethodToSampleSizeListRequestDTO.model';
+import { GetSampleMethodToSampleSizeListResponseDTO } from './dto/getSampleMethodToSampleSizeListResponseDTO.model';
+import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from './dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
+import { IpSkipLotAuditTrailRequestDTO } from './dto/ipSkipLotAuditTrailRequestDTO.model';
+import { IpSkipLotAuditTrailResponseDTO } from './dto/ipSkipLotAuditTrailResponseDTO.model';
+import { IpSkipLotListRequestDTO } from './dto/ipSkipLotListRequestDTO.model';
+import { IpSkipLotListResponseDTO } from './dto/ipSkipLotListResponseDTO.model';
+import { IpSkipLotSaveUpdateRequestResponseDTO } from './dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
+import {InternalCustSerialNumRelQueryRequestDTO} from "./dto/internalCustSerialNumRelQueryRequestDTO.model";
+import {InternalCustSerialNumRelQueryResultListResponseDTO} from "./dto/internalCustSerialNumRelQueryResultListResponseDTO.model";
+import {GetTraceStatusInternCustSnRelHistRequestDTO} from "./dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
+import {GetTraceStatusInternCustSnRelHistResponseDTO} from "./dto/getTraceStatusInternCustSnRelHistResponseDTO.model";
+import {InternalCustSerialNumRelUpdateRequestDTO} from "./dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import {InternalCustSerialNumRelUpdateResponseDTO} from "./dto/internalCustSerialNumRelUpdateResponseDTO.model";
+import { PartGroupToCommonCriteriaRequestDTO } from './dto/partGroupToCommonCriteriaRequestDTO.model';
+import { PartGroupToCommonCriteriaListRequestDTO } from './dto/partGroupToCommonCriteriaListRequestDTO.model';
+import { PartGroupToCommonCriteriaListResponseDTO } from './dto/partGroupToCommonCriteriaListResponseDTO.model';
+import { PartGroupToCommonCriteriaResponseDTO } from './dto/partGroupToCommonCriteriaResponseDTO.model';
+import { SiPwAdminResponseDTO } from './dto/siPwAdminResponseDTO.model';
+import { RiMasterSaveUpdateDeleteRequestDTO } from './dto/riMasterSaveUpdateDeleteRequestDTO.model';
+import { RiMasterQueryRequestDTO } from './dto/riMasterQueryRequestDTO.model';
+import { RiMasterQueryResultDTO } from './dto/riMasterQueryResultDTO.model';
+import { RiMasterMassUpdateRequestDTO } from './dto/riMasterMassUpdateRequestDTO.model';
+import { RiFirstRcptSkipLotSampleListRequestDTO } from './dto/riFirstRcptSkipLotSampleListRequestDTO.model';
+import { RiSkipLotHistoryListResponseDTO } from './dto/riSkipLotHistoryListResponseDTO.model';
+import { RiFirstReceiptHistoryListResponseDTO } from './dto/riFirstReceiptHistoryListResponseDTO.model';
+import { RiSampleLevelListRequestDTO } from './dto/riSampleLevelListRequestDTO.model';
+import { RiSampleLevelListResponseDTO } from './dto/riSampleLevelListResponseDTO.model';
+import { GetGAutoLevelListResponseDTO } from './dto/getGAutoLevelListResponseDTO.model';
+import { RiSampleLevelSaveUpdateRequestDTO } from './dto/riSampleLevelSaveUpdateRequestDTO.model';
+import { GtProgramToLoginRequestDTO } from './dto/gtProgramToLoginRequestDTO.model';
+import { GtProgramToLoginRequestListDTO } from './dto/gtProgramToLoginRequestListDTO.model';
+import { GtProgramToLoginResponseListDTO } from './dto/gtProgramToLoginResponseListDTO.model';
+import { TcBOMRequestDTO } from './dto/tcBOMRequestDTO.model';
+import { TcBOMUpdateRequestDTO } from './dto/tcBOMUpdateRequestDTO.model';
+import { TcBOMResponseDTO } from './dto/tcBOMResponseDTO.model';
+import { TcBOMUpperQueryRequestDTO } from './dto/tcBOMUpperQueryRequestDTO.model';
+import { IpMasterRelationQueryDTO } from './dto/ipMasterRelationQueryDTO.model';
+import { IpMasterRelationQueryResultDTO } from './dto/ipMasterRelationQueryResultDTO.model';
+import { IpSampLevelSaveUpdateRequestDTO } from './dto/ipSampLevelSaveUpdateRequestDTO.model';
+import { IpPwAdminResponseDTO } from './dto/ipPwAdminResponseDTO.model';
+import { IpSampleLevelListResponseDTO } from './dto/ipSampleLevelListResponseDTO.model';
+import { IpSampLevelQueryRequestDTO } from './dto/ipSampLevelQueryRequestDTO.model';
+import { IpSampLevelQueryResponseDTO } from './dto/ipSampLevelQueryResponseDTO.model';
+import { TmSetupUpdateRequestDTO } from './dto/tmSetupUpdateRequestDTO.model';
+import { TmParametersListRequestDTO } from './dto/tmParametersListRequestDTO.model';
+import { TmParametersListResponseDTO } from './dto/tmParametersListResponseDTO.model';
+import { TCMInventoryMassUpdateRequestDTO } from './dto/tCMInventoryMassUpdateRequestDTO.model';
+import { TCMInventoryMassUpdateResponseDTO } from './dto/tCMInventoryMassUpdateResponseDTO.model';
+import { TCMInventoryPartDataDTO } from './dto/tCMInventoryPartDataDTO.model';
+import { TCMInventoryPoValidationDTO } from './dto/tCMInventoryPoValidationDTO.model';
+import { TCMInventoryValidatePoResponseDTO } from './dto/tCMInventoryValidatePoResponseDTO.model';
+import { ToolNumLookUpRequestDTO } from './dto/toolNumLookUpRequestDTO.model';
+import { TCMInventoryPartResponseDTO } from './dto/TCMInventoryPartResponseDTO.model';
+import { ImSetupListResponseDTO } from "./dto/imSetupListResponseDTO.model";
+import { SaveImSetupRequestDTO } from "./dto/saveImSetupRequestDTO.model";
+import { TcmExcludedLocationCodeRequestDTO } from "./dto/tcmExcludedLocationCodeRequestDTO.model";
+import { TcmExcludedLocationCodeResponseDTO } from "./dto/tcmExcludedLocationCodeResponseDTO.model";
+import { SpcSetupSaveResponseDTO } from "./dto/spcSetupSaveResponseDTO.model";
+import { SpcSetupSaveRequestDTO } from "./dto/spcSetupSaveRequestDTO.model";
+import { SpcSetupListRequestDTO } from "./dto/spcSetupListRequestDTO.model";
+import { SpcSetupListResponseDTO } from "./dto/spcSetupListResponseDTO.model";
+import { SaveOrUpdateSrLetterDistributionRequestDTO } from './dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
+import { SaveOrUpdateSrLetterDistributionResponseDTO } from './dto/saveOrUpdateSrLetterDistributionResponseDTO.model';
+import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionListRequestDTO.model';
+import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionListResponseDTO.model';
+import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
+import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
+import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
+import { CaLinkedDocumentListRequestDTO } from './dto/caLinkedDocumentListRequestDTO.model';
+import { CaLinkedDocumentListResponseDTO } from './dto/caLinkedDocumentListResponseDTO.model';
+import { CaFactoryCodeResponseDTO } from './dto/caFactoryCodeResponseDTO.model';
+import { CaFactoryCodeRequestDTO } from './dto/caFactoryCodeRequestDTO.model';
+import { LocationCodeRequestDTO } from './dto/locationCodeRequestDTO.model';
+import { CaAssociatedPartsListRequestDTO } from './dto/caAssociatedPartsListRequestDTO.model';
+import { CaAssociatedPartsListResponseDTO } from './dto/caAssociatedPartsListResponseDTO.model';
+import { CaAssociatedPartsRequestDTO } from './dto/caAssociatedPartsRequestDTO.model';
+import { CaAssociatedPartsResponseDTO } from './dto/caAssociatedPartsResponseDTO.model';
+import { AssetInventoryRequestDTO } from './dto/assetInventoryRequestDTO.model';
+import { AssetInventoryResponseDTO } from './dto/assetInventoryResponseDTO.model';
+import { GtMasterDeleteReactivetDTO } from './dto/gtMasterDeleteReactiveDTO.model';
+import { AssetInventoryUpdateRequestDTO } from './dto/assetInventoryUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -1282,6 +1493,7 @@ export class AngularDataService {
     dataService: DataService;
     gridLayoutConfigCache: any = {};
     xhr: number;
+    startMs: number;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1301,6 +1513,10 @@ export class AngularDataService {
 
     returnLanguage(){
         return this.dataService.returnLanguage();
+    }
+
+    getUser() {
+        return this.dataService.getUser();
     }
 
     getDefinedDownloadDirectoryHandle() {
@@ -1454,6 +1670,7 @@ export class AngularDataService {
         let formData = new FormData();
         let ignoredFields = [ fileAttributeName ];
         if (file) { // only send file when file exist, otherwise sending null will give exception
+            console.log("This is the file==>"+file.toBlob);
             formData.append(fileAttributeName, file);
         }
 
@@ -1469,6 +1686,7 @@ export class AngularDataService {
             "Content-Type": ""
         });
 
+        
         return this.http.post<T>(url, formData, {headers: headers, observe: "response"})
             .pipe(
                 tap(data => {
@@ -1641,6 +1859,14 @@ export class AngularDataService {
 
     hideLoadPanel() {
         hideModal("#myLoadPanel");
+    }
+
+    initStartMs() {
+        this.startMs = new Date().getTime();
+    }
+
+    getStartMs() {
+        return this.startMs;
     }
 
 
@@ -2159,7 +2385,7 @@ export class AngularDataService {
 
     }
 
- listAssetLimitation(params: AssetLimitationRequestDTO) {
+    listAssetLimitation(params: AssetLimitationRequestDTO) {
         return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params).pipe(map(response => response.body));
     }
 
@@ -2555,6 +2781,10 @@ export class AngularDataService {
         }
     }
 
+    getDefaultContactsWithNames(params: SupplierDefaultContactRequestDTO) {
+        return this.doPut<SupplierDefaultContactResponseDTO>('sm/getDefaultContactsWithNames', params).pipe(map(response => response.body));
+    }
+
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
     }
@@ -2849,7 +3079,7 @@ export class AngularDataService {
     listFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseListDTO>("cm/getFederalSupplyClassification", params);
     }
-    
+
     saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
     }
@@ -2941,7 +3171,7 @@ export class AngularDataService {
     deleteWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/deleteWorkDay', params);
     }
-    
+
     saveWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/saveWorkDay', params);
     }
@@ -3199,7 +3429,7 @@ export class AngularDataService {
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
-    
+
     getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
@@ -3449,6 +3679,14 @@ export class AngularDataService {
 
     getClockedInForWOStep(params: SFEClockedInForWOStepRequestDTO) {
         return this.doPut<SFEClockResponseDTO>('sfe/getClockedInForWOStep', params).pipe(map(response => response.body));
+    }
+
+    getClockStateForMultipleStep(params: SFEClockStateForMultipleStepRequestDTO) {
+        return this.doPut<SFEClockStateForMultipleStepResponseDTO>('sf/getClockStateForMultipleStep', params).pipe(map(response => response.body));
+    }
+
+    saveMultipleClockOnClockOffData(params: SaveMultipleDataClockOnClockOffRequestDTO) {
+        return this.doPut<SfeMultipleClockOnOffResponseDTO>('sf/saveMultipleClockOnClockOffRecord', params).pipe(map(response => response.body));
     }
 
     clockOnValidation(params: SFEClockOnValidationsRequestDTO) {
@@ -4229,7 +4467,7 @@ export class AngularDataService {
     deleteCaSubscriptionRelation(params: CaSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>('subscription/deleteCaSubscriptionRelation', params);
     }
-    
+
     saveCaSubscriptionRelation(params: CaSubscriptionSaveRequestDTO) {
         return this.doPut<BaseDTO>('subscription/saveCaSubscriptionRelation', params);
     }
@@ -4960,7 +5198,7 @@ export class AngularDataService {
     getTraceableBOMDrilldown(params: TcBOMDrilldownRequestDTO) {
         return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMDrilldown', params);
     }
-    
+
     getMemoAudit(memoRequestDto: MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -5031,7 +5269,7 @@ export class AngularDataService {
     createUpdateDeleteNcTypeToDispCodeList(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcTypeToDispCodeList', params);
     }
-    
+
     saveAndCleanupNc(params: NonconformanceCleanupRequestDTO, cleanup: boolean) {
         if (cleanup) {
             return this.doSyncPut<BaseDTO>('nc/cleanup', params);
@@ -5070,7 +5308,7 @@ export class AngularDataService {
     ncMultiCreate(params: CreateMultiNcDTO) {
         return this.doPut<CreateMultiNcDTO>('nc/multicreate', params);
     }
-    
+
     getSrProcessCodes() {
         return this.doPut<ProcessCodeListDTO>('supplierMaster/processCodes');
     }
@@ -5089,6 +5327,22 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
+        return this.doPut<RepairOrderUpdateResponseDTO>("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params: RepairOrderListRequestDTO) {
+        return this.doPut<RepairOrderListResponseDTO>("cm/getRepairOrderList", params);
+    }
+
+    checkRepairOrderClose(params: RepairOrderCloseCheckRequestDTO) {
+        return this.doPut<RepairOrderCloseCheckResponseDTO>('cm/checkRepairOrderClose', params);
+    }
+
+    getWorkOrderRepairNumList(params: WorkOrderRepairNumListRequestDTO) {
+        return this.doPut<WorkOrderRepairNumListResponseDTO>("cm/getWorkOrderRepairNumList", params);
     }
 
     getNcTypesForReport(params: BaseRequestDTO ) {
@@ -5114,6 +5368,7 @@ export class AngularDataService {
     getCmChangeInfoForReport(params: BaseRequestDTO) {
         return this.doPut<CmChangeInfoForReportResponseDTO>('cm/getChangeInfoForReport', params);
     }
+
     getEventList(params: EventListRequestDTO ) {
         return this.doPut<EventListResponseDTO>("cm/getEventList", params);
     }
@@ -5229,13 +5484,33 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
+    getIpProcessToCommonCriteriaList(params: IpProcessToCommonCriteriaRequestDTO) {
+        return this.doPut<IpProcessToCommonCriteriaListResponseDTO>('getIpProcessToCommonCriteriaList', params);
+    }
+
+    getIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
+        return this.doPut<IpProcessToCommonCriteriaResponseDTO>('getIpProcessToCommonCriteria', params);
+    }
+
+    saveOrUpdateIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListResponseDTO) {
+        return this.doPut<BaseDTO>('createOrUpdateIpProcessToCommonCriteria', params);
+    }
+
+    saveMultipleIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleIpProcessToCommonCriteria', params);
+    }
+
+    deleteIpProcessToCommonCriteria(params: IpProcessToCommonCriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('deleteIpProcessToCommonCriteria', params);
+    }
+
     getLetterSetupDetails(params: SupplierCommunicationDetailRequestDTO, hideLoadPanel: any) {
         return this.doPut<SupplierCommunicationDetailResponseDTO>('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
     }
 
     getLetterSetupList(params: BaseRequestDTO) {
         return this.doPut<SupplierCommunicationResponseDTO>('supplierCommunication/getLetterSetupList', params);
-    
+
     }
 
     getCommonRelationList(params: GtCommToCritRequestDTO) {
@@ -5263,11 +5538,11 @@ export class AngularDataService {
     }
 
     saveMultipleIpCommToCommonCriteria(params: IpCommodityToCommonCritListRequestDTO) {
-        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));   
+        return this.doPut<BaseDTO>('insertMultipleIpCommodityToCommonCriteria', params).pipe(map(response => response.body));
     }
 
     getIpCommodityToCommonCriteriaList(params: IpCommodityToCommonCritRequestDTO) {
-        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));   
+        return this.doPut<IpCommodityCodeToCommonCriteriaResponseListDTO>('getIpCommodityToCommonCriteriaList', params).pipe(map(response => response.body));
 
     }
 
@@ -5294,12 +5569,9 @@ export class AngularDataService {
     getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
         return this.doPut<IpCriteriaReqToolListResponseDTO>("ip/getIpCriteriaReqToolList", params);
     }
+
     getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
         return this.doPut<IpCriteriaDetailDropDownInfoResponseDTO>('ipMaintenance/getSpecCritDetailDropDownInfo', params);
-    }
-
-    getAqlSampleList(params: GetAQLListRequestDTO) {
-        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
     }
 
     getIpCommonCriteriaHistory(params: IpCommonCriteriaBaseRequestDTO) {
@@ -5334,6 +5606,30 @@ export class AngularDataService {
         return this.doPut<IpSetupUpdateRequestDTO>('ipsetup/saveUpdateIpSetup', params);
     }
 
+    saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
+        return this.doPut<ExportLicenseUpdateResponseDTO>('exportLicense/update', params);
+    }
+
+    getExportLicenseQueryResult(params: ExportLicenseQueryRequestDTO) {
+        return this.doPut<ExportLicenseListDTO>('exportLicense/query', params);
+    }
+
+    getTraceableBOMUpper(params: TcBOMUpperRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpper', params);
+    }
+
+    getAllLowerLevelPartList(params: SnBomLowerRequestDTO) {
+        return this.doPut<SnBOMResponseListDTO>('tc/getSnBOMLower', params);
+    }
+
+    getExportLicenseData(params: ExportLicenseGetRequestDTO) {
+        return this.doPut<ExportLicenseGetResponseDTO>('exportLicense/get', params);
+    }
+
+getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
+        return this.doPut<ExportLicenseAuditTrailListResponseDTO>('exportLicense/auditTrailList', params);
+    }
+
     getAgentDetail(params: AgentsInfoRequestDTO) {
         return this.doPut<AgentInfoListResponseDTO>('interface/getAgentDetail', params);
     }
@@ -5354,10 +5650,582 @@ export class AngularDataService {
         return this.doPut<AgentServersResponseDTO>('interface/getAgentServers');
     }
 
+    queryViewAllocations(params: QueryRequestDTO) {
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/getViewAllocationQueryList', params);
+    }
+
+    massUpdateViewAllocationList(params: MaterialExpirSupOverrideRequestDTO) {
+        return this.doPut<ViewAllocationQueryResponseDTO>('im/massUpdateViewAllocationList', params);
+    }
+
+    getModuleSetupData(params) {
+        return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
-        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);    
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
+    }
+
+    riPartGrpToCommonCritSaveOrUpdate(params: RiPartGrpToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/riPartGrpToCommonCritSaveOrUpdate', params);
+    }
+    getRiPartGrpToCommonCritRelList(params: RiPartGrpToCommonCritListRequestDTO) {
+        return this.doPut<RiPartGrpToCommonCritListResponseDTO>('ri/getRiPartGrpToCommonCritRelList', params);
+    }
+    listAssetRepair(params: AssetRepairRequestDTO) {
+        return this.doPut<AssetRepairResponseListDTO>("gt/getToolRepair", params);
+    }
+
+    // Conditional Format
+    getConditionalFormatList(params: ConditionalFormatListRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params: ConditionalFormatDeleteRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/delete', params);
+    }
+
+    saveConditionalFormat(params: ConditionalFormatSaveRequestDTO) {
+        return this.doPut<ConditionalFormatListResultDTO>('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params: ConditionalFormatListRequestDTO) {
+        return this.doPut<ConditionalFormatSetupResultDTO>('condformat/getSetup', params);
+    }
+
+    getSkillLevelListByPersonnelAndLoginId(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<SkillRelationRecordsListResponseDTO>('tm/getSkillLevelListByPersonnelAndLoginId', params);
+    }
+
+    updatePersonnelToSkillRealtionByPrompt(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<BaseDTO>('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
+    }
+
+    getTmPmHistoryList(params: TmPersonnelMasterAuditRequestDTO) {
+        return this.doPut<TmPersonnelMasterAuditResponseDTO>("tm/getTmPersonnelMasterHistory", params);
+    }
+
+    queryPersonnelMaster(params: QueryRequestDTO) {
+        return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/queryPersonnelMaster', params);
+    }
+
+    saveOrUpdatePersonnelMaster(params: TmPersonnelMasterSaveUpdateDTO) {
+        return this.doPut<TmPersonnelMasterSaveUpdateDTO>('tm/saveOrUpdatePersonnelMaster', params);
+    }
+
+    saveOrUpdatePersonnelJobCode(params: TmPersonnelJobListDTO) {
+        return this.doPut<TmPersonnelJobListDTO>('tm/saveOrUpdatePersonnelJobCode', params);
+    }
+
+    getPersonnelMasterList(params: TmPersonnelMasterQueryListRequestDTO) {
+        return this.doPut<TmPersonnelMasterQueryListResponseDTO>('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    getViewTransactionQueryList(params: QueryRequestDTO) {
+        return this.doPut<ViewTransactionQueryResponseDTO>('tcm/getViewTransactionQueryList', params);
+    }
+
+    getMaterialExpirViewOverrideList(params: MaterialExpirSupOverrideRequestDTO) {
+        return this.doPut<MaterialExpirSupOverrideResponseListDTO>('tcm/getMaterialExpirSupOverrideList', params);
+    }
+    riClauseToCommonCritSaveOrUpdate(params: RiClauseToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/riClauseToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiClauseToCommonCritRelList(params: GetRiClauseToCommonCritListRequestDTO) {
+        return this.doPut<GetRiClauseToCommonCritListResponseDTO>('ri/getRiClauseToCommonCritRelList', params);
+    }
+
+    riCommodityToCommonCritSaveOrUpdate(params: RiCommodityToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<GetRiCommodityToCommonCritListResponseDTO>('ri/riCommodityToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiCommodityToCommonCritRelList(params: GetRiCommodityToCommonCritListRequestDTO) {
+        return this.doPut<GetRiCommodityToCommonCritListResponseDTO>('ri/getRiCommodityToCommonCritRelList', params);
+    }
+
+    getCommCritDescriptionListsData() {
+        return this.doPut<CriteriaDetailDropDownInfoResponseDTO>('ri/getCommonCritDetailDropDownInfo');
+    }
+
+    getAqlSampleList(params: GetAQLListRequestDTO) {
+        return this.doPut<GetAQLListResponseDTO>('getAqlSampleList', params);
+    }
+
+    getRiSpecificCriteriaHistory(params: RiSpecificCriteriaHistoryRequestDTO) {
+        return this.doPut<RiSpecCriteriaListResponseDTO>('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    getRiSetup(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>('ri/getRiSetup', params);
+    }
+
+    getRiDefaultCriteria(params: GetDefaultCritRequestDTO) {
+        return this.doPut<RiGetDefaultCritResponseDTO>('ri/getDefaultCriteria', params);
+    }
+
+    updateRiDefaultCriteriaRecord(params: RiUpdateDefaultCritRequestDTO) {
+        return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
     }
 
 
-}
+    getFactoryDispCommentsData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
+    }
 
+    deleteFactoryToDispositionComment(params: FactoryDispCommentlRelDeleteRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/deleteFactoryToDispositionComment', params);
+    }
+
+    saveFactoryToDispComment(params: FactoryDispositionCommentRelSaveRequestDTO) {
+        return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/saveFactoryToDispComment', params);
+    }
+
+     //Ip Type Setup Start
+
+    saveIpdateDeleteIpType(params: IpTypeSaveDeleteRequestDTO) {
+        return this.doPut<IpTypeSaveDeleteRequestDTO>('ip/saveIpdateDeleteIpType', params);
+    }
+
+    getIpTypeHistoryList(params: IpTypeBaseRequestDTO) {
+        return this.doPut<InspectTypeListResponseDTO>('ip/getIpTypeHistoryList', params);
+    }
+
+
+    getIPTypeList() {
+        return this.doPut<InspectTypeListResponseDTO>('IPTypeList');
+    }
+
+    //Ip Type Setup Start End
+
+
+    getOperationStatusList(params: OperationStatusListRequestDTO) {
+        return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
+    }
+
+    getTmSkillLevelQueryResult(params: InspSkillLevelQueryRequestDTO) {
+        return this.doPut<InspectionSkillLevelResponseDTO>('tm/getTmSkillLevelQueryResult', params);
+    }
+
+    saveUpdateDeleteSkillLevelRecord(params: TmSkillLevelSaveUpdateDeleteRequestDTO) {
+        return this.doPut<TmSkillLevelSaveUpdateDeleteRequestDTO>('tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    getSkillLevelHistoryList(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<SkillLevelHistoryResponseDTO>('tm/getSkillLevelHistoryList', params);
+    }
+
+    getSkillTrainingGridData(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<GetSkillTrainingGridDataResponseDTO>('tm/getSkillTrainingGridData', params);
+    }
+
+    tcmWarningOverdueFreezerOrCoolerCalibrations(params: GtToolNumRequestDTO) {
+        return this.doPut<ValidateResponseDTO>('tcm/warningOverdueFreezerOrCoolerCalibrations', params);
+    }
+
+    saveTcmTransactionInRecord(params: SaveTcmTransactionInRecordRequestDTO) {
+        return this.doPut<TcmTransactionSnListResponseDTO>("tcm/saveTcmTransactionInRecord", params);
+    }
+
+    validateStockRoomLocation(params: StockRoomValidationRequestDTO) {
+        return this.doPut<BaseDTO>('tcm/validateStockRoomLocation', params);
+    }
+
+    getInventoryRecordForTransactionIn(params: GetInventoryRecordListForTransactionRequestDTO) {
+        return this.doPut<GetInventoryRecordListForTransactionResponseDTO>("tcm/getInventoryRecordForTransactionIn", params);
+    }
+
+    splitInventoryItemTransactionIn(params: SplitInventoryItemTransactionInRequestDTO) {
+        return this.doPut<GetInventoryRecordForTransactionOutResponseDTO>("tcm/splitInventoryItemTransactionIn", params);
+    }
+
+    getAssetToStockRoomLocationRelList(params: GtAssetToStockRoomDTO) {
+        return this.doPut<GtAssetToStockRoomSaveUpdateDeleteRequestDTO>('gt/getGtRoomLocationRelList', params);
+    }
+
+
+    getOperationCodeQueryResult(params: OperationCodeQueryRequestDTO) {
+        return this.doPut<OperationCodeQueryResponseDTO>('getOperationCodeQueryResult', params);
+    }
+
+    saveOrUpdateOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO){
+        return this.doPut<BaseDTO>('createOrUpdateOperationToCommonCriteria', params);
+    }
+
+    saveMultipleOperationToCommonCriteria(params: OperationToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultipleOperationToCommonCriteria', params);
+    }
+
+    getOperationToCommonCriteriaList(params: OperationCodeRequestDTO){
+        return this.doPut<OperationCodeToCommonCriteriaResponseListDTO>('getOperationToCommonCriteriaList', params);
+    }
+
+    deleteOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO){
+        return this.doPut<BaseDTO>('deleteOperationToCommonCriteria', params);
+    }
+
+
+    getPopupCodeSetupData(params: BaseRequestDTO) {
+        return this.doPut<PopupSetupResponseDTO>('cm/getPopupCodeSetupData', params);
+    }
+
+    savePopupCodeSetupData(params: PopupSetupDataSaveRequestDTO) {
+        return this.doPut<PopupSetupResponseDTO>("cm/savePopupCodeSetupData", params);
+    }
+
+    deleteMotd(params: SaveMotdDTO) {
+        return this.doPut<SaveMotdDTO>("deleteMotd", params);
+    }
+
+    getMotdQueryResult(params: MotdQueryRequestDTO) {
+        return this.doPut<MotdQueryResponseDTO>("getMotdQueryResult", params);
+    }
+
+    //PwAdmins
+    getIPPwAdmin() {
+        return this.doPut<IpPwAdminResponseDTO>('ip/pwAdmin');
+    }
+
+    getAMPwadmin() {
+        return this.doPut<AmPwadminDTO>('audit/getAmPwadmin');
+    }
+
+    getChPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<ChPwadminResponseDTO>('ch/pwAdmin', params);
+    }
+
+    getSFEPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<sfePwAdminResponseDTO>('sf/pwAdmin', params);
+    }
+
+    getRiPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<RiPwadminResponseDTO>('ri/pwAdmin', params);
+    }
+
+    getApqPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<ApqPwAdminResponseDTO>('apq/pwAdmin', params);
+    }
+
+    getSpcPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SpcPwAdminResponseDTO>('spc/pwAdmin', params);
+    }
+
+    getSrPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SrPwAdminResponseDTO>('sm/pwAdmin', params);
+    }
+
+    getRskPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<RskPwAdminResponseDTO>('rsk/pwAdmin', params);
+    }
+
+    //////////// End of PwAdmins
+
+    saveOrUpdateMotd(params: SaveMotdDTO) {
+        return this.doPut<SaveMotdDTO>("saveOrUpdateMotd", params);
+    }
+
+    getMotdLastRead(params: MotdLastReadRequestDTO) {
+        return this.doPut<MotdLastReadResponseDTO>('getMotdLastRead', params);
+    }
+
+    getAllGtPwadminList(params: GtAllPwadminReqDTO) {
+        return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
+    }
+    validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
+        return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
+    }
+    
+    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
+        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
+
+    patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
+        return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
+    }
+    getGSerialAssignHistList(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getGSerialAssignHistList', params);
+    }
+    updateInternalCustSerialNumRel(params: InternalCustSerialNumRelUpdateRequestDTO) {
+        return this.doPut<InternalCustSerialNumRelUpdateResponseDTO>('sn/updateInternalCustSerialNumRel', params);
+    }
+
+     getInternalCustSerialNumRelQueryResultList(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<InternalCustSerialNumRelQueryResultListResponseDTO>('sn/getInternalCustSerialNumRelQueryResultList', params);
+    }
+
+    saveOrUpdateIpSkipLot(params: IpSkipLotSaveUpdateRequestResponseDTO) {
+        return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/saveOrUpdateIpSkipLot', params);
+    }
+
+    getIpGlobalSetupParam(params: BaseRequestDTO) {
+        return this.doPut<IPSetupResponseDTO>('ipsetup/getIpSetup', params);
+    }
+
+    getIpSkipLotList(params: IpSkipLotListRequestDTO) {
+        return this.doPut<IpSkipLotListResponseDTO>('ip/getIpSkipLotList', params);
+    }
+
+    getIpSkipLotAuditTrail(params: IpSkipLotAuditTrailRequestDTO) {
+        return this.doPut<IpSkipLotAuditTrailResponseDTO>('ip/getIpSkipLotAuditTrail', params);
+    }
+    
+    checkForPrintableWOTravelerReports(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderTravellerValidationResponseDTO>("checkForPrintableWorkOrderTravelerReports", params).pipe(map(response => response.body));
+    }
+
+    getFullSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
+        return this.doPut<SampleMethodListResponseDTO>('cm/getFullSampleMethodList', params);
+    }
+
+    getSampleMethodToSampleSizeList(params: GetSampleMethodToSampleSizeListRequestDTO) {
+        return this.doPut<GetSampleMethodToSampleSizeListResponseDTO>('cm/getSampleMethodToSampleSizeList', params);
+    }
+
+    sampleMethodToSampleSizeSaveOrUpdate(params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO) {
+        return this.doPut<GetSampleMethodToSampleSizeListResponseDTO>('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
+    }
+
+
+
+    getPartGroupToCommonCriteriaList(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<PartGroupToCommonCriteriaListResponseDTO>('getPartGroupToCommonCriteriaList', params);
+    }
+    getPartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<PartGroupToCommonCriteriaResponseDTO>('getPartGroupToCommonCriteria', params);
+    }
+    saveOrUpdatePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('createOrUpdatePartGroupToCommonCriteria', params);
+    }
+    saveMultiplePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaListRequestDTO) {
+        return this.doPut<BaseDTO>('insertMultiplePartGroupToCommonCriteria', params);
+    }
+
+    deletePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('deletePartGroupToCommonCriteria', params);
+    }
+    getSiPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SiPwAdminResponseDTO>('si/pwAdmin', params);
+    }
+
+    saveUpdateDeleteRiMasterRecord(params: RiMasterSaveUpdateDeleteRequestDTO) {
+        return this.doPut<RiMasterSaveUpdateDeleteRequestDTO>("ri/saveUpdateDeleteRiMasterRecord", params);
+    }
+
+    getRiMasterRelationQueryResult(params: RiMasterQueryRequestDTO) {
+        return this.doPut<RiMasterQueryResultDTO>("ri/riMasterRelationQuery", params);
+    }
+
+    riMasterMassUpdate(params: RiMasterMassUpdateRequestDTO) {
+        return this.doPut<RiMasterMassUpdateRequestDTO>("ri/riMasterMassUpdate", params);
+    }
+
+    getRiSkipLotHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiSkipLotHistoryListResponseDTO>("ri/getRiSkipLotHistoryList", params);
+    }
+
+    getRiFirstReceiptHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiFirstReceiptHistoryListResponseDTO>("ri/getRiFirstReceiptHistoryList", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params: RiSampleLevelListRequestDTO) {
+        return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getAutoLevelsList() {
+        return this.doPut<GetGAutoLevelListResponseDTO>('getAutoLevelsList');
+    }
+
+    saveUpdateRiSampleLevelList(params: RiSampleLevelSaveUpdateRequestDTO) {
+        return this.doPut<RiSampleLevelSaveUpdateRequestDTO>("ri/saveUpdateRiSampleLevelList", params);
+    }
+
+    getRiSampleLevelHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
+        return this.doPut<RiSampleLevelListResponseDTO>("ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getProgramToLoginRelList(params: GtProgramToLoginRequestDTO) {
+        return this.doPut<GtProgramToLoginResponseListDTO>('cm/getProgramToLogin', params);
+    }
+
+    saveUpdateProgramToLoginRelList(params: GtProgramToLoginRequestListDTO) {
+        return this.doPut<GtProgramToLoginResponseListDTO>('cm/saveorUpdateProgramToLoginRelation', params);
+    }
+
+    deleteGtProgramToLoginRel(params: GtProgramToLoginRequestDTO) {
+        return this.doPut<ResultDTO>('cm/deleteGtProgramToLoginRel', params);
+    }
+
+    getTraceableBOMAuditList(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMAuditList', params);
+    }
+
+    getTraceableBOM(params: TcBOMRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/getTraceableBOM', params);
+    }
+
+    updateTraceableBOM(params: TcBOMUpdateRequestDTO) {
+        return this.doPut<TcBOMResponseDTO>('tc/updateTraceableBOM', params);
+    }
+
+    getTraceableBOMUpperList(params: TcBOMUpperQueryRequestDTO) {
+        return this.doPut<TcBOMUpperResponseDTO>('tc/getTraceableBOMUpperList', params);
+    }
+    getIPMasterRelationQueryResult(params: IpMasterRelationQueryDTO) {
+        return this.doPut<IpMasterRelationQueryResultDTO>('ip/ipMasterRelationQuery', params);
+    }
+
+    deleteOrReactiveIpMasterRecord(params: IpSampLevelSaveUpdateRequestDTO) {
+        return this.doPut<IpSampLevelSaveUpdateRequestDTO>('ip/deleteOrReactiveIpMasterRecord', params);
+    }
+
+    getIpSampleLevelHistoryList(params: IpSampLevelQueryRequestDTO) {
+        return this.doPut<IpSampleLevelListResponseDTO>('ip/getIpSampleLevelHistoryList', params);
+    }
+
+    saveUpdateIpSampleLevelList(params: IpSampLevelSaveUpdateRequestDTO) {
+        return this.doPut<IpSampLevelSaveUpdateRequestDTO>('ip/saveUpdateIpSampleLevelList', params);
+    }
+
+    getIpSampleLevelListForIpMaster(params: IpSampLevelQueryRequestDTO) {
+        return this.doPut<IpSampLevelQueryResponseDTO>('ip/ipSampLevelQuery',params);
+    }
+
+    updateTmSetup(params: TmSetupUpdateRequestDTO) {
+        return this.doPut<TmSetupUpdateRequestDTO>('cm/updateTmSetup', params);
+    }
+
+    getTmParametersList(params: TmParametersListRequestDTO) {
+        return this.doPut<TmParametersListResponseDTO>('cm/tmParametersList', params);
+    }
+
+    saveOrUpdateSrLetterDistribution(params: SaveOrUpdateSrLetterDistributionRequestDTO) {
+        return this.doPut<SaveOrUpdateSrLetterDistributionResponseDTO>('SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params: SrLetterDistributionListRequestDTO) {
+        return this.doPut<SrLetterDistributionListResponseDTO>('SupplierPerformance/getSrLetterDistributionList', params);
+    }
+
+    sendPerformanceReport(params: SupplierLetterDistributionRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierPerformance/sendReport', params);
+    }
+
+    getSupplierAddressForReport(params: SupplierLetterDistributionRequestDTO) {
+        return this.doPut<SupplierAddressResponseDTO>('SupplierPerformance/getSupplierAddressForReport', params);
+    }
+
+    getImSetupRevisionList(params: BaseRequestDTO) {
+        return this.doPut<ImSetupListResponseDTO>('tcm/getImSetupRevisionList', params);
+    }
+
+    saveImSetup(params: SaveImSetupRequestDTO) {
+        return this.doPut<SaveImSetupRequestDTO>('tcm/saveImSetup', params);
+    }
+
+    getExcludedLocationCodeList(params: TcmExcludedLocationCodeRequestDTO) {
+        return this.doPut<TcmExcludedLocationCodeResponseDTO>('tcm/getExcludedLocationCodeList', params);
+    }
+
+    saveSpcSetup(params: SpcSetupSaveRequestDTO) {
+        return this.doPut<SpcSetupSaveResponseDTO>('spc/saveSpcSetup', params);
+    }
+
+    listSpcSetups(params: SpcSetupListRequestDTO) {
+        return this.doPut<SpcSetupListResponseDTO>('spc/listSpcSetups', params);
+    }
+
+    saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {
+        return this.doPut<TCMInventorySaveOrUpdateResponseDTO>('tcm/saveOrUpdateInventory', params);
+    }
+
+    getInvAndInInventoryStatuses(params: BaseRequestDTO) {
+        return this.doPut<InvAndInStatusResponseDTO>("tcm/getInvAndInInventoryStatuses", params);
+    }
+    
+    requalifyInventory(params: TcmRequalificationRequestDTO) {
+        return this.doPut<TcmReQualificationResponseDTO>('tcm/requalification', params);
+    }
+    
+    deleteOrReactivateInventory(params: TCMInventoryDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('tcm/deleteOrReactivateInventory', params);
+    }
+    
+    getRIIdent(params: RIIdentificationRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/getRiIdentRecord", params);
+    }
+    
+    getTcmInventoryList(params: QueryRequestDTO) {
+        return this.doPut<TCMInventoryListResponseDTO>('tcm/queryTcmInventoryList', params);
+    }
+    
+    getMaxContainerVal(params: TCMInventoryFindFormQueryRequestDTO) {
+        return this.doPut<TCMInventoryGetMaxContainerDTO>('tcm/getMaxContainerVal', params);
+    }
+
+    getModuleSetupDataForTCM(params: ModuleSetupRequestDTO) {
+        return this.doPut<TcmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    massUpdateInventoryList(params: TCMInventoryMassUpdateRequestDTO) {
+        return this.doPut<TCMInventoryMassUpdateResponseDTO>('tcm/massUpdateInventoryList', params);
+    }
+
+    getAdditionalPartData(params: TCMInventoryPartDataDTO) {
+        return this.doPut<TCMInventoryPartResponseDTO>('tcm/getAdditionalPartData', params);
+    }
+
+    validatePoData(params: TCMInventoryPoValidationDTO) {
+        return this.doPut<TCMInventoryValidatePoResponseDTO>('tcm/validatePoData', params);
+    }
+
+    toolNumLookUp(params: ToolNumLookUpRequestDTO) {
+        return this.doPut<ValidateResponseDTO>('tcm/validateToolNum', params);
+    }
+
+    getDataSegmentExportListing(params: QueryRequestDTO) {
+        return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
+    }
+    saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
+        return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
+    }
+
+    getGtType(params: GtTypeGetRequestDTO) {
+        return this.doPut<GtTypeRespDTO>('gt/getGtType', params);
+    }
+
+    getCaLinkedDocumentList(params: CaLinkedDocumentListRequestDTO) {
+        return this.doPut<CaLinkedDocumentListResponseDTO>('linkedDocument/getCaLinkedDocumentList', params);
+    }
+
+    getLocationCodeList(params: LocationCodeRequestDTO) {
+        return this.doPut<LocationCodeResponseListDTO>('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getCaFactoryCodes(params: CaFactoryCodeRequestDTO) {
+        return this.doPut<CaFactoryCodeResponseDTO>('ca/factoryCodeList', params);
+    }
+
+    getCaAssociatedPartNumbersList(params: CaAssociatedPartsListRequestDTO) {
+        return this.doPut<CaAssociatedPartsListResponseDTO>('ca/getCaAssociatedPartNumbersList', params);
+    }
+
+    saveCaAssociatedPartNumber(params: CaAssociatedPartsRequestDTO) {
+        return this.doPut<CaAssociatedPartsResponseDTO>('ca/saveCaAssociatedPartNumber', params);
+    }
+
+    deleteCaAssociatedPartNumber(params: CaAssociatedPartsRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaAssociatedPartNumber', params);
+    }
+    listAssetInventory(params: AssetInventoryRequestDTO) {
+        return this.doPut<AssetInventoryResponseDTO>("gt/getInventory", params);
+    }
+
+    deleteReactiveGtMaster(params: GtMasterDeleteReactivetDTO) {
+        return this.doPut<GtMasterDeleteReactivetDTO>("gt/deleteReactiveGtMaster", params);
+    }
+
+    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO) {
+        return this.doPut<AssetInventoryResponseDTO>("gt/saveOrUpdateInventory", params);
+    }
+
+}

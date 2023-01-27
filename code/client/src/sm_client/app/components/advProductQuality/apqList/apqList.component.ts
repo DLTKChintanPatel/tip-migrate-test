@@ -1,7 +1,7 @@
 // LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit,  ViewChild } from '@angular/core';
 import { ApqListService } from './apqList.svc';
 import { AdvProductQualityService } from '../advProductQuality.svc';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
@@ -14,7 +14,7 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
@@ -217,6 +217,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                         $log.info("single");
                         if (e.data) {
                             this.setCurrentRecord(e.data);
+                            if (this.userData.restrictSupplier) {
+                                this.getDefaultContacts(e.data);
+                            }
                         }
                     }, 400);
                 }
@@ -382,5 +385,27 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
     queryData(queryParams: QueryParamsType) {
         this.loadApqList(queryParams.params);
+    }
+    
+    getDefaultContacts( apqRecord) {
+        if ( apqRecord && apqRecord.apqSupplier ) {
+            let params = {
+                "supplier":     apqRecord.apqSupplier,
+                "siteCode":     isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
+                "businessUnit": apqRecord.businessUnit
+            };
+            this.advProductQualityService.getSupplierDefaultContacts(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
     }
 }
