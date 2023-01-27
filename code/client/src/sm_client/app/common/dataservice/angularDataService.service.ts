@@ -1482,7 +1482,6 @@ import { AuditListResponseDTO } from './dto/auditListResponseDTO.model';
 import { AuditSaveResponseDTO } from './dto/auditSaveResponseDTO.model';
 import { AuditSchedulingTypeRequestDTO } from './dto/auditSchedulingTypeRequestDTO.model';
 import { SaveAuditRequestDTO } from './dto/saveAuditRequestDTO.model';
-import { LocationCodeRequestDTO } from './dto/locationCodeRequestDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
 import { CaLinkedDocumentListRequestDTO } from './dto/caLinkedDocumentListRequestDTO.model';
 import { CaLinkedDocumentListResponseDTO } from './dto/caLinkedDocumentListResponseDTO.model';
@@ -6277,10 +6276,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     updateSaveAmTypeRecord(params: AmTypeUpdateSaveRequestDTO) {
         return this.doPut<AmTypeUpdateSaveResponseDTO>('audit/updateSaveAmTypeRecord', params);
-    }
-
-    getLocationCodeList(params: LocationCodeRequestDTO) {
-        return this.doPut<LocationCodeResponseListDTO>('find/getLocationCodesBasedOnModule', params);
     }
 
     getFactoryCodeList(params: FactoryCodeListRequestDTO) {
