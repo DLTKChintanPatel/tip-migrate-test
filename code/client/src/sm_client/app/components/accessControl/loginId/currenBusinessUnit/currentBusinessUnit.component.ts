@@ -16,7 +16,6 @@ import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "../../../com
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { AcIdsBumAudit } from "src/sm_client/app/common/dataservice/domain/acIdsBumAudit.model";
 import { AcIdsBum } from "src/sm_client/app/common/dataservice/domain/acIdsBum.model";
 
@@ -332,22 +331,24 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         }
     }
 
-    buAccessChange() {
-        if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
-            let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
-            // $("#buAccessCheck").dxCheckBox({
-            //     "value": true
-            // });  to do
+    buAccessChange(e: any) {
+        if (this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
+            if(e.value === false ) {
+             let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
+             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+             this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
+             e.component.option("value", true);
+           }
         } else {
             this.currentBusinessUnitDataChanged();
         }
     }
 
-    checkBoxToggled(event: any): void {
-        triStateCheckBoxToggled(event);
-        this.currentBusinessUnitDataChanged();
+    textBoxValueChanged(e: any) {
+        if(this.domain.currentBusinessUnitDetail.allowBuAccessValue === e.value) {
+            return;
+        }
+        this.buAccessChange(e);
     }
 
 

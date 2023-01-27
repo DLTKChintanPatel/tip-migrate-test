@@ -49,6 +49,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     allBusinessUnitsGridGenericName: string;
     securityGroupRowData: LoginIdSecurityGroupDTO;
     currentSecurityGroupListResults: LoginIdSecurityGroupDTO[];
+    firstLoad: boolean;
 
 
     @ViewChild(GridComponent) securityGroupListDataGrid: GridComponent;
@@ -264,7 +265,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
-                        .then(function (items) {
+                        .then((items) => {
                             $log.info('My filtered datasource', items);
                             this.currentSecurityGroupListResults = items;
                             if (!this.firstLoad) {
@@ -284,7 +285,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
-            columns.forEach(function (column) {
+            columns.forEach((column) => {
                 column.allowEditing = false;
                 if (column.dataField === 'allowMaintainPublicGrids' || column.dataField == 'primarySecGroup') {
                     column.allowEditing = true;
@@ -299,6 +300,11 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
             }
         };
 
+        gridConfig.onCellClick = (e) => {
+            this.currentSelectedSecurityGroupRecord = e.data;
+            this.currentRecordIndex = this.domain.securityGroupGridData.indexOf(e.data);
+        }
+
         gridConfig.onEditingStart = (e) => {
             if (e.column.dataField == 'primarySecGroup' && e.data.primarySecGroup == 'T') {
                 e.cancel = true;
@@ -308,7 +314,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.row && e.row.rowType == 'data') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     if (e.dataField == "primarySecGroup") {
                         $log.info('onValueChanged', args);
                         for (let row of this.domain.securityGroupGridData) {
@@ -324,7 +330,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
             }
         };
 
-        gridConfig.onRowUpdated = (row) => {
+        gridConfig.onRowUpdated = (e) => {
             this.domain.isEditMode = true;
         };
 
@@ -415,7 +421,6 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         gridConfig.columns = this.securityGroupListService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.columnChooser = {
-            // "visible": false, to do
             "enabled": false,
         };
         return gridConfig;

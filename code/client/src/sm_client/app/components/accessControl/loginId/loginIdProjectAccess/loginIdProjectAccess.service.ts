@@ -1,6 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
@@ -121,7 +123,7 @@ export class LoginIdProjectAccessService {
         return columns;
     }
 
-    getLoginIdProjectAccess(params) {
+    getLoginIdProjectAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
             .getLoginIdProjectAccess(params)
              .pipe(
@@ -129,7 +131,7 @@ export class LoginIdProjectAccessService {
              )
     }
 
-    getLoginIdProjectAccessAuditTrail(params) {
+    getLoginIdProjectAccessAuditTrail(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
             .getLoginIdProjectAccessAuditTrail(params)
             .pipe(
@@ -137,7 +139,7 @@ export class LoginIdProjectAccessService {
              )
     }
 
-    getLoginIdProjectAccessAllBusinessUnits(params) {
+    getLoginIdProjectAccessAllBusinessUnits(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
             .getLoginIdProjectAccessAllBusinessUnits(params)
             .pipe(
@@ -145,10 +147,10 @@ export class LoginIdProjectAccessService {
              )
     }
 
-    addProjectAccess(newProjectAccessList) {
+    addProjectAccess(newProjectAccessList: any, loginId?: string) {
         const promises = newProjectAccessList.map(projectAccess => {
             return firstValueFrom(this.angularDataservice.addLoginIdProjectAccess({
-                "loginId":      projectAccess.loginId,
+                "loginId":       loginId,
                 // "businessUnit": projectAccess.businessUnit, to do
                 "project":      projectAccess.project
             }).pipe( map(response => response.body)));
@@ -157,7 +159,7 @@ export class LoginIdProjectAccessService {
         return Promise.all(promises);
     }
 
-    deleteProjectAccess(deletedProjectAccessList) {
+    deleteProjectAccess(deletedProjectAccessList: ProjectAccessLoginIdDTO[]) {
         const promises = deletedProjectAccessList.map(projectAccess => {
             return firstValueFrom(this.angularDataservice.deleteLoginIdProjectAccess({
                 "gProjectIdRelPk": projectAccess.gProjectIdRelPk

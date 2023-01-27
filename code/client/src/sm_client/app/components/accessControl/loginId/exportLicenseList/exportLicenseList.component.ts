@@ -92,19 +92,13 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled": false,
+            "pageSize": 10
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        // gridConfig.pageSize = 10; to do
-        // gridConfig.bindingOptions = { to do
-        //     'dataSource':            'vm.results',
-        //     'editing.allowUpdating': false,
-        //     'editing.allowDeleting': false,
-        //     'editing.allowAdding':   false,
-        // };
         gridConfig.onSelectionChanged = ( e ) => {
 
         };

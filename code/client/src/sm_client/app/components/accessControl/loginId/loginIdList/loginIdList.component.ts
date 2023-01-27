@@ -22,7 +22,6 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoginIdService } from "../loginId.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
-import { GDepartments } from "src/sm_client/app/common/dataservice/domain/gDepartments.model";
 
 
 
@@ -70,28 +69,36 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
     constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
         super("loginIdList", loginIdService, domain, tipSharedService);
+        this.initiate();
     }
    
 
     ngOnInit(): void {
         super.onInit();
-        this.initiate();
-
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
             this.changeSelectedRow();
         });
-
     
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid.getGridInstance());
         this.loginIdListGridConfig = this.listGetGridConfig();
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-        // this.pivotGridConfig = this.getPivotGridConfig();
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridConfig = this.setPivotGridConfig();
     
     }
+
+    setPivotGridConfig() {
+        let columns = this.loginIdListService.getListGridColumns(this.vari[0]);
+        let pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
+        pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.loginIdGridData, columns);
+
+        return pivotGridConfig;
+    }
+
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -125,11 +132,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);
-    }
-
-    setPivotGridConfig(): void {
-        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
-        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
     }
 
 
@@ -214,6 +216,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                     if (this.userCanViewPage('ACtsFormView319')) {
                         this.domain.currentSelectedLoginIdRecord = e.data;
                         this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                        this.changeSelectedRow();
                         this.loadLoginIdDetails();
                         setTimeout(() => {
                             this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
@@ -227,6 +230,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                                 this.doubleClickDelay = false;
                                 this.domain.currentSelectedLoginIdRecord = e.data;
                                 this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                                this.changeSelectedRow();
                                 this.loadLoginIdDetails();
                             }
                         }, 305);
@@ -239,20 +243,18 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
-        let mr: any = {
-            "location": "after",
-            "widget":   "dxButton",
-            "options":  {
-                "hint":    this.vari[0].REFRESH,
-                "icon":    "refresh",
-                "onClick": () => {
-                    this.refreshList();
-                }
-            }
-        };
-        
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.loginIdGridData,[])
-        gridConfig.toolbar.items.push(mr);
+        // let mr: any = {
+        //     "location": "after",
+        //     "widget":   "dxButton",
+        //     "options":  {
+        //         "hint":    this.vari[0].REFRESH,
+        //         "icon":    "refresh",
+        //         "onClick": () => {
+        //             this.refreshList();
+        //         }
+        //     }
+        // };
+                // gridConfig.toolbar.items.push(mr);
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
 

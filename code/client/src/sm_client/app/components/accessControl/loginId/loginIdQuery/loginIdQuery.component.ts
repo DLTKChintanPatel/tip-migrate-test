@@ -92,7 +92,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     }
 
     handleQuery() {
-        let lastLoggedInDateTo = lodash.cloneDeep(this.domain.loginIdQuery.lastLoggedInDateTo);
+        let lastLoggedInDateTo: string | Date = lodash.cloneDeep(this.domain.loginIdQuery.lastLoggedInDateTo);
         let lastLoggedInDateFrom = lodash.cloneDeep(this.domain.loginIdQuery.lastLoggedInDateFrom);
 
         if (lastLoggedInDateFrom && !lastLoggedInDateTo) {
@@ -138,6 +138,8 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.gridRefreshClicked = false;
         this.performQuery(params);
     }
+
+   
 
     dateChanged(dateField) {
         if (this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {

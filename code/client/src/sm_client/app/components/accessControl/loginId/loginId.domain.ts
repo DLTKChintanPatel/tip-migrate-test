@@ -7,6 +7,7 @@ import { GProgramCode } from "src/sm_client/app/common/dataservice/domain/gProgr
 import { AcIdsDTO } from "src/sm_client/app/common/dataservice/dto/acIdsDTO.model";
 import { CurrentBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/currentBusinessUnitDTO.model";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
+import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
 import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
 import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessLoginIdDTO.model";
@@ -25,7 +26,7 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     
 
     acPwAdmin: AcPwadmin;
-    savedQuery: any;
+    savedQuery: LoginIdQueryRequestDTO;
     gridRefreshClicked: boolean;
     loginIdGridData: LoginIdDTO[];
     currentLoginIdGridResults: any[];
@@ -46,7 +47,7 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     isCreatingNew: boolean;
     showingInactiveRecords: boolean;
     currentRecordIndex: number;
-    loginIdQuery: any;
+    loginIdQuery: loginIdQueryType;
     loginIdAssociationGridData: AcIdAssociation[];
     preserveLoginIdAssociationGridData: AcIdAssociation[];
     addedAssociationList: AcIdAssociation[];
@@ -62,8 +63,8 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     securityGroupGridData: LoginIdSecurityGroupDTO[];
     currentLoginIdRStatus: string;
     firstLoad: boolean;
-    digitalSignatureImageSrc: string;
-    defaultSupplier: any; // to do
+    digitalSignatureImageSrc: any;
+    defaultSupplier: any; 
     currentSelectedSupplierAccessRecord: LoginIdSupplierAccessDTO;
     loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
     newSupplierAccessList: LoginIdSupplierAccessDTO[];
@@ -147,12 +148,6 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
 
 }
 
-export type defaultSupplierType = {
-    current: any,
-    requestData: any,
-    original: LoginIdSupplierAccessDTO[]
-}
-
 
 export interface AcIdsDTOMod extends AcIdsDTO {
         chgPwNextLoginValue?: boolean;
@@ -178,34 +173,52 @@ export interface AcIdsDTOMod extends AcIdsDTO {
 
 export interface CurrentBusinessUnitDTOMod extends CurrentBusinessUnitDTO {
 
-    businessUnit?:          string;
-    amTraceValue?:          boolean;
-    caTraceValue?:          boolean;
-    ipTraceValue?:          boolean;
-    gtTraceValue?:          boolean;
-    ncTraceValue?:          boolean;
-    riTraceValue?:          boolean;
-    snTraceValue?:          boolean;
-    spcTraceValue?:         boolean;
-    srTraceValue?:          boolean;
-    chTraceValue?:          boolean;
-    tmTraceValue?:          boolean;
-    acTraceValue?:          boolean;
-    dmTraceValue?:          boolean;
-    psTraceValue?:          boolean;
-    sprTraceValue?:         boolean;
-    sfeTraceValue?:         boolean;
-    showPartCostValue?:     boolean;
-    printPartCostValue?:    boolean;
-    allowBuAccessValue?:   boolean;
-    webAdministratorValue?: boolean;
-    mdAccessValue?:         boolean;
-    tcmAccessValue?:        boolean;
-    apqAccessValue?:        boolean;
-    fmeAccessValue?:        boolean;
-    dmViewerOnlyValue?:     boolean;
-    rskAccessValue?:        boolean;
-    programCodeAccess?:     string;
-    cmAccessValue?: boolean;
-    dateRevisedText?: string;
+        businessUnit?:          string;
+        amTraceValue?:          boolean;
+        caTraceValue?:          boolean;
+        ipTraceValue?:          boolean;
+        gtTraceValue?:          boolean;
+        ncTraceValue?:          boolean;
+        riTraceValue?:          boolean;
+        snTraceValue?:          boolean;
+        spcTraceValue?:         boolean;
+        srTraceValue?:          boolean;
+        chTraceValue?:          boolean;
+        tmTraceValue?:          boolean;
+        acTraceValue?:          boolean;
+        dmTraceValue?:          boolean;
+        psTraceValue?:          boolean;
+        sprTraceValue?:         boolean;
+        sfeTraceValue?:         boolean;
+        showPartCostValue?:     boolean;
+        printPartCostValue?:    boolean;
+        allowBuAccessValue?:   boolean;
+        webAdministratorValue?: boolean;
+        mdAccessValue?:         boolean;
+        tcmAccessValue?:        boolean;
+        apqAccessValue?:        boolean;
+        fmeAccessValue?:        boolean;
+        dmViewerOnlyValue?:     boolean;
+        rskAccessValue?:        boolean;
+        programCodeAccess?:     string;
+        cmAccessValue?: boolean;
+        dateRevisedText?: string;
+}
+
+
+type defaultSupplierType = {
+    original?: LoginIdSupplierAccessDTO[]
+    current?: LoginIdSupplierAccessDTO
+    requestData?: {
+       acIdSupplierRelPk?: number;
+       loginId?: string;
+        businessUnit?: string
+    }
+}
+
+
+export interface loginIdQueryType extends LoginIdQueryRequestDTO {
+    activeRecords?: boolean;
+    contract?: string;
+    priorityRating?: string;
 }

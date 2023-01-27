@@ -215,7 +215,7 @@
                         (focus)="helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveAmEmailValue" 
                         name="receiveAmEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -230,7 +230,7 @@
                         (focus)="helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveCaEmailValue" 
                         name="receiveCaEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -246,7 +246,7 @@
                         (focus)="helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveChEmailValue" 
                         name="receiveChEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -262,7 +262,7 @@
                         (focus)="helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveDmEmailValue" 
                         name="receiveDmEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -280,7 +280,7 @@
                         (focus)="helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveNcEmailValue" 
                         name="receiveNcEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -295,7 +295,7 @@
                         (focus)="helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveRiEmailValue" 
                         name="receiveRiEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -310,7 +310,7 @@
                         [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveTmEmailValue"
                         (focus)="helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')" ></div> -->
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveTmEmailValue" 
                         name="receiveTmEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -325,7 +325,7 @@
                         (focus)="helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveGtEmailValue" 
                         name="receiveGtEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -342,7 +342,7 @@
                         (focus)="helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveFmeEmailValue" 
                         name="receiveFmeEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -357,7 +357,7 @@
                         (focus)="helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveRskEmailValue" 
                         name="receiveRskEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -372,7 +372,7 @@
                         (focus)="helpModalListener('CM', 'Receive_Document_Assignment_Emails')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveCmEmailValue" 
                         name="receiveCmEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -387,7 +387,7 @@
                         (focus)="helpModalListener('APQ', 'Receive_Document_Assignment_Emails')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveApqEmailValue" 
                         name="receiveApqEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -404,7 +404,7 @@
                         (focus)="helpModalListener('SFE', 'Receive_Document_Assignment_Emails')" ></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="loginIdDataChenged()"
+                        (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveSfeEmailValue" 
                         name="receiveSfeEmailValue"
                         [disabled]="domain.isScreenReadOnly"
@@ -439,7 +439,7 @@
                                 (focus)="helpModalListener(vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')" ></div> -->
 
                                 <dx-check-box
-                                (onValueChanged)="loginIdDataChenged()"
+                                (onOptionChanged)="textBoxValueChange($event)"
                                 id="chgPwNextLoginValue" 
                                 name="chgPwNextLoginValue"
                                 [disabled]="isScreenReadOnly"
@@ -469,7 +469,7 @@
 
                       
                         <div class="text-center">
-                            <img style="height: 200px; width: 600px;" src="data:image/*;base64,{{domain.digitalSignatureImageSrc}}" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
+                            <img style="height: 200px; width: 600px;" [src]="domain.digitalSignatureImageSrc" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
                         </div>
                     </div>
                 </div>

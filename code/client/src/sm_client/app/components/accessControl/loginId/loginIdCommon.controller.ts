@@ -2,7 +2,7 @@ import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import BaseComponentController from "../../baseComponent.controller";
+import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
@@ -125,7 +125,7 @@ export class LoginIdCommonController extends BaseComponentController {
         });
     }
 
-       getDigitalSignatureImage(this) {
+       getDigitalSignatureImage() {
         if (this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
             let params = {
                 "moduleType":    'AC',
@@ -137,8 +137,8 @@ export class LoginIdCommonController extends BaseComponentController {
             };
 
             this.loginIdService.getAdhocAttachment(params).subscribe(result => {
-                if (result.data.attachment) {
-                    this.domain.digitalSignatureImageSrc = result.attachment; // to do
+                if (result.attachment) {
+                    this.domain.digitalSignatureImageSrc = result.attachment;
                 } else {
                     this.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
                 }
@@ -523,7 +523,7 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-    insertNewLoginIdIntoList(this) {
+    insertNewLoginIdIntoList() {
         let tempLoginIdRecord = null;
         if (this.domain.currentBusinessUnitDetail) {
             tempLoginIdRecord = {
@@ -686,7 +686,7 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-    loadLoginIdCommentText(this) {
+    loadLoginIdCommentText() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.commentsMtsn != null && this.domain.currentSelectedLoginIdDetail.commentsMtsn != 0) {
             let loginIdCommentTextParams = {
                 "moduleType":   "SN",
@@ -695,16 +695,16 @@ export class LoginIdCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getMemo( loginIdCommentTextParams )
-                .then( data => {
+            this.loginIdService.getMemoText( loginIdCommentTextParams )
+                .subscribe( data => {
                     this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
-                    this.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.data.text;
-                    this.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.data.text;
+                    this.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
+                    this.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.text;
                 } );
         }
     }
 
-    loadCurrentBusinessUnitCommentText(this) {
+    loadCurrentBusinessUnitCommentText() {
         if (this.domain.currentBusinessUnitDetail && this.domain.currentBusinessUnitDetail.commentsMtsn != null && this.domain.currentBusinessUnitDetail.commentsMtsn != 0) {
             let currentBusinessUnitCommentTextParams = {
                 "moduleType":   "SN",
@@ -713,11 +713,11 @@ export class LoginIdCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getMemo(currentBusinessUnitCommentTextParams)
-                .then( data => {
+            this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
+                .subscribe( data => {
                     this.domain.currentBusinessUnitDetail.commentTextUpdated = false;
-                    this.domain.currentBusinessUnitDetail.commentText = data.data.text;
-                    this.domain.preserveCurrentBusinessUnitDetail.commentText = data.data.text;
+                    this.domain.currentBusinessUnitDetail.commentText = data.text;
+                    this.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
                 } );
         }
     }
@@ -895,14 +895,38 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-    checkShouldPreventStateChange () {
-        // let goingToState = super.getGoingToState(); // to do
-        // let leavingState = this.leavingState;
-        // const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails" ];
+    performQuery(params?: any) {
+        
+        this.loginIdService.getLoginIdQueryResult(params).subscribe(data => {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+             
+                this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
 
-        // freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
+                this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
+                this.domain.currentSelectedLoginIdRecord = {};
+                this.domain.currentSelectedLoginIdDetail = {};
+                this.clearPreserveRecords.call(this);
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentLoginIdGridResults = [];
+                if (this.domain.gridRefreshClicked) {
+                    this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
+                } else {
+                    this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginidlist");
+                }
+            }
+        });
+    }
 
-        // return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
+    checkShouldPreventStateChange (transitionInfo: StateTransitionInfo) {
+
+        let goingToState = transitionInfo.goingToState; // to do
+        let leavingState = transitionInfo.leavingState;
+        const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails", "app.accesscontrol.loginid.loginidsecuritygrouplist" ];
+
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
     }
 
     
@@ -916,8 +940,7 @@ export class LoginIdCommonController extends BaseComponentController {
             this.loginIdService.validatePersonnelId(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    // angular.element('#loginIdModal').modal( 'show' ); // to do
-                } else {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)                } else {
                     this.personnelIdRecord = data.personnelMasterRecord;
                     this.updateLoginIdRecord();
                 }
@@ -941,43 +964,38 @@ export class LoginIdCommonController extends BaseComponentController {
         this.triggerDisablePersonnelId();
     }
 
-    //TODO for Personnel ID FindForm
-
-    // cleanup ( eventType, event ) {
+    // cleanup ( eventType, transitionInfo?: StateTransitionInfo ) {
     //     $log.info( "cleanup eventType =" + eventType );
     //     var doLogout = true;
     //     switch ( eventType ) {
     //         case "stateChange": {
     //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             let shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange();
+    //             $log.info( "goingtostate=", transitionInfo.goingToState);
+    //             let shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange(transitionInfo);
     //             if ( shouldPreventStateChange ) {
     //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 angular.element('#loginIdModal').modal( 'show' );
-    //             } else if (this.$state.current.name == 'app.accesscontrol.loginid.loginiddetails') {
+    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+    //             } else if (transitionInfo.leavingState == 'app.accesscontrol.loginid.loginiddetails') {
     //                 if (!this.hasSavedAttachmentBars) {
     //                     event.preventDefault();
-    //                     let goingToState = super.getGoingToState();
-    //                     let goingToStateParams = super.getGoingToStateParams();
-    //                     saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+    //                     let goingToState = transitionInfo.goingToState;
+    //                     let goingToStateParams = transitionInfo.goingToStateParams;
+    //                     TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
     //                         this.hasSavedAttachmentBars = true;
-    //                         this.$state.go(goingToState, goingToStateParams);
+    //                         this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
     //                     });
-    //                 } else {
-    //                     // this.hasSavedAttachmentBars = false;
-    //                 }
+    //                 } 
     //             }
     //             doLogout = false;
     //             break; }
     //         case "tip:download":
-    //             doLogout = false;
-    //             break;
+    //               doLogout = false;
+    //               break;
     //         case "unloadHandler":
-    //             break;
+    //               break;
     //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
+    //             super.cleanup(eventType);
     //             break;
     //     }
     //     return doLogout;
@@ -1022,7 +1040,6 @@ export class LoginIdCommonController extends BaseComponentController {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.currentLoggedInUserAuthenticated = false;
-                    // $("#passWord").focus();
                     this.doFocus("passWord")
                 } else {
                     this.currentLoggedInUserAuthenticated = true;
@@ -1031,41 +1048,9 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-    performQuery(params?: any) {
-        
-        this.loginIdService.getLoginIdQueryResult(params).subscribe(data => {
-            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-             
-                this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
-
-                this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
-                this.domain.currentSelectedLoginIdRecord = {};
-                this.domain.currentSelectedLoginIdDetail = {};
-                this.clearPreserveRecords.call(this);
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentLoginIdGridResults = [];
-                if (this.domain.gridRefreshClicked) {
-                    this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
-                } else {
-                    this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginidlist");
-                }
-            }
-        });
-    }
-
+   
     isDisableDeleteReactive() {
         return this.domain.loginIdGridData === null || this.domain.loginIdGridData.length === 0;
     }
-
-
-    test() {
-
-        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(this.domain.isEditMode || this.domain.isCreatingNew)
-    }
-
-
 
 }

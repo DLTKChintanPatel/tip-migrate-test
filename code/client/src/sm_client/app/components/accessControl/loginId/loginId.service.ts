@@ -2,11 +2,13 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 
 
@@ -19,7 +21,7 @@ export class LoginIdService {
     constructor(private angularDataService: AngularDataService) {};
 
 
-    saveOrUpdateLoginId( params ) {
+    saveOrUpdateLoginId( params: SaveLoginIdRequestDTO ) {
         return this.angularDataService.saveOrUpdateLoginId(params).pipe(
             map(response => response.body)
         );
@@ -31,7 +33,7 @@ export class LoginIdService {
         );
     }
 
-    getLoginIdQueryResult(params) {
+    getLoginIdQueryResult(params: LoginIdQueryRequestDTO) {
         return this.angularDataService.getLoginIdQueryResult(params).pipe(
             map(response => response.body)
         );

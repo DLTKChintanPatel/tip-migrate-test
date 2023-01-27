@@ -512,7 +512,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                     !this.domain.defaultSupplier.current.new;
 
                 if (needUpdateDefault) {
-                    return this.loginIdSupplierAccessService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
+                    return firstValueFrom(this.loginIdSupplierAccessService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData));
                 }
             })
             .then(() => {

@@ -11,13 +11,14 @@
                         <!-- <div id="buAccessCheck" dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="buAccessChange()" [(ngModel)]="domain.currentBusinessUnitDetail.allowBuAccessValue"></div> -->
 
                         <dx-check-box
-                        (onValueChanged)="buAccessChange()" 
+                        (onOptionChanged)="textBoxValueChanged($event)" 
                         id="buAccessCheck" 
                         name="buAccessCheck"
                         [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentBusinessUnitDetail.allowBuAccessValue" 
+                        [(value)]="domain.currentBusinessUnitDetail.allowBuAccessValue"
                        class="dx-check-box-font-fix"
-                       ></dx-check-box>                                                  
+                       ></dx-check-box>  
+                    
                         <label class="wrap-lablel equal-margin" attr.title="{{vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
                     </div>
                 </div>
@@ -733,10 +734,10 @@
 
 
 
-<tip-department-find-form [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-personnel-title-find-form [lang]="vari[0]" (onOkClicked)="personnelTitleFindFormGridClickOK($event)"></tip-personnel-title-find-form>
-<tip-work-shift-find-form [lang]="vari[0]"  (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
-<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-personnel-title-find-form [lang]="vari[0]" *ngIf="personnelTitleFindForm.componentLoaded" (onOkClicked)="personnelTitleFindFormGridClickOK($event)"></tip-personnel-title-find-form>
+<tip-work-shift-find-form [lang]="vari[0]" *ngIf="workShiftFindForm.componentLoaded"  (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 
 <!-- buaccesschange -->

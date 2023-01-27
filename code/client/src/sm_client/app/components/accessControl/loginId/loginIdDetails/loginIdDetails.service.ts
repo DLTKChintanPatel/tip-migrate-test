@@ -12,7 +12,7 @@ export class LoginIdDetailsService {
 
 
     getCountryCodeColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'countryCode',

@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 import { DeleteLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdSupplierAccessRequestDTO.model";
 import { LoginIdSupplierAccessAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessAllBusinessUnitsRequestDTO.model";
 import { LoginIdSupplierAccessHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessHistoryRequestDTO.model";
@@ -120,7 +121,7 @@ export class LoginIdSupplierAccessService {
         return columns;
     }
 
-    getLoginIdSupplierAccess(params) {
+    getLoginIdSupplierAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
             .getLoginIdSupplierAccess(params)
             .pipe(
@@ -169,7 +170,9 @@ export class LoginIdSupplierAccessService {
     }
 
     setDefaultLoginIdSupplierAccess(currentDefaultSupplierData: SetDefaultLoginIdSupplierAccessRequestDTO) {
-        return this.angularDataService.setDefaultLoginIdSupplierAccess(currentDefaultSupplierData);
+        return this.angularDataService.setDefaultLoginIdSupplierAccess(currentDefaultSupplierData).pipe(
+            map(response => response.body)
+        );
     }
 
     getCurrentDBTime() {

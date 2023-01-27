@@ -106,7 +106,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.tipSharedService.dataService.returnLanguage();
         });
     }
 
@@ -183,9 +183,9 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
 
-    refreshDigitalSignature(this) {
+    refreshDigitalSignature() {
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
-        this.getDigitalSignatureImage(this);
+        this.getDigitalSignatureImage();
     }
 
     initAttachmentBars() {
@@ -224,6 +224,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.dataModified();
     }
 
+    test() {
+      
+    }
+
     countryCodeDataChanged() {
         this.domain.countryCodeDataModified = true;
         this.dataModified();
@@ -231,7 +235,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
    
 
-    getCountryCodeGridConfig(this) {
+    getCountryCodeGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdCountryCodeListGridContainer);
         gridConfig.columns = this.loginIdDetailsService.getCountryCodeColumns(this.vari[0]);
@@ -265,7 +269,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     openModifyPassword() {
-        // this.parentScope.modifyPasswordOpen(); // to do
+        this.modifyPasswordOpen(); 
     }
 
     countryCodeAuditTrail() {
@@ -389,7 +393,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         });
     }
 
-    getCountryCodeAuditTrailGridConfig(this) {
+    getCountryCodeAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdCountryCodeAuditTrailListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.loginIdDetailsService.getCountryCodeAuditTrailGridColumns(this.vari[0]);
       
@@ -463,7 +467,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.dataModified();
     }
 
-    getAssociationGridConfig(this) {
+    getAssociationGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdAssociationListGridContainer);
         gridConfig.columns = this.loginIdDetailsService.getAssociationGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -638,6 +642,15 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         return gridConfig;
+    }
+
+    textBoxValueChange(e: any) {
+        console.log(e);
+        let key = e.element.id;
+        if(lodash.get(this.domain.currentSelectedLoginIdDetail,key) != e.value) {
+            this.loginIdDataChenged();
+        }
+
     }
 
 }
