@@ -7,6 +7,13 @@ import { GageRRAngular } from "./gageRRAngular.component";
 import { GageRRQueryAngularModule } from "./gageRRQueryAngular/gageRRQueryAngular.module";
 import { GageRRListAngularModule } from "./gageRRListAngular/gageRRListAngular.module";
 import { GageRRAnalysisAngularModule } from "./gageRRAnalysisAngular/gageRRAnalysisAngular.module";
+import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { FormsModule } from "@angular/forms";
+import { GenericCodeMaintenanceModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 
 @NgModule({
     imports: [
@@ -19,7 +26,14 @@ import { GageRRAnalysisAngularModule } from "./gageRRAnalysisAngular/gageRRAnaly
         GenericCodeMaintenanceTabsModule,
         GageRRQueryAngularModule,
         GageRRListAngularModule,
-        GageRRAnalysisAngularModule
+        GageRRAnalysisAngularModule,
+        CustomerFindFormModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        PartNumberFindFormModule,
+        FormsModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule
     ],
     declarations: [ GageRRAngular ]
 })

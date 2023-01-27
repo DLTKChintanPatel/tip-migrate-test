@@ -4446,7 +4446,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                 "name":         lang.GAGE_R_R_ANALYSIS,
-                                "url":          "app.gagerr.gagerrquery",
+                                "url":          "app.gagerrangular.gagerrangularquery",
                                 "parentName":   "app.gagerr",
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N",
                                 "moduleName":   "GT",

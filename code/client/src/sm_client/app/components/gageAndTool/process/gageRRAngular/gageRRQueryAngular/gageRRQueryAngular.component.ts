@@ -64,8 +64,8 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
         this.dialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU"); //$$ make sure
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); //$$ make sure
 
         this.domain.setCurrentGridResults(this.domain.originalGridData);
     }

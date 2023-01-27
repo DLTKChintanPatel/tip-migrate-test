@@ -1,6 +1,192 @@
-<!-- Add HTML here -->
-<div class="white-bk">
-    <!-- REMOVE IF NOT USING TABS -->
-    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
-    </tip-code-maintenance-tabs>
-</div>
+<!-- --ignore-html-conversion -->
+
+<!-- <tip-code-maintenance titleLabel="GAGE_R_R_ANALYSIS" [lang]="vari[0]" [domain]="domain"> -->
+    
+    <div class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-md-4 col-sm-4">
+                <h4>{{ vari[0].GAGE_R_R_ANALYSIS}}</h4>
+            </div>
+        <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+            (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+        </tip-code-maintenance-header-button-row> 
+
+        <div class="row margin-btn-rows">
+            <div class="col-md-8 col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].CUSTOMER}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="domain.viewOnly">
+                        <input type="text" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.customerName"
+                        maxlength="80" class="form-control" capitalize="true" list="customerNumberMRUList" (change)="markChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:0')" >
+                        <datalist id="customerNumberMRUList" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'>
+                            <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openCustomerFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].ASSET_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="domain.viewOnly">
+                        <input type="text" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.toolNum" maxlength="32"
+                        class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Tool_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:1')" >
+                        <span (click)="openAssetNumberFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="domain.viewOnly">
+                        <input type="text" id="partNumberInput" list="partNumberMRUList" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.partNumber" maxlength="50"
+                        class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:2')" >
+                        <datalist id="partNumberMRUList" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'>
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openPartNumberFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].GAGE_NAME}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <input type="text" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.toolDesc"
+                        class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].GAGE_NAME, 'Gage_Name', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:3')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].ASSET_FAMILY}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="domain.viewOnly">
+                        <input type="text" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="80" [(ngModel)]="domain.currentSelectedRecord.toolFamily"
+                        class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:4')" >
+                        <span (click)="openAssetFamilyFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].CHARECTERISTIC}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6" ng-disabled="domain.viewOnly">
+                        <input type="text" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="20"
+                        [(ngModel)]="domain.currentSelectedRecord.characteristic" class="form-control" (change)="markChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:5')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].GAGE_TYPE}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6 has-feedback">
+                        <input type="text" ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.toolType"
+                        class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].GAGE_TYPE, 'Gage_Tool_Type', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:6')" >
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].NOMINAL}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6" ng-disabled="domain.viewOnly">
+                        <input type="text" validate-number ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.nominal"
+                        class="form-control" (change)="markChanged()"
+                        (focus)="helpModalListener(vari[0].NOMINAL, 'Nominal', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:7')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].TOL_PLUS}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="domain.viewOnly">
+                        <input type="text" validate-number ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
+                        [(ngModel)]="domain.currentSelectedRecord.tolerancePlus" class="form-control" (change)="markChanged()"
+                        (focus)="helpModalListener(vari[0].TOL_PLUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:8')" >
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label style="float:right">{{ vari[0].TOL_MINUS}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-6" ng-disabled="domain.viewOnly">
+                        <input type="text" validate-number ng-disabled='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
+                        [(ngModel)]="domain.currentSelectedRecord.toleranceMinus" class="form-control" (change)="markChanged()"
+                        (focus)="helpModalListener(vari[0].TOL_MINUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:9')" >
+                    </div>
+                </div>
+            </div>
+            <div class=" col-md-4 col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label style="float:right">{{ vari[0].DATE}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input type="text" [(ngModel)]="domain.currentSelectedRecord.dateModified" class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE, 'Date_Started', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:10')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label style="float:right">{{ vari[0].PERFORMED_BY}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input type="text" [(ngModel)]="domain.currentSelectedRecord.whoModified" class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PERFORMED_BY, 'Performed_By', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:11')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label style="float:right">{{ vari[0].GAGE_R_R_SESSION}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input type="text" [(ngModel)]="domain.currentSelectedRecord.gtrrsn" class="form-control" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].GAGE_RR_SEQ , 'Gage_R_R_Sequence')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+
+
+
+    <div class="white-bk">
+        <!-- REMOVE IF NOT USING TABS -->
+        <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+        </tip-code-maintenance-tabs>
+    </div>
+
+    <div class="modal" id="GtRRReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h5 class="modal-title text-center">{{vari[0].GAGE_R_R_ANALYSIS_REPORT}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                            <input type="checkbox"
+                                                [(ngModel)]="processReport.showSqlQueryOnReport"
+                                                (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:12')" 
+                                                ng-disabled="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                                            </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" (click)="downloadReport()"><i
+                            class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- </tip-code-maintenance> -->
