@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
@@ -10,10 +11,10 @@
     </ul>
 </div>
 <div>
-    <!-- <h4 class="row header-contents" style="margin: 0px;">
+    <h4 class="row header-contents" style="margin: 0px;">
         <div class="hidden-xs" style="display: inline-block;">
             <span class="left-menu-icon">
-                <img src="images/icons/change_management.png" title="{{CHANGE_MANAGEMENT}}">
+                <img src="images/icons/change_management.png" title="Change Management">
             </span>
         </div>
         <div class="hidden-xs" style="display: inline-block;" [attr.title]="vari[0].CM_NUMBER">{{vari[0].CM_NUMBER}} : &nbsp;</div>
@@ -41,12 +42,12 @@
             <button class="btn" title="Delete" [disabled]="!canDeleteCmRecord()" (click)="deleteCmRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL"  [disabled]="" (click)="showAuditTrail('CM', domain.cmData.cmRecord.cmsn)"><i class="fa fa-history"></i></button>
+            <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL"  [disabled]="" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
             <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
-    </h4> -->
+    </h4> 
 
-    <!-- <div>
+     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-primary" type="button" name="button" (click)="reassignCmPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
             <button class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
@@ -54,55 +55,55 @@
             <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedCmListRow || domain.getCmRecord().cmStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessCmRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
         </div>
-    </div> -->
+    </div> 
 
-    <!-- <div style="clear:both;">
+    <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
             <p>{{vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.cmsn}}</span></p>
             <p>{{vari[0].REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span></p>
             <p>{{vari[0].REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo.cmRev}}</span></p>
             <p>{{vari[0].STATUS}}: <span class="blue-text">{{domain.headerInfo.cmStatus}}</span></p>
             <p>{{vari[0].REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownRevisedBy()"></i></p>
-            <p>{{vari[0].DATE_REVISED}}: <span class="blue-text">{{dateToFrmtDateDetailedCorrectHours(domain.headerInfo.dateModified)}}</span></p>
+            <p>{{vari[0].DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified}}</span></p> <!--To-do dateToFrmtDateDetailed-->
             <p>{{vari[0].ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.cmWhoResp}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
             <p>{{vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo.cmSupplier}}</span></p>
             <p>{{vari[0].SITE_CODE}}: <span class="blue-text">{{domain.headerInfo.siteCode}}</span></p>
             <p>{{vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span></p>
         </div>
-    </div> -->
+    </div>
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="cmList" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a id="tab_7" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmlist" aria-controls="tab_disposition" role="tab">
+                <a id="tab_7" title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmlist" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li id="cmIdentification" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" [attr.title]="vari[0].IDENTIFICATION" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmidentification" 
+                <a id="tab_7" title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmidentification" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
             <li id="cmProcessing" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" [attr.title]="vari[0].PROCESSING" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmprocessing" 
+                <a id="tab_7" title="{{vari[0].PROCESSING}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmprocessing" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].PROCESSING}}
                 </a>
             </li>
             <li id="cmList" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" [attr.title]="vari[0].APPROVALS" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmapprovals" aria-controls="tab_disposition" role="tab">
+                <a id="tab_7" title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmapprovals" aria-controls="tab_disposition" role="tab">
                     {{vari[0].APPROVALS}}
                 </a>
             </li>
             <li id="cmClosure" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" [attr.title]="vari[0].CLOSURE" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmclosure" 
+                <a id="tab_7" title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmclosure" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CLOSURE}}
                 </a>
             </li>
             <li id="cmActionHistory" role="presentation" uiSrefActive="active" style="max-width:11em">
-                <a id="tab_7" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmactionhistory" 
+                <a id="tab_7" title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmactionhistory" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].ACTION_HISTORY}}
                 </a>

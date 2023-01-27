@@ -1468,6 +1468,15 @@ import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionL
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
+import { CmDeleteRequestDTO } from './dto/cmDeleteRequestDTO.model';
+import { ChangeManagementRequestDTO } from './dto/changeManagementRequestDTO.model';
+import { ChangeManagementResponseDTO } from './dto/changeManagementResponseDTO.model';
+import { CmAuxiliaryDataResponseDTO } from './dto/cmAuxiliaryDataResponseDTO.model';
+import { GenericCustomDataGetRequestDTO } from './dto/genericCustomDataGetRequestDTO.model';
+import { GenericCustomDataGetResponseDTO } from './dto/genericCustomDataGetResponseDTO.model';
+import { CustomDataSaveRequestDTO } from './dto/customDataSaveRequestDTO.model';
+import { ReassignCmRequestDTO } from './dto/reassignCmRequestDTO.model';
+import { CmCreateOrUpdateResponseDTO } from './dto/cmCreateOrUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6174,6 +6183,34 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
     saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
         return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
+    }
+
+    getCmTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<CmTypeListResponseDTO>('apq/getApqTypesToCreate', params);
+    }
+
+    deleteCm(params: CmDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('cm/delete', params);
+    }
+
+    getCmData(params: ChangeManagementRequestDTO) {
+        return this.doPut<ChangeManagementResponseDTO>('cm/getCmData', params);
+    }
+
+    getCmAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<CmAuxiliaryDataResponseDTO>('cm/getCmData', params);
+    }
+
+    getSavedCustomElementData(params: GenericCustomDataGetRequestDTO) {
+        return this.doPut<GenericCustomDataGetResponseDTO>('generic/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForCm(params: CustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('cm/dataCapture/saveData', params);
+    }
+
+    reassignCmRecord(params: ReassignCmRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>('cm/reassignCmRecord', params);
     }
 
     getGtType(params: GtTypeGetRequestDTO) {

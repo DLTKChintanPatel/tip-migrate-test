@@ -1,21 +1,29 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
+import { CmChangeClassification } from "../../common/dataservice/domain/cmChangeClassification.model";
+import { CmChangeDisposition } from "../../common/dataservice/domain/cmChangeDisposition.model";
+import { CmChangePriority } from "../../common/dataservice/domain/cmChangePriority.model";
+import { CmPwadmin } from "../../common/dataservice/domain/cmPwadmin.model";
+import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
+import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
+import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
+import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 
-export type CMDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
+export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
 
 
 @Injectable ({
         providedIn: "root"
     })
-export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any> implements DomainInterface {
+export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any> implements DomainInterface {
     userData: any;
     currentGridResults: TempEmptyModel[];
-    originalApqGridData: TempEmptyModel[];
-    selectedApqListRow: TempEmptyModel;
-    allSelectedApqListRows: TempEmptyModel[];
-    currentApqRecordIndex: number;
+    originalCmGridData: TempEmptyModel[];
+    selectedCmListRow: TempEmptyModel;
+    allSelectedCmListRows: TempEmptyModel[];
+    currentCmRecordIndex: number;
     query: TempEmptyModel;
     isApqCreating: boolean;
     isApqUpdating: boolean;
@@ -26,27 +34,36 @@ export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any
     currentRecordLockedByOther: boolean;
     recordLockStatusMessage: string;
     apqData: TempEmptyModel;
-    categoryList: TempEmptyModel[];
+    cmData: ChangeManagementResponseDTO;
+    categoryList: GCategory[];
+    changeDispositionList: CmChangeDisposition[];
+    changeClassificationList: CmChangeClassification[];
+    changePriorityList: CmChangePriority[];
     riskAssessmentLevelList: string[];
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
     subscribedRecords: number[];
-    showTaskPlanningDetail: boolean;
+    showDetail: boolean;
     apqTaskPlanGridData: TempEmptyModel[];
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TempEmptyModel[] = []
     lockedByOther: any;
     supplierRestrictionObj: any;
     defaultContacts: any[];
+    isCmCreating: boolean;
+    isCmUpdating: boolean;
+    processingGridDataEdited: boolean;
+    cmPwadmin: CmPwadmin;
+    CHANAGE_MANAGEMENT_ENUMS: any;
     constructor () {
         super();
         this.userData = {};
         this.currentGridResults = [];
-        this.originalApqGridData = [];
-        this.selectedApqListRow = null;
-        this.allSelectedApqListRows = [];
-        this.currentApqRecordIndex = 0;
+        this.originalCmGridData = [];
+        this.selectedCmListRow = null;
+        this.allSelectedCmListRows = [];
+        this.currentCmRecordIndex = 0;
         this.query = null;
         this.isApqCreating = false;
         this.isApqUpdating = false;
@@ -56,11 +73,30 @@ export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any
         this.lockedSnInCurrentSession = 0;
         this.currentRecordLockedByOther = false;
         this.recordLockStatusMessage = "";
-        this.apqData = {};
+        this.cmData = {};
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
         this.currentTab = "";
         this.defaultContacts = [];
+        this.CHANAGE_MANAGEMENT_ENUMS = {
+            "screenNames": {
+                "Header":         "changemanagement",
+                "List":           "cmList",
+                "Identification": "cmIdentification",
+                "Approvals":      "cmApproval",
+                "Closure":        "cmClosure"
+            },
+            "ModuleShortName":         "CM",
+            "CustomDataSegmentModule": "CM",
+            "cmStyles":                {
+                "documentManagementChangeRequest":     "DOCUMENT_MANAGEMENT_CHANGE_REQUEST",
+                "engineeringChangeRequest":            "ENGINEERING_CHANGE_REQUEST",
+                "manufacturingOrQualityChangeRequest": "MANUFACTUING_OR_QUALITY_CHANGE_REQUEST",
+                "manufacturingPlanChangeRequest":      "MANUFACTURING_PLAN_CHANGE_REQUEST",
+                "standardChangeRequest":               "STANDARD_CHANGE_REQUEST",
+                "supplierChangeRequest":               "SUPPLIER_CHANGE_REQUEST"
+            }
+        };
         this.clear ();
     }
     onBusinessUnitUpdated(userData: any) {
@@ -79,9 +115,12 @@ export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
-        this.showTaskPlanningDetail = false;
+        this.showDetail = false;
         this.apqTaskPlanGridData = [];
         this.allAttachmentBarSettings = [];
+        this.isCmCreating = false;
+        this.isCmUpdating = false;
+        this.processingGridDataEdited = false;
     }
 
     getProcessEnabled () {
@@ -92,36 +131,36 @@ export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any
         this.processEnabled = processEnabled;
     }
 
-    setApqRecord ( apqRecord: TempEmptyModel ) {
-        this.apqData.apqRecord = apqRecord;
+    setCmRecord ( cmRecord: CmRecord ) {
+        this.cmData.cmRecord = cmRecord;
     }
 
-    getApqRecord () {
-        return this.apqData.apqRecord;
+    getCmRecord () {
+        return this.cmData.cmRecord;
     }
 
-    setApqData ( result: TempEmptyModel ) {
-        this.apqData = result;
+    setCmData ( result: ChangeManagementResponseDTO ) {
+        this.cmData = result;
     }
 
-    getApqData () {
-        return this.apqData;
+    getCmData () {
+        return this.cmData;
     }
 
-    setApqType ( apqType: TempEmptyModel ) {
-        this.apqData.apqType = apqType;
+    setApqType ( cmType: CmTypeHist ) {
+        this.cmData.cmType = cmType;
     }
 
-    getApqType () {
-        return this.apqData.apqType;
+    getCmType () {
+        return this.cmData.cmType;
     }
 
-    setIsApqRecordViewOnly ( isViewOnly: boolean ) {
-        this.apqData.isViewOnly = isViewOnly;
+    setIsCmRecordViewOnly ( isViewOnly: boolean ) {
+        this.cmData.isCmViewOnly = isViewOnly;
     }
 
-    isApqRecordViewOnly () {
-        return this.apqData.isViewOnly;
+    isCmRecordViewOnly () {
+        return this.cmData.isCmViewOnly;
     }
 
     setApqRecordAdditionalInfo ( additionalInfo: TempEmptyModel ) {
@@ -132,20 +171,20 @@ export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any
         return this.apqData.additionalInfo;
     }
 
-    setIsApqCreating(value: boolean) {
-        this.isApqCreating = value;
+    setIsCmCreating(value: boolean) {
+        this.isCmCreating = value;
     }
 
-    setIsApqUpdating(value: boolean) {
-        this.isApqUpdating = value;
+    setIsCmUpdating(value: boolean) {
+        this.isCmUpdating = value;
     }
 
     setSelectedListRow(apqRecord: TempEmptyModel) {
-        this.selectedApqListRow = apqRecord;
+        this.selectedCmListRow = apqRecord;
     }
 
     getSelectedListRow() {
-        return this.selectedApqListRow;
+        return this.selectedCmListRow;
     }
 
     setHeaderInfo(rowData: TempEmptyModel | TempEmptyModel) {
@@ -195,5 +234,9 @@ export class ChangeManagementDomain extends EventQueueService<CMDomainEvents,any
 
     getRiskAssessmentLevelList() {
         return this.riskAssessmentLevelList;
+    }
+
+    getCmRecordAdditionalInfo () {
+        return this.cmData.additionalInfo;
     }
 }

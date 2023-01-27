@@ -881,6 +881,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
 }
 
+export enum FIND_FORM_USE_CASES {
+  CM_TYPE_SELECT = 'cmTypeSelect'
+}
+
+export enum CHANAGE_MANAGEMENT_ENUMS {
+  MODULE_SHORT_NAME = "CM"
+}
+
 export enum MESSAGE_DIALOG_BOX {
   YES = "Yes",
   NO = "No",

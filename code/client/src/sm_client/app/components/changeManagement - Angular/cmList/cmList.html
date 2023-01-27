@@ -1,14 +1,13 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_list" style="margin-bottom: 100px">
     <div class="white-bk">
         <div class="row">
             <div class='col-xs-12'>
                 <div id="QueryParentId" class="white-bk">
                     <tip-query-builder 
-                        [queryBuilderConfig]="domain.queryArg" 
+                        [queryBuilderConfig]="queryArg" 
                         [lang]='vari[0]'
-                        [quickFindQuery]='domain.qfQuery'
-                        (query)="queryData($event)"
-                        (clearQuery)="clearQuery()">
+                        (query)="queryData($event)">
                     </tip-query-builder>
                 </div>    
             </div>

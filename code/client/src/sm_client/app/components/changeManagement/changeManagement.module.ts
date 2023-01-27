@@ -15,6 +15,6 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
   ],
   entryComponents: []
 })
-class ChangeManagementModule { }
+class ChangeManagementModule1 { }
 
-export { ChangeManagementModule };
+export { ChangeManagementModule1 };
