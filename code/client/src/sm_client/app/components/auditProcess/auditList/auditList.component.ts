@@ -237,7 +237,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     activate() {
         super.activate();
-        this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+        this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer, true);
         this.gridConfig.columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
         if (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
             this.gridConfig.export = {
