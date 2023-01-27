@@ -67,37 +67,37 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     keyDataGridContainer: string;
     currentKeyDataResults: any[];
     traceBySerialGridContainer: string;
-    inspectionProcessCodeGridData: any[];
+    // inspectionProcessCodeGridData: any[];
     disableProcessCodeDelete:boolean;
-    savingNewIpRecord: boolean;
+    // savingNewIpRecord: boolean;
     findFormLoaded: any;
     uiRouter: UIRouter;
     stateInfoService: StateInfoService;
     disableIncludeInspectionCriteria: boolean;
     disableIncludeDetailedManagementResult: boolean;
     disableMeasurements: boolean;
-    workOrderLotInteg: boolean;
+    // workOrderLotInteg: boolean;
     showLimitedRecord: boolean;
     defaultIptype: DropDownObjectType[];
-    banner: string;
+    // banner: string;
     resP: any;
-    ipInspectMessage: string;
+    // ipInspectMessage: string;
 
-    ipInspectGridContainer: string;
-    ipInspectGridConfig: TipGridConfig<any>;
-    ncGridContainer: string;
-    ncGridConfig: TipGridConfig<any>;
-    displayIPInspectList: boolean;
-    displayNCList: boolean;
-    saveFunc: Function;
+    // ipInspectGridContainer: string;
+    // ipInspectGridConfig: TipGridConfig<any>;
+    // ncGridContainer: string;
+    // ncGridConfig: TipGridConfig<any>;
+    // displayIPInspectList: boolean;
+    // displayNCList: boolean;
+    // saveFunc: Function;
     isInitiating: boolean;
-    ipTraceGridContainer: string;
+    // ipTraceGridContainer: string;
     ipTraceGenericName: string;
     gridContainer: string;
     ipTraceGridCanEdit: boolean;
-    traceabilityTitle: string;
+    // traceabilityTitle: string;
     ipTraceGridConfig: TipGridConfig<any>;
-    ipTraceGridData: any[];
+    // ipTraceGridData: any[];
     createView: any;
     adminDrawerView: any;
     lookUpCreateElementById: any;
@@ -109,8 +109,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     preventIpCreationForHoldItemMaster: boolean;
-    ipInspectGridData: any[];
-    ncGridData: any[];
+    // ipInspectGridData: any[];
+    // ncGridData: any[];
     inspectionProcessCodeGridConfig: TipGridConfig<any>;
     traceBySerialGridConfig: TipGridConfig<any>;
     traceBySerialGridData: any[];
@@ -123,9 +123,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     invalidSerialRange: boolean;
     invalidSerialRangeMessage: string;
     additionalDataMessage: string;
-    dateCode: string;
-    lotCode: string;
-    heatCode: string;
+    // dateCode: string;
+    // lotCode: string;
+    // heatCode: string;
     operationFindFormParams: {};
     
     customDataDivArrayforNC: number[];
@@ -141,18 +141,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     traceBySerialGridSelectedData: string;
     selectedRowIndex: number;
     processReport: any;
-    ipSkipLotRecord: IpSkipLot;
-    ipSkipLotRecordActual: IpSkipLot;
+    // ipSkipLotRecord: IpSkipLot;
+    // ipSkipLotRecordActual: IpSkipLot;
     showIpCreateFormValidateMessage: boolean;
     createMessage: string;
     customDataDivArray: any[];
-    
-    ynSelect: string;
+
+    // ynSelect: string;
     disOkRemoveSerialBtn: boolean;
     warningMessForSerial: string;
     warningMessForSerialRequired: string;
 
-    
+
     keyDataList: any[];
     currentSelectedKeyData: any;
     currentSelectedKeyDataIndex: number;
@@ -162,16 +162,16 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     keyDataGridConfig: TipGridConfig<any>;
 
 
-    @ViewChild('historyModal') historyModal: ElementRef;
+    // @ViewChild('historyModal') historyModal: ElementRef;
     @ViewChild('inspectionProcessCodeModal') inspectionProcessCodeModal: ElementRef;
-    @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
+    // @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
     @ViewChild('ipInspectWarnWithGrid') ipInspectWarnWithGrid: ElementRef;
-    @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
+    // @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
     @ViewChild('traceBySerial') traceBySerial: ElementRef;
     @ViewChild('warningMessForSerialModal') warningMessForSerialModal: ElementRef;
     @ViewChild('processReport') processReportModal: ElementRef;
     @ViewChild('modifyKeyDataModal') modifyKeyDataModal: ElementRef;
-    @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
+    // @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipTwoPaneFormComponent) twoPaneForm: TipTwoPaneFormComponent;
@@ -242,6 +242,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.tipSfeClockComponent.componentSetter(element);
     }
 
+    assigned: string[];
+    // unassigned: string[];
     scrapStatusBySerial: Map<String, Boolean>;
 
 
@@ -388,150 +390,150 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    getIPInspectGridColumns ( lang ) {
-        let columns = [
-            {
-                "alignment": 'left',
-                "dataField": 'iptype',
-                "caption":   lang.INSPECTION_TYPE
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'dateInsp',
-                "dataType":  'date',
-                "caption":   lang.DATE_INSPECTION_STARTED
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'qtyAccepted',
-                "caption":   lang.QUANTITY_ACCEPTED
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'qtyScrap',
-                "caption":   lang.QUANTITY_SCRAPPED
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'qtyMrb',
-                "caption":   lang.QUANTITY_NCR
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'dateCompleted',
-                "dataType":  'date',
-                "caption":   lang.DATE_INSP_COMPLETED
-            }
-        ];
-        return columns;
-    }
+    // getIPInspectGridColumns ( lang ) {
+    //     let columns = [
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'iptype',
+    //             "caption":   lang.INSPECTION_TYPE
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'workOrder',
+    //             "caption":   lang.WORK_ORDER
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'operationCode',
+    //             "caption":   lang.OPERATION_CODE
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'dateInsp',
+    //             "dataType":  'date',
+    //             "caption":   lang.DATE_INSPECTION_STARTED
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'qtyAccepted',
+    //             "caption":   lang.QUANTITY_ACCEPTED
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'qtyScrap',
+    //             "caption":   lang.QUANTITY_SCRAPPED
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'qtyMrb',
+    //             "caption":   lang.QUANTITY_NCR
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'workCenter',
+    //             "caption":   lang.WORK_CENTER
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'partNumber',
+    //             "caption":   lang.PART_NUMBER
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'partRevision',
+    //             "caption":   lang.PART_REVISION
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'dateCompleted',
+    //             "dataType":  'date',
+    //             "caption":   lang.DATE_INSP_COMPLETED
+    //         }
+    //     ];
+    //     return columns;
+    // }
 
-    getNCGridColumns ( lang ) {
-        let columns = [
-            {
-                "alignment": 'left',
-                "dataField": 'typeCode',
-                "caption":   lang.SUPPLIER
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'ncQtyNc',
-                "caption":   lang.QUANTITY_NONCONFORMING
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'ncStatus',
-                "caption":   lang.NC_STATUS
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'ncSummary',
-                "caption":   lang.NC_SUMMARY
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'ncDateCreat',
-                "dataType":  'date',
-                "caption":   lang.DATE_CREATED
-            },
-            {
-                "alignment": 'left',
-                "dataField": 'typeRev',
-                "caption":   lang.PO_NUMBER
-            }
-        ];
-        return columns;
-    }
+    // getNCGridColumns ( lang ) {
+    //     let columns = [
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'typeCode',
+    //             "caption":   lang.SUPPLIER
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'ncnumber',
+    //             "caption":   lang.NC_NUMBER
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'ncQtyNc',
+    //             "caption":   lang.QUANTITY_NONCONFORMING
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'ncStatus',
+    //             "caption":   lang.NC_STATUS
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'ncSummary',
+    //             "caption":   lang.NC_SUMMARY
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'ncDateCreat',
+    //             "dataType":  'date',
+    //             "caption":   lang.DATE_CREATED
+    //         },
+    //         {
+    //             "alignment": 'left',
+    //             "dataField": 'typeRev',
+    //             "caption":   lang.PO_NUMBER
+    //         }
+    //     ];
+    //     return columns;
+    // }
 
-    getIpGridConfig ( columns ) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ipInspectGridContainer);
-        gridConfig.columns = columns;
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 300;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superOnContentReady(e);
-            $log.info( 'onContentReady', e );
-        };
-        return gridConfig;
-    }
+    // getIpGridConfig ( columns ) {
+    //     let gridConfig = GridComponent.getGridDefaultConfig(this.ipInspectGridContainer);
+    //     gridConfig.columns = columns;
+    //     gridConfig.columnAutoWidth = true;
+    //     gridConfig.wordWrapEnabled = true;
+    //     gridConfig.height = 300;
+    //     gridConfig.editing = {
+    //         "mode": 'row'
+    //     };
+    //     gridConfig.scrolling = {
+    //         "mode": "virtual"
+    //     };
+    //     let superOnContentReady = gridConfig.onContentReady;
+    //     gridConfig.onContentReady = ( e ) => {
+    //         superOnContentReady(e);
+    //         $log.info( 'onContentReady', e );
+    //     };
+    //     return gridConfig;
+    // }
 
-    getNcGridConfig ( columns ) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ncGridContainer);
-        gridConfig.columns = columns;
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 300;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superOnContentReady(e);
-            $log.info( 'onContentReady', e );
-        };
-        return gridConfig;
-    }
+    // getNcGridConfig ( columns ) {
+    //     let gridConfig = GridComponent.getGridDefaultConfig(this.ncGridContainer);
+    //     gridConfig.columns = columns;
+    //     gridConfig.columnAutoWidth = true;
+    //     gridConfig.wordWrapEnabled = true;
+    //     gridConfig.height = 300;
+    //     gridConfig.editing = {
+    //         "mode": 'row'
+    //     };
+    //     gridConfig.scrolling = {
+    //         "mode": "virtual"
+    //     };
+    //     let superOnContentReady = gridConfig.onContentReady;
+    //     gridConfig.onContentReady = ( e ) => {
+    //         superOnContentReady(e);
+    //         $log.info( 'onContentReady', e );
+    //     };
+    //     return gridConfig;
+    // }
 
     getNcPwAdmin () {
         let params = {
@@ -631,9 +633,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     //     this.domain.ipInspectYesNoMessage = val;
     // }
 
-    getIpInspectYesNoMessage () {
-        return this.domain.ipInspectYesNoMessage;
-    }
+    // getIpInspectYesNoMessage () {
+    //     return this.domain.ipInspectYesNoMessage;
+    // }
 
     loadCreateUILayout1 () {
         this.createUiFields();
@@ -822,17 +824,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.loadCreateUILayout();
     }
 
-    setConditionalValues () {
-        this.myType = this.getIPType( this.newRec.typeCode );
-
-        if ( this.newRec.mfgProcessRef == null ||  this.newRec.mfgProcessRef == "") {
-            if ( this.myType && this.myType.defaultManProcRefToWo === 'T' ) {
-                this.newRec.mfgProcessRef = this.newRec.workOrder;
-            } else {
-                this.newRec.mfgProcessRef = "";
-            }
-        }
-    }
+    // setConditionalValues () {
+    //     this.myType = this.getIPType( this.newRec.typeCode );
+    //
+    //     if ( this.newRec.mfgProcessRef == null ||  this.newRec.mfgProcessRef == "") {
+    //         if ( this.myType && this.myType.defaultManProcRefToWo === 'T' ) {
+    //             this.newRec.mfgProcessRef = this.newRec.workOrder;
+    //         } else {
+    //             this.newRec.mfgProcessRef = "";
+    //         }
+    //     }
+    // }
 
     assignCreateDataSources ( createView ) {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( createView );
@@ -1428,41 +1430,69 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     // See if history modal should be displayed
-    checkHistoryModal (record) {
-        this.displayIPInspectList = false;
-        this.displayNCList = false;
-        if (record && record.typeCode) {
-            let ipType = this.getIPType(record.typeCode);
-            if (ipType) {
-                if (ipType.dispIpNcBthHst === "I") {
-                    this.displayIPInspectList = true;
-                    this.displayNCList = false;
-                } else if (ipType.dispIpNcBthHst === "C") {
-                    this.displayIPInspectList = false;
-                    this.displayNCList = true;
-                } else if (ipType.dispIpNcBthHst == "B") {
-                    this.displayIPInspectList = true;
-                    this.displayNCList = true;
-                } else {
-                    this.displayIPInspectList = false;
-                    this.displayNCList = false;
-                }
-            }
-        }
-    }
+    // checkHistoryModal (record) {
+    //     this.displayIPInspectList = false;
+    //     this.displayNCList = false;
+    //     if (record && record.typeCode) {
+    //         let ipType = this.getIPType(record.typeCode);
+    //         if (ipType) {
+    //             if (ipType.dispIpNcBthHst === "I") {
+    //                 this.displayIPInspectList = true;
+    //                 this.displayNCList = false;
+    //             } else if (ipType.dispIpNcBthHst === "C") {
+    //                 this.displayIPInspectList = false;
+    //                 this.displayNCList = true;
+    //             } else if (ipType.dispIpNcBthHst == "B") {
+    //                 this.displayIPInspectList = true;
+    //                 this.displayNCList = true;
+    //             } else {
+    //                 this.displayIPInspectList = false;
+    //                 this.displayNCList = false;
+    //             }
+    //         }
+    //     }
+    // }
 
-    
+    // navigateToTab () {
+    //     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("ipinspectlist")) {
+    //         this.domain.setIsStateFromIpUIConfig( false );
+    //         let ipType = null;
+    //         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
+    //             ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
+    //         } else if ( this.newRec && this.newRec.typeCode ) {
+    //             ipType = this.getIPType( this.newRec.typeCode );
+    //         }
+    //         // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
+    //         let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
+    //         let dest;
+    //         if ( ipType && ipType.dispIpNcBthHst ) {
+    //             switch ( ipType.dispIpNcBthHst ) {
+    //                 case 'N':
+    //                     dest = base + 'ipinspectident';
+    //                     break;
+    //                 case 'I':
+    //                 case 'C':
+    //                 case 'B':
+    //                     dest = base + 'ipinspectident';
+    //                     break;
+    //                 default:
+    //                     break;
+    //             }
+    //             this.uiRouter.stateService.go( dest );
+    //         }
+    //     }
+    // }
 
-    openIpNcHistory(self) {
-        if (this.savingNewIpRecord && this.newRec) {
-            this.checkHistoryModal(this.newRec);
-        } else {
-            this.checkHistoryModal(this.domain.ipSelectRow);
-        }
-        this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
-        this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.vari[0] ) );
-        this.loadNcIpHistoryData(true, self);
-    }
+    // openIpNcHistory(self) {
+    //     if (this.savingNewIpRecord && this.newRec) {
+    //         this.checkHistoryModal(this.newRec);
+    //     } else {
+    //         this.checkHistoryModal(this.domain.ipSelectRow);
+    //     }
+    //     this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
+    //     this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.vari[0] ) );
+    //     this.loadNcIpHistoryData(true, self);
+    // }
 
     getAllHistory(self) {
         this.showLimitedRecord = false;
@@ -1474,45 +1504,45 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
     }
 
-    loadNcIpHistoryData(showLimitedRecord, self) {
-        let promises = [];
-        this.ipInspectGridData = [];
-        this.ncGridData = [];
-        let ncStatus = showLimitedRecord ? null : 'CLS';
-        let partNumber = null;
-        if (this.newRec && this.newRec.partNumber) {
-            partNumber = this.newRec.partNumber;
-        } else if (this.domain.woInfo?.partNumber) {
-            partNumber = this.domain.woInfo.partNumber;
-        }  else if (this.domain.ipSelectRow?.partNumber) {
-            partNumber = this.domain.ipSelectRow.partNumber;
-        }
-
-        if (!partNumber) {
-            partNumber = "N/A";
-        }
-        if ( this.displayIPInspectList ) {
-            let prom = firstValueFrom(this.ipInspectService.getIPInspectListForPartNumber(partNumber)).then(data => {
-                this.ipInspectGridData = data.records;
-                $log.info("ipInspectGridData", this.ipInspectGridData);
-            });
-            promises.push(prom);
-        }
-        if ( this.displayNCList ) {
-            let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus )).then( data => {
-                this.ncGridData = data.nonconformanceList;
-                $log.info("ncGridData", this.ncGridData);
-            });
-            promises.push(prom);
-        }
-        Promise.all(promises).then( () => {
-            if ( this.displayIPInspectList || this.displayNCList ) {
-                showModal(this.historyModal.nativeElement);
-            } else {
-                this.navigateToTab();
-            }
-        });
-    }
+    // loadNcIpHistoryData(showLimitedRecord, self) {
+    //     let promises = [];
+    //     this.ipInspectGridData = [];
+    //     this.ncGridData = [];
+    //     let ncStatus = showLimitedRecord ? null : 'CLS';
+    //     let partNumber = null;
+    //     if (this.newRec && this.newRec.partNumber) {
+    //         partNumber = this.newRec.partNumber;
+    //     } else if (this.domain.woInfo?.partNumber) {
+    //         partNumber = this.domain.woInfo.partNumber;
+    //     }  else if (this.domain.ipSelectRow?.partNumber) {
+    //         partNumber = this.domain.ipSelectRow.partNumber;
+    //     }
+    //
+    //     if (!partNumber) {
+    //         partNumber = "N/A";
+    //     }
+    //     if ( this.displayIPInspectList ) {
+    //         let prom = firstValueFrom(this.ipInspectService.getIPInspectListForPartNumber(partNumber)).then(data => {
+    //             this.ipInspectGridData = data.records;
+    //             $log.info("ipInspectGridData", this.ipInspectGridData);
+    //         });
+    //         promises.push(prom);
+    //     }
+    //     if ( this.displayNCList ) {
+    //         let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus )).then( data => {
+    //             this.ncGridData = data.nonconformanceList;
+    //             $log.info("ncGridData", this.ncGridData);
+    //         });
+    //         promises.push(prom);
+    //     }
+    //     Promise.all(promises).then( () => {
+    //         if ( this.displayIPInspectList || this.displayNCList ) {
+    //             showModal(this.historyModal.nativeElement);
+    //         } else {
+    //             this.navigateToTab();
+    //         }
+    //     });
+    // }
 
     // Handle user selected row.
     userSelectedIpRow () {
@@ -1577,17 +1607,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     // user pushed OK on create modal
-    saveNewIpRecord () {
-        if ( this.localCreateValidate() ) {
-            this.checkHistoryModal(this.newRec);
-            if ( (this.displayIPInspectList || this.displayNCList) && !this.newRec.autoCreateIp) {
-                this.savingNewIpRecord = true;
-                this.openIpNcHistory(this);
-            } else {
-                this.continueSaveNewIpRecord();
-            }
-        }
-    }
+    // saveNewIpRecord () {
+    //     if ( this.localCreateValidate() ) {
+    //         this.checkHistoryModal(this.newRec);
+    //         if ( (this.displayIPInspectList || this.displayNCList) && !this.newRec.autoCreateIp) {
+    //             this.savingNewIpRecord = true;
+    //             this.openIpNcHistory(this);
+    //         } else {
+    //             this.continueSaveNewIpRecord();
+    //         }
+    //     }
+    // }
 
     // Leave history modal
     leaveHistoryModal () {
@@ -1601,138 +1631,138 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     // Actually create a new IP record
-    continueSaveNewIpRecord () {
-        saveAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
-            var self = this;
-            let processCodeList = [];
-            for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
-                if (this.inspectionProcessCodeGridData[i]) {
-                    processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
-                }
-            }
-            this.setConditionalValues();
-            if (this.domain.ipDto.ipRec.autoCreateIp) {
-                this.domain.ipDto.processCodeList = this.domain.ipDto.ipRec.processCodes;
-            } else {
-                this.domain.ipDto.processCodeList = processCodeList;
-            }
-            this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
-            this.domain.ipDto.isInitiating = this.isInitiating;
-            this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
-            this.domain.ipDto.autoCreateIp = this.domain.ipDto.ipRec.autoCreateIp;//for auto creation
-            this.saveFunc = this.continueSaveNewIpRecord;
-            if ( this.localCreateValidate() ) {
-                this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
-                if (this.domain.isSkipDone) {
-                    this.createIpRecord( this.domain.ipDto ).then( data =>{
-                        $log.info( "saveNewIpRecord: ", data );
-                        if ( data.message ) {
-                            if ( data.message == "EXISTING_IP_AVAILABLE_TO_OPEN" ) {
-                                //AutoCreation of IP from external system
-                                this.domain.ipSelectRow = data.ipRec;
-                                this.navigateToTab();
-                            } else if ( data.message == "DUPLICATE_WARNING" ) {
-                                if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
-                                    this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
-                                    this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if ( data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
-                                    this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
-                                   this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if ( data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
-                                    this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
-                                   this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
-                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else if (data.message == "TRACEABLE_WARNING") {
-                                let ipType = this.getIPType( this.newRec.typeCode );
-                                let validationType = "P";
-                                if (ipType.ipTypeExt) {
-                                    validationType = ipType.ipTypeExt.invokeTraceabilityControlIp;
-                                }
-                                if (validationType == "P") {
-                                    let warningMessage = data.traceableWarningMessage;
-                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.setIpInspectYesNoMessage(data.traceableWarningMessage);
-                                    this.ynSelect = "traceableWarn";
-                                    this.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            this.clickWarningYes();
-                                        } else {
-                                            this.clickWarningNo();
-                                        }
-                                    });
-                                }
-                            } else {
-                                this.setLookupObj( this.lookUpCreateElementById );
-                                this.handleValidationErrors( data.message );
-                            }
-                        } else {
-                            this.domain.ipDto.userAcceptedWarnings = [];
-                            hideModal(this.ipCreateModal.nativeElement);
-
-                            if (data.ipRec) {
-                                if (this.domain.externalDomain) {
-                                    this.domain.externalDomain.disableReverseFunction = true;
-                                }
-                                this.domain.isSkipDone = false;
-                                this.saveCustomElementsData(data.ipRec.ipsn).then(() => {
-                                    let idx = -1;
-                                    if (this.domain.ipDto.isInitiating) {
-                                        this.domain.ipDto.isInitiating = false;
-
-                                        for ( let i = 0;i < this.domain.currentIpGridResults.length;i++ ) {
-                                            if ( this.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
-                                                idx = i;
-                                                break;
-                                            }
-                                        }
-                                        this.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
-                                        this.domain.currentIpGridResults[this.domain.currentIpRecordIndex] = data.ipRec;
-                                        this.domain.ipSelectRow =  this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-                                        this.domain.dispatchEvent( 'IP_RECORD_CHANGED' );
-                                    } else if ( data.ipRec ) {
-                                        this.domain.ipInspectListGridData.push( data.ipRec );
-                                        this.domain.currentIpGridResults.push( data.ipRec );
-
-                                        for ( let i = 0;i < this.domain.currentIpGridResults.length;i++ ) {
-                                            if ( this.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
-                                                idx = i;
-                                                break;
-                                            }
-                                        }
-                                        this.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
-                                        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-                                        this.domain.dispatchEvent( 'IP_RECORD_CHANGED' );
-                                    }
-
-                                    if ( idx >= 0 ) {
-                                        this.domain.inspectDetails = null;
-                                        this.navigateToIdentTab();
-                                    } else {
-                                    // problem with adding data, should never happen
-                                        this.ipInspectMessage = "Problem with setting record after create. Please requery.";
-                                       this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-
-                                    if ( this.domain.externalDomain ) {
-                                        this.tipSharedService.rootScope.$broadCast('IP_INSP_CREATED_UPDATE_OP_STATUS');
-                                    }
-                                });
-                            }
-                            //TODO
-                            //this.ipDataWasSaved();
-                            //this.navigateToListTab();
-                        }
-                    } );
-                } else {
-                    this.doSkipLot();
-                }
-            }
-        });
-    }
+    // continueSaveNewIpRecord () {
+    //     saveAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
+    //         var self = this;
+    //         let processCodeList = [];
+    //         for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
+    //             if (this.inspectionProcessCodeGridData[i]) {
+    //                 processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
+    //             }
+    //         }
+    //         this.setConditionalValues();
+    //         if (this.domain.ipDto.ipRec.autoCreateIp) {
+    //             this.domain.ipDto.processCodeList = this.domain.ipDto.ipRec.processCodes;
+    //         } else {
+    //             this.domain.ipDto.processCodeList = processCodeList;
+    //         }
+    //         this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
+    //         this.domain.ipDto.isInitiating = this.isInitiating;
+    //         this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
+    //         this.domain.ipDto.autoCreateIp = this.domain.ipDto.ipRec.autoCreateIp;//for auto creation
+    //         this.saveFunc = this.continueSaveNewIpRecord;
+    //         if ( this.localCreateValidate() ) {
+    //             this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
+    //             if (this.domain.isSkipDone) {
+    //                 this.createIpRecord( this.domain.ipDto ).then( data =>{
+    //                     $log.info( "saveNewIpRecord: ", data );
+    //                     if ( data.message ) {
+    //                         if ( data.message == "EXISTING_IP_AVAILABLE_TO_OPEN" ) {
+    //                             //AutoCreation of IP from external system
+    //                             this.domain.ipSelectRow = data.ipRec;
+    //                             this.navigateToTab();
+    //                         } else if ( data.message == "DUPLICATE_WARNING" ) {
+    //                             if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
+    //                                 this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
+    //                                 this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                             } else if ( data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
+    //                                 this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
+    //                                this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                             } else if ( data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
+    //                                 this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
+    //                                this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                             } else {
+    //                                 let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
+    //                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                             }
+    //                         } else if (data.message == "TRACEABLE_WARNING") {
+    //                             let ipType = this.getIPType( this.newRec.typeCode );
+    //                             let validationType = "P";
+    //                             if (ipType.ipTypeExt) {
+    //                                 validationType = ipType.ipTypeExt.invokeTraceabilityControlIp;
+    //                             }
+    //                             if (validationType == "P") {
+    //                                 let warningMessage = data.traceableWarningMessage;
+    //                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                             } else {
+    //                                 this.setIpInspectYesNoMessage(data.traceableWarningMessage);
+    //                                 this.ynSelect = "traceableWarn";
+    //                                 this.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+    //                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+    //                                         this.clickWarningYes();
+    //                                     } else {
+    //                                         this.clickWarningNo();
+    //                                     }
+    //                                 });
+    //                             }
+    //                         } else {
+    //                             this.setLookupObj( this.lookUpCreateElementById );
+    //                             this.handleValidationErrors( data.message );
+    //                         }
+    //                     } else {
+    //                         this.domain.ipDto.userAcceptedWarnings = [];
+    //                         hideModal(this.ipCreateModal.nativeElement);
+    //
+    //                         if (data.ipRec) {
+    //                             if (this.domain.externalDomain) {
+    //                                 this.domain.externalDomain.disableReverseFunction = true;
+    //                             }
+    //                             this.domain.isSkipDone = false;
+    //                             this.saveCustomElementsData(data.ipRec.ipsn).then(() => {
+    //                                 let idx = -1;
+    //                                 if (this.domain.ipDto.isInitiating) {
+    //                                     this.domain.ipDto.isInitiating = false;
+    //
+    //                                     for ( let i = 0;i < this.domain.currentIpGridResults.length;i++ ) {
+    //                                         if ( this.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+    //                                             idx = i;
+    //                                             break;
+    //                                         }
+    //                                     }
+    //                                     this.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
+    //                                     this.domain.currentIpGridResults[this.domain.currentIpRecordIndex] = data.ipRec;
+    //                                     this.domain.ipSelectRow =  this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+    //                                     this.domain.dispatchEvent( 'IP_RECORD_CHANGED' );
+    //                                 } else if ( data.ipRec ) {
+    //                                     this.domain.ipInspectListGridData.push( data.ipRec );
+    //                                     this.domain.currentIpGridResults.push( data.ipRec );
+    //
+    //                                     for ( let i = 0;i < this.domain.currentIpGridResults.length;i++ ) {
+    //                                         if ( this.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+    //                                             idx = i;
+    //                                             break;
+    //                                         }
+    //                                     }
+    //                                     this.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
+    //                                     this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+    //                                     this.domain.dispatchEvent( 'IP_RECORD_CHANGED' );
+    //                                 }
+    //
+    //                                 if ( idx >= 0 ) {
+    //                                     this.domain.inspectDetails = null;
+    //                                     this.navigateToIdentTab();
+    //                                 } else {
+    //                                 // problem with adding data, should never happen
+    //                                     this.ipInspectMessage = "Problem with setting record after create. Please requery.";
+    //                                    this.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                                 }
+    //
+    //                                 if ( this.domain.externalDomain ) {
+    //                                     this.tipSharedService.rootScope.$broadCast('IP_INSP_CREATED_UPDATE_OP_STATUS');
+    //                                 }
+    //                             });
+    //                         }
+    //                         //TODO
+    //                         //this.ipDataWasSaved();
+    //                         //this.navigateToListTab();
+    //                     }
+    //                 } );
+    //             } else {
+    //                 this.doSkipLot();
+    //             }
+    //         }
+    //     });
+    // }
 
     handleValidationErrors ( message ) {
         let errors;
@@ -1829,70 +1859,70 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    clickWarningYes () {
-        switch ( this.ynSelect ) {
-            case "firstIP":
-                this.domain.setFlagChange( false );
-                this.firstIP();
-                break;
-            case "prevIP":
-                this.domain.setFlagChange( false );
-                this.prevIP();
-                break;
-            case "nextIP":
-                this.domain.setFlagChange( false );
-                this.nextIP();
-                break;
-            case "lastIP":
-                this.domain.setFlagChange( false );
-                this.lastIP();
-                break;
-            case "faiNotComplete":
-                this.domain.ipDto.faiIpsn = this.faiRecs[0].ipsn;
-                this.newRec.iptype = 'F';
-                this.headerText ();
-                break;
-            case "traceableWarn":
-                this.domain.ipDto.userAcceptedWarnings.push("TRACEABLE_WARNING");
-                this.continueSaveNewIpRecord();
-                break;
-            default: {
-                var self = this;
-                let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
-                    return element[0] == this.domain.focusId;
-                } );
-
-                if ( index > -1 ) {
-                    this.domain.savedDataWarningMsgs.splice( index, 1 );
-                    this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
-                }
-                this.showNextWarningMessage();
-                break;
-            }
-        }
-        this.ynSelect = "";
-    }
-
-    clickWarningNo () {
-        switch ( this.ynSelect ) {
-            case "faiNotComplete":
-                this.domain.ipDto.faiIpsn = null;
-                break;
-            default:
-                this.doFocus();
-                break;
-        }
-        this.ynSelect = "";
-    }
-
-    warningClickOk () {
-        this.doFocus();
-        if ( this.createFail ) {
-            cancelAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
-                hideModal(this.ipCreateModal.nativeElement);
-            });
-        }
-    }
+    // clickWarningYes () {
+    //     switch ( this.ynSelect ) {
+    //         case "firstIP":
+    //             this.domain.setFlagChange( false );
+    //             this.firstIP();
+    //             break;
+    //         case "prevIP":
+    //             this.domain.setFlagChange( false );
+    //             this.prevIP();
+    //             break;
+    //         case "nextIP":
+    //             this.domain.setFlagChange( false );
+    //             this.nextIP();
+    //             break;
+    //         case "lastIP":
+    //             this.domain.setFlagChange( false );
+    //             this.lastIP();
+    //             break;
+    //         case "faiNotComplete":
+    //             this.domain.ipDto.faiIpsn = this.faiRecs[0].ipsn;
+    //             this.newRec.iptype = 'F';
+    //             this.headerText ();
+    //             break;
+    //         case "traceableWarn":
+    //             this.domain.ipDto.userAcceptedWarnings.push("TRACEABLE_WARNING");
+    //             this.continueSaveNewIpRecord();
+    //             break;
+    //         default: {
+    //             var self = this;
+    //             let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+    //                 return element[0] == this.domain.focusId;
+    //             } );
+    //
+    //             if ( index > -1 ) {
+    //                 this.domain.savedDataWarningMsgs.splice( index, 1 );
+    //                 this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
+    //             }
+    //             this.showNextWarningMessage();
+    //             break;
+    //         }
+    //     }
+    //     this.ynSelect = "";
+    // }
+    //
+    // clickWarningNo () {
+    //     switch ( this.ynSelect ) {
+    //         case "faiNotComplete":
+    //             this.domain.ipDto.faiIpsn = null;
+    //             break;
+    //         default:
+    //             this.doFocus();
+    //             break;
+    //     }
+    //     this.ynSelect = "";
+    // }
+    //
+    // warningClickOk () {
+    //     this.doFocus();
+    //     if ( this.createFail ) {
+    //         cancelAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
+    //             hideModal(this.ipCreateModal.nativeElement);
+    //         });
+    //     }
+    // }
 
     // doFocus () {
     //     if ( this.domain.focusId ) { //set focus for validation.
@@ -1902,9 +1932,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     //     }
     // }
 
-    createIpRecord ( params ) {
-        return this.dataService.createIpRecord( params ).then( result => result.data );
-    }
+    // createIpRecord ( params ) {
+    //     return this.dataService.createIpRecord( params ).then( result => result.data );
+    // }
 
     // getIPInspectDTO ( params ) {
     //     return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
@@ -1943,33 +1973,33 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     //     return promise;
     // }
 
-    localCreateValidate () {
-        let list = [];
-        for ( let key in this.lookUpCreateElementById ) {
-            let item = this.lookUpCreateElementById[key];
-            if ( item.isRequired === true && item.dataSource && !item.dataSource[item.bindValue] ) {
-                list.push(this.vari[0][item.displayLabelID]);
-                item.drawRedBorder = true;
-            } else {
-                item.drawRedBorder = false;
-            }
-        }
-
-        if ( list.length ) {
-            let message =  this.vari[0].MISSING + ": " + list.join(', ');
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
-
-        let typeObj = this.getIPType( this.newRec.typeCode );
-
-        if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 && typeObj && typeObj.forceWoSn == 'T') {
-            this.messageDialogBoxService.show("SELECT_AT_LEAST_ONE_SN", this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
-
-        return true;
-    }
+    // localCreateValidate () {
+    //     let list = [];
+    //     for ( let key in this.lookUpCreateElementById ) {
+    //         let item = this.lookUpCreateElementById[key];
+    //         if ( item.isRequired === true && item.dataSource && !item.dataSource[item.bindValue] ) {
+    //             list.push(this.vari[0][item.displayLabelID]);
+    //             item.drawRedBorder = true;
+    //         } else {
+    //             item.drawRedBorder = false;
+    //         }
+    //     }
+    //
+    //     if ( list.length ) {
+    //         let message =  this.vari[0].MISSING + ": " + list.join(', ');
+    //         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         return false;
+    //     }
+    //
+    //     let typeObj = this.getIPType( this.newRec.typeCode );
+    //
+    //     if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 && typeObj && typeObj.forceWoSn == 'T') {
+    //         this.messageDialogBoxService.show("SELECT_AT_LEAST_ONE_SN", this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         return false;
+    //     }
+    //
+    //     return true;
+    // }
 
     lockRecord ( lockSn? ) {
         if (lockSn) {
@@ -2712,7 +2742,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     "scrapStatusBySerial": this.scrapStatusBySerial
                 };
                 this.twoPaneForm.openTwoPaneForm(lrparams);
-                
+
             } else {
                 if (this.domain.locus == "SFE") {
                     this.setIpInspectMessage( this.vari[0].NO_SERIALNUM_FOR_YOU );
@@ -2827,33 +2857,61 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         } );
     }
 
-    defaultTraceable () {
-        if ( this.ipTraceGridData ) {
-            for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
-                if ( this.dateCode ) {
-                    this.ipTraceGridData[i].dateCode = this.dateCode.toUpperCase();
-                } else {
-                    delete this.ipTraceGridData[i].dateCode;
-                }
-                if ( this.lotCode ) {
-                    this.ipTraceGridData[i].lotCode = this.lotCode.toUpperCase();
-                } else {
-                    delete this.ipTraceGridData[i].lotCode;
-                }
-                if ( this.heatCode ) {
-                    this.ipTraceGridData[i].heatCode = this.heatCode.toUpperCase();
-                } else {
-                    delete this.ipTraceGridData[i].heatCode;
-                }
-            }
-            this.dateCode = null;
-            this.lotCode = null;
-            this.heatCode = null;
-            $log.info( "defaultTraceable: ", this.ipTraceGridData );
-            let dataGrid = getGridInstance( this.ipTraceGridContainer );
-            dataGrid.refresh();
-        }
-    }
+    // isSerialized () {
+    //     if ( this.domain.locus === 'SFE' ) {
+    //         return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
+    //     } else {
+    //         //TODO figure out for standalone
+    //         if (this.unassigned && this.unassigned.length > 0) {
+    //             return true;
+    //         }
+    //         if (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+    //             for (let i = 0; i < this.domain.ipDto.serialList.length; i++) {
+    //                 let item = this.domain.ipDto.serialList[i];
+    //                 if (item.serialNum) {
+    //                     return true;
+    //                 } else {
+    //                     return false;
+    //                 }
+    //             }
+    //         }
+    //         return false;
+    //     }
+    // }
+
+    // user pushed traceability button on create screen
+    // traceability () {
+    //     this.tipSharedService.rootScope.$broadCast("TRACEABILITY_CLICK");
+    //     showModal(this.ipTraceabilityModal.nativeElement);
+    // }
+
+    // defaultTraceable () {
+    //     if ( this.ipTraceGridData ) {
+    //         for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
+    //             if ( this.dateCode ) {
+    //                 this.ipTraceGridData[i].dateCode = this.dateCode.toUpperCase();
+    //             } else {
+    //                 delete this.ipTraceGridData[i].dateCode;
+    //             }
+    //             if ( this.lotCode ) {
+    //                 this.ipTraceGridData[i].lotCode = this.lotCode.toUpperCase();
+    //             } else {
+    //                 delete this.ipTraceGridData[i].lotCode;
+    //             }
+    //             if ( this.heatCode ) {
+    //                 this.ipTraceGridData[i].heatCode = this.heatCode.toUpperCase();
+    //             } else {
+    //                 delete this.ipTraceGridData[i].heatCode;
+    //             }
+    //         }
+    //         this.dateCode = null;
+    //         this.lotCode = null;
+    //         this.heatCode = null;
+    //         $log.info( "defaultTraceable: ", this.ipTraceGridData );
+    //         let dataGrid = getGridInstance( this.ipTraceGridContainer );
+    //         dataGrid.refresh();
+    //     }
+    // }
 
     isTraceable () {
         if ( this.isSerialized() ) {
@@ -2985,77 +3043,77 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return gridConfig;
     }
 
-    addTraceRow () {
-        let dataGrid = getGridInstance( this.ipTraceGridContainer );
-        this.ipTraceGridData.push( {} );
-        dataGrid.refresh();
-    }
+    // addTraceRow () {
+    //     let dataGrid = getGridInstance( this.ipTraceGridContainer );
+    //     this.ipTraceGridData.push( {} );
+    //     dataGrid.refresh();
+    // }
 
-    removeTraceRow () {
-        let dataGrid = getGridInstance( this.ipTraceGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let idx = this.ipTraceGridData.findIndex( function ( tran ) {
-            return tran === selectedRows[0];
-        } );
-        this.ipTraceGridData.splice( idx, 1 );
-        dataGrid.refresh();
-    }
+    // removeTraceRow () {
+    //     let dataGrid = getGridInstance( this.ipTraceGridContainer );
+    //     let selectedRows = dataGrid.getSelectedRowsData();
+    //     let idx = this.ipTraceGridData.findIndex( function ( tran ) {
+    //         return tran === selectedRows[0];
+    //     } );
+    //     this.ipTraceGridData.splice( idx, 1 );
+    //     dataGrid.refresh();
+    // }
 
-    saveTraceable () {
-        getGridInstance(this.ipTraceGridContainer).saveEditData().then(() => {
-            let qtySum = 0;
-            for (let item of this.ipTraceGridData) {
-                qtySum = parseFloat(qtySum.toString()) + parseFloat(item.quantity);
-            }
-            if ( this.domain.locus == 'SFE' ) {
-                if (qtySum > this.domain.woInfo.orderQty) {
-                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                }
-            } else {
-                if (qtySum > this.newRec.lotQty) {
-                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%', qtySum.toString()).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                }
-            }
+    // saveTraceable () {
+    //     getGridInstance(this.ipTraceGridContainer).saveEditData().then(() => {
+    //         let qtySum = 0;
+    //         for (let item of this.ipTraceGridData) {
+    //             qtySum = parseFloat(qtySum.toString()) + parseFloat(item.quantity);
+    //         }
+    //         if ( this.domain.locus == 'SFE' ) {
+    //             if (qtySum > this.domain.woInfo.orderQty) {
+    //                 this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                 return;
+    //             }
+    //         } else {
+    //             if (qtySum > this.newRec.lotQty) {
+    //                 this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%', qtySum.toString()).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                 return;
+    //             }
+    //         }
+    //
+    //         //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
+    //         if (this.ipTraceGridData.length == 1 && isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
+    //             this.ipTraceGridData[0].quantity = this.newRec.lotQty;
+    //         }
+    //
+    //         this.domain.ipDto.serialList = [];
+    //         this.domain.ipDto.serialList = lodash.cloneDeep( this.ipTraceGridData );
+    //         this.domain.ipDto.serialList.forEach( function(elem) {
+    //             if ( elem.dateCode ) {
+    //                 elem.dateCode = elem.dateCode.toUpperCase();
+    //             }
+    //             if ( elem.heatCode ) {
+    //                 elem.heatCode = elem.heatCode.toUpperCase();
+    //             }
+    //             if ( elem.lotCode ) {
+    //                 elem.lotCode = elem.lotCode.toUpperCase();
+    //             }
+    //         } );
+    //         if ( this.isSerialized() ) {
+    //             this.newRec.lotQty = this.domain.ipDto.serialList.length;
+    //         }
+    //         $log.info( "serialList: ", this.domain.ipDto.serialList );
+    //         hideModal(this.ipTraceabilityModal.nativeElement);
+    //         if (this.workOrderLotInteg) {
+    //             this.workOrderLotInteg = false;
+    //             this.saveNewIpRecord();
+    //         }
+    //     });
+    // }
 
-            //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
-            if (this.ipTraceGridData.length == 1 && isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
-                this.ipTraceGridData[0].quantity = this.newRec.lotQty;
-            }
-
-            this.domain.ipDto.serialList = [];
-            this.domain.ipDto.serialList = lodash.cloneDeep( this.ipTraceGridData );
-            this.domain.ipDto.serialList.forEach( function(elem) {
-                if ( elem.dateCode ) {
-                    elem.dateCode = elem.dateCode.toUpperCase();
-                }
-                if ( elem.heatCode ) {
-                    elem.heatCode = elem.heatCode.toUpperCase();
-                }
-                if ( elem.lotCode ) {
-                    elem.lotCode = elem.lotCode.toUpperCase();
-                }
-            } );
-            if ( this.isSerialized() ) {
-                this.newRec.lotQty = this.domain.ipDto.serialList.length;
-            }
-            $log.info( "serialList: ", this.domain.ipDto.serialList );
-            hideModal(this.ipTraceabilityModal.nativeElement);
-            if (this.workOrderLotInteg) {
-                this.workOrderLotInteg = false;
-                this.saveNewIpRecord();
-            }
-        });
-    }
-
-    cancelTraceable() {
-        this.ipTraceGridData = lodash.cloneDeep( this.domain.ipDto.serialList );
-        if (this.workOrderLotInteg) {
-            this.workOrderLotInteg = false;
-            this.saveNewIpRecord();
-        }
-    }
+    // cancelTraceable() {
+    //     this.ipTraceGridData = lodash.cloneDeep( this.domain.ipDto.serialList );
+    //     if (this.workOrderLotInteg) {
+    //         this.workOrderLotInteg = false;
+    //         this.saveNewIpRecord();
+    //     }
+    // }
 
     openInpspectionProcessCodeModal () {
         if ('T' != this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm) {
@@ -3204,6 +3262,15 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return columns;
     }
 
+    // getIPType ( findType ) {
+    //     for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
+    //         let ipType = this.domain.ipTypes[i];
+    //         if ( ipType.typeCode === findType ) {
+    //             return ipType;
+    //         }
+    //     }
+    // }
+
     fullScreenModal () {
         if ( ($('pageContent') as any).hasClass( "no-margin" ) ) {
             ($('stickySidebar') as any).show();
@@ -3252,27 +3319,27 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto.faiIpsn = null;
         }
     }
-
-    headerText () {
-        $log.info( "headerText", this.newRec.iptype );
-        switch ( this.newRec.iptype ) {
-            case 'F':
-                this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
-                break;
-            case 'L':
-                this.banner = "** " + this.vari[0].STAND_LOT_INSPECT + " **";
-                break;
-            case 'R':
-                this.banner = "** " + this.vari[0].REWORK_INSPECT + " **";
-                break;
-            case 'E':
-                this.banner = "** " + this.vari[0].ENGINEER_INSPECT + " **";
-                break;
-            default:
-                this.banner = "";
-        }
-        $log.info( "headerText", this.banner );
-    }
+    //
+    // headerText () {
+    //     $log.info( "headerText", this.newRec.iptype );
+    //     switch ( this.newRec.iptype ) {
+    //         case 'F':
+    //             this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
+    //             break;
+    //         case 'L':
+    //             this.banner = "** " + this.vari[0].STAND_LOT_INSPECT + " **";
+    //             break;
+    //         case 'R':
+    //             this.banner = "** " + this.vari[0].REWORK_INSPECT + " **";
+    //             break;
+    //         case 'E':
+    //             this.banner = "** " + this.vari[0].ENGINEER_INSPECT + " **";
+    //             break;
+    //         default:
+    //             this.banner = "";
+    //     }
+    //     $log.info( "headerText", this.banner );
+    // }
 
     openPartFind () {
         this.partNumberFindForm.loadComponent().then(element => {
@@ -3311,7 +3378,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             moduleType: 'IP',
             contract: this.newRec.contract? this.newRec.contract: null
         };
-        
+
         this.locationFindForm.loadComponent().then(element => {
             element.showFindForm(params);
         });
@@ -3466,14 +3533,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    navigateToIdentTab () {
-        let params = {};
-        if ( this.domain.locus === 'SFE' ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
-        } else {
-            this.uiRouter.stateService.go( 'app.ipinspect.ipinspectident', params );
-        }
-    }
+    // navigateToIdentTab () {
+    //     let params = {};
+    //     if ( this.domain.locus === 'SFE' ) {
+    //         this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
+    //     } else {
+    //         this.uiRouter.stateService.go( 'app.ipinspect.ipinspectident', params );
+    //     }
+    // }
 
     navigateToInspTab () {
         let params = {};
@@ -3498,58 +3565,58 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return false;
     }
 
-    firstIP () {
-        if ( this.domain.getFlagChange() ) {
-            this.warnRecordChange( "firstIP" );
-        } else {
-            this.domain.currentIpRecordIndex = 0;
-            this.doRecordChange();
-        }
-    }
+    // firstIP () {
+    //     if ( this.domain.getFlagChange() ) {
+    //         this.warnRecordChange( "firstIP" );
+    //     } else {
+    //         this.domain.currentIpRecordIndex = 0;
+    //         this.doRecordChange();
+    //     }
+    // }
+    //
+    // prevIP () {
+    //     if ( this.domain.getFlagChange() ) {
+    //         this.warnRecordChange( "prevIP" );
+    //     } else {
+    //         this.domain.currentIpRecordIndex--;
+    //         this.doRecordChange();
+    //     }
+    // }
+    //
+    // nextIP () {
+    //     if ( this.domain.getFlagChange() ) {
+    //         this.warnRecordChange( "nextIP" );
+    //     } else {
+    //         this.domain.currentIpRecordIndex++;
+    //         this.doRecordChange();
+    //     }
+    // }
+    //
+    // lastIP () {
+    //     if ( this.domain.getFlagChange() ) {
+    //         this.warnRecordChange( "lastIP" );
+    //     } else {
+    //         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
+    //         this.doRecordChange();
+    //     }
+    // }
 
-    prevIP () {
-        if ( this.domain.getFlagChange() ) {
-            this.warnRecordChange( "prevIP" );
-        } else {
-            this.domain.currentIpRecordIndex--;
-            this.doRecordChange();
-        }
-    }
-
-    nextIP () {
-        if ( this.domain.getFlagChange() ) {
-            this.warnRecordChange( "nextIP" );
-        } else {
-            this.domain.currentIpRecordIndex++;
-            this.doRecordChange();
-        }
-    }
-
-    lastIP () {
-        if ( this.domain.getFlagChange() ) {
-            this.warnRecordChange( "lastIP" );
-        } else {
-            this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
-            this.doRecordChange();
-        }
-    }
-
-    warnRecordChange ( yn ) {
-        this.setIpInspectYesNoMessage( this.vari[0].WARN_ON_NAVIGATION );
-        this.ynSelect = yn;
-        this.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.clickWarningYes();
-            } else {
-                this.clickWarningNo();
-            }
-        });
-    }
-
-    doRecordChange () {
-        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.domain.dispatchEvent('IP_RECORD_CHANGED');
-    }
+    // warnRecordChange ( yn ) {
+    //     this.setIpInspectYesNoMessage( this.vari[0].WARN_ON_NAVIGATION );
+    //     this.ynSelect = yn;
+    //     this.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+    //         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+    //             this.clickWarningYes();
+    //         } else {
+    //             this.clickWarningNo();
+    //         }
+    //     });
+    // }
+    //
+    // doRecordChange () {
+    //     this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+    //     this.domain.dispatchEvent('IP_RECORD_CHANGED');
+    // }
 
     ipCreateSfeClockOnCheck () {
         if ( this.domain.locus == 'SFE' ) {
@@ -3636,7 +3703,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     navigateToCreate ( ncData ) {
-        let params = { 
+        let params = {
             "ncData": ncData ,
             "stateToReturn": null
         };
@@ -4135,7 +4202,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     warningMessForSerialClickCancel() {
         hideModal(this.warningMessForSerialModal.nativeElement);
         showModal(this.traceBySerial.nativeElement);
-        
+
     }
 
     warningMessForSerialClickOk() {
@@ -4668,7 +4735,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 'showSqlQuery':          this.processReport.showSqlQueryOnReport,
                 'ipsnList':              ipsnList
             };
-            
+
             this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: JSON.stringify(params)});
         }
     }
@@ -5041,33 +5108,33 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         });
     }
 
-    doSkipLot() {
-        this.ipSkipLotRecord = {};
-        let params = {
-            "partGroup":     this.domain.ipDto.ipRec.partGroup,
-            "partNumber":    this.domain.ipDto.ipRec.partNumber,
-            "partRevision":  this.domain.ipDto.ipRec.partRevision,
-            "operationCode": this.domain.ipDto.ipRec.operationCode,
-            "businessUnit":  this.userData.businessUnit
-        };
-        this.ipInspectService.ipCheckSkipLotRecord(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.ipSkipLotRecord) {
-                    this.ipSkipLotRecord = data.ipSkipLotRecord;
-                    this.ipSkipLotRecordActual = lodash.cloneDeep(data.ipSkipLotRecord);
-                    this.ipSkipLotRecord.lastSkipDate = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
-                    this.ipSkipLotRecord.lastInspection = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
-                    showModal(this.ipSkipLotModal.nativeElement);
-                } else {
-                    this.domain.isSkipDone = true;
-                    this.continueSaveNewIpRecord();
-                }
-            }
-        });
-    }
+    // doSkipLot() {
+    //     this.ipSkipLotRecord = {};
+    //     let params = {
+    //         "partGroup":     this.domain.ipDto.ipRec.partGroup,
+    //         "partNumber":    this.domain.ipDto.ipRec.partNumber,
+    //         "partRevision":  this.domain.ipDto.ipRec.partRevision,
+    //         "operationCode": this.domain.ipDto.ipRec.operationCode,
+    //         "businessUnit":  this.userData.businessUnit
+    //     };
+    //     this.ipInspectService.ipCheckSkipLotRecord(params).subscribe(data => {
+    //         if (data.message) {
+    //             let warningMessage = this.getVariMessage(data.message);
+    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             if (data.ipSkipLotRecord) {
+    //                 this.ipSkipLotRecord = data.ipSkipLotRecord;
+    //                 this.ipSkipLotRecordActual = lodash.cloneDeep(data.ipSkipLotRecord);
+    //                 this.ipSkipLotRecord.lastSkipDate = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
+    //                 this.ipSkipLotRecord.lastInspection = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
+    //                 showModal(this.ipSkipLotModal.nativeElement);
+    //             } else {
+    //                 this.domain.isSkipDone = true;
+    //                 this.continueSaveNewIpRecord();
+    //             }
+    //         }
+    //     });
+    // }
 
     skipLotModalSkipClicked() {
         this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecordActual;

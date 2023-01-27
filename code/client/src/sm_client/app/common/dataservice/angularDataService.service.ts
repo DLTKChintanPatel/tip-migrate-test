@@ -1529,6 +1529,7 @@ import { IpCustomDataGetResponseDTO } from './dto/ipCustomDataGetResponseDTO.mod
 import { IpCustomDataSaveRequestDTO } from './dto/ipCustomDataSaveRequestDTO.model';
 import { AutoFillInspectionProcessCodeRequestDTO } from './dto/autoFillInspectionProcessCodeRequestDTO.model';
 import { ItemMasterHoldListResponseDTO } from './dto/itemMasterHoldListResponseDTO.model';
+import {firstValueFrom} from "../../utils/observableUtils";
 
 
 const HTTP = new WeakMap();
@@ -6284,7 +6285,7 @@ export class AngularDataService {
             "businessUnit":       this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
         };
-        return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
+        return firstValueFrom(this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false));
     }
     ipSaveTool(params: IpToolUsageDTO) {
         return this.doPut<IpToolUsageSaveResponseDTO>('IPInspection/saveTool', params, true);

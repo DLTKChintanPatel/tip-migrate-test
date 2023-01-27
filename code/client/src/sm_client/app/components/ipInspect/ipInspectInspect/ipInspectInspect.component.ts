@@ -51,9 +51,10 @@ import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
 } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {firstValueFrom} from "../../../utils/observableUtils";
+import {InspectionSaveCritDTO} from "../../../common/dataservice/dto/inspectionSaveCritDTO.model";
+import {reject, resolve} from "q";
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-
 var inputElem = null;
 @Component({
     selector: 'ip-inspect-inspect',
@@ -292,10 +293,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.loadFindings();
         this.loadActionCodes();
         this.isUpDownOrEnterKeyPressed = false;
-    }
 
-    ngOnInit(): void {
-       super.onInit();
     }
 
     ngOnDestroy(): void {
@@ -362,80 +360,81 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
     }
 
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "messageHandler":
-    //             super.cleanup();
-    //             doLogout = false;
-    //             break;
-    //         case "stateChange": {
-    //             $log.info( "cleanup event: ", event );
-    //             if ( event ) {
-    //                 //Need to show warning when user wants to navigate to different screen without saving
-    //                 if ( this.domain.getFlagChange() ) {
-    //                     this.goingToStateWithoutSaving = super.getGoingToState();
-    //                     event.preventDefault();
-    //                     doLogout = false;
-    //                     let rows = [];
-    //                     for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-    //                         if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk) {
-    //                             rows.push(this.domain.ipInspectInspectionGridData[i]);
-    //                         }
-    //                     }
-    //                     this.validateCriteria(rows).then(data => {
-    //                         $log.info("data: ", data);
-    //                         var saveDefer = this.saveMultiRow(rows,null);
-    //                         saveDefer.then(() => {
-    //                             this.changeState();
-    //                         });
-    //                     }, reason => {
-    //                         $log.info("validateCriteria reason: ", reason);
-    //                         if (reason) {
-    //                             this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                         }
-    //                     });
-    //                     // let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-    //                     // this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-    //                     //     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //                     //         this.changeState();
-    //                     //     }
-    //                     // });
-    //                     break;
-    //                 }
-    //             }
-    //             super.cleanup();
-    //             let goingTo = super.getGoingToState();
-    //             $log.info( "goingtostate=", goingTo );
-    //             if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-    //                 this.unlockIP();
-    //                 this.domain.lockedByOther = false;
-    //                 this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         }
-    //         case "tip:download":
-    //             if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
-    //                 this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-    //                 doLogout = false;
-    //             }
-    //             break;
-    //         case "unloadHandler":
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         case "tip:logout":
-    //             super.cleanup();
-    //             this.unlockIP( true );
-    //             if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-    //                 this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
+    cleanup ( eventType, transitionInfo ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "messageHandler":
+                super.cleanup(eventType, transitionInfo );
+                doLogout = false;
+                break;
+            case "stateChange": {
+                $log.info( "cleanup event: ", transitionInfo );
+                if ( transitionInfo ) {
+                    //Need to show warning when user wants to navigate to different screen without saving
+                    if ( this.domain.getFlagChange() ) {
+                       // this.goingToStateWithoutSaving = super.getGoingToState();
+                        this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                        transitionInfo.preventDefault();
+                        doLogout = false;
+                        let rows = [];
+                        for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk) {
+                                rows.push(this.domain.ipInspectInspectionGridData[i]);
+                            }
+                        }
+                        this.validateCriteria(rows).then(data => {
+                            $log.info("data: ", data);
+                            var saveDefer = this.saveMultiRow(rows,null);
+                            saveDefer.then(() => {
+                                this.changeState();
+                            });
+                        }, reason => {
+                            $log.info("validateCriteria reason: ", reason);
+                            if (reason) {
+                                this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        });
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.changeState();
+                            }
+                        });
+                        break;
+                    }
+                }
+                super.cleanup(eventType, transitionInfo );
+                let goingTo = transitionInfo.goingToState;//super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
+                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
+                    this.unlockIP(null);
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
+                }
+                doLogout = false;
+                break;
+            }
+            case "tip:download":
+                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
+                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler", transitionInfo);
+                break;
+            case "tip:logout":
+                super.cleanup(eventType, transitionInfo );
+                this.unlockIP( true );
+                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 
     changeState () {
         this.domain.setFlagChange( false );
@@ -468,7 +467,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         let self = this;
 
         //let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        let gridConfig = GridComponent.getGridDefaultConfig<InspectionCriteriaDTO>(this.ipInspectInspectionGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig<InspectionSaveCritDTO>(this.ipInspectInspectionGridContainer);
         gridConfig.columns = this.ipInspectInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
@@ -1817,6 +1816,32 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         });
     }
+
+    getMemoText(mtsn) {
+
+        if (!mtsn || mtsn == 0) {
+            return new Promise<string>((resolve) => {
+                resolve('');
+            });
+        }
+        return new Promise<string>((resolve, reject) => {
+            let riMemoTextRequestDTO = {
+                "moduleType":   "IP",
+                "rStatus":      "A",
+                "mtsn":         mtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).subscribe(data => {
+                if (data.message) {
+                    reject(data.message);
+                } else {
+                    resolve(data.memoHtml);
+                }
+            });
+    });
+
+    }
+
     changedMemotext () {
         this.dataModified();
         this.setHasChanged();

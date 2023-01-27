@@ -20,7 +20,6 @@ import {FindFormIpCommonCriteriaRequestDTO} from "../../../common/dataservice/dt
 import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
 import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/dto/saveIpNumCustDataCalcHistRequestDTO.model";
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
-import {isNullOrEmptyString} from "../../../utils/objectUtils";
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 @Injectable({
@@ -114,25 +113,27 @@ export  class IpInspectInspectService {
     //     });
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
+        //var deferred = this.$q.defer();
         let validation: any = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
         });
-
-        if (dupExits) {
-            validation.validated = false;
-            let message = lang.TOOL_ALREADY_ENTERED_ERROR;
-            message = message.replace("%1%", toolNum);
-            message = message.replace("%2%", criteriaRow.critCode);
-            validation.message = message;
-            validation.askToContinue = false;
-            validation.toolNumDesc = "";
-            return Promise.resolve(validation);
-        } else {
-            return this.doToolValidation(toolNum, gageValidate, lang).then(result => {
-                return Promise.resolve(validation);
-            });
-        }
+        return new Promise<any>((resolve) => {
+            if (dupExits) {
+                validation.validated = false;
+                let message = lang.TOOL_ALREADY_ENTERED_ERROR;
+                message = message.replace("%1%", toolNum);
+                message = message.replace("%2%", criteriaRow.critCode);
+                validation.message = message;
+                validation.askToContinue = false;
+                validation.toolNumDesc = "";
+                resolve(validation);
+            } else {
+                this.doToolValidation(toolNum, gageValidate, lang).then(result => {
+                    resolve(result);
+                });
+            }
+        });
     }
 
     doToolValidation(toolNum, gageValidate, lang) {
@@ -155,7 +156,7 @@ export  class IpInspectInspectService {
             "critType":            currentCriteriaRow.critType,
             "critSn":              currentCriteriaRow.critSN,
             "loginid":             loginId,
-            "dateUsed":            null,
+            "dateUsed":            new Date('0'),
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",
@@ -387,8 +388,8 @@ export  class IpInspectInspectService {
       return columns;
     }
 
-    getIpToolUsageColumns(lang) {
-        return [
+    getIpToolUsageColumns(lang: Map<string, string>){
+        let columns : Array<TipGridColumn>  =[
             {
                 "alignment":    "center",
                 "allowEditing": false,
@@ -401,7 +402,7 @@ export  class IpInspectInspectService {
                 "dataField":    'toolNumDesc'
             }
         ];
-
+        return columns;
     }
 
     getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self){
@@ -866,7 +867,9 @@ export  class IpInspectInspectService {
 
     findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
         //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
-        return this.angularDataService.findCommonCriteriaIpList(params);
+        return this.angularDataService.findCommonCriteriaIpList(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {

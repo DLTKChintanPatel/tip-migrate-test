@@ -1401,13 +1401,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             "stop": () => {
                 this.updateIpType();
             },
-            "update":  (  e) => {
+            "update":  (  e,ui) => {
                // to do(arman)
-                //if ( !ui.item.sortable.received &&
-                //     ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
-                //     ui.item.sortable.model.isRequired ) {
-                //     ui.item.sortable.cancel();
-                // }
+                if ( !ui.item.sortable.received &&
+                    ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
+                    ui.item.sortable.model.isRequired ) {
+                    ui.item.sortable.cancel();
+                }
                 if (this.receiving) {
                     this.criticalView.map((i) => {
                         if (i.validationType == 'D') {
@@ -2322,7 +2322,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //to do(arman)
-                //this.updateAmType(this);
+                this.updateAmType(this);
             };
         }
 

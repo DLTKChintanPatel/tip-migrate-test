@@ -7,12 +7,12 @@
             </div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vari[0].INSPECTION_SEQUENCE_NUMBER}}
                 : &nbsp; {{domain.ipSelectRow.ipsn}}</div>
-        
+
             <div class="pull-right">
                 <button id="offlineButton" (click)="clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" [disabled]="isOfflineDisabled()" *ngIf="vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
-                <button class="btn btn-md btn-primary" type="button" (click)="showModifyKeyData()" 
+                <button class="btn btn-md btn-primary" type="button" (click)="showModifyKeyData()"
                         [disabled]="!canEditIP() || domain.flagChange || !domain.inspectDetails.serialList || domain.inspectDetails.serialList.length == 0 || domain.ipPwadmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.inspectDetails.ipRec.serializedFrmHst == 'T'"
                         attr.title="{{vari[0].MODIFY_KEY_DATA}}">
                     {{vari[0].MODIFY_KEY_DATA}}
@@ -184,83 +184,83 @@
     </div>
 </div>
 
-<!-- traceability -->
-<div class="modal" #ipTraceabilityModal id="ipTraceabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="row" style="font-size: 20px; margin-left: 20%; margin-bottom: 10px">
-                    <span>{{traceabilityTitle}}</span>
-                </div>
-                <div class="row">
-                    <div class="col-sm-7" *ngIf="!isSerialized()"></div>
-                    <div class="col-sm-7" *ngIf="isSerialized()">
-                        <div class="col-sm-3">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="defaultTraceable()" [disabled]="!canEditIP()" >{{vari[0].DEFAULT_ALL}}</button>
-                        </div>
-                        <div class="col-sm-9">
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <label>{{vari[0].DATE_CODE}}</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input id="tDateCode" type="text" class="form-control input-sm uppercase" [(ngModel)]="dateCode" [disabled]="!canEditIP()"  name="tDateCode" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:6')" />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <label>{{vari[0].LOT_CODE}}</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input id="tLotCode" type="text" class="form-control input-sm uppercase" [(ngModel)]="lotCode" [disabled]="!canEditIP()"  name="tLotCode" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:7')" />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <label>{{vari[0].HEAT_CODE}}</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input id="tHeatCode" type="text" class="form-control input-sm uppercase" [(ngModel)]="heatCode" [disabled]="!canEditIP()"  name="tHeatCode" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:8')"/>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-5">
-                        <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="saveTraceable()">{{vari[0].OK}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click) = "cancelTraceable()">{{vari[0].CANCEL}}</button>
-                            <button class="btn" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">
-                                <i class="glyphicon glyphicon-plus noMargin"></i>
-                            </button>
-                            <button class="btn" attr.title="{{vari[0].DELETE}}" (click)="removeTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">
-                                <i class="glyphicon glyphicon-minus noMargin"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="container-fluid white-bk" >
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <tip-grid-angular
-                                [gridContainer]= "ipTraceGridContainer" 
-                                [gridConfig]=    "ipTraceGridConfig" 
-                                [results]=       "ipTraceGridData" 
-                                [lang]=          "vari[0]"
-                                >
-                                <!-- gridcanedit=   "canEditIP()" -->
-                            </tip-grid-angular>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<!--&lt;!&ndash; traceability &ndash;&gt;-->
+<!--<div class="modal" #ipTraceabilityModal id="ipTraceabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">-->
+<!--    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header">-->
+<!--                <div class="row" style="font-size: 20px; margin-left: 20%; margin-bottom: 10px">-->
+<!--                    <span>{{traceabilityTitle}}</span>-->
+<!--                </div>-->
+<!--                <div class="row">-->
+<!--                    <div class="col-sm-7" *ngIf="!isSerialized()"></div>-->
+<!--                    <div class="col-sm-7" *ngIf="isSerialized()">-->
+<!--                        <div class="col-sm-3">-->
+<!--                            <button class="btn btn-md btn-sm btn-primary" (click)="defaultTraceable()" [disabled]="!canEditIP()" >{{vari[0].DEFAULT_ALL}}</button>-->
+<!--                        </div>-->
+<!--                        <div class="col-sm-9">-->
+<!--                            <div class="row">-->
+<!--                                <div class="col-sm-4">-->
+<!--                                    <label>{{vari[0].DATE_CODE}}</label>-->
+<!--                                </div>-->
+<!--                                <div class="col-sm-8">-->
+<!--                                    <input id="tDateCode" type="text" class="form-control input-sm uppercase" [(ngModel)]="dateCode" [disabled]="!canEditIP()"  name="tDateCode" autocomplete="off"-->
+<!--                                    (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:6')" />-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="row">-->
+<!--                                <div class="col-sm-4">-->
+<!--                                    <label>{{vari[0].LOT_CODE}}</label>-->
+<!--                                </div>-->
+<!--                                <div class="col-sm-8">-->
+<!--                                    <input id="tLotCode" type="text" class="form-control input-sm uppercase" [(ngModel)]="lotCode" [disabled]="!canEditIP()"  name="tLotCode" autocomplete="off"-->
+<!--                                    (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:7')" />-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="row">-->
+<!--                                <div class="col-sm-4">-->
+<!--                                    <label>{{vari[0].HEAT_CODE}}</label>-->
+<!--                                </div>-->
+<!--                                <div class="col-sm-8">-->
+<!--                                    <input id="tHeatCode" type="text" class="form-control input-sm uppercase" [(ngModel)]="heatCode" [disabled]="!canEditIP()"  name="tHeatCode" autocomplete="off"-->
+<!--                                    (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:8')"/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="col-sm-5">-->
+<!--                        <div class="pull-right">-->
+<!--                            <button class="btn btn-md btn-sm btn-primary" (click)="saveTraceable()">{{vari[0].OK}}</button>-->
+<!--                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click) = "cancelTraceable()">{{vari[0].CANCEL}}</button>-->
+<!--                            <button class="btn" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">-->
+<!--                                <i class="glyphicon glyphicon-plus noMargin"></i>-->
+<!--                            </button>-->
+<!--                            <button class="btn" attr.title="{{vari[0].DELETE}}" (click)="removeTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">-->
+<!--                                <i class="glyphicon glyphicon-minus noMargin"></i>-->
+<!--                            </button>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="modal-body">-->
+<!--                <div class="container-fluid white-bk" >-->
+<!--                    <div class="row">-->
+<!--                        <div class="col-xs-12">-->
+<!--                            <tip-grid-angular-->
+<!--                                [gridContainer]= "ipTraceGridContainer" -->
+<!--                                [gridConfig]=    "ipTraceGridConfig" -->
+<!--                                [results]=       "ipTraceGridData" -->
+<!--                                [lang]=          "vari[0]"-->
+<!--                                >-->
+<!--                                &lt;!&ndash; gridcanedit=   "canEditIP()" &ndash;&gt;-->
+<!--                            </tip-grid-angular>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
 
 <!-- IP/NC History -->
 <div class="modal" #historyModal id="historyModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -427,9 +427,9 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
-                            [gridContainer]="inspectionProcessCodeGridContainer" 
-                            [gridConfig]="inspectionProcessCodeGridConfig" 
+                        <tip-grid-angular
+                            [gridContainer]="inspectionProcessCodeGridContainer"
+                            [gridConfig]="inspectionProcessCodeGridConfig"
                             [results]="inspectionProcessCodeGridData">
                         </tip-grid-angular>
                     </div>
@@ -660,7 +660,7 @@
                                             <div class="col-sm-12">
                                                 <input type="radio" [(ngModel)]="processReport.measurements"
                                                     (ngModelChange)="measurementOptionChange('criteria')" value="printWithCriteria"
-                                                    [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'" 
+                                                    [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:22')"/>
                                                 <label>{{vari[0].PRINT_WITH_CRITERIA}}</label>
                                             </div>
@@ -669,7 +669,7 @@
                                             <div class="col-sm-12">
                                                 <input type="radio" [(ngModel)]="processReport.measurements"
                                                     (ngModelChange)="measurementOptionChange('completeList')" value="printAsComplete"
-                                                    [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'" 
+                                                    [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:23')"/>
                                                 <label>{{vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
                                             </div>
@@ -738,7 +738,7 @@
                                             <div class="pull-right">
                                                 <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                                                 <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport"
-                                                (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')" 
+                                                (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')"
                                                 [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                             </div>
                                         </div>
@@ -775,8 +775,8 @@
                 </div>
                 <div class="row">
                     <tip-grid-angular #keyDataGrid id="keyDataGrid"
-                        [gridContainer]="keyDataGridContainer" 
-                        [gridConfig]="keyDataGridConfig" 
+                        [gridContainer]="keyDataGridContainer"
+                        [gridConfig]="keyDataGridConfig"
                         [results]="keyDataList">
                     </tip-grid-angular>
                     <!-- gridcanedit="true"> -->

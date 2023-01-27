@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
+import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
 })
@@ -14,22 +15,22 @@ export class IpTypeListService {
         return this.angularDataService.getIPTypeList().pipe(map(response => response.body));
     }
 
-    getIpTypeListGridColumns(lang) {
-        let columns = [
+    getIpTypeListGridColumns(lang: Map<string, string>){
+        let columns : Array<TipGridColumn>  = [
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang.IP_TYPE
+                "caption":   lang["IP_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.TYPE_DESC
+                "caption":   lang["TYPE_DESC"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.TYPE_REVISION
+                "caption":   lang["TYPE_REVISION"]
             }
         ];
         return columns;

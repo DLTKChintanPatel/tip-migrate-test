@@ -33,10 +33,11 @@ import { IPInspectRecord } from '../../common/dataservice/dto/iPInspectRecord.mo
 import { DropDownObjectType } from '../../types/utils';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import {IpType} from "../../common/dataservice/domain/ipType.model";
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
-    | "IP_RECORD_CANCEL" | "IP_FOCUS" | "SAVE_CONFIGURATION" | "CUSTOM_DATE_TIME_MODIFIED" | "UI_CONFIG_LANGUAGE_CHANGED" | "UPDATE_LANG" 
+    | "IP_RECORD_CANCEL" | "IP_FOCUS" | "SAVE_CONFIGURATION" | "CUSTOM_DATE_TIME_MODIFIED" | "UI_CONFIG_LANGUAGE_CHANGED" | "UPDATE_LANG"
     | "OPEN_IP_NC_HIST" | "IP_INSP_CREATED_UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS";
 
 export type CreateTcModalRecord = {
@@ -68,11 +69,8 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
     ipType: any;
-    focusId:string;
-    savedDataWarningMsgs: any;
-    inspectDetails: IPInspectionResponseDTOExtended;
-    origDetails: IPInspectionResponseDTOExtended;
-    ipDtoOrig:any;
+    inspectDetails: IPInspectionResponseDTO;
+    origDetails: IPInspectionResponseDTO;
     ipSelectRow: any;
     ipInspectListGridData: any[];
     flagChange: boolean;
@@ -125,7 +123,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipInspectYesNoMessage: string;
     lookupObj: any;
     ipDto: any;
-    ipTypes: any[];
+    ipTypes: IpType[];
     ignoreUrl: boolean;
     part: any;
     partObj: any;
@@ -284,13 +282,13 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     getOriginalInspectionGridDataList(){
             return this.ipInspectInspectionGridData;
     }
-    setOriginalInspectionGridDataList(data: InspectionCriteriaDTO[]){
+    setOriginalInspectionGridDataList(data: InspectionSaveCritDTO[]){
         this.ipInspectInspectionGridData = data;
     }
     getCurrentInspectionGridDataList(){
         return this.currentIpInspectInspectionGridData;
     }
-    setCurrentInspectionGridDataList(data: InspectionCriteriaDTO[]){
+    setCurrentInspectionGridDataList(data: InspectionSaveCritDTO[]){
         this.currentIpInspectInspectionGridData = data;
     }
     getSelectedCriteriaRecord(){
