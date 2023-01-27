@@ -5,7 +5,7 @@ export interface DMRepositoryResultDTO {
     filename?: string;
     dateModified?: string;
     checksum?: string;
-    document?: byte;
+    document?: number[];
     businessUnit?: string;
     documentStoredAs?: string;
     message?: string;

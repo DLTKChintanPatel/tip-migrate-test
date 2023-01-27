@@ -8,5 +8,5 @@ export interface DmDocumentCheckInOutRequestDTO {
     checkOut?: boolean;
     unCheckOut?: boolean;
     filename?: string;
-    attachment?: byte[];
+    attachment?: number[];
 }

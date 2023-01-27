@@ -4,8 +4,8 @@ export interface DmDocumentReverseRequestDTO {
     dmsn?: number;
     toState?: string;
     comments?: string;
-    false?: boolean;
-    false?: boolean;
-    false?: boolean;
+    dependancyVal?: boolean;
+    updateChildren?: boolean;
+    parentVal?: boolean;
     reqLevel?: number;
 }
