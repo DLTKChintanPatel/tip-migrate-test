@@ -1,0 +1,211 @@
+import { Injectable } from "@angular/core";
+import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { AcIdAssociation } from "src/sm_client/app/common/dataservice/domain/acIdAssociation.model";
+import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
+import { GCountryCode } from "src/sm_client/app/common/dataservice/domain/gCountryCode.model";
+import { GProgramCode } from "src/sm_client/app/common/dataservice/domain/gProgramCode.model";
+import { AcIdsDTO } from "src/sm_client/app/common/dataservice/dto/acIdsDTO.model";
+import { CurrentBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/currentBusinessUnitDTO.model";
+import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
+import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
+import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
+import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessLoginIdDTO.model";
+import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+
+type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
+                     "REFRESH_SECURITY_GROUP_DATA" |
+                     "LOGIN_ID_RECORD_CHANGED" |
+                      "CANCEL_EDIT_MODE" ;
+
+@Injectable({
+    providedIn: 'root'
+})
+export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implements DomainInterface {
+    
+
+    acPwAdmin: AcPwadmin;
+    savedQuery: any;
+    gridRefreshClicked: boolean;
+    loginIdGridData: LoginIdDTO[];
+    currentLoginIdGridResults: any[];
+    loginIdCountryCodeGridData: GCountryCode[];
+    currentSelectedLoginIdRecord: LoginIdDTO;
+    currentSelectedLoginIdDetail: AcIdsDTOMod;
+    preserveCurrentSelectedLoginIdDetail: AcIdsDTOMod;
+    preserveLoginIdCountryCodeGridData: any;
+    currentBusinessUnitDetail: CurrentBusinessUnitDTOMod; 
+    preserveCurrentBusinessUnitDetail: CurrentBusinessUnitDTO;
+    addedCountryCodeList: GCountryCode[];  
+    deletedCountryCodeList: GCountryCode[];
+    digitalSignatureAttachmentSettings: TipAttachmentSettings;
+    isEditMode: boolean;
+    currentBusinessUnitDataModified: boolean;
+    loginIdDataModified: boolean;
+    countryCodeDataModified: boolean;
+    isCreatingNew: boolean;
+    showingInactiveRecords: boolean;
+    currentRecordIndex: number;
+    loginIdQuery: any;
+    loginIdAssociationGridData: AcIdAssociation[];
+    preserveLoginIdAssociationGridData: AcIdAssociation[];
+    addedAssociationList: AcIdAssociation[];
+    deletedAssociationList: AcIdAssociation[];
+    associationDataModified: boolean;
+    personnelIdLocked: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    addOrDeleteProgramCodeAccessList: GProgramCode[];
+    currentSelectedProgramCodeAccessRecordIndex: number;
+    isScreenReadOnly: boolean;
+    cantAddNewLoginId: boolean;
+    disablePersonnelId: boolean;
+    securityGroupGridData: LoginIdSecurityGroupDTO[];
+    currentLoginIdRStatus: string;
+    firstLoad: boolean;
+    digitalSignatureImageSrc: string;
+    defaultSupplier: any; // to do
+    currentSelectedSupplierAccessRecord: LoginIdSupplierAccessDTO;
+    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
+    newSupplierAccessList: LoginIdSupplierAccessDTO[];
+    deletedSupplierAccessList: LoginIdSupplierAccessDTO[];
+    defaultProject: any;
+    currentSelectedProjectAccessRecord: ProjectAccessLoginIdDTO;
+    deletedProjectAccessList: ProjectAccessLoginIdDTO[];
+    newProjectAccessList: ProjectAccessLoginIdDTO[];
+    currentSelectedProgramCodeAccessRecord: ProgramCodeAccessLoginIdDTO;
+
+    constructor() {
+        super();
+        this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        return false;
+    }
+    shouldClear(userData: any): boolean {
+        return false;
+    }
+    
+    clear () {
+        // AP.set( this, {} );
+        this.acPwAdmin = null;
+        this.savedQuery = null;
+        this.gridRefreshClicked = false;
+        this.clearNonSetupAttributes();
+    }
+
+    clearNonSetupAttributes() {
+        this.loginIdGridData = [];
+        this.currentLoginIdGridResults = [];
+        this.loginIdCountryCodeGridData = [];
+        this.currentSelectedLoginIdRecord = {};
+        this.currentSelectedLoginIdDetail = {};
+        this.preserveCurrentSelectedLoginIdDetail = {};
+        this.preserveLoginIdCountryCodeGridData = {};
+        this.currentBusinessUnitDetail = {};
+        this.preserveCurrentBusinessUnitDetail = {};
+        this.addedCountryCodeList = [];
+        this.deletedCountryCodeList = [];
+        this.digitalSignatureAttachmentSettings = {
+            businessUnit: "",
+            moduleType: ""
+        };
+        this.isEditMode = false;
+        this.currentBusinessUnitDataModified = false;
+        this.loginIdDataModified = false;
+        this.countryCodeDataModified = false;
+        this.isCreatingNew = false;
+        this.showingInactiveRecords = false;
+        this.currentRecordIndex = 0;
+        this.loginIdQuery = {
+            "activeRecords": true
+        };
+        this.loginIdAssociationGridData = [];
+        this.preserveLoginIdAssociationGridData = [];
+        this.addedAssociationList = [];
+        this.deletedAssociationList = [];
+        this.associationDataModified = false;
+        this.personnelIdLocked = true;
+        this.allAttachmentBarComponents = [];
+        this.addOrDeleteProgramCodeAccessList = [];
+        this.currentSelectedProgramCodeAccessRecordIndex = -1;
+    }
+
+    validateAssociationRowData() {
+        if (this.addedAssociationList.length < 1 || this.loginIdAssociationGridData.length < 1) {
+            return null;
+        }
+        var lastRow = this.loginIdAssociationGridData[this.loginIdAssociationGridData.length - 1];
+        if (!lastRow.association) {
+            return "ENTER_ASSOCIATION";
+        } else if (!lastRow.associationType) {
+            return "ENTER_ASSOCIATION_TYPE";
+        } else {
+            return null;
+        }
+    }
+
+}
+
+export type defaultSupplierType = {
+    current: any,
+    requestData: any,
+    original: LoginIdSupplierAccessDTO[]
+}
+
+
+export interface AcIdsDTOMod extends AcIdsDTO {
+        chgPwNextLoginValue?: boolean;
+		receiveAmEmailValue?: boolean;
+		receiveCaEmailValue?: boolean;
+		receiveChEmailValue?: boolean;
+		receiveDmEmailValue?: boolean;
+		receiveNcEmailValue?: boolean;
+		receiveRiEmailValue?: boolean;
+		receiveSprEmailValue?: boolean;
+		receiveTmEmailValue?: boolean;
+		receiveGtEmailValue?: boolean;
+		receiveFmeEmailValue?: boolean;
+		receiveRskEmailValue?: boolean;
+		receiveCmEmailValue?: boolean;
+		receiveApqEmailValue?: boolean;
+		receiveSfeEmailValue?: boolean;
+        lastLoggedInDateText?: string;
+        dateModifiedText?: string;
+        rStatus?: string;
+}
+
+
+export interface CurrentBusinessUnitDTOMod extends CurrentBusinessUnitDTO {
+
+    businessUnit?:          string;
+    amTraceValue?:          boolean;
+    caTraceValue?:          boolean;
+    ipTraceValue?:          boolean;
+    gtTraceValue?:          boolean;
+    ncTraceValue?:          boolean;
+    riTraceValue?:          boolean;
+    snTraceValue?:          boolean;
+    spcTraceValue?:         boolean;
+    srTraceValue?:          boolean;
+    chTraceValue?:          boolean;
+    tmTraceValue?:          boolean;
+    acTraceValue?:          boolean;
+    dmTraceValue?:          boolean;
+    psTraceValue?:          boolean;
+    sprTraceValue?:         boolean;
+    sfeTraceValue?:         boolean;
+    showPartCostValue?:     boolean;
+    printPartCostValue?:    boolean;
+    allowBuAccessValue?:   boolean;
+    webAdministratorValue?: boolean;
+    mdAccessValue?:         boolean;
+    tcmAccessValue?:        boolean;
+    apqAccessValue?:        boolean;
+    fmeAccessValue?:        boolean;
+    dmViewerOnlyValue?:     boolean;
+    rskAccessValue?:        boolean;
+    programCodeAccess?:     string;
+    cmAccessValue?: boolean;
+    dateRevisedText?: string;
+}

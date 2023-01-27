@@ -8,12 +8,12 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import loginIdQueryComponent from './loginIdQuery.component';
 import loginIdQueryService from './loginIdQuery.svc';
-import securityGroupFindForm from './../../../common/securityGroupFindForm/securityGroupFindForm';
-import departmentFindForm from './../../../common/departmentFindForm/departmentFindForm';
-import countryCodeFindForm from './../../../common/countryCodeFindForm/countryCodeFindForm';
-import supplierFindForm from './../../../common/supplierFindForm/supplierFindForm';
-import projectFindForm from './../../../common/projectFindForm/projectFindForm';
-import customerFindForm from './../../../common/customerFindForm/customerFindForm';
+import securityGroupFindForm from '../../../common/securityGroupFindForm/securityGroupFindForm';
+import departmentFindForm from '../../../common/departmentFindForm/departmentFindForm';
+import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
+import supplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
+import projectFindForm from '../../../common/projectFindForm/projectFindForm';
+import customerFindForm from '../../../common/customerFindForm/customerFindForm';
 
 let loginIdQuery = angular.module('loginIdQuery', [
 	'ui.router','dx','ngSanitize',

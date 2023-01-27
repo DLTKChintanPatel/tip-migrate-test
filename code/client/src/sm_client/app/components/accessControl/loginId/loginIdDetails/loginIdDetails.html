@@ -1,146 +1,143 @@
+<!-- --ignore-html-conversion --> 
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-7">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew">{{vm.vari[0].LOGIN_ID}}</label>    
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGIN_ID}}" >{{vari[0].LOGIN_ID}}</label>    
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="8" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid"
-                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew" tolowercase="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:0')" >
+                        <input type="text" class="form-control" maxlength="8" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid"
+                        [disabled]="domain.isScreenReadOnly || !domain.isCreatingNew" tolowercase="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:0')" >
                     </div>
                     <div class="col-sm-2 col-md-2 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGIN_ALIAS}}">{{vari[0].LOGIN_ALIAS}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="50" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginidAlias"
-                        name="none" autocomplete="off" tolowercase="true" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ALIAS, 'Login_Alias', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:1')" >
+                        <input type="text" class="form-control" maxlength="50" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginidAlias"
+                        name="none" autocomplete="off" tolowercase="true" (focus)="helpModalListener(vari[0].LOGIN_ALIAS, 'Login_Alias', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:1')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="80" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.firstname" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:2')" >
+                        <input type="text" class="form-control" maxlength="80" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.firstname" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:2')" >
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIDDLE_INITIAL}}">{{vm.vari[0].MIDDLE_INITIAL}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MIDDLE_INITIAL}}">{{vari[0].MIDDLE_INITIAL}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.firstInitial" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].MIDDLE_INITIAL, 'Middle_Initial', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:3')">
+                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.firstInitial" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].MIDDLE_INITIAL, 'Middle_Initial', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:3')">
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="80" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.lastname"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:4')" >
+                        <input type="text" class="form-control" maxlength="80" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail.lastname"
+                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:4')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OFFICE_PHONE_NUMBER}}">{{vm.vari[0].OFFICE_PHONE_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].OFFICE_PHONE_NUMBER}}">{{vari[0].OFFICE_PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="25" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.phone" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].OFFICE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:5')" >
+                        <input type="text" class="form-control" maxlength="25" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.phone" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].OFFICE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:5')" >
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OFFICE_PHONE_EXTENSION}}">{{vm.vari[0].OFFICE_PHONE_EXTENSION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].OFFICE_PHONE_EXTENSION}}">{{vari[0].OFFICE_PHONE_EXTENSION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].OFFICE_PHONE_EXTENSION, 'Phone_Extension', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:6')" >
+                        <input type="text" class="form-control" maxlength="10" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.phoneExtension" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].OFFICE_PHONE_EXTENSION, 'Phone_Extension', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:6')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MOBILE_PHONE_NUMBER}}">{{vm.vari[0].MOBILE_PHONE_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MOBILE_PHONE_NUMBER}}">{{vari[0].MOBILE_PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.mobilePhone" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].MOBILE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:7')" >
+                        <input type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.mobilePhone" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].MOBILE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].INSPECTION_STAMP}}">{{vari[0].INSPECTION_STAMP}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.inspStampId" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_STAMP, 'Inspection_Stamp', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:8')" >
+                        <input type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.inspStampId" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].INSPECTION_STAMP, 'Inspection_Stamp', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:8')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].EMAIL}}">{{vari[0].EMAIL}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="100" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.email" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].EMAIL, 'Email_Local_AC_TM', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:9')" >
+                        <input type="text" class="form-control" maxlength="100" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.email" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].EMAIL, 'Email_Local_AC_TM', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:9')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_BUSINESS_UNIT}}">{{vari[0].DEFAULT_BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="3" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.dfltBusinessUnit" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_BUSINESS_UNIT, 'Default_Business_Unit', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:10')" >
+                        <input type="text" class="form-control" maxlength="3" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.dfltBusinessUnit" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEFAULT_BUSINESS_UNIT, 'Default_Business_Unit', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:10')" >
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_LAST_LOGGED_IN}}">{{vari[0].DATE_LAST_LOGGED_IN}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.lastLoggedInDateText" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_LOGGED_IN, 'Date_Last_Logged_In', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:11')" >
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.lastLoggedInDateText" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_LAST_LOGGED_IN, 'Date_Last_Logged_In', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:11')" >
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-sm-12 col-md-12 col-lg-5">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:12')" >{{vm.vari[0].COUNTRY_CODE}}</label>
+                <label class="wrap-lablel" attr.title="{{vari[0].COUNTRY_CODE}}" (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:12')" >{{vari[0].COUNTRY_CODE}}</label>
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="pull-right">
-                            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.countryCodeAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
-                            <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-click="vm.deleteCountryCode()" ng-disabled="(vm.domain.isScreenReadOnly || (vm.domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="countryCodeAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="equal-margin">
-                            <tipgrid
-                                gridcontainer="vm.loginIdCountryCodeListGridContainer"
-                                gridconfig="vm.loginIdCountryCodeGridConfig"
-                                results="vm.domain.loginIdCountryCodeGridData"
-                                gridcanedit="vm.loginIdCountryCodeGridCanEdit"
-                                stategenericname="vm.loginIdCountryCodeListGenericName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdCountryCodeListGridContainer]"
-                                lang="vm.vari[0]"
-                                securitygroups= "vm.securityGroups"
-                                savestate="vm.saveGridConfigOkClick"
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
+                            <tip-grid-angular
+                            [gridContainer]="loginIdCountryCodeListGridContainer"
+                            [gridConfig]="loginIdCountryCodeGridConfig"
+                            [results]="domain.loginIdCountryCodeGridData"
+                            [stateGenericName]="loginIdCountryCodeListGenericName"
+                            [gridHelper]="loginIdCountryCodeListGridHelper"
+                            [lang]="vari[0]"
+                            >
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
@@ -150,154 +147,271 @@
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-5">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ASSOCIATIONS}}" ng-focus="vm.helpModalListener(vm.vari[0].ASSOCIATIONS, 'ASSOCIATIONS', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:13')" >{{vm.vari[0].ASSOCIATIONS}}</label>
+                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].ASSOCIATIONS}}" (focus)="helpModalListener(vari[0].ASSOCIATIONS, 'ASSOCIATIONS', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:13')" >{{vari[0].ASSOCIATIONS}}</label>
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="pull-right">
-                            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.associationAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
-                            <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-click="vm.deleteAssociation()" ng-disabled="(vm.domain.isScreenReadOnly || (vm.domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="associationAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="equal-margin">
-                            <tipgrid
-                                gridcontainer="vm.loginIdAssociationListGridContainer"
-                                gridconfig="vm.loginIdAssociationGridConfig"
-                                results="vm.domain.loginIdAssociationGridData"
-                                gridcanedit="vm.loginIdAssociationGridCanEdit"
-                                stategenericname="vm.loginIdAssociationListGenericName"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAssociationListGridContainer]"
-                                lang="vm.vari[0]"
-                                securitygroups= "vm.securityGroups"
-                                savestate="vm.saveGridConfigOkClick"
-                                deletestate="vm.onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid>
+
+                            <tip-grid-angular
+                            [gridContainer]="loginIdAssociationListGridContainer"
+                            [gridConfig]="loginIdAssociationGridConfig"
+                            [results]="domain.loginIdAssociationGridData"
+                            [stateGenericName]="loginIdAssociationListGenericName"
+                            [gridHelper]="loginIdAssociationListGridHelper"
+                            [lang]="vari[0]"
+                            >
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </div>
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:14')" >{{vm.vari[0].REVISION}}</label>
+                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].REVISION}}" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:14')" >{{vari[0].REVISION}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.loginIdAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="loginIdAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-6 col-md-6 text-right">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                        <label>{{vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.dateModifiedText" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:15')">
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.dateModifiedText" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:15')">
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-6 col-md-6 text-right">
-                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                        <label>{{vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                        <span>
-                           <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.whoModified" name="none" autocomplete="off"
-                           ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:16')" >
-                            <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedLoginIdDetail.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
-                            ng-disabled="!vm.domain.currentSelectedLoginIdDetail.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                                <i class="glyphicon glyphicon-info-sign" />
+                           <input type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.whoModified" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:16')" >
+                            <span (click)="domain.currentSelectedLoginIdDetail.whoModified && showInfoDrilldownFrom(domain.currentSelectedLoginIdDetail.whoModified, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
+                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
                             </span>
                         </span>
                     </div>
                 </div>
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE, 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:17')" >{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
+                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}" (focus)="helpModalListener(vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE, 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:17')" >{{vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"
-                        ng-focus="vm.helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}" >AM</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveAmEmailValue"
+                        (focus)="helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveAmEmailValue" 
+                        name="receiveAmEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveAmEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')"></dx-check-box>
+                        <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}" >AM</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"
-                        ng-focus="vm.helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveCaEmailValue"
+                        (focus)="helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveCaEmailValue" 
+                        name="receiveCaEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveCaEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')"></dx-check-box>
+
+                        <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">CA</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"
-                        ng-focus="vm.helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">CH</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveChEmailValue"
+                        (focus)="helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveChEmailValue" 
+                        name="receiveChEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveChEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')"></dx-check-box>
+
+                        <label attr.title="{{vari[0].COMPLAINT_HANDLING}}">CH</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"
-                        ng-focus="vm.helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveDmEmailValue"
+                        (focus)="helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveDmEmailValue" 
+                        name="receiveDmEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveDmEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')"></dx-check-box>
+
+                        <label attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"
-                        ng-focus="vm.helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].NC}}">NC</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveNcEmailValue"
+                        (focus)="helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveNcEmailValue" 
+                        name="receiveNcEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveNcEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')"></dx-check-box>
+                        <label attr.title="{{vari[0].NC}}">NC</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"
-                        ng-focus="vm.helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">RI</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveRiEmailValue"
+                        (focus)="helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveRiEmailValue" 
+                        name="receiveRiEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveRiEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')"></dx-check-box>
+
+                        <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">RI</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"
-                        ng-focus="vm.helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">TM</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveTmEmailValue"
+                        (focus)="helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')" ></div> -->
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveTmEmailValue" 
+                        name="receiveTmEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveTmEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')"></dx-check-box>
+                        <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">TM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"
-                        ng-focus="vm.helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveGtEmailValue"
+                        (focus)="helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveGtEmailValue" 
+                        name="receiveGtEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveGtEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')"></dx-check-box>
+                        <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue"
-                        ng-focus="vm.helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveFmeEmailValue"
+                        (focus)="helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveFmeEmailValue" 
+                        name="receiveFmeEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveFmeEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')"></dx-check-box>
+                        <label attr.title="{{vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRskEmailValue"
-                        ng-focus="vm.helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">RSK</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveRskEmailValue"
+                        (focus)="helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveRskEmailValue" 
+                        name="receiveRskEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveRskEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('RSK', 'Receive_Document_Assignment_Emails')"></dx-check-box>
+                        <label attr.title="{{vari[0].RISK_MANAGEMENT}}">RSK</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCmEmailValue"
-                        ng-focus="vm.helpModalListener('CM', 'Receive_Document_Assignment_Emails')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveCmEmailValue"
+                        (focus)="helpModalListener('CM', 'Receive_Document_Assignment_Emails')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveCmEmailValue" 
+                        name="receiveCmEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveCmEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('CM', 'Receive_Document_Assignment_Emails')"></dx-check-box>
+                        <label attr.title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveApqEmailValue"
-                        ng-focus="vm.helpModalListener('APQ', 'Receive_Document_Assignment_Emails')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].ADVANCE_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveApqEmailValue"
+                        (focus)="helpModalListener('APQ', 'Receive_Document_Assignment_Emails')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveApqEmailValue" 
+                        name="receiveApqEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveApqEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('APQ', 'Receive_Document_Assignment_Emails')"></dx-check-box>
+                        <label attr.title="{{vari[0].ADVANCE_PRODUCT_QUALITY}}">{{vari[0].APQ_MODULE}}</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
-                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue"
-                        ng-focus="vm.helpModalListener('SFE', 'Receive_Document_Assignment_Emails')" ></div>
-                        <label ng-attr-title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].SFE_MODULE}}</label>
+                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveSfeEmailValue"
+                        (focus)="helpModalListener('SFE', 'Receive_Document_Assignment_Emails')" ></div> -->
+
+                        <dx-check-box
+                        (onValueChanged)="loginIdDataChenged()"
+                        id="receiveSfeEmailValue" 
+                        name="receiveSfeEmailValue"
+                        [disabled]="domain.isScreenReadOnly"
+                        [(value)]="domain.currentSelectedLoginIdDetail.receiveSfeEmailValue" 
+                        class="dx-check-box-font-fix"
+                        (focus)="helpModalListener('SFE', 'Receive_Document_Assignment_Emails')"></dx-check-box>
+                        <label attr.title="{{vari[0].SHOP_FLOOR_EXECUTION}}">{{vari[0].SFE_MODULE}}</label>
                     </div>
                 </div>
             </div>
@@ -306,43 +420,56 @@
             <div class="row">
                 <div class="col-sm-9">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].USER_ACCESS_CONTROL}}" ng-focus="vm.helpModalListener(vm.vari[0].USER_ACCESS_CONTROL, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" >{{vm.vari[0].USER_ACCESS_CONTROL}}</label>
+                        <label class="wrap-lablel equal-margin" attr.title="{{vari[0].USER_ACCESS_CONTROL}}" (focus)="helpModalListener(vari[0].USER_ACCESS_CONTROL, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" >{{vari[0].USER_ACCESS_CONTROL}}</label>
                         <div class="row equal-margin">
                             <div class="col-sm-3 col-md-3">
-                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
+                                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].FAILED_LOGIN_COUNT}}">{{vari[0].FAILED_LOGIN_COUNT}}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <input type="text" validate-number class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.failedLogins"
-                                ng-focus="vm.helpModalListener(vm.vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:27')">
+                                <input type="text" validateNumber-number class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.failedLogins"
+                                (focus)="helpModalListener(vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:27')">
                             </div>
                             <div class="col-sm-6 col-md-6 text-right">
-                                <button class="btn" ng-disabled="vm.isScreenReadOnly || vm.domain.isEditMode || !vm.domain.currentSelectedLoginIdDetail.failedLogins" ng-attr-title="{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}" ng-click="vm.showClearFailedLoginConfirmation()">{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
+                                <button class="btn" [disabled]="isScreenReadOnly || domain.isEditMode || !domain.currentSelectedLoginIdDetail.failedLogins" attr.title="{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-7 col-md-7">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')" ></div>
-                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
+                                <!-- <div dx-check-box="{bindingOptions: {disabled: 'isScreenReadOnly'}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" (ngModelChange)="loginIdDataChenged()"
+                                (focus)="helpModalListener(vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')" ></div> -->
+
+                                <dx-check-box
+                                (onValueChanged)="loginIdDataChenged()"
+                                id="chgPwNextLoginValue" 
+                                name="chgPwNextLoginValue"
+                                [disabled]="isScreenReadOnly"
+                                [(value)]="domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" 
+                                class="dx-check-box-font-fix"
+                                (focus)="helpModalListener(vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')"></dx-check-box>
+                                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn" ng-disabled="vm.isScreenReadOnly || vm.domain.isEditMode" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}" ng-click="vm.openModifyPassword()">{{vm.vari[0].MODIFY_PASSWORD}}</button>
+                                <button class="btn" [disabled]="isScreenReadOnly || domain.isEditMode" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].USER_SIGNATURE_IMAGE}}">{{vm.vari[0].USER_SIGNATURE_IMAGE}}</label>
+                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].USER_SIGNATURE_IMAGE}}">{{vari[0].USER_SIGNATURE_IMAGE}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12">
-                        <attachmentbar class="dropdown"
-                            settings="vm.domain.digitalSignatureAttachmentSettings"
-                            save-parent="vm.saveDigitalSignatureAttachment(attachmentGrp)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].USER_SIGNATURE_IMAGE, 'USER_SIGNATURE_IMAGE', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:29')" >
-                        </attachmentbar>
+                     
+                        <tip-attachment-bar #digitalSignatureAttachment
+                         [vari]="vari"
+                         [(settings)]="domain.digitalSignatureAttachmentSettings"
+                        (saveAttachmentGrp)="saveDigitalSignatureAttachment($event)"
+                        (focus)="helpModalListener(vari[0].USER_SIGNATURE_IMAGE, 'USER_SIGNATURE_IMAGE', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:29')"
+                    ></tip-attachment-bar>
+
+                      
                         <div class="text-center">
-                            <img style="height: 200px; width: 600px;" ng-src="data:image/*;base64,{{vm.domain.digitalSignatureImageSrc}}" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
+                            <img style="height: 200px; width: 600px;" src="data:image/*;base64,{{domain.digitalSignatureImageSrc}}" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
                         </div>
                     </div>
                 </div>
@@ -352,10 +479,10 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].LOGIN_ID_COMMENTS}}">{{vm.vari[0].LOGIN_ID_COMMENTS}}</label>
-                <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.commentTextUpdated()" rows="15"
-                ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"
-                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID_COMMENTS, 'Comments_Global', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:30')" ></textarea>
+                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].LOGIN_ID_COMMENTS}}">{{vari[0].LOGIN_ID_COMMENTS}}</label>
+                <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="commentTextUpdated()" rows="15"
+                [(ngModel)]="domain.currentSelectedLoginIdDetail.acIdsCommentText"
+                (focus)="helpModalListener(vari[0].LOGIN_ID_COMMENTS, 'Comments_Global', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:30')" ></textarea>
             </div>
         </div>
     </div>
@@ -366,38 +493,34 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].COUNTRY_CODE_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].COUNTRY_CODE_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                        <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:31')" >
+                        <input type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:31')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.loginIdCountryCodeAuditTrailListGridContainer"
-                            gridconfig="vm.loginIdCountryCodeAuditTrailListGridConfig"
-                            results="vm.loginIdCountryCodeAuditTrailGridData"
-                            gridcanedit="vm.loginIdCountryCodeAuditTrailGridCanEdit"
-                            stategenericname="vm.loginIdCountryCodeAuditTrailListGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdCountryCodeAuditTrailListGridContainer]"
-                            lang="vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                        [gridContainer]="loginIdCountryCodeAuditTrailListGridContainer"
+                        [gridConfig]="loginIdCountryCodeAuditTrailListGridConfig"
+                        [results]="loginIdCountryCodeAuditTrailGridData"
+                        [stateGenericName]="loginIdCountryCodeAuditTrailListGenericName"
+                        [gridHelper]="countryCodeAuditTrailListGridHelper"
+                        [lang]="vari[0]"
+                        >
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -408,38 +531,34 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ACCESS_CONTROL_MAINTENANCE_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].ACCESS_CONTROL_MAINTENANCE_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                        <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:32')" >
+                        <input type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:32')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.loginIdAuditTrailListGridContainer"
-                            gridconfig="vm.loginIdAuditTrailListGridConfig"
-                            results="vm.loginIdAuditTrailGridData"
-                            gridcanedit="vm.loginIdAuditTrailGridCanEdit"
-                            stategenericname="vm.loginIdAuditTrailListGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAuditTrailListGridContainer]"
-                            lang="vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                        [gridContainer]="loginIdAuditTrailListGridContainer"
+                        [gridConfig]="loginIdAuditTrailListGridConfig"
+                        [results]="loginIdAuditTrailGridData"
+                        [stateGenericName]="loginIdAuditTrailListGenericName"
+                        [gridHelper]="loginIdAuditTrailGridHelper"
+                        [lang]="vari[0]"
+                        >
+                      </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -450,44 +569,44 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ASSOCIATION_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].ASSOCIATION_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                        <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:33')" >
+                        <input type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:33')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.loginIdAssociationAuditTrailListGridContainer"
-                            gridconfig="vm.loginIdAssociationAuditTrailListGridConfig"
-                            results="vm.loginIdAssociationAuditTrailGridData"
-                            gridcanedit="vm.loginIdAssociationAuditTrailGridCanEdit"
-                            stategenericname="vm.loginIdAssociationAuditTrailListGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAssociationAuditTrailListGridContainer]"
-                            lang="vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick"
-                            pagescope="vm">
-                        </tipgrid>
+
+                        <tip-grid-angular
+                          [gridContainer]="loginIdAssociationAuditTrailListGridContainer"
+                          [gridConfig]="loginIdAssociationAuditTrailListGridConfig"
+                          [results]="loginIdAssociationAuditTrailGridData"
+                          [stateGenericName]="loginIdAssociationAuditTrailListGenericName"
+                          [gridHelper]="associationAuditTrailGridHelper"
+                          [lang]="vari[0]"
+                        >
+
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tipcountrycodefindform lang="vm.vari[0]" pagescope="vm"></tipcountrycodefindform>
 
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+<tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded"   (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+
 

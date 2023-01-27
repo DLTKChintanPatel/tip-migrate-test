@@ -439,7 +439,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         })
     }
 
-    workOrderFindFormGridClickOk ( rowData: GWorkOrders ) {
+    workOrderFindFormGridClickOk ( rowData: GWorkOrders[] ) {
         this.domain.currentSelectedRecord.workOrder = rowData[0].workOrder;
     }
 

@@ -1,41 +1,42 @@
+<!-- --ignore-html-conversion --> 
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-7 col-sm-6">
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vm.vari[0].LOGIN_ID}}</label>
+                    <label>{{vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-4">
                     <input type="text" class="form-control" readonly
-                    ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid" name="none"
-                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:0')">
+                    [ngModel]="domain.isCreatingNew ? domain.currentSelectedLoginIdDetail.loginid : domain.currentSelectedLoginIdRecord.loginid" name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:0')">
                 </div>
                 <div class="col-md-2">
-                    <label>{{vm.vari[0].PERSONNEL_ID}}</label>
+                    <label>{{vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-4 has-feedback">
                     <input type="text" maxlength="50" class="form-control" id="personnelIdFld"
-                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || vm.domain.disablePersonnelId"
-                    ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdInserted()" name="personnelIdFld"
-                    autocomplete="off"><span ng-click="!(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && vm.openPersonnelIdFindFormModal()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || vm.domain.disablePersonnelId"
-                    class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:1')">
+                    [(ngModel)]="domain.currentSelectedLoginIdDetail.personnelId" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
+                    (ngModelChange)="domain.loginIdDataModified = true;dataModified()" (blur)="!domain.isScreenReadOnly && personnelIdInserted()" name="personnelIdFld"
+                    autocomplete="off"><span (click)="!(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && openPersonnelIdFindFormModal()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
+                    class="form-control-feedback" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:1')">
                 <i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.createNewLoginId()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.deleteData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew  || vm.isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !vm.domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelData()" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-md btn-primary" ng-click="vm.reactivateLoginId()" ng-disabled="vm.isDisableDeleteReactive()" ng-hide="!vm.domain.showingInactiveRecords || vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vm.vari[0].REACTIVATE}}</button>
+                <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End"  (click)="lastRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [hidden]="domain.showingInactiveRecords" (click)="createNewLoginId()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew || domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [hidden]="domain.showingInactiveRecords" (click)="deleteData()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew  || isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [hidden]="domain.showingInactiveRecords" (click)="saveData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [hidden]="domain.showingInactiveRecords" (click)="cancelData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(domain.isEditMode || domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-md btn-primary" (click)="reactivateLoginId()" [disabled]="isDisableDeleteReactive()" [hidden]="!domain.showingInactiveRecords || userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vari[0].REACTIVATE}}</button>
             </div>
         </div>
     </div>
@@ -45,59 +46,59 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="query" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidquery" aria-controls="tab_disposition"
+            <li id="query" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_7" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidquery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li id="list" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidlist" aria-controls="tab_disposition"
+            <li id="list" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_7" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidlist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
-		    <li id="details" role="presentation" ui-sref-active="active" style="max-width:7em" ng-show="vm.userCanViewPage('ACtsFormView319')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LOGINS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginiddetails" aria-controls="tab_disposition"
+		    <li id="details" role="presentation" uiSrefActive="active" style="max-width:7em" *ngIf="userCanViewPage('ACtsFormView319')">
+                <a id="tab_7" attr.title="{{vari[0].LOGINS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginiddetails" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LOGINS}}
+                    {{vari[0].LOGINS}}
                 </a>
             </li>
-		    <li id="details" role="presentation" ui-sref-active="active" style="max-width:14em" ng-show="vm.userCanViewPage('ACtsAccessControlPrivileges319')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.currentbusinessunit" aria-controls="tab_disposition"
+		    <li id="details" role="presentation" uiSrefActive="active" style="max-width:14em" *ngIf="userCanViewPage('ACtsAccessControlPrivileges319')">
+                <a id="tab_7" attr.title="{{vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.currentbusinessunit" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].CURRENT_BUSINESS_UNIT}}
+                    {{vari[0].CURRENT_BUSINESS_UNIT}}
                 </a>
             </li>
-            <li id="supplier-access" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userCanViewPage('ACtsSupplierAccess319')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsupplieraccess" aria-controls="tab_disposition"
+            <li id="supplier-access" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsSupplierAccess319')">
+                <a id="tab_7" attr.title="{{vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidsupplieraccess" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].SUPPLIER_ACCESS}}
+                    {{vari[0].SUPPLIER_ACCESS}}
                 </a>
             </li>
-            <li id="project-access" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userCanViewPage('ACtsProjAccess319')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].PROJECT_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidprojectaccess" aria-controls="tab_disposition"
+            <li id="project-access" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsProjAccess319')">
+                <a id="tab_7" attr.title="{{vari[0].PROJECT_ACCESS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidprojectaccess" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].PROJECT_ACCESS}}
+                    {{vari[0].PROJECT_ACCESS}}
                 </a>
             </li>
-            <li id="program-code-access" role="presentation" ui-sref-active="active" style="max-width:14em" ng-show="vm.userCanViewPage('ACtsProgAccess319')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].PROGRAM_CODE_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidprogramcodeaccess" aria-controls="tab_disposition"
+            <li id="program-code-access" role="presentation" uiSrefActive="active" style="max-width:14em" *ngIf="userCanViewPage('ACtsProgAccess319')">
+                <a id="tab_7" attr.title="{{vari[0].PROGRAM_CODE_ACCESS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidprogramcodeaccess" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].PROGRAM_CODE_ACCESS}}
+                    {{vari[0].PROGRAM_CODE_ACCESS}}
                 </a>
             </li>
-            <li id="security-group-list" role="presentation" ui-sref-active="active"
-            ng-show="vm.userCanViewPage('ACtsSecurityGroups319')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsecuritygrouplist" aria-controls="tab_disposition"
+            <li id="security-group-list" role="presentation" uiSrefActive="active"
+            *ngIf="userCanViewPage('ACtsSecurityGroups319')">
+                <a id="tab_7" attr.title="{{vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidsecuritygrouplist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].SECURITY_GROUP_LIST}}
+                    {{vari[0].SECURITY_GROUP_LIST}}
                 </a>
             </li>
-            <li id="export_license_list" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userCanViewPage('ACtsExportLicense319')">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.exportlicenselist" aria-controls="tab_disposition"
+            <li id="export_license_list" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsExportLicense319')">
+                <a id="tab_6" attr.title="{{vari[0].EXPORT_LICENSE_LIST}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.exportlicenselist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].EXPORT_LICENSE_LIST}}
+                    {{vari[0].EXPORT_LICENSE_LIST}}
                 </a>
             </li>
         </ul>
@@ -110,8 +111,8 @@
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:300px;width:500px;">
             <div class="modal-header">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SET_PASSWORD}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].SET_PASSWORD}}</div>
+                <h5 class="modal-title " attr.title="{{vari[0].SET_PASSWORD}}">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].SET_PASSWORD}}</div>
                 </h5>
             </div>
             <div class="modal-body">
@@ -119,58 +120,66 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-5" >
-                                <label for="passWord">{{vm.vari[0].ENTER_YOUR_PASSWORD}}</label>
+                                <label for="passWord">{{vari[0].ENTER_YOUR_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="passWord" ng-hide="vm.modifyPassword.ssoUser" ng-model="vm.modifyPassword.password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" ng-blur="vm.authenticateCurrentlyLoggedInUser()"
-                                ng-change="vm.modifyPassModalPasswordFieldChanged()"/>
-                                <input type="text" id="passWord" ng-hide="!vm.modifyPassword.ssoUser" ng-model="vm.modifyPassword.password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" readonly/>
+                                <input type="password" id="passWord" [hidden]="modifyPassword.ssoUser" [(ngModel)]="modifyPassword.password"
+                                (focus)="helpModalListener(vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" (blur)="authenticateCurrentlyLoggedInUser()"
+                                (ngModelChange)="modifyPassModalPasswordFieldChanged()"/>
+                                <input type="text" id="passWord" [hidden]="!modifyPassword.ssoUser" [(ngModel)]="modifyPassword.password"
+                                (focus)="helpModalListener(vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" readonly/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-5">
-                                <label for="loginId">{{vm.vari[0].USERNAME}}</label>
+                                <label for="loginId">{{vari[0].USERNAME}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USERNAME, 'USERNAME', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:3')"/>
+                                <input type="text" id="loginId" [(ngModel)]="modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].USERNAME, 'USERNAME', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:3')"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-5" >
-                                <label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label>
+                                <label for="newPassword">{{vari[0].NEW_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"
-                                ng-disabled="!vm.currentLoggedInUserAuthenticated"/>
+                                <input type="password" id="newPassword" [(ngModel)]="modifyPassword.newpassword"
+                                (focus)="helpModalListener(vari[0].NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"
+                                [disabled]="!currentLoggedInUserAuthenticated"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-5" >
-                                <label for="confirmPassword">{{vm.vari[0].RE_ENTER_PASSWORD}}</label>
+                                <label for="confirmPassword">{{vari[0].RE_ENTER_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword"
-                                ng-focus="vm.helpModalListener(vm.vari[0].RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"
-                                ng-disabled="!vm.currentLoggedInUserAuthenticated"/>
+                                <input type="password" id="confirmPassword" [(ngModel)]="modifyPassword.confirmpassword"
+                                (focus)="helpModalListener(vari[0].RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"
+                                [disabled]="!currentLoggedInUserAuthenticated"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-10">
-                                <div dx-check-box="{value: false}" ng-model="vm.modifyPassword.chgPwNextLogin"></div>
-                                <label>{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
+                                <!-- <div dx-check-box="{value: false}" [(ngModel)]="modifyPassword.chgPwNextLogin"></div> -->
+
+                                <dx-check-box
+                                    (onValueChanged)="checkBoxToggled($event)" 
+                                    id="chgPwNextLogin" 
+                                    name="chgPwNextLogin"
+                                    [(value)]="modifyPassword.chgPwNextLogin" 
+                                    class="dx-check-box-font-fix"
+                                    ></dx-check-box>
+                                <label>{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                         </div>
                     </div>
                     <div style="margin-top:10px" align="center">
-                        <button class="btn btn-primary" type="button" ng-click="vm.changePassword()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
-                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                        <button class="btn btn-primary" type="button" (click)="changePassword()" attr.title="{{vari[0].SUBMIT}}">
+                            <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                         </button>
-                        <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                        <button class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                            <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                         </button>
                     </div>
                 </div>
@@ -184,12 +193,12 @@
     <div class="modal-dialog" style="margin-top: 165px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{vm.vari[0].PW_CHANGE_SUCCESS}}
+                {{vari[0].PW_CHANGE_SUCCESS}}
                 <br />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
         </div>
@@ -201,12 +210,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].PW_CHANGE_FAILED}}
-                <br /> {{vm.error}}
+                {{vari[0].PW_CHANGE_FAILED}}
+                <br /> {{error}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -218,30 +227,17 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Yes/No Modal -->
-<div class="modal2" id="loginIdYesNoWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <!-- PersonnelId Find Form -->
-<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelidfindform>
+<tip-personnel-id-find-form [lang]="vari[0]" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
 
