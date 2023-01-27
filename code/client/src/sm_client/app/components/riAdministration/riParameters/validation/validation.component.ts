@@ -1,0 +1,68 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { ValidationService } from './validation.service';
+import { RiParametersDomain } from '../riParameters.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+
+
+import { RiParametersCommonController } from '../riParametersCommon.controller';
+
+@Component({
+    selector: 'ri-parameters-form-view',
+    templateUrl: './validation.html'
+})
+export class Validation extends RiParametersCommonController implements OnInit, OnDestroy {
+    validationService: ValidationService;
+    dataService: DataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    validateOptions: { id: string; name: any; }[];
+    nmpOptions: { id: string; name: any; }[];
+  
+
+    constructor(validationService: ValidationService,
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
+        super("validation", validationService, riParametersDomain, tipSharedService);
+
+        this.validationService = validationService;
+        this.domain = riParametersDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.validateOptions = [ {
+            "id":   'O',
+            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+        }, {
+            "id":   'L',
+            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+        }, {
+            "id":   'V',
+            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+        }, {
+            "id":   'N',
+            "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
+        } ];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

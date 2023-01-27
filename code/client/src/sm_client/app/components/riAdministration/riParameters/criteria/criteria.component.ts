@@ -1,0 +1,119 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { CriteriaService } from './criteria.service';
+import { RiParametersDomain } from '../riParameters.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { RiParametersCommonController } from '../riParametersCommon.controller';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { ReassigneeFindFormComponent, ReassignParams } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+
+
+@Component({
+    selector: 'ri-parameters-form-view',
+    templateUrl: './criteria.html'
+})
+export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {
+    criteriaService: CriteriaService;
+    dataService: DataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    thisContext: Criteria;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    checkBoxes: string[];
+    autofillRcvrCritOptions: { option: string; label: any; }[];
+    reqResultTextOptions: { option: string; label: any; }[];
+    reqPassFailOptions: { option: string; label: any; }[];
+    alwPfEdAftMeasOptions: { option: string; label: any; }[];
+    useSupOrPnCertOptions: { option: string; label: any; }[];
+    specGrpOrdOptions: number[];
+    commGrpOrdOptions: number[];
+    pgrpGrpOrdOptions: number[];
+    clauseGrpOrdOptions: number[];
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
+    constructor(criteriaService: CriteriaService,
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
+        super("criteria", criteriaService, riParametersDomain, tipSharedService);
+
+        this.criteriaService = criteriaService;
+        this.domain = riParametersDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.thisContext = this;
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.checkBoxes = [
+            'useDefIfnoCrit',
+            'statusRequired',
+            'requireSerialMeasurements',
+            'ignoreCritCert',
+            'activatePlanningCheck',
+            'reqCritApproval',
+            'reqApprovalDiff',
+        ];
+        this.autofillRcvrCritOptions = [
+            { "option": 'A', "label": this.vari[0].AMN_ALWAYS },
+            { "option": 'M', "label": this.vari[0].AMN_MESSAGE },
+            { "option": 'N', "label": this.vari[0].AMN_NO }
+        ];
+        this.reqResultTextOptions = [
+            { "option": 'N', "label": this.vari[0].NMP_NO_VALIDATION },
+            { "option": 'M', "label": this.vari[0].NMP_MESSAGE },
+            { "option": 'P', "label": this.vari[0].NMP_PREVENT }
+        ];
+        this.reqPassFailOptions = [
+            { "option": 'N', "label": this.vari[0].NMP_NO_VALIDATION },
+            { "option": 'M', "label": this.vari[0].NMP_MESSAGE },
+            { "option": 'P', "label": this.vari[0].NMP_PREVENT }
+        ];
+        this.alwPfEdAftMeasOptions = [
+            { "option": 'N', "label": this.vari[0].NMP_NO_VALIDATION },
+            { "option": 'M', "label": this.vari[0].NMP_MESSAGE },
+            { "option": 'P', "label": this.vari[0].NMP_PREVENT }
+        ];
+        this.useSupOrPnCertOptions = [
+            { "option": 'S', "label": this.vari[0].SPB_SUPPLIER },
+            { "option": 'P', "label": this.vari[0].SPB_PART_NUMBER },
+            { "option": 'B', "label": this.vari[0].SPB_BOTH }
+        ];
+        if (!this.objectIsEmpty(this.domain.operationStati)) {
+            this.dfltCritStatusOptions = this.domain.operationStati.map(status => {
+                return {
+                    "label":  status.statusCode + ' - ' + status.statusCodeDesc,
+                    "status": status.statusCode
+                };
+            });
+            this.dfltCritStatusOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
+        }
+        this.specGrpOrdOptions = [ 1, 2, 3, 4 ];
+        this.commGrpOrdOptions = [ 1, 2, 3, 4 ];
+        this.pgrpGrpOrdOptions = [ 1, 2, 3, 4 ];
+        this.clauseGrpOrdOptions = [ 1, 2, 3, 4 ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openPersonApprovalGroupModal () {
+        this.reassignFindForm.loadComponent()
+        .then(element => {
+            element.openReassignModal(false);
+        })
+    }
+
+    approvalGroupFindFormGridClickOK(data: ReassignParams) {
+        if (data) {
+            this.domain.currentSelectedRevision.approvalGroup = data[0].apprGrp;
+            this.valueChanged();
+        }
+    }
+}

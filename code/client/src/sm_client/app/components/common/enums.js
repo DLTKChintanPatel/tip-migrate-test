@@ -2,6 +2,9 @@
 'use strict';
 
 class Enums {
+    MESSAGE_DIALOG_BOX_OK(arg0, MESSAGE_DIALOG_BOX_OK) {
+        throw new Error('Method not implemented.');
+    }
     constructor () {
         /**Module Names*/
         this.MODULE_NAME = {};

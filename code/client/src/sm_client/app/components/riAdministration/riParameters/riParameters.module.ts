@@ -7,6 +7,11 @@ import { FormsModule } from "@angular/forms";
 import { ActivationModule } from "./activation/activation.module";
 import { CodeusageModule } from "./codeUsage/codeUsage.module";
 import { IntegrationModule } from "./integration/integration.module";
+import { SkipLotModule } from "./skipLot/skipLot.module";
+import { DefaultModule } from "./default/default.module";
+import { CriteriaModule } from "./criteria/criteria.module";
+import { ValidationModule } from "./validation/validation.module";
+import { CommentsModule } from "./comments/comments.module";
 @NgModule({
   imports: [
     FormsModule,
@@ -14,6 +19,11 @@ import { IntegrationModule } from "./integration/integration.module";
     ActivationModule,
     CodeusageModule,
     IntegrationModule,
+    ValidationModule,
+    SkipLotModule,
+    DefaultModule,
+    CriteriaModule,
+    CommentsModule,
     UIRouterModule.forChild({
       states: [
         riParametersState

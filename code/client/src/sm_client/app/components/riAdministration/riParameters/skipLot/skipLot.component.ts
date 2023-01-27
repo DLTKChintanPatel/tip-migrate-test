@@ -1,0 +1,66 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { SkipLotService } from './skipLot.service';
+import { RiParametersDomain } from '../riParameters.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { RiParametersCommonController } from '../riParametersCommon.controller';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+
+@Component({
+    selector: 'ri-parameters-form-view',
+    templateUrl: './skipLot.html'
+})
+export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {
+    skipLotService: SkipLotService;
+    dataService: DataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    checkBoxes: string[];
+
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
+
+    constructor(skipLotService: SkipLotService,
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
+        super("skipLot", skipLotService, riParametersDomain, tipSharedService);
+
+        this.skipLotService = skipLotService;
+        this.domain = riParametersDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.checkBoxes = [
+            'skipactive',
+            'skipLotReject',
+            'skipLotScrap',
+            'skipLotMrb',
+        ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openLoginIdForm() {
+        this.loginIdFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.domain.currentSelectedRevision.skipLotEmailTo = selectedRowsData[0].loginId;
+        }
+    }
+}
