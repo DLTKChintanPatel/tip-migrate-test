@@ -2,6 +2,6 @@ import { BaseDTO } from '../dto/baseDTO.model';
 import { DocumentFamilyTreeView } from '../dto/documentFamilyTreeView.model';
 import { DocumentFamilyNodeView } from '../dto/documentFamilyNodeView.model';
 export interface DocumentFamilyViewResponseDTO extends BaseDTO {
-    ArrayList<>()?: DocumentFamilyTreeView[];
+    documentFamilyTreeView?: DocumentFamilyTreeView[];
     DocumentFamilyNodeView?: DocumentFamilyNodeView;
 }

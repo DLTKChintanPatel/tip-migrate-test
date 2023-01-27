@@ -4,7 +4,7 @@ export interface DmDocumentSaveRequestDTO {
     dmsn?: number;
     filename?: string;
     dateModified?: string;
-    document?: byte[];
+    document?: number[];
     businessUnit?: string;
     supplier?: string;
     siteCode?: string;

@@ -6,7 +6,7 @@ export interface DmTypePageHeaderRequestDTO extends DomainBase {
     typeDesc?: string;
     typeRestricted?: string;
     frequencyType?: string;
-    frequencyNumber?: Short;
+    frequencyNumber?: number;
     assignAuthOwner?: string;
     reqReviewScheduled?: string;
     alwViewObsDoc?: string;

@@ -86,10 +86,10 @@ export interface DmDocumentManagementRequestDTO {
     checkedoutDocPath?: string;
     dmDocumentToKeywordList?: DmDocumentToKeyword[];
     keywordsUpdated?: boolean;
-    false?: boolean;
-    false?: boolean;
-    false?: boolean;
-    false?: boolean;
+    evalMtsnEdited?: boolean;
+    relMtsnEdited?: boolean;
+    approvalMtsnEdited?: boolean;
+    dropAutoLink?: boolean;
     userAcceptedWarnings?: boolean;
     uploadedAttachment?: DmCreateAttachmentWithoutContentDTO;
     fromDmEvaluation?: boolean;
