@@ -1481,6 +1481,10 @@ import { AssetInventoryRequestDTO } from './dto/assetInventoryRequestDTO.model';
 import { AssetInventoryResponseDTO } from './dto/assetInventoryResponseDTO.model';
 import { GtMasterDeleteReactivetDTO } from './dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from './dto/assetInventoryUpdateRequestDTO.model';
+import { GageRRAnalysisQueryRequestDTO } from './dto/gageRRAnalysisQueryRequestDTO.model';
+import { GageRRAnalysisQueryResponseDTO } from './dto/GageRRAnalysisQueryResonseDTO.model';
+import { GageRRDetailsRequestDTO } from './dto/gageRRDetailsRequestDTO.model';
+import { GageRRDetailsResponseDTO } from './dto/gageRRDetailsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6226,6 +6230,14 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO) {
         return this.doPut<AssetInventoryResponseDTO>("gt/saveOrUpdateInventory", params);
+    }
+
+    getGageRrQueryResult(params: GageRRAnalysisQueryRequestDTO) {
+        return this.doPut<GageRRAnalysisQueryResponseDTO>('gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getGageRrDetailsResults(params: GageRRDetailsRequestDTO) {
+        return this.doPut<GageRRDetailsResponseDTO>('gt/getGageRrDetailsResults', params);
     }
 
 }

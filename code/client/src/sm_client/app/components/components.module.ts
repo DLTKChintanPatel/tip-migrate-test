@@ -98,6 +98,7 @@ import { StatisticalProcessControlModule } from "./statisticalProcessControl/sta
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
+import { GageRRAngularModule } from "./gageAndTool/process/gageRRAngular/gageRRAngular.module";
 
 
 @NgModule({
@@ -202,7 +203,8 @@ import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInve
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
     TmSkillLevelModule,
-    AssetInventoryModule
+    AssetInventoryModule,
+    GageRRAngularModule
   ],
   entryComponents: []
 })
