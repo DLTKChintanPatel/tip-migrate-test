@@ -15,15 +15,13 @@ import { CmTypeNotificationService } from "./cmTypeNotification.svc";
 	templateUrl: './cmTypeNotification.html'
 })
 export class CmTypeNotificationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeNotificationService: CmTypeNotificationService;
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(element: NotificationTemplateFindFormComponent) {
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(cmTypeNotificationService: CmTypeNotificationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeNotificationService: CmTypeNotificationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeNotification", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeNotificationService = cmTypeNotificationService;
     }
 
     ngOnInit(): void {

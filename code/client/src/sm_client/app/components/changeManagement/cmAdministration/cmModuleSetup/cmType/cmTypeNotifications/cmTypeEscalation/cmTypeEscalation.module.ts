@@ -14,9 +14,7 @@ import { cmTypeEscalationState } from "./cmTypeEscalation.state";
     NotificationTemplateFindFormModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeEscalationState
-      ]
+      states: [ cmTypeEscalationState ],
     }),
   ],
   declarations: [ CmTypeEscalationComponent ],

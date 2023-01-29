@@ -29,10 +29,9 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     selector: 'cm-type-rel-approval-group',
     templateUrl: './cmTypeRelApprovalGroup.html'
 })
-export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
+export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit, 
     RelationTabInterface<CmTypeApprGroupRelDTO, CmTypeDomain, CmTypeRelApprovalGroupService> {
 
-    relationService: CmTypeRelApprovalGroupService;
     selectedRelationIndex: number;
     selectedRelation: CmTypeApprGroupRelDTO;
     selectedRelationOriginalData: CmTypeApprGroupRelDTO;
@@ -57,9 +56,8 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
     }
     @ViewChild("cmTypeRelApprovalGroupGrid") dataGrid: GridComponent;
 
-    constructor(relationService: CmTypeRelApprovalGroupService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public relationService: CmTypeRelApprovalGroupService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeRelApprovalGroup", cmTypeDomain, cmTypeService, tipSharedService);
-        this.relationService = relationService;
     }
 
     ngOnInit(): void {
@@ -114,7 +112,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeApprGroupRelList != null) {
                         this.gridData = data.cmTypeApprGroupRelList;
@@ -207,7 +205,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
                 if (exist) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL"), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL");
                 } else {
                     selectedRows.forEach((element) => {
                         if (element.apprGrp) {
@@ -221,7 +219,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
                             };
                             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                                 if (data.message) {
-                                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                                    this.showWarningMessage(data.message);
                                 } else {
                                     this.gridData.push(data.cmTypeApprGroupRelRecord);
                                 }
@@ -296,7 +294,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         if (params.cmTypeApprGroupRelRecord.groupId) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -307,7 +305,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP"), MESSAGE_DIALOG_BOX.OK);
+            this.showWarningMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
         }
     }
 
@@ -325,7 +323,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -359,8 +357,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
                 break;

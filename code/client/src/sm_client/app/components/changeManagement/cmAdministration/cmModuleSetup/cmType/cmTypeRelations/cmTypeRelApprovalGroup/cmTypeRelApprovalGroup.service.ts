@@ -12,7 +12,7 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
     providedIn: 'root',
 })
 export class CmTypeRelApprovalGroupService implements RelationTabServiceInterface {
-    constructor(private angularDataService: AngularDataService) { }
+    constructor(public angularDataService: AngularDataService) { }
 
     getRelationRecordList(params: CmTypeRequestDTO) {
         return this.angularDataService.getCmTypeApprGroupRelList(params).pipe(map(response => response.body));

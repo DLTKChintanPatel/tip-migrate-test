@@ -14,9 +14,7 @@ import { cmTypeNotificationsState } from "./cmTypeNotifications.state";
     CmTypeNotificationModule,
     CmTypeEscalationModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeNotificationsState
-      ]
+      states: [ cmTypeNotificationsState ],
     }),
   ],
   declarations: [ CmTypeNotificationsComponent ],

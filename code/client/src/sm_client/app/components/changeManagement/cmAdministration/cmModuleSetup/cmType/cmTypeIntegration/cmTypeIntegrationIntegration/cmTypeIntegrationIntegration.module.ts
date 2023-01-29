@@ -12,9 +12,7 @@ import { cmTypeIntegrationIntegrationState } from "./cmTypeIntegrationIntegratio
     FormsModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeIntegrationIntegrationState
-      ]
+      states: [ cmTypeIntegrationIntegrationState ],
     }),
   ],
   declarations: [ CmTypeIntegrationIntegrationComponent ],

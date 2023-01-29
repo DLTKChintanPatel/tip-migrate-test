@@ -13,7 +13,7 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
     providedIn: 'root',
 })
 export class CmTypeRelCaTypeService implements RelationTabServiceInterface {
-    constructor(private angularDataService: AngularDataService) { }
+    constructor(public angularDataService: AngularDataService) { }
 
     getCaTypeList(params: CaTypeRequestDTO) {
         return this.angularDataService.getCaTypeCurrentList(params).pipe(map(response => response.body));

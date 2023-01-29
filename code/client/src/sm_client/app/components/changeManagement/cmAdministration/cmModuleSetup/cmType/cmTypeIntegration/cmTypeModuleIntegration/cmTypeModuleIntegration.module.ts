@@ -6,9 +6,7 @@ import { cmTypeModuleIntegrationState } from "./cmTypeModuleIntegration.state";
 @NgModule({
   imports: [
     UIRouterModule.forChild({
-      states: [
-        cmTypeModuleIntegrationState
-      ]
+      states: [ cmTypeModuleIntegrationState ],
     }),
   ],
   declarations: [ CmTypeModuleIntegrationComponent ],

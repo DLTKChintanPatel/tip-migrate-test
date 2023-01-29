@@ -26,9 +26,7 @@ import { cmTypeState } from "./cmType.state";
     CmTypeNotificationsModule,
     CmTypeCommentsModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeState
-      ]
+      states: [ cmTypeState ],
     }),
   ],
   declarations: [ CmTypeComponent ],

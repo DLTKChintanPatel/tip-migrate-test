@@ -7,5 +7,5 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 export class CmTypeVoidRevisionReassignService {
-    constructor (private angularDataService: AngularDataService) { }
+    constructor(public angularDataService: AngularDataService) { }
 }

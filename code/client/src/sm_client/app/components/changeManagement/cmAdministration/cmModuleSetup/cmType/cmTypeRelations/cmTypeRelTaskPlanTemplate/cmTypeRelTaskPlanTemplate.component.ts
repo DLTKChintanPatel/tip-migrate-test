@@ -22,6 +22,7 @@ import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 
 @Component({
     selector: 'cm-type-rel-task-plan-template',
@@ -30,7 +31,6 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeTaskPlanTempRelDTO, CmTypeDomain, CmTypeRelTaskPlanTemplateService> {
 
-    relationService: CmTypeRelTaskPlanTemplateService;
     selectedRelationIndex: number;
     selectedRelation: CmTypeTaskPlanTempRelDTO;
     selectedRelationOriginalData: CmTypeTaskPlanTempRelDTO;
@@ -48,10 +48,8 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
     }
     @ViewChild("cmTypeRelTaskPlanTemplateGrid") dataGrid: GridComponent;
 
-    constructor(relationService: CmTypeRelTaskPlanTemplateService, cmTypeDomain: CmTypeDomain,
-        cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public relationService: CmTypeRelTaskPlanTemplateService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeRelTaskPlanTemplate", cmTypeDomain, cmTypeService, tipSharedService);
-        this.relationService = relationService;
     }
 
     ngOnInit(): void {
@@ -100,13 +98,13 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
 
     loadGridData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-            let params = {
+            let params: CmTypeRequestDTO = {
                 "type": this.domain.currentSelectedRecord.type,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeTaskPlanTempRelList != null) {
                         this.gridData = data.cmTypeTaskPlanTempRelList;
@@ -144,7 +142,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
     }
 
     showFindFormEllipsis(data) {
-        return this.relationIsScreenReadOnly && data.businessUnit == this.userData.businessUnit;
+        return !this.relationIsScreenReadOnly && data.businessUnit == this.userData.businessUnit;
     }
 
     openTaskPlanTemplateFindForm(index: number) {
@@ -210,7 +208,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         if (params.cmTypeTaskPlanTempRelRecord.templateName) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -221,7 +219,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_TASK_PLAN_TEMPLATE"), MESSAGE_DIALOG_BOX.OK);
+            this.showWarningMessage("ENTER_VALID_TASK_PLAN_TEMPLATE");
         }
     }
 
@@ -239,7 +237,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -273,8 +271,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
                 break;

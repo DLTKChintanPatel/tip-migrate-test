@@ -5,7 +5,6 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from './cmType.domain';
 import { CmTypeService } from './cmType.svc';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -53,13 +52,14 @@ export class CmTypeCommonController extends BaseComponentController {
             };
             this.cmTypeService.validateAssignToData(params, true).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                     this.domain.currentSelectedRecord[field] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData[field]);
                 }
             });
         }
     }
 
+    // Notification Tamplate Validation method is not implemented yet for Cm Type
     validateNotificationTemplate(field: string) {
         return true;
     }
@@ -78,15 +78,19 @@ export class CmTypeCommonController extends BaseComponentController {
         dataGrid.editCell(index, cellName);
     }
 
+    showWarningMessage(message: string) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+    }
+
     checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo): boolean {
         let shouldPreventStateChange = false;
-        let notificationTabList = [ 'cmNotification', 'cmEscalation' ];
+        let notificationTabList = [ 'cmTypeNotification', 'cmTypeEscalation' ];
         let relationTabList = [ 'cmTypeRelApprovalGroup', 'cmTypeRelCaType', 'cmTypeRelProcessReport', 'cmTypeRelTaskPlanTemplate' ];
-        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment', 'cmTypeComments' ];
+        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmTypeIntegration', 'cmTypeValidation', 'cmTypeVoidRevisionReassign', 'cmTypeComments' ];
         if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "cmTypeUiConfig") {
             shouldPreventStateChange = this.domain.recordEdited;
         } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment', 'app.cmtype.cmtypecomments' ];
+            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmtypeintegration.cmtypeintegrationintegration', 'app.cmtype.cmtypeintegration.cmtypemoduleintegration', 'app.cmtype.cmtypevalidation', 'app.cmtype.cmtypevoidrevisionreassign', 'app.cmtype.cmtypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
         }
         return shouldPreventStateChange;
@@ -99,8 +103,7 @@ export class CmTypeCommonController extends BaseComponentController {
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
-                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
                 break;

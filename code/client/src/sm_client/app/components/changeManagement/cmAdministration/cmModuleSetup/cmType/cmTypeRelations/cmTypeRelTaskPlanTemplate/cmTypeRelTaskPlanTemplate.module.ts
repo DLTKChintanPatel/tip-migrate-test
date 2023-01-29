@@ -16,9 +16,7 @@ import { TaskPlanTemplateFindFormModule } from "src/sm_client/app/components/com
     DxTextBoxModule,
     TaskPlanTemplateFindFormModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeRelTaskPlanTemplateState
-      ]
+      states: [ cmTypeRelTaskPlanTemplateState ],
     }),
   ],
   declarations: [CmTypeRelTaskPlanTemplateComponent],

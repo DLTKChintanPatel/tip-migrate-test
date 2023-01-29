@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
     providedIn: 'root',
 })
 export class CmTypeListService {
-    constructor (private angularDataService: AngularDataService) { }
+    constructor(public angularDataService: AngularDataService) { }
 
     getCmTypeList(params: BaseRequestDTO) {
         return this.angularDataService.getCmTypeList(params).pipe(map(response => response.body));

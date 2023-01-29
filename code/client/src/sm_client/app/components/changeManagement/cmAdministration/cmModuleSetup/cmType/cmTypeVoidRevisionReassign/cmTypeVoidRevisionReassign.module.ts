@@ -12,9 +12,7 @@ import { cmTypeVoidRevisionReassignsState } from "./cmTypeVoidRevisionReassign.s
     FormsModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeVoidRevisionReassignsState
-      ]
+      states: [ cmTypeVoidRevisionReassignsState ],
     }),
   ],
   declarations: [ CmTypeVoidRevisionReassignComponent ],

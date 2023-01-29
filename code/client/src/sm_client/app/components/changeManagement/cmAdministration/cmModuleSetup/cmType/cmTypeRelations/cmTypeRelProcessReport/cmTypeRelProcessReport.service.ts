@@ -14,8 +14,7 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
     providedIn: 'root',
 })
 export class CmTypeRelProcessReportService implements RelationTabServiceInterface {
-    constructor(private angularDataService: AngularDataService) {
-    }
+    constructor(public angularDataService: AngularDataService) { }
 
     getCmProcessReportList(params: BaseRequestDTO) {
         return this.angularDataService.getCmProcessReportList(params).pipe(map(response => response.body));

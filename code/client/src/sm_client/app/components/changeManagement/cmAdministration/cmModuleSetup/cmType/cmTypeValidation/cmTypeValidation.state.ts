@@ -1,4 +1,4 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CmTypeValidationComponent } from "./cmTypeValidation.component";
 
 export const cmTypeValidationState: Ng2StateDeclaration = {

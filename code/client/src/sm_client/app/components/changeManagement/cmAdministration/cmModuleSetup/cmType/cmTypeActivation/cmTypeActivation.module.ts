@@ -16,9 +16,7 @@ import { cmTypeActivationState } from "./cmTypeActivation.state";
     LoginIdFindFormModule,
     ReassigneeFindFormModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeActivationState
-      ]
+      states: [ cmTypeActivationState ],
     }),
   ],
   declarations: [ CmTypeActivationComponent ],

@@ -27,7 +27,6 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeCaTypeRel, CmTypeDomain, CmTypeRelCaTypeService> {
 
-    relationService: CmTypeRelCaTypeService;
     selectedRelationIndex: number;
     selectedRelation: CmTypeCaTypeRel;
     selectedRelationOriginalData: CmTypeCaTypeRel;
@@ -40,13 +39,11 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
     gridConfig: TipGridConfig<CmTypeCaTypeRel>;
     gridContainer: string;
     gridContainerGenericName: string;
+    caTypeLookUpData: string[];
     @ViewChild("cmTypeRelCaTypeGrid") dataGrid: GridComponent;
-    caTypeLookUpData: any;
 
-    constructor(relationService: CmTypeRelCaTypeService, cmTypeDomain: CmTypeDomain,
-        cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public relationService: CmTypeRelCaTypeService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeRelCaType", cmTypeDomain, cmTypeService, tipSharedService);
-        this.relationService = relationService;
     }
 
     ngOnInit(): void {
@@ -73,7 +70,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
-        this.loadGridData();
+        this.loadData();
     }
 
     ngOnDestroy(): void {
@@ -104,8 +101,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         };
         await this.relationService.getCaTypeList(params).toPromise().then(data => {
             if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.caTypeLookUpData = data.caTypeList.map(item => item.type);
             }
@@ -120,7 +116,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeCaTypeRelList != null) {
                         this.gridData = data.cmTypeCaTypeRelList;
@@ -154,11 +150,10 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
             }
         };
 
-        // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
             $log.info( 'onEditorPreparing', e );
             if (e.row && e.row.rowType == 'data') {
-                e.editorOptions.onValueCmanged = function (args) {
+                e.editorOptions.onValueCmanged = (args) => {
                     if ( e.dataField == "caType" ) {
                         this.domain.relationDataEdited = true;
                         e.row.data.caType = args.value;
@@ -215,7 +210,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         if (params.cmTypeCaTypeRelRecord.caType) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showWarningMessage(data.message).then(() => {
                         if (data.message == "DUPLICATE_CM_TYPE_TO_CA_TYPE_REL" || data.message == "PLEASE_ENTER_VALID_CA_TYPE") {
                             this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelation, "caType");
                         }
@@ -230,7 +225,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_CA_TYPE"), MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.showWarningMessage("PLEASE_ENTER_VALID_CA_TYPE").then(() => {
                 this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelation, "caType");
             });
         }
@@ -250,7 +245,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -284,8 +279,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
                 break;

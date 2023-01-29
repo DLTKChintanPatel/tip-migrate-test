@@ -12,7 +12,7 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
     providedIn: 'root',
 })
 export class CmTypeService {
-    constructor (private angularDataService: AngularDataService) {}
+    constructor(public angularDataService: AngularDataService) { }
 
     saveOrUpdateCmType(params: CmTypeSaveOrUpdateRequestDTO) {
         return this.angularDataService.saveOrUpdateCmType(params).pipe(map(response => response.body));

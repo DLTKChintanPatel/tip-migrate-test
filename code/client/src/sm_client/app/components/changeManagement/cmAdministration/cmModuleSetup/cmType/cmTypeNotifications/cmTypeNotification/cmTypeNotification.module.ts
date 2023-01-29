@@ -14,9 +14,7 @@ import { cmTypeNotificationState } from "./cmTypeNotification.state";
     NotificationTemplateFindFormModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeNotificationState
-      ]
+      states: [ cmTypeNotificationState ],
     }),
   ],
   declarations: [ CmTypeNotificationComponent ],

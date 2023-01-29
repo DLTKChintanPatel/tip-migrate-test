@@ -9,7 +9,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     providedIn: 'root',
 })
 export class CmTypeCommentsService {
-    constructor (private angularDataService: AngularDataService) { }
+    constructor(public angularDataService: AngularDataService) { }
     
     getMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemo(params).pipe(map(response => response.body));

@@ -4,7 +4,6 @@ import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
@@ -20,7 +19,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     currentSelectedRecord: CmType;
     currentRecordIndex: number;
     cmTypeGridDataSource: TipGridDataSource<CmType>;
-    gridSettings: {};
+    gridSettings: any;
     savedCmTypeGridData: CmType[];
     savedCmTypeGridResults: CmType[];
     savedCurrentRecordIndex: number;
@@ -40,7 +39,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     localizationService: LocalizationService;
     allAttachmentBars: TipAttachmentBarComponent[];
 
-    constructor () {
+    constructor() {
         super();
         this.clear();
     }
@@ -54,34 +53,30 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     }
 
     clear() {
+        this.clearFlags();
         this.cmTypeGridData = [];
         this.cmTypeGridResults = [];
-        this.currentRecordIndex = 0;
+        this.currentRecordIndex = -1;
         this.currentSelectedRecord = {};
         this.gridSettings = {};
         this.savedCmTypeGridData = [];
         this.savedCmTypeGridResults = [];
-        this.savedCurrentRecordIndex = 0;
+        this.savedCurrentRecordIndex = -1;
         this.savedCurrentSelectedRecord = {};
         this.savedGridSettings = {};
         this.currentSelectedRecordOriginalData = {};
         this.showHistory = false;
-        this.newRecord = false;
-        this.recordEdited = false;
-        this.saveDataDisable = true;
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
-        this.relationDataEdited = false;
-        this.isCommentsUpdated = false;
-        this.comments = "";
         this.isStyleEngineering = false;
         this.allAttachmentBars = [];
     }
 
     clearFlags() {
-        this.recordEdited = false;
         this.newRecord = false;
+        this.recordEdited = false;
         this.saveDataDisable = true;
+        this.relationDataEdited = false;
         this.isCommentsUpdated = false;
         this.comments = "";
     }
@@ -90,55 +85,146 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         return this.cmTypeGridData;
     }
 
-    getCurrentCmTypeGridResults() {
+    setCmTypeGridData(cmTypeGridData: CmType[]) {
+        this.cmTypeGridData = cmTypeGridData;
+    }
+
+    getCmTypeGridResults() {
         return this.cmTypeGridResults;
+    }
+
+    setCmTypeGridResults(cmTypeGridResults: CmType[]) {
+        this.cmTypeGridResults = cmTypeGridResults;
     }
 
     getCurrentSelectedRecord() {
         return this.currentSelectedRecord;
     }
 
+    setCurrentSelectedRecord(currentSelectedRecord: CmType) {
+        this.currentSelectedRecord = currentSelectedRecord ? currentSelectedRecord : {};
+    }
+
     getCurrentRecordIndex() {
         return this.currentRecordIndex;
-    }
-
-    getGridSetting() {
-        return this.gridSettings;
-    }
-
-    isRecordEdited() {
-        return this.recordEdited;
-    }
-
-    isNewRecord() {
-        return this.newRecord;
-    }
-
-    setCmTypeGridData(cmTypeGridData: CmType[]) {
-        this.cmTypeGridData = cmTypeGridData;
-    }
-
-    setCurrentCmTypeGridResults(cmTypeGridResults: CmType[]) {
-        this.cmTypeGridResults = cmTypeGridResults;
-    }
-
-    setCurrentSelectedRecord(currentSelectedRecord: CmType) {
-        this.currentSelectedRecord = currentSelectedRecord;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
         this.currentRecordIndex = currentRecordIndex;
     }
 
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
     }
 
     setRecordEdited(recordEdited: boolean) {
         this.recordEdited = recordEdited;
     }
 
+    isNewRecord() {
+        return this.newRecord;
+    }
+
     setNewRecord(newRecord: boolean) {
         this.newRecord = newRecord;
+    }
+
+    getNewRecord(userData: any): CmType {
+        return {
+            "cmTypePk":                  0,
+            "typeRev":                   0,
+            "typeOrder":                 null,
+            "defaultDateDue":            20,
+            "type":                      "",
+            "typeDesc":                  null,
+            "cmStyle":                   "standardChangeRequest",
+            "autoAssignAuthorWcl":       "F",
+            "autoAssignAuthorWa":        "F",
+            "activateParallelEmails":    "F",
+            "restrictTaskCompletion":    "F",
+            "editTaskPlanDateComplete":  "F",
+            "loginApprWpAssignee":       null,
+            "loginApprWpCcEmail":        null,
+            "loginApprWpPriInterCont":   "F",
+            "loginApprWclAssignee":      null,
+            "loginApprWclCcEmail":       null,
+            "loginApprWclPriInterCont":  "F",
+            "businessUnit":              userData.businessUnit,
+            "whoModified":               userData.login,
+            "dateModified":              null,
+            "escNotifyNew":              null,
+            "escOverdueNew":             null,
+            "escNotifyWp":               null,
+            "escOverdueWp":              null,
+            "escNotifyWa":               null,
+            "escOverdueWa":              null,
+            "escNotifyWcl":              null,
+            "escOverdueWcl":             null,
+            "notifiTempltWarnUser":      'Default CM Warn User Template',
+            "notifiTempltEscalation":    'Default CM Escalation Template',
+            "notifiTempltTaskCompleted": 'Default CM Task Plan Template',
+            "notifiTempltReassigned":    'Default CM Reassignment Template',
+            "reqTaskActionDueDate":      "F",
+            "sendTaskEmailAssigned":     "T",
+            "sendTaskEmailApproved":     "T",
+            "sendTaskEmailPrior":        "T",
+            "sendEmailReassigned":       "T",
+            "useEmailForCm":             "T",
+            "commentsMtsn":              0,
+            "attachmentGrp":             0,
+            "forceCmSummary":            "F",
+            "snValidate":                "O",
+            "pnValidate":                "O",
+            "contractValidate":          "O",
+            "projectValidate":           "O",
+            "poNumberValidate":          "O",
+            "programValidate":           "O",
+            "customerNumberValidate":    "O",
+            "reqlinkedCaClsBefCompCm":   "F",
+            "transferTextGenCA":         "T",
+            "useCmTypeToCaTypeRel":      "F",
+            "usingCaTrace":              "F",
+            "reqCategoryCode":           "T",
+            "reqChangeClassification":   "T",
+            "reqChangeDesc":             "T",
+            "reqChangeEffectivity":      "T",
+            "reqChangePriority":         "T",
+            "reqDmNumber":               "T",
+            "reqReasonForChange":        "T",
+            "alwVdFromNew":              "T",
+            "alwVdFromWp":               "T",
+            "alwVdFromWa":               "T",
+            "alwVdFromWcl":              "T",
+            "alwVdFromCls":              "T",
+            "restrictCls":               "F",
+            "alwRvrsFromCls":            "F",
+            "rvrsCmntPrmpt":             "F",
+            "forceReverseComment":       "F",
+            "reasCmntPrmpt":             "F",
+            "forceReassignComment":      "F",
+            "resetEscIfReassign":        "T",
+            "limitReassignToAuthor":     "F",
+            "lockSupplierFld":           "F",
+            "lockPnFld":                 "F",
+            "lockContractFld":           "F",
+            "lockProjectFld":            "F",
+            "lockPoFld":                 "F",
+            "lockPlannerFld":            "F",
+            "lockProgramFld":            "F",
+            "lockCustomerNumber":        "F",
+            "lockPoLineFld":             "F",
+            "lockSiteCode":              "F",
+            "lockBuyerFld":              "F",
+            "ownerValidate":             "O",
+            "forceChangeDisposition":    "F",
+        };
     }
 }

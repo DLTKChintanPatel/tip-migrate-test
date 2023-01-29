@@ -3,6 +3,7 @@
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -16,14 +17,12 @@ import { CmTypeCommentsService } from "./cmTypeComments.svc";
 	templateUrl: './cmTypeComments.html'
 })
 export class CmTypeCommentsComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTypeCommentsService: CmTypeCommentsService;
     cmTypeAttachmentSettings: TipAttachmentSettings;
     @ViewChild("cmTypeCommentsEditor") cmTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("cmTypeCommentsAttachments") cmTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(cmTypeCommentsService: CmTypeCommentsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeCommentsService: CmTypeCommentsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeComments", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeCommentsService = cmTypeCommentsService;
     }
 
     ngOnInit(): void {
@@ -73,7 +72,7 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
 
     loadCmTypeComments() {
         if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
-            let params = {
+            let params: MemoRequestDTO = {
                 "moduleType":   "CM",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
@@ -82,7 +81,7 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
             if (params.mtsn != null && params.mtsn != 0) {
                 this.cmTypeCommentsService.getMemoText(params).subscribe(data => {
                     if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showWarningMessage(data.message);
                     } else {
                         this.domain.isCommentsUpdated = false;
                         this.domain.comments = data.memoHtml;

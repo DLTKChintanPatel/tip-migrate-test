@@ -22,7 +22,6 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 	templateUrl: './cmTypeList.html'
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeListService: CmTypeListService;
     cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     cmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     cmTypeListGridHelper: GridHelper;
@@ -30,9 +29,8 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(cmTypeListService: CmTypeListService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeListService: CmTypeListService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeList", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeListService = cmTypeListService;
     }
 
     ngOnInit(): void {
@@ -47,6 +45,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, "CM_SHOW_HISTORY_CHANGED", () => {
             this.clearSortAndFilter();
             this.cmTypeListGridDataSource.refreshMapSource();
+            this.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_DELETED", () => {
@@ -63,10 +62,10 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListGenericName, this.dataGrid.getGridInstance());
         this.cmTypeListGridDataSource = new TipGridDataSource(
             this.domain.getCmTypeGridData.bind(this.domain),
-            this.domain.getCurrentCmTypeGridResults.bind(this.domain),
+            this.domain.getCmTypeGridResults.bind(this.domain),
             this.domain.getCurrentSelectedRecord.bind(this.domain),
             this.domain.getCurrentRecordIndex.bind(this.domain),
-            this.domain.setCurrentCmTypeGridResults.bind(this.domain),
+            this.domain.setCmTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
         );
@@ -81,7 +80,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             };
             this.cmTypeListService.getCmTypeList(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeList) {
                         data.cmTypeList.forEach(record => record.dateModified = dateToFrmtDateDetailed(record.dateModified));
@@ -155,13 +154,14 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     }
 
     changeSelectedRow() {
+        this.setAccess();
+        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([ this.domain.currentSelectedRecord ], false).then(() => {
             setTimeout(() => {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
             }, 0);
         });
-        this.setAccess();
     }
 
     clearSortAndFilter() {
@@ -169,7 +169,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         if (dataGrid) {
             dataGrid.clearSorting();
             dataGrid.clearFilter();
-            this.flashSelectedGridConfig(this.cmTypeListGridContainer, this);
+            this.cmTypeListGridHelper.flashSelectedGridConfig();
         }
     }
 }

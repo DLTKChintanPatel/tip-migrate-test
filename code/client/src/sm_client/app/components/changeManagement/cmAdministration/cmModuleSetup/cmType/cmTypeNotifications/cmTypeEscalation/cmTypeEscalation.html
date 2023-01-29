@@ -16,7 +16,7 @@
                                 <label>{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00016')" />
                             </div>
                         </div>
@@ -27,7 +27,7 @@
                                 <label>{{vari[0].WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWp" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWp" max="999"
                                 min="-999" (focus)="helpModalListener(vari[0].WP_STAR, 'Warn_User', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00017')" />
                             </div>
                         </div>
@@ -40,7 +40,7 @@
                                 <label>{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00018')" />
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                                 <label>{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00019')" />
                             </div>
                         </div>
@@ -65,7 +65,7 @@
                     </div>
                     <div class="col-sm-12">
                         <input id="notifiTempltWarnUser" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltWarnUser"
-                            (change)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltWarnUser')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00020')" />
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltWarnUser')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00020')" />
                         <span (click)="openNotificationTemplateFindForm('notifiTempltWarnUser')"
                             [hidden]="domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -84,7 +84,7 @@
                                 <label>{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00021')" />
                             </div>
                         </div>
@@ -95,7 +95,7 @@
                                 <label>{{vari[0].WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWp" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWp" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].WP_STAR, 'Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00022')" />
                             </div>
                         </div>
@@ -108,7 +108,7 @@
                                 <label>{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].WA_ONLY, 'Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00023')" />
                             </div>
                         </div>
@@ -121,7 +121,7 @@
                                 <label>{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999"
+                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999"
                                 min="0" (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00024')" />
                             </div>
                         </div>
@@ -133,7 +133,7 @@
                     </div>
                     <div class="col-sm-12">
                         <input id="notifiTempltEscalation" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltEscalation"
-                            (change)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltEscalation')" (focus)="helpModalListener(vari[0].ESCALATION_TEMPLATE, 'Escalation_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00024')" />
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltEscalation')" (focus)="helpModalListener(vari[0].ESCALATION_TEMPLATE, 'Escalation_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00024')" />
                         <span (click)="openNotificationTemplateFindForm('notifiTempltEscalation')"
                             [hidden]="domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -152,7 +152,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-xs-12 col-sm-12">
                                         <div>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.reqTaskActionDueDate" (change)="dataModified()" 
+                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.reqTaskActionDueDate" (ngModelChange)="dataModified()" 
                                             (focus)="helpModalListener(vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00025')" />
                                             <label>{{vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
                                         </div>
@@ -166,21 +166,21 @@
                                                 <div class="col-md-12 col-xs-12 col-sm-12">
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailAssigned" (change)="dataModified()"
+                                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailAssigned" (ngModelChange)="dataModified()"
                                                             (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00026')" />
                                                             <label>{{vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailApproved" (change)="dataModified()"
+                                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailApproved" (ngModelChange)="dataModified()"
                                                             (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_READY_TO_EXECUTE, 'Send_Email_When_Ready_To_Execute', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00027')" />
                                                             <label>{{vari[0].SEND_EMAIL_WHEN_READY_TO_EXECUTE}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailPrior" (change)="dataModified()"
+                                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailPrior" (ngModelChange)="dataModified()"
                                                             (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Prev_Task_In_Sequence_Is_Completed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00028')" />
                                                             <label>{{vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
                                                         </div>
@@ -199,7 +199,7 @@
                         </div>
                         <div class="col-md-4">
                             <input id="notifiTempltTaskCompleted" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltTaskCompleted"
-                                (change)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE, 'Task_Plan_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00029')" />
+                                (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE, 'Task_Plan_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00029')" />
                             <span (click)="openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
                                 [hidden]="domain.isScreenReadOnly"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"

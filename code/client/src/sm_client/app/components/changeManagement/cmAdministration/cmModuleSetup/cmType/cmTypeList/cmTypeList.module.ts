@@ -8,9 +8,7 @@ import { cmTypeListState } from "./cmTypeList.state";
   imports: [
     GridModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeListState
-      ]
+      states: [ cmTypeListState ],
     }),
   ],
   declarations: [ CmTypeListComponent ],

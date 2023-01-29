@@ -10,9 +10,7 @@ import { cmTypeCommentsState } from "./cmTypeComments.state";
     DxHtmlEditorModule,
     TipAttachmentBarModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeCommentsState
-      ]
+      states: [ cmTypeCommentsState ],
     }),
   ],
   declarations: [ CmTypeCommentsComponent ],

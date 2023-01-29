@@ -12,11 +12,9 @@ import { CmTypeVoidRevisionReassignService } from "./cmTypeVoidRevisionReassign.
 	templateUrl: './cmTypeVoidRevisionReassign.html'
 })
 export class CmTypeVoidRevisionReassignComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeVoidRevisionReassignService: any;
     
-    constructor(cmTypeVoidRevisionReassignService: CmTypeVoidRevisionReassignService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeVoidRevisionReassignService: CmTypeVoidRevisionReassignService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeVoidRevisionReassign", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeVoidRevisionReassignService = cmTypeVoidRevisionReassignService;
     }
 
     ngOnInit(): void {
@@ -28,16 +26,12 @@ export class CmTypeVoidRevisionReassignComponent extends CmTypeCommonController 
     }
 
     rvrsCmntPrmptValueModified() {
-        this.domain.currentSelectedRecord.forceReverseComment = this.domain.currentSelectedRecord.rvrsCmntPrmpt ?
-            this.domain.currentSelectedRecord.forceReverseComment :
-            "F";
+        this.domain.currentSelectedRecord.forceReverseComment = "F";
         this.dataModified();
     }
 
     reasCmntPrmptValueModified() {
-        this.domain.currentSelectedRecord.forceReassignComment = this.domain.currentSelectedRecord.reasCmntPrmpt ?
-            this.domain.currentSelectedRecord.forceReassignComment :
-            "F";
+        this.domain.currentSelectedRecord.forceReassignComment = "F";
         this.dataModified();
     }
 }

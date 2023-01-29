@@ -1,4 +1,4 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CmTypeActivationComponent } from "./cmTypeActivation.component";
 
 export const cmTypeActivationState: Ng2StateDeclaration = {

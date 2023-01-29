@@ -18,9 +18,7 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
     ReassigneeFindFormModule,
     LocationFindFormModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeRelApprovalGroupState
-      ]
+      states: [ cmTypeRelApprovalGroupState ],
     }),
   ],
   declarations: [ CmTypeRelApprovalGroupComponent ],

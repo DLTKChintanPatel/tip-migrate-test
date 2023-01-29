@@ -12,11 +12,9 @@ import { CmTypeNotificationsService } from "./cmTypeNotifications.svc";
 	templateUrl: './cmTypeNotifications.html'
 })
 export class CmTypeNotificationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeNotificationsService: CmTypeNotificationsService;
 
-    constructor(cmTypeNotificationsService: CmTypeNotificationsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeNotificationsService: CmTypeNotificationsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeNotifications", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeNotificationsService = cmTypeNotificationsService;
     }
 
     ngOnInit(): void {

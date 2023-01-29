@@ -14,9 +14,7 @@ import { CmTypeRelTaskPlanTemplateModule } from "./cmTypeRelTaskPlanTemplate/cmT
     CmTypeRelProcessReportModule,
     CmTypeRelCaTypeModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeRelationsState
-      ]
+      states: [ cmTypeRelationsState ],
     }),
   ],
   declarations: [ CmTypeRelationsComponent ],

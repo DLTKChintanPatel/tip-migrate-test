@@ -27,7 +27,6 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeRptTypeRel, CmTypeDomain, CmTypeRelProcessReportService> {
 
-    relationService: CmTypeRelProcessReportService;
     selectedRelationIndex: number;
     selectedRelation: CmTypeRptTypeRel;
     selectedRelationOriginalData: CmTypeRptTypeRel;
@@ -43,10 +42,8 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
     processReportList: string[];
     @ViewChild("cmTypeRelProcessReportGrid") dataGrid: GridComponent;
 
-    constructor(relationService: CmTypeRelProcessReportService, cmTypeDomain: CmTypeDomain,
-        cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public relationService: CmTypeRelProcessReportService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeRelProcessReport", cmTypeDomain, cmTypeService, tipSharedService);
-        this.relationService = relationService;
     }
 
     ngOnInit(): void {
@@ -104,7 +101,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         };
         await this.relationService.getCmProcessReportList(params).toPromise().then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 if (data.cmProcessReportList != null) {
                     this.processReportList = data.cmProcessReportList.map((item) => {
@@ -125,7 +122,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeReportTypeRelList != null) {
                         this.gridData = data.cmTypeReportTypeRelList;
@@ -162,7 +159,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'cmRptType') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.cmRptType = args.value;
                     this.domain.relationDataEdited = true;
@@ -213,7 +210,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         if (params.cmTypeReportTypeRelRecord.cmRptType) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showWarningMessage(data.message).then(() => {
                         if (data.message == "DUPLICATE_CM_TYPE_TO_PROCESS_REPORT_REL" || data.message == "PLEASE_ENTER_VALID_PROCESS_REPORT"
                         || data.message == "PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING") {
                             this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelation, "cmRptType");
@@ -229,7 +226,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING"), MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.showWarningMessage("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING").then(() => {
                 this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelation, "cmRptType");
             });
         }
@@ -249,7 +246,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -283,8 +280,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
                 break;

@@ -13,7 +13,7 @@ import { CmTypeRelationsService } from "./cmTypeRelations.svc";
     templateUrl: './cmTypeRelations.html'
 })
 export class CmTypeRelationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    constructor(private cmTypeRelationsService: CmTypeRelationsService, CmTypeDomain: CmTypeDomain, CmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeRelationsService: CmTypeRelationsService, CmTypeDomain: CmTypeDomain, CmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeRelations", CmTypeDomain, CmTypeService, tipSharedService);
     }
 

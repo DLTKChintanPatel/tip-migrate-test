@@ -15,6 +15,10 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 	templateUrl: './cmTypeActivation.html'
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
+    cmStyleList: { value: string; label: string; }[];
+    loginIdFindFormFor: string;
+    assigneeFindFormFor: string;
+    thisContext = this;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
@@ -23,15 +27,9 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassigneeFindForm.componentSetter(element);
     }
-    cmTypeActivationService: CmTypeActivationService;
-    cmStyleList: { value: string; label: string; }[];
-    loginIdFindFormFor: string;
-    assigneeFindFor: string;
-    thisContext = this;
 
-    constructor(cmTypeActivationService: CmTypeActivationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeActivationService: CmTypeActivationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeActivation", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeActivationService = cmTypeActivationService;
     }
 
     ngOnInit(): void {
@@ -87,14 +85,14 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
     }
 
     openAssigneeFind(assignFor: string) {
-        this.assigneeFindFor = assignFor;
+        this.assigneeFindFormFor = assignFor;
         this.reassigneeFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm();
         });
     }
 
     approvalGroupFindFormGridClickOK(newAssignee: string) {
-        this.domain.currentSelectedRecord[this.assigneeFindFor] = newAssignee;
+        this.domain.currentSelectedRecord[this.assigneeFindFormFor] = newAssignee;
         this.dataModified();
     }
 }

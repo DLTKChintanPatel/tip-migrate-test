@@ -12,9 +12,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     FormsModule,
     GridModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeRelCaTypeState
-      ]
+      states: [ cmTypeRelCaTypeState ],
     }),
   ],
   declarations: [CmTypeRelCaTypeComponent],

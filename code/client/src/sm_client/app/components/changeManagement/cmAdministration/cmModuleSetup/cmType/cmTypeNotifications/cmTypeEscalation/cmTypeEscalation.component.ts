@@ -14,16 +14,14 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 	templateUrl: './cmTypeEscalation.html'
 })
 export class CmTypeEscalationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeEscalationService: CmTypeEscalationService;
     templateFindFormDataField: string;
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(element: NotificationTemplateFindFormComponent) {
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(cmTypeEscalationService: CmTypeEscalationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeEscalationService: CmTypeEscalationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeEscalation", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeEscalationService = cmTypeEscalationService;
     }
 
     ngOnInit(): void {

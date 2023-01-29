@@ -12,11 +12,9 @@ import { CmTypeValidationService } from "./cmTypeValidation.svc";
 	templateUrl: './cmTypeValidation.html'
 })
 export class CmTypeValidationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeValidationService: CmTypeValidationService;
 
-    constructor(cmTypeValidationService: CmTypeValidationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeValidationService: CmTypeValidationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeValidation", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeValidationService = cmTypeValidationService;
     }
 
     ngOnInit(): void {

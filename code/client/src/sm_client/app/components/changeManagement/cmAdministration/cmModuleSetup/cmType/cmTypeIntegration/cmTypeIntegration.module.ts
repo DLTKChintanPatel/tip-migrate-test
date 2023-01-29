@@ -16,9 +16,7 @@ import { CmTypeModuleIntegrationModule } from "./cmTypeModuleIntegration/cmTypeM
     CmTypeIntegrationIntegrationModule,
     CmTypeModuleIntegrationModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeIntegrationState
-      ]
+      states: [ cmTypeIntegrationState ],
     }),
   ],
   declarations: [ CmTypeIntegrationComponent ],

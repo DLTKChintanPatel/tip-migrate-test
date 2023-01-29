@@ -8,7 +8,7 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input id="notifiTempltReassigned" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltReassigned"
-                        (change)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltReassigned')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00014')" />
+                        (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltReassigned')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00014')" />
                     <span (click)="openNotificationTemplateFindForm()"
                         [hidden]="domain.isScreenReadOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -17,7 +17,8 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <input type="checkbox" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.useEmailForCm" (change)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00015')" />
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.useEmailForCm" (ngModelChange)="dataModified()"
+                    (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:00015')" />
                     <label attr.title="{{vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
                         {{vari[0].SEND_EMAILS_WITH_CM_REASSIGNMENTS}}
                     </label>

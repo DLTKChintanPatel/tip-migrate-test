@@ -12,9 +12,7 @@ import { cmTypeValidationState } from "./cmTypeValidation.state";
     FormsModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
-      states: [
-        cmTypeValidationState
-      ]
+      states: [ cmTypeValidationState ],
     }),
   ],
   declarations: [ CmTypeValidationComponent ],

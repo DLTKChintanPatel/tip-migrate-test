@@ -12,11 +12,9 @@ import { CmTypeIntegrationService } from "./cmTypeIntegration.svc";
 	templateUrl: './cmTypeIntegration.html'
 })
 export class CmTypeIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeIntegrationService: CmTypeIntegrationService;
     
-    constructor(cmTypeIntegrationService: CmTypeIntegrationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(public cmTypeIntegrationService: CmTypeIntegrationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeIntegration", cmTypeDomain, cmTypeService, tipSharedService);
-        this.cmTypeIntegrationService = cmTypeIntegrationService;
     }
 
     ngOnInit(): void {
