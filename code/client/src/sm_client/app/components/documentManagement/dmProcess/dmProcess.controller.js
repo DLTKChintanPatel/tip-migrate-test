@@ -70,14 +70,6 @@ class dmProcessController extends ComponentController {
         let self = this;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
         //sets warning message
-
-        // $scope.$on('PROCESS_DM', function (event, data) {
-        //     self.processDm();
-        // });
-
-        $scope.$on('DM_Record_Selected', function (event, data, nav) {
-            self.listGridSelect(data, nav);
-        });
     }
 
     getPwadmin () {

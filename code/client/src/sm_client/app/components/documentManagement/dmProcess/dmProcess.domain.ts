@@ -1,62 +1,87 @@
-// LINT_TAG 94DF6079D15EFFD37BAF1A0A869558BAD16F73C655CF9ECBB8771B1E700D4952
-'use strict';
+import { Injectable } from "@angular/core";
+import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import lodash from "lodash";
 import $log from 'hlog';
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { AuditFindFormComponent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
+import { ReceiverFindFormComponent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 
-const DM = new WeakMap();
-class DmProcessDomain {
+export type DmDomainEvents = "CREATE_APQ";
+
+@Injectable({
+    providedIn: "root"
+})
+export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface{
+    dmResults: any;
+    dmType: DmType;
+    dmSerailMasterList: any;
+    currentDmRecordIndex: number;
+    currentGridResults: any[];
+    selectedListRow: any;
+    pwAdmin: DmPwadmin;
+    processEnabled: boolean;
+    reassignEnabled: boolean;
+    isProcessEnable: boolean;
+    createNewDisable: boolean;
+    saveDataDisable: boolean;
+    screenViewOnly: boolean;
+    fracasIdentifierList: any[];
+    lockedDmsn: number;
+    filenameUpload: any;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    sessionVariables: any;
+    gridSettings: any;
+    loginIdGridData: any[];
+    defaultContacts: any[];
+    loginIdDefer: any;
+    dmData: any;
+    copyDmData: any;
+    userData: any;
+    dmRecord: any;
+    memoMap: Map<string, any>;
+    userHasViewAccessDmType: boolean;
+    obsoleteDis: boolean;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    dmCreating: boolean;
+    lockedByOther: boolean;
+    lastQuery: any;
+
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    auditFindForm = new LazyLoadedChildHelper<AuditFindFormComponent>();
+    receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
+    poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    
     constructor() {
-        DM.set(this, {});
-        this.dmResults = [];
-        this.dmType = {};
-        this.dmSerailMasterList = {};
-        this.currentDmRecordIndex = 0;
-        this.currentGridResults = [];
-        this.selectedListRow = null;
-        this.pwAdmin = null;
-        this.processEnabled = false;
-        this.reassignEnabled = false;
-        this.fracasIdentifierList = [];
-        this.lockedDmsn = 0;
-        this.isProcessEnable = false;
-        this.createNewDisable = false;
-        this.saveDataDisable = true;
-        this.filenameUpload = null;
-        this.screenViewOnly = false;
-        this.allAttachmentBarSettings = [];
-
-        this.sessionVariables = null;
-        this.gridSettings = {};
-        this.loginIdGridData = [];
-        this.defaultContacts = [];
-        this.loginIdDefer = null;
-
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    {},
-            "childDocs":    {},
-            "customers":    {},
-            "suppliers":    {},
-            "items":        {},
-            "released":     null,
-            "releasedList": {},
-            "history":      {},
-            "keyword":      {}
-        };
-
-        this.copyDmData = null;
+        super();
+        this.clear();
     }
 
-    dumpToLog() {
-        /*
-        angular.forEach(this.getTcData(), (value,key) => {
-            $log.info('ipDomain [',key,'] [',value,']');
-        });
-        */
-        $log.info('dmDomain ', DM.get(this));
+    onBusinessUnitUpdated(userData: any): void {
+        this.setUserData(userData)
+    }
+
+    setUserData(userData: any): void {
+        this.userData = userData;
+    }
+
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     /**Call on new DM Type creation */
-    setDefaults(userData, dmType, filename) {
+    setDefaults(userData: any, dmType: any, filename: string): void {
         this.clearDmData();
         this.dmData.dmRecord = {
             "allowViewFromPortal":         "F",
@@ -125,16 +150,53 @@ class DmProcessDomain {
         }
     }
 
-    clear() {
-        DM.set(this, {});
+    clear(): void {
         this.dmType = {};
         this.dmData = {};
         this.dmRecord = {};
         this.dmSerailMasterList = {};
         this.clearMemoText();
+        this.dmResults = [];
+        this.dmType = {};
+        this.dmSerailMasterList = {};
+        this.currentDmRecordIndex = 0;
+        this.currentGridResults = [];
+        this.selectedListRow = null;
+        this.pwAdmin = null;
+        this.processEnabled = false;
+        this.reassignEnabled = false;
+        this.fracasIdentifierList = [];
+        this.lockedDmsn = 0;
+        this.isProcessEnable = false;
+        this.createNewDisable = false;
+        this.saveDataDisable = true;
+        this.filenameUpload = null;
+        this.screenViewOnly = false;
+        this.allAttachmentBarComponents = [];
+
+        this.sessionVariables = null;
+        this.gridSettings = {};
+        this.loginIdGridData = [];
+        this.defaultContacts = [];
+        this.loginIdDefer = null;
+
+        this.dmData = {
+            "dmRecord":     {},
+            "approvals":    {},
+            "childDocs":    {},
+            "customers":    {},
+            "suppliers":    {},
+            "items":        {},
+            "released":     null,
+            "releasedList": {},
+            "history":      {},
+            "keyword":      {}
+        };
+
+        this.copyDmData = null;
     }
 
-    clearDmData() {
+    clearDmData(): void {
         this.dmData = {
             "dmRecord":     null,
             "approvals":    {},
@@ -149,49 +211,49 @@ class DmProcessDomain {
         };
     }
 
-    setDmData(data) {
+    setDmData(data: any): void {
         this.dmData = data;
-        this.copyDmData = angular.copy(data);
+        this.copyDmData = lodash.cloneDeep(data);
     }
 
     //for when only certain screens are updated and not all data is returned
-    makeDmCopy() {
-        this.copyDmData = angular.copy(this.dmData);
+    makeDmCopy(): void {
+        this.copyDmData = lodash.cloneDeep(this.dmData);
     }
 
-    resetDmData() {
+    resetDmData(): void {
         this.clearDmData();
         if (this.copyDmData) {
-            let data = angular.copy(this.copyDmData);
+            let data = lodash.cloneDeep(this.copyDmData);
             this.setDmData(data);
         }
     }
 
-    setPwadmin(pwadmin) {
+    setPwadmin(pwadmin: any): void {
         this.pwAdmin = pwadmin;
     }
 
-    getPwadmin() {
+    getPwadmin(): any {
         return this.pwAdmin;
     }
 
-    setCurrentGridResults(results) {
+    setCurrentGridResults(results: any): void {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults() {
+    getCurrentGridResults(): any {
         return this.currentGridResults;
     }
 
-    getSelectedListRow() {
+    getSelectedListRow(): any {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow) {
+    setSelectedListRow(selectedListRow): void {
         this.selectedListRow = selectedListRow;
     }
 
-    getMemoText(keyString) {
+    getMemoText(keyString: string): any {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -205,7 +267,7 @@ class DmProcessDomain {
         return retval;
     }
 
-    setMemoText(keyString, keyValue) {
+    setMemoText(keyString: string, keyValue: any): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -215,7 +277,7 @@ class DmProcessDomain {
         $log.info("setMemoText: ", this.memoMap);
     }
 
-    clearMemoText() {
+    clearMemoText(): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -224,41 +286,36 @@ class DmProcessDomain {
         this.memoMap.clear();
     }
 
-    getProcessEnabled() {
+    getProcessEnabled(): boolean {
         return this.processEnabled;
     }
 
-    setProcessEnabled(processEnabled) {
+    setProcessEnabled(processEnabled: boolean): void {
         this.processEnabled = processEnabled;
     }
 
-    getReassignEnabled() {
+    getReassignEnabled(): boolean {
         return this.reassignEnabled;
     }
 
-    setReassignEnabled(reassignEnabled) {
+    setReassignEnabled(reassignEnabled: boolean): void  {
         this.reassignEnabled = reassignEnabled;
     }
 
-    setSessionVariables(data) {
+    setSessionVariables(data: any): void  {
         this.sessionVariables = data;
     }
 
-    getSessionVariables() {
+    getSessionVariables(): any {
         return this.sessionVariables;
     }
 
-    setScreenViewOnly(data) {
+    setScreenViewOnly(data: boolean): void  {
         this.screenViewOnly = data;
     }
 
-    getScreenViewOnly() {
+    getScreenViewOnly(): boolean {
         return this.screenViewOnly;
     }
 
-    static factory() {
-        return new DmProcessDomain();
-    }
 }
-
-export default DmProcessDomain;

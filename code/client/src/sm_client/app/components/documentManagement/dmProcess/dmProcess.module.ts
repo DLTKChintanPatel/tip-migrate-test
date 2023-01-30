@@ -1,0 +1,39 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DmProcessComponent } from "./dmProcess.component";
+import {dmProcessState} from "./dmProcess.state"
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { ReceiverFindFormModule } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
+import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/auditFindForm.module";
+import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GridModule,
+    ReassigneeFindFormModule,
+    TipInfoDrilldownModule,
+    LoginIdFindFormModule,
+    AuditFindFormModule,
+    ReceiverFindFormModule,
+    PoNumberFindFormModule,
+    LocationFindFormModule,
+    UIRouterModule.forChild({
+      states: [
+        dmProcessState
+      ]
+    }),
+  ],
+  declarations: [ DmProcessComponent ],
+  entryComponents: []
+})
+export class DmProcessModule { }
