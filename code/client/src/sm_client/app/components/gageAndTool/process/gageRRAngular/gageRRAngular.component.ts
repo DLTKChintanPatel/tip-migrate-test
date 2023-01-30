@@ -17,8 +17,12 @@ import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
 import { GenericCodeMaintenanceQueryComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { CODE_MAINTENANCE_TABS } from "../../../common/enums-angular";
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "../../../common/enums-angular";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import { GtRRValuesDTO } from "src/sm_client/app/common/dataservice/dto/gtRRValuesDTO.model";
+import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
+import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrResults.model";
+import lodash from "lodash";
 
 @Component({
     selector: 'gage-rr-angular',
@@ -73,6 +77,19 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         this.processReport = {};
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); //$$ make sure
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU"); //$$ make sure
+        this.domain.viewOnly = this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, (event) => {
+            this.saveDataToDb();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
+            this.createNewRecord();
+        })
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, (event) => {
+            this.cancelChanged();
+        })
     }
 
     ngOnInit(): void {
@@ -83,7 +100,50 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         super.onDestroy();
     }
 
- 
+    cancelChanged() {
+        this.domain.currentSelectedRecord =  this.domain.originalRecord ? lodash.cloneDeep(this.domain.originalRecord) : {};
+        this.domain.details = this.domain.origDetails ? lodash.cloneDeep(this.domain.origDetails) : [];
+    }
+
+    createResults(sn, trial) {
+        let rec:GtRrResults = {};
+        rec.businessUnit = this.userData.businessUnit;
+        rec.gtrrsn = 0;
+        rec.gtRrResultsPk = 0;
+        rec.sessionSn = sn;
+        rec.trialNumber = trial;
+        return rec;
+    }
+
+    createDetail(sn) {
+        let rec:GtRrDetailsResultsDTO = {};
+        rec.businessUnit = this.userData.businessUnit;
+        rec.gtrrsn = 0;
+        rec.gtRrDetailPk = 0;
+        rec.sessionSn = sn;
+        rec.trial = [];
+        rec.trial.push(this.createResults(sn, 1));
+        rec.trial.push(this.createResults(sn, 2));
+        rec.trial.push(this.createResults(sn, 3));
+        return rec;
+    }
+
+    createNewRecord() {
+        this.domain.recordCreationInProcess = true;
+        this.domain.dataChanged = true;
+        this.domain.currentSelectedRecord = {};
+        this.domain.currentSelectedRecord.gtRrHeaderPk = 0;
+        this.domain.currentSelectedRecord.gtrrsn = 0;
+        this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
+
+        this.domain.details = [];
+        this.domain.details.push(this.createDetail(1));
+        this.domain.details.push(this.createDetail(2));
+        this.domain.details.push(this.createDetail(3));
+
+        this.uiRouter.stateService.go("app.gagerrangular.gagerranalysisangular.gagerrappraiserangular");
+
+    }
 
     openPartNumberFindForm() : void {
         this.partNumberFindForm.loadComponent().then(component => {
@@ -120,11 +180,11 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
             this.domain.currentSelectedRecord.toolNum = selectedRows.selectedRows[0].toolNum;
             this.domain.currentSelectedRecord.toolDesc = selectedRows.selectedRows[0].toolNumDesc;
             this.domain.currentSelectedRecord.toolType = selectedRows.selectedRows[0].gtype;
-            // this.domain.currentSelectedRecord.toolFamily = selectedRows.selectedRows[0].toolFamily; //$$ shows error
+            this.domain.currentSelectedRecord.toolFamily = selectedRows.selectedRows[0].toolFamily; //$$ shows error
         }
     }
 
-    openAssetFamilyFindFormModal() {
+    openAssetFamilyFindForm() {
         this.assetFamilyFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
@@ -209,59 +269,103 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         return params;
     }
 
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].GAGE_R_R_ANALYSIS);
-        this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
-    }
-
     deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
+        let params: GageRRDetailsRequestDTO = {};
+        params.gtrrsn = this.domain.currentSelectedRecord.gtrrsn;
+        params.businessUnit = this.domain.currentSelectedRecord.businessUnit;
+        this.gageRRAngularService.deleteGtRrRecord(params).subscribe( data => {
+            $log.info("deleteRecord result: ", data);
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                this.domain.originalGridData = this.domain.originalGridData.filter(item => item.gtrrsn != this.domain.currentSelectedRecord.gtrrsn);
+                this.domain.currentSelectedRecord = null;
+                this.domain.originalRecord = null;
+                this.domain.details = null;
+                this.domain.origDetails = null;
+                if (this.domain.currentGridResults.length > 0) {
+                    this.domain.currentRecordIndex = 0;
+                    this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex], "delete" );
+                } else {
+                    this.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                }
+            }
+        });
     }
-            
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // let params : SaveCountryCodeRequestDTO = {
-        //     "gCountryCode": {
-        //         ...this.domain.currentSelectedRecord,
-        //         "rstatus": isReactivating ? "A" : "I"
-        //     }
-        // };
 
-        // this.countryCodeService.deleteOrReactivateCountryCodeRecord(params)
-        //     .subscribe(data => {
-        //         if (!data.success) {
-        //             let warningMessage = data.message;
-        //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //         } else {
-        //             this.headerButtonRowComponent.removeFromGrid();
-        //             this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-        //         }
-        //     });
+    saveDataToDb() {
+        $log.info( "saveDataToDb" );
+        if (this.domain.currentSelectedRecord.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+        }
+        if (this.domain.currentSelectedRecord.customerName) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.currentSelectedRecord.customerName);
+        }
+        let params:GtRRValuesDTO = {};
+        params.header = this.domain.currentSelectedRecord;
+        params.details = this.domain.details;
+        let isNew = false;
+        if (!params.header.gtrrsn) {
+            isNew = true;
+        }
+
+        this.gageRRAngularService.saveGtRrValues(params).subscribe( data => {
+            $log.info("saveGtRrValues result: ", data);
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.clearChanged();
+                this.domain.details = data.details;
+                this.domain.origDetails = angular.copy(this.domain.details);
+                if (isNew) {
+                    this.domain.currentGridResults.push(data.header);
+                    this.lastRecord( "save" );
+                } else {
+                    this.domain.currentGridResults[this.domain.currentRecordIndex] = data.header;
+                    this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex], "save" );
+                }
+            }
+        });
     }
 
+    setRecord ( record, flag ) {
+        // this.domain.modifiedCritRecord = null;
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.recordCreationInProcess = false;
+        this.clearChanged();
+        // this.domain.headerDisable = false;
+        switch (flag) {
+            case "delete":
+                //this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED')
+                break;
+            default:
+                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED );
+               // this.domain.dispatchEvent( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+                break;
+        }
+    }
 
-    // cleanup(eventType, transitionInfo?) {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             super.cleanup()
-    //             $log.info("goingtostate=", transitionInfo.goingToState);
-    //             if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                 return false;
-    //             }
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             super.cleanup(eventType);
-    //             break;
-    //     }
-    //     return true;
-    // }
+    lastRecord ( flag ) {
+        $log.info( 'lastRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex], flag );
+            }
+        }
+    }
+
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
+    }
+       
 }

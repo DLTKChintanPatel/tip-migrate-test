@@ -1,8 +1,7 @@
 import { Injectable } from "@angular/core";
+import lodash from "lodash";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
-import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
-import { GageRRDetailsResponseDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsResponseDTO.model";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
@@ -16,13 +15,11 @@ const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
-
 export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GageRRAnalysisObjDTO, GageRRAngularDomainEventTypes>{
     businessUnit: string;
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
     readOnly: boolean;
-    recordEdited: boolean;
     dataChanged: boolean;
     originalGridData: GageRRAnalysisObjDTO[];
     queryData: any; //$$ make sure
@@ -77,6 +74,7 @@ export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEv
         this.currentGridResults = currentGridResults;
     }
     setCurrentSelectedRecord(currentSelectedRecord: GageRRAnalysisObjDTO): void {
+        this.originalRecord = currentSelectedRecord ? lodash.cloneDeep(currentSelectedRecord) : {};
         this.currentSelectedRecord = currentSelectedRecord;
     }
     setCurrentRecordIndex(currentRecordIndex: number): void {
@@ -92,7 +90,7 @@ export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEv
         return this.menuAccessKey;
     }
     clearFlags(): void {
-        this.recordEdited = false;
+        this.dataChanged = false;
         this.newRecord = false;
     }
     getNewRecord(userData: any): Object {
@@ -118,11 +116,11 @@ export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEv
     isViewOnly(): boolean {
         return this.viewOnly;
     }
-    setRecordEdited(recordEdited: boolean): void {
-        this.recordEdited = recordEdited;
+    setRecordEdited(dataChanged: boolean): void {
+        this.dataChanged = dataChanged;
     }
     isRecordEdited(): boolean {
-        return this.recordEdited;
+        return this.dataChanged;
     }
     setNewRecord(newRecord: boolean): void {
         this.newRecord = newRecord;
@@ -163,7 +161,7 @@ export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEv
             active: true,
             usingChildren: false
         };
-        this.recordEdited = false;
+        this.dataChanged = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];

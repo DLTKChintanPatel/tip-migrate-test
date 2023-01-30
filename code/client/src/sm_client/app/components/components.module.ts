@@ -204,7 +204,7 @@ import { GageRRAngularModule } from "./gageAndTool/process/gageRRAngular/gageRRA
     DataSegmentExportModule,
     TmSkillLevelModule,
     AssetInventoryModule,
-    GageRRAngularModule
+   // GageRRAngularModule
   ],
   entryComponents: []
 })

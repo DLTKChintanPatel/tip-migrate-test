@@ -32,7 +32,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMainte
         AssetFamilyFindFormModule,
         PartNumberFindFormModule,
         FormsModule,
-        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceModule, // Need to delete it
         GenericCodeMaintenanceHeaderButtonRowModule
     ],
     declarations: [ GageRRAngular ]

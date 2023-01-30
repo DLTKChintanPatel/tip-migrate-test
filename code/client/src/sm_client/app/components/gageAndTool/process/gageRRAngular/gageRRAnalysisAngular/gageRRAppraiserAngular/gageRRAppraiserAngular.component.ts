@@ -14,6 +14,7 @@ import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/fi
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import lodash from "lodash";
 
 @Component({
     selector: 'gage-rr-appraiser-angular',
@@ -49,6 +50,10 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
+        if (!this.domain.recordCreationInProcess && this.domain.currentSelectedRecord) {
+            this.loadDetails();
+        }
+
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
             this.loadDetails();
         });
@@ -77,8 +82,8 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
 
     loadDetails() {
         let params:GageRRDetailsRequestDTO = {};
-        params.businessUnit = this.domain.currentSelectedRecord.businessUnit ?? "";
-        params.gtrrsn = this.domain.currentSelectedRecord.gtrrsn ?? 0;
+        params.businessUnit = this.domain.currentSelectedRecord.businessUnit;
+        params.gtrrsn = this.domain.currentSelectedRecord.gtrrsn;
         let self = this;
         this.gageRRAppraiserAngularService.getGageRrDetailsResults(params).subscribe(data => {
             $log.info("getGageRrDetailsResults", data);
@@ -87,7 +92,7 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.details = data.details;
-                self.domain.origDetails = angular.copy(self.domain.details);
+                self.domain.origDetails = lodash.cloneDeep(self.domain.details);
             }
         });
     }

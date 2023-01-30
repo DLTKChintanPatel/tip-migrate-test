@@ -1485,6 +1485,7 @@ import { GageRRAnalysisQueryRequestDTO } from './dto/gageRRAnalysisQueryRequestD
 import { GageRRAnalysisQueryResponseDTO } from './dto/GageRRAnalysisQueryResonseDTO.model';
 import { GageRRDetailsRequestDTO } from './dto/gageRRDetailsRequestDTO.model';
 import { GageRRDetailsResponseDTO } from './dto/gageRRDetailsResponseDTO.model';
+import { GtRRValuesDTO } from './dto/gtRRValuesDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6238,6 +6239,14 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getGageRrDetailsResults(params: GageRRDetailsRequestDTO) {
         return this.doPut<GageRRDetailsResponseDTO>('gt/getGageRrDetailsResults', params);
+    }
+
+    deleteGtRrRecord(params: GageRRDetailsRequestDTO) {
+        return this.doPut<SuccessDTO>('gt/deleteGtRrRecord', params);
+    }
+
+    saveGtRrValues(params: GtRRValuesDTO) {
+        return this.doPut<GtRRValuesDTO>('gt/saveGtRRValues', params);
     }
 
 }

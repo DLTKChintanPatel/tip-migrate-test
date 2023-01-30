@@ -4453,6 +4453,15 @@ class AppController extends ComponentController {
                                 "moduleAccess": 'GTfrmGageRRAnalysis231'
                             },
                             {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
+                                "name":         lang.GAGE_R_R_ANALYSIS,
+                                "url":          "app.gagerr.gagerrquery",
+                                "parentName":   "app.gagerr",
+                                "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmGageRRAnalysis231'
+                            },
+                            {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGtMaintBase231'),
                                 "name":         lang.GT_MASTER,
                                 "url":          "app.gtmaster.gtmastergridview", // app.gageandtool.gtprocess
