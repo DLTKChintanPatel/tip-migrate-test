@@ -24,8 +24,10 @@ import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWor
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
+    @Output() onChildOkClicked= new EventEmitter<any>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
+    context: string = null;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
@@ -40,7 +42,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     
     isOKDisabled?: boolean;
     fromScreen?: any;
-    excludeWorkOrderOpSteps?: any;
+    excludeWorkOrderOpSteps?: boolean;
     partNumberMRUValues?: string[];
     workOrderMRUValues?: string[];
     routeTypes?: { id: string, name: string }[];
@@ -317,7 +319,13 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     clickWorkOrderOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        let selectedRecord = this.multiSelect? this.findFormGridComponent.getSelectedRows() : this.findFormGridComponent.getSelectedRows()[0];
+        if (this.context === 'child') {
+            this.onChildOkClicked.emit(selectedRecord);
+        } else {
+            this.onOkClicked.emit(selectedRecord);
+        }
+        
         this.findFormComponent.hideFindForm();
     }
 
@@ -335,11 +343,14 @@ export class WorkOrderFindFormComponent implements OnInit {
         triStateCheckBoxToggled(event);
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, excludeWorkOrderOpSteps?: boolean, context?:string, traceMethod?:string, forcedPartNumber?:string, fromScreen?:any) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-        
+        this.setup(forcedPartNumber, traceMethod);
+        this.context = context;
+        this.excludeWorkOrderOpSteps = excludeWorkOrderOpSteps;
+        this.fromScreen = fromScreen;
         this.routeTypes = [
             {id: 'P', name: this.lang.PRIMARY},
             {id: 'S', name: this.lang.STANDARD},
@@ -510,4 +521,5 @@ type FindFormDataType = {
     excludeClsWorkOrders?: any;
 }
 
-export type WorkOrderFindFormEvent = SfeWorkOrderDTO[];
+export type WorkOrderFindFormListEvent = SfeWorkOrderDTO[];
+export type WorkOrderFindFormEvent = SfeWorkOrderDTO;

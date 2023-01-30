@@ -879,6 +879,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName",
     COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
     COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
+    ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName",
+    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer"
 }
 
 export enum MESSAGE_DIALOG_BOX {
