@@ -120,7 +120,9 @@ import { WarehouseModule } from "./warehouse/warehouse.module";
 import { RepairOrderModule } from "./repairOrder/repairOrder.module";
 import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
 import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
+import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
+import { AssetRepairModule } from './assetRepair/assetRepair.module';
 
 
 
@@ -246,7 +248,9 @@ import { ProgramToNotificationRelationModule } from "./programToNotificationRela
     RepairOrderModule,
     ExportLicenseModule,
     PopupCodeSetupModule,
+    SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
+    AssetRepairModule
   ],
   entryComponents: []
 })

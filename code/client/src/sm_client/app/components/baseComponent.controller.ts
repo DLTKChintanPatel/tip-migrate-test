@@ -1306,6 +1306,56 @@ class BaseComponentController {
                 break;
         }
     }
+
+    convertToProperDecimalValue(value: number, precision: number) {
+        /**
+             Sometimes Decimal Sum produces invalid result in JavaScript.
+             For Example : .1 + .2 = .300000000000004.
+             To Avoid this type of problem this function will shape the Decimal value.
+         */
+        if (isNullOrEmptyZeroAsNotNull(value)) {
+            return 0;
+        }
+        value = Number(value);
+        return Number(value.toFixed(precision));
+    }
+
+    removeHeadAndBodyTagsFromHTML(memoText: string) {
+        if (memoText) {
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        } else {
+            return memoText;
+        }
+    }
+
+    async isValidUserForSupplierSite(supplier?: string, siteCode?: string, siteCodeEnabled?: string, whoResp?: string, businessUnit?: string, moduleName?: string, loginId?: string) {
+        if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
+            let params = {
+                "loginId":      whoResp,
+                "businessUnit": businessUnit
+            };
+            const result = await this.dataService.checkWhoRespInternal(params);
+            let data = result.data;
+            if (data) {
+                let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                if (isValid && siteCodeEnabled == 'T') {
+                    isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
+                }
+                return isValid;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
 }
 
 export default BaseComponentController;

@@ -12,7 +12,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -22,7 +22,6 @@ import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLow
 import { TcBOMUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpdateRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { TraceableBOMCommonController } from "./traceableBOM.controller";
@@ -439,8 +438,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         })
     }
 
-    workOrderFindFormGridClickOk ( rowData: GWorkOrders[] ) {
-        this.domain.currentSelectedRecord.workOrder = rowData[0].workOrder;
+    workOrderFindFormGridClickOk ( rowData: WorkOrderFindFormEvent ) {
+        this.domain.currentSelectedRecord.workOrder = rowData.workOrder;
     }
 
 

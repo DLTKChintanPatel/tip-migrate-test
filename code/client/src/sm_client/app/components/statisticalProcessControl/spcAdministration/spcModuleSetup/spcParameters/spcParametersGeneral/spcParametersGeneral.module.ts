@@ -1,0 +1,27 @@
+import {FormsModule} from '@angular/forms';
+import {NgModule} from "@angular/core";
+import {UIRouterModule} from "@uirouter/angular";
+import {spcParametersGeneralState} from './spcParametersGeneral.state';
+import {SpcParametersGeneral} from './spcParametersGeneral.component';
+import {
+    TipAttributeDirectivesModule
+} from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import {CommonModule} from "@angular/common";
+
+@NgModule({
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                spcParametersGeneralState
+            ]
+        })
+    ],
+    declarations: [SpcParametersGeneral]
+})
+class SpcParametersGeneralModule {
+}
+
+export {SpcParametersGeneralModule};

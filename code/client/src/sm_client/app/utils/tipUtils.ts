@@ -1,3 +1,5 @@
+import { TipTriStateCheckbox } from "../types/tipBasicTypes";
+
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
      * if it exists in property file return value  else return key
@@ -102,4 +104,16 @@ function lineOfLetterLine (letterLine: string) {
 
 export function getListDelimiters() {
     return ",";
+}
+
+export function getStringValueForTriStateCheckbox(value: TipTriStateCheckbox): string {
+    let checkboxValue: string;
+    if(value == true) {
+        checkboxValue = "T";
+    } else if (value == false) {
+        checkboxValue = "F";
+    } else {
+        checkboxValue = null;
+    }
+    return checkboxValue;
 }
