@@ -1,36 +1,38 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-2 col-sm-2">
-            <h4>{{ vm.vari[0].ASSET_INVENTORY}}</h4>
+            <h4>{{ vari[0].ASSET_INVENTORY}}</h4>
         </div>
         <div class="col-md-1">
-            <button class="btn btn-primary" ng-click="vm.defaultAllStatus()" ng-disabled="vm.defaultAllDisabled()" title="Default"> {{ vm.vari[0].DEFAULT_ALL }}</button>
+            <button class="btn btn-primary" (click)="defaultAllStatus()" [disabled]="defaultAllDisabled()" title="Default"> {{ vari[0].DEFAULT_ALL }}</button>
         </div>
         <div class="col-md-1">
-            <select class="form-control" ng-model="vm.domain.defaultAll" ng-disabled="vm.domain.viewOnly" ng-options="x for x in ['T', 'F']"></select>
+            <select class="form-control" [(ngModel)]="domain.defaultAll" [disabled]="domain.viewOnly">
+                <option *ngFor="let x of ['T', 'F']">{{x}}</option>
+            </select>
         </div>
         <div class="col-md-1">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+            <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="equal-margin has-feedback form-group">
-                <input type="text" class="form-control" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputToolOption()" ng-disabled="vm.domain.viewOnly"
-                ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.domain.toolNum" capitalize="true" name="none" autocomplete="off"
-                 ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'f22cb745a21751485b5a883b9276953a3c9c8a922b0e9c9b39228f7f5a986633:0')" >
-                <span ng-click="vm.openToolNumberFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" (keydown)="onKeyDown($event)" [disabled]="domain.viewOnly"
+                [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="domain.toolNum" capitalize="true" name="none" autocomplete="off"
+                 (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f22cb745a21751485b5a883b9276953a3c9c8a922b0e9c9b39228f7f5a986633:0')" >
+                <span (click)="openToolNumberFindForm()" [hidden]="domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled='vm.domain.viewOnly || vm.domain.newRecord || vm.stateName != "app.assetinventory.assetinventorylist"' ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled='vm.domain.viewOnly || vm.domain.newRecord || !vm.domain.currentSelectedRecord || vm.stateName != "app.assetinventory.assetinventorylist"' ng-click="vm.deleteSegment()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled='!vm.domain.newRecord || vm.stateName != "app.assetinventory.assetinventorylist"' ng-click="vm.inputToolOption()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled='!vm.domain.newRecord || vm.stateName != "app.assetinventory.assetinventorylist"' ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]='domain.viewOnly || domain.newRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]='domain.viewOnly || domain.newRecord || !domain.currentSelectedRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="deleteSegment()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]='!domain.newRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="inputToolOption()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]='!domain.newRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -38,16 +40,16 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.assetinventory.assetinventoryquery"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.assetinventory.assetinventoryquery"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].ASSET_INVENTORY}}" class="inner_tab wrap-lablel" ui-sref="app.assetinventory.assetinventorylist"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.assetinventory.assetinventorylist"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].ASSET_INVENTORY}}
+                    {{vari[0].ASSET_INVENTORY}}
                 </a>
             </li>
         </ul>
@@ -55,47 +57,4 @@
     </div>
 </div>
 
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="warningMessAssetInventory" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="infoMessAssetInventory" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.domain.infoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-
+<tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

@@ -91,11 +91,13 @@ import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd
 import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
+import { TmSkillLevelModule } from "./trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
+import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 
 
@@ -200,7 +202,10 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
     StatisticalProcessControlModule,
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
-    RiParametersModule
+    TmSkillLevelModule,
+    AssetInventoryModule,
+    DataSegmentExportModule,
+    RiParametersModule,
   ],
   entryComponents: []
 })

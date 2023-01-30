@@ -11,7 +11,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { ReceiverFindFormComponent } from '../receiverFindForm/receiverFindForm.component';
-import { WorkOrderFindFormComponent } from '../workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
 import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.component';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component'; //
@@ -397,8 +397,8 @@ export class NonconformanceFindFormComponent implements OnInit {
         this.findFormComponent.showFindForm();
     }
 
-    workOrderFindFormClickOk(data) : void {
-        this.findFormData.workOrder = data[0].workOrder;
+    workOrderFindFormClickOk(data: WorkOrderFindFormEvent) : void {
+        this.findFormData.workOrder = data.workOrder;
         this.findFormComponent.showFindForm();
     }
 

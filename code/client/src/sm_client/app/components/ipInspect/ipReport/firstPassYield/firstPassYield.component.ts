@@ -156,7 +156,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   }
 
   workOrderFindFormClickOK(row: WorkOrderFindFormEvent) {
-      this.params.workOrder = row[0].workOrder;
+      this.params.workOrder = row.workOrder;
   }
 
   openOperationFindForm() {

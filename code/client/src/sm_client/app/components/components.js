@@ -70,7 +70,7 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
-import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
+// import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
@@ -89,8 +89,8 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/assetInventory/assetInventory';
-import './codeMaintenance/assetRepair/assetRepair';
+//import './codeMaintenance/assetInventory/assetInventory';
+//import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 // import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
@@ -111,8 +111,8 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
-import './codeMaintenance/assetInventory/assetInventory';
-import './codeMaintenance/assetRepair/assetRepair';
+//import './codeMaintenance/assetInventory/assetInventory';
+//import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
@@ -256,8 +256,8 @@ export default angular.module('app.components', [
     'app.commoncalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
-    'app.assetinventory',
-    'app.assetrepair',
+    //'app.assetinventory',
+    //'app.assetrepair',
     //'app.gtpmschedule',
     //'app.gtcertificationletter',
     // 'app.gtcalibrationschedule',
@@ -272,8 +272,8 @@ export default angular.module('app.components', [
     'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
-    'app.assetrepair',
-    'app.assetinventory',
+    //'app.assetrepair',
+    //'app.assetinventory',
     'app.gttransaction',
     'app.gtintransaction',
     checkInTransaction.name,
@@ -284,7 +284,7 @@ export default angular.module('app.components', [
     // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
-    'app.tmskilllevel',
+    // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
     'app.dmheaderpage',

@@ -9,7 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent } from '../workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
 import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
 
 
@@ -190,8 +190,8 @@ export class SerialAssignFindFormComponent implements OnInit {
         this.workOrderFindFormComponent.showFindForm();
     }
 
-    workOrderFindFormOkClicked(rows) {
-        this.findForm.workOrder = rows[0].workOrder;
+    workOrderFindFormOkClicked(row: WorkOrderFindFormEvent) {
+        this.findForm.workOrder = row.workOrder;
     }
 
     openPartNumberFindForm() {

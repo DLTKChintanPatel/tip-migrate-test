@@ -1337,6 +1337,28 @@ class BaseComponentController {
             return memoText;
         }
     }
+
+    async isValidUserForSupplierSite(supplier?: string, siteCode?: string, siteCodeEnabled?: string, whoResp?: string, businessUnit?: string, moduleName?: string, loginId?: string) {
+        if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
+            let params = {
+                "loginId":      whoResp,
+                "businessUnit": businessUnit
+            };
+            const result = await this.dataService.checkWhoRespInternal(params);
+            let data = result.data;
+            if (data) {
+                let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                if (isValid && siteCodeEnabled == 'T') {
+                    isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
+                }
+                return isValid;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
 }
 
 export default BaseComponentController;

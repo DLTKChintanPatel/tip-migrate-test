@@ -8,6 +8,10 @@ import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.mo
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaProcessQueryParams } from "./caList/caList.component";
 import { CaTypeRptTypeRel } from "../../common/dataservice/domain/caTypeRptTypeRel.model";
+import { GFracasIdentifier } from "../../common/dataservice/domain/gFracasIdentifier.model";
+import { GPartCriticality } from "../../common/dataservice/domain/gPartCriticality.model";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
 
@@ -30,6 +34,9 @@ export type CaProcessHeaderInfo = {
 
 export interface CaData extends Omit<CorrectiveActionResponseDTO, "caResults"> {
     caResults?: ExtendedCaRecord,
+    caPwadmin?: CaPwadmin,
+    gpartCriticalityList?: GPartCriticality[];
+	gfracasIdentifierList?: GFracasIdentifier[];
     isCaUpdating?: boolean;
     isCaCreating?: boolean;
     isCaViewOnly?: boolean;
@@ -58,7 +65,7 @@ export interface ExtendedCaRecord extends Omit<Correct, CaDateTypeKeys> {
     'nextEscDate'?: Date | string;
     'datePcaVerified'?: Date | string;
     'dateEffectVerified'?: Date | string;
-    'firstPassApprovalDate'?: Date | string;
+    'firstPassApprovalDate'?: Date | string | number;
     'dateEffectivenessDue'?: Date | string;
 }
 
@@ -83,6 +90,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     processEnabled: boolean;
     userHasEditAccess: boolean;
     subscribedRecords: number[];
+    userHasViewAccessCaType: boolean;
     // caTaskPlanGridData: ApqTaskPlan[];
     caProcessTypeList: CaTypeRptTypeRel[];
     caTypeToCaProcessReportList:  CaTypeRptTypeRel[];
@@ -104,6 +112,11 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     qfQuery: any;
     query: CaProcessQueryParams;
     startMs: number;
+    updateCaType: () => void;
+	caReturnStateCasn: any;
+	factoryListCache: any;
+	locationCodeList: string[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
    
     
     constructor () {

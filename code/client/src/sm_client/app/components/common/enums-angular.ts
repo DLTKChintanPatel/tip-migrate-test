@@ -337,6 +337,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // GT Consumable Item
     CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
     CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+    
+    //GT Asset Repair
+    ASSET_REPAIR_LIST_GRID_CONTAINER = 'assetRepairGridContainer',
+    ASSET_REPAIR_LIST_GENERIC_NAME = 'assetRepairListGenericName',
 
     CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
     CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
@@ -861,6 +865,22 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+
+    //TM Skill Level
+    TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
+    TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName",
+    TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer",
+    TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName",
+    TM_APPLICABLE_PROCEDURES_GRID_CONTAINER = "applicableProcListGridContainer",
+    TM_APPLICABLE_GRID_GENERIC_NAME = "applicableProcListGenericName",
+    PRE_REQ_SKILLS_LIST_GRID_CONTAINER = "preqSkillsReqListGridContainer",
+    PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName",
+    COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
+    COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
+    ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName",
+    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer"
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -888,7 +908,7 @@ export enum DOMAIN_EVENT_TYPES {
     RECORD_CHANGED = "RECORD_CHANGED",
     CREATE_RECORD = "CREATE_RECORD",
     CANCEL_CHANGES = "CANCEL_CHANGES",
-    SAVE_CHANGES = "SAVE_CHANGES",
+    SAVE_CHANGES = "SAVE_CHANGES"
 }
 
 export enum INFO_DRILLDOWN_TYPE {
@@ -916,4 +936,11 @@ export enum STATUS_CODE_TYPE {
 export enum EMAIL_TEMPLATE_NAMES {
   CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
   CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
+}
+
+export enum TM_SKILL_LEVEL_TABS  {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW =    "formView",
+  TRAINING =  "training"
 }
