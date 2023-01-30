@@ -153,7 +153,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         gridConfig.onEditorPreparing = (e) => {
             $log.info( 'onEditorPreparing', e );
             if (e.row && e.row.rowType == 'data') {
-                e.editorOptions.onValueCmanged = (args) => {
+                e.editorOptions.onValueChanged = (args) => {
                     if ( e.dataField == "caType" ) {
                         this.domain.relationDataEdited = true;
                         e.row.data.caType = args.value;
