@@ -115,7 +115,8 @@
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].FREQUENCY_TYPE">{{vari[0].FREQUENCY_TYPE}}</label>
-                        <select class="form-control" style="width:140px;" [disabled]="screenIsViewOnly"
+                        <select class="form-control" style="width:140px;" [disabled]="screenIsViewOnly" 
+                            [(ngModel)]="domain.dmType.frequencyType"
                             (focus)="helpModalListener(vari[0].FREQUENCY_TYPE, 'Frequency_Type', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:9')">
                             <option *ngFor="let x of frequencyTypeList" [value]="x.id">{{x.name}}</option>
                         </select>

@@ -163,6 +163,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                         } else {
                             this.domain.dmTypeListGridData.push(data.dmType);
                             this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
+                            this.domain.originalGridData = lodash.cloneDeep(this.domain.dmTypeListGridData);
                             if (data.dmTypesToEdit) {
                                 this.userData.allowDenyMap.DMTypesEdit = data.dmTypesToEdit;
                             }

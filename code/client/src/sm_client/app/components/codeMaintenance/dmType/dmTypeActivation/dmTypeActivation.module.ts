@@ -8,6 +8,7 @@ import { NotificationTemplateFindFormModule } from "../../../common/findFormAngu
 import { DmTypeActivation }  from './dmTypeActivation.component';
 import { dmTypeActivationState } from './dmTypeActivation.state';
 import { BrowserModule } from "@angular/platform-browser";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { BrowserModule } from "@angular/platform-browser";
     BrowserModule,
     NotificationTemplateFindFormModule,
     LoginIdFindFormModule,
+    TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
         dmTypeActivationState

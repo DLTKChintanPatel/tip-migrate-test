@@ -228,7 +228,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             if (data.message && data.message != "RECORD_UPDATE") {
                 this.showSavedFailedWarning(data.message);
             } else {
-                let index = this.gridData.findIndex(record => record.dmCategory = this.selectedRelation.dmCategory);
+                let index = this.gridData.findIndex(record => record.dmCategory == this.selectedRelation.dmCategory);
                 if (index > -1) {
                     this.gridData[index].dmTypeToCatRelPk = data.pkValue;
                 }
@@ -264,7 +264,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     deleteRelation(): void {
         if (this.selectedRelation) {
             this.relationService.deleteRelationRecord(this.selectedRelation).subscribe(data => {
-                if (data.message) {
+                if (data.message && data.message != "RECORD_DELETED") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromRelationGrid();
@@ -356,6 +356,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     onCategoryValueChanged(e: ValueChangedEvent): void {
         this.selectedRelation.dmCategory = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
+        this.findCategoryDescription(this.selectedRelation.dmCategory);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

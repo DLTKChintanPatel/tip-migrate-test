@@ -256,7 +256,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     deleteRelation(): void {
         if (this.selectedRelation) {
             this.relationService.deleteRelationRecord(this.selectedRelation).subscribe(data => {
-                if (data.message) {
+                if (data.message && data.message != "RECORD_DELETED") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromRelationGrid();
