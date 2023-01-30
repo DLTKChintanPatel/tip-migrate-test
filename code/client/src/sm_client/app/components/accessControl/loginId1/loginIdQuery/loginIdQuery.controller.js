@@ -3,12 +3,12 @@
 import $log from 'hlog';
 import moment from 'moment';
 import LoginIdController from '../loginId.controller';
-import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller';
-import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
-import { openCountryCodeFindForm } from './../../../common/countryCodeFindForm/countryCodeFindForm.controller';
-import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
-import { openProjectFindForm } from './../../../common/projectFindForm/projectFindForm.controller';
-import { openCustomerFindForm } from './../../../common/customerFindForm/customerFindForm.controller';
+import { openSecurityGroupFindForm } from '../../../common/securityGroupFindForm/securityGroupFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
+import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class LoginIdQueryController extends LoginIdController {
     constructor(loginIdService, loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
