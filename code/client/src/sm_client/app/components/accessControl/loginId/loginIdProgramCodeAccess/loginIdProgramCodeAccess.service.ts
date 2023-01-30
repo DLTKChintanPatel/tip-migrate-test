@@ -160,4 +160,8 @@ export class LoginIdProgramCodeAccessService {
                 map(response => response.body)
             );
     }
+
+    getCurrentDBTime() {
+        return this.angularDataService.getCurrentDBTime();
+    }
 }

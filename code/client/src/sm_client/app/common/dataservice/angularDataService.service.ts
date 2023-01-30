@@ -1450,6 +1450,7 @@ import { SecurityGroupAuditTrailResponseDTO } from './dto/securityGroupAuditTrai
 import { SaveLoginIdSecurityGroupRequest } from './dto/saveLoginIdSecurityGroupRequest.model';
 import { SaveLoginIdSecurityGroupListResponseDTO } from './dto/saveLoginIdSecurityGroupListResponseDTO.model';
 import { LoginIdExportLicenseResponseDTO } from './dto/loginIdExportLicenseResponseDTO.model';
+import { DeleteLoginIdRequestDTO } from './dto/deleteLoginIdRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6108,6 +6109,10 @@ export class AngularDataService {
 
     getLoginIdExportLicenseList(params: BaseLoginIdRequestDTO) {
         return this.doPut<LoginIdExportLicenseResponseDTO>('getLoginIdExportLicenseList', params);
+    }
+
+    activateOrDeleteLoginId(params: DeleteLoginIdRequestDTO) {
+        return this.doPut<LoginIdResponseDTO>("activateOrDeleteLoginId", params);
     }
 }
 

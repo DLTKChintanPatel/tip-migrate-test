@@ -18,6 +18,7 @@ import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservic
 import { ProgramCodeAccessHistoryDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessHistoryDTO.model";
 import { ProgramCodeAccessBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessBusinessUnitDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 
 @Component({
     selector: 'login-id-program-code-access',
@@ -76,6 +77,8 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.loginIdProgramCodeAccessGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdProgramCodeAccessGridContainer, this.loginIdProgramCodeAccessGenericName,
             this.loginIdProgramCodeAccessDataGrid.getGridInstance());
         
+        this.loginIdProgramCodeAccessGridConfig = this.listGetGridConfig();
+        
         this.programCodeHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.programCodeHistoryGridContainer, this.programCodeHistoryGenericName,
                 this.programCodeHistoryDataGrid.getGridInstance());
     }
@@ -109,7 +112,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     loadData() {
         this.loadLoginIdProgramCodeAccess();
-        this.loginIdProgramCodeAccessGridConfig = this.listGetGridConfig();
+        
     }
 
     listGetGridConfig() {
@@ -229,7 +232,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     programFindFormGridClickOK(data: ProgramFindFormEvent) {
-        this.dataService.getCurrentDBTime().then(result => {
+        this.loginIdProgramCodeAccessService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = false;
             lodash.forEach(data, (element) => {
                 let record = this.loginIdProgramCodeAccessGridData && this.loginIdProgramCodeAccessGridData.find(row => row.programCode === element.programCode)
@@ -239,15 +242,15 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                 let warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_FOR_LOGIN");
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                lodash.forEach(data, (element) => {  // to do
-                    let newElement: any = {
+                lodash.forEach(data, (element) => {  
+                    let newElement: ProgramCodeAccessLoginIdDTO = {
                         "programCode":         element.programCode,
                         "programDesc":         element.programDesc,
-                        "appliesToFracas":     element.appliesToFracas,
+                        "appliesToFracas":     Number(element.appliesToFracas).toString(),
                         "useAutogenTraceInRi": element.useAutogenTraceInRi,
                         "useProgramMrbAppr":   element.useProgramMrbAppr,
-                        "revisedBy":           this.dataService.getUser().getUserData().loginId,
-                        "dateRevised":         result.data.currentDate
+                        "revisedBy":           this.loginIdService.getUser().getUserData().loginId,
+                        "dateRevised":         dateToFrmtDateDetailed(result.currentDate)
                     };
                     this.loginIdProgramCodeAccessGridData.push(newElement);
                     this.domain.currentSelectedProgramCodeAccessRecordIndex = this.loginIdProgramCodeAccessGridData.length - 1;

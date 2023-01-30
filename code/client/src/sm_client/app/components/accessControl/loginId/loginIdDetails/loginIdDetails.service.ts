@@ -1,6 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -27,31 +29,31 @@ export class LoginIdDetailsService {
         return columns;
     }
 
-    getMemoText ( request ) {
+    getMemoText ( request: MemoRequestDTO ) {
         return this.angularDataService.getMemo( request ).pipe(
             map(response => response.body)
         );
     }
 
-    getLoginIdData(params) {
+    getLoginIdData(params: LoginIdRequestDTO) {
         return this.angularDataService.getLoginIdData(params).pipe(
             map(response => response.body)
         );
     }
 
-    clearFailedLoginCount(params) {
+    clearFailedLoginCount(params: LoginIdRequestDTO) {
         return this.angularDataService.clearFailedLoginCount(params).pipe(
             map(response => response.body)
         );
     }
 
-    getLoginIdCountryCodeAuditTrail(params) {
+    getLoginIdCountryCodeAuditTrail(params: LoginIdRequestDTO) {
         return this.angularDataService.getLoginIdCountryCodeAuditTrail(params).pipe(
             map(response => response.body)
         );
     }
 
-    getLoginIdAuditTrail(params) {
+    getLoginIdAuditTrail(params: LoginIdRequestDTO) {
         return this.angularDataService.getLoginIdAuditTrail(params).pipe(
             map(response => response.body)
         );
@@ -319,7 +321,7 @@ export class LoginIdDetailsService {
         return columns;
     }
 
-    getLoginIdAssociationAuditTrail(params) {
+    getLoginIdAssociationAuditTrail(params: LoginIdRequestDTO) {
         return this.angularDataService.getLoginIdAssociationAuditTrail(params).pipe(
             map(response => response.body)
         );

@@ -4,6 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 import { DeleteLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdSupplierAccessRequestDTO.model";
 import { LoginIdSupplierAccessAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessAllBusinessUnitsRequestDTO.model";
+import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
 import { LoginIdSupplierAccessHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessHistoryRequestDTO.model";
 import { SaveOrUpdateLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateLoginIdSupplierAccessRequestDTO.model";
 import { SetDefaultLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/setDefaultLoginIdSupplierAccessRequestDTO.model";
@@ -145,11 +146,9 @@ export class LoginIdSupplierAccessService {
             );
     }
 
-    addSupplierAccess(newSupplierAccessList) {
+    addSupplierAccess(newSupplierAccessList: LoginIdSupplierAccessDTO[]) {
         const promises = newSupplierAccessList.map(supplierAccess => {
             return firstValueFrom(this.angularDataService.addLoginIdSupplierAccess({
-                "loginId":      supplierAccess.loginId,
-                // "businessUnit": supplierAccess.businessUnit, to do
                 "supplier":     supplierAccess.supplier,
                 "siteCode":     supplierAccess.siteCode,
                 "isDefault":    supplierAccess.isDefault
@@ -159,7 +158,7 @@ export class LoginIdSupplierAccessService {
         return Promise.all(promises);
     }
 
-    deleteSupplierAccess(deletedSupplierAccessList) {
+    deleteSupplierAccess(deletedSupplierAccessList: LoginIdSupplierAccessDTO[]) {
         const promises = deletedSupplierAccessList.map(supplierAccess => {
             return firstValueFrom(this.angularDataService.deleteLoginIdSupplierAccess({
                 "acIdSupplierRelPk": supplierAccess.acIdSupplierRelPk

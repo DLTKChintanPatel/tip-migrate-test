@@ -37,7 +37,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     loginIdSupplierAccessGridCanEdit: boolean;
     mapSource: DataSource;
     loginIdSupplierAccessGridConfig: TipGridConfig<any>;
-    supplierAccessRowData: any;
+    supplierAccessRowData: LoginIdSupplierAccessDTO;
     loginIdSupplierAccessGridHelper: GridHelper;
     loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
     supplierHistoryGridHelper: GridHelper;
@@ -108,7 +108,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         this.allBusinessUnitsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER;
         this.allBusinessUnitsGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME;
         this.allBusinessUnitsData = [];
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.loginIdService.getUser().getUserData();
         this.setMenuItemAccess("ACtsSupplierAccess319");
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadData();
@@ -347,7 +347,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                         "isDefault":    isFirst ? 'F' : 'T',
                         "supplier":     data.supplierNumber,
                         "supplierName": data.vName,
-                        "whoModified":  this.dataService.getUser().getUserData().loginId,
+                        "whoModified":  this.loginIdService.getUser().getUserData().loginId,
                         "dateModified": result.currentDate,
                         "siteCode":     this.activateBySiteCode ? data.siteCode : null,
                         "new":          true,

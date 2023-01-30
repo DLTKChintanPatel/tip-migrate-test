@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
@@ -73,6 +74,20 @@ export class LoginIdService {
     
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
         return this.angularDataService.supervisorAuthenticate(params);
+    }
+
+    activateOrDeleteLoginId(params: DeleteLoginIdRequestDTO) {
+        return this.angularDataService.activateOrDeleteLoginId(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    returnLanguage() {
+        return this.angularDataService.returnLanguage();
+    }
+
+    getUser() {
+        return this.angularDataService.getUser();
     }
 
 }

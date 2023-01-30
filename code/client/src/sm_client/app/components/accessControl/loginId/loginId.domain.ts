@@ -29,7 +29,7 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     savedQuery: LoginIdQueryRequestDTO;
     gridRefreshClicked: boolean;
     loginIdGridData: LoginIdDTO[];
-    currentLoginIdGridResults: any[];
+    currentLoginIdGridResults: LoginIdDTO[];
     loginIdCountryCodeGridData: GCountryCode[];
     currentSelectedLoginIdRecord: LoginIdDTO;
     currentSelectedLoginIdDetail: AcIdsDTOMod;
@@ -74,6 +74,7 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     deletedProjectAccessList: ProjectAccessLoginIdDTO[];
     newProjectAccessList: ProjectAccessLoginIdDTO[];
     currentSelectedProgramCodeAccessRecord: ProgramCodeAccessLoginIdDTO;
+    userData: any;
 
     constructor() {
         super();
@@ -81,10 +82,10 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     }
 
     onBusinessUnitUpdated(userData: any) {
-        return false;
+        this.userData = userData;
     }
     shouldClear(userData: any): boolean {
-        return false;
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
     
     clear () {
@@ -205,16 +206,6 @@ export interface CurrentBusinessUnitDTOMod extends CurrentBusinessUnitDTO {
         dateRevisedText?: string;
 }
 
-
-type defaultSupplierType = {
-    original?: LoginIdSupplierAccessDTO[]
-    current?: LoginIdSupplierAccessDTO
-    requestData?: {
-       acIdSupplierRelPk?: number;
-       loginId?: string;
-        businessUnit?: string
-    }
-}
 
 
 export interface loginIdQueryType extends LoginIdQueryRequestDTO {

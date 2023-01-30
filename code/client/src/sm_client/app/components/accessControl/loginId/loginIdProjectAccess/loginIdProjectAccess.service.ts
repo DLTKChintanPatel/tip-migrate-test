@@ -147,11 +147,10 @@ export class LoginIdProjectAccessService {
              )
     }
 
-    addProjectAccess(newProjectAccessList: any, loginId?: string) {
+    addProjectAccess(newProjectAccessList: ProjectAccessLoginIdDTO[], loginId: string) {
         const promises = newProjectAccessList.map(projectAccess => {
             return firstValueFrom(this.angularDataservice.addLoginIdProjectAccess({
                 "loginId":       loginId,
-                // "businessUnit": projectAccess.businessUnit, to do
                 "project":      projectAccess.project
             }).pipe( map(response => response.body)));
         });
@@ -167,6 +166,11 @@ export class LoginIdProjectAccessService {
         });
 
         return Promise.all(promises);
+    }
+
+    
+    getCurrentDBTime() {
+        return this.angularDataservice.getCurrentDBTime();
     }
 
 

@@ -2,12 +2,11 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import { LoginIdCommonController } from "./loginIdCommon.controller";
+
 
 @Component({
     selector: 'login-id',
@@ -65,8 +64,5 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
     }  , 200);
     }
 
-    checkBoxToggled(event: any): void {
-        triStateCheckBoxToggled(event);
-    }
-
+   
 }

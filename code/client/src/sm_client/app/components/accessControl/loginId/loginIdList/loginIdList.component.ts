@@ -242,46 +242,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-
-        // let mr: any = {
-        //     "location": "after",
-        //     "widget":   "dxButton",
-        //     "options":  {
-        //         "hint":    this.vari[0].REFRESH,
-        //         "icon":    "refresh",
-        //         "onClick": () => {
-        //             this.refreshList();
-        //         }
-        //     }
-        // };
-                // gridConfig.toolbar.items.push(mr);
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
 
         
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.loginIdListGridContainer, this.loginIdListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-
-        //     let mr = {
-        //         "location": "after",
-        //         "widget":   "dxButton",
-        //         "options":  {
-        //             "hint":    this.vari[0].REFRESH,
-        //             "icon":    "refresh",
-        //             "onClick": () => {
-        //                 this.refreshList();
-        //             }
-        //         }
-        //     };
-        //     e.toolbarOptions.items.push(mr);
-
-        //     // Add pivot grid button
-        //     this.findFormLoaded = {};
-        //     activatePivotGrid(e, this.vari[0], this.findFormLoaded, this.pivotGridContainer);
-
-        //     this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.loginIdGridData,[])
-
-        // };
 
         return gridConfig;
     }

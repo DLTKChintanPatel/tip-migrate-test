@@ -44,6 +44,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     allBusinessUnitGridCanEdit: boolean;
     customerNumberMRUValues: string[];
     isScreenReadOnly: boolean;
+    allowEditMode: boolean;
 
     @ViewChild(GridComponent) currentBusinessUnitAuditTrailDataGrid: GridComponent;
     @ViewChild(GridComponent) allBusinessUnitDataGrid: GridComponent;
@@ -80,7 +81,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         super("currentBusinessUnit", loginIdService, domain, tipSharedService);
 
         tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.loginIdService.returnLanguage();
         });
 
         super.activate();
@@ -101,11 +102,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             }
         })
 
-        this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
-            if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
-                this.loadLoginIdDetails();
-            }
-        })
     }
 
     ngAfterViewInit(): void {
@@ -113,7 +109,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         this.currentBusinessUnitAuditTrailListGridHelper = new GridHelper(this.tipSharedService.dataService, this.currentBusinessUnitAuditTrailListGridContainer,
              this.currentBusinessUnitAuditTrailListGenericName, this.currentBusinessUnitAuditTrailDataGrid.getGridInstance());
         
-        this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.dataService,this.allBusinessUnitListGridContainer, this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid.getGridInstance());
+        this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.dataService,this.allBusinessUnitListGridContainer,
+             this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid.getGridInstance());
        
     }
 
@@ -122,7 +119,9 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     initiate() {
-
+        this.allowEditMode = true;
+        this.currentBusinessUnitAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER;
+        this.currentBusinessUnitAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME;
         this.setMenuItemAccess("ACtsAccessControlPrivileges319");
         if (this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0) {
             this.isScreenReadOnly = false;
@@ -138,8 +137,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     currentBusinessUnitAuditTrail() {
         if (this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.currentBusinessUnitAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER;
-            this.currentBusinessUnitAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME;
             this.currentBusinessUnitAuditTrailGridCanEdit = false;
             this.currentBusinessUnitAuditTrailGridData = [];
             this.qyeryButton = false;
@@ -192,10 +189,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         return gridConfig;
     }
 
-    changeWorkShift() {
-
-    }
-
     currentBusinessUnitDataChanged() {
         if (!this.domain.currentBusinessUnitDetail.businessUnit) {
             let newCurrentBusinessUnit = this.createNewBusinessUnit();
@@ -206,8 +199,11 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             }
             this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;
         }
-        this.domain.currentBusinessUnitDataModified = true;
-        this.dataModified();
+        if(this.allowEditMode) {
+            this.domain.currentBusinessUnitDataModified = true;
+            this.dataModified();
+        }
+        this.allowEditMode = true;
     }
 
     commentTextUpdated() {
@@ -217,8 +213,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     allBusinessUnit() {
         this.allBusinessUnitGridCanEdit = false;
-        this.allBusinessUnitListGridContainer = this.enums.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        this.allBusinessUnitListGridGenericName = this.enums.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME;
+        this.allBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER;
+        this.allBusinessUnitListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME;
         this.allBusinessUnitGridData = [];
         this.allBusinessUnitGridConfig = this.getAllBusinessUnitGridConfig();
 
@@ -342,14 +338,16 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         } else {
             this.currentBusinessUnitDataChanged();
         }
+        this.allowEditMode = true;
     }
 
     textBoxValueChanged(e: any) {
-        if(this.domain.currentBusinessUnitDetail.allowBuAccessValue === e.value) {
-            return;
-        }
-        this.buAccessChange(e);
+       let key = e.element.id;
+       if(this.domain.currentBusinessUnitDetail[key] == e.value) {
+          this.allowEditMode = false;
+       }
     }
+
 
 
 }

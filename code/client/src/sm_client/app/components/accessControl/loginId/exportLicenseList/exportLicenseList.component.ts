@@ -66,16 +66,6 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
 
         this.getExportLicenseList();
         this.activate();
-
-        // if ( this.vari ) {
-        //     this.exportLicenseListGridConfig = this.listGetGridConfig( ); to do
-        // } else {
-        //     $scope.$on( 'LANGUAGE_READY', function () {
-        //         this.vari = this.dataService.returnLanguage();
-        //         this.exportLicenseListGridConfig = this.listGetGridConfig( this );
-        //     } );
-        // }
-
        
     }
 

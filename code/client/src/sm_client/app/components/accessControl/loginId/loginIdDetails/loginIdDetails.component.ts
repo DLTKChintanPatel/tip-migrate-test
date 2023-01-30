@@ -163,7 +163,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
 
     initiate() : void {
-     
         this.isScreenReadOnly = false;
         this.setMenuItemAccess("ACtsFormView319");
         if (this.userData.menuAccessMap.ACtsAccessControlPrivileges319 && this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E") {
@@ -224,9 +223,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.dataModified();
     }
 
-    test() {
-      
-    }
 
     countryCodeDataChanged() {
         this.domain.countryCodeDataModified = true;
@@ -645,7 +641,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     textBoxValueChange(e: any) {
-        console.log(e);
         let key = e.element.id;
         if(lodash.get(this.domain.currentSelectedLoginIdDetail,key) != e.value) {
             this.loginIdDataChenged();
