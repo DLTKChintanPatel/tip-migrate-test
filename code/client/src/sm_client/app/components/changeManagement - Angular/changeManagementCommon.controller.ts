@@ -3,14 +3,10 @@ import lodash from "lodash";
 import DataService from "../../common/dataservice/dataService";
 import $log from 'hlog'
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
-import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
-import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { NotificationService } from "../../common/notification/notification.svc";
@@ -26,7 +22,12 @@ import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/ti
 import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { isNullOrEmpty } from "../../utils/objectUtils";
+import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
+import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
+import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
+import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -281,12 +282,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
         if (cmRecord) {
             let allDateFields = this.getAllDateFieldsOfCmRecord();
             allDateFields.forEach(dateField => {
-                cmRecord[dateField] = cmRecord[dateField] ? this.frmtDateToDate(cmRecord[dateField]) : null;
+                cmRecord[dateField] = cmRecord[dateField] ? frmtDateToDate(cmRecord[dateField]) : null;
             });
         }
-    }
-    frmtDateToDate(arg0: any): any {
-        throw new Error("Method not implemented.");
     }
 
     resetCmRecordTextAttachmentEditFlags(cmRecord) {
@@ -1733,5 +1731,13 @@ export class ChangemanagementCommonController extends BaseComponentController {
         //     .filter(item => selectedCmType.includes(item.cmType))
         //     .map(item => item.cmRptType);
         // return reportTypeRelListForCurCm; TO-DO
+    }
+
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            dataGrid.pageIndex(pageIndex);
+        }
     }
 }

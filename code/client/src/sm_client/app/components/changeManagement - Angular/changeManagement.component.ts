@@ -16,10 +16,10 @@ import { isNullOrEmpty } from "../../utils/objectUtils";
 import { DmDocumentFindFormComponent } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { MfgPlanFindFormComponent } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
-import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
 @Component({
     selector: 'change-management',
     templateUrl: './changeManagement.html'
@@ -62,8 +62,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
-        this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
+        // this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
+        // this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
     }
 
     drilldownAssignedTo() {

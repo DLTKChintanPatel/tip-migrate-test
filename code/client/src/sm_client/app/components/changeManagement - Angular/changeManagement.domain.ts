@@ -9,6 +9,7 @@ import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
+import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 
 export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
@@ -19,16 +20,16 @@ export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MA
     })
 export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any> implements DomainInterface {
     userData: any;
-    currentGridResults: TempEmptyModel[];
-    originalCmGridData: TempEmptyModel[];
-    selectedCmListRow: TempEmptyModel;
-    allSelectedCmListRows: TempEmptyModel[];
+    currentGridResults: CmListResultDTO[];
+    originalCmGridData: CmListResultDTO[];
+    selectedCmListRow: CmListResultDTO;
+    allSelectedCmListRows: CmListResultDTO[];
     currentCmRecordIndex: number;
     query: TempEmptyModel;
     isApqCreating: boolean;
     isApqUpdating: boolean;
-    headerInfo: TempEmptyModel;
-    originalCurrentSelectedRow: TempEmptyModel;
+    headerInfo: CmListResultDTO;
+    originalCurrentSelectedRow: CmListResultDTO;
     apqPwadmin: TempEmptyModel;
     lockedSnInCurrentSession: number;
     currentRecordLockedByOther: boolean;
@@ -179,8 +180,8 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         this.isCmUpdating = value;
     }
 
-    setSelectedListRow(apqRecord: TempEmptyModel) {
-        this.selectedCmListRow = apqRecord;
+    setSelectedListRow(cmRecord: CmListResultDTO) {
+        this.selectedCmListRow = cmRecord;
     }
 
     getSelectedListRow() {
@@ -189,42 +190,42 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
 
     setHeaderInfo(rowData: TempEmptyModel | TempEmptyModel) {
         if ( rowData ) {
-            this.headerInfo.apqnumber = rowData.apqnumber;
-            this.headerInfo.apqStatus = rowData.apqStatus;
-            this.headerInfo.apqWhoResp = rowData.apqWhoResp;
-            this.headerInfo.apqsn = rowData.apqsn;
-            this.headerInfo.apqRev = rowData.apqRev;
+            this.headerInfo.cmnumber = rowData.cmnumber;
+            this.headerInfo.cmStatus = rowData.cmStatus;
+            this.headerInfo.cmWhoResp = rowData.cmWhoResp;
+            this.headerInfo.cmsn = rowData.cmsn;
+            this.headerInfo.cmRev = rowData.cmRev;
             this.headerInfo.revision = rowData.revision;
             this.headerInfo.whoModified = rowData.whoModified;
             this.headerInfo.dateModified = dateToFrmtDateDetailedWithoutAmPm(rowData.dateModified);
-            this.headerInfo.apqSupplier = rowData.apqSupplier;
+            this.headerInfo.cmSupplier = rowData.cmSupplier;
             this.headerInfo.siteCode = rowData.siteCode;
             this.headerInfo.businessUnit = rowData.businessUnit;
-            this.headerInfo.apqPn = rowData.apqPn;
+            this.headerInfo.cmPn = rowData.cmPn;
             this.headerInfo.partDescription = rowData.partDescription;
             this.headerInfo.dueDate = dateToFrmtDateDetailedWithoutAmPm(rowData.dueDate);
-            this.headerInfo.apqExtension  = dateToFrmtDateDetailedWithoutAmPm(rowData.apqExtension);
+            this.headerInfo.cmExtension  = dateToFrmtDateDetailedWithoutAmPm(rowData.cmExtension);
         } else {
             this.clearHeaderInfo();
         }
     }
 
     clearHeaderInfo() {
-        this.headerInfo.apqnumber = null;
-        this.headerInfo.apqStatus = null;
-        this.headerInfo.apqWhoResp = null;
-        this.headerInfo.apqsn = null;
-        this.headerInfo.apqRev = null;
+        this.headerInfo.cmnumber = null;
+        this.headerInfo.cmStatus = null;
+        this.headerInfo.cmWhoResp = null;
+        this.headerInfo.cmsn = null;
+        this.headerInfo.cmRev = null;
         this.headerInfo.revision = null;
         this.headerInfo.whoModified = null;
         this.headerInfo.dateModified = null;
-        this.headerInfo.apqSupplier = null;
+        this.headerInfo.cmSupplier = null;
         this.headerInfo.siteCode = null;
         this.headerInfo.businessUnit = null;
-        this.headerInfo.hasTaskPlan = false;
+        //this.headerInfo.hasTaskPlan = false; What is for cmTask?
     }
 
-    setOriginalCurrentSelectedRow(record: TempEmptyModel) {
+    setOriginalCurrentSelectedRow(record: CmListResultDTO) {
         this.originalCurrentSelectedRow = record;
     }
 

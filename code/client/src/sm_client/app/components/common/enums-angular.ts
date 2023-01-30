@@ -865,6 +865,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+    
+    // Change Management.
+    CHANGE_MANAGEMENT_LIST_GRID_CONTAINER = "changeManagementGridContainer",
+    CHANGE_MANAGEMENT_LIST_GRID_GENERIC_NAME = "changeManagementGridGenericName",
+
 
     //TM Skill Level
     TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
