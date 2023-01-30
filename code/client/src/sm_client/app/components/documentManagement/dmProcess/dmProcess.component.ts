@@ -7,7 +7,7 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
 import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
@@ -17,7 +17,6 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { copyProperties, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
-import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -33,7 +32,12 @@ import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/da
 import { DmCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateRequestDTO.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { DmAttachmentToRiLinkRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmAttachmentToRiLinkRequestDTO.model";
-
+import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
+import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
+import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
+import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -71,7 +75,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     dmTypeListGridConfig: TipGridConfig<DmType>;
     dmTypeListGridData: DmType[] = [];
     inputElem: any = null;
-    pwAdmin: DmPwadmin;
     isObsoleteFlag: boolean;
     dmDocumentToKeywordList: DmDocumentToKeyword[];
     documentObsoleteCommentModel: string;
@@ -85,7 +88,14 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     dmAttachGridData: AttachmentUploadDTO[];
     dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
     createUpdated: boolean;
-    
+    loginIdFindFormField: string;
+    reassign: {"loginId": string, "emailId": string};
+    loginIdContainer: string;
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdResolveFunc: (loginId: string) => any;
+    assignToTemp: string;
+    goToApprovals: boolean;
+    screenIsViewOnly: boolean;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, private notificationService: NotificationService) {
@@ -102,9 +112,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.allAttachmentBarComponents = [];
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
-        let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
+        let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
         if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
-            isReadOnlyScreen = ( this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true );
+            isReadOnlyScreen = (this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true);
         }
         this.domain.setScreenViewOnly(isReadOnlyScreen);
         if (!this.domain.getPwadmin() || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.documentmanagement.dmprocess")) {
@@ -133,7 +143,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         };
 
         this.dmProcessService.getDmPwAdmin(params)
-            .subscribe( data => {
+            .subscribe(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -141,7 +151,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.domain.setPwadmin(data.dmPwadmin);
                     this.pwAdmin = this.domain.getPwadmin();
                 }
-            } );
+            });
     }
 
     getUserHasViewAccess(): boolean {
@@ -445,18 +455,18 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     selectFiles(): void {
         this.attachedDocuments = [];
         this.documentNames = [];
-        if ( this.inputElem == null ) {
-            this.inputElem = document.createElement( "INPUT" );
-            this.inputElem.setAttribute( "type", "file" );
-            this.inputElem.setAttribute( "ng-model", "file" );
-            this.inputElem.setAttribute( "multiple", "true" );
-            this.inputElem.addEventListener( 'change', (evt: Event) => {
+        if (this.inputElem == null) {
+            this.inputElem = document.createElement("INPUT");
+            this.inputElem.setAttribute("type", "file");
+            this.inputElem.setAttribute("ng-model", "file");
+            this.inputElem.setAttribute("multiple", "true");
+            this.inputElem.addEventListener('change', (evt: Event) => {
                 let selectedFiles: FileList = (evt.target as HTMLInputElement).files;
                 this.fileRefList = selectedFiles;
                 this.loadFileNames();
                 this.validateDocument();
                 (evt.target as HTMLInputElement).value = null; 
-            }, false );
+            }, false);
         }
         this.inputElem.click();
     }
@@ -480,10 +490,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     uploadFileChecks (): void {
-        if ( !this.fileRefList ) {
+        if (!this.fileRefList) {
             return;
         }
-        if ( this.fileRefList.length > 0 ) {
+        if (this.fileRefList.length > 0) {
             this.disableSubmitBtn = false;
             let preparedFilePromises = [];
             for (let i = 0; i < this.fileRefList.length; i++) {
@@ -520,7 +530,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
         return upload(start, end, temp_end, content, uploading_file).then(content => {
             attachmentUploadDTO.document = window.btoa(content);
-            this.attachedDocuments.push( attachmentUploadDTO );
+            this.attachedDocuments.push(attachmentUploadDTO);
             this.documentNames.push(attachmentUploadDTO.filename);
             return;
         });
@@ -724,7 +734,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         }
                     });
                 } else {
-                    this.showUploadErrorMessage(errorUploadingFiles);
+                    this.showUploadErrorMessage();
                 }
             });
         }
@@ -864,55 +874,49 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return columns;
     }
 
-    openAuthorFindForm() {
+    openAuthorFindForm(): void {
         if (this.createDm.type.autoAssignDocAuthor != "T") {
-            this.timeout(() => {
-                openLoginIdFindForm(this, false);
-                showModal( '#loginIdQuery' ).modal( 'show' );
-                this.loginIdFindForm = "author";
-            }, 0);
+            this.domain.loginIdFindForm.loadComponent().then(element => element.showFindForm());
+            this.loginIdFindFormField = "author";
         }
     }
 
-    loginIdFindFormGridClickOK(rows) {
-        showModal( '#loginIdQuery' ).modal( 'hide' );
-        if (this.loginIdFindForm == "author") {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        hideModal('#loginIdQuery');
+        if (this.loginIdFindFormField == "author") {
             this.createDm.docAuthor = rows[0].loginId;
             this.createMultipleModified();
-        } else if ( this.loginIdFindForm == "owner" ) {
+        } else if (this.loginIdFindFormField == "owner") {
             this.createDm.owner = rows[0].loginId;
             this.createMultipleModified();
-        } else if (this.loginIdFindForm == "email") {
+        } else if (this.loginIdFindFormField == "email") {
             this.reassign.emailId = rows[0].loginId;
-        } else if (this.loginIdFindForm == "sub") {
-            this.dmSubscriptionGridData[this.subIndex].loginId = rows[0].loginId;
-            this.dmSubscriptionGridData[this.subIndex].departmentNumber = rows[0].deptNum;
-            this.dmSubscriptionGridData[this.subIndex].firstName = rows[0].firstName;
-            this.dmSubscriptionGridData[this.subIndex].lastName = rows[0].lastName;
-            this.dmSubscriptionGridData[this.subIndex].phone = rows[0].phone;
-            this.dmSubscriptionGridData[this.subIndex].email = rows[0].email;
-            let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
-            dataGrid.selectRowsByIndexes(this.subIndex);
-            this.subEdited = true;
-        }
+        } 
+        // else if (this.loginIdFindFormField == "sub") {
+        //     this.dmSubscriptionGridData[this.subIndex].loginId = rows[0].loginId;
+        //     this.dmSubscriptionGridData[this.subIndex].departmentNumber = rows[0].deptNum;
+        //     this.dmSubscriptionGridData[this.subIndex].firstName = rows[0].firstName;
+        //     this.dmSubscriptionGridData[this.subIndex].lastName = rows[0].lastName;
+        //     this.dmSubscriptionGridData[this.subIndex].phone = rows[0].phone;
+        //     this.dmSubscriptionGridData[this.subIndex].email = rows[0].email;
+        //     let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
+        //     dataGrid.selectRowsByIndexes(this.subIndex);
+        //     this.subEdited = true;
+        // }
     }
 
-    openAutoFillOwnerFindForm() {
+    openAutoFillOwnerFindForm(): void {
         if (this.createDm.type.autoAssignDocOwner == null) {
-            this.domain.findFormLoaded.tiploginidfindform = true;
-            this.timeout(() => {
-                openLoginIdFindForm(this, false);
-                showModal( '#loginIdQuery' ).modal( 'show' );
-                this.loginIdFindForm = "owner";
-            }, 0);
+            this.domain.loginIdFindForm.loadComponent().then(element => element.showFindForm());
+            this.loginIdFindFormField = "owner";
         }
     }
 
-    processDm(loginId?: string, isUpdateButtonClicked: boolean = false) {
+    processDm(loginId?: string, isUpdateButtonClicked: boolean = false): void {
         if (isUpdateButtonClicked) {
             this.dmProcessValid.childCheckConfirmed = true;
         }
-        let params = {
+        let params: DmDocumentRequestDTO = {
             "businessUnit":            this.userData.businessUnit,
             "dmsn":                    this.domain.dmData.dmRecord.dmsn,
             "dmStatus":                this.domain.dmData.dmRecord.dmStatus,
@@ -923,112 +927,97 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             "childCheckConfirmed":     this.dmProcessValid.childCheckConfirmed,
             "assignTo":                loginId
         };
-        this.dataService.documentProcessToNextStatus(params).then(data => {
-            if (data.data.message) {
-                if (data.data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT") {
-                    this.warningMessage = this.vari[0].NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT;
-                    showModal("#warningMessDm").modal("show");
-                } else if (data.data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
-                    this.messageDialogBoxService.show("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            //bypass secondary warning and reprocess
-                            showModal('#warningMessYesNoDm').modal('hide');
+        this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
+            if (data.message) {
+                if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT") {
+                    this.showWarningMessage("NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT");
+                } else if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
+                    this.messageDialogBoxService.show("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.dmProcessValid.byPassSecondary = true;
                             this.processDm();
                         } else {
-                            showModal('#warningMessYesNoDm').modal('hide');
                             this.dmProcessValid = {};
                         }
                     });
-                } else if (data.data.message == "ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN") {
-                    this.messageDialogBoxService.show("ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            //bypass secondary warning and reprocess
-                            showModal('#warningMessYesNoDm').modal('hide');
+                } else if (data.message == "ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN") {
+                    this.messageDialogBoxService.show("ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.dmProcessValid.childCheckConfirmed = true;
                             this.processDm();
                         } else {
-                            showModal('#warningMessYesNoDm').modal('hide');
                             this.dmProcessValid = {};
                         }
                     });
-                } else if (data.data.message == "ALL_RECORDS_MUST_BE_APPROVED") {
-                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
-                    showModal("#warningMessDm").modal("show");
-                } else if (data.data.message == "CHILD_DOCS_NOT_READY_FOR_RELEASE") {
-                    this.warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
+                } else if (data.message == "ALL_RECORDS_MUST_BE_APPROVED") {
+                    this.showWarningMessage("ALL_RECORDS_MUST_BE_APPROVED");
+                } else if (data.message == "CHILD_DOCS_NOT_READY_FOR_RELEASE") {
+                    let warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
                     //fill in child docs
                     let childDocsFailureList = [];
-                    for (var i = 0;i < data.data.childDocsFailures.length;i++) {
-                        childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
+                    for (var i = 0;i < data.childDocsFailures.length;i++) {
+                        childDocsFailureList.push(data.childDocsFailures[i].childDmsn);
                     }
-                    this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
-                    showModal("#warningMessDm").modal("show");
-                } else if (data.data.message == "UPDATE_OWNED_CHILD_DOCUMENTS_WARN") {
-                    this.messageDialogBoxService.show("UPDATE_OWNED_CHILD_DOCUMENTS_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            //bypass secondary warning and reprocess
-                            showModal('#warningMessYesNoDm').modal('hide');
+                    warningMessage = warningMessage.replace("%1%", childDocsFailureList);
+                    this.showWarningMessage(warningMessage);
+                } else if (data.message == "UPDATE_OWNED_CHILD_DOCUMENTS_WARN") {
+                    this.messageDialogBoxService.show("UPDATE_OWNED_CHILD_DOCUMENTS_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.dmProcessValid.byPassUpdateChild = "F";
                             this.processDm();
                         } else {
-                            showModal('#warningMessYesNoDm').modal('hide');
                             this.dmProcessValid.byPassUpdateChild = "T";
                             this.processDm();
                         }
                     });
-                } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_WARN") {
-                    this.messageDialogBoxService.show("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                } else if (data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_WARN") {
+                    this.messageDialogBoxService.show("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
                             //bypass secondary warning and reprocess
                             //Use system calculated date
-                            showModal('#warningMessYesNoDm').modal('hide');
                             this.dmProcessValid.useSystemCalculatedDate = "T";
                             this.processDm();
                         } else {
                             //Use the date entered by user
-                            showModal('#warningMessYesNoDm').modal('hide');
                             this.dmProcessValid.useSystemCalculatedDate = "F";
                             this.processDm();
                         }
                     });
-                } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_ERROR") {
-                    this.warningMessage = this.vari[0].DATE_PERIODIC_DOCUMENT_REVIEW_ERROR;
-                    showModal("#warningMessDm").modal("show");
-                } else if (data.data.message == "ASSIGN_LOGIN") {
-                    this.forceLoginIdOpen(data.data.loginIdList).then(loginId => {
+                } else if (data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_ERROR") {
+                    this.showWarningMessage("DATE_PERIODIC_DOCUMENT_REVIEW_ERROR");
+                } else if (data.message == "ASSIGN_LOGIN") {
+                    this.forceLoginIdOpen(data.loginIdList).then(loginId => {
                         this.processDm(loginId);
                     });
                 } else {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    showModal("#warningMessDm").modal("show");
+                    this.showWarningMessage(data.message);
                 }
             } else {
                 this.dmProcessValid = {};
                 //set approvals if processing to WA
-                if (data.data.dmApprGroup && data.data.dmApprGroup.length > 0) {
-                    this.domain.dmData.approvals = data.data.dmApprGroup;
+                if (data.dmApprGroup && data.dmApprGroup.length > 0) {
+                    this.domain.dmData.approvals = data.dmApprGroup;
                 }
-                if (data.data.dmNotifications && data.data.dmNotifications.length > 0) {
-                    this.domain.dmData.dmNotoficationsList = data.data.dmNotifications;
+                if (data.dmNotifications && data.dmNotifications.length > 0) {
+                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
                 }
                 //set new dmRecord
-                this.domain.dmData.dmRecord = lodash.cloneDeep(data.data.dmDocument);
+                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
                 if (this.domain.dmData.dmRecord) {
-                    this.domain.dmData.childDocs = data.data.childDocs;
+                    this.domain.dmData.childDocs = data.childDocs;
                     //reset domain copy
                     this.domain.makeDmCopy();
 
                     //show the failed children processed
-                    if (data.data.childDocsFailures != null && data.data.childDocsFailures.length > 0) {
+                    if (data.childDocsFailures != null && data.childDocsFailures.length > 0) {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
-                        for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push("\n" + data.data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.data.childDocsFailures[i].childErrMsg));
+                        for (var i = 0;i < data.childDocsFailures.length; i++) {
+                            childDocsFailureList.push("\n" + data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.childDocsFailures[i].childErrMsg));
                         }
-                        this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
-                        this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
-                        showModal("#warningMessDm").modal("show");
+                        let warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                        warningMessage = warningMessage.replace("%1%", childDocsFailureList.toString());
+                        this.showWarningMessage(warningMessage);
                     }
 
                     // updating dmList grid
@@ -1048,19 +1037,19 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     if (this.domain.dmData.dmRecord.parentDocument === "T") {
                         if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
                             let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
-                            let params = {
+                            let params: DmLoadProcessedChildDocumentsRequestDTO = {
                                 'childDocSns':  childDocSns,
                                 "businessUnit": this.userData.businessUnit,
                             };
-                            this.dataService.documentLoadProcessedChildDocuments(params).then((data) => {
-                                if (data.data.message) {
+                            this.dmProcessService.documentLoadProcessedChildDocuments(params).subscribe((data) => {
+                                if (data.message) {
                                     this.showWarningMessage(data.message);
                                 } else {
-                                    if (data.data.childDocs) {
-                                        let childDocs = data.data.childDocs;
+                                    if (data.childDocs) {
+                                        let childDocs = data.childDocs;
                                         for (var i = 0; i < childDocs.length; i++) {
                                             let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
-                                            if (index >= 0 ) {
+                                            if (index >= 0) {
                                                 this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], childDocs[i]);
                                             }
 
@@ -1077,64 +1066,61 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                        this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-                        this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-                        this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-                        this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmreleaseddocument', {});
                     }
                 } else {
-                    this.warningMessage = this.vari[0].UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR;
-                    showModal("#warningMessDm").modal("show");
+                    this.showWarningMessage("UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR");
                 }
             }
         });
     }
 
-    forceLoginIdOpen(loginList) {
-        this.domain.loginIdDefer = this.$q.defer();
+    forceLoginIdOpen(loginList: GApprGroupsToLoginRel[]): Promise<string> {
         this.loginIdContainer = 'dmProcessLoginIdContainer';
         if (!this.loginIdGridConfig) {
             this.loginIdGridConfig = this.getLoginIdGridConfig();
         }
         this.domain.loginIdGridData = loginList;
-        showModal( '#forceLoginIdModal' ).modal( 'show' );
-        return this.domain.loginIdDefer.promise;
+        showModal('#forceLoginIdModal');
+        return new Promise<string>(resolve => this.loginIdResolveFunc = resolve);
     }
 
-    getLoginIdGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
+    getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
+        gridConfig.columns = this.getLoginIdGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
+        gridConfig.onContentReady = (e) => {
             if (this.domain.loginIdGridData.length > 0) {
-                $log.info( 'onContentReady', e );
+                $log.info('onContentReady', e);
                 superOnContentReady(e);
-                let dataGrid = getGridInstance( this.loginIdContainer );
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.setData(e.component.getSelectedRowsData()[0]);
                 } else {
-                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                    this.setData(e.component.getSelectedRowsData()[0]);
                 }
             }
         };
         gridConfig.paging = {
             "pageSize": 10
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick getLoginIdGridConfig', e );
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setData( e.data );
+                this.setData(e.data);
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -1142,72 +1128,72 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return gridConfig;
     }
 
-    getLoginIdGridColumns(lang) {
-        let columns = [
+    getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang.APPROVAL_GROUP
+                "caption":   lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID
+                "caption":   lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME
+                "caption":   lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang.LAST_NAME
+                "caption":   lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
-                "caption":   lang.DATE_MODIFIED
+                "caption":   lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.WHO_MODIFIED
+                "caption":   lang["WHO_MODIFIED"]
             }
 
         ];
         return columns;
     }
 
-    setData ( data ) {
-        if ( data ) {
+    setData (data: GApprGroupsToLoginRel): void {
+        if (data) {
             this.assignToTemp = data.loginid;
         }
     }
 
-    forceLoginIdModalClickCancel() {
+    forceLoginIdModalClickCancel(): void {
         //do nothing else for now this might be disabled in the future - rjs
-        showModal( '#forceLoginIdModal' ).modal( 'hide' );
+        hideModal('#forceLoginIdModal');
     }
 
-    forceLoginIdModalClickOk() {
-        let dataGrid = getGridInstance( this.loginIdContainer );
+    forceLoginIdModalClickOk(): void {
+        let dataGrid = this.loginIdGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.assignToTemp = selectedRows[0].loginid;
-        showModal( '#forceLoginIdModal' ).modal( 'hide' );
+        hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.domain.loginIdDefer.resolve(this.assignToTemp);
+        this.loginIdResolveFunc(this.assignToTemp);
     }
 
-    processDisable() {
+    processDisable(): boolean {
         let disable = false;
-        if ( this.domain.lockedByOther ) {
+        if (this.domain.lockedByOther) {
             disable = true;
         } else if (this.domain.sName.indexOf('.dmlist') > -1) {
             disable = true;
@@ -1243,7 +1229,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
-    updateDisable() {
+    updateDisable(): boolean {
         let disable = false;
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
             disable = true;
@@ -1262,59 +1248,49 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
-    disObsoleteBtn(disFlag) {
-        if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'F') || disFlag) {
-            this.domain.obsoleteDis = true;
-        } else if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'T') && !disFlag) {
-            this.domain.obsoleteDis = false;
-        }
-    }
-
-    hasTypeEditAccess() {
+    hasTypeEditAccess(): boolean {
         return this.domain.dmData.dmType && this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode);
     }
 
     // isEditingRecord () {
-    //     return ( this.domain.dmResults && ( this.domain.dmCreating ) );
+    //     return (this.domain.dmResults && (this.domain.dmCreating));
     // }
 
-    allowPrev () {
-        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex > 0 );
+    allowPrev(): boolean {
+        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex > 0);
     }
 
-    allowNext () {
-        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < ( this.domain.getCurrentGridResults().length - 1 ) );
+    allowNext(): boolean {
+        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < (this.domain.getCurrentGridResults().length - 1));
     }
 
-    prevRecord () {
+    prevRecord(): void {
         this.domain.currentDmRecordIndex--;
         this.selectDMGridRow(this.domain.currentDmRecordIndex);
     }
 
-    nextRecord () {
+    nextRecord(): void {
         this.domain.currentDmRecordIndex++;
         this.selectDMGridRow(this.domain.currentDmRecordIndex);
     }
 
-    firstRecord () {
+    firstRecord(): void {
         this.domain.currentDmRecordIndex = 0;
         this.selectDMGridRow(this.domain.currentDmRecordIndex);
     }
 
-    lastRecord () {
+    lastRecord(): void {
         this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
         this.selectDMGridRow(this.domain.currentDmRecordIndex);
     }
 
-    selectDMGridRow ( index ) {
+    selectDMGridRow(index: number): void {
         this.domain.currentDmRecordIndex = index;
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
     }
 
-    listGridSelect(rowData, nav, override, ignoreRowDataUse = false) {
+    listGridSelect(rowData: DmDocument, nav: boolean, override: boolean, ignoreRowDataUse = false): void {
         $log.info('listGridSelect', rowData);
-        // let defer = $.Deferred();
-        // let promise = defer.promise();
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
             let self = this;
@@ -1326,80 +1302,54 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             }
             self.domain.clearDmData();
 
-            let request = {
+            let request: DmRecordGetRequestDTO = {
                 "dmsn":         rowData.dmsn,
                 "rowBu":        rowData.businessUnit,
                 "businessUnit": self.userData.businessUnit,
                 "loginId":      self.userData.loginId,
                 "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
-            this.dataService.getDmRecord(request)
-                .then(data => {
-                    if (data.data.message && data.data.messageType === 'WARNING' && ignoreRowDataUse) {
+            this.dmProcessService.getDmRecord(request)
+                .subscribe(data => {
+                    if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
-                        this.uiRouter.stateService.go( 'app.dashboard');
+                        this.uiRouter.stateService.go('app.dashboard');
                         return;
-                    } else if (!data.data.message || data.data.messageType === 'INFO' || data.data.messageType === 'WARNING') {
-                        if (data.data.messageType === 'INFO') {
+                    } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
+                        if (data.messageType === 'INFO') {
                             this.domain.screenViewOnly = true;
-                            // this.okAction = () => { showModal('#warningMessDm').modal('hide'); };
-                            // this.warningMessage = data.data.message;
-                            // showModal('#warningMessDm').modal('show');
                             this.showWarningMessage(data.message);
                         } else {
-                            this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
+                            this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
                         }
-                        self.domain.setDmData(data.data);
-                        // defer.resolve();
+                        self.domain.setDmData(data);
                         if (nav) {
-                            // if (data.data.dmRecord.dmStatus == "WE") {
-                            this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                            // } else if (data.data.dmRecord.dmStatus == "WA") {
-                            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-                            // } else if (data.data.dmRecord.dmStatus == "WR") {
-                            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-                            // } else if (data.data.dmRecord.dmStatus == "REL") {
-                            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-                            // } else {
-                            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                            // }
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
                         }
                         if (this.goToApprovals) {
-                            this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
                         } else {
-                            this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         }
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
-            // defer.resolve();
-            // if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-            this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-            // } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-            // } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-            // } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-            // } else {
-            //     this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-            // }
+            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
         }
-        // return promise;
     }
 
-    unlockDm() {
+    unlockDm(): void {
         //use copy data to ensure that the old record gets unlocked when creating new
         if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly) {
-            let request = {
+            let request: DmRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "dmsn":         this.domain.copyDmData.dmRecord.dmsn
             };
-            this.dataService.unlockDocument(request)
-                .then(data => {
-                    if (data.data.message && data.data.message != 'Lock has been removed') {
-                        let warningMessage = data.data.message;
+            this.dmProcessService.unlockDocument(request)
+                .subscribe(data => {
+                    if (data.message && data.message != 'Lock has been removed') {
+                        let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -1407,106 +1357,27 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    unlockDocument(cleanup, hideLoadPanel) {
+    unlockDocument(cleanup: boolean): void {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
-            let params = {
+            let params: DmRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "dmsn":         this.domain.dmData.dmRecord.dmsn
             };
             $log.info('params: ' + params);
-            this.dataService.unlockDocument(params, cleanup, hideLoadPanel);
+            this.dmProcessService.unlockDocument(params, cleanup);
             this.updateLockStatus(0, false);
         }
     }
 
-    lockDm(lockSn) {
-        if (lockSn) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "DM"
-            };
-            return this.dataService.lockRecord(params).then( result => {
-                if (result && result.data && result.data.lockStatus) {
-                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
-                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    return this.updateRecordLockWithNewSession("DM", lockSn).then(() => {
-                                        return result.data.lockStatus;
-                                    });
-                                } else {
-                                    this.updateLockStatus(0, true);
-                                }
-                                return result.data.lockStatus;
-                            });
-                        } else {
-                            this.updateLockStatus(lockSn, false);
-                        }
-                    } else {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                        this.updateLockStatus(0, true);
-                    }
-                    return result.data.lockStatus;
-                }
-
-                return null;
-            });
-        }
-    }
-
-    checkRecordLockStatus(dmsn) {
-        this.domain.lockedByOther = false;
-        this.domain.recordLockStatusMessage = "";
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       dmsn,
-            "moduleCode":   "DM"
-        };
-        return this.dataService.recordLockStatus(params).then( result => {
-            if (result && result.data) {
-                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                    this.updateLockStatus(0, true);
-                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                    if (result.data.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return this.updateRecordLockWithNewSession("DM", dmsn).then(() => {
-                                    return result.data;
-                                });
-                            } else {
-                                this.updateLockStatus(0, true);
-                            }
-                            return result.data;
-                        });
-                    } else {
-                        this.updateLockStatus(dmsn, false);
-                    }
-                } else {
-                    this.domain.recordLockStatusMessage = '';
-                    this.updateLockStatus(0, false);
-                }
-                return result.data;
-            }
-
-            return null;
-        });
-    }
-
-    onNotificationArrived(data) {
-        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+    onNotificationArrived(data: RecordLockStatusDTO, setScreenViewOnlyMethod: Function): void {
+        if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.domain.screenViewOnly = true;
             this.screenIsViewOnly = true;
-            if (this.setScreenViewOnly) {
-                this.setScreenViewOnly();
+            if (setScreenViewOnlyMethod) {
+                setScreenViewOnlyMethod();
             }
-            let message = this.generateRecordLockInfoMessage(data);
+            let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1521,7 +1392,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 "handleLockInOtherSession": () => {
                     this.domain.screenViewOnly = true;
                     this.screenIsViewOnly = true;
-                    this.setScreenViewOnly(true);
+                    if (setScreenViewOnlyMethod) {
+                        setScreenViewOnlyMethod(true);
+                    }
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -1529,7 +1402,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    subscribeRecordLockUpdate(record) {
+    subscribeRecordLockUpdate(record: DmDocument): void {
         if (this.notificationService) {
             if (record && record.dmsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -1539,9 +1412,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    disallowReverse() {
+    disallowReverse(): boolean {
         //defaults no record or record edited
-        if ( this.domain.lockedByOther ) {
+        if (this.domain.lockedByOther) {
             return true;
         }
         if (this.domain.sName.indexOf('.dmlist') > -1) {
@@ -1578,23 +1451,23 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return true;
     }
 
-    disallowObsolete() {
-        if ( this.domain.lockedByOther ) {
+    disallowObsolete(): boolean {
+        if (this.domain.lockedByOther) {
             return true;
         }
         if (this.domain.sName.indexOf('.dmlist') > -1) {
             return true;
         }
-        if ( !this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
             return true;
         }
-        if ( this.domain.obsoleteDis ||  this.isRecordObsolete() || !this.hasTypeEditAccess() ) {
+        if (this.domain.obsoleteDis ||  this.isRecordObsolete() || !this.hasTypeEditAccess()) {
             return true;
         }
         return false;
     }
 
-    toggleReverseDm() {
+    toggleReverseDm(): void {
         this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.warningMessage = "";
@@ -1711,11 +1584,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.domain.makeDmCopy();
 
                 if (params.toState == "WE") {
-                    this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
                 } else if (params.toState == "WA") {
-                    this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
                 } else if (params.toState == "WR") {
-                    this.uiRouter.stateService.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
                 }
 
                 this.Scope.$broadcast("SELECTED_ROW_CHANGED");
@@ -1741,7 +1614,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
             return true;
         }
-        if ( this.pwAdmin && this.pwAdmin.alwReassign === "T" ) {
+        if (this.pwAdmin && this.pwAdmin.alwReassign === "T") {
             return false;
         } else {
             return true;
@@ -1769,11 +1642,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         showModal("#reassignCommentsModal").modal("show");
     }
 
-    getDefaultContacts( dmData) {
-        if ( dmData && dmData.suppliers && dmData.suppliers.length > 0 ) {
+    getDefaultContacts(dmData) {
+        if (dmData && dmData.suppliers && dmData.suppliers.length > 0) {
             let params = {
                 "supplier":     dmData.suppliers[0].supplier,
-                "siteCode":     this.isNullOrEmpty( dmData.suppliers[0].siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
+                "siteCode":     this.isNullOrEmpty(dmData.suppliers[0].siteCode) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
                 "businessUnit": dmData.suppliers[0].businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {
@@ -2127,7 +2000,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.timeout(() => {
             this.loginIdFindForm = "sub";
             openLoginIdFindForm(this, false);
-            showModal( '#loginIdQuery' ).modal( 'show' );
+            showModal('#loginIdQuery').modal('show');
         }, 0);
     }
 
@@ -2329,31 +2202,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     showUploadErrorMessage() {
         let message = this.getVariMessage("ERROR_UPLOADING_FILES");
         this.showWarningMessage(message);
-    }
-
-    updateLockStatus(lockSn, lockByOther) {
-        this.domain.lockedDmsn = lockSn;
-        this.domain.lockedByOther = lockByOther;
-    }
-
-    updateRecordLockWithNewSession(moduleCode, lockSn) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
-        };
-
-        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
-            if (data && data.data) {
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.recordLock) {
-                    this.updateLockStatus(data.data.recordLock.lockSn, false);
-                }
-            }
-        });
     }
 
     validateAssignee(isFromEmail) {

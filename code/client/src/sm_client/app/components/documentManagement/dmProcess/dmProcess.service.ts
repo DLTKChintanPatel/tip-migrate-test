@@ -8,6 +8,10 @@ import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAd
 import { DocumentStoredAsType } from "./dmProcessCommon.controller";
 import { DmCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateRequestDTO.model";
 import { DmAttachmentToRiLinkRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmAttachmentToRiLinkRequestDTO.model";
+import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
+import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
+import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -38,6 +42,30 @@ export class DmProcessService {
 
     linkDmAttachmentToRi(request: DmAttachmentToRiLinkRequestDTO) {
         return this.angularDataService.linkDmAttachmentToRi(request).pipe(map(result => result.body));
+    }
+
+    documentProcessToNextStatus(request: DmDocumentRequestDTO) {
+        return this.angularDataService.documentProcessToNextStatus(request).pipe(map(result => result.body));
+    }
+
+    documentLoadProcessedChildDocuments(request: DmLoadProcessedChildDocumentsRequestDTO) {
+        return this.angularDataService.documentLoadProcessedChildDocuments(request).pipe(map(result => result.body));
+    }
+
+    getDmRecord(request: DmRecordGetRequestDTO) {
+        return this.angularDataService.getDmRecord(request).pipe(map(result => result.body));
+    }
+
+    lockRecord(request: RecordLockingRequestDTO) {
+        return this.angularDataService.lockRecord(request).pipe(map(result => result.body));
+    }
+
+    updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
+    }
+
+    unlockDocument(request: DmRecordGetRequestDTO, cleanUp: boolean = false) {
+        return this.angularDataService.unlockDocument(request, false).pipe(map(result => result.body));
     }
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: DocumentStoredAsType, businessUnit: string) {

@@ -601,8 +601,8 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignNc($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
-<tip-login-id-find-form *ngIf="domain.loginIdFindForm.componentLoaded"></tip-login-id-find-form>
-<tip-audit-find-form *ngIf="domain.auditFindForm.componentLoaded" (onOkClicked)="auditFindFormGridClickOK()"></tip-audit-find-form>
-<tip-receiver-find-form *ngIf="domain.receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK()"></tip-receiver-find-form>
+<tip-login-id-find-form *ngIf="domain.loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-audit-find-form *ngIf="domain.auditFindForm.componentLoaded" (onOkClicked)="auditFindFormGridClickOK($event)"></tip-audit-find-form>
+<tip-receiver-find-form *ngIf="domain.receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
 <tip-location-find-form *ngIf="domain.locationFindForm.componentLoaded"></tip-location-find-form>
-<tip-po-number-find-form *ngIf="domain.poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK()"></tip-po-number-find-form>
+<tip-po-number-find-form *ngIf="domain.poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>

@@ -16,6 +16,7 @@ import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { ExtendedDmData } from "./dmProcessCommon.controller";
+import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 
 export type DmDomainEvents = "SELECTED_ROW_CHANGED";
 
@@ -43,7 +44,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     sessionVariables: any;
     gridSettings: any;
-    loginIdGridData: any[];
+    loginIdGridData: GApprGroupsToLoginRel[];
     defaultContacts: any[];
     loginIdDefer: any;
     dmData: ExtendedDmData;
@@ -58,6 +59,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     lockedByOther: boolean;
     lastQuery: any;
     deleteDisable: boolean;
+    sName: string;
+    recordLockStatusMessage: string;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
