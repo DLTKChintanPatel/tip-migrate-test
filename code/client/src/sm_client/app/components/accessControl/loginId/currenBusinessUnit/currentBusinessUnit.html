@@ -8,8 +8,6 @@
                         (focus)="helpModalListener(vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:0')">
                     </div>
                     <div class="col-sm-9 col-md-9">
-                        <!-- <div id="buAccessCheck" dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="buAccessChange()" [(ngModel)]="domain.currentBusinessUnitDetail.allowBuAccessValue"></div> -->
-
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChanged($event)" 
                         (onValueChanged)="buAccessChange($event)"
@@ -54,10 +52,6 @@
                     <label class="wrap-lablel equal-margin" (focus)="helpModalListener(vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED, 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:4')" >{{ vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED }} </label>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.acTraceValue"
-                            (focus)="helpModalListener('AC', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:5')"></div> -->
-
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -72,10 +66,6 @@
                             <label attr.title="{{vari[0].ACCESS_CONTROL}}">AC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.caTraceValue"
-                            (focus)="helpModalListener('CA', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:6')"></div> -->
-
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -89,9 +79,6 @@
                             <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">CA</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.gtTraceValue"
-                            (focus)="helpModalListener('GT', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:7')"></div> -->
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
@@ -109,9 +96,6 @@
                             <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}" >GT</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.ncTraceValue"
-                            (focus)="helpModalListener('NC', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:8')" ></div> -->
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
@@ -129,10 +113,7 @@
                             <label attr.title="{{vari[0].NC}}">NC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.snTraceValue"
-                            (focus)="helpModalListener('SN', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:9')" ></div> -->
-
+                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -150,10 +131,7 @@
                             <label  attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">SN</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.srTraceValue"
-                            (focus)="helpModalListener('SR', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:10')" ></div> -->
-
+                       
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -173,10 +151,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.amTraceValue"
-                            (focus)="helpModalListener('AM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:11')"></div> -->
-
+                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -193,10 +168,7 @@
                             <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}" >AM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.chTraceValue"
-                            (focus)="helpModalListener('CH', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:12')" ></div> -->
-
+                    
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()"  
@@ -211,10 +183,6 @@
                             <label attr.title="{{vari[0].COMPLAINT_HANDLING}}">CH</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.ipTraceValue"
-                            (focus)="helpModalListener('IP', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:13')" ></div>
-
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -231,10 +199,7 @@
                             <label attr.title="{{vari[0].INPROCESS_INSPECTION}}">IP</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.riTraceValue"
-                            (focus)="helpModalListener('RI', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:14')" ></div>
-
+                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -251,10 +216,7 @@
                             <label attr.title="{{vari[0].RECEIVING_INSPECTION}}" >RI</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.dmTraceValue"
-                            (focus)="helpModalListener('DM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:15')" ></div> -->
-
+                    
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -271,10 +233,7 @@
                             <label attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.spcTraceValue"
-                            (focus)="helpModalListener('SPC', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:16')" ></div> -->
-
+                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -295,10 +254,7 @@
                             <label>PS</label>
                         </div>-->
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly || !userData.licenseInfo.sfe'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.sfeTraceValue"
-                            (focus)="helpModalListener('SFE', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:17')"></div> -->
-
+                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -313,10 +269,7 @@
                             <label attr.title="{{vari[0].SHOP_FLOOR_EXECUTION}}" >SFE</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.mdAccessValue"
-                            (focus)="helpModalListener('MD', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:18')"  ></div> -->
-
+                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -331,10 +284,7 @@
                             <label attr.title="{{vari[0].MASTER_DATA}}">MD</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.tmTraceValue"
-                            (focus)="helpModalListener('TM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:19')"></div> -->
-
+                      
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -348,10 +298,7 @@
                             <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">TM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly || !userData.licenseInfo.tcm'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.tcmAccessValue"
-                            (focus)="helpModalListener('TCM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')" ></div> -->
-
+                       
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -366,10 +313,7 @@
                             <label attr.title="{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}" >TCM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly || !userData.licenseInfo.apq'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.apqAccessValue"
-                            (focus)="helpModalListener('APQ', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')" ></div> -->
-
+                    
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -384,10 +328,7 @@
                             <label attr.title="{{vari[0].ADV_PRODUCT_QUALITY}}" >APQ</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly || !userData.licenseInfo.rsk'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.rskAccessValue"
-                            (focus)="helpModalListener('RSK', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')" ></div> -->
-
+                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -404,10 +345,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly || !userData.licenseInfo.fme'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.fmeAccessValue"
-                            (focus)="helpModalListener('RSK', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')" ></div> -->
-
+                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()"  
@@ -422,9 +360,7 @@
                             <label attr.title="{{vari[0].FAILURE_MODE_EFFECTS}}" >FME</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly || !userData.licenseInfo.cm'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.cmAccessValue"></div> -->
-
+                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -445,10 +381,7 @@
                     <label class="wrap-lablel equal-margin" attr.title="{{vari[0].SHOW_PART_COST}}" (focus)="helpModalListener(vari[0].SHOW_PART_COST, 'Show_Part_Cost_GB', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:21')" >{{vari[0].SHOW_PART_COST}}</label>
                     <div class="row">
                         <div class="col-sm-8 col-md-8 text-right">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.showPartCostValue"
-                            (focus)="helpModalListener(vari[0].WHEN_VIEWING_A_SCREEN, 'Show_Part_Cost_GB', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')" ></div> -->
-
+                    
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -463,9 +396,7 @@
                             <label>{{vari[0].WHEN_VIEWING_A_SCREEN}}</label>
                         </div>
                         <div class="col-sm-8 col-md-8 text-right">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.printPartCostValue"
-                            (focus)="helpModalListener(vari[0].WHEN_PRINTING_A_REPORT, 'Show_Part_Cost_GB', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:23')" ></div> -->
+                    
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
@@ -598,10 +529,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].UI_ADMINISTRATOR}}">{{vari[0].UI_ADMINISTRATOR}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.webAdministratorValue"
-                            (focus)="helpModalListener(vari[0].UI_ADMINISTRATOR, 'UI_ADMINISTRATOR', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:36')"></div>
-
-                             -->
+                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 
@@ -620,9 +548,7 @@
                             <label class="wrap-lablel equal-margin" attr.title="{{vari[0].DM_VIWER_ONLY}}">{{vari[0].DM_VIWER_ONLY}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <!-- <div dx-check-box="{bindingOptions: {disabled: 'isScreenReadOnly'}}" [(ngModel)]="domain.currentBusinessUnitDetail.dmViewerOnlyValue" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            (focus)="helpModalListener(vari[0].DM_VIWER_ONLY, 'DM_VIEWER_ONLY', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:37')"></div> -->
-
+                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
                             (onValueChanged)="currentBusinessUnitDataChanged()" 

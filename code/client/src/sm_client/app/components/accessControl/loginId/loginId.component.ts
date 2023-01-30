@@ -15,7 +15,7 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
-    @ViewChild(PersonnelIdFindFormComponent) set workOrderFindFormInit(element: PersonnelIdFindFormComponent) {
+    @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(element: PersonnelIdFindFormComponent) {
     this.personnelIdFindForm.componentSetter(element);
     }
 
@@ -25,7 +25,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         super.activate();
 
         tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.loginIdService.returnLanguage();
         });
 
     }

@@ -18,6 +18,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
 import { SecurityGroupAllBusinessUnitsDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsDTO.model";
 import { SecurityGroupAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAuditTrailDTO.model";
+import { SaveLoginIdSecurityGroupRequest } from "src/sm_client/app/common/dataservice/dto/saveLoginIdSecurityGroupRequest.model";
+import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
+import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
 
 @Component({
     selector: 'security-group-list',
@@ -145,7 +148,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
             if (this.domain &&
                 this.domain.currentSelectedLoginIdRecord &&
                 this.domain.currentSelectedLoginIdRecord.loginid) {
-                let params = {
+                let params: LoginIdSecurityGroupListRequestDTO = {
                     "loginId": this.domain.currentSelectedLoginIdRecord.loginid
                 };
                 this.securityGroupListService.getSecurityGroupListData(params).subscribe(data => {
@@ -174,7 +177,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     }
 
     saveSecurityGroupList() {
-        let params = {
+        let params: SaveLoginIdSecurityGroupRequest = {
             "deletedSecurityGroups":  this.deletedSecurityGroups,
             "insertedSecurityGroups": [],
             "updatedSecurityGroups":  []
@@ -393,7 +396,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     openAllBusinessUnits() {
         this.allBusinessUnitsGridConfig = this.getGridConfigForAllBusinessUnits();
-        let params = {
+        let params: SecurityGroupAllBusinessUnitsRequestDTO = {
             "loginid": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
@@ -428,7 +431,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     openAuditTrails() {
         this.auditTrailGridConfig = this.getGridConfigForAuditTrail();
-        let params = {
+        let params: LoginIdSecurityGroupListRequestDTO = {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.auditTrailData = [];

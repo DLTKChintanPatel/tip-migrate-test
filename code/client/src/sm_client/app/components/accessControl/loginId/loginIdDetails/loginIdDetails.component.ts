@@ -20,6 +20,8 @@ import { AcIdAssociationAudit } from "src/sm_client/app/common/dataservice/domai
 import { GCountryCode } from "src/sm_client/app/common/dataservice/domain/gCountryCode.model";
 import { AcIdAssociation } from "src/sm_client/app/common/dataservice/domain/acIdAssociation.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DomSanitizer } from "@angular/platform-browser";
+import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 
 
 @Component({
@@ -84,7 +86,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
 
     
-    constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
+    constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer) {
         super("loginIdDetails", loginIdService, domain, tipSharedService);
 
     }
@@ -98,10 +100,12 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 this.loadLoginIdDetails();
             }
             this.refreshDigitalSignature();
+
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
             this.loadLoginIdDetails();
+
         });
 
 
@@ -273,7 +277,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             this.loginIdCountryCodeAuditTrailGridCanEdit = false;
             this.loginIdCountryCodeAuditTrailGridData = [];
             this.qyeryButton = false;
-            let params = {
+            let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
             };
             showModal("#loginIdCountryCodeAuditTrailModal");
@@ -299,7 +303,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             this.loginIdAuditTrailGridCanEdit = false;
             this.loginIdAuditTrailGridData = [];
             this.qyeryButton = false;
-            let params = {
+            let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
             };
             showModal("#loginIdAuditTrailModal");
@@ -376,7 +380,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     clearFailedLoginCount() {
-        let params = {
+        let params: LoginIdRequestDTO = {
             "loginid": this.domain.currentSelectedLoginIdDetail.loginid
         };
         this.loginIdDetailsService.clearFailedLoginCount(params).subscribe(data => {
@@ -507,21 +511,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         gridConfig.onEditorPreparing =  (e) => {
             let valueChangedSuper;
-            if (e.parentType === "dataRow" && e.dataField === "association") {
-                let selectedRow = e.row.data;
-                // e.editorElement.addClass("uppercase"); // to do
-                e.editorOptions.readOnly = this.domain.addedAssociationList
-                    .findIndex(x => x.association == selectedRow.association
-                                 && x.associationType == selectedRow.associationType) < 0;
-                valueChangedSuper = e.editorOptions.onValueChanged;
-                e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
-                    args.value = args.value.toUpperCase();
-                    e.row.data[e.dataField] = args.value;
-                    this.associationDataChanged();
-                    valueChangedSuper(args);
-                };
-            } else if (e.parentType === "dataRow" && e.dataField === "associationType") {
+            if (e.parentType === "dataRow" && e.dataField === "associationType") {
                 let currentRow = e.row.data;
                 e.editorOptions.readOnly = this.domain.addedAssociationList
                     .findIndex(x => x.association == currentRow.association
@@ -534,6 +524,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 };
             }
         };
+
+        gridConfig.onEditingStart = (e) => {
+
+             e.cancel = this.domain.addedAssociationList
+            .findIndex(x => x.association == this.selectedAssociation.association
+                         && x.associationType == this.selectedAssociation.associationType) < 0;
+           
+        }
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -588,12 +586,17 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         }
     }
 
+    onAssociationValueChanged(e, options) {
+        options.data.association = lodash.toUpper(e.value);
+        this.associationDataChanged();
+    }
+
     associationAuditTrail() {
         if (this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loginIdAssociationAuditTrailGridCanEdit = false;
             this.loginIdAssociationAuditTrailGridData = [];
             this.qyeryButton = false;
-            let params = {
+            let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
             };
             showModal("#loginIdAssociationAuditTrailModal");
@@ -645,6 +648,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         if(lodash.get(this.domain.currentSelectedLoginIdDetail,key) != e.value) {
             this.loginIdDataChenged();
         }
+
+    }
+
+    getImage() {
+        return this.domSanitizer.bypassSecurityTrustUrl(this.domain.digitalSignatureImageSrc);
 
     }
 

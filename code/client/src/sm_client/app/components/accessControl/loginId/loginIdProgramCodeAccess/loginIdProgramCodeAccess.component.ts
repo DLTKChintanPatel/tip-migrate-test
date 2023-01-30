@@ -19,6 +19,7 @@ import { ProgramCodeAccessHistoryDTO } from "src/sm_client/app/common/dataservic
 import { ProgramCodeAccessBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessBusinessUnitDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 @Component({
     selector: 'login-id-program-code-access',
@@ -191,7 +192,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     loadLoginIdProgramCodeAccess() {
         if (lodash.get(this, "domain.currentSelectedLoginIdRecord.loginid")) {
-            const params = {
+            const params: BaseLoginIdRequestDTO = {
                 "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
@@ -303,7 +304,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     openAuditTrailModal() {
         this.programCodeHistoryGridConfig = this.getAuditTrailGridConfig();
-        const params = {
+        const params: BaseLoginIdRequestDTO = {
             "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
@@ -332,7 +333,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
-        const params = {
+        const params: BaseLoginIdRequestDTO = {
             "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };

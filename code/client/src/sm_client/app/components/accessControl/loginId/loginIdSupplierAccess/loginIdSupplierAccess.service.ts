@@ -146,9 +146,10 @@ export class LoginIdSupplierAccessService {
             );
     }
 
-    addSupplierAccess(newSupplierAccessList: LoginIdSupplierAccessDTO[]) {
+    addSupplierAccess(newSupplierAccessList: LoginIdSupplierAccessDTO[], loginId: string) {
         const promises = newSupplierAccessList.map(supplierAccess => {
             return firstValueFrom(this.angularDataService.addLoginIdSupplierAccess({
+                "loginId":      loginId,
                 "supplier":     supplierAccess.supplier,
                 "siteCode":     supplierAccess.siteCode,
                 "isDefault":    supplierAccess.isDefault

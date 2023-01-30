@@ -167,6 +167,9 @@
                             [results]="domain.loginIdAssociationGridData"
                             [stateGenericName]="loginIdAssociationListGenericName"
                             [gridHelper]="loginIdAssociationListGridHelper"
+                            [templates]="[
+                            {templateName: 'associationEditTemplate', template: associationEditTemplate},
+                            {templateName: 'associationViewTemplate', template: associationViewTemplate} ]"
                             [lang]="vari[0]"
                             >
                             </tip-grid-angular>
@@ -210,10 +213,6 @@
                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}" (focus)="helpModalListener(vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE, 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:17')" >{{vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveAmEmailValue"
-                        (focus)="helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')" ></div> -->
-
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveAmEmailValue" 
@@ -225,10 +224,7 @@
                         <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}" >AM</label>
                     </div>
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveCaEmailValue"
-                        (focus)="helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')" ></div> -->
-
+        
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveCaEmailValue" 
@@ -241,10 +237,6 @@
                         <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">CA</label>
                     </div>
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveChEmailValue"
-                        (focus)="helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')" ></div> -->
-
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveChEmailValue" 
@@ -257,9 +249,6 @@
                         <label attr.title="{{vari[0].COMPLAINT_HANDLING}}">CH</label>
                     </div>
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveDmEmailValue"
-                        (focus)="helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')" ></div> -->
 
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
@@ -275,10 +264,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveNcEmailValue"
-                        (focus)="helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')" ></div> -->
-
+        
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveNcEmailValue" 
@@ -290,11 +276,8 @@
                         <label attr.title="{{vari[0].NC}}">NC</label>
                     </div>
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveRiEmailValue"
-                        (focus)="helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')" ></div> -->
-
-                        <dx-check-box
+                       
+                       <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveRiEmailValue" 
                         name="receiveRiEmailValue"
@@ -306,9 +289,7 @@
                         <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">RI</label>
                     </div>
                     <div class="col-sm-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveTmEmailValue"
-                        (focus)="helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')" ></div> -->
+                  
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveTmEmailValue" 
@@ -320,10 +301,7 @@
                         <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">TM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveGtEmailValue"
-                        (focus)="helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')" ></div> -->
-
+                
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveGtEmailValue" 
@@ -337,10 +315,6 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveFmeEmailValue"
-                        (focus)="helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" ></div> -->
-
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveFmeEmailValue" 
@@ -352,10 +326,7 @@
                         <label attr.title="{{vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveRskEmailValue"
-                        (focus)="helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div> -->
-
+                       
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveRskEmailValue" 
@@ -367,9 +338,7 @@
                         <label attr.title="{{vari[0].RISK_MANAGEMENT}}">RSK</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveCmEmailValue"
-                        (focus)="helpModalListener('CM', 'Receive_Document_Assignment_Emails')" ></div> -->
+                
 
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
@@ -382,10 +351,7 @@
                         <label attr.title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveApqEmailValue"
-                        (focus)="helpModalListener('APQ', 'Receive_Document_Assignment_Emails')" ></div> -->
-
+                       
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveApqEmailValue" 
@@ -399,10 +365,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3">
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.receiveSfeEmailValue"
-                        (focus)="helpModalListener('SFE', 'Receive_Document_Assignment_Emails')" ></div> -->
-
+                    
                         <dx-check-box
                         (onOptionChanged)="textBoxValueChange($event)"
                         id="receiveSfeEmailValue" 
@@ -435,8 +398,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-7 col-md-7">
-                                <!-- <div dx-check-box="{bindingOptions: {disabled: 'isScreenReadOnly'}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" (ngModelChange)="loginIdDataChenged()"
-                                (focus)="helpModalListener(vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')" ></div> -->
+                              
 
                                 <dx-check-box
                                 (onOptionChanged)="textBoxValueChange($event)"
@@ -469,7 +431,8 @@
 
                       
                         <div class="text-center">
-                            <img style="height: 200px; width: 600px;" [src]="domain.digitalSignatureImageSrc" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
+                         
+                            <img style="height: 200px; width: 600px;" [src]="getImage()" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
                         </div>
                     </div>
                 </div>
@@ -608,5 +571,21 @@
 <tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded"   (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
 
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+
+
+
+<ng-template #associationEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.association"   (onValueChanged)="onAssociationValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #associationViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
 
 

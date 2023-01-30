@@ -18,6 +18,7 @@ import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { AcIdsBumAudit } from "src/sm_client/app/common/dataservice/domain/acIdsBumAudit.model";
 import { AcIdsBum } from "src/sm_client/app/common/dataservice/domain/acIdsBum.model";
+import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 
 
 
@@ -140,7 +141,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             this.currentBusinessUnitAuditTrailGridCanEdit = false;
             this.currentBusinessUnitAuditTrailGridData = [];
             this.qyeryButton = false;
-            let params = {
+            let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
             };
             showModal("#currentBusinessUnitAuditTrailModal");
@@ -218,7 +219,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         this.allBusinessUnitGridData = [];
         this.allBusinessUnitGridConfig = this.getAllBusinessUnitGridConfig();
 
-        let params = {
+        let params: LoginIdRequestDTO = {
             "loginid": this.domain.currentSelectedLoginIdDetail.loginid
         };
         showModal("#allBusinessUnitModal");

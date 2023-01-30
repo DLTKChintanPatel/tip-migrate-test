@@ -16,6 +16,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 
 @Component({
@@ -200,7 +201,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
     loadLoginIdProjectAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
-            const params = {
+            const params: BaseLoginIdRequestDTO = {
                 "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
@@ -322,7 +323,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
     openAuditTrailModal() {
         this.projectHistoryGridConfig = this.getAuditTrailGridConfig();
-        const params = {
+        const params: BaseLoginIdRequestDTO = {
             "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
@@ -351,7 +352,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
-        const params = {
+        const params: BaseLoginIdRequestDTO = {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];

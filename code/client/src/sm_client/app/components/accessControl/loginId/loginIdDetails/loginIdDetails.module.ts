@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxCheckBoxModule } from "devextreme-angular";
+import { DxCheckBoxModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CountryCodeFindFormModule } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -21,6 +21,7 @@ import { loginIdDetailsState } from "./loginIdDetails.state";
         CountryCodeFindFormModule,
         TipAttachmentBarModule,
         DxCheckBoxModule,
+        DxTextBoxModule,
         UIRouterModule.forChild({
             states: [
                 loginIdDetailsState

@@ -22,6 +22,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoginIdService } from "../loginId.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
+import { LoginIdMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdMassUpdateRequestDTO.model";
 
 
 
@@ -306,7 +307,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
     massUpdateClickOk() {
-        let params = {
+        let params: LoginIdMassUpdateRequestDTO = {
             "selectedLoginids": this.selectedLoginids ? this.selectedLoginids.map(logins => {
                 return {
                     "loginid":      logins.loginid,

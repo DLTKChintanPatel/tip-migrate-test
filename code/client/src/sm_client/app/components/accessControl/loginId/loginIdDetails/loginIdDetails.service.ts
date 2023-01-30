@@ -281,7 +281,9 @@ export class LoginIdDetailsService {
             {
                 "alignment": 'center',
                 "dataField": 'association',
-                "caption":   lang.ASSOCIATION
+                "caption":   lang.ASSOCIATION,
+                "editCellTemplate": 'associationEditTemplate',
+                "cellTemplate": "associationViewTemplate",
             }
         ];
 

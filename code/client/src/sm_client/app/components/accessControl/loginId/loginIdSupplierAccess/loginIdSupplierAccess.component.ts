@@ -18,6 +18,7 @@ import { LoginIdSupplierAccessHistoryDTO } from "src/sm_client/app/common/datase
 import { LoginIdSupplierAccessBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessBusinessUnitDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import lodash from "lodash";
+import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 @Component({
     selector: 'login-id-supplier-access',
@@ -254,7 +255,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     loadLoginIdSupplierAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
-            const params = {
+            const params: BaseLoginIdRequestDTO = {
                 "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
@@ -404,7 +405,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     openAuditTrailModal() {
         this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
-        const params = {
+        const params: BaseLoginIdRequestDTO = {
             "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
@@ -449,7 +450,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
-        const params = {
+        const params: BaseLoginIdRequestDTO = {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
@@ -483,17 +484,17 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
             if (this.domain.newSupplierAccessList.length && areAllNewItems) {
                 supplierAccessSavePromise = this.loginIdSupplierAccessService
-                    .addSupplierAccess([ defaultItem ])
+                    .addSupplierAccess([ defaultItem ], this.domain.currentSelectedLoginIdDetail.loginid)
                     .then(() => this.loginIdSupplierAccessService
                         .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
                             return item.isDefault !== 'T';
-                        })))
+                        }), this.domain.currentSelectedLoginIdDetail.loginid))
                     .catch(error => {
                         $log.info(error);
                         return Promise.reject(error);
                     });
             } else {
-                supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList);
+                supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList, this.domain.currentSelectedLoginIdDetail.loginid);
             }
             supplierAccessPromises.push(supplierAccessSavePromise);
         }

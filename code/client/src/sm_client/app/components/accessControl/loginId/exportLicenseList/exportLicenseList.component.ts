@@ -9,6 +9,7 @@ import { ExportLicenseListService } from "./exportLicenseList.service";
 import $log from 'hlog';
 import { LoginIdExportLicenseDTO } from "src/sm_client/app/common/dataservice/dto/loginIdExportLicenseDTO.model";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 
 @Component({
@@ -103,7 +104,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
 
     getExportLicenseList() {
         if (this.domain.currentSelectedLoginIdRecord) {
-            let request = {
+            let request: BaseLoginIdRequestDTO = {
                 "loginId":            this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit":       this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit

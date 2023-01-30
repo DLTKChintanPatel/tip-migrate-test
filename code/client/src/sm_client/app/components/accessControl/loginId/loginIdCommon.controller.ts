@@ -10,6 +10,12 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import $log from 'hlog';
+import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
+import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 
 
 export class LoginIdCommonController extends BaseComponentController {
@@ -130,7 +136,7 @@ export class LoginIdCommonController extends BaseComponentController {
 
        getDigitalSignatureImage() {
         if (this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
-            let params = {
+            let params: AttachmentRequestDTO = {
                 "moduleType":    'AC',
                 "rStatus":       'A',
                 "businessUnit":  "???",
@@ -149,6 +155,8 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             this.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         }
+
+        this.domain.digitalSignatureImageSrc = `data:image/*;base64,${this.domain.digitalSignatureImageSrc}`
     }
 
     setMenuItemAccess(menuItem: string) {
@@ -398,7 +406,7 @@ export class LoginIdCommonController extends BaseComponentController {
             }
         }
 
-        let param: any = {
+        let param: SaveLoginIdRequestDTO = {
             "loginid":                     this.domain.currentSelectedLoginIdDetail.loginid,
             "acIds":                       acIdsToSave,
             "addedCountryCodeList":        countryCodeToAdd,
@@ -571,7 +579,7 @@ export class LoginIdCommonController extends BaseComponentController {
     activateDuplicateLoginIdRecord() {
   
         if (this.domain.currentSelectedLoginIdDetail != null && this.domain.currentSelectedLoginIdDetail.loginid) {
-            let params = {
+            let params: DeleteLoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
             };
             this.loginIdService.activateOrDeleteLoginId(params).subscribe(data => {
@@ -607,7 +615,7 @@ export class LoginIdCommonController extends BaseComponentController {
 
         this.domain.currentLoginIdRStatus = this.domain.currentSelectedLoginIdRecord.rstatus;
         if (this.domain.currentSelectedLoginIdRecord != null && this.domain.currentSelectedLoginIdRecord.loginid) {
-            let params = {
+            let params: DeleteLoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdRecord.loginid
             };
             this.loginIdService.activateOrDeleteLoginId(params).subscribe(data => {
@@ -687,7 +695,7 @@ export class LoginIdCommonController extends BaseComponentController {
 
     loadLoginIdCommentText() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.commentsMtsn != null && this.domain.currentSelectedLoginIdDetail.commentsMtsn != 0) {
-            let loginIdCommentTextParams = {
+            let loginIdCommentTextParams: MemoRequestDTO = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedLoginIdDetail.commentsMtsn,
@@ -932,7 +940,7 @@ export class LoginIdCommonController extends BaseComponentController {
 
     personnelIdValidate() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
-            let params = {
+            let params: PersonnelIdFindFormRequestDTO = {
                 "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit ? this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit : this.userData.businessUnit,
                 "personnelId":  this.domain.currentSelectedLoginIdDetail.personnelId
             };
@@ -996,7 +1004,7 @@ export class LoginIdCommonController extends BaseComponentController {
     authenticateCurrentlyLoggedInUser() {
         if (this.modifyPassModalPassFieldChanged) {
             this.modifyPassModalPassFieldChanged = false;
-            let params = {
+            let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":  this.userData.loginId,
                 "password": this.modifyPassword.password
             };
