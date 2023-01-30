@@ -16,43 +16,43 @@ export class CmTypeListService {
         return this.angularDataService.getCmTypeList(params).pipe(map(response => response.body));
     }
 
-    getCmTypeListGridColumns(lang): TipGridColumn[] {
+    getCmTypeListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.CM_TYPE
+                "caption":   lang['CM_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption":   lang['DISPLAY_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.REVISION
+                "caption":   lang['REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption":   lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'string',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang['BUSINESS_UNIT']
             }
         ];
         return columns;

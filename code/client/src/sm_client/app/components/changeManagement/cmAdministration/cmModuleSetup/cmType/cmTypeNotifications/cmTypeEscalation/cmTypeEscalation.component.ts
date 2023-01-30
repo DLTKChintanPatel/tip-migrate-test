@@ -32,14 +32,14 @@ export class CmTypeEscalationComponent extends CmTypeCommonController implements
         super.onDestroy();
     }
 
-    openNotificationTemplateFindForm(dataField: string) {
+    openNotificationTemplateFindForm(dataField: string): void {
         this.templateFindFormDataField = dataField;
         this.notificationTemplateFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
     }
 
-    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent) {
+    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
             this.domain.currentSelectedRecord[this.templateFindFormDataField] = template.description;
             this.dataModified();

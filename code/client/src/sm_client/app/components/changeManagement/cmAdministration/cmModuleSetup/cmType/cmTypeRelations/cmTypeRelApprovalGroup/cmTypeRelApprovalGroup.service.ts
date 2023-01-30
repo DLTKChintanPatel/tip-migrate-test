@@ -26,25 +26,25 @@ export class CmTypeRelApprovalGroupService implements RelationTabServiceInterfac
         return this.angularDataService.deleteCmTypeApprGroupRelRecord(params).pipe(map(response => response.body));
     }
 
-    getGridColumns(lang): TipGridColumn[] {
+    getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',
                 "dataField":        'groupId',
-                "caption":          lang.APPROVAL_GROUP,
+                "caption":          lang['APPROVAL_GROUP'],
                 "cellTemplate":     "groupIdViewTemplate",
                 "editCellTemplate": "groupIdEditTemplate",
                 "validationRules" : [
                     {
                         "type":    "required",
-                        "message": lang.ENTER_VALID_APPROVAL_GROUP
+                        "message": lang['ENTER_VALID_APPROVAL_GROUP']
                     }
                 ],
             },
             {
                 "alignment":     'center',
                 "dataField":     'asmntOrder',
-                "caption":       lang.ASSIGNMENT_ORDER,
+                "caption":       lang['ASSIGNMENT_ORDER'],
                 "dataType":      'number',
                 "editorOptions": {
                     "min": 0,
@@ -54,27 +54,27 @@ export class CmTypeRelApprovalGroupService implements RelationTabServiceInterfac
             {
                 "alignment":    'center',
                 "dataField":    'groupDesc',
-                "caption":      lang.DESCRIPTION,
+                "caption":      lang['DESCRIPTION'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":        'center',
                 "dataField":        'locateCode',
-                "caption":          lang.LOCATION_CODE,
+                "caption":          lang['LOCATION_CODE'],
                 "cellTemplate":     "locateCodeViewTemplate",
                 "editCellTemplate": "locateCodeEditTemplate",
                 "validationRules" : [
                     {
                         "type":    "required",
-                        "message": lang.ENTER_VALID_LOCATION_CODE
+                        "message": lang['ENTER_VALID_LOCATION_CODE']
                     }
                 ],
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
+                "caption":      lang['DATE_REVISED'],
                 "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -82,21 +82,21 @@ export class CmTypeRelApprovalGroupService implements RelationTabServiceInterfac
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "caption":      lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

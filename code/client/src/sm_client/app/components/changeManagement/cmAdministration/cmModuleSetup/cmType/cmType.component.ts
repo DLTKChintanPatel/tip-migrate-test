@@ -44,7 +44,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         super.onDestroy();
     }
     
-    activate() {
+    activate(): void {
         super.activate();
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.cmtype.cmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
@@ -52,7 +52,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         }
     }
 
-    createLocalizationService() {
+    createLocalizationService(): LocalizationService {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
@@ -66,7 +66,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         return this.domain.localizationService = new LocalizationService(this.tipSharedService, options);
     }
 
-    isSelectingNewLanguageAllowed() {
+    isSelectingNewLanguageAllowed(): boolean {
         if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
             this.showWarningMessage("SAVE_DATA_WARNING");
             return false;
@@ -74,50 +74,50 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         return true;
     }
 
-    isUiLabelEditEnabled() {
+    isUiLabelEditEnabled(): boolean {
         return this.userData.isWebAdmin;
     }
 
-    isLanguageEdited() {
+    isLanguageEdited(): boolean {
         return this.domain.localizationService?.edited;
     }
 
-    disablePrevRecord() {
+    disablePrevRecord(): boolean {
         return this.domain.currentRecordIndex < 1 || this.domain.cmTypeGridResults.length == 0;
     }
 
-    prevRecord() {
+    prevRecord(): void {
         this.domain.currentRecordIndex--;
         this.setRecord(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
     }
 
-    disableNextRecord() {
+    disableNextRecord(): boolean {
         return this.domain.currentRecordIndex >= this.domain.cmTypeGridResults.length - 1 || this.domain.cmTypeGridResults.length == 0;
     }
 
-    nextRecord() {
+    nextRecord(): void {
         this.domain.currentRecordIndex++;
         this.setRecord(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
     }
 
-    firstRecord() {
+    firstRecord(): void {
         this.domain.currentRecordIndex = 0;
         this.setRecord(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
     }
 
-    lastRecord() {
+    lastRecord(): void {
         this.domain.currentRecordIndex = this.domain.cmTypeGridResults.length - 1;
         this.setRecord(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
     }
 
-    createNewCmType() {
+    createNewCmType(): void {
         this.domain.newRecord = true;
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
         this.navigateToActivationTab();
         this.dataModified();
     }
 
-    openDeleteConfirmModal() {
+    openDeleteConfirmModal(): void {
         this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.checkIfTypeIsAssociatedWithActiveCmRecord();
@@ -125,7 +125,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         });
     }
 
-    checkIfTypeIsAssociatedWithActiveCmRecord() {
+    checkIfTypeIsAssociatedWithActiveCmRecord(): void {
         let params: QueryRequestDTO = {
             "queryType": "CM"
         };
@@ -156,7 +156,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.loadCmListForDelete(params);
     }
 
-    loadCmListForDelete(params) {
+    loadCmListForDelete(params: QueryRequestDTO): void {
         this.cmTypeService.queryCmList(params).subscribe(data => {
             if (data.message && data.message != 'RESULT_EXCEEDED_MAX_RECORD_COUNT') {
                 this.showWarningMessage(data.message);
@@ -175,7 +175,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         });
     }
 
-    deleteSelectedRecord() {
+    deleteSelectedRecord(): void {
         let params: CmTypeRequestDTO = {
             "type":         this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
@@ -189,7 +189,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         });
     }
 
-    removeFromGrid() {
+    removeFromGrid(): void {
         let index = this.domain.cmTypeGridData.findIndex(row => row.type == this.domain.currentSelectedRecord.type && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
         if (index != -1) {
             this.domain.cmTypeGridData.splice(index, 1);
@@ -207,7 +207,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         }
     }
 
-    saveAllChanges() {
+    saveAllChanges(): void {
         let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
             languageUpdatePromise = this.domain.localizationService.saveChanges();
@@ -217,7 +217,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         }
     }
 
-    saveChanges() {
+    saveChanges(): void {
         let params: CmTypeSaveOrUpdateRequestDTO = {
             "cmType":            lodash.cloneDeep(this.domain.currentSelectedRecord),
             "newRecord":         this.domain.newRecord,
@@ -250,7 +250,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         }
     }
 
-    validateCmType(cmType: CmType) {
+    validateCmType(cmType: CmType): boolean {
         if (isNullOrEmpty(cmType.type)) {
             this.showWarningMessage("ENTER_CM_TYPE");
             return false;
@@ -258,7 +258,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         return true;
     }
 
-    updateCmTypeGridData(cmTypeRecord: CmType, afterRecordSaved: boolean) {
+    updateCmTypeGridData(cmTypeRecord: CmType, afterRecordSaved: boolean): void {
         if (this.domain.newRecord == true) {
             this.domain.cmTypeGridData.push(cmTypeRecord);
             this.domain.cmTypeGridResults.push(cmTypeRecord);
@@ -274,7 +274,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.setRecord(cmTypeRecord, afterRecordSaved);
     }
 
-    cancelChanges() {
+    cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.useHistory = null;
             this.domain.clearFlags();
@@ -283,7 +283,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         });
     }
 
-    toggleHistory() {
+    toggleHistory(): void {
         if (!this.domain.showHistory) {
             if (this.domain.currentSelectedRecord) {
                 let params: CmTypeRequestDTO = {

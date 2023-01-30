@@ -82,7 +82,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         });
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
@@ -92,7 +92,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         super.onDestroy();
     }
 
-    setEditingAccess() {
+    setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.CMfrmCmType1135?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
@@ -104,7 +104,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         }
     }
 
-    loadGridData() {
+    loadGridData(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: CmTypeRequestDTO = {
                 "type": this.domain.currentSelectedRecord.type,
@@ -124,7 +124,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         }
     }
 
-    getGridConfig() {
+    getGridConfig(): TipGridConfig<CmTypeApprGroupRelDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeApprGroupRelDTO,
             CmTypeDomain, CmTypeRelApprovalGroupService>(this, gridColumns, this.domain);
@@ -165,11 +165,11 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         return gridConfig;
     }
 
-    showFindFormEllipsis(data: CmTypeApprGroupRelDTO) {
+    showFindFormEllipsis(data: CmTypeApprGroupRelDTO): boolean {
         return !this.relationIsScreenReadOnly && data.businessUnit == this.userData.businessUnit;
     }
 
-    openLocationCodeFindForm(index: number) {
+    openLocationCodeFindForm(index: number): void {
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             this.locationCodeFindForm.loadComponent().then(element => {
                 element.showFindForm();
@@ -177,14 +177,14 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         }
     }
 
-    locationFindFormGridClickOK(selectedRows: LocationFindFormEvent) {
+    locationFindFormGridClickOK(selectedRows: LocationFindFormEvent): void {
         if (selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
             this.selectedRelation.locateCode = selectedRows[0].locateCode;
             this.domain.relationDataEdited = true;
         }
     }
 
-    openGridApprovalGroupFindForm(index: number) {
+    openGridApprovalGroupFindForm(index: number): void {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             this.reassigneeFindForm.loadComponent().then(element => {
@@ -193,14 +193,14 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         }
     }
 
-    insertMultipleRelation() {
+    insertMultipleRelation(): void {
         this.selectMultipleRelation = true;
         this.reassigneeFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm(this.selectMultipleRelation);
         });
     }
 
-    approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]) {
+    approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]): void {
         if (this.selectMultipleRelation) {
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
@@ -238,17 +238,17 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         }
     }
 
-    onGroupIdValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
+    onGroupIdValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         options.data.groupId = e.value ? e.value.toUpperCase() : "";
         this.domain.relationDataEdited = true;
     }
 
-    onLocateCodeValueChanged(e: ValueChangedEvent,  options: ColumnEditCellTemplateData) {
+    onLocateCodeValueChanged(e: ValueChangedEvent,  options: ColumnEditCellTemplateData): void {
         options.data.locateCode = e.value ? e.value.toUpperCase() : "";
         this.domain.relationDataEdited = true;
     }
 
-    addRelation() {
+    addRelation(): void {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: CmTypeApprGroupRelDTO = {
@@ -270,7 +270,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         this.openGridApprovalGroupFindForm(this.selectedRelationIndex);
     }
 
-    cancelRelationChanges() {
+    cancelRelationChanges(): void {
         if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
             if (this.gridData.length > 0) {
@@ -287,7 +287,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(): void {
         let params: CmTypeApprGroupRelUpdateSaveRequestDTO = {
             "cmTypeApprGroupRelRecord": this.selectedRelation
         };
@@ -309,7 +309,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         }
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -317,7 +317,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         });
     }
 
-    deleteRelation() {
+    deleteRelation(): void {
         let params: CmTypeApprGroupRelUpdateSaveRequestDTO = {
             "cmTypeApprGroupRelRecord": this.selectedRelation
         };
@@ -330,7 +330,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         });
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {

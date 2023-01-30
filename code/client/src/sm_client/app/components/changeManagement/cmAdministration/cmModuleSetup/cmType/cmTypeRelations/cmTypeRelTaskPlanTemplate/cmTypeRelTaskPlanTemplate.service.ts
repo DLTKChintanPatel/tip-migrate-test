@@ -26,39 +26,39 @@ export class CmTypeRelTaskPlanTemplateService implements RelationTabServiceInter
         return this.angularDataService.deleteCmTypeTaskPlanTempRelRecord(params).pipe(map(response => response.body));
     }
 
-    getGridColumns(lang): TipGridColumn[] {
+    getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',
                 "dataField":        'templateName',
-                "caption":          lang.TASK_PLAN_TEMPLATE_NAME,
+                "caption":          lang['TASK_PLAN_TEMPLATE_NAME'],
                 "cellTemplate":     "templateNameViewTemplate",
                 "editCellTemplate": "templateNameEditTemplate",
                 "validationRules" : [
                     {
                         "type":    "required",
-                        "message": lang.ENTER_VALID_TASK_PLAN_TEMPLATE
+                        "message": lang['ENTER_VALID_TASK_PLAN_TEMPLATE']
                     }
                 ],
             },
             {
                 "alignment":    'center',
                 "dataField":    'templateDesc',
-                "caption":      lang.DESCRIPTION,
+                "caption":      lang['DESCRIPTION'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "caption":      lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

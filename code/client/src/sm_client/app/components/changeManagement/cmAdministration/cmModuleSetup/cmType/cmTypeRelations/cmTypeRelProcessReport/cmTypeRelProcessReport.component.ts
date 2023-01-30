@@ -19,6 +19,7 @@ import { CmTypeReportTypeRelUpdateSaveRequestDTO } from 'src/sm_client/app/commo
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmProcessReportListResponseDTO.model';
 
 @Component({
     selector: 'cm-type-rel-process-report',
@@ -68,7 +69,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         });
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
@@ -77,7 +78,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         super.onDestroy();
     }
 
-    setEditingAccess() {
+    setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.CMfrmCmType1135?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
@@ -89,13 +90,13 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         }
     }
 
-    async loadData() {
+    async loadData(): Promise<void> {
         this.loadGridData();
         await this.loadProcessReportList();
         this.gridConfig = this.getGridConfig();
     }
 
-    async loadProcessReportList() {
+    async loadProcessReportList(): Promise<void> {
         let params: BaseRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
@@ -114,7 +115,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         });
     }
 
-    loadGridData() {
+    loadGridData(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: CmTypeRequestDTO = {
                 "type": this.domain.currentSelectedRecord.type,
@@ -134,7 +135,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         }
     }
 
-    getGridConfig() {
+    getGridConfig(): TipGridConfig<CmTypeRptTypeRel> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeRptTypeRel,
             CmTypeDomain, CmTypeRelProcessReportService>(this, gridColumns, this.domain);
@@ -170,7 +171,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         return gridConfig;
     }
 
-    addRelation() {
+    addRelation(): void {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: CmTypeRptTypeRel = {
@@ -185,7 +186,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
-    cancelRelationChanges() {
+    cancelRelationChanges(): void {
         if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
             if (this.gridData.length > 0) {
@@ -202,7 +203,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(): void {
         let params: CmTypeReportTypeRelUpdateSaveRequestDTO = {
             "cmTypeReportTypeRelRecord": this.selectedRelation,
             "businessUnit":              this.userData.businessUnit
@@ -232,7 +233,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         }
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -240,7 +241,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         });
     }
 
-    deleteRelation() {
+    deleteRelation(): void {
         let params: CmTypeReportTypeRelUpdateSaveRequestDTO = {
             "cmTypeReportTypeRelRecord": this.selectedRelation
         };
@@ -253,7 +254,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         });
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {

@@ -22,7 +22,7 @@ export class CmTypeCommonController extends BaseComponentController {
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
-    setAccess() {
+    setAccess(): void {
         if (this.userData.menuAccessMap.CMfrmCmType1135 && this.userData.menuAccessMap.CMfrmCmType1135.accessType == 'E' &&
             this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
             this.domain.isScreenReadOnly = this.domain.showHistory;
@@ -31,7 +31,7 @@ export class CmTypeCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record: CmType, afterRecordSaved?: boolean) {
+    setRecord(record: CmType, afterRecordSaved?: boolean): void {
         if (record) {
             this.domain.currentSelectedRecord = lodash.cloneDeep(record);
             this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
@@ -40,12 +40,12 @@ export class CmTypeCommonController extends BaseComponentController {
         }
     }
 
-    dataModified() {
+    dataModified(): void {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
-    validateLoginId(field: string) {
+    validateLoginId(field: string): void {
         if (this.domain.currentSelectedRecord[field]) {
             let params: NcBaseDTO = {
                 "loginId": this.domain.currentSelectedRecord[field],
@@ -59,26 +59,21 @@ export class CmTypeCommonController extends BaseComponentController {
         }
     }
 
-    // Notification Tamplate Validation method is not implemented yet for Cm Type
-    validateNotificationTemplate(field: string) {
-        return true;
-    }
-
-    navigateToActivationTab() {
+    navigateToActivationTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypeactivation');
     }
 
-    navigateToListTab() {
+    navigateToListTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypelist');
     }
     
-    focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string) {
+    focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string): void {
         let index = dataGrid.getRowIndexByKey(record);
         dataGrid.focus(dataGrid.getCellElement(index, cellName));
         dataGrid.editCell(index, cellName);
     }
 
-    showWarningMessage(message: string) {
+    showWarningMessage(message: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }
 

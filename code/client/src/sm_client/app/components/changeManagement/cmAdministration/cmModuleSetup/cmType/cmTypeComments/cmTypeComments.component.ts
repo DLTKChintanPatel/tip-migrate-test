@@ -49,7 +49,7 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
         this.initializeAttachmentBar();
     }
 
-    initializeAttachmentBar() {
+    initializeAttachmentBar(): void {
         this.cmTypeAttachmentSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "CM",
@@ -65,12 +65,12 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
         this.domain.allAttachmentBars = [ this.cmTypeCommentsAttachmentsComponent ];
     }
 
-    saveCmTypeAttachment(attachmentGrp: number) {
+    saveCmTypeAttachment(attachmentGrp: number): void {
         this.dataModified();
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
 
-    loadCmTypeComments() {
+    loadCmTypeComments(): void {
         if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
             let params: MemoRequestDTO = {
                 "moduleType":   "CM",
@@ -94,7 +94,7 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
         }
     }
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {

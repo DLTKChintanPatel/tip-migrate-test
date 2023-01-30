@@ -74,7 +74,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         });
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
@@ -84,7 +84,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         super.onDestroy();
     }
 
-    setEditingAccess() {
+    setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.CMfrmCmType1135?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
@@ -96,7 +96,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         }
     }
 
-    loadGridData() {
+    loadGridData(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: CmTypeRequestDTO = {
                 "type": this.domain.currentSelectedRecord.type,
@@ -116,7 +116,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         }
     }
 
-    getGridConfig() {
+    getGridConfig(): TipGridConfig<CmTypeTaskPlanTempRelDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeTaskPlanTempRelDTO,
             CmTypeDomain, CmTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
@@ -141,11 +141,11 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         return gridConfig;
     }
 
-    showFindFormEllipsis(data) {
+    showFindFormEllipsis(data: CmTypeTaskPlanTempRelDTO): boolean {
         return !this.relationIsScreenReadOnly && data.businessUnit == this.userData.businessUnit;
     }
 
-    openTaskPlanTemplateFindForm(index: number) {
+    openTaskPlanTemplateFindForm(index: number): void {
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             this.taskPlanTemplateFindForm.loadComponent().then(element => {
                 element.showFindForm();
@@ -153,7 +153,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         }
     }
 
-    taskPlanTemplateFindFormGridClickOK(selectedRow: GTaskPlanTemplateUpper[]) {
+    taskPlanTemplateFindFormGridClickOK(selectedRow: GTaskPlanTemplateUpper[]): void {
         if (selectedRow && selectedRow.length > 0) {
             this.selectedRelation.templateName = selectedRow[0].templateName;
             this.selectedRelation.templateDesc = selectedRow[0].templateDesc;
@@ -162,12 +162,12 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         }
     }
 
-    onTemplateNameValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
+    onTemplateNameValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.domain.relationDataEdited = true;
     }
 
-    addRelation() {
+    addRelation(): void {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: CmTypeTaskPlanTempRelDTO = {
@@ -184,7 +184,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         this.openTaskPlanTemplateFindForm(this.selectedRelationIndex);
     }
 
-    cancelRelationChanges() {
+    cancelRelationChanges(): void {
         if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
             if (this.gridData.length > 0) {
@@ -201,7 +201,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(): void {
         let params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO = {
             "cmTypeTaskPlanTempRelRecord": this.selectedRelation
         };
@@ -223,7 +223,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         }
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -231,7 +231,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         });
     }
 
-    deleteRelation() {
+    deleteRelation(): void {
         let params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO = {
             "cmTypeTaskPlanTempRelRecord": this.selectedRelation
         };
@@ -244,7 +244,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         });
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {

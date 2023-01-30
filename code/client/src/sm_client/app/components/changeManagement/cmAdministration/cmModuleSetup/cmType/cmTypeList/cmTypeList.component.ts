@@ -58,7 +58,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListGenericName, this.dataGrid.getGridInstance());
         this.cmTypeListGridDataSource = new TipGridDataSource(
             this.domain.getCmTypeGridData.bind(this.domain),
@@ -72,7 +72,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         this.loadData();
     }
 
-    loadData() {
+    loadData(): void {
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
         if (this.domain.cmTypeGridData.length == 0 && !this.domain.showHistory) {
             let params: BaseRequestDTO = {
@@ -100,7 +100,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         }
     }
 
-    getCmTypeListGridConfig() {
+    getCmTypeListGridConfig(): TipGridConfig<CmType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmTypeListGridContainer);
         gridConfig.columns = this.cmTypeListService.getCmTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -153,7 +153,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         return gridConfig;
     }
 
-    changeSelectedRow() {
+    changeSelectedRow(): void {
         this.setAccess();
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let dataGrid = this.dataGrid.getGridInstance();
@@ -164,7 +164,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         });
     }
 
-    clearSortAndFilter() {
+    clearSortAndFilter(): void {
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.clearSorting();

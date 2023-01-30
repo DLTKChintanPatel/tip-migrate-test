@@ -32,12 +32,12 @@ export class CmTypeRelProcessReportService implements RelationTabServiceInterfac
         return this.angularDataService.deleteCmTypeReportTypeRelRecord(params).pipe(map(response => response.body));
     }
 
-    getGridColumns(lang, processReportList: string[]): TipGridColumn[] {
+    getGridColumns(lang: Map<string, string>, processReportList: string[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'cmRptType',
-                "caption":   lang.REPORT_SETUP_TYPE,
+                "caption":   lang['REPORT_SETUP_TYPE'],
                 "lookup":    {
                     "dataSource": processReportList
                 }
@@ -45,7 +45,7 @@ export class CmTypeRelProcessReportService implements RelationTabServiceInterfac
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
+                "caption":      lang['DATE_REVISED'],
                 "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -53,21 +53,21 @@ export class CmTypeRelProcessReportService implements RelationTabServiceInterfac
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "caption":      lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

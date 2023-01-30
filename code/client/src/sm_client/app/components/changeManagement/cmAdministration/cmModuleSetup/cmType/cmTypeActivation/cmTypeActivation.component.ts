@@ -41,7 +41,7 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
         super.onDestroy();
     }
 
-    initializeDataFields() {
+    initializeDataFields(): void {
         this.cmStyleList = [
             {
                 "value": "documentManagementChangeRequest",
@@ -70,28 +70,28 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
         ];
     }
 
-    openLoginIdFindForm(loginIdFindFormFor: string) {
+    openLoginIdFindForm(loginIdFindFormFor: string): void {
         this.loginIdFindFormFor = loginIdFindFormFor;
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
 
-    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0].loginId) {
             this.domain.currentSelectedRecord[this.loginIdFindFormFor] = selectedRows[0].loginId;
             this.dataModified();
         }
     }
 
-    openAssigneeFind(assignFor: string) {
+    openAssigneeFind(assignFor: string): void {
         this.assigneeFindFormFor = assignFor;
         this.reassigneeFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm();
         });
     }
 
-    approvalGroupFindFormGridClickOK(newAssignee: string) {
+    approvalGroupFindFormGridClickOK(newAssignee: string): void {
         this.domain.currentSelectedRecord[this.assigneeFindFormFor] = newAssignee;
         this.dataModified();
     }

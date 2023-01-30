@@ -25,12 +25,12 @@ export class CmTypeVoidRevisionReassignComponent extends CmTypeCommonController 
         super.onDestroy();
     }
 
-    rvrsCmntPrmptValueModified() {
+    rvrsCmntPrmptValueModified(): void {
         this.domain.currentSelectedRecord.forceReverseComment = "F";
         this.dataModified();
     }
 
-    reasCmntPrmptValueModified() {
+    reasCmntPrmptValueModified(): void {
         this.domain.currentSelectedRecord.forceReassignComment = "F";
         this.dataModified();
     }

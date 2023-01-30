@@ -68,7 +68,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         });
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
@@ -77,7 +77,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         super.onDestroy();
     }
 
-    setEditingAccess() {
+    setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.CMfrmCmType1135?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
@@ -89,13 +89,13 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         }
     }
 
-    async loadData() {
+    async loadData(): Promise<void> {
         this.loadGridData();
         await this.loadCaTypeList();
         this.gridConfig = this.getGridConfig();
     }
 
-    async loadCaTypeList() {
+    async loadCaTypeList(): Promise<void> {
         let params: CaTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
@@ -108,7 +108,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         });
     }
 
-    loadGridData() {
+    loadGridData(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params: CmTypeRequestDTO = {
                 "type": this.domain.currentSelectedRecord.type,
@@ -128,7 +128,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         }
     }
 
-    getGridConfig() {
+    getGridConfig(): TipGridConfig<CmTypeCaTypeRel> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.caTypeLookUpData);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeCaTypeRel,
             CmTypeDomain, CmTypeRelCaTypeService>(this, gridColumns, this.domain);
@@ -165,7 +165,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         return gridConfig;
     }
 
-    addRelation() {
+    addRelation(): void {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: CmTypeCaTypeRel = {
@@ -179,7 +179,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
-    cancelRelationChanges() {
+    cancelRelationChanges(): void {
         if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
             if (this.gridData.length > 0) {
@@ -196,13 +196,13 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(): void {
         this.dataGrid.getGridInstance().saveEditData().then(() => {
             this.saveRelation();
         });
     }
 
-    saveRelation() {
+    saveRelation(): void {
         let params: CmTypeCaTypeRelUpdateSaveRequestDTO = {
             "cmTypeCaTypeRelRecord": this.selectedRelation,
             "businessUnit":          this.userData.businessUnit
@@ -231,7 +231,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         }
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -239,7 +239,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         });
     }
 
-    deleteRelation() {
+    deleteRelation(): void {
         let params: CmTypeCaTypeRelUpdateSaveRequestDTO = {
             "cmTypeCaTypeRelRecord": this.selectedRelation
         };
@@ -252,7 +252,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         });
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {

@@ -32,13 +32,13 @@ export class CmTypeNotificationComponent extends CmTypeCommonController implemen
         super.onDestroy();
     }
 
-    openNotificationTemplateFindForm() {
+    openNotificationTemplateFindForm(): void {
         this.notificationTemplateFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
     }
 
-    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent) {
+    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
             this.domain.currentSelectedRecord.notifiTempltReassigned = template.description;
             this.dataModified();
