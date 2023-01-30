@@ -91,25 +91,25 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage : CmDomainEvents = null) {
-        if (this.objectIsEmpty(stateParams) && this.rootScope.current.name.includes('app.changemanagement.cmidentification')) {
+        if (this.objectIsEmpty(stateParams) && this.rootScope.currentState.includes('app.changemanagement.cmidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.rootScope.go( 'app.changemanagement.cmidentification', stateParams );
+            this.uiRouter.stateService.go( 'app.changemanagement.cmidentification', stateParams );
         }
     }
 
     navigateToProcessing() {
-        this.rootScope.go('app.changemanagement.cmprocessing');
+        this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
     }
 
     navigateToApproval() {
-        this.rootScope.go('app.changemanagement.cmapprovals');
+        this.uiRouter.stateService.go('app.changemanagement.cmapprovals');
     }
 
     navigateToClosure() {
-        this.rootScope.go('app.changemanagement.cmclosure');
+        this.uiRouter.stateService.go('app.changemanagement.cmclosure');
     }
 
     showCmTypeModal() {
@@ -140,7 +140,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.rootScope.go('app.changemanagement.cmlist');
+                this.uiRouter.stateService.go('app.changemanagement.cmlist');
             }
         //}); To-do uncomment
     }
@@ -977,19 +977,19 @@ export class ChangemanagementCommonController extends BaseComponentController {
         // } To-do Implement Subsribe
     }
 
-    isGoingToIdentificationToCreate(): boolean {
-        return this.rootScope.getGoingToState().includes( "app.changemanagement.cmidentification") && this.domain.isCmCreating;
+    isGoingToIdentificationToCreate(goingToState: string): boolean {
+        return goingToState.includes( "app.changemanagement.cmidentification") && this.domain.isCmCreating;
     }
 
-    cleanup ( eventType?: CleanUpEvents, event?: StateTransitionInfo ): boolean {
+    cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                const goingToState = event.goingToState;
-                if (event) {
+                const goingToState = transitionInfo.goingToState;
+                if (transitionInfo) {
                     let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
-                        && !this.isGoingToIdentificationToCreate();
+                        && !this.isGoingToIdentificationToCreate(goingToState);
                     if (processRecordEdited) {
                         this.goingToStateWithoutSaving = goingToState;
                         doLogout = false;
@@ -999,7 +999,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                         return false;
                     }
                 }
-                super.cleanup();
+                super.cleanup(eventType, transitionInfo);
                 $log.info( "goingtostate=", goingToState );
                 if ( ( this.name == 'cmTaskPlan' || !goingToState.includes( "app.changemanagement" ) || goingToState.includes( "app.changemanagement.cmlist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
@@ -1023,7 +1023,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return true;
     }
 
     isEditingRecord(): boolean {
@@ -1409,7 +1409,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     checkCurrentPage(list) {
         let response = false;
         list.forEach(pageName => {
-            if (this.rootScope.current.name.includes(pageName)) {
+            if (this.uiRouter.globals.current.name.includes(pageName)) {
                 response = true;
             }
         });

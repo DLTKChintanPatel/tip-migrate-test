@@ -8,6 +8,7 @@ import { MfgPlanFindFormModule } from "../common/findFormAngular/mfgPlanFindForm
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { ChangeManagementComponent } from "./changeManagement.component";
 import { changeManagementState } from "./changeManagement.state";
+import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
 import { CmListModule } from "./cmList/cmList.module";
 // import { CmEscalationModule } from "./cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
 // import { CmNotificationTemplateModule } from "./cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.module";
@@ -23,6 +24,7 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
     DmDocumentFindFormModule,
     MfgPlanFindFormModule,
     CmListModule,
+    CmIdentificationModule,
     // CmEscalationModule,
     // CmProcessReportTypeModule,
     // CmNotificationTemplateModule,

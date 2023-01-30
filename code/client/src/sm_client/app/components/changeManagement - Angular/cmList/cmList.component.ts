@@ -22,7 +22,7 @@ import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
-export interface ApqProcessQueryParams extends QueryRequestDTO {
+export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
@@ -330,7 +330,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
                 $log.info("loadCmList.messageType: " + data.messageType);
                 this.domain.originalCmGridData = data.cmResultDTOList ? data.cmResultDTOList : [];
-
+                this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalCmGridData);
                 this.updatePivotDataSource();
                 this.updateDateGridColumnsToMapSource();
                 this.createMapSource();
