@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import CmIdentificationService from "../../changeManagement/cmIdentification/cmIdentification.svc";
 import { ChangeManagementDomain } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
+import { CmIdentificationService } from "./cmIdentification.svc";
 
 @Component({
     templateUrl: './cmIdentification.html',
