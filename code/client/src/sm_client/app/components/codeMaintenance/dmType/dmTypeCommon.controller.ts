@@ -29,7 +29,7 @@ export class DmTypeCommonController extends BaseComponentController {
         params.dmTypePk = this.domain.dmType.dmTypePk;
         this.dmTypeService.deleteDmType(params).subscribe(data => {
             if (!data.success) {
-                this.messageDialogBoxService.show(getVariMessage(this.vari, data.message ? data.message : "DELETE_FAILED"), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message ? data.message : "DELETE_FAILED");
             } else {
                 if (this.domain.dmTypeListGridData && this.domain.dmTypeListGridData.length > 0) {
                     let rowIndex = this.domain.dmTypeListGridData.indexOf(this.domain.dmType);
@@ -78,7 +78,7 @@ export class DmTypeCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.dmTypeService.getNotificationTemplates(params)).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                 for (let item of templateList) {
