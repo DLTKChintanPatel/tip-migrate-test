@@ -51,7 +51,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
 
     activate() {
         if (!this.tipSharedService.stateInfoService || !this.tipSharedService.stateInfoService.getCurrentState().includes('app.riparameters.uiconfiguration')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService(this.tipSharedService);
             this.domain.localizationService.initialize(true);
         }
         super.activate();
@@ -203,8 +203,8 @@ export class RiParameters extends RiParametersCommonController implements OnInit
        // });
     }
 
-    createLocalizationService(dataService) {
-        this.domain.localizationService = new LocalizationService(dataService, {
+    createLocalizationService(tipSharedService) {
+        this.domain.localizationService = new LocalizationService(tipSharedService, {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {

@@ -12,6 +12,9 @@ import { DefaultModule } from "./default/default.module";
 import { CriteriaModule } from "./criteria/criteria.module";
 import { ValidationModule } from "./validation/validation.module";
 import { CommentsModule } from "./comments/comments.module";
+import { SamplingModule } from "./sampling/sampling.module";
+import { ReportSetupModule } from "./reportSetup/reportSetup.module";
+import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
 @NgModule({
   imports: [
     FormsModule,
@@ -24,6 +27,9 @@ import { CommentsModule } from "./comments/comments.module";
     DefaultModule,
     CriteriaModule,
     CommentsModule,
+    SamplingModule,
+    ReportSetupModule,
+    RevisionHistoryModule,
     UIRouterModule.forChild({
       states: [
         riParametersState

@@ -1,0 +1,20 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="audit-process-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="generalTab" role="presentation" uiSrefActive="active">
+                <a id="tab_01" attr.title="{{vari[0].GENERAL}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.sampling.general"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vari[0].GENERAL}}
+                </a>
+            </li>
+            <li id="automaticTab" role="presentation" uiSrefActive="active">
+                <a id="tab_02" attr.title="{{vari[0].AUTOMATIC_SAMPLING}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.sampling.automatic"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vari[0].AUTOMATIC_SAMPLING}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

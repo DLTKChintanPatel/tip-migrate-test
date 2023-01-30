@@ -38,8 +38,10 @@
             <div class="col-md-12">
                 <label>{{vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS}}</label>
                 <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.dispRiNcBthHst"
-                class="form-control" style="width: 15%;" ng-options="type.option as type.label for type in dispRiNcBthHstOptions"
-                (focus)="helpModalListener(vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS, 'Display_RI_NC_Both_History', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:3')" ></select>
+                class="form-control" style="width: 15%;" 
+                (focus)="helpModalListener(vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS, 'Display_RI_NC_Both_History', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:3')" >
+                <option *ngFor="let type of dispRiNcBthHstOptions" [value]="type.option">{{type.label}}</option>
+            </select>
             </div>
         </div>
         <div class="row" style="">
@@ -215,24 +217,30 @@
             </div>
             <div class="col-md-2">
                 <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.srStatusNotify" [disabled]="isFieldDisabled()"
-                    [disabled]="isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in srStatusNotifyOptions"
-                    (focus)="helpModalListener(vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:19')"></select>
+                    [disabled]="isFieldReadOnly()" class="form-control" 
+                    (focus)="helpModalListener(vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:19')">
+                    <option *ngFor="let type of srStatusNotifyOptions" [value]="type.option">{{type.label}}</option>
+                </select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.srStatusNotify2" [disabled]="isFieldDisabled()"
-                    [disabled]="isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in srStatusNotifyOptions"
-                    (focus)="helpModalListener(vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:20')" ></select>
+                    [disabled]="isFieldReadOnly()" class="form-control"
+                    (focus)="helpModalListener(vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:20')" >
+                    <option *ngFor="let type of srStatusNotifyOptions" [value]="type.option">{{type.label}}</option>
+                </select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.srStatusNotify3" [disabled]="isFieldDisabled()"
-                    [disabled]="isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in srStatusNotifyOptions"
-                    (focus)="helpModalListener(vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:21')"></select>
+                    [disabled]="isFieldReadOnly()" class="form-control"
+                    (focus)="helpModalListener(vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:21')">
+                    <option *ngFor="let type of srStatusNotifyOptions" [value]="type.option">{{type.label}}</option>
+                </select>
             </div>
         </div>
 
@@ -242,24 +250,30 @@
             </div>
             <div class="col-md-2">
                 <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.srStatusPrevent" [disabled]="isFieldDisabled()"
-                    [disabled]="isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in srStatusNotifyOptions"
-                    (focus)="helpModalListener(vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:22')" ></select>
+                    [disabled]="isFieldReadOnly()" class="form-control"
+                    (focus)="helpModalListener(vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:22')" >
+                <option *ngFor="let type of srStatusNotifyOptions" [value]="type.option">{{type.label}}</option>
+                </select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.srStatusPrevent2" [disabled]="isFieldDisabled()"
-                    [disabled]="isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in srStatusNotifyOptions"
-                    (focus)="helpModalListener(vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:23')" ></select>
+                    [disabled]="isFieldReadOnly()" class="form-control"
+                    (focus)="helpModalListener(vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:23')" >
+                <option *ngFor="let type of srStatusNotifyOptions" [value]="type.option">{{type.label}}</option>
+                </select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.srStatusPrevent3" [disabled]="isFieldDisabled()"
-                    [disabled]="isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in srStatusNotifyOptions"
-                    (focus)="helpModalListener(vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:24')" ></select>
+                    [disabled]="isFieldReadOnly()" class="form-control"
+                    (focus)="helpModalListener(vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:24')" >
+                <option *ngFor="let type of srStatusNotifyOptions" [value]="type.option">{{type.label}}</option>
+                </select>
             </div>
         </div>
         <div class="row" style="">

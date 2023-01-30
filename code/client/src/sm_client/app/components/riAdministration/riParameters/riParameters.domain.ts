@@ -9,6 +9,7 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import DataSource from 'devextreme/data/data_source';
 import { RiParameters } from './riParameters.component';
+import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 
 export type RiParametersDomainEventTypes = DomainEventTypes | 'CANCEL_RI_PARAMETERS_CHANGES'
 | 'RI_SETUP_LOADED' | 'RI_REVISION_HISTORY_RECORD_CHANGED' | "UI_CONFIG_LANGUAGE_CHANGED"
@@ -24,7 +25,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     loadRevisions: boolean;
     loadRiSetupByRevision: boolean;
     currentSelectedRevision: any;
-    revisionHistoryData: any[];
+    revisionHistoryData: RiSetupHistDTO[];
     currentRevisionHistoryGridResults: any[];
     currentRevisionHistoryIndex: number;
     currentRiSetupSn: number;
