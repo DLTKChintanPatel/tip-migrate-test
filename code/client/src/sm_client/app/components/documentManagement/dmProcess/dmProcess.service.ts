@@ -3,7 +3,11 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
+import { DmValidateFilesRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmValidateFilesRequestDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { DocumentStoredAsType } from "./dmProcessCommon.controller";
+import { DmCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateRequestDTO.model";
+import { DmAttachmentToRiLinkRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmAttachmentToRiLinkRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -22,5 +26,21 @@ export class DmProcessService {
 
     saveOrUpdateDmDocument(request: DmDocumentManagementRequestDTO) {
         return this.angularDataService.saveOrUpdateDmDocument(request).pipe(map(result => result.body));
+    }
+
+    validateDocumentAttachment(request: DmValidateFilesRequestDTO) {
+        return this.angularDataService.validateDocumentAttachment(request).pipe(map(result => result.body));
+    }
+
+    saveMultipleDmDocuments(request: DmCreateRequestDTO) {
+        return this.angularDataService.saveMultipleDmDocuments(request).pipe(map(result => result.body));
+    }
+
+    linkDmAttachmentToRi(request: DmAttachmentToRiLinkRequestDTO) {
+        return this.angularDataService.linkDmAttachmentToRi(request).pipe(map(result => result.body));
+    }
+
+    uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: DocumentStoredAsType, businessUnit: string) {
+        return this.angularDataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit).pipe(map(result => result.body));
     }
 }

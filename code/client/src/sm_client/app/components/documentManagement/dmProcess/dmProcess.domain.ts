@@ -14,19 +14,22 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
+import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
+import { ExtendedDmData } from "./dmProcessCommon.controller";
 
-export type DmDomainEvents = "CREATE_APQ";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED";
+
 
 @Injectable({
     providedIn: "root"
 })
 export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface{
-    dmResults: any;
+    dmResults: DmDocument[];
     dmType: DmType;
     dmSerailMasterList: any;
     currentDmRecordIndex: number;
-    currentGridResults: any[];
-    selectedListRow: any;
+    currentGridResults: DmDocument[];
+    selectedListRow: DmDocument;
     pwAdmin: DmPwadmin;
     processEnabled: boolean;
     reassignEnabled: boolean;
@@ -43,8 +46,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     loginIdGridData: any[];
     defaultContacts: any[];
     loginIdDefer: any;
-    dmData: any;
-    copyDmData: any;
+    dmData: ExtendedDmData;
+    copyDmData: ExtendedDmData;
     userData: any;
     dmRecord: any;
     memoMap: Map<string, any>;
@@ -54,6 +57,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     dmCreating: boolean;
     lockedByOther: boolean;
     lastQuery: any;
+    deleteDisable: boolean;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -94,7 +98,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
             "detailTaskPlanReq":           "F",
             "dmrsn":                       0,
             "dmrsnSecondary":              0,
-            "dmsn":                        "",
+            "dmsn":                        0,
             "dmDocumentPk":                0,
             "docLinkActive":               "F",
             "docRev":                      dmType.docRev,
@@ -182,15 +186,15 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
         this.dmData = {
             "dmRecord":     {},
-            "approvals":    {},
-            "childDocs":    {},
-            "customers":    {},
-            "suppliers":    {},
-            "items":        {},
+            "approvals":    [],
+            "childDocs":    [],
+            "customers":    [],
+            "suppliers":    [],
+            "items":        [],
             "released":     null,
-            "releasedList": {},
-            "history":      {},
-            "keyword":      {}
+            "releasedList": [],
+            "history":      [],
+            "keyword":      []
         };
 
         this.copyDmData = null;
@@ -199,19 +203,19 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     clearDmData(): void {
         this.dmData = {
             "dmRecord":     null,
-            "approvals":    {},
-            "childDocs":    {},
-            "customers":    {},
-            "suppliers":    {},
-            "items":        {},
+            "approvals":    [],
+            "childDocs":    [],
+            "customers":    [],
+            "suppliers":    [],
+            "items":        [],
             "released":     null,
-            "releasedList": {},
-            "history":      {},
-            "keyword":      {},
+            "releasedList": [],
+            "history":      [],
+            "keyword":      []
         };
     }
 
-    setDmData(data: any): void {
+    setDmData(data: ExtendedDmData): void {
         this.dmData = data;
         this.copyDmData = lodash.cloneDeep(data);
     }
@@ -237,11 +241,11 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         return this.pwAdmin;
     }
 
-    setCurrentGridResults(results: any): void {
+    setCurrentGridResults(results: DmDocument[]): void {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults(): any {
+    getCurrentGridResults(): DmDocument[] {
         return this.currentGridResults;
     }
 
