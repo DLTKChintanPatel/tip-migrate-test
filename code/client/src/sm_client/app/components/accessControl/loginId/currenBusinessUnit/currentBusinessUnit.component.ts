@@ -46,6 +46,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     customerNumberMRUValues: string[];
     isScreenReadOnly: boolean;
     allowEditMode: boolean;
+    firstCall: boolean;
 
     @ViewChild(GridComponent) currentBusinessUnitAuditTrailDataGrid: GridComponent;
     @ViewChild(GridComponent) allBusinessUnitDataGrid: GridComponent;
@@ -100,6 +101,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
             if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
                 this.loadLoginIdDetails();
+                this.firstCall = true;
             }
         })
 
@@ -120,6 +122,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     initiate() {
+        this.firstCall = false;
         this.allowEditMode = true;
         this.currentBusinessUnitAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.currentBusinessUnitAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME;
@@ -329,8 +332,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     buAccessChange(e: any) {
-        if (this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
-            if(e.value === false ) {
+        if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
+            if(e.value === false && !this.firstCall) {
              let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
              this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
              this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
@@ -340,6 +343,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             this.currentBusinessUnitDataChanged();
         }
         this.allowEditMode = true;
+        this.firstCall = false;
     }
 
     textBoxValueChanged(e: any) {

@@ -188,7 +188,6 @@ RiDefaultCriteriaModule,
      InternalCustSerialNumRelModule,
      RiMasterRelationModule,
      TraceableBOMModule,
-    //  LoginIdModule,
   ],
   entryComponents: []
 })
