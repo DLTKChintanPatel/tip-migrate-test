@@ -1,5 +1,3 @@
-// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
-'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -45,6 +43,7 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
                 "dataField":    'asmntOrder',
                 "caption":      lang["ASSIGNMENT_ORDER"],
                 "allowEditing": true,
+                "dataType":     'number',
             },
             {
                 "alignment":          'center',

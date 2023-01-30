@@ -1,5 +1,3 @@
-// LINT_TAG D9A116E799F1A4FA660C5D4EC48DECB255DC041E3FA72708180ED1EB936D97B6
-'use strict';
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

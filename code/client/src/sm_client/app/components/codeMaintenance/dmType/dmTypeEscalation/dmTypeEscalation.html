@@ -211,6 +211,7 @@
 </div>
 
 <tip-notification-template-find-form 
-    [lang]="vari[0]"  moduleType="DM" (onOkClicked)="notificationTemplateGridClickOK($event)" 
+    [lang]="vari[0]"  moduleType="DM" [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
+    (onOkClicked)="notificationTemplateGridClickOK($event)" 
     *ngIf="notificationTemplateFindForm.componentLoaded">
 </tip-notification-template-find-form>

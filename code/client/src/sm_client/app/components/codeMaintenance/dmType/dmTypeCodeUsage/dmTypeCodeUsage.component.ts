@@ -1,5 +1,3 @@
-// LINT_TAG 4C23A2EEB359721765821CA3729B5A7973C3934CD7E52A34357DF70163BD7340
-'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';

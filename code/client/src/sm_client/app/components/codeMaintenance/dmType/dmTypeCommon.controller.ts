@@ -1,5 +1,3 @@
-'use strict';
-
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";

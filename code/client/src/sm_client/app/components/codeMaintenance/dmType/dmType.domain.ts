@@ -1,15 +1,12 @@
-'use strict'
-
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from 'lodash';
-import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
 import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export type NcTypeDomainEventTypes = 
     'SELECTED_ROW_CHANGED' |
@@ -40,14 +37,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     localizationService: LocalizationService;
     dmType: ExtendedDmType;
     editedDMType: ExtendedDmType;
-    dmTypeHist: any;
-    dmTypeNameList: any[];
     edited: boolean;
-    dispositionCodeList: any[];
-    processReportList: any[];
-    causeCodeList: any[];
-    defectCodeList: any[];
-    disCodeList: any[];
     originalGridData: ExtendedDmType[];
     dmTypeListGridData: ExtendedDmType[];
     validNotificationTemplate: boolean;
@@ -80,15 +70,8 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.saveDataDisable = true;
         this.dmType = {};
         this.editedDMType = {};
-        this.dmTypeHist = {};
-        this.dmTypeNameList = [];
         this.edited = false;
         this.saveDataDisable = true;
-        this.dispositionCodeList = [];
-        this.processReportList = [];
-        this.causeCodeList = [];
-        this.defectCodeList = [];
-        this.disCodeList = [];
         this.originalGridData = [];
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;

@@ -1,14 +1,12 @@
-'use strict';
-
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { DmTypeCommonController } from "../dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";
-import { MESSAGE_DIALOG_BOX, frequencyTypeList } from "../../../common/enums-angular";
+import { frequencyTypeList } from "../../../common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 import $log from 'hlog';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";

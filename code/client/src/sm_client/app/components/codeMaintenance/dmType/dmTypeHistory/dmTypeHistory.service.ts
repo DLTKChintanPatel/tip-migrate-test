@@ -1,5 +1,4 @@
 import { map } from 'rxjs/operators';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmTypeHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model';
@@ -53,11 +52,6 @@ export class DmTypeHistoryService {
                 "dataField": 'typeDesc',
                 "caption":   lang.DESCRIPTION
             },
-            // { TODO: Document Header Page
-            //     "alignment": 'center',
-            //     "dataField": '',
-            //     "caption":   lang.DM_TYPE
-            // },
             {
                 "alignment": 'center',
                 "dataField": 'reqReviewScheduled',
@@ -88,11 +82,6 @@ export class DmTypeHistoryService {
                 "dataField": 'alwViewSupersededDoc',
                 "caption":   lang.ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS
             },
-            // {TODO: Allow DM Type Code to be available on the DM Viewer Query dropdown....
-            //     "alignment": 'center',
-            //     "dataField": '',
-            //     "caption":   lang.DM_TYPE
-            // },
             {
                 "alignment": 'center',
                 "dataField": 'useAsFillInTemplate',
@@ -163,16 +152,6 @@ export class DmTypeHistoryService {
                 "dataField": 'forceReverseComment',
                 "caption":   lang.FORCE_REVERSAL_COMMENT
             },
-            // {TODO: When Processing a Parent Document, Process any Child Document(s)...
-            //     "alignment": 'center',
-            //     "dataField": '',
-            //     "caption":   lang.DM_TYPE
-            // },
-            // { TODO: Default Value for "Revision Superseds Prevoius Revisions" Check box
-            //     "alignment": 'center',
-            //     "dataField": '',
-            //     "caption":   lang.DM_TYPE
-            // },
             {
                 "alignment": 'center',
                 "dataField": 'lockSupersededFld',

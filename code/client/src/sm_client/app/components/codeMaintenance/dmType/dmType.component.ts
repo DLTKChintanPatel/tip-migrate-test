@@ -3,10 +3,10 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { DmTypeCommonController } from "./dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { DmTypeDomain } from "./dmType.domain";
+import { DmTypeDomain, ExtendedDmType } from "./dmType.domain";
 import { DmTypeService } from "./dmType.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
@@ -113,9 +113,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     // save data
     saveData(): void {
-        // let dmTypeReq: DmTypePageHeaderRequestDTO = {};
-        // // this.setCommentTextInReqObj(dmTypeReq);
-
         this.formateDateToFrmtDate();
         if (!this.domain.dmType.dmTypePk) {
             if (!this.domain.dmType.dmTypeCode || this.domain.dmType.dmTypeCode.length < 2) {
@@ -128,11 +125,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
             } else if (!this.validateDispositionForce()) {
                 return;
             }
-            // dmTypeReq = this.domain.dmType;
-            // dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk ? this.domain.dmType.dmTypePk : 0;
-        } else {
-            // dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk ? this.domain.dmType.dmTypePk : 0;
-            // dmTypeReq.businessUnit = this.domain.dmType.businessUnit;
         }
         if (!this.domain.validNotificationTemplate) {
             this.showWarningMessage("INVALID_NOTIFICATION_TEMPLATE");
@@ -241,7 +233,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         }
     }
 
-    setRecord(record: any): void {
+    setRecord(record: ExtendedDmType): void {
         this.domain.setDMType(record);
         this.isDMTypeModuleViewOnly();
         this.domain.dispatchEvent('RECORD_CHANGED');
@@ -300,7 +292,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.dmType.revision = data.dmTypeHistList[0].revision + 1;
-                //delete this.domain.dmType.dmTypeHistPk;
                 this.saveData();
             }
         });
@@ -321,12 +312,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         }
     }
 
-    // setCommentTextInReqObj(dmTypeReq): void {
-    //     dmTypeReq.isCommentRevised = this.domain.dmType.isCommentRevised;
-    //     if (this.domain.dmType && this.domain.dmType.isCommentRevised == "T") {
-    //         dmTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.dmType.commentText);
-    //     }
-    // }
 
     formateDateToFrmtDate(): void {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? dateToFrmtDate( this.domain.dmType.revisionDate ) : null;

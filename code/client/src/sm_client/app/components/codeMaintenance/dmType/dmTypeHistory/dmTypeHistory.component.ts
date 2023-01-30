@@ -1,6 +1,4 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-// LINT_TAG 9F2C3D7382B0D2B1D8E3F4352415CDEA70E465176199E59DDC67F42059EE226F
-'use strict';
 import $log from 'hlog';
 import { OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

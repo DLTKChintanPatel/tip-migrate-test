@@ -18,6 +18,7 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
     isScreenReadOnlyGrid: boolean;
     gridCanEdit: boolean;
     templateFindFormDataField: string;
+    alreadySelectedTemplateDescription: string;
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {
         this.notificationTemplateFindForm.componentSetter(element);
@@ -61,6 +62,7 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
 
     openNotificationTemplateFindForm(dataField?: string): void {
         this.templateFindFormDataField = dataField;
+        this.alreadySelectedTemplateDescription = this.domain.dmType.dmTypeExt[this.templateFindFormDataField];
 		this.notificationTemplateFindForm.loadComponent().then(element => {
 			element.showFindForm();
 		})
