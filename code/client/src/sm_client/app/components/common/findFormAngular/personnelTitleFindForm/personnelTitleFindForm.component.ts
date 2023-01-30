@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 
 @Component({
   selector: 'tip-personnel-title-find-form',
@@ -120,3 +121,5 @@ type PersonnelTitleFindFormDataType = {
     personnelTitle?: string;
     personnelTitleDesc?: string;
 }
+
+export type PersonnelTitleFindFormEvent = AcPersonnelTitle[];

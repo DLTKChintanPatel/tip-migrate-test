@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import securityGroupListComponent from './securityGroupList.component';
 import securityGroupListService from './securityGroupList.svc';
-import securityGroupFindForm from './../../../common/securityGroupFindForm/securityGroupFindForm'
+import securityGroupFindForm from '../../../common/securityGroupFindForm/securityGroupFindForm'
 
 let loginIdSecurityGroupList = angular.module('loginIdSecurityGroupList', [
     'ui.router','dx','ngSanitize',

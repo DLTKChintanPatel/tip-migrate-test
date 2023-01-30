@@ -81,10 +81,7 @@
             [templates]="[
             {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
             {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
-            {templateName: 'phantomNextAssemEditTemplate', template: phantomNextAssemEditTemplate},
-            {templateName: 'phantomNextAssemViewTemplate', template: phantomNextAssemViewTemplate}
             ]"
-            
             [lang]="vari[0]"
             >
 
@@ -130,30 +127,6 @@
 </ng-template>
 
 <ng-template #partNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-        <i 
-        class="fa fa-ellipsis-v absolute-icon-middle-right" 
-        (click)="lookupMethod(options.rowIndex, options.column.name)">
-      </i>
-    </div>
-    
-</ng-template>
-
-
-<ng-template #phantomNextAssemEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box [value]="domain.currentSelectedLowerRecord.phantomNextAssembly"   (onValueChanged)="onPartNumValueChanged($event, options)" 
-            [inputAttr]="{'style': 'text-transform: uppercase'}">
-        </dx-text-box>
-        <i 
-        class="fa fa-ellipsis-v absolute-icon-middle-right" 
-        (click)="lookupMethod(options.rowIndex, options.column.name)">
-    </i>
-    </div>
-</ng-template>
-
-<ng-template #phantomNextAssemViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
         <i 

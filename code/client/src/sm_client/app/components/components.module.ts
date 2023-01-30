@@ -98,6 +98,8 @@ import { StatisticalProcessControlModule } from "./statisticalProcessControl/sta
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
+import { LoginIdModule } from "./accessControl/loginId/loginId.module";
+
 
 
 @NgModule({
