@@ -13,6 +13,7 @@ import { LocationFindFormModule } from "../../common/findFormAngular/locationFin
 import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/auditFindForm.module";
 import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
@@ -27,6 +28,7 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
     ReceiverFindFormModule,
     PoNumberFindFormModule,
     LocationFindFormModule,
+    DxHtmlEditorModule,
     UIRouterModule.forChild({
       states: [
         dmProcessState

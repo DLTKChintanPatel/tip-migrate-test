@@ -12,6 +12,9 @@ import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/d
 import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
 import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -59,9 +62,21 @@ export class DmProcessService {
     lockRecord(request: RecordLockingRequestDTO) {
         return this.angularDataService.lockRecord(request).pipe(map(result => result.body));
     }
-
+    
     updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
         return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
+    }
+
+    documentReverse(request: DmDocumentReverseRequestDTO) {
+        return this.angularDataService.documentReverse(request).pipe(map(result => result.body));
+    }
+
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
+    }
+
+    reassignDmDocument(request: ReassignDmRequestDTO) {
+        return this.angularDataService.reassignDmDocument(request).pipe(map(result => result.body));
     }
 
     unlockDocument(request: DmRecordGetRequestDTO, cleanUp: boolean = false) {

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { AttachmentUploadDTO, DmProcessCommonController, DocumentStoredAsType } from "./dmProcessCommon.controller";
+import { AttachmentUploadDTO, DmProcessCommonController, DocumentStoredAsType, ExtendedDmData } from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
@@ -14,7 +14,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/f
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { copyProperties, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
@@ -38,6 +38,14 @@ import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/commo
 import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -47,6 +55,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     @ViewChild('dmTypeListGrid') dmTypeListGrid: GridComponent;
     @ViewChild('dmAttachGrid') dmAttachGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
+    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild('documentObsoletedCommentsContainer') documentObsoletedCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild('documentReverseCommentsContainer') documentReverseCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild('documentReassignCommentContainer') documentReassignCommentContainer: DxHtmlEditorComponent;
+    errorShowForEmail: boolean;
+    errorShow: boolean;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
     }
@@ -89,13 +103,28 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
     createUpdated: boolean;
     loginIdFindFormField: string;
-    reassign: {"loginId": string, "emailId": string};
+    reassign: {"loginId"?: string, "emailId"?: string};
     loginIdContainer: string;
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     loginIdResolveFunc: (loginId: string) => any;
     assignToTemp: string;
     goToApprovals: boolean;
     screenIsViewOnly: boolean;
+    documentReverseCommentModel: string;
+    errorMessageShow: boolean;
+    documentReassignCommentModel: string;
+    promptForCommentsReassign: boolean;
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: SupplierRestrictionObj,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {}
+    thisContext: any;
+    documentReversalCommentModel: string;
+    documentReversalAskComments: boolean;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, private notificationService: NotificationService) {
@@ -103,6 +132,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain = domain;
         this.dmProcessService = dmProcessService;
         this.dataService = tipSharedService.dataService;
+        this.thisContext = this;
     }
     
     ngOnInit(): void {
@@ -134,6 +164,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     ngAfterViewInit(): void {
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
+        this.setEditorConfigToComponent(this.documentReversalCommentsContainer);
+        this.setEditorConfigToComponent(this.documentObsoletedCommentsContainer);
+        this.setEditorConfigToComponent(this.documentReverseCommentsContainer);
+        this.setEditorConfigToComponent(this.documentReassignCommentContainer);
     }
 
     getPwadmin(): void {
@@ -1486,7 +1520,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     }
                     this.documentReverseCommentModel = "";
                     this.errorMessageShow = false;
-                    showModal("#reverseCommentsModal").modal("show");
+                    showModal("#reverseCommentsModal");
                 } else {
                     let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1504,31 +1538,31 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         });
     }
 
-    cancelCommentsClick() {
+    cancelCommentsClick(): void {
         this.unlockDm();
-        showModal('#reverseCommentsModal').modal('hide');
+        hideModal('#reverseCommentsModal');
     }
 
-    reverseCommentsClick() {
+    reverseCommentsClick(): void {
         if (this.domain.dmData.dmType.forceReverseComment === "T" && this.documentReverseCommentModel == "") {
             this.errorMessageShow = true;
-            showModal("#reverseCommentsModal").modal("show");
+            showModal("#reverseCommentsModal");
         } else {
             this.reverseDm(false, false, false);
-            showModal("#reverseCommentsModal").modal("hide");
+            hideModal("#reverseCommentsModal");
         }
     }
 
-    reverseRestore() {
+    reverseRestore(): void {
         this.documentReverseCommentModel = "";
         this.errorMessageShow = false;
-        showModal("#reverseCommentsModal").modal("show");
+        showModal("#reverseCommentsModal");
     }
 
-    reverseDm(dependancyVal, updateChildren, parentVal) {
+    reverseDm(dependancyVal: boolean, updateChildren: boolean, parentVal: boolean): void {
         let reverseComments = this.documentReverseCommentModel;
 
-        let params = {
+        let params: DmDocumentReverseRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
             "dmsn":           this.domain.dmData.dmRecord.dmsn,
             "comments":       reverseComments,
@@ -1551,10 +1585,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 params.toState = "WR";
             }
         }
-        this.dataService.documentReverse(params).then(data => {
-            if (data.data.message) {
-                if (data.data.message == "DM_REVERSE_CHILD_DOCUMENTS") {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.dmProcessService.documentReverse(params).subscribe(data => {
+            if (data.message) {
+                if (data.message == "DM_REVERSE_CHILD_DOCUMENTS") {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.reverseDm(true, true, false);
                         } else {
@@ -1562,8 +1596,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                             this.reverseDm(true, false, false);
                         }
                     });
-                } else if (data.data.message == "DM_REVERSE_PARENT_DOCUMENTS") {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                } else if (data.message == "DM_REVERSE_PARENT_DOCUMENTS") {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.reverseDm(true, updateChildren, true);
                         } else {
@@ -1572,13 +1606,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     });
                 } else {
                     // this accomodates all other error messages, including MUST_UPDATE_DM_TO_FOLLOWING_STATE
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                     this.unlockDm();
                 }
             } else {
                 //set new dmRecord
-                this.domain.dmData.dmRecord = lodash.cloneDeep(data.data.dmDocument);
-                this.domain.dmData.childDocs = data.data.childDocs;
+                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                this.domain.dmData.childDocs = data.childDocs;
 
                 //reset domain copy
                 this.domain.makeDmCopy();
@@ -1591,13 +1625,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
                 }
 
-                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                 this.unlockDm();
             }
         });
     }
 
-    disallowReassign() {
+    disallowReassign(): boolean {
         //defaults no record or record edited
         if (this.domain.lockedByOther) {
             return true;
@@ -1621,43 +1655,43 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    toggleReassign() {
+    toggleReassign(): void {
         this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.documentReassignCommentModel = "";
                 this.errorMessageShow = false;
                 this.reassign = {};
                 this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
-                showModal("#reassignCommentsModal").modal("show");
+                showModal("#reassignCommentsModal");
             } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
-    reassignRestore() {
+    reassignRestore(): void {
         this.documentReassignCommentModel = "";
         this.errorMessageShow = false;
         this.reassign = {};
-        showModal("#reassignCommentsModal").modal("show");
+        showModal("#reassignCommentsModal");
     }
 
-    getDefaultContacts(dmData) {
+    getDefaultContacts(dmData: ExtendedDmData): void {
         if (dmData && dmData.suppliers && dmData.suppliers.length > 0) {
-            let params = {
+            let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     dmData.suppliers[0].supplier,
-                "siteCode":     this.isNullOrEmpty(dmData.suppliers[0].siteCode) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
+                "siteCode":     isNullOrEmpty(dmData.suppliers[0].siteCode) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
                 "businessUnit": dmData.suppliers[0].businessUnit
             };
-            this.dataService.getSupplierDefaultContacts(params).then(data => {
-                if (data.data.message) {
-                    let warningMessage = data.data.message;
+            this.dmProcessService.getSupplierDefaultContacts(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.data.contactList[0];
-                        if (data.data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                    if (data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -1665,57 +1699,49 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    assigneeLoginIdFindForm() {
-        this.domain.findFormLoaded.tipreassigneefindform = true;
-        let supplier = null;
-        let siteCode = null;
-        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
-            supplier =  this.domain.dmData.suppliers[0].supplier;
-            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+    assigneeLoginIdFindForm(): void {
+        let supplierRestObj = this.getSupplierRestrictionInformation();
+        this.reassignFindFormSettings = {
+            fromModule: "DM",
+            parentType: "DM",
+            showCCLoginFld: false,
+            supplierRestObj: supplierRestObj
         }
-        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, true, true, true);
-        this.timeout(() => {
-            showModal("#findAssigneeModel").modal("show");
-            openReassignModal("DM", this, "DM", false, supplierRestObj);
-        }, 0);
+        this.domain.reassignFindForm.loadComponent()
+            .then(element => {
+                element.openReassignModal(false);
+            })
     }
 
-    approvalGroupFindFormGridClickOK(resp) {
-        showModal("#findAssigneeModel").modal("hide");
+    approvalGroupFindFormGridClickOK(resp: string): void {
         this.reassign.loginId = resp;
     }
 
-    emailIdFindForm() {
-        this.domain.findFormLoaded.tiploginidfindform = true;
-        this.timeout(() => {
-            showModal("#loginIdQuery").modal("show");
-            this.loginIdFindForm = "email";
-            openLoginIdFindForm(this, false);
-        }, 0);
+    emailIdFindForm(): void {
+        this.domain.loginIdFindForm.loadComponent().then(element => element.showFindForm());
+        this.loginIdFindFormField = "email";
     }
 
-    cancelReassignClick() {
-        showModal('#reassignCommentsModal').modal('hide');
+    cancelReassignClick(): void {
         this.showHideLoginIdWarning(true, false);
         this.showHideLoginIdWarning(false, false);
         this.unlockDm();
     }
 
-    reassignCommentsClick() {
+    reassignCommentsClick(): void {
         if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp == this.reassign.loginId) {
-            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
-            showModal('#warningMessDm').modal('show');
+            this.showWarningMessage("SAME_WHO_RESP_REASSIGN_WARN");
         } else if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
             this.errorMessageShow = true;
-            showModal("#reassignCommentsModal").modal("show");
+            showModal("#reassignCommentsModal");
         } else {
             this.reassignDm();
-            showModal("#reassignCommentsModal").modal("hide");
+            hideModal("#reassignCommentsModal");
         }
     }
 
-    reassignDm() {
-        let params = {
+    reassignDm(): void {
+        let params: ReassignDmRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "newDmWhoResp": this.reassign.loginId,
@@ -1723,23 +1749,23 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             "comments":     this.documentReassignCommentModel
         };
 
-        this.dataService.reassignDmDocument(params).then(data => {
-            if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dmProcessService.reassignDmDocument(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
             } else {
                 //set new dmRecord
-                this.domain.dmData.dmRecord = lodash.cloneDeep(data.data.dmDocument);
+                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
 
                 //reset domain copy
                 this.domain.makeDmCopy();
 
-                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
             }
             this.unlockDm();
         });
     }
 
-    subscribeDisable() {
+    subscribeDisable(): boolean {
         //defaults no record or record edited
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin) {
             return true;
@@ -1754,352 +1780,352 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return true;
     }
 
-    toggleSubscribe() {
-        this.dmSubscriptionGridContainer = 'dmSubscriptionGridContainer';
-        this.dmSubscriptionGridData = [];
-        this.subEdited = false;
-        this.subIndex = null;
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-        };
-        this.dataService.getDocumentSubscriptionRel(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                showModal("#warningMessDm").modal("show");
-            } else {
-                this.dmSubscriptionGridData = data.data.dmSubscriptionRel;
-                this.dmSubscriptionIdentData = data.data.subscriptionIdent;
-                this.dmSubscriptionGridConfig = this.getDmSubscriptionGridConfig();
-                showModal("#dmSubscriptionModal").modal("show");
-            }
-        });
-    }
+    // toggleSubscribe() {
+    //     this.dmSubscriptionGridContainer = 'dmSubscriptionGridContainer';
+    //     this.dmSubscriptionGridData = [];
+    //     this.subEdited = false;
+    //     this.subIndex = null;
+    //     let params = {
+    //         "businessUnit": this.userData.businessUnit,
+    //         "dmsn":         this.domain.dmData.dmRecord.dmsn,
+    //     };
+    //     this.dataService.getDocumentSubscriptionRel(params).then(data => {
+    //         if (data.data.message) {
+    //             this.warningMessage = data.data.message;
+    //             showModal("#warningMessDm").modal("show");
+    //         } else {
+    //             this.dmSubscriptionGridData = data.data.dmSubscriptionRel;
+    //             this.dmSubscriptionIdentData = data.data.subscriptionIdent;
+    //             this.dmSubscriptionGridConfig = this.getDmSubscriptionGridConfig();
+    //             showModal("#dmSubscriptionModal").modal("show");
+    //         }
+    //     });
+    // }
 
-    getDmSubscriptionGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getDmSubscriptionGridGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results'
-        };
-        gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
-        };
-        gridConfig['height'] = 320;
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
-            if (self.dmSubscriptionGridData && self.dmSubscriptionGridData.length > 0) {
-                if (!self.subIndex) {
-                    self.subIndex = 0;
-                    self.subRecord = self.dmSubscriptionGridData[self.subIndex];
-                    e.component.selectRowsByIndexes(0);
-                } else {
-                    if (self.subIndex == -1) {
-                        self.subIndex = 0;
-                        self.subRecord = self.dmSubscriptionGridData[self.subIndex];
-                    }
-                    e.component.selectRowsByIndexes(self.subIndex);
-                }
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (self.subEdited == false) {
-                self.subIndex = self.dmSubscriptionGridData.indexOf(e.selectedRowsData[0]);
-                self.subRecord = self.dmSubscriptionGridData[self.subIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.subIndex);
-            }
-        };
-        gridConfig.onCellClick = (e) => {
-            if (self.subEdited == false) {
-                if (e.data) {
-                    self.subIndex = self.dmSubscriptionGridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.subIndex);
-                }
-            } else {
-                e.cancel = true;
-            }
-        };
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'loginId') {
-                    if (self.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
-                        col.cellTemplate = (container, options) => {
-                            if (options.data.loginId) {
-                                container.append(`${options.data.loginId} `);
-                            } else {
-                                container.append(`${""} `);
-                            }
-                            if (options.data.businessUnit == self.userData.businessUnit) {
-                                container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
-                            }
-                        };
-                        col.editCellTemplate = (cellElement, options) => {
-                            $('<div>')
-                                .appendTo(cellElement)
-                                .dxTextBox({
-                                    "value":     options.data.loginId,
-                                    "inputAttr": {
-                                        'style': "text-transform: lowercase"
-                                    },
-                                    "onValueChanged": (e) => {
-                                        options.setValue(e.value ? e.value.toLowerCase() : '');
-                                        // self.subEdited = true;
-                                    }
-                                });
-                            if (options.data.businessUnit == self.userData.businessUnit) {
-                                let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
-                                template += `</i>`;
-                                cellElement.append(self.$compile(template)(self.scope));
-                            }
-                        };
-                    }
-                }
-                if (col.dataField === 'subscriptionIdent') {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            var dataSourceConfiguration = {
-                                "store": self.dmSubscriptionIdentData
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'subscriptionIdent',
-                        "displayExpr": 'subscriptionIdent'
-                    };
-                }
-            });
-        };
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-            // if (e.dataField == "loginId") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.loginId = args.value;
-            //         self.subEdited = true;
-            //     };
-            // }
-            if (e.dataField == "subscriptionIdent") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.subscriptionIdent = args.value;
-                    self.subEdited = true;
-                };
-            }
-            if (e.dataField === 'loginId') {
-                // e.editorElement.addClass("lowercase");
-                if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
-                    e.editorOptions.disabled = true;
-                } else {
-                    e.editorOptions.disabled = false;
-                }
-            }
-        };
-        return gridConfig;
-    }
+    // getDmSubscriptionGridConfig() {
+    //     let self = this;
+    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    //     gridConfig['columns'] = this.getDmSubscriptionGridGridColumns(this.vari[0]);
+    //     gridConfig['columnAutoWidth'] = true;
+    //     gridConfig['wordWrapEnabled'] = true;
+    //     gridConfig['bindingOptions'] =  {
+    //         "dataSource": 'vm.results'
+    //     };
+    //     gridConfig.editing = {
+    //         "mode":          'cell',
+    //         "allowUpdating": this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
+    //     };
+    //     gridConfig['height'] = 320;
+    //     let superOnContentReady = gridConfig['onContentReady'];
+    //     gridConfig['onContentReady'] = (e) => {
+    //         $log.info('onContentReady');
+    //         if (self.dmSubscriptionGridData && self.dmSubscriptionGridData.length > 0) {
+    //             if (!self.subIndex) {
+    //                 self.subIndex = 0;
+    //                 self.subRecord = self.dmSubscriptionGridData[self.subIndex];
+    //                 e.component.selectRowsByIndexes(0);
+    //             } else {
+    //                 if (self.subIndex == -1) {
+    //                     self.subIndex = 0;
+    //                     self.subRecord = self.dmSubscriptionGridData[self.subIndex];
+    //                 }
+    //                 e.component.selectRowsByIndexes(self.subIndex);
+    //             }
+    //         }
+    //     };
+    //     gridConfig.onSelectionChanged = (e) => {
+    //         $log.info('onSelectionChanged', e);
+    //         if (self.subEdited == false) {
+    //             self.subIndex = self.dmSubscriptionGridData.indexOf(e.selectedRowsData[0]);
+    //             self.subRecord = self.dmSubscriptionGridData[self.subIndex];
+    //         } else {
+    //             e.component.selectRowsByIndexes(self.subIndex);
+    //         }
+    //     };
+    //     gridConfig.onCellClick = (e) => {
+    //         if (self.subEdited == false) {
+    //             if (e.data) {
+    //                 self.subIndex = self.dmSubscriptionGridData.indexOf(e.data);
+    //                 e.component.selectRowsByIndexes(self.subIndex);
+    //             }
+    //         } else {
+    //             e.cancel = true;
+    //         }
+    //     };
+    //     gridConfig['onRowClick'] = (e) => {
+    //         $log.info('onRowClick', e);
+    //     };
+    //     let superCustomizeColumns = gridConfig.customizeColumns;
+    //     gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+    //         superCustomizeColumns(columns);
+    //         if (refreshColumnOnly) {
+    //             return;
+    //         }
+    //         $.each(columns, function (index, col) {
+    //             if (col.dataField === 'loginId') {
+    //                 if (self.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
+    //                     col.cellTemplate = (container, options) => {
+    //                         if (options.data.loginId) {
+    //                             container.append(`${options.data.loginId} `);
+    //                         } else {
+    //                             container.append(`${""} `);
+    //                         }
+    //                         if (options.data.businessUnit == self.userData.businessUnit) {
+    //                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+    //                         }
+    //                     };
+    //                     col.editCellTemplate = (cellElement, options) => {
+    //                         $('<div>')
+    //                             .appendTo(cellElement)
+    //                             .dxTextBox({
+    //                                 "value":     options.data.loginId,
+    //                                 "inputAttr": {
+    //                                     'style': "text-transform: lowercase"
+    //                                 },
+    //                                 "onValueChanged": (e) => {
+    //                                     options.setValue(e.value ? e.value.toLowerCase() : '');
+    //                                     // self.subEdited = true;
+    //                                 }
+    //                             });
+    //                         if (options.data.businessUnit == self.userData.businessUnit) {
+    //                             let template = "";
+    //                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+    //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+    //                             template += `</i>`;
+    //                             cellElement.append(self.$compile(template)(self.scope));
+    //                         }
+    //                     };
+    //                 }
+    //             }
+    //             if (col.dataField === 'subscriptionIdent') {
+    //                 col.lookup = {
+    //                     "dataSource": function (options) {
+    //                         var dataSourceConfiguration = {
+    //                             "store": self.dmSubscriptionIdentData
+    //                         };
+    //                         return dataSourceConfiguration;
+    //                     },
+    //                     "valueExpr":   'subscriptionIdent',
+    //                     "displayExpr": 'subscriptionIdent'
+    //                 };
+    //             }
+    //         });
+    //     };
+    //     gridConfig.onEditorPreparing = (e) => {
+    //         $log.info('onEditorPreparing', e);
+    //         // if (e.dataField == "loginId") {
+    //         //     e.editorOptions.onValueChanged = function (args) {
+    //         //         $log.info('onValueChanged', args);
+    //         //         e.row.data.loginId = args.value;
+    //         //         self.subEdited = true;
+    //         //     };
+    //         // }
+    //         if (e.dataField == "subscriptionIdent") {
+    //             e.editorOptions.onValueChanged = function (args) {
+    //                 $log.info('onValueChanged', args);
+    //                 e.row.data.subscriptionIdent = args.value;
+    //                 self.subEdited = true;
+    //             };
+    //         }
+    //         if (e.dataField === 'loginId') {
+    //             // e.editorElement.addClass("lowercase");
+    //             if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+    //                 e.editorOptions.disabled = true;
+    //             } else {
+    //                 e.editorOptions.disabled = false;
+    //             }
+    //         }
+    //     };
+    //     return gridConfig;
+    // }
 
-    getDmSubscriptionGridGridColumns(lang) {
-        let columns = [
-            {
-                "alignment":    'center',
-                "dataField":    'loginId',
-                "caption":      lang.LOGIN_ID,
-                "allowEditing": true,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'subscriptionIdent',
-                "caption":      lang.SUBSCRIPTION_IDENTIFER,
-                "allowEditing": true,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'departmentNumber',
-                "caption":      lang.DEPARTMENT_NUMBER,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'departmentName',
-                "caption":      lang.DEPARTMENT_NAME,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'phone',
-                "caption":      lang.PHONE_NUMBER,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'email',
-                "caption":      lang.EMAIL_ADDRESS,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'personnelTitle',
-                "caption":      lang.TITLE_OCCUPATION,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-        ];
-        return columns;
-    }
+    // getDmSubscriptionGridGridColumns(lang) {
+    //     let columns = [
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'loginId',
+    //             "caption":      lang.LOGIN_ID,
+    //             "allowEditing": true,
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'subscriptionIdent',
+    //             "caption":      lang.SUBSCRIPTION_IDENTIFER,
+    //             "allowEditing": true,
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'firstName',
+    //             "caption":      lang.FIRST_NAME,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'lastName',
+    //             "caption":      lang.LAST_NAME,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'departmentNumber',
+    //             "caption":      lang.DEPARTMENT_NUMBER,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'departmentName',
+    //             "caption":      lang.DEPARTMENT_NAME,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'phone',
+    //             "caption":      lang.PHONE_NUMBER,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'email',
+    //             "caption":      lang.EMAIL_ADDRESS,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'personnelTitle',
+    //             "caption":      lang.TITLE_OCCUPATION,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'dateModified',
+    //             "dataType":     'date',
+    //             "caption":      lang.DATE_REVISED,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //         {
+    //             "alignment":    'center',
+    //             "dataField":    'whoModified',
+    //             "caption":      lang.REVISED_BY,
+    //             "allowEditing": false,
+    //             "cssClass":     'readonly'
+    //         },
+    //     ];
+    //     return columns;
+    // }
 
-    openLoginIdFindForm(index) {
-        this.domain.findFormLoaded.tiploginidfindform = true;
-        this.timeout(() => {
-            this.loginIdFindForm = "sub";
-            openLoginIdFindForm(this, false);
-            showModal('#loginIdQuery').modal('show');
-        }, 0);
-    }
+    // openLoginIdFindForm(index) {
+    //     this.domain.findFormLoaded.tiploginidfindform = true;
+    //     this.timeout(() => {
+    //         this.loginIdFindForm = "sub";
+    //         openLoginIdFindForm(this, false);
+    //         showModal('#loginIdQuery').modal('show');
+    //     }, 0);
+    // }
 
-    canAddSubRelation() {
-        if ((this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
-            this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
-                for (let row of this.dmSubscriptionGridData) {
-                    if (this.userData.loginId === row.loginId) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        } else {
-            return false;
-        }
-    }
+    // canAddSubRelation() {
+    //     if ((this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+    //         this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
+    //         if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+    //             for (let row of this.dmSubscriptionGridData) {
+    //                 if (this.userData.loginId === row.loginId) {
+    //                     return false;
+    //                 }
+    //             }
+    //         }
+    //         return true;
+    //     } else {
+    //         return false;
+    //     }
+    // }
 
-    addSubRelation() {
-        if (this.canAddSubRelation()) {
-            this.subEdited = true;
-            let newRelation = {
-                "loginId":                  "",
-                "dmsn":                     this.domain.dmData.dmRecord.dmsn,
-                "businessUnit":             this.userData.businessUnit,
-                "subscriptionIdent":        "",
-                "dmSubscriptionRelationPk": 0,
-            };
-            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
-                if ('T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
-                    newRelation.loginId = this.userData.loginId;
-                }
-            }
-            this.dmSubscriptionGridData.push(newRelation);
-            this.subRecord = newRelation;
-            this.subIndex = this.dmSubscriptionGridData.length - 1;
-            let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
-            dataGrid.selectRowsByIndexes(this.subIndex);
-        }
-    }
+    // addSubRelation() {
+    //     if (this.canAddSubRelation()) {
+    //         this.subEdited = true;
+    //         let newRelation = {
+    //             "loginId":                  "",
+    //             "dmsn":                     this.domain.dmData.dmRecord.dmsn,
+    //             "businessUnit":             this.userData.businessUnit,
+    //             "subscriptionIdent":        "",
+    //             "dmSubscriptionRelationPk": 0,
+    //         };
+    //         if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+    //             if ('T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+    //                 newRelation.loginId = this.userData.loginId;
+    //             }
+    //         }
+    //         this.dmSubscriptionGridData.push(newRelation);
+    //         this.subRecord = newRelation;
+    //         this.subIndex = this.dmSubscriptionGridData.length - 1;
+    //         let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
+    //         dataGrid.selectRowsByIndexes(this.subIndex);
+    //     }
+    // }
 
-    saveSubRelationChanges(del) {
-        let params = {
-            "dmsn":              this.domain.dmData.dmRecord.dmsn,
-            "isDeleting":        del,
-            "dmSubscriptionRel": lodash.cloneDeep(this.subRecord),
-            "businessUnit":      this.userData.businessUnit,
-        };
-        if (this.subRecord.loginId != null && this.subRecord.loginId != "") {
-            this.dataService.updateDmSubscription(params).then(data => {
-                if (data.data.message) {
-                    if (data.data.message == "CAN_ONLY_SUB_OWN_LOGIN") {
-                        this.warningMessage = this.vari[0].CAN_ONLY_SUB_OWN_LOGIN;
-                    } else if (data.data.message == "DUPLICATE_LOGIN_ID") {
-                        this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID;
-                    } else if (data.data.message == "ENTER_VALID_LOGINID") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                    } else {
-                        this.warningMessage = data.data.message;
-                    }
+    // saveSubRelationChanges(del) {
+    //     let params = {
+    //         "dmsn":              this.domain.dmData.dmRecord.dmsn,
+    //         "isDeleting":        del,
+    //         "dmSubscriptionRel": lodash.cloneDeep(this.subRecord),
+    //         "businessUnit":      this.userData.businessUnit,
+    //     };
+    //     if (this.subRecord.loginId != null && this.subRecord.loginId != "") {
+    //         this.dataService.updateDmSubscription(params).then(data => {
+    //             if (data.data.message) {
+    //                 if (data.data.message == "CAN_ONLY_SUB_OWN_LOGIN") {
+    //                     this.warningMessage = this.vari[0].CAN_ONLY_SUB_OWN_LOGIN;
+    //                 } else if (data.data.message == "DUPLICATE_LOGIN_ID") {
+    //                     this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID;
+    //                 } else if (data.data.message == "ENTER_VALID_LOGINID") {
+    //                     this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+    //                 } else {
+    //                     this.warningMessage = data.data.message;
+    //                 }
 
-                    showModal("#warningMessDm").modal("show");
-                } else {
-                    this.dmSubscriptionGridData = data.data.dmSubscriptionRel;
-                    this.dmSubscriptionGridConfig = this.getDmSubscriptionGridConfig();
-                    this.subEdited = false;
-                }
-            });
-        } else {
-            this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-            showModal("#warningMessDm").modal("show");
-        }
-    }
+    //                 showModal("#warningMessDm").modal("show");
+    //             } else {
+    //                 this.dmSubscriptionGridData = data.data.dmSubscriptionRel;
+    //                 this.dmSubscriptionGridConfig = this.getDmSubscriptionGridConfig();
+    //                 this.subEdited = false;
+    //             }
+    //         });
+    //     } else {
+    //         this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+    //         showModal("#warningMessDm").modal("show");
+    //     }
+    // }
 
-    toggleSubDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        //bypass secondary warning and reprocess
-        this.yesAction = () => {
-            showModal('#warningMessYesNoDm').modal('hide');
-            this.saveSubRelationChanges(true)
-            ;
-        };
-        //cancel process
-        this.noAction = () => {
-            showModal('#warningMessYesNoDm').modal('hide');
-        };
-        showModal("#warningMessYesNoDm").modal("show");
-    }
+    // toggleSubDelete() {
+    //     this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+    //     //bypass secondary warning and reprocess
+    //     this.yesAction = () => {
+    //         showModal('#warningMessYesNoDm').modal('hide');
+    //         this.saveSubRelationChanges(true)
+    //         ;
+    //     };
+    //     //cancel process
+    //     this.noAction = () => {
+    //         showModal('#warningMessYesNoDm').modal('hide');
+    //     };
+    //     showModal("#warningMessYesNoDm").modal("show");
+    // }
 
     saveData() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.Scope.$broadcast("DM_SAVE_CHANGES");
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent("DM_SAVE_CHANGES");
         });
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.Scope.$broadcast("DM_CANCEL_CHANGES");
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent("DM_CANCEL_CHANGES");
             this.unlockDm();
         });
     }
@@ -2107,66 +2133,18 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     resetEditFlags() {
         this.domain.saveDataDisable = true;
     }
-
-    drilldownAssignedTo() {
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp) {
-            this.domain.findFormLoaded.tipinfodrilldownform = true;
-            this.timeout(() => {
-                this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            }, 0);
-        }
+    
+    drilldownAssignedTo(): void {
+        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: this.domain.dmData.dmRecord.whoResp,
+            businessUnit: this.userData.businessUnit
+        });
     }
 
-    getEditorConfigDocReversalComments() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = 'false';
-        editorConfig.bindingOptions = {
-            "value":    'vm.documentReversalCommentModel',
-            "readOnly": 'false',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
-
-    getEditorConfigDocRevComm() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = 'false';
-        editorConfig.bindingOptions = {
-            "value":    'vm.documentReverseCommentModel',
-            "readOnly": 'false',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
-
-    getEditorConfigDocReassignComm() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = 'false';
-        editorConfig.bindingOptions = {
-            "value":    'vm.documentReassignCommentModel',
-            "readOnly": 'false',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
-
-    getEditorConfigObsComm() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = 'false';
-        editorConfig.bindingOptions = {
-            "value":    'vm.documentObsoleteCommentModel',
-            "readOnly": 'false',
-            "disabled": 'false'
-        };
-        return editorConfig;
+    setEditorConfigToComponent(component: DxHtmlEditorComponent): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        setHtmlConfigToComponent(component, editorConfig);
     }
 
     allowCopyToClipboard() {
@@ -2177,14 +2155,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    copyToClipboard() {
+    copyToClipboard(): void {
         let link = window.location.href;
         let split = link.split("/", 3);
-        //let clipboardLink = split[0] + "//" + split[2];
         let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.documentmanagement.dmprocess.dmevaluation.dmparentdocument&dmsn=%dmsn%&businessUnit=%bu%";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%dmsn%", this.domain.dmData.dmRecord.dmsn);
+        clipboardLink = clipboardLink.replace("%dmsn%",  Number(this.domain.dmData.dmRecord.dmsn).toString());
         clipboardLink = clipboardLink.replace("%bu%", this.domain.dmData.dmRecord.businessUnit);
         var textArea = document.createElement("textarea");
         document.body.appendChild(textArea);
@@ -2195,25 +2172,25 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         document.body.removeChild(textArea);
     }
 
-    isRecordObsolete() {
+    isRecordObsolete(): boolean {
         return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
     }
 
-    showUploadErrorMessage() {
+    showUploadErrorMessage(): void {
         let message = this.getVariMessage("ERROR_UPLOADING_FILES");
         this.showWarningMessage(message);
     }
 
-    validateAssignee(isFromEmail) {
-        let params = {
+    validateAssignee(isFromEmail: boolean) {
+        let params: NcBaseDTO = {
             "loginId": isFromEmail ? this.reassign.emailId :  this.reassign.loginId,
         };
 
         if (!this.isSingleCase(params.loginId)) {
             this.showHideLoginIdWarning(isFromEmail, true);
         } else {
-            this.dataService.validateAssignToData(params, true).then(data => {
-                if (data.data.message) {
+            this.tipSharedService.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                if (data.message) {
                     this.showHideLoginIdWarning(isFromEmail, true);
                 } else {
                     this.showHideLoginIdWarning(isFromEmail, false);
@@ -2222,17 +2199,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    isSingleCase(value) {
-        if (value == value.toUpperCase()) {
-            return true;
-        } else if (value == value.toLowerCase()) {
-            return true;
-        } else {
-            return false;
-        }
+    isSingleCase(value: string): boolean {
+        return value == value.toUpperCase() || value == value.toLowerCase();
     }
 
-    showHideLoginIdWarning(isFromEmail, show) {
+    showHideLoginIdWarning(isFromEmail: boolean, show: boolean): void {
         if (show) {
             if (isFromEmail) {
                 $("#reassignLoginIdEmail").css("border-color", "red");
@@ -2252,11 +2223,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
-    reassignModalOkDisabled() {
+    reassignModalOkDisabled(): boolean {
         return this.objectIsEmpty(this.reassign) || this.isNullOrEmpty(this.reassign.loginId) ||  this.errorShow ||  this.errorShowForEmail;
     }
 
-    stateCurrentNameIncludes(stateString: string) {
+    stateCurrentNameIncludes(stateString: string): boolean {
         return this.tipSharedService.stateInfoService.getCurrentState().includes(stateString);
     }
 }

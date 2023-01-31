@@ -10,6 +10,7 @@ import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/re
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -115,5 +116,12 @@ export class DmProcessCommonController extends BaseComponentController {
     updateLockStatus(lockSn: number, lockByOther: boolean) {
         this.domain.lockedDmsn = lockSn;
         this.domain.lockedByOther = lockByOther;
+    }
+
+    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
+        this.domain.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
     }
 }

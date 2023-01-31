@@ -17,8 +17,9 @@ import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { ExtendedDmData } from "./dmProcessCommon.controller";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 
-export type DmDomainEvents = "SELECTED_ROW_CHANGED";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES";
 
 
 @Injectable({
@@ -45,7 +46,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     sessionVariables: any;
     gridSettings: any;
     loginIdGridData: GApprGroupsToLoginRel[];
-    defaultContacts: any[];
+    defaultContacts: SupplierContactDTO[];
     loginIdDefer: any;
     dmData: ExtendedDmData;
     copyDmData: ExtendedDmData;
