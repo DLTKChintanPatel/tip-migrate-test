@@ -2479,7 +2479,7 @@
 <span *ngIf="element.elementType == 'recordAsset' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<br><br>
 	<br>
-	<span ng-repeat="subElement in element.subElements">
+	<span *ngFor="let subElement of element.subElements">
 		<span *ngIf="element.updateElement && element.assetInputType == 'undefined'" class="req-span">
 			<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 			<label>{{lang['REQUIRED']}}</label>
