@@ -48,6 +48,9 @@ import {WorkCenterFindFormComponent} from "../common/findFormAngular/workCenterF
 import {ProgramFindFormComponent} from "../common/findFormAngular/programFindForm/programFindForm.component";
 import {ContractFindFormComponent} from "../common/findFormAngular/contractFindForm/contractFindForm.component";
 import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import lodash from 'lodash';
+import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -86,6 +89,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     inspectDetails: IPInspectionResponseDTOExtended;
     origDetails: IPInspectionResponseDTOExtended;
     ipSelectRow: any;
+    originalIpSelectRow: any;
     savedDataWarningMsgs:any[];
     ipInspectListGridData: any[];
     flagChange: boolean;
@@ -188,6 +192,9 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipCreateModal: ElementRef;
     historyModal: ElementRef;
     ipTraceabilityModal: ElementRef;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    ipInspectListGridDataSource: TipGridDataSource<any>;
 
     constructor () {
         super();
@@ -335,6 +342,47 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     }
     setSelectedRowIndex(index: number){
         this.selectedRowIndex = index;
+    }
+
+    getOriginalGridData() {
+        return this.ipInspectListGridData;
+    }
+
+    getCurrentGridResults() {
+        return this.currentIpGridResults;
+    }
+
+    getSelectedListRow() {
+        return this.ipSelectRow;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentIpRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: any[]) {
+        this.ipInspectListGridData = originalGridData;
+    }
+
+    setCurrentGridResults(currentIpGridResults: any[]) {
+        this.currentIpGridResults = currentIpGridResults;
+    }
+
+    setSelectedListRow(currentSelectedRecord: any) {
+        this.originalIpSelectRow = lodash.cloneDeep(currentSelectedRecord);
+        this.ipSelectRow = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentIpRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 
 }
