@@ -34,6 +34,20 @@ import { DropDownObjectType } from '../../types/utils';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import {IpType} from "../../common/dataservice/domain/ipType.model";
+import {ProcessFindFormComponent} from "../common/findFormAngular/processFindForm/processFindForm.component";
+import {PartNumberFindFormComponent} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {FactoryFindFormComponent} from "../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import {LocationFindFormComponent} from "../common/findFormAngular/locationFindForm/locationFindForm.component";
+import {WarehouseFindFormComponent} from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {PartGroupFindFormComponent} from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import {CommodityFindFormComponent} from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import {ProjectFindFormComponent} from "../common/findFormAngular/projectFindForm/projectFindForm.component";
+import {WorkOrderFindFormComponent} from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import {OperationFindFormComponent} from "../common/findFormAngular/operationFindForm/operationFindForm.component";
+import {WorkCenterFindFormComponent} from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import {ProgramFindFormComponent} from "../common/findFormAngular/programFindForm/programFindForm.component";
+import {ContractFindFormComponent} from "../common/findFormAngular/contractFindForm/contractFindForm.component";
+import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -72,6 +86,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     inspectDetails: IPInspectionResponseDTOExtended;
     origDetails: IPInspectionResponseDTOExtended;
     ipSelectRow: any;
+    savedDataWarningMsgs:any[];
     ipInspectListGridData: any[];
     flagChange: boolean;
     lockedSn: number;
@@ -146,11 +161,23 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
     assigned: string[];
     unassigned: string[];
-    savedDataWarningMsgs: any[];
     focusId: string;
     ipDtoOrig: any;
-
+    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
+    partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
+    stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     preventIPInspectionCreation: boolean;
     preventIPInspectionCompletion: boolean;
     clockState: any;
