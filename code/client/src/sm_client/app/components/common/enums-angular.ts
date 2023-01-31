@@ -1,6 +1,8 @@
 // LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
 'use strict';
 
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+
 
 
 
@@ -933,6 +935,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProgramCodeAllBusinessUnitsGridContainer",
   LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProgramCodeAllBusinessUnitsGenericName",
 
+  DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer",
+  DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList",
+
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName",
+
+  
+  CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
+  CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName"
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -996,3 +1008,20 @@ export enum TM_SKILL_LEVEL_TABS  {
   FORM_VIEW =    "formView",
   TRAINING =  "training"
 }
+
+export const frequencyTypeList: BasicDropdownElement[] = [ {
+  "id":   '',
+  "name": ''
+}, {
+  "id":   'D',
+  "name": 'Day'
+}, {
+  "id":   'W',
+  "name": 'Week'
+}, {
+  "id":   'M',
+  "name": 'Month'
+}, {
+  "id":   'Y',
+  "name": 'Year'
+} ];

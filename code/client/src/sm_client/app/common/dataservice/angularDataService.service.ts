@@ -119,7 +119,8 @@ import { ProcessCodeListResponseDTO } from './dto/processCodeListResponseDTO.mod
 import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.model';
 import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
 import { ClassCodeListRequestDTO } from './dto/classCodeListRequestDTO.model';
-import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
+import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';0
+
 import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
 import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';
 import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
@@ -1063,6 +1064,7 @@ import { NcActionHistoryRequestDTO } from './dto/ncActionHistoryRequestDTO.model
 import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
 import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
 import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
+import { DmTypeResponseDTO } from './dto/dmTypeResponseWithEditDTO.model';
 import { GetWarehouseListRequestDTO } from './dto/getWarehouseListRequestDTO.model';
 import { GetWarehouseListResponseDTO } from './dto/getWarehouseListResponseDTO.model';
 import { SaveWarehouseRecordRequestDTO } from './dto/saveWarehouseRecordRequestDTO.model';
@@ -1531,6 +1533,74 @@ import { GtIssuedToUpdateRequestDTO } from './dto/gtIssuedToUpdateRequestDTO.mod
 import { GtIssuedToUpdateResponseDTO } from './dto/gtIssuedToUpdateResponseDTO.model';
 import { ValidatePasswordRequestDTO } from './dto/validatePasswordRequestDTO.model';
 import { ValidatePasswordResponseDTO } from './dto/validatePasswordResponseDTO.model';
+import { DMTypeRespListResponseDTO } from './dto/dMTypeRespListResponseDTO.model';
+import { DmTypeHistoryRequestDTO } from './dto/dmTypeHistoryRequestDTO.model';
+import { DmTypeHistoryResponseDTO } from './dto/dmTypeHistoryResponseDTO.model';
+import { DmProcessReport } from './domain/dmProcessReport.model';
+import { DmTypePageHeaderRequestDTO } from './domain/dmTypePageHeaderRequestDTO.model';
+import { DmTypeToAprovals } from './domain/dmTypeToAprovals.model';
+import { DmTypeToCatRel } from './domain/dmTypeToCatRel.model';
+import { DmProcessReportRequestDTO } from './dto/dmProcessReportRequestDTO.model';
+import { DmProcessReportResponseDTO } from './dto/dmProcessReportResponseDTO.model';
+import { DmTypeDeleteRequestDTO } from './dto/dmTypeDeleteRequestDTO.model';
+import { DmTypeToAprovalsRequestDTO } from './dto/dmTypeToAprovalsRequestDTO.model';
+import { DmTypeToAprovalsResponseDTO } from './dto/dmTypeToAprovalsResponseDTO.model';
+import { DmTypeToCatRelRequestDTO } from './dto/dmTypeToCatRelRequestDTO.model';
+import { DmTypeToCategoryRelRequestDTO } from './dto/dmTypeToCategoryRelRequestDTO.model';
+import { StringListResponseDTO } from './dto/stringListResponseDTO.model';
+import { GTaskLoadRequestDTO } from './dto/gTaskLoadRequestDTO.model';
+import { GTaskLoadResponseDTO } from './dto/gTaskLoadResponseDTO.model';
+import { GTaskPlanListDTO } from './dto/gTaskPlanListDTO.model';
+import { GTaskPlanUpdateDTO } from './dto/gTaskPlanUpdateDTO.model';
+import { GDmVendorRel } from './domain/gDmVendorRel.model';
+import { DmDcoumentManagementResponseDTO } from './dto/dmDcoumentManagementResponseDTO.model';
+import { DmDocumentCheckInOutRequestDTO } from './dto/dmDocumentCheckInOutRequestDTO.model';
+import { DmDocumentSecondaryDocRequestDTO } from './dto/dmDocumentSecondaryDocRequestDTO.model';
+import { DocumentFamilyViewRequestDTO } from './dto/documentFamilyViewRequestDTO.model';
+import { DocumentFamilyViewResponseDTO } from './dto/documentFamilyViewResponseDTO.model';
+import { GDmVendorRelRequestDTO } from './dto/gDmVendorRelRequestDTO.model';
+import { GDmVendorRelResponseDTO } from './dto/gDmVendorRelResponseDTO.model';
+import { GDmItemMasterRelResponseDTO } from './dto/gDmItemMasterRelResponseDTO.model';
+import { GDmItemMasterRequestDTO } from './dto/gDmItemMasterRequestDTO.model';
+import { GDmCustomerRelRequestDTO } from './domain/gDmCustomerRelRequestDTO.model';
+import { GDmItemMasterRel } from './domain/gDmItemMasterRel.model';
+import { GDmCustomerRelResponseDTO } from './dto/gDmCustomerRelResponseDTO.model';
+import { GDmVendorRelationRequestDTO } from './dto/gDmVendorRelationRequestDTO.model';
+import { GDmCustomerRel } from './domain/gDmCustomerRel.model';
+import { DMRepositoryResultDTO } from './dto/dMRepositoryResultDTO.model';
+import { DmApprovalsListRequestDTO } from './dto/dmApprovalsListRequestDTO.model';
+import { DmCustomDataGetRequestDTO } from './dto/dmCustomDataGetRequestDTO.model';
+import { DmCustomDataGetResponseDTO } from './dto/dmCustomDataGetResponseDTO.model';
+import { DmCustomDataSaveRequestDTO } from './dto/dmCustomDataSaveRequestDTO.model';
+import { DmDocumentHistoryResponseDTO } from './dto/dmDocumentHistoryResponseDTO.model';
+import { DmDocumentManagementRequestDTO } from './dto/dmDocumentManagementRequestDTO.model';
+import { DmDocumentSaveRequestDTO } from './dto/dmDocumentSaveRequestDTO.model';
+import { DmSortApprovalRequestDTO } from './dto/dmSortApprovalRequestDTO.model';
+import { DmChildDocs } from './domain/dmChildDocs.model';
+import { DmApprRequestDTO } from './dto/dmApprRequestDTO.model';
+import { DmApprResponseListDTO } from './dto/dmApprResponseListDTO.model';
+import { DmChildDocsResponseDTO } from './dto/dmChildDocsResponseDTO.model';
+import { DmDocumentNextStatusResponseDTO } from './dto/dmDocumentNextStatusResponseDTO.model';
+import { DmNotificationsRequestDTO } from './dto/dmNotificationsRequestDTO.model';
+import { DmNotificationsResponseDTO } from './dto/dmNotificationsResponseDTO.model';
+import { DmChildDocsRequestDTO } from './dto/dmChildDocsRequestDTO.model';
+import { DmChildListResponseDTO } from './dto/dmChildListResponseDTO.model';
+import { DmGetDocumentSubscriptionRelRequestDTO } from './dto/dmGetDocumentSubscriptionRelRequestDTO.model';
+import { DmGetDocumentSubscriptionRelResponseDTO } from './dto/dmGetDocumentSubscriptionRelResponseDTO.model';
+import { DmUpdateSubscriptionRelRequestDTO } from './dto/dmUpdateSubscriptionRelRequestDTO.model';
+import { DmDocumentReverseRequestDTO } from './dto/dmDocumentReverseRequestDTO.model';
+import { DmRecordGetRequestDTO } from './dto/dmRecordGetRequestDTO.model';
+import { ReassignDmRequestDTO } from './dto/reassignDmRequestDTO.model';
+import { ReassignDmResponseDTO } from './dto/reassignDmResponseDTO.model';
+import { DmAttachmentToRiLinkRequestDTO } from './dto/dmAttachmentToRiLinkRequestDTO.model';
+import { DmCreateMultipleResponseDTO } from './dto/dmCreateMultipleResponseDTO.model';
+import { DmCreateRequestDTO } from './dto/dmCreateRequestDTO.model';
+import { DmDocumentRequestDTO } from './dto/dmDocumentRequestDTO.model';
+import { DmLoadProcessedChildDocumentsRequestDTO } from './dto/dmLoadProcessedChildDocumentsRequestDTO.model';
+import { DmLoadProcessedChildDocumentsResponseDTO } from './dto/dmLoadProcessedChildDocumentsResponseDTO.model';
+import { DmRecordGetResponseDTO } from './dto/dmRecordGetResponseDTO.model';
+import { DmValidateFilesRequestDTO } from './dto/dmValidateFilesRequestDTO.model';
+import { DmCreateAttachmentWithoutContentDTO } from './dto/dmCreateAttachmentWithoutContentDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -1707,7 +1777,7 @@ export class AngularDataService {
         });
     }
 
-    uploadFileMultipart<T>(api, file, additionalFormAttributes, fileAttributeName, hideLoadPanel) {
+    uploadFileMultipart<T>(api, file, additionalFormAttributes, fileAttributeName?: string, hideLoadPanel?: boolean) {
         const url = this.getBaseApiUrl() + api;
         this.updateLoggedInUsers();
 
@@ -5981,13 +6051,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getAllGtPwadminList(params: GtAllPwadminReqDTO) {
         return this.doPut<GtAllPwadminRespDTO>('getAllGtPwadminList', params);
     }
-    validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
-        return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
-    }
-    
-    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
-        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
-    }
 
     patchTcmWorkOrderRelationList(params: TCMWOPatchRelationsRequestDTO) {
         return this.doPut<TCMWOPatchRelationsResponseDTO>('tcm/proc/woRelation/patchRelations', params);
@@ -6236,6 +6299,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getDataSegmentExportListing(params: QueryRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
+
     saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
         return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
     }
@@ -6425,6 +6489,255 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     validatePassword(params: ValidatePasswordRequestDTO) {
         return this.doPut<ValidatePasswordResponseDTO>('validatePassword', params);
+    }
+
+    getDmTypeDocumentList(params: DmTypeListRequestDTO) {
+        return this.doPut<DMTypeRespListResponseDTO>("dm/getDmTypeDocumentList", params);
+    }
+
+    getDmTypeHistoryList(params: DmTypeHistoryRequestDTO) {
+        return this.doPut<DmTypeHistoryResponseDTO>("dm/getDmTypeHistoryList", params);
+    }
+
+    saveOrUpdateDmType(params: DmTypePageHeaderRequestDTO) {
+        return this.doPut<DmTypeResponseDTO>("dm/saveOrUpdateDmType", params);
+    }
+
+    deleteDmType(params: DmTypeDeleteRequestDTO) {
+        return this.doPut<ResultDTO>("dm/deleteDmType", params);
+    }
+
+    getDmProcessHeaderList(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<StringListResponseDTO>('dm/getDmProcessHeaderList', params);
+    }
+
+    deleteDmHeaderPage(params: DmProcessReport) {
+        return this.doPut<ResultDTO>('dm/deleteDmProcessReport', params);
+    }
+
+    saveUpdateDmHeaderPage(params: DmProcessReportRequestDTO) {
+        return this.doPut<DmProcessReportResponseDTO>('dm/saveOrUpdateDmProcessReport', params);
+    }
+
+    saveOrUpdateDmTypeToApprovals(params: DmTypeToAprovalsRequestDTO) {
+        return this.doPut<ResultDTO>("dm/saveOrUpdateDmTypeToApprovals", params);
+    }
+
+    getDmTypeToAprovalsList(params: DmTypeRequestDTO) {
+        return this.doPut<DmTypeToAprovalsResponseDTO>("dm/getDmTypeToAprovalsList", params);
+    }
+
+    saveOrUpdateDmTypeToCatRel(params: DmTypeToCatRelRequestDTO) {
+        return this.doPut<ResultDTO>("dm/saveOrUpdateDmTypeToCatRel", params);
+    }
+
+    deleteDmTypeToCatRel(params: DmTypeToCatRel) {
+        return this.doPut<ResultDTO>("dm/deleteDmTypeToCatRel", params);
+    }
+
+    getDmTypeToCatRelList(params: DmTypeRequestDTO) {
+        return this.doPut<DmTypeToCategoryRelRequestDTO[]>("dm/getDmTypeToCatRelList", params);
+    }
+
+    deleteDmTypeToApprovals(params: DmTypeToAprovals) {
+        return this.doPut<ResultDTO>("dm/deleteDmTypeToApprovals", params);
+    }
+
+    validateTcmWorkOrderRelationData(params: TCMWOValidateRequestDTO) {
+        return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
+    }
+
+
+    getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
+        return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
+    }
+
+    saveOrUpdateDmDocument(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmDcoumentManagementResponseDTO>("dm/saveOrUpdateDmDocument", params);
+    }
+
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit: string) {
+        return this.uploadFileMultipart<DmCreateAttachmentWithoutContentDTO>('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
+    }
+
+    validateDocumentAttachment(params: DmValidateFilesRequestDTO) {
+        return this.doPut<BaseDTO>('dm/validateFiles', params);
+    }
+
+    linkDmAttachmentToRi(params: DmAttachmentToRiLinkRequestDTO) {
+        return this.doPut<BaseDTO>('dm/linkDmAttachmentToRi', params);
+    }
+
+    saveMultipleDmDocuments(params: DmCreateRequestDTO) {
+        return this.doPut<DmCreateMultipleResponseDTO>('dm/createMultipleDmDocuments', params);
+    }
+
+    documentProcessToNextStatus(params: DmDocumentRequestDTO) {
+        return this.doPut<DmDocumentNextStatusResponseDTO>("dm/documentProcessToNextStatus", params);
+    }
+
+    documentLoadProcessedChildDocuments(params: DmLoadProcessedChildDocumentsRequestDTO) {
+        return this.doPut<DmLoadProcessedChildDocumentsResponseDTO>("dm/documentLoadProcessedChildDocuments", params);
+    }
+
+    getDmRecord(params: DmRecordGetRequestDTO) {
+        return this.doPut<DmRecordGetResponseDTO>('dm/get', params);
+    }
+
+    unlockDocument(params: DmRecordGetRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('dm/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('dm/unlock', params);
+        }
+    }
+
+    documentReverse(params: DmDocumentReverseRequestDTO) {
+        return this.doPut<DmDocumentNextStatusResponseDTO>('dm/documentReverse', params);
+    }
+
+    reassignDmDocument(params: ReassignDmRequestDTO) {
+        return this.doPut<ReassignDmResponseDTO>('dm/reassignDmDocument', params);
+    }
+
+    getDocumentSubscriptionRel(params: DmGetDocumentSubscriptionRelRequestDTO) {
+        return this.doPut<DmGetDocumentSubscriptionRelResponseDTO>('dm/getDocumentSubscriptionRel', params);
+    }
+
+    updateDmSubscription(params: DmUpdateSubscriptionRelRequestDTO) {
+        return this.doPut<DmGetDocumentSubscriptionRelResponseDTO>('dm/updateDmSubscription', params);
+    }
+
+    getDmDocumentActionList(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmDocumentHistoryResponseDTO>("dm/getDmDocumentActionList", params);
+    }
+
+    getDmDocumentHistoryList(params) {
+        return this.doPut("dm/getDmDocumentHistoryList", params);
+    }
+
+    saveOrUpdateDmChildDocument(params: DmChildDocsRequestDTO) {
+        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params);
+    }
+
+    deleteDmChildDocument(params: DmChildDocs) {
+        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params);
+    }
+
+    getDmChildDocumentList(params: DmChildDocs) {
+        return this.doPut<DmChildDocsResponseDTO>("dm/getDmChildDocumentList", params);
+    }
+
+    getDmAppr(params: DmApprRequestDTO) {
+        return this.doPut<DmApprResponseListDTO>("dm/getDmAppr", params);
+    }
+
+    saveOrUpdateDmAppr(params: DmApprRequestDTO) {
+        return this.doPut<DmDocumentNextStatusResponseDTO>("dm/saveOrUpdateDmAppr", params);
+    }
+
+    saveOrUpdateDmNotifications(params: DmNotificationsRequestDTO) {
+        return this.doPut<DmNotificationsResponseDTO>("dm/saveOrUpdateDmNotifications", params);
+    }
+
+    getDmDocumentReleasedList(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmDocumentHistoryResponseDTO>("dm/getDmDocumentReleasedList", params);
+    }
+
+    sortDmApprovals(params: DmSortApprovalRequestDTO) {
+        return this.doPut<BaseDTO>('dm/sortDmApprovals', params);
+    }
+
+    getDmApprovals(params: DmApprovalsListRequestDTO) {
+        return this.doPut<BaseDTO>('dm/ApprovalsList', params);
+    }
+
+    addDmDocument(params: DmDocumentSaveRequestDTO) {
+        return this.doPut<DMRepositoryResultDTO>('sm/addDmDocument', params);
+    }
+
+    saveCustomElementDataForDM(params: DmCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('dm/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForDM(params: DmCustomDataGetRequestDTO) {
+        return this.doPut<DmCustomDataGetResponseDTO>('dm/dataCapture/getSavedData', params);
+    }
+
+    updateSaveAssoCustRecord(params: GDmCustomerRelRequestDTO) {
+        return this.doPut<ResultDTO>("dm/saveOrUpdateGDmCustomerRel", params);
+    }
+    
+    deleteAssoCustRecord(params: GDmCustomerRel) {
+        return this.doPut<ResultDTO>('dm/deleteGDmCustomerRel', params);
+    }
+    
+    getAssoCustList(params: GDmCustomerRelRequestDTO) {
+        return this.doPut<GDmCustomerRelResponseDTO>("dm/getGDmCustomerRelList", params);
+    }
+    
+    updateSavedmAssocPartNumberRecord(params: GDmItemMasterRequestDTO) {
+        return this.doPut<ResultDTO>("dm/saveOrUpdateGDmItemMasterRel", params);
+    }
+    
+    deleteAssociatePartNumRecord(params: GDmItemMasterRel) {
+        return this.doPut<ResultDTO>('dm/deleteGDmItemMasterRel', params);
+    }
+
+    getdmAssociateRelList(params: GDmVendorRelRequestDTO) {
+        return this.doPut<GDmVendorRelationRequestDTO>("dm/getGDmVendorRelList", params);
+    }
+
+    getdmAssocPartNumist(params: GDmItemMasterRequestDTO) {
+        return this.doPut<GDmItemMasterRelResponseDTO>("dm/getGDmItemMasterRelList", params);
+    }
+
+    updateSavedmAssociateRecord(params: GDmVendorRelRequestDTO) {
+        return this.doPut<GDmVendorRelResponseDTO>("dm/saveOrUpdateGDmVendorRel", params);
+    }
+    
+    deleteAssociateSuplRecord(params: GDmVendorRel) {
+        return this.doPut<ResultDTO>('dm/deleteGDmVendorRel', params);
+    }
+    
+    checkInCheckOutDmDocument(params: DmDocumentCheckInOutRequestDTO) {
+        return this.doPut<DmDcoumentManagementResponseDTO>("dm/checkInCheckOutDmDocument", params);
+    }
+
+    getDMFamilyViewerList(params: DocumentFamilyViewRequestDTO) {
+        return this.doPut<DocumentFamilyViewResponseDTO>('dm/getDocumentFamilyView', params);
+    }
+
+    getDMFamilyViewerListAll(params: DocumentFamilyViewRequestDTO) {
+        return this.doPut<DocumentFamilyViewResponseDTO>('dm/getDocumentFamilyViewAll', params);
+    }
+
+    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params);
+        }
+    }
+
+    updateSecondaryDmDocument(params: DmDocumentSecondaryDocRequestDTO) {
+        return this.doPut<DmDcoumentManagementResponseDTO>('dm/updateSecondaryDmDocument', params);
+    }
+
+    queryDmDocument(params: QueryRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('dm/queryDmDocList', params);
+    }
+
+    saveGTaskPlans(params: GTaskPlanUpdateDTO) {
+        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params);
+    }
+
+    completeOrReopenTasks(params: GTaskPlanUpdateDTO) {
+        return this.doPut<GTaskPlanListDTO>('g/completeOrReopenTasks', params);
+    }
+
+    loadGTask(params: GTaskLoadRequestDTO) {
+        return this.doPut<GTaskLoadResponseDTO>('loadGTask', params);
     }
 
 }

@@ -100,6 +100,7 @@ import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentE
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
+import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
 
 
 
@@ -206,7 +207,8 @@ import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedT
     DataSegmentExportModule,
     TmSkillLevelModule,
     AssetInventoryModule,
-    IssuedToUpdateModule
+    IssuedToUpdateModule,
+    DmTypeModule
   ],
   entryComponents: []
 })

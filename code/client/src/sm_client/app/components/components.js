@@ -1,4 +1,4 @@
-// LINT_TAG 1AE8DE8A19524EEAA4F90030E2908806791ABCB3788226C3341C8D651F17A7C6
+// LINT_TAG 1589B590DE6230054AC8CF4E980761D7B09EBB576A713E89A8E2AC5C2DB59171
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -68,7 +68,7 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmType/dmType';
+// import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
@@ -253,7 +253,7 @@ export default angular.module('app.components', [
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmtype',
+    // 'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
     //'app.assetfamily',
