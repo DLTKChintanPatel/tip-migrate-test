@@ -1525,6 +1525,12 @@ import { SaveLoginIdSecurityGroupRequest } from './dto/saveLoginIdSecurityGroupR
 import { SaveLoginIdSecurityGroupListResponseDTO } from './dto/saveLoginIdSecurityGroupListResponseDTO.model';
 import { LoginIdExportLicenseResponseDTO } from './dto/loginIdExportLicenseResponseDTO.model';
 import { DeleteLoginIdRequestDTO } from './dto/deleteLoginIdRequestDTO.model';
+import { GtToolUseRequestDTO } from './dto/gtToolUseRequestDTO.model';
+import { GtToolUseResponsetDTO } from './dto/gtToolUseResponseDTO.model';
+import { GtIssuedToUpdateRequestDTO } from './dto/gtIssuedToUpdateRequestDTO.model';
+import { GtIssuedToUpdateResponseDTO } from './dto/gtIssuedToUpdateResponseDTO.model';
+import { ValidatePasswordRequestDTO } from './dto/validatePasswordRequestDTO.model';
+import { ValidatePasswordResponseDTO } from './dto/validatePasswordResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6409,5 +6415,17 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     activateOrDeleteLoginId(params: DeleteLoginIdRequestDTO) {
         return this.doPut<LoginIdResponseDTO>("activateOrDeleteLoginId", params);
     }
+    getGtToolUse(params: GtToolUseRequestDTO) {
+        return this.doPut<GtToolUseResponsetDTO>('gt/getGtToolUse', params);
+    }
+
+    saveGtIssuedToUpdate(params: GtIssuedToUpdateRequestDTO) {
+        return this.doPut<GtIssuedToUpdateResponseDTO>('gt/saveGtIssuedToUpdate', params);
+    }
+
+    validatePassword(params: ValidatePasswordRequestDTO) {
+        return this.doPut<ValidatePasswordResponseDTO>('validatePassword', params);
+    }
+
 }
 
