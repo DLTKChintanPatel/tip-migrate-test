@@ -178,54 +178,6 @@
     </div>
 </div> -->
 
-<!-- Audit Trail modal -->
-<!-- <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>
-            </div>
-            <div class="modal-body">
-                {{auditTrailWarningMessage}}
-                <div class="row">
-                    <div class="col-md-12" *ngFor = "let item of allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
-                            <div class="panel-heading">
-                                <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vari[0][auditTrailGridHeaders[$index]]}}</a>
-                                </h4>
-                            </div>
-                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
-                                <div class="panel-body">
-                                    <tipgrid
-                                        gridcontainer="auditTrailGridContainers[$index]"
-                                        gridconfig="auditTrailGridConfigs[$index]"
-                                        results="auditTrailGridData[$index]"
-                                        gridcanedit="false">
-                                    </tipgrid>
-                                    <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[$index]">
-                                        <div class="slimAttachmentBar">
-                                            <div class="row">
-                                                <div class="col-sm-12">
-                                                    <label>{{vari[0][memo.caption]}}</label>
-                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [(ngModel)]="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <br>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <!-- CM Process Print -->
 <!-- <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
@@ -334,3 +286,5 @@
 <tipcomplaintfindform lang="vari[0]" pagescope="vm"></tipcomplaintfindform>
 <tipchangemanagementfindform lang="vari[0]" pagescope="vm"></tipchangemanagementfindform>
 <tiplinkedcacreationprompt lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt> -->
+<!-- Audit Trail modal -->
+<tip-audit-trail [vari]="vari"></tip-audit-trail>

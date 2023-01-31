@@ -3,9 +3,12 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
 import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
 import { DmDocumentFindFormModule } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.module";
 import { MfgPlanFindFormModule } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { ChangeManagementComponent } from "./changeManagement.component";
 import { changeManagementState } from "./changeManagement.state";
 import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
@@ -25,6 +28,9 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
     MfgPlanFindFormModule,
     CmListModule,
     CmIdentificationModule,
+    TipAuditTrailModule,
+    TipDownloadFileModule,
+    DxHtmlEditorModule,
     // CmEscalationModule,
     // CmProcessReportTypeModule,
     // CmNotificationTemplateModule,
