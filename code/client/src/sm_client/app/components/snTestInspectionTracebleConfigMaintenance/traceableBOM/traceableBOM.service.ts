@@ -6,7 +6,6 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { TcBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMRequestDTO.model";
 import { TcBOMUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpdateRequestDTO.model";
-import { TcBOMUpperRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 
