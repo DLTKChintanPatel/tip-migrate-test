@@ -481,7 +481,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     selectWorkOrderFind ( selectedRow : WorkOrderFindFormEvent ) {
-        this.record.workOrder = selectedRow[0].workOrder;
+        this.record.workOrder = selectedRow.workOrder;
     }
 
     openWorkCenterFindForm () {

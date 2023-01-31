@@ -38,7 +38,7 @@ import { PartNumberFindFormComponent } from "../findFormAngular/partNumberFindFo
 import { FactoryFindFormComponent } from "../findFormAngular/factoryFindForm/factoryFindForm.component";
 import { LocationFindFormComponent } from "../findFormAngular/locationFindForm/locationFindForm.component";
 import { ProjectFindFormComponent } from "../findFormAngular/projectFindForm/projectFindForm.component";
-import { WorkOrderFindFormComponent } from "../findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { OperationFindFormComponent } from "../findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkCenterFindFormComponent } from "../findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { ProgramFindFormComponent } from "../findFormAngular/programFindForm/programFindForm.component";
@@ -1186,8 +1186,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             element.showFindForm();
         });
     }
-    selectWorkOrderFind(selectedRows: SfeWorkOrderDTO[]) {
-        let selectedRow = selectedRows[0];
+    selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent) {
         this.newNc.workOrder = selectedRow.workOrder;
         this.newNc.ncPn = selectedRow.partNumber;
         this.newNc.ncProject = selectedRow.project;

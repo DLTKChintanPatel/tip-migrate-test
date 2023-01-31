@@ -2088,8 +2088,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
-    selectWorkOrderFind(rows: WorkOrderFindFormEvent) {
-        let res = rows.map(item => item.workOrder).join();
+    selectWorkOrderFind(rows: any)   {
+        let res = (rows != null && rows.length > 1) ? rows.map(item => item.workOrder).join() : rows.workOrder;
         this.setFindValue(res);
     }
 

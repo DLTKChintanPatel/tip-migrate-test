@@ -2,10 +2,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/angular';
 import { ProcedureToCommonRelationFormViewService } from './procedureToCommonRelationFormView.service';
 import { ProcedureToCommonRelationDomain } from '../procedureToCommonRelation.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
@@ -22,6 +20,8 @@ import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritRequestListDTO.model';
 
 @Component({
     selector: 'procedure-to-common-relation-form-view',
@@ -31,10 +31,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService;
     dataService: DataService;
     domain: ProcedureToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     newProcedureToCommonRelationRecord: any;
-    vari: any[];
     readOnly: boolean;
     procedureToCommonCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     procedureToCommonCodeRelGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -54,24 +51,19 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     newRec: number;
     multiSelectCommonCritFindForm: boolean;
     commonCodeGridKey: GtCommToCritResponseDTO;
-    
-
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     commonCriteriaFindForm = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
-    @ViewChild(CommonCriteriaFindFormComponent) set workOrderFindFormInit(e: CommonCriteriaFindFormComponent) {
-        this.commonCriteriaFindForm.componentSetter(e);
+    @ViewChild(CommonCriteriaFindFormComponent) set workOrderFindFormInit(element: CommonCriteriaFindFormComponent) {
+        this.commonCriteriaFindForm.componentSetter(element);
     }
 
-    constructor(procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService, dataService: DataService,
+    constructor(procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService,
         procedureToCommonRelationDomain: ProcedureToCommonRelationDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, procedureToCommonRelationService: ProcedureToCommonRelationService) {
-        super("procedureToCommonRelationFormView", procedureToCommonRelationService, dataService, uiRouter, procedureToCommonRelationDomain, tipSharedService);
-
+        tipSharedService: TipSharedService, procedureToCommonRelationService: ProcedureToCommonRelationService) {
+        super("procedureToCommonRelationFormView", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
         this.procedureToCommonRelationFormViewService = procedureToCommonRelationFormViewService;
         this.domain = procedureToCommonRelationDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -88,13 +80,13 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.procedureToCommCodeRelGridHelper = new GridHelper(this.dataService, this.procedureToCommonCodeRelGridContainer, 
                 this.procedureToCommonCodeRelGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }
 
-    refreshProcedureToCommRelationGrid() {
+    refreshProcedureToCommRelationGrid(): void {
         if (this.domain.currentProcedureData && this.domain.currentProcedureData.length > 0) {
             this.selectedRelationIndex = 0;
             this.procedureToCommonRelationGridData = this.domain.currentProcedureData;
@@ -103,55 +95,38 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         this.setRelationDataFlag(false);
     }
 
-    loadGridConfigAndData () {
+    loadGridConfigAndData (): void {
         this.procedureToCommCodeRelGridConfig = this.getListGridConfigs();
-        this.getCommonRelationList();
-    }
-
-   getCommonRelationList() {
-        let param = {
-            "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
-        };
-        return this.dataService.getCommonRelationList(param).then(data => {
-            $log.info("getCommonCriteria:", data);
-            if (data.data.message) {
-                let warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.procedureToCommonRelationGridData = data.data.gtCommToCritList;
-                this.selectedRelation = {};
-                this.selectedRelationIndex = 0;
-            }
-        });
+        this.loadProcedureToCommonRelationData();
     }
 
     loadProcedureToCommonRelationData() {
         this.fetchProcedureToCommonRelationListFromDb(this.domain.currentSelectedRecord).then(success => {
             if (success) {
                 this.procedureToCommonRelationGridData = this.domain.currentProcedureData;
-                this.selectedRelation = this.procedureToCommonRelationGridData[0] ? this.procedureToCommonRelationGridData[0] : {};
+                this.selectedRelation = {};
+                this.selectedRelationIndex = 0;
                 this.dataGrid.getGridInstance().refresh();
             }
         });
     }
 
-    addCriteriaRelation() {
-        var self = this;
+    addCriteriaRelation(): void{
         this.setRelationDataFlag(true);
         let params = {
             "businessUnit":  this.userData.businessUnit,
             "critCode":      "",
             "critCodeOrder": 0,
-            "isNew":         true,
-            "commRefNum":    this.domain.currentSelectedRecord.commRefNum
+            "commRefNum":    this.domain.currentSelectedRecord.commRefNum,
+            "isNew": true
         };
         this.procedureToCommonRelationGridData.push(params);
         this.selectedRelationIndex = this.procedureToCommonRelationGridData.length - 1;
         this.selectedRelation = this.procedureToCommonRelationGridData[this.selectedRelationIndex];
         this.newRec = this.selectedRelationIndex;
-        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-        this.dataGrid.getGridInstance().refresh();
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.selectedRelation], false);
+        dataGrid.refresh();
     }
 
     deleteCriteriaRelation() {
@@ -168,12 +143,12 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         let deletingRecord: GtCommToCritRequestDTO = this.selectedRelation;
         deletingRecord.isDeleting = true;
         selected.push(deletingRecord);
-        let params = {
+        let params: GtCommToCritRequestListDTO = {
             "commRefNum":          this.domain.currentSelectedRecord.commRefNum,
             "gtCommtoCritRequest": lodash.cloneDeep(selected)
         };
-        this.dataService.saveOrUpdateProceduretoCommonRel(params).then(data => {
-            if (data.data.message) {
+        this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(params).subscribe(data => {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -203,7 +178,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         this.saveProcedureToCommonRelation(saverows);
     }
 
-    isValidCriteriaCode() {
+    isValidCriteriaCode(): boolean {
         if (isNullOrEmptyString(this.selectedRelation.critCode)) {
             let warningMessage = this.vari[0].ENTER_A_VALID_CRITERIA_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -240,7 +215,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         });
     }
 
-    rowCancelChanges() {
+    rowCancelChanges(): void {
         if (this.relationNewRecord == true) {
             this.procedureToCommonRelationGridData.splice(this.selectedRelationIndex, 1);
             if (this.procedureToCommonRelationGridData.length > 0) {
@@ -267,21 +242,14 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     }
 
     getListGridConfigs() {
-        var self = this;
-        let gridConfig = GridComponent.getGridDefaultConfig(this.procedureToCommonCodeRelGridContainer);
-        gridConfig.columns = self.procedureToCommonRelationFormViewService.getListGridColumns(this.vari[0], this.userData);
+        let self: ProcedureToCommonRelationFormView = this;
+        let gridConfig: TipGridConfig<GtCommToCritResponseDTO> = GridComponent.getGridDefaultConfig(this.procedureToCommonCodeRelGridContainer);
+        gridConfig.columns = self.procedureToCommonRelationFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !self.domain.viewOnly,
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard',
-            "showScrollbar": 'always',
-            "useNative": false,
-            "scrollByContent": true,
-            "scrollByThumb": true
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -351,12 +319,12 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         return gridConfig;
     }
 
-    onCritCodeValueChanged(e: ValueChangedEvent) {
+    onCritCodeValueChanged(e: ValueChangedEvent): void {
 		this.selectedRelation.critCode = lodash.toUpper(e.value);
         this.relationDataEdited = true;
 	}
 
-    openCommonCriteriaFindForm(index?: number) {
+    openCommonCriteriaFindForm(index?: number): void {
         this.multiSelectCommonCritFindForm = true;
         if (index != undefined) {
             this.commonCodeGridKey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
@@ -372,7 +340,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         });
     }
 
-    commonCriteriaFindFormGridClickOK(rows: GtCommCrit[]) {
+    commonCriteriaFindFormGridClickOK(rows: GtCommCrit[]): void {
         if (this.multiSelectCommonCritFindForm) {
             this.saveProcedureToCommonRelationProcessing(rows);
         } else {
@@ -383,7 +351,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         }
     }
 
-    saveProcedureToCommonRelationProcessing(data) {
+    saveProcedureToCommonRelationProcessing(data): void {
         if (this.multiSelectCommonCritFindForm) {
             this.saveCommonCriteria(data);
         } else {
@@ -410,7 +378,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         }
     }
     
-    saveCommonCriteria(data) {
+    saveCommonCriteria(data): void {
         let dataToSave = [];
         let exist = false;
         for (let i = 0; i < data.length; i++) {
@@ -447,7 +415,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         }
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

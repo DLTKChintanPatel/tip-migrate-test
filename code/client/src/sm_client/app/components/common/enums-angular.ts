@@ -1,6 +1,8 @@
 // LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
 'use strict';
 
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+
 
 
 
@@ -337,6 +339,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // GT Consumable Item
     CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
     CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+    
+    //GT Asset Repair
+    ASSET_REPAIR_LIST_GRID_CONTAINER = 'assetRepairGridContainer',
+    ASSET_REPAIR_LIST_GENERIC_NAME = 'assetRepairListGenericName',
 
     CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
     CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
@@ -816,6 +822,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'partGroupToCommonCriteria',
     IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER = "partGroupToCommonListGridContainer",
     IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME = "partGroupToCommonList",
+  
+  // MD -> Sample Method To Sample Size
+  SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer",
+  SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName",
+  SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer",
+  SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName",
   // RI Master Relation grid
   RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer",
   RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericNamer",
@@ -833,6 +845,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_NOTIFICATION_GROUP_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
+
 
   TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer",
   TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName",
@@ -855,6 +868,83 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+
+    //TM Skill Level
+    TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
+    TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName",
+    TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer",
+    TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer",
+    TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName",
+    TM_APPLICABLE_PROCEDURES_GRID_CONTAINER = "applicableProcListGridContainer",
+    TM_APPLICABLE_GRID_GENERIC_NAME = "applicableProcListGenericName",
+    PRE_REQ_SKILLS_LIST_GRID_CONTAINER = "preqSkillsReqListGridContainer",
+    PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName",
+    COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
+    COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
+    ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName",
+    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer",
+
+
+  // AC > Login ID
+  ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer",
+  ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName",
+  LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer",
+  LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList",
+  LOGIN_ID_ASSOCIATION_LIST_GRID_CONTAINER = "loginIdAssociationistGridContainer",
+  LOGIN_ID_ASSOCIATION_LIST_GENERIC_NAME = "loginIdAssociationList",
+  LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdCountryCodeAuditTrailListGridContainer",
+  LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdCountryCodeAuditTrailList",
+  LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAssociationAuditTrailListGridContainer",
+  LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAssociationAuditTrailList",
+  LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAuditTrailListGridContainer",
+  LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAuditTrailList",
+  CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER = "currentBusinessUnitAuditTrailListGridContainer",
+  CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME = "currentBusinessUnitAuditTrailList",
+  ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER = "allBusinessUnitListGridContainer",
+  ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME = "allBusinessUnitListGridGenericName",
+  LOGIN_ID_SECURITY_GROUP_LIST_GRID_CONTAINER = "loginIdSecurityGroupListGridContainer",
+  LOGIN_ID_SECURITY_GROUP_LIST_GENERIC_NAME = "loginIdSecurityGroupList",
+  SECURITY_GROUP_AUDIT_TRAIL_GRID_CONTAINER = "securityGroupAuditTrailGridContainer",
+  SECURITY_GROUP_AUDIT_TRAIL_GENERIC_NAME = "securityGroupAuditTrail",
+  ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_CONTAINER = 'acLoginIdListPivotContainer',
+  ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME = 'acLoginIdListPivotGenericName',
+
+  //supplierAccess
+  LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER = "loginIdSupplierAccessGridContainer",
+  LOGIN_ID_SUPPLIER_ACCESS_GENERIC_NAME = "loginIdSupplierAccessGenericName",
+  LOGIN_ID_SUPPLIER_HISTORY_GRID_CONTAINER = "loginIdSupplierHistoryGridContainer",
+  LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME = "loginIdSupplierHistoryGenericName",
+  LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdSupplierAllBusinessUnitsGridContainer",
+  LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdSupplierAllBusinessUnitsGenericName",
+
+  //projectAccess
+  LOGIN_ID_PROJECT_ACCESS_GRID_CONTAINER = "loginIdProjectAccessGridContainer",
+  LOGIN_ID_PROJECT_ACCESS_GENERIC_NAME = "loginIdProjectAccessGenericName",
+  LOGIN_ID_PROJECT_HISTORY_GRID_CONTAINER = "loginIdProjectHistoryGridContainer",
+  LOGIN_ID_PROJECT_HISTORY_GENERIC_NAME = "loginIdProjectHistoryGenericName",
+  LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProjectAllBusinessUnitsGridContainer",
+  LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProjectAllBusinessUnitsGenericName",
+
+      // program code access
+
+  LOGIN_ID_PROGRAM_CODE_ACCESS_GRID_CONTAINER = "loginIdProgramCodeAccessGridContainer",
+  LOGIN_ID_PROGRAM_CODE_ACCESS_GENERIC_NAME = "loginIdProgramCodeAccessGenericName",
+  LOGIN_ID_PROGRAM_CODE_HISTORY_GRID_CONTAINER = "loginIdProgramCodeHistoryGridContainer",
+  LOGIN_ID_PROGRAM_CODE_HISTORY_GENERIC_NAME = "loginIdProgramCodeHistoryGenericName",
+  LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProgramCodeAllBusinessUnitsGridContainer",
+  LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProgramCodeAllBusinessUnitsGenericName",
+
+  DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer",
+  DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList",
+
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName",
+
+  
+  CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
+  CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName"
+
 
      // Operation Code
      OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER = "operationCodeDefectRelationGridContainer",
@@ -911,7 +1001,7 @@ export enum DOMAIN_EVENT_TYPES {
     RECORD_CHANGED = "RECORD_CHANGED",
     CREATE_RECORD = "CREATE_RECORD",
     CANCEL_CHANGES = "CANCEL_CHANGES",
-    SAVE_CHANGES = "SAVE_CHANGES",
+    SAVE_CHANGES = "SAVE_CHANGES"
 }
 
 export enum INFO_DRILLDOWN_TYPE {
@@ -940,3 +1030,27 @@ export enum EMAIL_TEMPLATE_NAMES {
   CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT",
   CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification"
 }
+
+export enum TM_SKILL_LEVEL_TABS  {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW =    "formView",
+  TRAINING =  "training"
+}
+
+export const frequencyTypeList: BasicDropdownElement[] = [ {
+  "id":   '',
+  "name": ''
+}, {
+  "id":   'D',
+  "name": 'Day'
+}, {
+  "id":   'W',
+  "name": 'Week'
+}, {
+  "id":   'M',
+  "name": 'Month'
+}, {
+  "id":   'Y',
+  "name": 'Year'
+} ];

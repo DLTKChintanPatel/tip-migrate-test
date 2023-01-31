@@ -12,3 +12,10 @@ export type SupplierRestrictionObj = {
     defaultSiteCode?: string;
     supplierRestrictedWithSingleSupplier?: boolean
 }
+
+export type TipTriStateCheckbox = true | false | undefined;
+
+export type BasicDropdownElement = {
+    id: string;
+    name: string;
+}

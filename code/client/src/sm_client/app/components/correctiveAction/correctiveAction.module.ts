@@ -14,6 +14,7 @@ import { correctiveActionState } from "./correctiveAction.state";
 import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { CaIdentificationModule } from "./caIdentification/caIdentification.module";
 
 
 @NgModule({
@@ -31,6 +32,7 @@ import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm
         CaAdministrationModule,
         CaProcessReportTypeModule,
         CaListModule,
+        CaIdentificationModule,
         UIRouterModule.forChild({
             states: [
                 correctiveActionState

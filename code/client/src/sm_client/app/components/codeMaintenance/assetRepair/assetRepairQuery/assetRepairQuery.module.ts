@@ -1,0 +1,40 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { assetRepairQueryState } from './assetRepairQuery.state';
+import { AssetRepairQuery } from './assetRepairQuery.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { WorkOrderFindFormModule } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { AssetNumberFindFormModule } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    LoginIdFindFormModule,
+    WorkOrderFindFormModule,
+    AssetNumberFindFormModule,
+    PoNumberFindFormModule,
+    CategoryCodeFindFormModule,
+    DxCheckBoxModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceQueryModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    UIRouterModule.forChild({
+      states: [
+        assetRepairQueryState
+      ]
+    }),
+  ],
+  declarations: [AssetRepairQuery]
+})
+class AssetRepairQueryModule { }
+
+export { AssetRepairQueryModule };

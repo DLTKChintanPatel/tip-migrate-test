@@ -1,7 +1,8 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].ISSUED_TO_UPDATE}}</h4>
+            <h4>{{ vari[0].ISSUED_TO_UPDATE}}</h4>
         </div>
     </div>    
     <div class="row margin-btn-rows">
@@ -10,53 +11,53 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_EMPLOYEEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
-                            <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
+                            <label class="wrap-lablel">{{vari[0].REQUESTING_EMPLOYEE}}</label>
+                            <span [hidden]="!(domain.gtSetup.employeeValidateTrans == 'T' || domain.gtSetup.employeeValidate == 'V')" class="required">*</span>
                             <input id="loginId" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.header.loginId"
-                                   ng-blur="vm.getRequestEmployee()"
-                                   ng-change="vm.requestEmployeeChanged()" ng-disabled="vm.viewOnly" name="loginId" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:0')" >
-                            <span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.viewOnly"
+                                   [(ngModel)]="domain.header.loginId"
+                                   (blur)="getRequestEmployee()"
+                                   (ngModelChange)="requestEmployeeChanged()" [disabled]="viewOnly" name="loginId" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:0')" >
+                            <span (click)="openLoginIdFindForm()" [hidden]="viewOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-3">
-                            <label ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.header.firstName"
+                            <label>{{vari[0].FIRST_NAME}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.header.firstName"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
-                            <label ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.header.lastName"
+                            <label>{{vari[0].LAST_NAME}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.header.lastName"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
-                            <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.header.deptNum"
+                            <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.header.deptNum"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
-                            <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.header.workShift"
+                            <label>{{vari[0].WORK_SHIFT}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.header.workShift"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
                             <div class="input-group">
                                 <div class="has-feedback">
-                                    <input type="text" class="form-control" capitalize="true" ng-disabled="vm.viewOnly" ng-model="vm.domain.queryData.toolNum" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')" >
+                                    <input type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')" >
                                     <span 
-                                    ng-click="vm.openAssetNumberFindForm()" ng-if="!vm.viewOnly"
+                                    (click)="openAssetNumberFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                     </span> 
                                 </div>
                                  <span class="input-group-btn">
-                                <button class="btn btn-default" type="button" ng-disabled="!vm.allowCreate() || vm.viewOnly" ng-click="vm.checkAssetNumberValidity()">
+                                <button class="btn btn-default" type="button" [disabled]="!allowCreate() || viewOnly" (click)="checkAssetNumberValidity()">
                                     <strong>+</strong>
                                 </button>
                               </span>
@@ -66,63 +67,61 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ISSUED_TO}}">
-                                    {{vm.vari[0].ISSUED_TO}}
+                                <legend class="scheduler-border">
+                                    {{vari[0].ISSUED_TO}}
                                 </legend>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                    <span ng-show="vm.domain.gtSetup.issuedToValidate == 'V'" class="required">*</span>
+                                    <label class="wrap-lablel">{{vari[0].LOCATION_CODE}}</label>
+                                    <span [hidden]="!(domain.gtSetup.issuedToValidate == 'V')" class="required">*</span>
                                     <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.locationCode" ng-disabled="vm.viewOnly"
+                                           [(ngModel)]="domain.queryData.locationCode" [disabled]="viewOnly"
                                             name="locationCodeIssuedToUpdateId" autocomplete="off"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:2')" >
-                                    <span ng-click="vm.openLocationFindForm()" ng-if="!vm.viewOnly"
+                                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:2')" >
+                                    <span (click)="openLocationFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                    <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.factoryCode" ng-disabled="vm.viewOnly" name="none" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
-                                    <span ng-click="vm.openFactoryFindForm()" ng-if="!vm.viewOnly"
+                                           [(ngModel)]="domain.queryData.factoryCode" [disabled]="viewOnly" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
+                                    <span (click)="openFactoryFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                    <!-- 42094 - Removed validation for work center field. -->
-                                    <!-- <span class="required">*</span> -->
+                                    <label class="wrap-lablel">{{vari[0].WORK_CENTER}}</label>
                                     <input id="workCenterIssuedToUpdateId" type="text" list="workCenterMRUList" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.workCenter" ng-disabled="vm.viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:4')" >
+                                           [(ngModel)]="domain.queryData.workCenter" [disabled]="viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:4')" >
                                     <datalist id="workCenterMRUList">
-                                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                        <option *ngFor="workCenterMRUData in workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                                     </datalist>
-                                    <span ng-click="vm.openWorkCenterFindForm()" ng-if="!vm.viewOnly"
+                                    <span (click)="openWorkCenterFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                    <span ng-show="vm.domain.gtSetup.woValidate == 'V'" class="required">*</span>
+                                    <label class="wrap-lablel">{{vari[0].WORK_ORDER}}</label>
+                                    <span [hidden]="!(domain.gtSetup.woValidate == 'V')" class="required">*</span>
                                     <input id="workOrderIssuedToUpdateId" list="workOrderMRUList" type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.workOrder" ng-disabled="vm.viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:5')" >
+                                           [(ngModel)]="domain.queryData.workOrder" [disabled]="viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:5')" >
                                            <datalist id="workOrderMRUList">
-                                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                            <option *ngFor="mruData in workOrderMRUValues" value="{{mruData}}"></option>
                                         </datalist>
                                         <span
-                                    ng-click="vm.openWorkOrderFindForm()" ng-if="!vm.viewOnly"
+                                    (click)="openWorkOrderFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                    <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.programCode" ng-disabled="vm.viewOnly" name="none" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
-                                    <span ng-click="vm.openProgramCodeFindForm()" ng-if="!vm.viewOnly"
+                                           [(ngModel)]="domain.queryData.programCode" [disabled]="viewOnly" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
+                                    <span (click)="openProgramCodeFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -131,29 +130,29 @@
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <label class="wrap-lablel"
-                                   ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
+                            <label class="wrap-lablel">{{vari[0].CUSTODIAN}}</label>
                             <input type="text" class="form-control" capitalize="true"
-                                   ng-model="vm.domain.queryData.custodian" readonly name="none" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
+                                   [(ngModel)]="domain.queryData.custodian" readonly name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <label class="wrap-lablel"
-                                ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                                <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')" ></div>
-                            </div>
+                            <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
+                            <dx-html-editor #commentsHtmlEditor
+                            [(value)]="domain.queryData.commentsOutText"
+                            [readOnly]="viewOnly"
+                            (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')"
+                            ></dx-html-editor>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
                             <div class="col-md-6">
-                                <button class="btn" ng-disabled="!vm.selectTool || vm.viewOnly" ng-click="vm.saveData()">
+                                <button class="btn" [disabled]="!selectTool || viewOnly" (click)="saveData()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i> Update Issued To
                                 </button>
-                                <button class="btn" ng-disabled="!vm.selectTool || vm.viewOnly" ng-click="vm.clearQuery()">
+                                <button class="btn" [disabled]="!selectTool || viewOnly" (click)="clearQuery()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                     Cancel Issued To
                                     Update
@@ -165,15 +164,14 @@
             </div>
         </div>
     </div>
-</div>
 
 <!-- Authentication Modal -->
 <div class="modal" id="authenticationModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:220px;width:500px;">
             <div class="modal-header">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_APPROVAL}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_APPROVAL}}</div>
+                <h5 class="modal-title ">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].CHANGE_APPROVAL}}</div>
                 </h5>
             </div>
             <div class="modal-body">
@@ -181,20 +179,20 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-5" align="right">
-                                <label for="userId">{{vm.vari[0].USER_ID}}</label>
+                                <label for="userId">{{vari[0].USER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USER_ID, 'USER_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:9')" />
+                                <input type="text" id="userId" [(ngModel)]="domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].USER_ID, 'USER_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:9')" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5" align="right">
-                                <label for="password">{{vm.vari[0].PASSWORD}}</label>
+                                <label for="password">{{vari[0].PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:10')" />
+                                <input type="password" id="password" [(ngModel)]="domain.requestingEmployee.password"
+                                (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:10')" />
                             </div>
                         </div>
                     </div>
@@ -202,11 +200,11 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px" align="center">
-                    <button class="btn btn-primary" type="button" ng-click="vm.validatePassword()" ng-attr-title="{{vm.vari[0].OK}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                    <button class="btn btn-primary" type="button" (click)="validatePassword()">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" ng-click="vm.closePasswordValidationModal()" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>
             </div>
@@ -215,11 +213,10 @@
 </div>
 
 <!-- Find Form -->
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
