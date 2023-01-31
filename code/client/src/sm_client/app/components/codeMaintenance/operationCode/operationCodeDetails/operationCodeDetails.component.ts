@@ -117,6 +117,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.domain.createNewDisable = false;
         this.findFormLoaded = {};
         this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         // this.openWorkOrderListGridConfig ={}
         // this.routeCodeTemplateListGridConfig ={}
 
