@@ -38,6 +38,9 @@ import { ContractFindFormModule } from "../common/findFormAngular/contractFindFo
 import { IpInspectListModule } from "./ipInspectList/ipInspectList.module";
 import { IpInspectIdentModule } from "./ipInspectIdent/ipInspectIdent.module";
 import { IpInspectInspectModule } from "./ipInspectInspect/ipInspectInspect.module";
+import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipUiSortableModule } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 
 @NgModule({
     imports: [
@@ -74,6 +77,9 @@ import { IpInspectInspectModule } from "./ipInspectInspect/ipInspectInspect.modu
         IpInspectListModule,
         IpInspectIdentModule,
         IpInspectInspectModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipQaUiLabelModule,
         // TipAuditTrailModule,
         // TipSfeClockModule,
         // DxHtmlEditorModule,

@@ -3786,7 +3786,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         };
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
             this.uiRouter.stateService.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
-            this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+            // this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+            this.domain.dispatchEvent('UPDATE_STEP_NC_STATUS');
         } else {
             params.stateToReturn = this.tipSharedService.stateInfoService.stateInfo.currentState;
             this.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy', params);

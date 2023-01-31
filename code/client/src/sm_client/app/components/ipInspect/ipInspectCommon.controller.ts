@@ -125,7 +125,8 @@ export class IpInspectCommonController extends BaseComponentController {
 		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
-            tipSharedService.rootScope.$broadCast('SFE_SPLITTER_LOAD');
+            // tipSharedService.rootScope.$broadCast('SFE_SPLITTER_LOAD');
+            domain.dispatchEvent('SFE_SPLITTER_LOAD');
         }
 	}
 
@@ -1138,7 +1139,8 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     traceability () {
-        this.tipSharedService.rootScope.$broadCast("TRACEABILITY_CLICK");
+        // this.tipSharedService.rootScope.$broadCast("TRACEABILITY_CLICK");
+        this.domain.dispatchEvent("TRACEABILITY_CLICK");
         showModal(this.domain.ipTraceabilityModal.nativeElement);
     }
 
@@ -1640,7 +1642,8 @@ export class IpInspectCommonController extends BaseComponentController {
                                     }
 
                                     if ( this.domain.externalDomain ) {
-                                        this.tipSharedService.rootScope.$broadCast('IP_INSP_CREATED_UPDATE_OP_STATUS');
+                                        // this.tipSharedService.rootScope.$broadCast('IP_INSP_CREATED_UPDATE_OP_STATUS');
+                                        this.domain.dispatchEvent('IP_INSP_CREATED_UPDATE_OP_STATUS');
                                     }
                                 });
                             }

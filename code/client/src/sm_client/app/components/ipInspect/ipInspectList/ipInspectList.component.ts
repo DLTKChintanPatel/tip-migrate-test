@@ -218,7 +218,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         });
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-            this.tipSharedService.rootScope.$broadCast('PREP_QUERYBUILDER', this.queryArg);
+            // this.tipSharedService.rootScope.$broadCast('PREP_QUERYBUILDER', this.queryArg);
+            this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg);
         });
     }
 
