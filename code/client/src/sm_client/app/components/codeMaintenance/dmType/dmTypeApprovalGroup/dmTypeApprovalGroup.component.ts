@@ -1,5 +1,3 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
-'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -21,6 +19,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-approval-group',
@@ -52,8 +51,9 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     }
     
 
-    constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, tipSharedService: TipSharedService) {
-        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService);
+    constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, 
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
+        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService, dmTypeService);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;
@@ -216,7 +216,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_POSITIVE_ASMNT_ORDER"), MESSAGE_DIALOG_BOX.OK);
         } else {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-                if (data.message) {
+                if (data.message && data.message != "RECORD_UPDATE") {
                     this.showSavedFailedWarning(data.message);
                 } else {
                     this.loadGridData();
@@ -256,7 +256,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     deleteRelation(): void {
         if (this.selectedRelation) {
             this.relationService.deleteRelationRecord(this.selectedRelation).subscribe(data => {
-                if (data.message) {
+                if (data.message && data.message != "RECORD_DELETED") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromRelationGrid();

@@ -1,19 +1,19 @@
-'use strict';
-
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { DmTypeCommonController } from "../dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";
-import { MESSAGE_DIALOG_BOX, frequencyTypeList, allowTypeList } from "../../../common/enums-angular";
+import { frequencyTypeList } from "../../../common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 import $log from 'hlog';
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
+import { DmTypeService } from "../dmType.service";
 
 @Component({
 	selector: 'dm-type-activation',
@@ -23,7 +23,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];
 	allowTypeList: BasicDropdownElement[];
-	revisionDate: Date;
+	revisionDate: Date | string;
 	templateFindFormDataField: string;
 	screenIsViewOnly: boolean;
 	
@@ -36,14 +36,15 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeActivationService: DmTypeActivationService) {
-        super("dmType", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeActivationService: DmTypeActivationService, dmTypeService: DmTypeService) {
+        super("dmType", domain, tipSharedService, dmTypeService);
 		
         this.frequencyNumberStatus = true;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.frequencyTypeList = frequencyTypeList;
         this.domain.validNotificationTemplate = true;
-        this.allowTypeList = allowTypeList;
+        this.allowTypeList = getAllowTypeList(this.vari[0]);
 
 	}
 
@@ -102,7 +103,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 
     loadData(): void {
         if (this.domain.dmType) {
-            this.revisionDate = frmtDateToDate(this.domain.dmType.revisionDate);
+            this.revisionDate = dateToFrmtDateYyyyMmDd(this.domain.dmType.revisionDate);
         }
     }
 
@@ -115,7 +116,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
-            this.domain.dmType.dmTypeExtHist.notiTempltReassigned = template.description;
+            this.domain.dmType.dmTypeExt.notiTempltReassigned = template.description;
             this.dataModified();
             this.validateNotificationTemplate(this.templateFindFormDataField);
         }

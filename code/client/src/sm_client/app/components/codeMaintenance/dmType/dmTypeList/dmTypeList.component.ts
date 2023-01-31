@@ -12,6 +12,7 @@ import lodash from 'lodash';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-list',
@@ -28,8 +29,9 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
     gridDataSource: TipGridDataSource<ExtendedDmType>;
 	screenIsViewOnly: boolean;
 	
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeListService: DmTypeListService) {
-		super("dmTypeList", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService) {
+		super("dmTypeList", domain, tipSharedService, dmTypeService);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -129,7 +131,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.domain.currentRecordIndex = this.domain.dmTypeListGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.dmTypeListGridData.findIndex(row => row.dmTypePk == e.data.dmTypePk);
                 this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
                 this.domain.dmTypeOriginal = lodash.cloneDeep(this.domain.dmType);
                 this.manageScreenAccess();
@@ -147,8 +149,8 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
         dataGrid.selectRows([this.domain.dmType], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.dmType);
 		this.formatDate();
-		// this.getDispositionCodes();
 		this.isDMTypeModuleViewOnly();
+        this.domain.setDMType(this.domain.dmType);
     }
 
     manageScreenAccess(): void {
@@ -157,25 +159,4 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
             this.screenIsViewOnly = true;
         }
     }
-
-    // getDispositionCodes() {
-    //     let defer = $.Deferred();
-    //     if (this.domain.dmType && this.domain.dmType.dmTypeCode) {
-    //         let params = {
-    //             "dmType":       this.domain.dmType.dmTypeCode,
-    //             "businessUnit": this.domain.dmType.businessUnit
-    //         };
-    //         this.dataService.getDispositionCodeListForDMType(params).then(data =>{
-    //             if (data.data.message) {
-    //                 this.warningMessage = data.data.message;
-    //                 angular.element( "#dmtypelistWarningMess" ).modal( "show" );
-    //             } else {
-    //                 this.domain.dispositionCodeList = data.data.gDMTypeToDispCodeList ? data.data.gDMTypeToDispCodeList 
-	// 								: (data.data.gDispCodes ? data.data.gDispCodes : []);
-    //             }
-    //             defer.resolve([]);
-    //         });
-    //     }
-    //     return defer.promise();
-    // }
 }

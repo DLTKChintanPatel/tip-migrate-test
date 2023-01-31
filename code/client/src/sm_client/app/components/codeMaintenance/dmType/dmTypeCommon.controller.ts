@@ -1,5 +1,3 @@
-'use strict';
-
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
@@ -12,12 +10,16 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
-    dmTypeService: DmTypeService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: DmTypeDomain;
+    dmTypeService: DmTypeService;
 
-    constructor(public name: string, domain: DomainInterface|null, public tipSharedService: TipSharedService) {
+    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
+            dmTypeService: DmTypeService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.domain = domain;
+        this.dmTypeService = dmTypeService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     
     deleteDMType(changeSelectedRow?: Function): void {
@@ -25,7 +27,7 @@ export class DmTypeCommonController extends BaseComponentController {
         params.dmTypePk = this.domain.dmType.dmTypePk;
         this.dmTypeService.deleteDmType(params).subscribe(data => {
             if (!data.success) {
-                this.messageDialogBoxService.show(getVariMessage(this.vari, data.message ? data.message : "DELETE_FAILED"), MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message ? data.message : "DELETE_FAILED");
             } else {
                 if (this.domain.dmTypeListGridData && this.domain.dmTypeListGridData.length > 0) {
                     let rowIndex = this.domain.dmTypeListGridData.indexOf(this.domain.dmType);
@@ -65,7 +67,7 @@ export class DmTypeCommonController extends BaseComponentController {
 
     validateNotificationTemplate(field: string): Promise<void> {
         this.domain.validNotificationTemplate = true;
-        if (!this.domain.dmType.dmTypeExtHist[field]) {
+        if (!this.domain.dmType.dmTypeExt[field]) {
             return;
         }
         let params = {
@@ -74,11 +76,11 @@ export class DmTypeCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.dmTypeService.getNotificationTemplates(params)).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                 for (let item of templateList) {
-                    if (this.domain.dmType.dmTypeExtHist[field] == item.description) {
+                    if (this.domain.dmType.dmTypeExt[field] == item.description) {
                         return;
                     }
                 }

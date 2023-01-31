@@ -3,7 +3,6 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule } from "devextreme-angular";
-
 import { DmTypeCategoryRelation } from './dmTypeCategoryRelation.component';
 import { dmTypeCategoryRelationState } from './dmTypeCategoryRelation.state';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';

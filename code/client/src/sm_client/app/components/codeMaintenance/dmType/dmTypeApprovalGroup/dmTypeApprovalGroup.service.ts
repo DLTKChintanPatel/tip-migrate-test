@@ -1,5 +1,3 @@
-// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
-'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -45,6 +43,7 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
                 "dataField":    'asmntOrder',
                 "caption":      lang["ASSIGNMENT_ORDER"],
                 "allowEditing": true,
+                "dataType":     'number',
             },
             {
                 "alignment":          'center',
@@ -56,8 +55,9 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
                     let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": (rowData, value) => {
+                "setCellValue": function(rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -72,6 +72,7 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
                 },
                 "setCellValue": (rowData, value) => {
                     var newValue = (value == true ? 'T' : 'F');
+                    rowData.notification = newValue;
                 }
             },
             {

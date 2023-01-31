@@ -5,12 +5,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { DmTypeEscalation } from "./dmTypeEscalation.component";
 import { dmTypeEscalationState } from "./dmTypeEscalation.state";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
       NotificationTemplateFindFormModule,
+      TipAttributeDirectivesModule,
       UIRouterModule.forChild({
         states: [
             dmTypeEscalationState

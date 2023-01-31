@@ -1,5 +1,3 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
-'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -23,6 +21,7 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 import { DmTypeToCatRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToCatRelRequestDTO.model';
 import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-category-relation',
@@ -55,8 +54,9 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     }
     
 
-    constructor(relationService: DmTypeCategoryRelationService, dmTypeDomain: DmTypeDomain, tipSharedService: TipSharedService) {
-        super("dmTypeCategoryRelation", dmTypeDomain, tipSharedService);
+    constructor(relationService: DmTypeCategoryRelationService, dmTypeDomain: DmTypeDomain,
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
+        super("dmTypeCategoryRelation", dmTypeDomain, tipSharedService, dmTypeService);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;
@@ -225,10 +225,10 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         };
 
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-            if (data.message) {
+            if (data.message && data.message != "RECORD_UPDATE") {
                 this.showSavedFailedWarning(data.message);
             } else {
-                let index = this.gridData.findIndex(record => record.dmCategory = this.selectedRelation.dmCategory);
+                let index = this.gridData.findIndex(record => record.dmCategory == this.selectedRelation.dmCategory);
                 if (index > -1) {
                     this.gridData[index].dmTypeToCatRelPk = data.pkValue;
                 }
@@ -264,7 +264,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     deleteRelation(): void {
         if (this.selectedRelation) {
             this.relationService.deleteRelationRecord(this.selectedRelation).subscribe(data => {
-                if (data.message) {
+                if (data.message && data.message != "RECORD_DELETED") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromRelationGrid();
@@ -356,6 +356,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     onCategoryValueChanged(e: ValueChangedEvent): void {
         this.selectedRelation.dmCategory = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
+        this.findCategoryDescription(this.selectedRelation.dmCategory);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

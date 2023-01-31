@@ -8,6 +8,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-comments',
@@ -24,8 +25,9 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeCommentsService: DmTypeCommentsService) {
-		super("dmTypeComments", domain, tipSharedService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService) {
+		super("dmTypeComments", domain, tipSharedService, dmTypeService);
 			this.dataService = tipSharedService.dataService;
 			this.hasSavedAttachmentBars = false;
 			
