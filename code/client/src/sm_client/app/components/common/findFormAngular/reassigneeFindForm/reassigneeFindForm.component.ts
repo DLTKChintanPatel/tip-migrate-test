@@ -331,7 +331,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         "RSK_APPROVALS",
         "CM_APPROVAL"];
         if (fromModuleScreens.includes(this.fromModuleScreen)) {
-           // angular.element('#reassignModel').modal('hide');
+            this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.fromModuleScreen == "CA_APPROVALS") {
                 this.parentScope.createCAApprovalGroup(this.userData.loginId);
             } else if (this.fromModuleScreen == "NC_APPROVALS") {
@@ -343,8 +343,6 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.PersonApprovalFindFormComponent.hideFindForm();
             } else if (this.fromModuleScreen == "CM_APPROVAL") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
-            } else {
-                this.assigneeModelClickCancel();
             }
         } else if (this.fromModuleScreen.startsWith("QB-") || this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
             if (this.parentScope.approvalGroupFindFormGridClickCancel) {
