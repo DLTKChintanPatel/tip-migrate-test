@@ -24,7 +24,7 @@ import controller from './complaintHandlingState.controller';
 import '../common/infoDrilldownForm/infoDrilldownForm';
 import '../common/loginIdFindForm/loginIdFindForm';
 import '../common/reassigneeFindForm/reassigneeFindForm';
-import chType from './chAdministration/chModuleSetup/chType/chType';
+// import chType from './chAdministration/chModuleSetup/chType/chType';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 import '../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
@@ -61,7 +61,7 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     'attachmentBar',
     'linkedcacreationprompt',
     'linkednccreationprompt',
-    chType.name,
+    // chType.name,
     messageDialogBox.name,
     StandardTextFindForm.name
 ] )

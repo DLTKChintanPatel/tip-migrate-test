@@ -121,7 +121,7 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
-import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
+// import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';

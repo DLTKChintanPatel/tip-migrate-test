@@ -1601,6 +1601,12 @@ import { DmLoadProcessedChildDocumentsResponseDTO } from './dto/dmLoadProcessedC
 import { DmRecordGetResponseDTO } from './dto/dmRecordGetResponseDTO.model';
 import { DmValidateFilesRequestDTO } from './dto/dmValidateFilesRequestDTO.model';
 import { DmCreateAttachmentWithoutContentDTO } from './dto/dmCreateAttachmentWithoutContentDTO.model';
+import { ChTypeSaveUpdateRequestDTO } from './dto/chTypeSaveUpdateRequestDTO.model';
+import { ChTypeSaveUpdateResponseDTO } from './dto/chTypeSaveUpdateResponseDTO.model';
+import { ChTypeToCaTypeListRequestDTO } from './dto/chTypeToCaTypeListRequestDTO.model';
+import { ChTypeToCaTypeListResponseDTO } from './dto/chTypeToCaTypeListResponseDTO.model';
+import { ChTypeToCaTypeSaveUpdateRequestDTO } from './dto/chTypeToCaTypeSaveUpdateRequestDTO.model';
+import { ChTypeToCaTypeSaveUpdateResponseDTO } from './dto/chTypeToCaTypeSaveUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6300,6 +6306,18 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
 
+    getChTypeHistory(params: ChTypeListRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypeHistory', params);
+    }
+
+    saveUpdateChType(params: ChTypeSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeSaveUpdateResponseDTO>('ch/saveUpdateChType', params);
+    }
+
+    deleteChType(params: ChTypeSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChType', params);
+    }
+
     saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
         return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
     }
@@ -6738,6 +6756,22 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     loadGTask(params: GTaskLoadRequestDTO) {
         return this.doPut<GTaskLoadResponseDTO>('loadGTask', params);
+    }
+
+    getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO) {
+        return this.doPut<NcTypeListResponseDTO>('nc/getNcTypeListForChildrenAndParentBU', params);
+    }
+
+    getChTypeToCaTypeList(params: ChTypeToCaTypeListRequestDTO) {
+        return this.doPut<ChTypeToCaTypeListResponseDTO>('ch/getChTypeToCaTypeList', params);
+    }
+    
+    saveUpdateChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToCaTypeSaveUpdateResponseDTO>('ch/saveUpdateChTypeToCaType', params);
+    }
+
+    deleteChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToCaType', params);
     }
 
 }

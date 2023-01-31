@@ -1,27 +1,27 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-2 text-right">
-            <label>{{vm.vari[0].CH_TYPE_FILTER}}</label>
+            <label>{{vari[0].CH_TYPE_FILTER}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" ng-keyup="vm.chTypeFilter()" ng-model="vm.domain.chTypeFilterValue" capitalize="true" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].CH_TYPE_FILTER, 'Filter', 'a3ad0a714957f5f035e5d8b35e6d1d8e16b76120882a8ce7022470e4afdd955d:0')" >
+            <input type="text" class="form-control" (keyup)="chTypeFilter()" capitalize="true" [(ngModel)]="domain.chTypeFilterValue" name="none" autocomplete="off" style="text-transform:uppercase"
+            (focus)="helpModalListener(vari[0].CH_TYPE_FILTER, 'Filter', 'a3ad0a714957f5f035e5d8b35e6d1d8e16b76120882a8ce7022470e4afdd955d:0')" >
         </div>
     </div>
     <div class="row eqaul-margin">
         <div class='col-sm-12'>
-            <tipgrid 
-                gridcontainer="vm.chTypeListGridContainer"
-                gridconfig="vm.chTypeListCurrentGridConfig"
-                results="vm.domain.chTypeGridData"
-                stategenericname="vm.chTypeListGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.chTypeListGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular
+                [gridContainer]="chTypeListGridContainer"
+                [gridConfig]="listGridConfig"
+                [results]="domain.chTypeGridData"
+                [stateGenericName]="chTypeListGenericName"
+                [lang]="vari[0]"
+                [gridHelper]="chTypeListGridHelper"
+                securitygroups= "securityGroups"
+                savestate="saveGridConfigOkClick"
+                deletestate="onGridConfigDeleteClick">
+            </tip-grid-angular>
         </div>
     </div>
 </div>

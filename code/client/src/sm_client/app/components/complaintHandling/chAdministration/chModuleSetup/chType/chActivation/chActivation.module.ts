@@ -1,0 +1,31 @@
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxCheckBoxModule } from "devextreme-angular";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { ChActivationComponent } from "./chActivation.component";
+import { chActivationState } from "./chActivation.state";
+import { CommonModule } from '@angular/common'; 
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        LoginIdFindFormModule,
+        ReassigneeFindFormModule,
+        NotificationTemplateFindFormModule,
+        UIRouterModule.forChild({
+            states: [
+                chActivationState
+            ],
+        }),
+    ],
+    declarations: [ChActivationComponent]
+})
+
+class ChActivationModule {  }
+
+export { ChActivationModule };

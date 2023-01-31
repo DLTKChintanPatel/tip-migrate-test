@@ -100,8 +100,10 @@ import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentE
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
+
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
 
+import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 
 
 @NgModule({
@@ -208,7 +210,8 @@ import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
     TmSkillLevelModule,
     AssetInventoryModule,
     IssuedToUpdateModule,
-    DmTypeModule
+    DmTypeModule,
+    ChTypeModule,
   ],
   entryComponents: []
 })
