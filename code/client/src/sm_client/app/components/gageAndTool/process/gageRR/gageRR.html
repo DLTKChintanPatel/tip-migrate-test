@@ -21,7 +21,7 @@
                     <label style="float:right">{{ vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" >
-                    <input type="text" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.customerName"
+                    <input type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.customerName"
                     maxlength="80" class="form-control" capitalize="true" list="customerNumberMRUList" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:0')" >
                     <datalist id="customerNumberMRUList">
@@ -33,7 +33,7 @@
                     <label style="float:right">{{ vari[0].ASSET_NUMBER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.toolNum" maxlength="32"
+                    <input type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.toolNum" maxlength="32"
                     class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Tool_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:1')" >
                     <span (click)="openAssetNumberFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -44,7 +44,7 @@
                     <label style="float:right">{{ vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" id="partNumberInput" list="partNumberMRUList" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.partNumber" maxlength="50"
+                    <input type="text" id="partNumberInput" list="partNumberMRUList" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.partNumber" maxlength="50"
                     class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:2')" >
                     <datalist id="partNumberMRUList" >
@@ -56,7 +56,7 @@
                     <label style="float:right">{{ vari[0].GAGE_NAME}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.toolDesc"
+                    <input type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.toolDesc"
                     class="form-control" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].GAGE_NAME, 'Gage_Name', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:3')" >
                 </div>
@@ -66,7 +66,7 @@
                     <label style="float:right">{{ vari[0].ASSET_FAMILY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="80" [(ngModel)]="domain.currentSelectedRecord.toolFamily"
+                    <input type="text" [disabled]='domain.viewOnly' maxlength="80" [(ngModel)]="domain.currentSelectedRecord.toolFamily"
                     class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:4')" >
                     <span (click)="openAssetFamilyFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -75,7 +75,7 @@
                     <label style="float:right">{{ vari[0].CHARECTERISTIC}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="20"
+                    <input type="text" [disabled]='domain.viewOnly' maxlength="20"
                     [(ngModel)]="domain.currentSelectedRecord.characteristic" class="form-control" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:5')" >
                 </div>
@@ -85,7 +85,7 @@
                     <label style="float:right">{{ vari[0].GAGE_TYPE}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.toolType"
+                    <input type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.toolType"
                     class="form-control" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].GAGE_TYPE, 'Gage_Tool_Type', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:6')" >
                 </div>
@@ -93,7 +93,7 @@
                     <label style="float:right">{{ vari[0].NOMINAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" validateNumber [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.nominal"
+                    <input type="text" validateNumber [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.nominal"
                     class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].NOMINAL, 'Nominal', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:7')" >
                 </div>
@@ -103,7 +103,7 @@
                     <label style="float:right">{{ vari[0].TOL_PLUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" validateNumber [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
+                    <input type="text" validateNumber [disabled]='domain.viewOnly'
                     [(ngModel)]="domain.currentSelectedRecord.tolerancePlus" class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].TOL_PLUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:8')" >
                 </div>
@@ -111,7 +111,7 @@
                     <label style="float:right">{{ vari[0].TOL_MINUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" validateNumber [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
+                    <input type="text" validateNumber [disabled]='domain.viewOnly'
                     [(ngModel)]="domain.currentSelectedRecord.toleranceMinus" class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].TOL_MINUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:9')" >
                 </div>
