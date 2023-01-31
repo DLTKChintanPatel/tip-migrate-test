@@ -19,7 +19,6 @@ export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEv
     businessUnit: string;
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
-    readOnly: boolean;
     dataChanged: boolean;
     originalGridData: GageRRAnalysisObjDTO[];
     queryData: any; //$$ make sure
@@ -166,5 +165,9 @@ export class GageRRAngularDomain extends EventQueueService<GageRRAngularDomainEv
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.currentRecordIndex = 0
+        this.originalRecord = {};
     }
+
+  
 }

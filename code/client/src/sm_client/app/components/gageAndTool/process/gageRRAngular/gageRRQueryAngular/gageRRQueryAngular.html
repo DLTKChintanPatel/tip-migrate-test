@@ -2,9 +2,6 @@
 
 <tip-code-maintenance-query [domain]="domain">
 
-    <!-- <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="performQuery()">
-    </tip-code-maintenance-query-button-row>  -->
-
     <div queryFields class="row">
         <div id="queryScreen" class="white-bk" style="padding:20px">
             <div class="row margin-btn-rows">   
@@ -20,7 +17,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].GAGE_R_R_SESSION}}"> {{vari[0].GAGE_R_R_SESSION}} </label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="number" class="form-control"  [(ngModel)]="domain.queryData.session"
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.session"
                             (focus)="helpModalListener(vari[0].GAGE_R_R_SESSION, 'Gage_RR_Session', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:0')" >
                         </div>
                     </div>
@@ -55,7 +52,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NOMINAL}}">{{vari[0].NOMINAL}}</label>
                         </div> 
                         <div class="col-md-4 col-sm-6">
-                            <input type="number" class="form-control"  [(ngModel)]="domain.queryData.nominal"
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.nominal"
                             (focus)="helpModalListener(vari[0].NOMINAL, 'Nominal', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:3')" >
                         </div>
                     </div>
@@ -64,7 +61,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].TOL_PLUS}}">{{vari[0].TOL_PLUS}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6">
-                            <input type="number" class="form-control"  [(ngModel)]="domain.queryData.tolerancePlus"
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.tolerancePlus"
                             (focus)="helpModalListener(vari[0].TOL_PLUS, 'Tolerance', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:4')" >
                         </div>
                     </div>
@@ -73,7 +70,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].TOL_MINUS}}">{{vari[0].TOL_MINUS}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6">
-                            <input type="number" class="form-control"  [(ngModel)]="domain.queryData.toleranceMinus"
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.toleranceMinus"
                             (focus)="helpModalListener(vari[0].TOL_MINUS, 'Tolerance', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:5')" >
                         </div>
                     </div>

@@ -5,6 +5,7 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GageRRAngularDomain } from "./gageRRAngular.domain";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 
 export class GageRRAngularCommonController extends BaseComponentController {

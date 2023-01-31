@@ -16,6 +16,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Component({
     selector: 'gage-rr-query-angular',
@@ -31,6 +32,7 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
     vari: any[];
     customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
+    angularDataService: AngularDataService;
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -56,18 +58,27 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
     }
 
     constructor(gageRRQueryAngularService: GageRRQueryAngularService, dataService: DataService, gageRRAngularDomain: GageRRAngularDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
         super("gageRRQueryAngular", dataService, uiRouter, gageRRAngularDomain, tipSharedService);
         this.gageRRQueryAngularService = gageRRQueryAngularService;
         this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = gageRRAngularDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU"); //$$ make sure
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); //$$ make sure
-
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); 
+        this.userData = this.angularDataService.getUser().getUserData();
         this.domain.setCurrentGridResults(this.domain.originalGridData);
+
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', (event) => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+        })
+
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("gagerr")) {
+            this.initializeVariables();
+        }
     }
 
     ngOnInit(): void {
@@ -119,10 +130,9 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.domain.clear();
                 this.domain.originalGridData = data.gageRRAnalysisList;
                 this.domain.currentGridResults = data.gageRRAnalysisList;
-                this.domain.currentRecordIndex = -1;
-                this.domain.currentSelectedRecord = {};
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
@@ -141,6 +151,7 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.partNumber = selectedRows[0].partNumber;
+            this.markChanged();
         }
     }
 
@@ -153,18 +164,26 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
     customerFindFormGridClickOK(selectedListRows: CustomerFindFormEvent) {
         if (selectedListRows && selectedListRows.length > 0) {
             this.domain.queryData.customer = selectedListRows[0].customer;
+            this.markChanged();
         }
     }
 
     openAssetNumberFindForm() {
+        let gtData = {
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
+        };
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm(false, gtData);
         });
     }
 
     assetNumberFindFormGridClickOK(selectedRows: AssetNumberFindFormResponseType) {
         if (selectedRows && selectedRows.selectedRows.length > 0) {
             this.domain.queryData.gageNumber = selectedRows.selectedRows[0].toolNum;
+            this.markChanged();
         }
     }
 
@@ -177,37 +196,7 @@ export class GageRRQueryAngular extends GageRRAngularCommonController implements
     assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.toolFamily = selectedRows[0].toolFamily;
+            this.markChanged();
         }
     }
-
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", event.goingToState );
-    //             if (this.domain.dataChanged && !event.goingToState.includes("gagerr") ) {
-    //                 event.preventDefault();
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
-
-    
-
 }

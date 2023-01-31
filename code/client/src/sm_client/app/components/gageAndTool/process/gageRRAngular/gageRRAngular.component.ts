@@ -7,7 +7,6 @@ import $log from 'hlog';
 import { GageRRAngularCommonController } from "./gageRRAngularCommon.controller";
 import { GageRRAngularDomain } from "./gageRRAngular.domain";
 import { GageRRAngularService } from "./gageRRAngular.service";
-import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
 import angular from "angular";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -17,7 +16,7 @@ import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
 import { GenericCodeMaintenanceQueryComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "../../../common/enums-angular";
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { GtRRValuesDTO } from "src/sm_client/app/common/dataservice/dto/gtRRValuesDTO.model";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
@@ -37,7 +36,7 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
     uiRouter: UIRouter;
     vari: any[];
     API_BASE_URL: string;
-    processReport: any; //$$ make sure
+    processReport: any; 
     customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
 
@@ -75,8 +74,8 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.processReport = {};
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); //$$ make sure
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU"); //$$ make sure
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); 
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.domain.viewOnly = this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, (event) => {
@@ -90,6 +89,24 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, (event) => {
             this.cancelChanged();
         })
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', (event) => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+        })
+
+        this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {
+            $log.info("GageRRController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -154,6 +171,7 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
     partNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.currentSelectedRecord.partNumber = selectedRows[0].partNumber;
+            this.markChanged();
         }
     }
 
@@ -166,12 +184,19 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
     customerFindFormGridClickOK(selectedListRows) {
         if (selectedListRows && selectedListRows.length > 0) {
             this.domain.currentSelectedRecord.customerName = selectedListRows[0].customer;
+            this.markChanged();
         }
     }
 
     openAssetNumberFindForm() {
+        let gtData = {
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
+        };
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm(false, gtData);
         });
     }
 
@@ -180,7 +205,8 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
             this.domain.currentSelectedRecord.toolNum = selectedRows.selectedRows[0].toolNum;
             this.domain.currentSelectedRecord.toolDesc = selectedRows.selectedRows[0].toolNumDesc;
             this.domain.currentSelectedRecord.toolType = selectedRows.selectedRows[0].gtype;
-            this.domain.currentSelectedRecord.toolFamily = selectedRows.selectedRows[0].toolFamily; //$$ shows error
+            this.domain.currentSelectedRecord.toolFamily = selectedRows.selectedRows[0].toolFamily;
+            this.markChanged();
         }
     }
 
@@ -193,6 +219,7 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
     assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.currentSelectedRecord.toolFamily = selectedRows[0].toolFamily;
+            this.markChanged();
         }
     }
 
@@ -276,8 +303,8 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         this.gageRRAngularService.deleteGtRrRecord(params).subscribe( data => {
             $log.info("deleteRecord result: ", data);
             if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                 this.domain.originalGridData = this.domain.originalGridData.filter(item => item.gtrrsn != this.domain.currentSelectedRecord.gtrrsn);
@@ -314,8 +341,8 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
         this.gageRRAngularService.saveGtRrValues(params).subscribe( data => {
             $log.info("saveGtRrValues result: ", data);
             if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.clearChanged();
                 this.domain.details = data.details;

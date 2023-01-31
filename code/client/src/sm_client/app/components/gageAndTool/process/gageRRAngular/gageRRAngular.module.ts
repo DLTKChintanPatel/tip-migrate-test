@@ -14,6 +14,7 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { FormsModule } from "@angular/forms";
 import { GenericCodeMaintenanceModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -32,8 +33,8 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMainte
         AssetFamilyFindFormModule,
         PartNumberFindFormModule,
         FormsModule,
-        GenericCodeMaintenanceModule, // Need to delete it
-        GenericCodeMaintenanceHeaderButtonRowModule
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [ GageRRAngular ]
 })

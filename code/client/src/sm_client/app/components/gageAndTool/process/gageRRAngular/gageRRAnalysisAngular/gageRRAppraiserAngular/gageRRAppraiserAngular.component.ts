@@ -9,12 +9,12 @@ import { GageRRAngularCommonController } from "../../gageRRAngularCommon.control
 import { GageRRAngularDomain } from "../../gageRRAngular.domain";
 import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import angular from "angular";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import lodash from "lodash";
+import { StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 @Component({
     selector: 'gage-rr-appraiser-angular',
@@ -49,10 +49,6 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
         this.dialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-
-        if (!this.domain.recordCreationInProcess && this.domain.currentSelectedRecord) {
-            this.loadDetails();
-        }
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
             this.loadDetails();
@@ -179,7 +175,7 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
         this.markChanged();
     }
 
-    openLoginFind(idx: number) {
+    openLoginFindForm(idx: number) {
         this.idx = idx;
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -189,10 +185,11 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
     loginIdFindFormGridClickOK(selectedRowData: GtRrDetailsResultsDTO) {
         if (selectedRowData && selectedRowData[0].loginId) {
             this.domain.details[this.idx].loginid = selectedRowData[0].loginId;
+            this.markChanged();
         }
     }
 
-    openPartFind(idx: number) {
+    openPartNumberFindForm(idx: number) {
         this.idx = idx;
         this.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
@@ -202,6 +199,35 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
     partNumberFindFormGridClickOK (row: PartNumberFindFormEvent) {
         if (row && row[0].partNumber) {
             this.domain.details[this.idx].partNumber = row[0].partNumber;
+            this.markChanged();
         }
+    }
+
+    cleanup(eventType, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.dataChanged && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }

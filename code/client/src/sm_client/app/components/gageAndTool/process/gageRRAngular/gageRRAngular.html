@@ -88,7 +88,7 @@
                     <label style="float:right">{{ vari[0].NOMINAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.nominal"
+                    <input type="text" validateNumber [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' [(ngModel)]="domain.currentSelectedRecord.nominal"
                     class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].NOMINAL, 'Nominal', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:7')" >
                 </div>
@@ -98,7 +98,7 @@
                     <label style="float:right">{{ vari[0].TOL_PLUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="number" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
+                    <input type="text" validateNumber [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
                     [(ngModel)]="domain.currentSelectedRecord.tolerancePlus" class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].TOL_PLUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:8')" >
                 </div>
@@ -106,7 +106,7 @@
                     <label style="float:right">{{ vari[0].TOL_MINUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
+                    <input type="text" validateNumber [disabled]='userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
                     [(ngModel)]="domain.currentSelectedRecord.toleranceMinus" class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].TOL_MINUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:9')" >
                 </div>

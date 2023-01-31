@@ -11,6 +11,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { AssetFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { AssetFamilyFindFormModule } from "src/sm_client/app/components/common/f
         AssetFamilyFindFormModule,
         PartNumberFindFormModule,
         GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [ GageRRQueryAngular ]
 })
