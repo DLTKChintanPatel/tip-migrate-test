@@ -4,6 +4,7 @@ import { AngularDataService } from "../../common/dataservice/angularDataService.
 import DataService from "../../common/dataservice/dataService";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
+import { CmCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
 import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -90,7 +91,7 @@ export class ChangeManagementService {
         return this.angularDataService.deleteCm(params).pipe(map(result => result.body));
     }
 
-    saveOrUpdateCmRecord(params: ReassignCmRequestDTO) {
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
         return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
     }
 }

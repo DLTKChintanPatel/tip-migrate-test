@@ -885,7 +885,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
     COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
     ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName",
-    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer"
+    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer",
+
+    // CM Processsing List Grid
+    CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer',
+    CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {

@@ -1785,7 +1785,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.localizationService = "cmTypeDomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });

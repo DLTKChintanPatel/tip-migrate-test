@@ -15,6 +15,7 @@ import { changeManagementState } from "./changeManagement.state";
 import { CmClosureModule } from "./cmClosure/cmClosure.module";
 import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
 import { CmListModule } from "./cmList/cmList.module";
+import { CmProcessingModule } from "./cmProcessing/cmProcessing.module";
 // import { CmEscalationModule } from "./cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
 // import { CmNotificationTemplateModule } from "./cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.module";
 // import { CmProcessReportTypeModule } from "./cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType.module";
@@ -44,6 +45,7 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
       ]
     }),
     CmReportsModule,
+    CmProcessingModule,
   ],
   declarations: [ ChangeManagementComponent ],
   entryComponents: []

@@ -40,7 +40,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(MfgPlanFindFormComponent) set mfgPlanFindFormInit(element: MfgPlanFindFormComponent) {
         this.mfgPlanFindForm.componentSetter(element);
     }
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -75,20 +74,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 element.showAuditTrail("CM", this.domain.cmData.cmRecord.cmsn, this.domain.cmData.cmRecord.businessUnit)
             })
         
-    }
-
-    drilldownRevisedBy() {
-        if ( this.isFromUIConfig ) {
-            return;
-        }
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.getCmRecord().whoModified,
-                    businessUnit: this.userData.businessUnit
-                });
-            })
     }
 
     allowPrev(): boolean {

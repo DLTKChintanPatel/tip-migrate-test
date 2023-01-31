@@ -21,14 +21,19 @@ import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.servic
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { copyProperties, isNullOrEmpty } from "../../utils/objectUtils";
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
 import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
 import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
-import { DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { ViewChild } from "@angular/core";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { listNullOrEmpty } from "../../utils/listUtils";
+import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -47,12 +52,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
     customElementData: any;
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
-    adminDrawerView: any[];
+    adminDrawerView: TipQaUiElement[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     goingToStateWithoutSaving: string;
     processReport: ProcessReportOption;
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
@@ -315,8 +322,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow) {
-        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+    dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent) {
+        let selectedElements = !listNullOrEmpty(selectedRows) ? selectedRows : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
@@ -1144,7 +1151,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return lodash.get(this, 'userData.menuAccessMap.CMfrmCmType1135.accessType', null) != 'E';
     }
 
-    validateRequiredCustomFields(viewList = []): boolean {
+    validateRequiredCustomFields(viewList: string[] = []): boolean {
         let isValid = true;
         let invalidCustomElements = [];
         viewList.forEach(viewName => {
@@ -1750,5 +1757,23 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
          cmRecord && cmRecord.cmWhoResp &&
          !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
+    }
+
+    drilldownRevisedBy() {
+        if ( this.isFromUIConfig ) {
+            return;
+        }
+        this.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownValue: this.domain.getCmRecord().whoModified,
+                    businessUnit: this.userData.businessUnit
+                });
+            })
+    }
+
+    isNullOrEmpty(field: any): boolean {
+        return isNullOrEmpty(field);
     }
 }

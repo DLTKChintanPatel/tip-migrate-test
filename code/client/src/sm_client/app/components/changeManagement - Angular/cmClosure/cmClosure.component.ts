@@ -19,6 +19,7 @@ import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 
 interface CmClosureApqRecord extends ExtendedCmRecord {
     closureComment?: string,
@@ -345,7 +346,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
 
         let cmRecordParams = {
-            "cmRecord":                this.getReadOnlyCmRecordOnThisScreen(),
+            "cmRecord":                this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
             "isCreating":              this.domain.isCmCreating,
             "isUpdating":              this.domain.isCmUpdating,
             "isDeleting":              false,
@@ -398,7 +399,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
     removeFieldsFromAdminDrawerView(): void {
         let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
-        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id));
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id as string));
         let index = this.adminDrawerView.indexOf(removeElement);
         if (!isNullOrEmpty(removeElement) && index > -1) {
             this.adminDrawerView.splice(index, 1);
@@ -519,7 +520,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.localizationService = "cmTypeDomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });

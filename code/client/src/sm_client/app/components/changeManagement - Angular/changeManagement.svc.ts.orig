@@ -1,0 +1,101 @@
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import DataService from "../../common/dataservice/dataService";
+import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
+import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
+import { CmCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
+import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
+import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+
+@Injectable({
+    providedIn: "root"
+})
+export class ChangeManagementService {
+    constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
+        
+    }
+
+    getCmTypeListGridColumns(lang: Map<string, string> ) : TipGridColumn[] {
+        let columns: TipGridColumn[]  = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang["CM_TYPE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang["TYPE_DESC"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cmStyleLabel',
+                "caption":   lang["CM_STYLE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang["BUSINESS_UNIT"]
+            }
+        ];
+        return columns;
+    }
+
+    getCmTypesToCreate(businessUnit: string) {
+        let params: BaseRequestDTO = {
+            "businessUnit": businessUnit
+        };
+
+        return this.angularDataService.getCmTypesToCreate(params).pipe(map(result => result.body));
+    }
+
+    getCmData ( params: ChangeManagementRequestDTO ) {
+        return this.angularDataService.getCmData( params ).pipe(map(result => result.body));
+    }
+
+    getCmAuxiliaryData ( params: BaseRequestDTO ) {
+        return this.angularDataService.getCmAuxiliaryData( params ).pipe(map(result => result.body));
+    }
+
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(params).pipe(map(result => result.body));
+    }
+
+    getSavedCustomElementData(params: GenericCustomDataGetRequestDTO) {
+        return this.angularDataService.getSavedCustomElementData(params).pipe(map(result => result.body));
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(params).pipe(map(result => result.body));
+    }
+
+    saveCustomElementDataForCm(params: CustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForCm(params).pipe(map(result => result.body));
+    }
+
+    updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(result => result.body));
+    }
+
+    reassignCmRecord(params: ReassignCmRequestDTO) {
+        return this.angularDataService.reassignCmRecord(params).pipe(map(result => result.body));
+    }
+
+    deleteCm(params: ReassignCmRequestDTO) {
+        return this.angularDataService.deleteCm(params).pipe(map(result => result.body));
+    }
+
+<<<<<<< Updated upstream
+    saveOrUpdateCmRecord(params: ReassignCmRequestDTO) {
+=======
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
+>>>>>>> Stashed changes
+        return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
+    }
+}
