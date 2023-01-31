@@ -575,6 +575,7 @@
     </div>
 </div>
 
+<tip-dm-subscription [vari]="vari" *ngIf="dmSubscriptionComponent.componentLoaded"></tip-dm-subscription>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-reassignee-find-form *ngIf="domain.reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"

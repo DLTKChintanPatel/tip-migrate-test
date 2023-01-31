@@ -46,6 +46,8 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -59,8 +61,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     @ViewChild('documentObsoletedCommentsContainer') documentObsoletedCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentReverseCommentsContainer') documentReverseCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentReassignCommentContainer') documentReassignCommentContainer: DxHtmlEditorComponent;
-    errorShowForEmail: boolean;
-    errorShow: boolean;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
     }
@@ -81,6 +81,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.domain.locationFindForm.componentSetter(element);
+    }
+    
+    dmSubscriptionComponent = new LazyLoadedChildHelper<DmSubscriptionComponent>();
+    @ViewChild(DmSubscriptionComponent) set dmSubscriptionComponentInit(element: DmSubscriptionComponent) {
+        this.dmSubscriptionComponent.componentSetter(element);
     }
 
     focusId: string = "";
@@ -125,6 +130,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     thisContext: any;
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
+    errorShowForEmail: boolean;
+    errorShow: boolean;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, private notificationService: NotificationService) {
@@ -2229,5 +2236,16 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     stateCurrentNameIncludes(stateString: string): boolean {
         return this.tipSharedService.stateInfoService.getCurrentState().includes(stateString);
+    }
+
+    
+    showDmSubscription() {
+        this.dmSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openDmSubscriptionPrompt(
+                    this.domain.dmData.dmRecord,
+                    this.domain.getPwadmin()
+                );
+            });
     }
 }

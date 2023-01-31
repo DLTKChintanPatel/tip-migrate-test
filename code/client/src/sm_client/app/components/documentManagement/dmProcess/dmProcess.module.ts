@@ -14,6 +14,7 @@ import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/
 import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { DmSubscriptionModule } from "./dm-subscription/dm-subscription.module";
 
 @NgModule({
   imports: [
@@ -29,6 +30,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
     PoNumberFindFormModule,
     LocationFindFormModule,
     DxHtmlEditorModule,
+    DmSubscriptionModule,
     UIRouterModule.forChild({
       states: [
         dmProcessState
