@@ -25,7 +25,7 @@ import './dashboard/dashboard';
 import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
-import './codeMaintenance/operationCode/operationCode';
+//import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
@@ -188,7 +188,7 @@ export default angular.module('app.components', [
     'app.traceableelementtransactions',
     'app.auditprocess',
     // 'app.auditscheduling',
-    'app.operationcode',
+    //'app.operationcode',
     'dashboard',
     'transfer',
     "app.suppliercategory",

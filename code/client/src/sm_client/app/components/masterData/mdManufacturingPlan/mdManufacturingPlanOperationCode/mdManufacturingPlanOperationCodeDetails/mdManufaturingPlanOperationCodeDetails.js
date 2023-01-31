@@ -3,8 +3,8 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import operationCodeDetailsComponent from '../../../../codeMaintenance/operationCode/operationCodeDetails/operationCodeDetails.component';
-import operationCodeDetailsService from '../../../../codeMaintenance/operationCode/operationCodeDetails/operationCodeDetails.svc';
+import operationCodeDetailsComponent from '../../../../codeMaintenance/operationCodeOld/operationCodeDetails/operationCodeDetails.component';
+import operationCodeDetailsService from '../../../../codeMaintenance/operationCodeOld/operationCodeDetails/operationCodeDetails.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';

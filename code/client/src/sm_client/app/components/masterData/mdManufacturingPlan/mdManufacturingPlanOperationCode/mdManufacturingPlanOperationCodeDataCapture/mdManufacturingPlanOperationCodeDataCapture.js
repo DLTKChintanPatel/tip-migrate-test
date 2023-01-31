@@ -9,8 +9,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import 'angular-ui-sortable';
 import dataSegmentFindForm from './../../../../common/dataSegmentFindForm/dataSegmentFindForm';
-import operationCustomDataCaptureComponent from './../../../../codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.component';
-import operationCustomDataCaptureService from './../../../../codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.svc';
+import operationCustomDataCaptureComponent from './../../../../codeMaintenance/operationCodeOld/operationCustomDataCapture/operationCustomDataCapture.component';
+import operationCustomDataCaptureService from './../../../../codeMaintenance/operationCodeOld/operationCustomDataCapture/operationCustomDataCapture.svc';
 
 let mdManufacturingPlanOperationCodeDataCapture = angular.module( 'mdManufacturingPlanOperationCodeDataCapture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable',

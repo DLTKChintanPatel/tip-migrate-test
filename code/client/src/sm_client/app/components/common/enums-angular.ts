@@ -855,7 +855,36 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+
+     // Operation Code
+     OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER = "operationCodeDefectRelationGridContainer",
+     OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME = "operationCodeDefectRelation",
+     OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer",
+     OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList",
+     PIECE_LEVEL_DATA_CAPTURE_GRID = "pieceLevelDataCaptureGridContainer",
+     OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer",
+     OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation",
+     OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer",
+     OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME = "operationCodeDetails",
+     ROUTE_CODE_TEMPLATE_GENERIC_NAME = "routeCodeTemplate",
+     ROUTE_CODE_TEMPLATE_CONTAINER = "routeCodeContainer",
+     OPEN_WORK_ORDER_CONTAINER = "openWorkOrderContainer",
+     OPEN_WORK_ORDER_GENERIC_NAME = "openWorkOrder",
+
+     DATA_SEGMENT_INVENTORY_GRID_CONTAINER = "dataSegmentInvItemNumberGridContainer",
+     DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = "dataSegmentTcmTransactionInGenericName",
+     DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer",
+
+     TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer",
+     TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName",
+
+     OPERATION_REQUIRED_TOOLS_GRID_CONTAINER = "operatinRequiredToolsGridContainer",
+     OPERATION_REQUIRED_TOOLS_GENERIC_NAME = "operatinRequiredToolsGenericName",
+
+     CUSTOM_DATA_CALC_GRID_CONTAINER = "opCodeCustomDataCalcGridContainer",
+     CUSTOM_DATA_CALC_GENERIC_NAME = "opCodeCustomDataCalcGenericName",
 }
+
 
 export enum MESSAGE_DIALOG_BOX {
   YES = "Yes",
