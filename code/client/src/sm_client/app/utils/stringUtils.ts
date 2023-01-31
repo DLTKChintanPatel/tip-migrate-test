@@ -19,3 +19,16 @@ export function getSnFromNumber(documentNumber: string): number {
         return null;
     }
 }
+
+export function removeHeadAndBodyTagsFromHTML(memoText: string): string {
+    if (memoText) {
+        let htmlText = memoText;
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
+        memoText = wrapped.html();
+        return memoText;
+    } else {
+        return memoText;
+    }
+}

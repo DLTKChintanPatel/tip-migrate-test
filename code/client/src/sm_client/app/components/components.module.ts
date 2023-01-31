@@ -98,6 +98,12 @@ import { StatisticalProcessControlModule } from "./statisticalProcessControl/sta
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
+import { LoginIdModule } from "./accessControl/loginId/loginId.module";
+import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
+
+import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
+
+import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 
 
 @NgModule({
@@ -202,7 +208,10 @@ import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInve
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
     TmSkillLevelModule,
-    AssetInventoryModule
+    AssetInventoryModule,
+    IssuedToUpdateModule,
+    DmTypeModule,
+    ChTypeModule,
   ],
   entryComponents: []
 })

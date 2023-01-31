@@ -1,0 +1,45 @@
+import { BaseInterface } from "./baseInterface.model";
+
+export class GtToolUse implements BaseInterface {
+    gtToolUsePk?: number;
+    toolNum?: string;
+    gtype?: string;
+    toolNumStatus?: string;
+    outEmployee?: string;
+    inEmployee?: string;
+    outDate?: Date;
+    inDate?: Date;
+    dueDate?: Date;
+    toolUseInMtsn?: number;
+    toolUseOutMtsn?: number;
+    workOrder?: string;
+    outQty?: number;
+    outLocation?: string;
+    inLocation?: string;
+    outStockRoom?: string;
+    inStockRoom?: string;
+    project?: string;
+    deptNum?: string;
+    toolUseSn?: number;
+    issuedToLocation?: string;
+    toolUseGroup?: number;
+    businessUnit?: string;
+    parentToolNum?: string;
+    factoryCode?: string;
+    workCenter?: string;
+    programCode?: string;
+    contract?: string;
+    gtStatusCode?: string;
+    inPrimaryLocContact?: string;
+    inSecondaryLocContact?: string;  
+    inAlternateLocContact?: string;
+    inPrimaryGtLocContact?: string;
+    inSecondaryGtLocContact?: string;   
+    inAlternateGtLocContact?: string;
+    outPrimaryLocContact?: string;
+    outSecondaryLocContact?: string;
+    outAlternateLocContact?: string;
+    outPrimaryGtLocContact?: string;
+    outSecondaryGtLocContact?: string;
+    outAlternateGtLocContact?: string;
+}

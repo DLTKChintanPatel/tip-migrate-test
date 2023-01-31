@@ -1,3 +1,4 @@
+import { MESSAGE_TYPE } from "src/sm_client/app/components/common/enums-angular";
 
 export interface ChBaseDTO {
     loginId?: string;
@@ -5,5 +6,5 @@ export interface ChBaseDTO {
     chsn?: number;
     chType?: string;
     message?: string;
-    messageType?: EnumTypes.MESSAGE_TYPE;
+    messageType?: MESSAGE_TYPE;
 }

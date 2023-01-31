@@ -1,21 +1,24 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row">
         <div class="col-xs-6">
             <div class="form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}">{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}</legend>
+                    <legend class="scheduler-border" title="{{vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}">{{vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}</legend>
                     <div class="row equal-margin">
                         <div class="col-xs-8">
-                            <label ng-attr-title="{{vm.vari[0].O_OFF}}" ng-focus="vm.helpModalListener(vm.vari[0].O_OFF, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:0')" >{{vm.vari[0].O_OFF}}</label><br>
-                            <label ng-attr-title="{{vm.vari[0].A_AUDIT_MODULE}}" ng-focus="vm.helpModalListener(vm.vari[0].A_AUDIT_MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:1')" >{{vm.vari[0].A_AUDIT_MODULE}}</label><br>
-                            <label ng-attr-title="{{vm.vari[0].R_RECEIVING_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].R_RECEIVING_INSPECTION, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:2')" >{{vm.vari[0].R_RECEIVING_INSPECTION}}</label><br>
-                            <label ng-attr-title="{{vm.vari[0].P_PO_PO_LINE}}" ng-focus="vm.helpModalListener(vm.vari[0].P_PO_PO_LINE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:3')" >{{vm.vari[0].P_PO_PO_LINE}}</label>
+                            <label title="{{vari[0].O_OFF}}" (focus)="helpModalListener(vari[0].O_OFF, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:0')" >{{vari[0].O_OFF}}</label><br>
+                            <label title="{{vari[0].A_AUDIT_MODULE}}" (focus)="helpModalListener(vari[0].A_AUDIT_MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:1')" >{{vari[0].A_AUDIT_MODULE}}</label><br>
+                            <label title="{{vari[0].R_RECEIVING_INSPECTION}}" (focus)="helpModalListener(vari[0].R_RECEIVING_INSPECTION, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:2')" >{{vari[0].R_RECEIVING_INSPECTION}}</label><br>
+                            <label title="{{vari[0].P_PO_PO_LINE}}" (focus)="helpModalListener(vari[0].P_PO_PO_LINE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:3')" >{{vari[0].P_PO_PO_LINE}}</label>
                         </div>
                         <div class="col-xs-4">
-                            <label ng-attr-title="{{vm.vari[0].MODULE}}">{{vm.vari[0].MODULE}}</label>
-                            <select class="form-control pull-right" ng-model="vm.domain.dmType.autoLinkDoc" ng-change="vm.domain.setEditedDMType('autoLinkDoc', vm.domain.dmType.autoLinkDoc);"
-                                ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:4')" />
+                            <label title="{{vari[0].MODULE}}">{{vari[0].MODULE}}</label>
+                            <select class="form-control pull-right" style="min-width:53px; max-width:60px;" [(ngModel)]="domain.dmType.autoLinkDoc" 
+                                [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('autoLinkDoc', domain.dmType.autoLinkDoc)"
+                                (focus)="helpModalListener(vari[0].MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:4')">
+                                <option *ngFor="let select of nmpOptions" [value]="select">{{select}}</option>
+                            </select>
                         </div>
                     </div>
 
@@ -25,38 +28,20 @@
                 <div class="equal-margin">
                     <div class="active-box" style="display: inline-block;">
                         <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.usingNcTrace"
-                            ng-change="vm.domain.setEditedDMType('usingNcTrace', vm.domain.dmType.usingNcTrace);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE, 'Is_NC_Trace_Used_within_GT_mod', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:5')" />
+                            [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmType.usingNcTrace"
+                            (ngModelChange)="domain.setEditedDMType('usingNcTrace', domain.dmType.usingNcTrace)"
+                            (focus)="helpModalListener(vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE, 'Is_NC_Trace_Used_within_GT_mod', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:5')" />
                     </div>
-                    <label class "ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}">{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label><br>
+                    <label class="ng-binding" title="{{vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}">{{vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label><br>
                     
                     <div class="active-box" style="display: inline-block;">
                         <input type="checkbox" id="requireCompleteCM" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.dmTypeExt.requireCompleteCm" 
-                            ng-change="vm.dataModified()" />
-                        <label class "ng-binding" ng-attr-title="{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}">{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}</label>
+                            [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmType.dmTypeExt.requireCompleteCm" 
+                            (ngModelChange)="dataModified()" />
+                        <label class="ng-binding" title="{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}">{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}</label>
                     </div>
                 </div>
             </fieldset>
-        </div>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="moduleIntegrationWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
-                    ng-click="vm.preventWarningMessageClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
         </div>
     </div>
 </div>

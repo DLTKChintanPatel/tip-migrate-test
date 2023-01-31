@@ -19,3 +19,8 @@ export type TipPair<T, K> = {
     left: T;
     right: K;
 }
+
+export type BasicDropdownElement = {
+    id: string;
+    name: string;
+}
