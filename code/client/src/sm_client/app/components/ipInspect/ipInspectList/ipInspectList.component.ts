@@ -75,10 +75,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
     }
-    
+
     // TODO: Needs shopfloordomain injection
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
-        public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService, 
+        public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService,
         public notificationService: NotificationService) {
 		super('ipInspectList', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
@@ -107,7 +107,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.loadPivotGrid = true;
         this.pivotGridContainer = this.enums.IP_INSPECT_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
-        
+
         if (this.tipSharedService.stateInfoService.stateInfo?.currentStateParams) {
             this.passedQuery = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
         }
@@ -255,7 +255,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     !this.domain.alreadyWarnedForClockOn &&
                     (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                    
+
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;
@@ -309,7 +309,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             'allowAdding':   false,
         };
 
-        
+
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -497,7 +497,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     //     "paginate": false
                     // });
                     if (this.domain.ipInspectListGridData.length > 0) {
-                        this.domain.ipSelectRow = null;
+                        //this.domain.ipSelectRow = null;
+                        this.domain.ipSelectRow = this.domain.ipInspectListGridData[0];
                         this.domain.currentIpRecordIndex = 0;
                         this.firstLoad = true;
                     }

@@ -1401,7 +1401,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.updateIpType();
             },
             "update":  (ui) => {
-               // to do(arman)
                 if ( !ui.received &&
                     ui.source[0] !== ui.droptarget[0] &&
                     ui.model.isRequired ) {
@@ -2363,14 +2362,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
+            elementToView.attachmentSettings = this.getAttachmentSetting(isFieldReadOnly);
             elementToView.attachmentSaveEvent = ( ) => {
                 this[elementToView.ngChangeEventName]( );
             };
         }
     }
 
-    getAttachmentSettings(isFieldReadOnly) {
+    getAttachmentSetting(isFieldReadOnly) {
         let attachmentSetting = {
             "isViewOnly":          isFieldReadOnly,
             "moduleType":          "IP",

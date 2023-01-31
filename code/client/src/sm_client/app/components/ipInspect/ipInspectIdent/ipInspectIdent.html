@@ -63,7 +63,7 @@
                     className="row tipitem margin-betn-divs"
                     [(list)]="criticalView"
                     [options]="sortableOptionsCriticalView">
-<!--                    *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">-->
+                    *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
 <!--                     to do(arman)-->
                     <div *ngFor="let element of criticalView"
                          class="tip-ui-sortable-item"
@@ -236,7 +236,6 @@
 
 <!--to do(arman)-->
 <!-- <tipworkcenterfind lang="vari[0]" ng-if="findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfind> -->
-
 <tip-contract-find-form [lang] = "vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
 </tip-contract-find-form>
 
