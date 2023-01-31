@@ -5,9 +5,14 @@
         <div class="col-md-4 col-sm-4">
             <h4>{{ vari[0].GAGE_R_R_ANALYSIS}}</h4>
         </div>
-        <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-            (onDelete)="deleteSelectedRecord()" > <!-- Need to implement Reactive -->
-        </tip-code-maintenance-header-button-row> 
+        <div class="col-md-7 col-sm-7" style="padding-right: 3px;">
+            <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+                (onDelete)="deleteSelectedRecord()" >
+            </tip-code-maintenance-header-button-row> 
+        </div>
+        <div class="col-md-1 col-sm-1" style="padding-left: 0px;">
+            <button class="btn" title="Report" ng-disabled="vm.disableDownloadReport()" data-toggle="modal" data-target="#GtRRReportModal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-12">
@@ -143,7 +148,6 @@
         </div>
     </div>
 
-    <!-- REMOVE IF NOT USING TABS -->
     <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 </div>
@@ -199,3 +203,5 @@
 <tip-part-number-find-form
     [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">>
 </tip-part-number-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

@@ -12,9 +12,9 @@ import { AssetNumberFindFormModule } from "../../../common/findFormAngular/asset
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { FormsModule } from "@angular/forms";
-import { GenericCodeMaintenanceModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -34,7 +34,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         FormsModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipDownloadFileModule
     ],
     declarations: [ GageRRAngular ]
 })

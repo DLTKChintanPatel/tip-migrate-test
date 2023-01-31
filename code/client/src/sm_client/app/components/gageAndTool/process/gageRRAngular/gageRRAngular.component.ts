@@ -22,6 +22,8 @@ import { GtRRValuesDTO } from "src/sm_client/app/common/dataservice/dto/gtRRValu
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrResults.model";
 import lodash from "lodash";
+import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
 
 @Component({
     selector: 'gage-rr-angular',
@@ -42,6 +44,7 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
@@ -231,16 +234,21 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let {
-                form,
-                allowPrint
-            } = this.constructDownloadForm('GtRRAnalysisReport');
-            if (allowPrint) {
-                form.submit();
-            }
-            document.body.removeChild(form);
+            this.tipDownloadFileComponent.downloadFileFromServer({
+                method: "POST",
+                name: 'gt/getGtRRAnalysisReport',
+                fields: this.prepParamsForReport()
+            });
         }
-        return;
+    }
+
+    prepParamsForReport() {
+        let params:GageRrAnalysisReportRequestDTO = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit,
+            'gtrrsn':       this.domain.currentSelectedRecord.gtrrsn
+        };
+        return params;
     }
 
     validateRequestData() {
@@ -251,49 +259,6 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
             isValid = false;
         }
         return isValid;
-    }
-
-    constructDownloadForm(reportType: string) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "gt/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        let allowPrint = this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-
-        return {
-            form,
-            allowPrint
-        };
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
-        });
-        return params && params.gtrrsn;
-    }
-
-    prepParamsForReport() {
-        let params = {
-            ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
-            'gtrrsn':       this.domain.currentSelectedRecord.gtrrsn
-        };
-        return params;
     }
 
     deleteSelectedRecord() {
@@ -359,21 +324,11 @@ export class GageRRAngular extends GageRRAngularCommonController implements OnIn
     }
 
     setRecord ( record, flag ) {
-        // this.domain.modifiedCritRecord = null;
         this.domain.currentSelectedRecord = record;
         this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.domain.recordCreationInProcess = false;
         this.clearChanged();
-        // this.domain.headerDisable = false;
-        switch (flag) {
-            case "delete":
-                //this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED')
-                break;
-            default:
-                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED );
-               // this.domain.dispatchEvent( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-                break;
-        }
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 
     lastRecord ( flag ) {

@@ -123,7 +123,6 @@ import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
 import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
-import { GageRRAngularModule } from "../gageAndTool/process/gageRRAngular/gageRRAngular.module";
 
 
 
@@ -251,8 +250,7 @@ import { GageRRAngularModule } from "../gageAndTool/process/gageRRAngular/gageRR
     PopupCodeSetupModule,
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
-    AssetRepairModule,
-    GageRRAngularModule
+    AssetRepairModule
   ],
   entryComponents: []
 })

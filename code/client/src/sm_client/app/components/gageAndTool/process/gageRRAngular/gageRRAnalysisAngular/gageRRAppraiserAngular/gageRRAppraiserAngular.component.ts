@@ -205,7 +205,6 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
 
     cleanup(eventType, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
@@ -213,21 +212,14 @@ export class GageRRAppraiserAngular extends GageRRAngularCommonController implem
                 if (this.domain.dataChanged && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
                 break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
-                break;
-            }
+            case "unloadHandler":
             case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 }
