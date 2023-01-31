@@ -36,6 +36,8 @@ import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOpera
 import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
 import { ContractFindFormModule } from "../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { IpInspectListModule } from "./ipInspectList/ipInspectList.module";
+import { IpInspectIdentModule } from "./ipInspectIdent/ipInspectIdent.module";
+import { IpInspectInspectModule } from "./ipInspectInspect/ipInspectInspect.module";
 
 @NgModule({
     imports: [
@@ -70,7 +72,8 @@ import { IpInspectListModule } from "./ipInspectList/ipInspectList.module";
         TipDownloadFileModule,
         ItemMasterControlFindFormModule,
         IpInspectListModule,
-
+        IpInspectIdentModule,
+        IpInspectInspectModule,
         // TipAuditTrailModule,
         // TipSfeClockModule,
         // DxHtmlEditorModule,
