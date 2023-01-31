@@ -22,14 +22,14 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    inspTypeDfltOptions: { type: string; label: any; }[];
-    recOrPartPriorOptions: { type: string; label: any; }[];
-    sampMthdDfltOptions: { label: string; method: any; }[];
-    inspLevelDfltOptions: { label: string; level: any; }[];
-    asSampMthdDfltOptions: { label: string; method: any; }[];
-    riDfltInspLevelOptions: { label: string; level: any; }[];
-    aqlArrayList: any[];
-    asAqlArrayList: any[];
+    inspTypeDfltOptions: { type: string; label: string; }[];
+    recOrPartPriorOptions: { type: string; label: string; }[];
+    sampMthdDfltOptions: { label: string; method: string; }[];
+    inspLevelDfltOptions: { label: string; level: string; }[];
+    asSampMthdDfltOptions: { label: string; method: string; }[];
+    riDfltInspLevelOptions: { label: string; level: string; }[];
+    aqlArrayList: {order: number, aql: number}[];
+    asAqlArrayList: {order: number, aql: number}[];
 
     constructor(defaultService: DefaultService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -135,7 +135,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
 
     getAqlSampleListByPlanCode () {
         if ( this.domain.currentSelectedRevision.sampMthdDflt ) {
-            let params = {
+            let params : GetAQLListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "planCode":     this.domain.currentSelectedRevision.sampMthdDflt
             };

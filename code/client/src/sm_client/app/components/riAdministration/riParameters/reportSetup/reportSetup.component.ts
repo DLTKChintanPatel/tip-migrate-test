@@ -30,8 +30,8 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     pageHeaderLoading: boolean;
     pageFooterLoading: boolean;
-    unusedHeaderModel2: any;
-    unusedHeaderModel3: any;
+    unusedHeaderModel2: string;
+    unusedHeaderModel3: string;
     constructor(reportSetupService: ReportSetupService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
         super("reportSetup", reportSetupService, riParametersDomain, tipSharedService);

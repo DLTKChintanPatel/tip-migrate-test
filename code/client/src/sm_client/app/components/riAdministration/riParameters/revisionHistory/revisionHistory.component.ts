@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -69,7 +69,10 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        GridHelper.scrollToSelectedListRowStandard(dataGrid); 
+        let currentRow = this.domain.revisionHistoryData.findIndex(revision => revision.risetupSn == this.domain.currentSelectedRevision.risetupSn);
+        if (currentRow > -1) {
+            dataGrid.selectRows([this.domain.revisionHistoryData[currentRow]], false);
+        }
     }
 
     getListGridConfig() {
@@ -111,11 +114,11 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentRevisionHistoryGridResults = this.domain.mapSource.store()._array;
+                this.domain.currentRevisionHistoryGridResults = (this.domain.mapSource.store() as any )._array;
 
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()
-                        .done(function (items) {
+                        .then(function (items) {
                             $log.info('My filtered datasource', items);
                             this.domain.currentRevisionHistoryGridResults = items;
                             if (!this.domain.firstRILoad) {
@@ -147,7 +150,8 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.changeSelectedRow();
+            let dataGrid = this.dataGrid.getGridInstance();
+            GridHelper.scrollToSelectedListRowStandard(dataGrid); 
         };
         return gridConfig;
     }

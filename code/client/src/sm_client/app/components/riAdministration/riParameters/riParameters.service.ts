@@ -14,11 +14,11 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 })
 
 export class RiParametersService {
-  angularDataService: AngularDataService;
+    angularDataService: AngularDataService;
 
-  constructor(angularDataService: AngularDataService) {
-    this.angularDataService = angularDataService;
-  }
+    constructor(angularDataService: AngularDataService) {
+      this.angularDataService = angularDataService;
+    }
     getMemoText(params: MemoRequestDTO) {
       return this.angularDataService.getMemo(params)
           .pipe(map(response => response.body));

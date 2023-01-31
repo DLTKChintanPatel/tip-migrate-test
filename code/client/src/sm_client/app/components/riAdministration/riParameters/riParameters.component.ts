@@ -11,6 +11,7 @@ import { RiParametersCommonController } from './riParametersCommon.controller';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import lodash from 'lodash';
 import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'ri-parameters',
@@ -141,7 +142,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     }
 
     cancelChanges() {
-        //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBar).then(() => {
             this.domain.cancelChanges();
             this.domain.localizationService.cancelChanges();
             this.domain.revisionHistoryData.splice(0, 1);
@@ -149,7 +150,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
             this.domain.currentSelectedRevision = lodash.cloneDeep(this.domain.riSetup);
             this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
             this.domain.dispatchEvent('CANCEL_RI_PARAMETERS_CHANGES');
-        //});
+        });
     }
 
     saveAllChanges() {
@@ -163,7 +164,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     }
 
     saveChanges(suppressEvent = false) {
-        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBar).then(() => {
             let params : RISetupRequestDTO = {
                 "riSetup": this.domain.currentSelectedRevision,
             };
@@ -200,10 +201,10 @@ export class RiParameters extends RiParametersCommonController implements OnInit
                     });
                 }
             });
-       // });
+        });
     }
 
-    createLocalizationService(tipSharedService) {
+    createLocalizationService(tipSharedService: TipSharedService) {
         this.domain.localizationService = new LocalizationService(tipSharedService, {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),

@@ -20,13 +20,11 @@ export class Sampling extends RiParametersCommonController implements OnInit, On
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newRiParametersRecord: any;
-    record: any;
     vari: any[];
     readOnly: boolean;
     checkBoxes: string[];
-    dispRiNcBthHstOptions: { option: string; label: any; }[];
-    srStatusNotifyOptions: { option: string; label: any; }[];
+    dispRiNcBthHstOptions: { option: string; label: string; }[];
+    srStatusNotifyOptions: { option: string; label: string; }[];
 
     constructor(samplingService: SamplingService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {

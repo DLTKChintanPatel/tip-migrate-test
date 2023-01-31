@@ -1,13 +1,11 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ActivationService } from './activation.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 
 @Component({
@@ -20,13 +18,11 @@ export class Activation extends RiParametersCommonController implements OnInit, 
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newRiParametersRecord: any;
-    record: any;
     vari: any[];
     readOnly: boolean;
     checkBoxes: string[];
-    dispRiNcBthHstOptions: { option: string; label: any; }[];
-    srStatusNotifyOptions: { option: string; label: any; }[];
+    dispRiNcBthHstOptions: { option: string; label: string; }[];
+    srStatusNotifyOptions: { option: string; label: string; }[];
 
     constructor(activationService: ActivationService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -36,12 +32,10 @@ export class Activation extends RiParametersCommonController implements OnInit, 
         this.domain = riParametersDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-        let self = this;
         this.subscribeToEventQueueService(this.domain as any, 'RI_SETUP_LOADED', () => {
             this.loadOptions();
         });
@@ -84,25 +78,4 @@ export class Activation extends RiParametersCommonController implements OnInit, 
             { "option": 'D', "label": this.vari[0].AUD_DISAPPROVED }
         ];
     }
-
-
-    // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             super.cleanup()
-    //             $log.info("goingtostate=", transitionInfo.goingToState);
-    //             if (this.domain.recordIsEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-    //                 return false;
-    //             }
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             super.cleanup(eventType);
-    //             break;
-    //     }
-    //     return true;
-    // }
 }

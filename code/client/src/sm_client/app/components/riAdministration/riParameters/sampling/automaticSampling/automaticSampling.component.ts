@@ -1,14 +1,15 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AutomaticSamplingService } from './automaticSampling.service';
-import $log from 'hlog';
-import angular from 'angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
+import lodash from 'lodash';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 
@@ -22,17 +23,15 @@ export class AutomaticSampling extends RiParametersCommonController implements O
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newRiParametersRecord: any;
-    record: any;
     vari: any[];
     readOnly: boolean;
     checkBoxes: string[];
-    dispRiNcBthHstOptions: { option: string; label: any; }[];
-    srStatusNotifyOptions: { option: string; label: any; }[];
-    riInitAutoLevelOptions: any[];
+    dispRiNcBthHstOptions: { option: string; label: string; }[];
+    srStatusNotifyOptions: { option: string; label: string; }[];
+    riInitAutoLevelOptions: { label: string; level: string; }[];
     z14InitSampLvlOptions: { label: string; level: string; }[];
-    initMinorSampLvl1916Options: { label: string; level: any; }[];
-    initMajorSampLvl1916Options: { label: string; level: any; }[];
+    initMinorSampLvl1916Options: { label: string; level: string; }[];
+    initMajorSampLvl1916Options: { label: string; level: string; }[];
 
     constructor(automaticSamplingService: AutomaticSamplingService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -42,7 +41,6 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         this.domain = riParametersDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.record = {};
     }
 
     ngOnInit(): void {
@@ -79,11 +77,11 @@ export class AutomaticSampling extends RiParametersCommonController implements O
     loadOptions() {
         this.riInitAutoLevelOptions = [];
         if (this.domain && this.domain.autoInspectionList) {
-            this.riInitAutoLevelOptions = angular.copy(this.domain.autoInspectionList
+            this.riInitAutoLevelOptions = lodash.cloneDeep(this.domain.autoInspectionList
                 .filter(level => level.sampleType == 'AUTO')
                 .map(level => {
                     return {
-                        "label": level.autoLevel + (this.isNullOrEmpty(level.autoLevelDesc) ? "" : ' - ' + level.autoLevelDesc),
+                        "label": level.autoLevel + (isNullOrEmpty(level.autoLevelDesc) ? "" : ' - ' + level.autoLevelDesc),
                         "level": level.autoLevel
                     };
                 }));
@@ -94,7 +92,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
             { "label": `Z14N - ${this.vari[0].Z14_NORMAL}`, "level": 'Z14N' },
             { "label": `Z14T - ${this.vari[0].Z14_TIGHTEN}`, "level": 'Z14T' }
         ];
-        // this.z14InitSampLvlOptions = angular.copy(this.domain.inspectionLevelList
+        // this.z14InitSampLvlOptions = lodash.cloneDeep(this.domain.inspectionLevelList
         //     .filter(level => level.planCode == 'Z14')
         //     .map(level => {
         //         return {
@@ -103,7 +101,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         //         };
         //     }));
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
-        this.initMinorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList
+        this.initMinorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
             .filter(level => level.planCode == '1916')
             .map(level => {
                 return {
@@ -112,7 +110,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
                 };
             }));
         this.initMinorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
-        this.initMajorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList
+        this.initMajorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
             .filter(level => level.planCode == '1916')
             .map(level => {
                 return {

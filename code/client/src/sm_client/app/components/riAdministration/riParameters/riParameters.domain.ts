@@ -2,14 +2,32 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
-
 import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import DataSource from 'devextreme/data/data_source';
 import { RiParameters } from './riParameters.component';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
+import { ActivationService } from './activation/activation.service';
+import { CodeusageService } from './codeUsage/codeusage.service';
+import { CommentsService } from './comments/comments.service';
+import { CriteriaService } from './criteria/criteria.service';
+import { DefaultService } from './default/default.service';
+import { IntegrationService } from './integration/integration.service';
+import { ReportSetupService } from './reportSetup/reportSetup.service';
+import { RevisionHistoryService } from './revisionHistory/revisionHistory.service';
+import { AutomaticSamplingService } from './sampling/automaticSampling/automaticSampling.service';
+import { GeneralService } from './sampling/general/general.service';
+import { SkipLotService } from './skipLot/skipLot.service';
+import { ValidationService } from './validation/validation.service';
+import { RiParametersService } from './riParameters.service';
+import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
+import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
+import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 
 export type RiParametersDomainEventTypes = DomainEventTypes | 'CANCEL_RI_PARAMETERS_CHANGES'
 | 'RI_SETUP_LOADED' | 'RI_REVISION_HISTORY_RECORD_CHANGED' | "UI_CONFIG_LANGUAGE_CHANGED"
@@ -20,18 +38,18 @@ export type RiParametersDomainEventTypes = DomainEventTypes | 'CANCEL_RI_PARAMET
 })
 export class RiParametersDomain extends EventQueueService<RiParametersDomainEventTypes, any> {
     isScreenReadOnly: boolean;
-    riSetup: {};
+    riSetup: RiSetup;
     recordIsEdited: boolean;
     loadRevisions: boolean;
     loadRiSetupByRevision: boolean;
-    currentSelectedRevision: any;
+    currentSelectedRevision: ExtendedRiSetup;
     revisionHistoryData: RiSetupHistDTO[];
-    currentRevisionHistoryGridResults: any[];
+    currentRevisionHistoryGridResults: RiSetupHistDTO[];
     currentRevisionHistoryIndex: number;
     currentRiSetupSn: number;
-    inspectionLevelList: any[];
-    methodList: any[];
-    identificationUILayout: any;
+    inspectionLevelList: GSampleLevels[];
+    methodList: GSamplePlans[];
+    identificationUILayout: string;
     identificationUILayoutChanged: boolean;
     identificationScreenName: string;
     traceableResultUILayout: {};
@@ -39,19 +57,19 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     nontraceableResultUILayout: {};
     nontraceableResultUILayoutChanged: boolean;
     commentsTextUpdated: boolean;
-    actualCommentsText: any;
+    actualCommentsText: string;
     pageHeaderTextUpdated: boolean;
-    actualPageHeaderText: any;
+    actualPageHeaderText: string;
     pageFooterTextUpdated: boolean;
-    actualPageFooterText: any;
-    allAttachmentBarSettings: any[];
-    mapSource: any;
-    localizationService: any;
+    actualPageFooterText: string;
+    allAttachmentBar: TipAttachmentBarComponent[];
+    mapSource: DataSource;
+    localizationService: LocalizationService;
     stateController: RiParameters;
-    riPwadmin: any;
-    autoInspectionList: any;
-    operationStati: any;
-    focusId: any;
+    riPwadmin: RiPwadmin;
+    autoInspectionList: GAutoLevel[];
+    operationStati: GOperationStatus[];
+    focusId: string;
     constructor () {
         super();
         this.isScreenReadOnly = true;
@@ -63,7 +81,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.recordIsEdited = false;
         this.loadRevisions = true;
         this.loadRiSetupByRevision = false;
-        this.localizationService = {};
+        //this.localizationService = {};
         // Revision History
         this.currentSelectedRevision = {};
         this.revisionHistoryData = [];
@@ -76,7 +94,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.methodList = [];
 
         // UI layout
-        this.identificationUILayout = {};
+        this.identificationUILayout = "";
         this.identificationUILayoutChanged = false;
         this.identificationScreenName = "receivingInspectionIdentification";
 
@@ -96,7 +114,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.pageFooterTextUpdated = false;
         this.actualPageFooterText = "";
 
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBar = [];
     }
 
     cancelChanges() {
@@ -104,7 +122,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.pageHeaderTextUpdated = false;
         this.pageFooterTextUpdated = false;
         this.commentsTextUpdated = false;
-        this.identificationUILayout = {};
+        this.identificationUILayout = "";
         this.identificationUILayoutChanged = false;
         this.commentsTextUpdated = false;
         this.actualCommentsText = "";
@@ -127,6 +145,17 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
             "store":    this.revisionHistoryData.slice(),
             "paginate": false
         });
-        this.currentRevisionHistoryGridResults = this.mapSource.store()._array;
+        this.currentRevisionHistoryGridResults = (this.mapSource.store() as any)._array.slice();
     }
 }
+
+export type AllRiParametersServiceTypes = RiParametersService | ActivationService | CodeusageService | CommentsService |  CriteriaService |  DefaultService |  IntegrationService | ReportSetupService | RevisionHistoryService | GeneralService | AutomaticSamplingService | SkipLotService | ValidationService;
+
+
+export interface ExtendedRiSetup extends RiSetup  {
+    commentsText?: string,
+    pageHeaderText?: string,
+    pageFooterText?: string
+};
+
+

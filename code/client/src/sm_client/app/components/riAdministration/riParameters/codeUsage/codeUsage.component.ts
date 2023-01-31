@@ -19,7 +19,7 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
     domain: RiParametersDomain;
     dataService: DataService;
     vari: any[];
-    frcDefectCodeFailCritOptions: { id: string; name: any; }[];
+    frcDefectCodeFailCritOptions: { id: string; name: string; }[];
    
     constructor(codeusageService: CodeusageService, 
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -35,7 +35,6 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
     
     ngOnInit(): void {
         super.onInit();
-        let self = this;
         this.frcDefectCodeFailCritOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE

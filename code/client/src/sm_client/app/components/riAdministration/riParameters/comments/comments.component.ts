@@ -33,7 +33,7 @@ export class Comments extends RiParametersCommonController implements OnInit, On
     @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
     suppressSave: boolean;
     memoLoading: boolean;
-    unusedHeaderModel: any;
+    unusedHeaderModel: string;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     constructor(commentsService: CommentsService, 
@@ -126,7 +126,7 @@ export class Comments extends RiParametersCommonController implements OnInit, On
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
+        this.domain.allAttachmentBar = [ this.attachmentBarComponent ];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
@@ -148,29 +148,5 @@ export class Comments extends RiParametersCommonController implements OnInit, On
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-
-
-    // getEditorConfig() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 350;
-    //     // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         let quillInstane = instance.getQuillInstance();
-    //         quillInstane.on('text-change', function(delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 self.updateRIParamsCommentsText();
-    //             }
-    //         });
-    //     };
-    //     editorConfig.readOnly = 'vm.isFieldDisabled()';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.unusedHeaderModel',
-    //         "readOnly": 'vm.isFieldDisabled()',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
 
 }

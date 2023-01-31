@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -24,11 +24,11 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
     thisContext: Criteria;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     checkBoxes: string[];
-    autofillRcvrCritOptions: { option: string; label: any; }[];
-    reqResultTextOptions: { option: string; label: any; }[];
-    reqPassFailOptions: { option: string; label: any; }[];
-    alwPfEdAftMeasOptions: { option: string; label: any; }[];
-    useSupOrPnCertOptions: { option: string; label: any; }[];
+    autofillRcvrCritOptions: { option: string; label: string; }[];
+    reqResultTextOptions: { option: string; label: string; }[];
+    reqPassFailOptions: { option: string; label: string; }[];
+    alwPfEdAftMeasOptions: { option: string; label: string; }[];
+    useSupOrPnCertOptions: { option: string; label: string; }[];
     specGrpOrdOptions: number[];
     commGrpOrdOptions: number[];
     pgrpGrpOrdOptions: number[];

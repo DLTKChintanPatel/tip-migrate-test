@@ -34,8 +34,6 @@
         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <!--<button class="btn" title="New" [disabled]="!canCreate()" (click)="clickPlus()"><i
-                class="glyphicon glyphicon-plus noMargin"></i></button>-->
         <button class="btn" title="Save" [disabled]="!canSave()" (click)="saveAllChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i

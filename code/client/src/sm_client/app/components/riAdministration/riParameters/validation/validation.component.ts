@@ -20,8 +20,8 @@ export class Validation extends RiParametersCommonController implements OnInit, 
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    validateOptions: { id: string; name: any; }[];
-    nmpOptions: { id: string; name: any; }[];
+    validateOptions: { id: string; name: string; }[];
+    nmpOptions: { id: string; name: string; }[];
   
 
     constructor(validationService: ValidationService,
