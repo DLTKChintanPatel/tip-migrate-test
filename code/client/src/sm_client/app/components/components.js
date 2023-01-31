@@ -129,7 +129,6 @@ import './gtProcess/gtProcess';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
-import './gageAndTool/process/gageRR/gageRR';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 // import './accessControl/acAdministration/acGeneral/motd/motd';
@@ -306,7 +305,6 @@ export default angular.module('app.components', [
     //issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
-    "app.gagerr",
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,
