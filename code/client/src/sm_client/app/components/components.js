@@ -130,7 +130,7 @@ import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
-import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
+//import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 // import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
@@ -303,7 +303,7 @@ export default angular.module('app.components', [
     recordToolUsage.name,
     temperatureControlledMaterial.name,
     recordToolUsage.name,
-    issuedToUpdate.name,
+    //issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
