@@ -944,6 +944,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
   CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName",
   // CH Type
+  COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist',
+  CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer',
+  CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist',
+  COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer",
+  COMPLAINT_HANDLING_ACTION_HISTORY_GENERIC_NAME = "chActionHistoryGenericName",
   CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer',
   CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName',
   CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer',
