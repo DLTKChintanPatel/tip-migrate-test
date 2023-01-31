@@ -81,6 +81,10 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.domain.viewOnly = this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
 
+        if (!tipSharedService.rootScope.previousState.includes("app.gagerr")) {
+            this.domain.clear();
+        }
+
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, (event) => {
             this.saveDataToDb();
         });

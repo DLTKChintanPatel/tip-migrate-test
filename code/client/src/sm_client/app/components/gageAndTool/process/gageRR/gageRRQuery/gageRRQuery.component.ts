@@ -133,6 +133,8 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
                 this.domain.clear();
                 this.domain.originalGridData = data.gageRRAnalysisList;
                 this.domain.currentGridResults = data.gageRRAnalysisList;
+                this.domain.currentSelectedRecord = {};
+                this.domain.currentRecordIndex = 0;
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
