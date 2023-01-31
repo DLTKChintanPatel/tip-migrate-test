@@ -21,7 +21,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     specificCriteriaService: any;
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
-    visibleAttachmentBar: TipAttachmentBarComponent
+    visibleAttachmentBar: TipAttachmentBarComponent;
     displayToleranceWarning: boolean;
     validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
