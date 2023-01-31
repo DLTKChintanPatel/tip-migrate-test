@@ -339,13 +339,13 @@ export class ChangemanagementCommonController extends BaseComponentController {
         // this is a placeholder method, the child class should implement this method
     }
 
-    updateCustomElementsValidations(self) {
-        if (self.lookUpUIElementById) {
-            for (let key in self.lookUpUIElementById) {
-                if (self.lookUpUIElementById[key].isCustomElement) {
-                    if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
-                        self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
-                        self.isCustomElementUpdated = true;
+    updateCustomElementsValidations() {
+        if (this.lookUpUIElementById) {
+            for (let key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key].isCustomElement) {
+                    if (this.lookUpUIElementById[key].isRequired != this.lookUpUIElementById[key].forceRequired) {
+                        this.lookUpUIElementById[key].isRequired = this.lookUpUIElementById[key].forceRequired;
+                        this.isCustomElementUpdated = true;
                     }
                 }
             }
@@ -1744,5 +1744,11 @@ export class ChangemanagementCommonController extends BaseComponentController {
             let pageIndex = Math.floor(rowIndex / pgSize);
             dataGrid.pageIndex(pageIndex);
         }
+    }
+
+    isClsAssignedToUser(cmRecord, cmType): boolean {
+        return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
+         cmRecord && cmRecord.cmWhoResp &&
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
     }
 }

@@ -136,12 +136,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" ) && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType());
     }
 
-    isClsAssignedToUser(cmRecord, cmType): boolean {
-        return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
-         cmRecord && cmRecord.cmWhoResp &&
-         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
-    }
-
     saveOrCancelEnabled(): boolean {
         return this.isEditingRecord();
     }

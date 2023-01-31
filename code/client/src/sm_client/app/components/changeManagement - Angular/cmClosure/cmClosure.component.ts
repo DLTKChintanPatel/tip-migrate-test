@@ -1,0 +1,528 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import lodash from "lodash";
+import $log from 'hlog';
+import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
+import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
+import { ChangeManagementService } from "../changeManagement.svc";
+import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
+import { CmClosureService } from "./cmClosure.svs";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+
+interface CmClosureApqRecord extends ExtendedCmRecord {
+    closureComment?: string,
+}
+
+@Component({
+    templateUrl: './cmClosure.html',
+    selector: 'cm-closure'
+})
+export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
+    cmRecord: CmClosureApqRecord;
+    cmTypeDomain: TempEmptyModel;// To-do remove
+    closureAttachSettings: TipAttachmentSettings;
+    generalView: TipQaUiElement[] = [];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+    constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmClosureService,
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) { // , public cmTypeDomain: TempEmptyModel This needs to be added in Contructor. TO-Do
+        super('cmClosure', domain, tipSharedService, notificationService, changeManagementService);
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.cmRecord = {};
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
+        }
+        this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_CM", () => {
+            this.saveData(false);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
+            this.subscribeForRecordLockNotification();
+            this.initializeCmClosureFields();
+        });
+
+        // this.subscribeToEventQueueService(this.cmTypeDomain, "CM_TYPE_RECORD_CHANGED", (recordSaved) => {
+        //     this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+        //     if (recordSaved.payload) {
+        //         this.saveConfiguration();
+        //     } else {
+        //         this.initializeUILayout();
+        //     }
+        // });
+
+        // this.subscribeToEventQueueService(this.cmTypeDomain, "CANCEL_CM_TYPE_CHANGES", () => {
+        //     this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+        //     this.initializeUILayout();
+        // });
+
+        // this.subscribeToEventQueueService(this.cmTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        //     this.setLanguageFromUiConfiguration();
+        // });
+
+        // this.subscribeToEventQueueService(this.cmTypeDomain, "CM_SHOW_HISTORY_CHANGED", () => {
+        //     this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+        //     this.initializeUILayout();
+        // }); To-do Add all of these
+
+        this.domain.currentTab = this.name;
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.initializeCmClosureFields();
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+    }
+
+    initializeUILayout(): void {
+        this.loadUILayout().then(()=> {
+            this.initAttachmentBars();
+            this.initUISortingOptions();
+            //this.assingViewDataSources( this.adminDrawerView, this.generalView ); Useless so far I know. Need to Remove. To-DO
+            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+                uiLayoutUtils.disableValidationIcons(this.generalView);
+            }
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            if (this.isFromUIConfig) {
+                this.cmRecord = {};
+            } else {
+                this.loadCustomElementsData(this.cmRecord);
+                this.loadMemoTextOfClosureTab();
+                this.getAllAttachments();
+            }
+            if (this.isClosureViewOnly()) {
+                this.setScreenViewOnly();
+            }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        });
+    }
+
+    getAllAttachmentBarSettings(): TipAttachmentSettings[] {
+        let attachmentSettingsArray: TipAttachmentSettings[] = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    isClosureViewOnly(): boolean {
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isCmStatusWCL() || this.isClsAssignedToUser(this.domain.getCmRecord(), this.domain.getCmType());
+    }
+
+    isCmStatusWCL(): boolean {
+        return (this.domain.getCmRecord() && this.domain.getCmRecord().cmStatus == 'WCL');
+    }
+
+    getCmRecordForClosure(): void {
+        this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord() ? this.domain.getCmRecord() : {});
+    }
+
+    getCombinedArrayOfAllSection(): TipQaUiElement[][] {
+        return [ this.adminDrawerView, this.generalView ];
+    }
+
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let viewList = [ 'adminDrawerView', 'generalView' ];
+        viewList.forEach(item => {
+            this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
+        });
+    }
+
+    mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {
+        if (uiLayoutObj[viewName]) {
+            this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+        }
+    }
+
+    getSortableOptionsProperties(viewName) {
+        return {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateCmType();
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    disableSortableOptions(): void {
+        this.sortableOptionsAdminDrawer = {
+            "disabled": true
+        };
+        this.sortableOptionsGeneralView = {
+            "disabled": true
+        };
+    }
+
+    initUISortingOptions (): void {
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableSortableOptions();
+        }
+    }
+
+    initAttachmentBars (): void {
+        let isViewOnly = this.isClosureViewOnly();
+        this.closureAttachSettings = {
+            "isViewOnly":          isViewOnly,
+            "moduleType":          "CM",
+            "canInsertAttachment": !isViewOnly,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.closureAttachSettings );
+    }
+
+    // assingViewDataSources ( adminDrawerView, generalView ) {
+    //     this.assignUILayoutDataSources( adminDrawerView );
+    //     this.assignUILayoutDataSources( generalView );
+    // } To-DO Remove.
+
+    setScreenViewOnly (): void {
+        uiLayoutUtils.setScreenViewOnly( this.getCombinedArrayOfAllSection() );
+    }
+
+    loadUILayout(): Promise<LoadLayoutResponseDTO> {
+        this.initAttachmentBars();
+        this.defaultUiFields();
+        if (!this.objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
+            return this.loadCustomElements().then(() => {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.domain.getCmType().type,
+                    "typeRev":      this.domain.getCmType().typeRev,
+                    "businessUnit": this.userData.businessUnit
+                };
+                return super.loadUILayout(params).then(result => {
+                    if (result && lodash.isString(result.layoutObject)) {
+                        let uiLayoutObj = JSON.parse(result.layoutObject);
+                        if (uiLayoutObj) {
+                            $log.info("Loading custom layout from server");
+                            this.processUILayoutString(uiLayoutObj);
+                        }
+                    } else {
+                        if (result && result.message) {
+                            $log.warn("Error from server on uiLoad: ", result.message);
+                        }
+                    }
+                    return result;
+                });
+            });
+        }
+        return Promise.resolve({} as LoadLayoutResponseDTO);
+    }
+
+    updateCmType(): void {
+        this.updateCustomElementsValidations();
+        this.removeFieldsFromAdminDrawerView();
+        this.cmTypeDomain.recordEdited = true;
+        this.cmTypeDomain.saveDataDisable = false;
+    }
+
+    saveConfiguration(): void {
+        this.updateRecordsToElementsRelation();
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
+        let uiLayoutString = JSON.stringify(uiLayout);
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.domain.getCmType().type,
+            "typeRev":      this.domain.getCmType().typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    initializeCmClosureFields(): void {
+        this.getCmRecordForClosure();
+        this.initializeUILayout();
+    }
+
+    loadMemoTextOfClosureTab(): void {
+        this.cmRecord.closureComment = null;
+        this.getMemoTextByMtsn(this.cmRecord.closureMtsn).then(data => {
+            this.cmRecord.closureComment = data.text;
+        });
+    }
+
+    getAllAttachments(): void {
+        this.closureAttachSettings.attachmentGrp = this.cmRecord.closureAttachmentGrp;
+    }
+
+    saveClosureAttachments (attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
+        this.cmRecord.closureAttachmentGrp = attachmentGrp;
+        this.cmRecord.isClosureAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    updateClosureComment () {
+        this.cmRecord.isClosureTextRevised = 'T';
+        this.dataModified();
+    }
+
+    openAddDataSegment(fromEngr?: boolean) {
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element, fromEngr))
+    }
+
+    saveData(userAcceptedAllWarnings) {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let cmRecordParams = {
+            "cmRecord":                this.getReadOnlyCmRecordOnThisScreen(),
+            "isCreating":              this.domain.isCmCreating,
+            "isUpdating":              this.domain.isCmUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit,
+            "conditions":              this.getListQueryConditions(),
+            "closureCommentText":      this.cmRecord.closureComment
+        };
+        this.formatDatesToString(cmRecordParams.cmRecord);
+
+        this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrorsForClosure(message);
+                } else {
+                    this.showWarningMessage(message);
+                }
+            } else {
+                this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
+                this.subscribeForRecordLockNotification();
+                this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
+                this.saveCustomElementsData(this.domain.getCmRecord())
+                    .then( () => this.initializeCmClosureFields() );
+            }
+        });
+    }
+
+    getReadOnlyCmRecordOnThisScreen() {
+        return lodash.cloneDeep(this.cmRecord);
+    }
+
+    validateRequiredCustomFields(): boolean {
+        let viewList = [ 'generalView' ];
+        return super.validateRequiredCustomFields(viewList);
+    }
+
+    handleValidationErrorsForClosure(message): void {
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+    }
+
+    removeFieldsFromAdminDrawerView(): void {
+        let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id));
+        let index = this.adminDrawerView.indexOf(removeElement);
+        if (!isNullOrEmpty(removeElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this[removeableFields[removeElement.id]].push(removeElement);
+        }
+    }
+
+    getRemoveableFieldsFromAdminDrawer() {
+        return {
+            'cmDocumentCompleted': 'generalView'
+        };
+    }
+
+    drilldownRevisedBy() {
+        this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            this.infoDrillDownComponent
+                .loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                })
+        }
+    }
+
+    defaultUiFields () {
+        this.adminDrawerView = [];
+        this.generalView = [
+            {
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSource":              this.cmRecord,
+                "bindValue":               "whoModified",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown":             true,
+                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+            },
+            {
+                "id":                      "dateModified",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSource":              this.cmRecord,
+                "bindValue":               "dateModified",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id":                      "cmDocumentCompleted",
+                "elementType":             "checkbox",
+                "displayLabelID":          "CM_DOCUMENT_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSource":              this.cmRecord,
+                "bindValue":               "cmDocumentCompleted",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                // "drawRedBorder":           true,
+                "isRequired":              true,
+                "helpdoc_key":             "CM_DOCUMENT_COMPLETE"
+            },
+            {
+                "id":                      "closureComment",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CLOSURE_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              this.isClosureViewOnly(),
+                "attachmentSettings":      this.closureAttachSettings,
+                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
+                "dataSource":               this.cmRecord,
+                "bindValue":               "closureComment",
+                "width":                   "col-md-12",
+                "ngChangeEvent":           this.updateClosureComment.bind(this),
+                "zoomMemoEvent":            this.openZoomMemoForm.bind(this),
+                "disableResize":           this.isClosureViewOnly(),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CLOSURE_COMMENTS"
+            }
+        ];
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.generalView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.generalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
+    }
+}

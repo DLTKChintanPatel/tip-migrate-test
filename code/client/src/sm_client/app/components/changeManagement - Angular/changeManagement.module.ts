@@ -11,6 +11,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { ChangeManagementComponent } from "./changeManagement.component";
 import { changeManagementState } from "./changeManagement.state";
+import { CmClosureModule } from "./cmClosure/cmClosure.module";
 import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
 import { CmListModule } from "./cmList/cmList.module";
 // import { CmEscalationModule } from "./cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
@@ -28,6 +29,7 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
     MfgPlanFindFormModule,
     CmListModule,
     CmIdentificationModule,
+    CmClosureModule,
     TipAuditTrailModule,
     TipDownloadFileModule,
     DxHtmlEditorModule,
