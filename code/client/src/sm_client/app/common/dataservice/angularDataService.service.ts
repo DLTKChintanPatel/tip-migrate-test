@@ -1601,6 +1601,11 @@ import { DmLoadProcessedChildDocumentsResponseDTO } from './dto/dmLoadProcessedC
 import { DmRecordGetResponseDTO } from './dto/dmRecordGetResponseDTO.model';
 import { DmValidateFilesRequestDTO } from './dto/dmValidateFilesRequestDTO.model';
 import { DmCreateAttachmentWithoutContentDTO } from './dto/dmCreateAttachmentWithoutContentDTO.model';
+import { GageRRAnalysisQueryRequestDTO } from './dto/gageRRAnalysisQueryRequestDTO.model';
+import { GageRRAnalysisQueryResponseDTO } from './dto/GageRRAnalysisQueryResonseDTO.model';
+import { GageRRDetailsRequestDTO } from './dto/gageRRDetailsRequestDTO.model';
+import { GageRRDetailsResponseDTO } from './dto/gageRRDetailsResponseDTO.model';
+import { GtRRValuesDTO } from './dto/gtRRValuesDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6739,6 +6744,24 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     loadGTask(params: GTaskLoadRequestDTO) {
         return this.doPut<GTaskLoadResponseDTO>('loadGTask', params);
     }
+
+    getGageRrQueryResult(params: GageRRAnalysisQueryRequestDTO) {
+        return this.doPut<GageRRAnalysisQueryResponseDTO>('gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getGageRrDetailsResults(params: GageRRDetailsRequestDTO) {
+        return this.doPut<GageRRDetailsResponseDTO>('gt/getGageRrDetailsResults', params);
+    }
+
+    deleteGtRrRecord(params: GageRRDetailsRequestDTO) {
+        return this.doPut<SuccessDTO>('gt/deleteGtRrRecord', params);
+    }
+
+    saveGtRrValues(params: GtRRValuesDTO) {
+        return this.doPut<GtRRValuesDTO>('gt/saveGtRRValues', params);
+    }
+
+
 
 }
 
