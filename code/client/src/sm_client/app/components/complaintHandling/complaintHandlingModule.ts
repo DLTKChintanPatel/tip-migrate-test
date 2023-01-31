@@ -1,13 +1,51 @@
+import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { StandardTextFindFormModule } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
+import { ChIdentificationModule } from "./chIdentification/chIdentification.module";
+import { ChListModule } from "./chList/chList.module";
 import { ChPersonOrApprovalGroupModule } from "./chPersonOrApprovalGroup/chPersonOrApprovalGroup.module";
+import { ComplaintHandlingComponent } from "./complaintHandling.component";
+import { complaintHandlingState } from "./complaintHandling.state";
 
+
+//TODO: Linked Nc Creation prompt should be imported after the component being migrated to angular
 
 @NgModule({
   imports: [
     BrowserModule,
-    ChPersonOrApprovalGroupModule
+    ChPersonOrApprovalGroupModule,
+    CommonModule,
+    FormsModule,
+    DxTextBoxModule,
+    TipDownloadFileModule,
+    DxHtmlEditorModule,
+    GridModule,
+    ChListModule,
+    TipAttributeDirectivesModule,
+    TipInfoDrilldownModule,
+    ReassigneeFindFormModule,
+    StandardTextFindFormModule,
+    LoginIdFindFormModule,
+    TipLinkedCaCreationPromptModule,
+    ChIdentificationModule,
+    UIRouterModule.forChild({
+      states: [
+        complaintHandlingState
+      ]
+    }),
   ],
+  declarations: [ComplaintHandlingComponent],
   entryComponents: []
 })
 class ComplaintHandlingModule { }

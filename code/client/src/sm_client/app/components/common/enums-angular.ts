@@ -944,7 +944,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
   CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName",
   // CH Type
-  COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist',
   CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer',
   CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist',
   COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer",
@@ -968,6 +967,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CH_TYPE_REL_APPROVAL_GROUP_GRID_CONTAINER = 'chTypeRelApprovalGroupGridContainer',
   CH_TYPE_REL_APPROVAL_GROUP_GRID_GENERIC_NAME = 'chTypeRelArrovalGroupGridGenericName',
 
+    //CH Grids
+    COMPLAINT_HANDLING_LIST_GRID_CONTAINER = 'chListGridContainer',
+    COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist',
+    CH_SUBSCRIPTION_GRID_CONTAINER = "chSubscriptionGridContainer",
+    CH_SUBSCRIPTION_GRID_GENERIC_NAME = "chSubscriptionGridGenericName",
+    CH_KEY_DATA_GRID_CONTAINER = "keyDataGridContainer",
+    CH_KEY_DATA_GRID_GENERIC_NAMES = "keyDataGridGenericName",
+    CH_LIST_PIVOT_GRID_CONTAINER = "chListPivot",
+    CH_LIST_PIVOT_GRID_GENERIC_NAME = 'chListPivotGeneric',
+    CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER = 'traceBySerialGridContainer',
+    CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME = 'traceBySerialGridGenericName'
 }
 
 export enum MESSAGE_DIALOG_BOX {

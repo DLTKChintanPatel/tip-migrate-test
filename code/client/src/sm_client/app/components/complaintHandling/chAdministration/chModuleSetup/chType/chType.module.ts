@@ -15,6 +15,7 @@ import { ChVoidRevisionReassignmentModule } from "./chVoidRevisionReassignment/c
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { ChDefaultsModule } from "./chDefaults/chDefaults.module";
 import { ChTypeRelationsModule } from "./chTypeRelations/chTypeRelations.module";
+import { ChTypeUiConfigModule } from "./chTypeUiConfig/chTypeUiConfig.module";
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { ChTypeRelationsModule } from "./chTypeRelations/chTypeRelations.module"
         ChDefaultsModule,
         ChTypeCommentsModule,
         ChTypeRelationsModule,
+        ChTypeUiConfigModule,
     ],
     declarations: [ChTypeComponent]
 })

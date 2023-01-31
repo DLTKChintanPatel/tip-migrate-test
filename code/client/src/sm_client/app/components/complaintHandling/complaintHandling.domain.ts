@@ -7,13 +7,26 @@ import { ChType } from "../../common/dataservice/domain/ChType.model";
 import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
-import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
+import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
+import { NcPwadmin } from "../../common/dataservice/domain/ncPwadmin.model";
+import { ChCca } from "../../common/dataservice/domain/chCca.model";
+import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
-export type ChDomaintEvents = "CH_RECORD_CHANGED";
+export type ChDomaintEvents = "CH_RECORD_CHANGED" 
+    | "CH_RECORD_SAVE" 
+    | "CH_RECORD_PROCESS" 
+    | "CREATE_LINKED_CA" 
+    | "CREATE_LINKED_NC"
+    | "CUSTOM_DATE_TIME_MODIFIED"
+    | "UPDATE_STEP_CH_STATUS"
+    | "DATA_SEGMENT_ELEMENT_MODIFIED";
 
 @Injectable({
     providedIn: "root"
@@ -38,7 +51,8 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     isChSerialized: boolean;
     highestLetter: string;
     selectedListRow: ChListDTO;
-    pwAdmin: ChPwadmin[];
+    selectedRows: ChListDTO[];
+    pwAdmin: ChPwadmin;
     processEnabled: boolean;
     reassignEnabled: boolean;
     shouldAutoAllocateSerial: boolean;
@@ -50,6 +64,68 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     standardTextFindFormComponent = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
     standartTextAppliesToModule: string;
     startMs: number;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    isShopFloorCh: boolean;
+    externalCreateFlag: boolean;
+    isChUpdating: boolean;
+    isChCreating: boolean;
+    userHasEditAccess: boolean;
+    userHasViewAccessForChType: boolean;
+    relatedChTypeAllowsEdit: boolean;
+    userCanViewProduct: boolean;
+    userCanViewComplaint: boolean;
+    userCanViewEvaluation: boolean;
+    userCanViewCCA: boolean;
+    userCanViewApprovals: boolean;
+    userCanViewClosure: boolean;
+    lockedByOther: boolean;
+    caPwadmin: CaPwadmin;
+    ncPwadmin: NcPwadmin;
+    causeCorrectiveActions: ChCca[];
+    headerInfo: {
+        revision?: number;
+        chStatus?: string;
+        chType?: string;
+        chTypeRev?: number;
+        whoModified?: string;
+        dateModified?: string;
+        chWhoResp?: string;
+        chSupplier?: string;
+        siteCode?: string;
+        businessUnit?: string;
+        modLinkFrom?: string;
+        chnumber?: string;
+        chsn?: number;
+        chSubscriptionChsn?: number;
+        keyDataChsn?: number;
+        chDateCreat?: string;
+        dateComplaint?: string;
+    }
+    findFormLoaded: {
+        tiplinkednccreationprompt?: boolean
+    }
+    recordLockStatusMessage: string;
+    externalDomain: any;
+    serialsAddedToCh: boolean;
+    typeMap: Map<string, string>;
+    rowCount: number;
+    typeReportList: string[];
+    sName: string;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    sfeWorkOrder: any; //TODO Migration: update type after migrating sfe
+    sfeOperation: any; //TODO Migration: update type after migrating sfe
+    sfeClockState: SfeClock;
+    isFromChUIConfig: boolean;
+    currentNumber: number;
+    stateToReturn: string;
+    listGridLoadModule: string;
+
+    lastQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
+    query: QueryBuilderQueryType;
+
+    updateChType: () => void;
+
 
     constructor() {
         super();
@@ -69,6 +145,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         // this.setChList({});
         // this.setChData({});3
         this.chResults = [];
+        this.headerInfo = {};
         this.currentChRecordIndex = 0;
         this.currentGridResults = [];
         this.chType = "";
@@ -85,24 +162,32 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.isChSerialized = false;
         this.highestLetter = '';
         this.selectedListRow = null;
-        this.pwAdmin = [];
+        this.pwAdmin = {};
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.shouldAutoAllocateSerial = false;
         this.isStateFromChUIConfig = false;
         this.standartTextAppliesToModule = "";
         this.clearMemoText();
+        this.clearFindFormObject();
+    }
+
+    //TODO: This method should be removed after all the dependent find form and components get migrated to angular
+    clearFindFormObject() {
+        this.findFormLoaded = {
+            tiplinkednccreationprompt: false
+        }
     }
 
     clearOnStateChange(): void {
         this.keyMap = null;
     }
 
-    setPwadmin ( pwadmin: ChPwadmin[] ): void {
+    setPwadmin ( pwadmin: ChPwadmin ): void {
         this.pwAdmin = pwadmin;
     }
 
-    getPwadmin (): ChPwadmin[] {
+    getPwadmin (): ChPwadmin {
         return this.pwAdmin;
     }
 

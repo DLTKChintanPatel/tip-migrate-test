@@ -1613,6 +1613,22 @@ import { ChSubscriptionListResponseDTO } from './dto/chSubscriptionListResponseD
 import { ChSubscriptionUpdateRequestDTO } from './dto/chSubscriptionUpdateRequestDTO.model';
 import { ChSubscriptionSaveRequestDTO } from './dto/chSubscriptionSaveRequestDTO.model';
 import { ChSubscriptionDeleteRequestDTO } from './dto/chSubscriptionDeleteRequestDTO.model';
+import { ComplaintCleanupRequestDTO } from './dto/complaintCleanupRequestDTO.model';
+import { ChTypeReportListsResponseDTO } from './dto/chTypeReportListsResponseDTO.model';
+import { ComplaintHandlingDTO } from './dto/complaintHandlingDTO.model';
+import { ReassignChRequestDTO } from './dto/reassignChRequestDTO.model';
+import { ReassignChResponseDTO } from './dto/reassignChResponseDTO.model';
+import { ChProductComplaintListDTO } from './dto/chProductComplaintListDTO.model';
+import { ChSerialEvaluationListResponseDTO } from './dto/chSerialEvaluationListResponseDTO.model';
+import { ChEvaluationListDTO } from './dto/chEvaluationListDTO.model';
+import { ChSerialProductDTO } from './dto/chSerialProductDTO.model';
+import { ChSerialMasterListResponseDTO } from './dto/chSerialMasterListResponseDTO.model';
+import { ChListResponseDTO } from './dto/chListResponseDTO.model';
+import { ChCreateAndUpdateRequestDTO } from './dto/chCreateAndUpdateRequestDTO.model';
+import { CustomerRequestDTO } from './dto/customerRequestDTO.model';
+import { CustomerResponseDTO } from './dto/customerResponseDTO.model';
+import { ChCustomDataSaveRequestDTO } from './dto/chCustomDataSaveRequestDTO.model';
+import { ChSerialProductListResponseDTO } from './dto/chSerialProductListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6799,5 +6815,76 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     deleteChSubscriptionRelation(params: ChSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>('subscription/deleteChSubscriptionRelation', params);
     }
+
+   unlockCh(params: ChRecordGetRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('ch/Unlock', params);
+        }
+    }
+
+    complaintHandlingLock(params: ChRecordGetRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('ch/Lock', params, true);
+    }
+
+    saveAndCleanupCh(params: ComplaintCleanupRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<BaseDTO>('ch/cleanup', params);
+        }
+    }
+
+    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<ChTypeReportListsResponseDTO>('ch/getTypeReportLists', params);
+    }
+
+    getChRecord(params: ChRecordGetRequestDTO) {
+        return this.doPut<ComplaintHandlingDTO>('ch/get', params);
+    }
+
+    reassignCh(params: ReassignChRequestDTO) {
+        return this.doPut<ReassignChResponseDTO>('ch/reassigComplaint', params);
+    }
+
+    saveChProductComplaint(params: ChProductComplaintListDTO) {
+        return this.doPut<ChProductComplaintListDTO>('ch/saveProductComplaint', params);
+    }
+
+    updateChSerialEvaluation(params: ChSerialEvaluationListResponseDTO) {
+        return this.doPut<BaseDTO>('ch/updateChSerialEvaluation', params);
+    }
+
+    saveChEvaluation(params: ChEvaluationListDTO) {
+        return this.doPut<ChEvaluationListDTO>('ch/saveEvaluation', params);
+    }
+
+    getAllocatedBasedOnLetterForEvaluation(params: ChSerialProductDTO) {
+        return this.doPut<ChSerialEvaluationListResponseDTO>('ch/getChSerialMasterFromChSerialEvaluation', params);
+    }
+
+    queryChList(params: QueryRequestDTO) {
+        return this.doPut<ChListResponseDTO>('ch/queryChList', params);
+    }
+
+    saveChIdentification(params: ChCreateAndUpdateRequestDTO) {
+        return this.doPut<ChCreateAndUpdateRequestDTO>('ch/createOrUpdate', params);
+    }
+
+    getCustomerData(params: CustomerRequestDTO) {
+        return this.doPut<CustomerResponseDTO>('customer/getCustomer', params);
+    }
+
+    saveCustomElementDataForCh(params: ChCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ch/dataCapture/saveData', params);
+    }
+
+    getChSerialProduct(params: ChSerialProductDTO) {
+        return this.doPut<ChSerialProductListResponseDTO>('ch/getSerialProduct', params);
+    }
+
+    getCustomerTypeList(params: BaseRequestDTO) {
+        return this.doPut<CustomerTypeListResponseDTO>('find/getActiveDeactiveCustomerType', params);
+    }
+
 
 }

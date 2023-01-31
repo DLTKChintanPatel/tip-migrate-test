@@ -19,13 +19,13 @@
                 </span>
             </div>
             <div class="hidden-xs" style="display: inline-block;" [attr.title]="vari[0].CH_NUMBER">{{vari[0].CH_NUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="chnumber">{{chnumber}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.headerInfo.chnumber">{{domain.headerInfo.chnumber}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" [attr.title]="vari[0].STATUS">{{vari[0].STATUS}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 4em; display: inline-block;" [attr.title]="vari[0][chStatus]">{{chStatus}}</div>
+            <div class="blue-text" style="max-width: 4em; display: inline-block;" [attr.title]="vari[0][domain.headerInfo.chStatus]">{{domain.headerInfo.chStatus}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="chWhoResp">{{chWhoResp}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.headerInfo.chWhoResp">{{domain.headerInfo.chWhoResp}}</div>
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
             </div>
@@ -44,8 +44,8 @@
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{vari[0].CREATE_CA}}</button>
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
-            <button class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" (click)="" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" (click)="" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
+            <button class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
             <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -54,7 +54,8 @@
             <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail('CH', chsn)" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+            <!-- TODO: Chinmoy: audit trail discussion -->
+            <!-- <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail('CH', domain.headerInfo.chsn)" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button> -->
             <!-- future report button -->
             <button class="btn" title="Report" (click)="processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             <!-- <button class="btn" title="Download" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
@@ -106,7 +107,7 @@
                         {{vari[0].CLOSURE}}
                     </a>
             </li>
-            <li id="chActionHistory" role="presentation" uiSrefActive="active" style="max-width:12em" [disabled]="!(userData.menuAccessMap.NCfrmChProcess65 && userData.menuAccessMap.NCfrmChProcess65 != 'N')" [hidden]="(userData.suppliers.length > 0)">
+            <li id="chActionHistory" role="presentation" uiSrefActive="active" style="max-width:12em" [attr.disabled]="!(userData.menuAccessMap.NCfrmChProcess65 && userData.menuAccessMap.NCfrmChProcess65 != 'N')" [hidden]="(userData.suppliers.length > 0)">
                 <a id="tab_8" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chactionhistory"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
@@ -122,47 +123,47 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{chsn}}</span>
+                            {{vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.chsn}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vari[0].STATUS}}: <span class="blue-text">{{chStatus}}</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vari[0].REVISION}}: <span class="blue-text">{{revision}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vari[0].ASSIGNED_TO}}: <span class="blue-text">{{chWhoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                            {{vari[0].STATUS}}: <span class="blue-text">{{domain.headerInfo.chStatus}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vari[0].CH_TYPE}}: <span class="blue-text">{{chType}}</span>
+                            {{vari[0].REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vari[0].DATE_REVISED}}: <span class="blue-text">{{dateModified}}</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vari[0].TYPE_REVISION}}: <span class="blue-text">{{chTypeRev}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vari[0].REVISED_BY}}: <span class="blue-text">{{whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                            {{vari[0].ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.chWhoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vari[0].DATE_CREATED}}: <span class="blue-text">{{chDateCreat}}</span>
+                            {{vari[0].CH_TYPE}}: <span class="blue-text">{{domain.headerInfo.chType}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vari[0].DATE_COMPLAINT}}: <span class="blue-text">{{dateComplaint}}</span>
+                            {{vari[0].DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{businessUnit}}</span>
+                            {{vari[0].TYPE_REVISION}}: <span class="blue-text">{{domain.headerInfo.chTypeRev}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].DATE_CREATED}}: <span class="blue-text">{{domain.headerInfo.chDateCreat}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].DATE_COMPLAINT}}: <span class="blue-text">{{domain.headerInfo.dateComplaint}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span>
                         </div>
                     </div>
                 </div>
@@ -201,7 +202,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-sm" data-dismiss="modal" (click)="chTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="disableChTypeModalOk()" [hidden]="chPwAdmin.allowDocumentCreation =='F'" (click)="chTypeSelectOkClick()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="disableChTypeModalOk()" [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="chTypeSelectOkClick()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -287,7 +288,7 @@
     </div>
 </div>
 
-<div class="modal" id="chSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="chSubscriptionModal"  tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -299,7 +300,7 @@
                         <label for="chSubscriptionChsn" [attr.title]="vari[0].CHSN">{{vari[0].CHSN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" [(ngModel)]="chSubscriptionChsn" readonly name="chSubscriptionChsn"
+                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" [(ngModel)]="domain.headerInfo.chSubscriptionChsn" readonly name="chSubscriptionChsn"
                         name="chSubscriptionChsn" autocomplete="off" (focus)="helpModalListener(vari[0].CHSN, 'CH_Number', 'e07e5dac29a9e50a280f510e05a4789da694db9b2b88eec27e5041fab805d4c3:0')"/>
                     </div>
                     <div class="col-md-9">
@@ -320,8 +321,10 @@
                         #chSubscriptionGrid
                         [gridContainer]="chSubscriptionGridContainer"
                         [gridConfig]="chSubscriptionGridConfig"
+                        [stateGenericName]="chSubscriptionGridGenericName"
                         [gridHelper]="chSubscriptionGridHelper"
                         [templates]="[
+                            {templateName: 'chSubscriptionLoginIdViewTemplate', template: chSubscriptionLoginIdViewTemplate},
                             {templateName: 'chSubscriptionLoginIdEditTemplate', template: chSubscriptionLoginIdEditTemplate}
                         ]"
                         [lang]="vari[0]"
@@ -337,7 +340,7 @@
     </div>
 </div>
 
-<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="modifyKeyDataModal"  tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -358,6 +361,7 @@
                     <tip-grid-angular
                         #chKeyDataGrid
                         [gridContainer]="keyDataGridContainer"
+                        [stateGenericName]="keyDataGridGenericName"
                         [gridConfig]="keyDataGridConfig"
                         [gridHelper]="chKeyDataGridHelper"
                         [lang]="vari[0]"
@@ -460,10 +464,22 @@
     </div>
 </div>
 
+<ng-template #chSubscriptionLoginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.loginId}}
+        <i *ngIf="domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
+        domain.getPwadmin().allowSubscribeAllLogin === 'T'" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
 <ng-template #chSubscriptionLoginIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.loginId" [disabled]="domain.getPwadmin().allowSubscribeOwnLogin == 'T'" [maxLength]="8" 
-        (onValueChanged)="onChSubscriptionLoginIdValueChanged($event, options)" [inputAttr]="{'style': 'text-transform: uppercase'}">   
+            (onValueChanged)="onChSubscriptionLoginIdValueChanged($event, options)" (onKeyDown)="onChSubscriptionLoginIdKeyDown($event)" 
+            [inputAttr]="{'style': 'text-transform: lowercase'}">   
         </dx-text-box>
         <i *ngIf="domain.getPwadmin().allowSubscribeOwnLogin != 'T'" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
@@ -480,13 +496,14 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignCh($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponet.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-info-drill-down *ngIf="domain.infoDrillDownComponent.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" 
     (cancelCreationUnlock)="cancelCreationUnlock()">
 </tip-linked-ca-creation-prompt>
-<tiplinkednccreationprompt #linkedNcCreationPrompt lang='vari[0]' pagescope='vm' *ngIf='linkedNcCreationPrompt.componentLoaded'></tiplinkednccreationprompt>
+<!-- TODO: Need to change the linked nc creation prompt component after it gets migrated to angular -->
+<!-- <tiplinkednccreationprompt #linkedNcCreationPrompt lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tiplinkednccreationprompt'></tiplinkednccreationprompt> -->
 <!-- TODO: Chinmoy: standard text find form ok method implementation -->
-<tip-standard-text-find-form lang="vari[0]" businessUnit="userData.businessUnit" module="domain.standartTextAppliesToModule"
+<!-- <tip-standard-text-find-form lang="vari[0]" businessUnit="userData.businessUnit" module="domain.standartTextAppliesToModule"
     *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormClickOk($event)">
-</tip-standard-text-find-form>
+</tip-standard-text-find-form> -->

@@ -2,13 +2,30 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import DataService from "../../common/dataservice/dataService";
+import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
+import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
+import { caPwAdminResponseDTO } from "../../common/dataservice/dto/caPwAdminResponseDTO.model";
+import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
+import { ChCustomDataSaveRequestDTO } from "../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
+import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
+import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
+import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseRequestDTO.model";
+import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
+import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
 import { ChSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
 import { ChSubscriptionListRequestDTO } from "../../common/dataservice/dto/chSubscriptionListRequestDTO.model";
 import { ChSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
 import { ChSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
 import { ChTypeRequestDTO } from "../../common/dataservice/dto/chTypeRequestDTO.model";
+import { ComplaintCleanupRequestDTO } from "../../common/dataservice/dto/complaintCleanupRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { dateToFrmtDate } from "../../utils/dateUtils";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
@@ -56,6 +73,86 @@ export class ComplaintHandlingService {
         return this.angularDataService.getLoginIdList(params).pipe(map(response => response.body));
     }
 
+    getChPwAdmin(params: pwAdminRequestDTO) {
+        return this.angularDataService.getChPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    getCaPwAdmin(params: pwAdminRequestDTO) {
+        return this.angularDataService.getCaPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    getNcPwAdmin(params: pwAdminRequestDTO) {
+        return this.angularDataService.getNcPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    unlockCh(params: ChRecordGetRequestDTO, cleanup: boolean) {
+        return this.angularDataService.unlockCh(params, cleanup).pipe(map(response => response.body));
+    }
+
+    complaintHandlingLock(params: ChRecordGetRequestDTO) {
+        return this.angularDataService.complaintHandlingLock(params).pipe(map(response => response.body));
+    }
+
+    recordLockStatus(params: RecordLockingRequestDTO) {
+        return this.angularDataService.recordLockStatus(params).pipe(map(response => response.body));
+    }
+
+    updateRecordLockWithNewSession(params: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => response.body));
+    }
+
+    saveAndCleanupCh(params: ComplaintCleanupRequestDTO, cleanup: boolean) {
+        return this.angularDataService.saveAndCleanupCh(params, cleanup).pipe(map(response => response.body));
+    }
+
+    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO) {
+        return this.angularDataService.getChTypeReportLists(params).pipe(map(response => response.body));
+    }
+
+    getChRecord(params: ChRecordGetRequestDTO) {
+        return this.angularDataService.getChRecord(params).pipe(map(response => response.body));
+    }
+
+    reassignCh(params: ReassignChRequestDTO) {
+        return this.angularDataService.reassignCh(params).pipe(map(response => response.body));
+    }
+
+    saveChProductComplaint(params: ChProductComplaintListDTO) {
+        return this.angularDataService.saveChProductComplaint(params).pipe(map(response => response.body));
+    }
+
+    updateChSerialEvaluation(params: ChSerialEvaluationListResponseDTO) {
+        return this.angularDataService.updateChSerialEvaluation(params).pipe(map(response => response.body));
+    }
+
+    saveChEvaluation(params: ChEvaluationListDTO) {
+        return this.angularDataService.saveChEvaluation(params).pipe(map(response => response.body));
+    }
+
+    getAllocatedBasedOnLetterForEvaluation(params: ChSerialProductDTO) {
+        return this.angularDataService.getAllocatedBasedOnLetterForEvaluation(params).pipe(map(response => response.body));
+    }
+
+    getAllCustomElements(request: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(request).pipe(map(result => result.body));
+    }
+
+    updateRecordsToElementsRelation ( params: EnableCustomDataCaptureRequestDTO ) {
+        return this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body));
+    }
+
+    getSavedCustomElementDataForCh ( request: ChCustomDataGetRequestDTO ) {
+        return this.angularDataService.getSavedCustomElementDataForCh( request ).pipe(map(response => response.body));
+    }
+
+    saveCustomElementDataForCh ( request: ChCustomDataSaveRequestDTO ) {
+        return this.angularDataService.saveCustomElementDataForCh( request ).pipe(map(response => response.body));
+    }
+
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(request).pipe(map(result => result.body));
+    }
+
     getChTypeListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -77,19 +174,25 @@ export class ComplaintHandlingService {
         return columns;
     }
 
-    getChSubscriptionGridColumns ( lang: Map<string, string>, self: any): TipGridColumn[] {
+    getChSubscriptionGridColumns ( lang: Map<string, string>, subscriptionIdentifiers: GSubscriptionIdent[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',
                 "dataField":        'loginId',
                 "caption":          lang["LOGIN_ID"],
+                "cellTemplate":     "chSubscriptionLoginIdViewTemplate",
                 "editCellTemplate": 'chSubscriptionLoginIdEditTemplate',
                 "width": "213px"
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang["SUBSCRIPTION_IDENTIFIE"]
+                "caption":   lang["SUBSCRIPTION_IDENTIFIE"],
+                "lookup":    {
+                    "dataSource":  subscriptionIdentifiers,
+                    "valueExpr":   "subscriptionIdent",
+                    "displayExpr": "subscriptionIdent"
+                },  
             },
             {
                 "alignment":    'center',
