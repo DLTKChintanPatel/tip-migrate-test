@@ -88,7 +88,7 @@
                         <label>
                             <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('assignAuthOwner', domain.dmType.assignAuthOwner);"
-                                [(ngModel)]="domain.dmType.assignAuthOwner"  name="assignAuthOwner"
+                                [(ngModel)]="domain.dmType.assignAuthOwner"  name="assignAuthOwner" value="O"
                                 (focus)="helpModalListener(vari[0].ASSIGN_TO_OWNER, 'Assigned_To', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:7')" />
                             {{vari[0].ASSIGN_TO_OWNER}}
                         </label>

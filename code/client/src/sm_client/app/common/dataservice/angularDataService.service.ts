@@ -1558,8 +1558,6 @@ import { DmDocumentCheckInOutRequestDTO } from './dto/dmDocumentCheckInOutReques
 import { DmDocumentSecondaryDocRequestDTO } from './dto/dmDocumentSecondaryDocRequestDTO.model';
 import { DocumentFamilyViewRequestDTO } from './dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyViewResponseDTO } from './dto/documentFamilyViewResponseDTO.model';
-import { LoginIdSecurityGroupListRequestDTO } from './dto/loginIdSecurityGroupListRequestDTO.model';
-import { SecurityGroupAuditTrailResponseDTO } from './dto/securityGroupAuditTrailResponseDTO.model';
 import { GDmVendorRelRequestDTO } from './dto/gDmVendorRelRequestDTO.model';
 import { GDmVendorRelResponseDTO } from './dto/gDmVendorRelResponseDTO.model';
 import { GDmItemMasterRelResponseDTO } from './dto/gDmItemMasterRelResponseDTO.model';
@@ -6728,10 +6726,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     queryDmDocument(params: QueryRequestDTO) {
         return this.doPut<DmDocumentListResultDTO>('dm/queryDmDocList', params);
-    }
-
-    getAuditTrailDataForSecurityGroup(params: LoginIdSecurityGroupListRequestDTO) {
-        return this.doPut<SecurityGroupAuditTrailResponseDTO>('getLoginIdSecurityGroupListAuditTrailData', params);
     }
 
     saveGTaskPlans(params: GTaskPlanUpdateDTO) {
