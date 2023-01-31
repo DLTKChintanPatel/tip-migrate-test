@@ -101,7 +101,7 @@ import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInve
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
-
+import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
 
 
 @NgModule({
@@ -208,7 +208,8 @@ import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
     TmSkillLevelModule,
     AssetInventoryModule,
     IssuedToUpdateModule,
-    DmTypeModule
+    DmTypeModule,
+    SpecificCriteriaModule,
   ],
   entryComponents: []
 })

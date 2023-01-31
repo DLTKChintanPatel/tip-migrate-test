@@ -1601,7 +1601,16 @@ import { DmLoadProcessedChildDocumentsResponseDTO } from './dto/dmLoadProcessedC
 import { DmRecordGetResponseDTO } from './dto/dmRecordGetResponseDTO.model';
 import { DmValidateFilesRequestDTO } from './dto/dmValidateFilesRequestDTO.model';
 import { DmCreateAttachmentWithoutContentDTO } from './dto/dmCreateAttachmentWithoutContentDTO.model';
-
+import { IpCriteriaBaseRequestDTO } from './dto/ipCriteriaBaseRequestDTO.model';
+import { IpSpecificCriteriaRequestDTO } from './dto/ipSpecificCriteriaRequestDTO.model';
+import { IpSpecificCriteriaResponseDTO } from './dto/ipSpecificCriteriaResponseDTO.model';
+import { SaveMultipleIpSpecCritRequestDTO } from './dto/saveMultipleIpSpecCritRequestDTO.model';
+import { UploadIpCriteriaResponseDTO } from './dto/uploadIpCriteriaResponseDTO.model';
+import { QIFUploadDTO } from './dto/qIFUploadDTO.model';
+import { GetIpCriteriaHistAuditTrailResponseDTO } from './dto/getIpCriteriaHistAuditTrailResponseDTO.model';
+import { SaveIpCriteriaRequestDTO } from './dto/saveIpCriteriaRequestDTO.model';
+import { CriteriaUsageListRequestDTO } from './dto/criteriaUsageListRequestDTO.model';
+import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6738,6 +6747,42 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     loadGTask(params: GTaskLoadRequestDTO) {
         return this.doPut<GTaskLoadResponseDTO>('loadGTask', params);
+    }
+
+    deleteIpCriteria(params: IpCriteriaBaseRequestDTO) {
+        return this.doPut<BaseDTO>('ipMaintenance/deleteIpCriteria', params);
+    }
+
+    getSpecificCriteriaList(params: IpSpecificCriteriaRequestDTO) {
+        return this.doPut<IpSpecificCriteriaResponseDTO>('ipMaintenance/getIpSpecificCrit', params);
+    }
+
+    validateIpSpecCritList(params: SaveMultipleIpSpecCritRequestDTO) {
+        return this.doPut<SaveMultipleIpSpecCritRequestDTO>('ipMaintenance/validateIpSpecCritList', params);
+    }
+
+    createMultipleIpCriteriaFromCopyWiz(params: SaveMultipleIpSpecCritRequestDTO) {
+        return this.doPut<SaveMultipleIpSpecCritRequestDTO>('ipMaintenance/createMultipleIpCriteriaFromCopyWiz', params);
+    }
+
+    uploadIpCriteria(params: QIFUploadDTO) {
+        return this.doPut<UploadIpCriteriaResponseDTO>("ip/uploadIpCriteria", params);
+    }
+
+    getMemoHistText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoHist', params);
+    }
+
+    getIpCriteriaHistory(params: IpCriteriaBaseRequestDTO) {
+        return this.doPut<GetIpCriteriaHistAuditTrailResponseDTO>('ipMaintenance/getIpCriteriaHistory', params);
+    }
+
+    saveIpCriteriaRecord(params: SaveIpCriteriaRequestDTO) {
+        return this.doPut<SaveIpCriteriaRequestDTO>('ipMaintenance/saveIpCriteria', params);
+    }
+
+    getIpCriteriaUsageList(params: CriteriaUsageListRequestDTO) {
+        return this.doPut<CriteriaUsageListResponseDTO>('ipMaintenance/getIpCriteriaUsageList', params);
     }
 
 }

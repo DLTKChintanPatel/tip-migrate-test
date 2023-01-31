@@ -1,0 +1,612 @@
+'use strict';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {SpecificCriteriaDomain} from './specificCriteria.domain';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { SpecificCriteriaService } from './specificCriteria.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import lodash from 'lodash';
+import { SpecificCriteriaCommonController } from './specificCriteriaCommon.controller';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import $log from 'hlog';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
+import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+
+let inputElem = null;
+@Component({
+	selector: 'specific-criteria',
+    templateUrl: './specificCriteria.html'
+  })
+export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
+    dataService: DataService;
+    vari: any[];
+    domain: SpecificCriteriaDomain;
+    specificCriteriaService: SpecificCriteriaService;
+    uiRouter: UIRouter;
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	@ViewChild(OperationFindFormComponent) set operationFindFormInit(e: OperationFindFormComponent) {
+        this.operationFindForm.componentSetter(e);
+    }
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
+        this.processFindForm.componentSetter(e);
+    }
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(e);
+    }
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(e);
+    }
+    @ViewChild('specCritWizDataGrid') specCritWizDataGrid: GridComponent;
+    @ViewChild('newSpecCritWizDataGrid') newSpecCritWizDataGrid: GridComponent;
+    @ViewChild('prevSpecCritWizDataGrid') prevSpecCritWizDataGrid: GridComponent;
+    findFormTarget: string;
+    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specCritWizList: IpCriteria[];
+    specCritWizListGridConfig: TipGridConfig<IpCriteria>;
+    specCritWizDataGridHelper: GridHelper;
+    newSpecCritWizDataGridHelper: GridHelper;
+    prevSpecCritWizDataGridHelper: GridHelper;
+    newSpecCritGridConfig: TipGridConfig<IpCriteria>;
+    prevSpecCritGridConfig: TipGridConfig<IpCriteria>;
+    selectedCritCopyFromList: IpCriteria[];
+    prevSpecCritList: IpCriteria[];
+    showError: boolean;
+    uploadedCritRecord: IpCriteria;
+
+    constructor(specificCriteriaService: SpecificCriteriaService,
+        specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
+        super("specificCriteria", specificCriteriaDomain, tipSharedService, specificCriteriaService);
+        this.domain = specificCriteriaDomain;
+        this.specificCriteriaService = specificCriteriaService;
+        this.dataService = tipSharedService.dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = tipSharedService.uiRouter;
+        this.specCritWizListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
+        this.specCritWizListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
+        this.newSpecCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
+        this.newSpecCritGenericName = GRID_CONTAINERS_GENERIC_NAMES.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
+        this.prevSpecCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
+        this.prevSpecCritGenericName = GRID_CONTAINERS_GENERIC_NAMES.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.prevSpecCritList = [];
+        this.domain.newSpecCritList = [];
+        this.specCritWizList = [];
+        this.domain.isCritCreated = false;
+        this.domain.disableCopyHeader = true;
+        this.showError = false;
+        if (this.userData.restrictCustomer) {
+            this.domain.record.customerNumber = this.userData.restrictCustomer;
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.getIpPwAdmin();
+        this.getIpSetup();
+        this.specCritWizDataGridHelper = new GridHelper(this.dataService, this.specCritWizListGridContainer, 
+            this.specCritWizListGenericName, this.specCritWizDataGrid.getGridInstance());
+        this.newSpecCritWizDataGridHelper = new GridHelper(this.dataService, this.newSpecCritGridContainer, 
+            this.newSpecCritGenericName, this.newSpecCritWizDataGrid.getGridInstance());
+        this.prevSpecCritWizDataGridHelper = new GridHelper(this.dataService, this.prevSpecCritGridContainer, 
+            this.prevSpecCritGenericName, this.prevSpecCritWizDataGrid.getGridInstance());
+        this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig();
+        this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+        this.prevSpecCritGridConfig = this.getPrevSpecCritWizListGridConfig();
+    }
+
+    getIpSetup () {
+        if ( !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
+            this.specificCriteriaService.getIpSetup().subscribe( data => {
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.handleFocus(warningMessage);
+                    });
+                } else {
+                    this.domain.ipSetup = data.ipSetup;
+                }
+            } );
+        }
+    }
+
+    getIpPwAdmin () {
+        if ( !this.domain.ipPwadmin) {
+            this.specificCriteriaService.getIPPwAdmin().subscribe( data => {
+                $log.info( "getIpPwAdmin: ", data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.handleFocus(warningMessage);
+                    });
+                } else {
+                    this.domain.ipPwadmin = data.ipPwadmin;
+                }
+            } );
+        }
+    }
+
+    populatePartRevForPartNumber (newHeader?: boolean) {
+        let record = newHeader ? this.domain.record : this.domain.record;
+        if (this.domain.ipSetup.ignorePartRev != 'T') {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   record.partNumber,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.specificCriteriaService.getItemMaster(params).subscribe(data => {
+                if (!data.message && data.itemMaster) {
+                    record.partRevision = data.itemMaster.partRevision;
+                }
+            });
+        }
+    }
+
+    copyHeader() {
+        let copyRecord: IpCriteria = lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
+        this.domain.setNewRecord(true);
+        this.domain.setRecordEdited(true);
+        this.changeRecordTo(this.domain.getNewRecord(this.userData));
+        this.copyHeaderFromCurrentRecord(copyRecord);
+    }
+
+    copyHeaderFromCurrentRecord(prevRecord: IpCriteria) {
+        this.domain.record.operationCode = prevRecord.operationCode;
+        this.domain.record.partNumber = prevRecord.partNumber;
+        this.domain.record.processCode = prevRecord.processCode;
+        this.domain.record.stepOrder = prevRecord.stepOrder;
+        this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
+        this.domain.record.partRevision = prevRecord.partRevision;
+        this.domain.record.customerNumber = prevRecord.customerNumber;
+    }
+
+    deleteSelectedRecord() {
+        this.validateDeletePermission();
+    }
+
+    validateDeletePermission () {
+        let validateDeleteParams = {
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "moduleName":         'IP',
+            "validApprovalGroup": this.domain.ipSetup.approvalGroup
+        };
+        this.specificCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.domain.ipSetup.reqCritApproval != 'T' || data.isValid === true) {
+                this.deleteRecord();
+            } else {
+                let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                warningMessage = warningMessage.replace("%1%", this.domain.ipSetup.approvalGroup);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    deleteRecord() {
+        let params = {
+            "critSn":       this.domain.currentSelectedRecord.critSn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.specificCriteriaService.deleteIpCriteria(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleFocus(warningMessage);
+                });
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+            }
+        });
+    }
+
+    // Copy Wizard
+    openCopyWizard() {
+        this.domain.copyWizQuery = {};
+        showModal('#copyWizardModal');
+        this.initializeWizardObjs();
+    }
+
+    initializeWizardObjs() {
+        this.domain.copyWizQuery = {};
+        this.specCritWizList = [];
+        this.domain.newHeaderObj = {};
+        this.selectedCritCopyFromList = [];
+        this.domain.isCritCreated = false;
+        this.prevSpecCritList = [];
+        this.domain.newSpecCritList = [];
+        document.getElementById('critQueryResultTab').style.display = 'none';
+        document.getElementById('newHeaderTab').style.display = 'none';
+        document.getElementById('copyCriteriaResultTab').style.display = 'none';
+        setTimeout(() => {
+            let element:HTMLElement = document.getElementById('fndContQuery') as HTMLElement;
+            element.click();
+        }, 100);
+    }
+
+    queryCriteria() {
+        if (this.domain.copyWizQuery.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.copyWizQuery.partNumber);
+        }
+        let params: IpSpecificCriteriaRequestDTO = {
+            "operationCode": this.domain.copyWizQuery.operationCode ? this.domain.copyWizQuery.operationCode.toUpperCase() : "",
+            "stepOrderSub":  this.domain.copyWizQuery.stepOrderSub,
+            "partNumber":    this.domain.copyWizQuery.partNumber ? this.domain.copyWizQuery.partNumber.toUpperCase() : "",
+            "stepOrder":     this.domain.copyWizQuery.stepOrder,
+            "processCode":   this.domain.copyWizQuery.processCode ? this.domain.copyWizQuery.processCode.toUpperCase() : "",
+            "partRevision":  this.domain.copyWizQuery.partRevision ? this.domain.copyWizQuery.partRevision.toUpperCase() : "",
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.specificCriteriaService.getSpecificCriteriaList(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleFocus(warningMessage);
+                });
+            } else {
+                $("#critQueryResultTab").show();
+                this.specCritWizList = [];
+                this.domain.newHeaderObj = {};
+                this.selectedCritCopyFromList = [];
+                this.domain.isCritCreated = false;
+                this.specCritWizList = data.ipCriteriaList ?  data.ipCriteriaList : [];
+                let element:HTMLElement = document.getElementById('fndContResultCopyFrom') as HTMLElement;
+                element.click();
+                // setTimeout(() => {
+                //     angular.element("#fndContResultCopyFrom").trigger('click');
+                // }, 100);
+                this.refreshQueryResultGrid();
+            }
+        });
+    }
+
+    refreshQueryResultGrid() {
+        setTimeout(() => {
+            this.specCritWizDataGrid.getGridInstance().refresh();
+            setTimeout(() => {
+                this.specCritWizDataGrid.getGridInstance().updateDimensions();
+            }, 100);
+        }, 50);
+    }
+
+    getSpecCritWizListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.specCritWizListGridContainer);
+        gridConfig.columns = this.specificCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = {
+            "mode":               'multiple',
+            "showCheckBoxesMode": 'none'
+        };
+        gridConfig.height = window.innerHeight - 205;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            this.selectedCritCopyFromList = e.selectedRowsData;
+            this.prevSpecCritList = lodash.cloneDeep(e.selectedRowsData);
+        };
+        gridConfig.stateStoring = this.specCritWizDataGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.specCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+
+    getNewSpecCritWizListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.newSpecCritGridContainer);
+        gridConfig.columns = this.specificCriteriaService.getListGridColumns(this.vari[0], this.showError);
+        gridConfig.height = 400;
+        gridConfig.stateStoring = this.newSpecCritWizDataGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.newSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+
+    getPrevSpecCritWizListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.prevSpecCritGridContainer);
+        gridConfig.columns = this.specificCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.height = 400;
+        gridConfig.stateStoring = this.prevSpecCritWizDataGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.prevSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+
+    openNewHeader() {
+        if (this.selectedCritCopyFromList && this.selectedCritCopyFromList.length > 0) {
+            $("#newHeaderTab").show();
+            let element:HTMLElement = document.getElementById('fndContNewCopyTo') as HTMLElement;
+            element.click();
+            // setTimeout(() => {
+            //     angular.element("#fndContNewCopyTo").trigger('click');
+            // }, 100);
+        } else {
+            let warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.handleFocus(warningMessage);
+            });
+        }
+    }
+
+    clearWizQuery () {
+        this.domain.copyWizQuery = {};
+    }
+
+    clearNewHeader() {
+        this.domain.newHeaderObj = {};
+    }
+
+    openCopyCritResult() {
+        if (!this.validateNewHeaderEntry()) {
+            let warningMessage = this.vari[0].AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.handleFocus(warningMessage);
+            });
+        } else {
+            $("#copyCriteriaResultTab").show();
+            if (this.domain.newHeaderObj.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.newHeaderObj.partNumber);
+            }
+            this.validateNewCritEntries();
+        }
+    }
+
+    validateNewHeaderEntry() {
+        if ( !this.domain.newHeaderObj || ( isNullOrEmpty( this.domain.newHeaderObj.partNumber ) && isNullOrEmpty( this.domain.newHeaderObj.operationCode )
+            && isNullOrEmpty( this.domain.newHeaderObj.partRevision ) &&
+            isNullOrEmpty( this.domain.newHeaderObj.processCode ) && isNullOrEmpty( this.domain.newHeaderObj.stepOrder ) &&
+            isNullOrEmpty( this.domain.newHeaderObj.stepOrderSub ) ) ) {
+            return false;
+        }
+        return true;
+    }
+
+    validateNewCritEntries() {
+        this.mergeNewHeaderWithSelectedCritRows();
+        let params: SaveMultipleIpSpecCritRequestDTO = {
+            "ipCritList":   this.selectedCritCopyFromList,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.specificCriteriaService.validateIpSpecCritList(params).subscribe(data =>{
+            if (data.message && data.message != "IP_CRIT_EXIST") {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleFocus(warningMessage);
+                });
+            } else {
+                if (data.message == "IP_CRIT_EXIST") {
+                    this.showError = true;
+                } else if (!data.message) {
+                    this.showError = false;
+                }
+                this.domain.newSpecCritList = data.ipCritList;
+                this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+                let element:HTMLElement = document.getElementById('fndContResults') as HTMLElement;
+                element.click();
+                // setTimeout(() => {
+                //     angular.element("#fndContResults").trigger('click');
+                // }, 100);
+                this.refreshCopyCritResultGrids();
+            }
+        });
+    }
+
+    refreshCopyCritResultGrids() {
+        setTimeout(() => {
+            this.newSpecCritWizDataGrid.getGridInstance().refresh();
+            this.prevSpecCritWizDataGrid.getGridInstance().refresh();
+            setTimeout(() => {
+                this.newSpecCritWizDataGrid.getGridInstance().updateDimensions();
+                this.prevSpecCritWizDataGrid.getGridInstance().updateDimensions();
+            }, 100);
+        }, 50);
+    }
+
+    mergeNewHeaderWithSelectedCritRows() {
+        if (this.selectedCritCopyFromList) {
+            for (let i = 0;i < this.selectedCritCopyFromList.length;i++) {
+                this.selectedCritCopyFromList[i].partNumber = this.domain.newHeaderObj.partNumber ? this.domain.newHeaderObj.partNumber : this.selectedCritCopyFromList[i].partNumber;
+                this.selectedCritCopyFromList[i].operationCode = this.domain.newHeaderObj.operationCode ? this.domain.newHeaderObj.operationCode : this.selectedCritCopyFromList[i].operationCode;
+                this.selectedCritCopyFromList[i].partRevision = this.domain.newHeaderObj.partRevision ? this.domain.newHeaderObj.partRevision : this.selectedCritCopyFromList[i].partRevision;
+                this.selectedCritCopyFromList[i].stepOrder = this.domain.newHeaderObj.stepOrder ? this.domain.newHeaderObj.stepOrder : this.selectedCritCopyFromList[i].stepOrder;
+                this.selectedCritCopyFromList[i].stepOrderSub = this.domain.newHeaderObj.stepOrderSub ? this.domain.newHeaderObj.stepOrderSub : this.selectedCritCopyFromList[i].stepOrderSub;
+                this.selectedCritCopyFromList[i].processCode = this.domain.newHeaderObj.processCode ? this.domain.newHeaderObj.processCode : this.selectedCritCopyFromList[i].processCode;
+                this.selectedCritCopyFromList[i].critRev = 1;
+                this.selectedCritCopyFromList[i].dateApproved = null;
+                this.selectedCritCopyFromList[i].dateCompleted = null;
+                this.selectedCritCopyFromList[i].critDate = null;
+                this.selectedCritCopyFromList[i].approvedBy = null;
+                this.selectedCritCopyFromList[i].completedBy = null;
+                this.selectedCritCopyFromList[i].whoModified = this.userData.loginId;
+            }
+        }
+    }
+
+    againFunction() {
+        if (!this.domain.isCritCreated) {
+            let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.handleFocus(warningMessage);
+            });
+        } else {
+            this.initializeWizardObjs();
+        }
+    }
+
+    copyCritCancelClick() {
+        if (!this.domain.isCritCreated) {
+            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.handleFocus(warningMessage);
+            });
+        } else {
+            hideModal('#copyWizardModal');
+        }
+    }
+
+    navBackTab(backToTabName: string) {
+        $("#" + backToTabName).hide();
+        if (backToTabName == "critQueryResultTab") {
+            this.initializeWizardObjs();
+        }
+    }
+
+    importIpCriteria() {
+        if ( inputElem == null ) {
+            inputElem = document.createElement( "INPUT" );
+            inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "ngModel", "file" );
+            inputElem.setAttribute( "ngModelChange", "uploadCriteriaFile()" );
+            inputElem.setAttribute( "accept", ".qif, .xml" );
+
+            inputElem.addEventListener( 'change', (evt) => {
+                let selectedFiles = evt.target.files;
+                let fileRef = selectedFiles[0];
+                this.uploadCriteriaFile(fileRef);
+                evt.target.value = null;
+            }, false );
+        }
+        inputElem.click();
+    }
+
+    uploadCriteriaFile(file) {
+        if ( !file ) {
+            return;
+        }
+        let reader = new FileReader();
+        reader.onload = (e) => {
+            let xmlData = e.target.result;
+            let params: QIFUploadDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "xmlString":    xmlData as string,
+            };
+            this.specificCriteriaService.uploadIpCriteria(params).subscribe( data => {
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", file.name);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.handleFocus(warningMessage);
+                    });
+                } else {
+                    let savedCriteriaRecords = data.ipCriteriaList ? data.ipCriteriaList : [];
+                    savedCriteriaRecords.forEach(criteria => {
+                        this.domain.currentGridResults.push( criteria.critRecord );
+                        this.uploadedCritRecord = criteria.critRecord;
+                    });
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.domain.setCurrentSelectedRecord(this.uploadedCritRecord);
+                }
+            });
+        };
+        reader.readAsText(file);
+    }
+    
+    openOperationFindForm(target: string) {
+        this.findFormTarget = target;
+        this.operationFindForm.loadComponent().then(component => {
+            component.showFindForm(false);
+        });
+    }
+     
+    operationFindFormGridClickOK(rows: OperationFindFormEvent) {
+        if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
+            if (this.findFormTarget == 'main') {
+                this.domain.record.operationCode = rows[0].operationCode;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.domain.copyWizQuery.operationCode = rows[0].operationCode;
+            } else if (this.findFormTarget == 'newHeader') {
+                this.domain.newHeaderObj.operationCode = rows[0].operationCode;
+            }
+        }
+    }
+
+    openProcessFindForm(target: string) {
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = target;
+            this.processFindForm.loadComponent().then(component => {
+                component.showFindForm({name: 'ipInspect'});
+            });
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+     
+    processFindFormGridClickOK(rows: ProcessFindFormEvent) {
+        if (rows && rows.length > 0 && rows[0] && rows[0].processCode) {
+            if (this.findFormTarget == 'main') {
+                this.domain.record.processCode = rows[0].processCode;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.domain.copyWizQuery.processCode = rows[0].processCode;
+            } else if (this.findFormTarget == 'newHeader') {
+                this.domain.newHeaderObj.processCode = rows[0].processCode;
+            }
+        }
+    }
+
+    openPartNumberFindForm(target: string) {
+        this.findFormTarget = target;
+        this.partNumberFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+     
+    partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
+        if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
+            if (this.findFormTarget == 'main') {
+                this.domain.record.partNumber = rows[0].partNumber;
+                if (this.domain.ipSetup.ignorePartRev != 'T') {
+                    this.domain.record.partRevision = rows[0].partRevision;
+                }
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.domain.copyWizQuery.partNumber = rows[0].partNumber;
+            } else if (this.findFormTarget == 'newHeader') {
+                this.domain.newHeaderObj.partNumber = rows[0].partNumber;
+                if (this.domain.ipSetup.ignorePartRev != 'T') {
+                    this.domain.newHeaderObj.partRevision = rows[0].partRevision;
+                }
+            }
+        }
+    }
+
+    openCustomerFindForm () {
+        this.customerFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    customerFindFormGridClickOK (rows: CustomerFindFormEvent) {
+        this.domain.record.customerNumber = rows[0].customer;
+    }
+
+    openTab(event: ValueChangedEvent, id: string, specificTab?: string) {
+        openTabFunction(event, id, specificTab);
+    }
+}
