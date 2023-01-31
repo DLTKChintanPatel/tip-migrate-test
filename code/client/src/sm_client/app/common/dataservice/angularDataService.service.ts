@@ -6213,7 +6213,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     getCmAuxiliaryData(params: BaseRequestDTO) {
-        return this.doPut<CmAuxiliaryDataResponseDTO>('cm/getCmData', params);
+        return this.doPut<CmAuxiliaryDataResponseDTO>('cm/getCmAuxiliaryData', params);
     }
 
     getSavedCustomElementData(params: GenericCustomDataGetRequestDTO) {

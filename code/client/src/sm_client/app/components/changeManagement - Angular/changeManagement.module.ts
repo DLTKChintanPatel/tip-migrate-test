@@ -6,6 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DmDocumentFindFormModule } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.module";
 import { MfgPlanFindFormModule } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
@@ -33,6 +34,7 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
     TipAuditTrailModule,
     TipDownloadFileModule,
     DxHtmlEditorModule,
+    TipInfoDrilldownModule,
     // CmEscalationModule,
     // CmProcessReportTypeModule,
     // CmNotificationTemplateModule,

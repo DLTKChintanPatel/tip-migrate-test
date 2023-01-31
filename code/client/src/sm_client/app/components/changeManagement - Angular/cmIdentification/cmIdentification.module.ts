@@ -13,6 +13,7 @@ import { ProductSubGroupFindFormModule } from "../../common/findFormAngular/prod
 import { ProgramFindFormModule } from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { ProjectFindFormModule } from "../../common/findFormAngular/projectFindForm/projectFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -41,6 +42,7 @@ import { cmIdentificationState } from "./cmIdentification.state";
         SupplierFindFormModule,
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
+        TipInfoDrilldownModule,
         UIRouterModule.forChild({
           states: [
             cmIdentificationState

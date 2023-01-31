@@ -1564,7 +1564,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "dataSource":              this.cmRecord,
                 "bindValue":               "cmInspector",
                 "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownCmInspector,
+                "drilldownClickEvent":     this.drilldownCmInspector.bind(this),
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
                 "maxlength":               8,
                 "isLockIconVisible":       false,

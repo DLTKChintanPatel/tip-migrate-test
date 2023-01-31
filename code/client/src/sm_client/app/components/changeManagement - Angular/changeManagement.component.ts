@@ -50,11 +50,14 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-            super('changeManagement', domain, tipSharedService, notificationService, changeManagementService);
+            super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
         }
 
     ngOnInit(): void {
         super.onInit();
+        if (this.isHeaderScreen()) {
+            this.getCmAuxiliaryData(this.isComingFromDifferentScreen());
+        }
     }
 
     ngOnDestroy(): void {
@@ -64,19 +67,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     ngAfterViewInit(): void {
         // this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
         // this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
-    }
-
-    drilldownAssignedTo() {
-        //this.findFormLoaded.infoDrillDown = true;
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.getCmRecord().cmWhoResp,
-                    businessUnit: this.userData.businessUnit
-                });
-            })
-
     }
 
     showAuditTrail() {
@@ -360,6 +350,17 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 }
             }
         });
+    }
+
+    drilldownAssignedTo() {
+        this.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownValue: this.domain.getCmRecord().cmWhoResp,
+                    businessUnit: this.userData.businessUnit
+                });
+            })
     }
 
 }
