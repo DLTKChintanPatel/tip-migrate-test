@@ -89,4 +89,8 @@ export class ChangeManagementService {
     deleteCm(params: ReassignCmRequestDTO) {
         return this.angularDataService.deleteCm(params).pipe(map(result => result.body));
     }
+
+    saveOrUpdateCmRecord(params: ReassignCmRequestDTO) {
+        return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
+    }
 }

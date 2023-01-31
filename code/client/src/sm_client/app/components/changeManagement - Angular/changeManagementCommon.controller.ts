@@ -28,6 +28,7 @@ import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/gen
 import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -305,16 +306,16 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Called when user click on Add Data segment from CM Type setup*/
-    /*addDataSegment(fromEngr) {
+    addDataSegment(findFormComponent: DataSegmentFindFormComponent, fromEng?: boolean) {
         let findFormParams = {
-            "appliesTo": this.domain.CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule,
-            "fromEngr":  fromEngr
+            "appliesTo": "CM",
+            "fromEngr": fromEng
         };
-        openDataSegmentFindForm(this, false, findFormParams);
-    }*/ // To-do Implement dataSegmentfind
+        findFormComponent.showFindForm(findFormParams);
+    }
 
     /**Called when user click on Ok button in data segment find form*/
-    /*dataSegmentFindFormGridClickOK(selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
@@ -322,7 +323,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
-                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
@@ -332,8 +333,12 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 }
             }
         }
-    } TO DO Add segment
-*/
+    }
+
+    updateCmType(self: any) {
+        // this is a placeholder method, the child class should implement this method
+    }
+
     updateCustomElementsValidations(self) {
         if (self.lookUpUIElementById) {
             for (let key in self.lookUpUIElementById) {

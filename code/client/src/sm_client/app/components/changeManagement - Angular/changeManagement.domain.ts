@@ -9,11 +9,26 @@ import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
+import { CmAdditionalInfoDTO } from "../../common/dataservice/dto/cmAdditionalInfoDTO.model";
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 
 export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
 
+export type CmDateTypeKeys = 'cmDateCreat'|'dateModified'|'dueDate'|'cmExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
+
+export interface ExtendedCmRecord extends Omit<CmRecord, CmDateTypeKeys>, CmAdditionalInfoDTO {
+    'cmDateCreat'?: Date | string;
+    'dateModified'?: Date | string;
+    'dueDate'?: Date | string;
+    'cmExtension'?: Date | string;
+    'dateRiskCompleted'?: Date | string;
+    'processDateWp'?: Date | string;
+    'processDateAppr'?: Date | string;
+    'processDateWcl'?: Date | string;
+    'processDateCls'?: Date | string;
+    'nextEscDate'?: Date | string;
+}
 
 @Injectable ({
         providedIn: "root"
@@ -148,7 +163,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         return this.cmData;
     }
 
-    setApqType ( cmType: CmTypeHist ) {
+    setCmType ( cmType: CmTypeHist ) {
         this.cmData.cmType = cmType;
     }
 

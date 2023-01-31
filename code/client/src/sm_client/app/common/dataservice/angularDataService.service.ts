@@ -1491,6 +1491,7 @@ import { CustomDataSaveRequestDTO } from './dto/customDataSaveRequestDTO.model';
 import { ReassignCmRequestDTO } from './dto/reassignCmRequestDTO.model';
 import { CmCreateOrUpdateResponseDTO } from './dto/cmCreateOrUpdateResponseDTO.model';
 import { CmListResponseDTO } from './dto/cmListResponseDTO.model';
+import { CmCreateOrUpdateRequestDTO } from './dto/cmCreateOrUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6229,6 +6230,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     queryCmList(params: QueryRequestDTO) {
         return this.doPut<CmListResponseDTO>('cm/queryCmList', params);
+    }
+
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>("cm/createOrUpdate", params);
     }
 
     getGtType(params: GtTypeGetRequestDTO) {

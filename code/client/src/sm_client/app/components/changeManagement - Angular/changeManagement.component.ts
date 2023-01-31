@@ -362,7 +362,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.rootScope.go("app.changemanagement.cmlist");
+                    this.uiRouter.stateService.go("app.changemanagement.cmlist");
                 }
             }
         });

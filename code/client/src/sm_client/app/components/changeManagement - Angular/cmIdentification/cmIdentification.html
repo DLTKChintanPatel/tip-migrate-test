@@ -1,74 +1,92 @@
 <!-- --ignore-html-conversion -->
-<div>
-    <p> Here is Identification MR </p>
-</div>
-<!-- <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+ <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CMIdentificationParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"
-                        (click)="addDataSegment(cmTypeDomain.isStyleEngineering)">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="openAddDataSegment(cmTypeDomain.isStyleEngineering)">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
 
-        <tipadminuidrawer [hidden]="!(isFromUIConfig && userData.isWebAdmin)" sortable-obptions="sortableOptionsAdminDrawer"
-            elements-array="adminDrawerView" lang="vari[0]" is-visible="true"></tipadminuidrawer>
+        <tip-admin-ui-drawer 
+            connectWith="#CMIdentificationParentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsCriticalView" ng-model="criticalView"
-                ng-if="isFromCaUIConfig || (criticalView && criticalView.length > 0)">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in criticalView">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+            <tip-ui-sortable
+                connectWith="#CMIdentificationParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="criticalView"
+                [options]="sortableOptionsCriticalView"
+                *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
+                <div *ngFor="let element of criticalView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsPartView" ng-model="partView" 
-                ng-if="isFromCaUIConfig || (partView && partView.length > 0)">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in partView">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+            </tip-ui-sortable>
+            <tip-ui-sortable
+                connectWith="#CMIdentificationParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="partView"
+                [options]="sortableOptionsPartView"
+                *ngIf="isFromUIConfig || (partView && partView.length > 0)">
+                <div *ngFor="let element of partView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsStandardView" ng-model="standardView" 
-                ng-if="isFromCaUIConfig || (standardView && standardView.length > 0)">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in standardView">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+            </tip-ui-sortable>
+            <tip-ui-sortable
+                connectWith="#CMIdentificationParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="standardView"
+                [options]="sortableOptionsStandardView"
+                *ngIf="isFromUIConfig || (standardView && standardView.length > 0)">
+                <div *ngFor="let element of standardView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsReferenceDocView" ng-model="referenceDocView" 
-                ng-if="isFromCaUIConfig || (referenceDocView && referenceDocView.length > 0)">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in referenceDocView">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+            </tip-ui-sortable>
+            <tip-ui-sortable
+                connectWith="#CMIdentificationParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="referenceDocView"
+                [options]="sortableOptionsReferenceDocView"
+                *ngIf="isFromUIConfig || (referenceDocView && referenceDocView.length > 0)">
+                <div *ngFor="let element of referenceDocView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
+            </tip-ui-sortable>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" [hidden]="!(isFromUIConfig && userData.isWebAdmin)"></div>
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 
-<tipzoommemoform lang="vari[0]" pagescope="vm"></tipzoommemoform>
-<tipdatasegmentfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.dataSegment"></tipdatasegmentfindform>
-<tipponumberfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.poNumber"></tipponumberfindform>
-<tipinfodrilldownform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tipsupplierfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.supplier"></tipsupplierfindform>
-<tippartnumberfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.partNumber"></tippartnumberfindform>
-<tipprogramfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.program"></tipprogramfindform>
-<tipprojectfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.project"></tipprojectfindform>
-<tipfactoryfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.factory"></tipfactoryfindform>
-<tiplocationfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.location"></tiplocationfindform>
-<tipproductgroupfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.productGroup"></tipproductgroupfindform>
-<tipproductsubgroupfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.productSubGroup"></tipproductsubgroupfindform>
-<tipcontractfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.contract"></tipcontractfindform>
-<tipcustomerfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.customer"></tipcustomerfindform>
-<tipworkorderfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.workOrder"></tipworkorderfindform>
-<tipworkcenterfind lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.workCenter"></tipworkcenterfind>
-<tipalternatepartfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.alternatePart"></tipalternatepartfindform>
-<tipcorrectiveactionfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.correctiveAction"></tipcorrectiveactionfindform>
-<tipnonconformancefindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.nonconformance"></tipnonconformancefindform>
-<tipcomplaintfindform lang="vari[0]" pagescope="vm" ng-if="findFormLoaded.complaint"></tipcomplaintfindform>
-<tipauditfindform lang='vari[0]' pagescope="vm" ng-if="findFormLoaded.audit"></tipauditfindform>
-<tiploginidfindform lang="vari[0]" pagescope="vm"></tiploginidfindform> -->
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
