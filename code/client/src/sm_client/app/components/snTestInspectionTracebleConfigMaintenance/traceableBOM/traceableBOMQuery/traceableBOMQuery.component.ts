@@ -10,7 +10,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { PartCriticalityFindFormComponent } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
@@ -187,8 +187,8 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         })
     }
 
-    workOrderFindFormGridClickOk(row: GWorkOrders) {
-        this.domain.query.ulWorkOrder = row[0].workOrder;
+    workOrderFindFormGridClickOk(row: WorkOrderFindFormEvent) {
+        this.domain.query.ulWorkOrder = row.workOrder;
     }
 
     openPartCriticalityFindForm(partCritSelector: string) {

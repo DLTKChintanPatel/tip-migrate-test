@@ -1,63 +1,61 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig"
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            results="vm.domain.assetListGridData"
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope= "vm"></tipgrid>     
+            <tip-grid-angular 
+            [gridContainer]="gridListContainer"
+            [stateGenericName]="genericName"
+            [gridConfig]="gridConfig"
+            [results]="domain.assetListGridData"
+            [gridHelper]="gridHelper"
+            [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <fieldset class="scheduler-border tipitem">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY}}">{{vm.vari[0].INVENTORY}}</legend>
+                <legend class="scheduler-border">{{vari[0].INVENTORY}}</legend>
                 <div class="row">
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                            <label class="wrap-lablel">{{vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly" class="form-control uppercase" class="form-control uppercase" ng-model="vm.assetDocumentNumber" capitalize="true"
-                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER, 'Authorizing_Document_Number', '5cd9bb8b1678058680582ec92994f4583ba4e66992ffac8a2cdfcf38f527992f:0')" >
+                            <input type="text" maxlength="20" [disabled]="domain.viewOnly" class="form-control uppercase" class="form-control uppercase" [(ngModel)]="assetDocumentNumber" capitalize="true"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHORIZING_DOCUMENT_NUMBER, 'Authorizing_Document_Number', '5cd9bb8b1678058680582ec92994f4583ba4e66992ffac8a2cdfcf38f527992f:0')" >
                         </div>
                     </div>
                     <div class="col-md-3 ">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
+                            <label class="wrap-lablel">{{vari[0].DATE_OF_INVENTORY}}</label>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <input type="datetime-local"  max="2999-12-31" ng-disabled="vm.domain.viewOnly" class="form-control uppercase" class="form-control uppercase" ng-class="{'required-field': true}" ng-model="vm.dateOfInventory"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '5cd9bb8b1678058680582ec92994f4583ba4e66992ffac8a2cdfcf38f527992f:1')" >
+                            <input type="datetime-local"  max="2999-12-31" [disabled]="domain.viewOnly" class="form-control uppercase" class="form-control uppercase" [ngClass]="{'required-field': true}" [(ngModel)]="dateOfInventory"
+                            (focus)="helpModalListener(vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '5cd9bb8b1678058680582ec92994f4583ba4e66992ffac8a2cdfcf38f527992f:1')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                            <label class="wrap-lablel">{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <input type="date" class="form-control uppercase" ng-disabled="vm.domain.viewOnly" class="form-control uppercase" ng-model="vm.dateofAuthorizing"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '5cd9bb8b1678058680582ec92994f4583ba4e66992ffac8a2cdfcf38f527992f:2')" >
+                            <input type="date" class="form-control uppercase" [disabled]="domain.viewOnly" class="form-control uppercase" [(ngModel)]="dateofAuthorizing"
+                            (focus)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '5cd9bb8b1678058680582ec92994f4583ba4e66992ffac8a2cdfcf38f527992f:2')" >
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly || vm.domain.newRecord" ng-click="vm.toggleApply()" title="Apply"> {{ vm.vari[0].APPLY }}</button>
-                            <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly" ng-mousedown="vm.cancelChanges()" title="Cancel"> {{ vm.vari[0].CANCEL }}</button>
+                            <button class="btn btn-primary" [disabled]="domain.viewOnly || domain.newRecord" (click)="toggleApply()" title="Apply"> {{ vari[0].APPLY }}</button>
+                            <button class="btn btn-primary" [disabled]="domain.viewOnly" (click)="cancelChanges()" title="Cancel"> {{ vari[0].CANCEL }}</button>
                         </div>
                     </div>
                 </div>

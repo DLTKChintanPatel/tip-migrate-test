@@ -90,7 +90,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/assetInventory/assetInventory';
+//import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
@@ -112,7 +112,7 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
-import './codeMaintenance/assetInventory/assetInventory';
+//import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
@@ -130,7 +130,7 @@ import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
-import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
+//import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 // import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
@@ -258,7 +258,7 @@ export default angular.module('app.components', [
     'app.commoncalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
-    'app.assetinventory',
+    //'app.assetinventory',
     //'app.assetrepair',
     //'app.gtpmschedule',
     //'app.gtcertificationletter',
@@ -275,7 +275,7 @@ export default angular.module('app.components', [
     // 'app.documentmanagement',
     'app.gtmaster',
     //'app.assetrepair',
-    'app.assetinventory',
+    //'app.assetinventory',
     'app.gttransaction',
     'app.gtintransaction',
     checkInTransaction.name,
@@ -303,7 +303,7 @@ export default angular.module('app.components', [
     recordToolUsage.name,
     temperatureControlledMaterial.name,
     recordToolUsage.name,
-    issuedToUpdate.name,
+    //issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",

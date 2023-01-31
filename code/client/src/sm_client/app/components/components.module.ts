@@ -97,7 +97,11 @@ import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelati
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
+import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
+import { LoginIdModule } from "./accessControl/loginId/loginId.module";
+import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
+
 
 
 @NgModule({
@@ -202,7 +206,9 @@ import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
     TmSkillLevelModule,
-    DmTypeModule,
+    AssetInventoryModule,
+    IssuedToUpdateModule,
+    DmTypeModule
   ],
   entryComponents: []
 })

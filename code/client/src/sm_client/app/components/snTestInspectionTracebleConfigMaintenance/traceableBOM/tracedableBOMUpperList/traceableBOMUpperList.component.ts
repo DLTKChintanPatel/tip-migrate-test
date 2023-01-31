@@ -11,9 +11,6 @@ import { TraceableBOMUpperListService } from "./traceableBOMUpperList.service";
 import $log from 'hlog';
 import lodash from "lodash";
 import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
-import dxDataGrid from "devextreme/ui/data_grid";
-
-
 
 @Component({
     selector: 'traceableBOM-upper-list',
@@ -102,12 +99,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            // "showScrollbar": 'always',
-            // "useNative": false,
-            // "scrollByContent": true,
-            // "scrollByThumb": true
         };
-        // gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
    
         let superOnContentReady = gridConfig.onContentReady;
@@ -189,20 +181,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
-        // GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
         this.loadTraceableConfiguration();
-    }
-
-     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-     scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            let gridPageIndex = dataGrid.pageIndex();
-            if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
     }
 
 
