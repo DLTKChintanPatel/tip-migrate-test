@@ -32,7 +32,7 @@
                         connectWith="#ipInspectIdentParentId .tipitem"
                         className="row tipitem margin-betn-divs"
                         [(list)]="criticalView"
-                        [options]="sortableOptionsCriticalView">
+                        [options]="sortableOptionsCriticalView"
                         *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
                         <div *ngFor="let element of criticalView"
                              class="tip-ui-sortable-item"
@@ -45,7 +45,8 @@
                 </div>
             </div>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" *ngIf="userData.isWebAdmin"></div>
+<!--        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" *ngIf="userData.isWebAdmin"></div>-->
+            <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 </div>

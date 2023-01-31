@@ -2683,7 +2683,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
             }
 
-            if (!this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
+            if (this.userData.userParameters != null && !this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
                 for (let key in this.userData.userParameters) {
                     if (key == 'serials') {
                         this.newRec.serialList = this.userData.userParameters[key].split(";");

@@ -10,6 +10,7 @@ import {DataSegmentFindFormModule} from "../../common/findFormAngular/dataSegmen
 import {TipZoomMemoFormModule} from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import {TipAdminUiDrawerModule} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import {TipUiSortableModule} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import {TipValidationTypeInfoModule} from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 
 
 
@@ -28,6 +29,7 @@ import {TipUiSortableModule} from "../../tipBasicComponents/tip-ui-sortable/tip-
         TipZoomMemoFormModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
+        TipValidationTypeInfoModule,
     ],
     declarations: [IpInspectCreateUi]
 })

@@ -3133,7 +3133,7 @@ export class IpInspectCommonController extends BaseComponentController {
             "isFromSFE":     this.domain.locus == "SFE"
         };
 
-        this.resP = this.ipInspectService.getWorkOrderSerialList( params ).subscribe( data => {
+        this.resP = firstValueFrom(this.ipInspectService.getWorkOrderSerialList( params )).then( data => {
             $log.info( "serialNum: ", data );
             if ( data.message ) {
                 if (this.newRec.workOrder) {

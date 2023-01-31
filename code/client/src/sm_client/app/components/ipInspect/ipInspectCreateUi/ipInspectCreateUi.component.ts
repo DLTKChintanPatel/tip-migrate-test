@@ -36,6 +36,7 @@ import {NcWorkFlowHoldStatusPromptComponent} from "../../tipCommonComponents/nc-
 import {StepOrderFindFormComponent} from "../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import {ItemMasterControlFindFormComponent} from "../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
 import {TipSfeClockComponent} from "../../common/tipSfeClockAngular/tipSfeClock.component";
+import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html'
@@ -58,7 +59,11 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('ipInspectCreateUiId', false);
+        }
+    }
     constructor ( ipInspectCreateUiService: ipInspectCreateUiService,  ipinspectdomain:IpInspectDomain,
                   iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, ) {
         super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService);
