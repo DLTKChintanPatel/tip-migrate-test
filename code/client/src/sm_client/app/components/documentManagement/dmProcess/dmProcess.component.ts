@@ -141,6 +141,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.userData = this.dataService.getUser().getUserData();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.allAttachmentBarComponents = [];
+        this.createDm = {};
+        this.createDm.type = {};
+        this.reassign = {};
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
         if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
@@ -1229,7 +1232,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let disable = false;
         if (this.domain.lockedByOther) {
             disable = true;
-        } else if (this.domain.sName.indexOf('.dmlist') > -1) {
+        } else if (this.domain.sName?.indexOf('.dmlist') > -1) {
             disable = true;
         } else if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
             disable = true;
@@ -1323,87 +1326,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
     }
 
-    listGridSelect(rowData: DmDocument, nav: boolean, override: boolean, ignoreRowDataUse = false): void {
-        $log.info('listGridSelect', rowData);
-        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
-            this.unlockDm();
-            let self = this;
-            if (!ignoreRowDataUse) {
-                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
-                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().indexOf(rowData);
-                }
-                self.domain.setSelectedListRow(rowData);
-            }
-            self.domain.clearDmData();
-
-            let request: DmRecordGetRequestDTO = {
-                "dmsn":         rowData.dmsn,
-                "rowBu":        rowData.businessUnit,
-                "businessUnit": self.userData.businessUnit,
-                "loginId":      self.userData.loginId,
-                "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
-            };
-            this.dmProcessService.getDmRecord(request)
-                .subscribe(data => {
-                    if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
-                        this.showWarningMessage(data.message);
-                        this.uiRouter.stateService.go('app.dashboard');
-                        return;
-                    } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
-                        if (data.messageType === 'INFO') {
-                            this.domain.screenViewOnly = true;
-                            this.showWarningMessage(data.message);
-                        } else {
-                            this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
-                        }
-                        self.domain.setDmData(data);
-                        if (nav) {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
-                        }
-                        if (this.goToApprovals) {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
-                        } else {
-                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
-                        }
-                    }
-                });
-        } else if (rowData && nav && this.domain.dmData.dmRecord) {
-            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
-        }
-    }
-
-    unlockDm(): void {
-        //use copy data to ensure that the old record gets unlocked when creating new
-        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly) {
-            let request: DmRecordGetRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "dmsn":         this.domain.copyDmData.dmRecord.dmsn
-            };
-            this.dmProcessService.unlockDocument(request)
-                .subscribe(data => {
-                    if (data.message && data.message != 'Lock has been removed') {
-                        let warningMessage = data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                });
-            this.domain.lockedDmsn = 0;
-        }
-    }
-
-    unlockDocument(cleanup: boolean): void {
-        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
-            let params: DmRecordGetRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "dmsn":         this.domain.dmData.dmRecord.dmsn
-            };
-            $log.info('params: ' + params);
-            this.dmProcessService.unlockDocument(params, cleanup);
-            this.updateLockStatus(0, false);
-        }
-    }
-
     onNotificationArrived(data: RecordLockStatusDTO, setScreenViewOnlyMethod: Function): void {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.domain.screenViewOnly = true;
@@ -1451,7 +1373,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.domain.lockedByOther) {
             return true;
         }
-        if (this.domain.sName.indexOf('.dmlist') > -1) {
+        if (this.domain.sName?.indexOf('.dmlist') > -1) {
             return true;
         }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
@@ -1489,7 +1411,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.domain.lockedByOther) {
             return true;
         }
-        if (this.domain.sName.indexOf('.dmlist') > -1) {
+        if (this.domain.sName?.indexOf('.dmlist') > -1) {
             return true;
         }
         if (!this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
@@ -1636,7 +1558,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.domain.lockedByOther) {
             return true;
         }
-        if (this.domain.sName.indexOf('.dmlist') > -1) {
+        if (this.domain.sName?.indexOf('.dmlist') > -1) {
             return true;
         }
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {

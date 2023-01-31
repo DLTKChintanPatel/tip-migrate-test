@@ -1,3 +1,4 @@
+import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -11,6 +12,8 @@ import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
+import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -36,11 +39,15 @@ export type DocumentStoredAsType = "P" | "S";
 export class DmProcessCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     pwAdmin: DmPwadmin;
+    goToApprovals: boolean;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        if (!this.domain.startMs) {
+            this.domain.startMs = tipSharedService.dataService.getStartMs();
+        }
 
     }
 
@@ -123,5 +130,86 @@ export class DmProcessCommonController extends BaseComponentController {
             .then(element => {
                 element.showInfoDrilldown(caption, params);
             })
+    }
+
+    listGridSelect(rowData: DmDocument, nav: boolean, override: boolean, ignoreRowDataUse = false): void {
+        $log.info('listGridSelect', rowData);
+        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
+            this.unlockDm();
+            let self = this;
+            if (!ignoreRowDataUse) {
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().indexOf(rowData);
+                }
+                self.domain.setSelectedListRow(rowData);
+            }
+            self.domain.clearDmData();
+
+            let request: DmRecordGetRequestDTO = {
+                "dmsn":         rowData.dmsn,
+                "rowBu":        rowData.businessUnit,
+                "businessUnit": self.userData.businessUnit,
+                "loginId":      self.userData.loginId,
+                "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
+            };
+            this.dmProcessService.getDmRecord(request)
+                .subscribe(data => {
+                    if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
+                        this.showWarningMessage(data.message);
+                        this.uiRouter.stateService.go('app.dashboard');
+                        return;
+                    } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
+                        if (data.messageType === 'INFO') {
+                            this.domain.screenViewOnly = true;
+                            this.showWarningMessage(data.message);
+                        } else {
+                            this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
+                        }
+                        self.domain.setDmData(data);
+                        if (nav) {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        }
+                        if (this.goToApprovals) {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                        } else {
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        }
+                    }
+                });
+        } else if (rowData && nav && this.domain.dmData.dmRecord) {
+            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+        }
+    }
+
+    unlockDm(): void {
+        //use copy data to ensure that the old record gets unlocked when creating new
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly) {
+            let request: DmRecordGetRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "dmsn":         this.domain.copyDmData.dmRecord.dmsn
+            };
+            this.dmProcessService.unlockDocument(request)
+                .subscribe(data => {
+                    if (data.message && data.message != 'Lock has been removed') {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            this.domain.lockedDmsn = 0;
+        }
+    }
+
+    unlockDocument(cleanup: boolean): void {
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+            let params: DmRecordGetRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "dmsn":         this.domain.dmData.dmRecord.dmsn
+            };
+            $log.info('params: ' + params);
+            this.dmProcessService.unlockDocument(params, cleanup);
+            this.updateLockStatus(0, false);
+        }
     }
 }

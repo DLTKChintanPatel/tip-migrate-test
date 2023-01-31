@@ -101,6 +101,7 @@ import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInve
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
+import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 
 
 
@@ -208,7 +209,8 @@ import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
     TmSkillLevelModule,
     AssetInventoryModule,
     IssuedToUpdateModule,
-    DmTypeModule
+    DmTypeModule,
+    DmProcessModule
   ],
   entryComponents: []
 })

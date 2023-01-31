@@ -18,8 +18,10 @@ import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocume
 import { ExtendedDmData } from "./dmProcessCommon.controller";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "LANGUAGE_READY"
+                            | "SEND_QB_PREP" | "PREP_QUERYBUILDER";
 
 
 @Injectable({
@@ -62,6 +64,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     deleteDisable: boolean;
     sName: string;
     recordLockStatusMessage: string;
+    startMs: number;
+    qfQuery: QueryBuilderQueryType;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -70,6 +74,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    isFromUIConfiguration: any;
     
     constructor() {
         super();
@@ -259,6 +264,22 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     setSelectedListRow(selectedListRow): void {
         this.selectedListRow = selectedListRow;
+    }
+
+    setCurrentRecordIndex(index: number): void {
+        this.currentDmRecordIndex = index;
+    }
+
+    getCurrentRecordIndex(index: number): number {
+        return this.currentDmRecordIndex;
+    }
+
+    getOriginalGridData(): DmDocument[] {
+        return this.dmResults;
+    }
+
+    setGridSetting(): any {
+        return this.gridSettings;
     }
 
     getMemoText(keyString: string): any {

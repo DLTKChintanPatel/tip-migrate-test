@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="dmProcessPageContainer">
     <div class="page-bar">
         <ul class="page-breadcrumb">
@@ -74,38 +75,38 @@
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="dmList" role="presentation" uiSref-active="active">
+            <li id="dmList" role="presentation" uiSrefActive="active">
                 <a id="tab_1" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmlist"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="dmEvaluation" role="presentation" uiSref-active="active" *ngIf="userData.menuAccessMap.DMtsEvaluation659">
+            <li id="dmEvaluation" role="presentation" uiSrefActive="active" *ngIf="userData.menuAccessMap.DMtsEvaluation659">
                 <a id="tab_2" [attr.title]="vari[0].EVALUATION" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmparentdocument"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].EVALUATION}}
                 </a>
             </li>
-            <li id="dmApprovals" role="presentation" uiSref-active="active" *ngIf="userData.menuAccessMap.DMtsApprovals659">
+            <li id="dmApprovals" role="presentation" uiSrefActive="active" *ngIf="userData.menuAccessMap.DMtsApprovals659">
                 <a id="tab_3" [attr.title]="vari[0].APPROVALS" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmapprovals"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].APPROVALS}}
                 </a>
             </li>
-            <li id="dmRelease" role="presentation" uiSref-active="active" *ngIf="userData.menuAccessMap.DMtsRelease659">
+            <li id="dmRelease" role="presentation" uiSrefActive="active" *ngIf="userData.menuAccessMap.DMtsRelease659">
                 <a id="tab_4" [attr.title]="vari[0].RELEASE" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmrelease"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].RELEASE}}
                 </a>
             </li>
-            <li id="dmReleasedDocument" role="presentation" uiSref-active="active">
+            <li id="dmReleasedDocument" role="presentation" uiSrefActive="active">
                 <a id="tab_5" [attr.title]="vari[0].RELEASED_DOCUMENT" class="inner_tab wrap-lablel"
                     uiSref="app.documentmanagement.dmprocess.dmreleaseddocument" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].RELEASED_DOCUMENT }}
                 </a>
             </li>
-            <li id="dmActionHistory" role="presentation" uiSref-active="active">
+            <li id="dmActionHistory" role="presentation" uiSrefActive="active">
                 <a id="tab_8" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmactionhistory"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
