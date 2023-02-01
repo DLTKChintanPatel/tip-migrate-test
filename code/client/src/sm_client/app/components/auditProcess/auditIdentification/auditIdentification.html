@@ -69,7 +69,11 @@
                                     [results]="partGroupListData"
                                     [stateGenericName]="partGroupListGenericName"
                                     [gridHelper]="partGroupListGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="vari[0]"
+                                    [templates]="[{
+                                        templateName: 'revisedByViewTemplate',
+                                        template: revisedByViewTemplate
+                                    }]">
                                 </tip-grid-angular>
                             </div>
                         </div>
@@ -102,7 +106,11 @@
                                     [results]="processCodeListData"
                                     [stateGenericName]="processCodeListGenericName"
                                     [gridHelper]="processCodeListGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="vari[0]"
+                                    [templates]="[{
+                                        templateName: 'revisedByViewTemplate',
+                                        template: revisedByViewTemplate
+                                    }]">
                                 </tip-grid-angular>
                             </div>
                         </div>
@@ -135,7 +143,11 @@
                                     [results]="commodityCodeListData"
                                     [stateGenericName]="commodityCodeListGenericName"
                                     [gridHelper]="commodityCodeListGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="vari[0]"
+                                    [templates]="[{
+                                        templateName: 'revisedByViewTemplate',
+                                        template: revisedByViewTemplate
+                                    }]">
                                 </tip-grid-angular>
                             </div>
                         </div>
@@ -168,7 +180,11 @@
                                     [results]="partNumberListData"
                                     [stateGenericName]="partNumberListGenericName"
                                     [gridHelper]="partNumberListGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="vari[0]"
+                                    [templates]="[{
+                                        templateName: 'revisedByViewTemplate',
+                                        template: revisedByViewTemplate
+                                    }]">
                                 </tip-grid-angular>
                             </div>
                         </div>
@@ -336,6 +352,14 @@
         </div>
     </div>
 </div>
+
+<ng-template #revisedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" 
+            (click)="viewInfoDrillDown(options.value, vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+    </div>
+</ng-template>
 
 <!-- MemoText Find Form -->
 <tip-memo-text-find-form [lang]='vari[0]' [moduleType]="'AM'" *ngIf="memoTextFindForm.componentLoaded" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>

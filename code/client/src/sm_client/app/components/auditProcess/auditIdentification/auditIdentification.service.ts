@@ -132,12 +132,7 @@ export class AuditIdentificationService {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
-                "cellTemplate": (container, options) => {
-                    // if (options.data.whoModified) {
-                    //     container.append(`${options.data.whoModified} `);
-                    //     container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownProcessCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
-                    // }
-                }
+                "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
@@ -170,12 +165,7 @@ export class AuditIdentificationService {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
-                "cellTemplate": (container, options) => {
-                    // if (options.data.whoModified) {
-                    //     container.append(`${options.data.whoModified} `);
-                    //     container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCommodityCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
-                    // }
-                }
+                "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
@@ -208,12 +198,7 @@ export class AuditIdentificationService {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
-                "cellTemplate": (container, options) => {
-                    // if (options.data.whoModified) { TODO:
-                    //     container.append(`${options.data.whoModified} `);
-                    //     container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPartGroupRevisedBy(${options.rowIndex})"></i>`)($scope));
-                    // }
-                }
+                "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
@@ -246,12 +231,7 @@ export class AuditIdentificationService {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
-                "cellTemplate": (container, options) => {
-                    // if (options.data.whoModified) { TODO:
-                    //     container.append(`${options.data.whoModified} `);
-                    //     container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPartNumberRevisedBy(${options.rowIndex})"></i>`)($scope));
-                    // }
-                }
+                "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
@@ -326,9 +306,9 @@ export class AuditIdentificationService {
                 "alignment":    'center',
                 "dataField":    'amResult.pfCode',
                 "caption":      lang.PASS_OR_FAIL,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.amResult.pfCode ? options.data.amResult.pfCode : "";
-                },
+                // "cellTemplate": function (container, options) { TODO:
+                //     container[0].innerText = options.data.amResult.pfCode ? options.data.amResult.pfCode : "";
+                // },
             },
             {
                 "allowEditing":       false,
