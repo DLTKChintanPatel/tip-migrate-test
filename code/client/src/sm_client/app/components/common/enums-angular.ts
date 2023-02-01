@@ -972,6 +972,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   CUSTOM_DATA_CALC_GRID_CONTAINER = "opCodeCustomDataCalcGridContainer",
   CUSTOM_DATA_CALC_GENERIC_NAME = "opCodeCustomDataCalcGenericName",
+  RECORD_TOOL_USAGE_GRID_GENERIC_NAME = "recordToolUsageGridContainer",
+  RECORD_TOOL_USAGE_GRID_CONTAINER = "recordToolUsageGridGenericNam",
+
 }
 
 

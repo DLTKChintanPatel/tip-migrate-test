@@ -1,15 +1,37 @@
 // LINT_TAG 779276B6571385CDB0352C2076CC8B523DB42F5D4573EBA10947B9E72F72EA2A
 'use strict';
+import { Injectable } from '@angular/core';
+@Injectable({
+    providedIn: "root"
+})
 
-const AP = new WeakMap();
-
-class RecordToolUsageDomain {
+export class RecordToolUsageDomain implements DomainInterface{
+    recordToolEdited: Boolean;
+    originalGridData: any[];
+    currentRecordIndex: number;
+    currentSelectedRecord: any;
+    workOrder: string;
+    stepOrder: number;
+    subStepOrder: number;
+    toolNumber: string;
+    operationCode: string;
+    oldWorkOrder: string;
+    workOrderMRUValues: string[];
+    businessUnit: string;
+    
     constructor() {
         this.clear();
     }
 
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
+    }
+
     clear() {
-        AP.set(this, {});
         this.recordToolEdited = false;
         this.originalGridData = [];
         this.currentRecordIndex = 0;
@@ -31,10 +53,4 @@ class RecordToolUsageDomain {
         this.subStepOrder = null;
         this.toolNumber = null;
     }
-
-    static factory() {
-        return new RecordToolUsageDomain();
-    }
 }
-
-export default RecordToolUsageDomain;

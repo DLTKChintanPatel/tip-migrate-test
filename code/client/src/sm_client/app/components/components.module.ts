@@ -103,6 +103,7 @@ import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedT
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
+import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
 
 
 @NgModule({
@@ -212,6 +213,8 @@ import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCo
     DmTypeModule,
     GageRRModule,
      OperationCodeModule,
+    IssuedToUpdateModule,
+    RecordToolUsageModule
   ],
   entryComponents: []
 })

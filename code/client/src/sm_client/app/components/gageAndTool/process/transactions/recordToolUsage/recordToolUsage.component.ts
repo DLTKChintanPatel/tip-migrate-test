@@ -1,66 +1,104 @@
 // LINT_TAG 6C4699CC0E4F1CF65AC3F90F97BA3BCB1D2BB411402318D6A851F4B243628794
 'use strict';
-import $log from 'hlog';
-import ComponentController from '../../../../components.controller';
-import GridController from '../../../../../components/grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring
-} from '../../../../../components/grid/grid.controller';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { RecordToolUsageService } from './recordToolUsage.service';
+import { RecordToolUsageDomain } from './recordToolUsage.domain';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { StepOrderFindFormComponent, StepOrderFindFormEventType } from "../../../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { GOperation } from '../../../../../common/dataservice/domain/gOperation.model';
+import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
+import { listNullOrEmpty } from '../../../../../utils/listUtils';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { WorkOrderRequestDTO } from '../../../../../common/dataservice/dto/workOrderRequestDTO.model';
+import { SaveUpdateRecordToolUsagesRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
-import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openStepOrderFindForm } from '../../../../common/stepOrderFindForm/stepOrderFindForm.controller';
-import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
+@Component({
+	selector: 'record-tool-usage',
+	templateUrl: './recordToolUsage.html'
+})
 
-class RecordToolUsageController extends ComponentController {
-    constructor(recordToolUsageService, dataService, $state, recordToolUsageDomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
-        super('recordToolUsage', dataService, $state, $q, $scope);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.$compile = $compile;
-        this.$timeout = $timeout;
+export class RecordToolUsage extends BaseComponentController implements OnInit, OnDestroy{
+    recordToolUsageService: RecordToolUsageService;
+    domain: RecordToolUsageDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    dataService: DataService;
+    vari: any[];
+    recordToolUsageGridContainer: string;
+	recordToolUsageGridGenericName: string;
+    isCreatingNewRecordTool: Boolean;
+    selectMultipleRecordTool: Boolean;
+    recordToolIsScreenReadOnly: Boolean;
+    disableDeleteButton: Boolean;
+    gridData: any[];
+    selectedRecordTool: any;
+    selectedRecordToolOriginalData: any;
+    findFormLoaded: any;
+    gridAssetList: string[];
+    recordToolUsageGridConfig: TipGridConfig<any>;
+    recordToolUsageGridHelper: GridHelper;
+    lookupParams: any = {};
+
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
+    @ViewChild(StepOrderFindFormComponent) stepOrderFindFormComponent: StepOrderFindFormComponent;
+    @ViewChild(GridComponent) recordToolUsageDataGrid: GridComponent;
+
+    constructor(recordToolUsageService: RecordToolUsageService, dataService: DataService, recordToolUsageDomain: RecordToolUsageDomain, 
+        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("recordToolUsage", dataService, uiRouter, recordToolUsageDomain, tipSharedService);
+        this.domain = recordToolUsageDomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.recordToolUsageService = recordToolUsageService;
-        let self = this;
-        this.vari = this.dataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage(this.$timeout);
-        }
+        this.recordToolUsageGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RECORD_TOOL_USAGE_GRID_CONTAINER;
+        this.recordToolUsageGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RECORD_TOOL_USAGE_GRID_GENERIC_NAME;
+        this.userData = this.dataService.getUser().getUserData();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
         this.gridData = [];
         this.isCreatingNewRecordTool = false;
-        this.domain = recordToolUsageDomain;
+        
         this.domain.clear();
         this.domain.recordToolEdited = false;
         this.selectedRecordTool = {};
         this.selectMultipleRecordTool = false;
-        this.gridContainer = this.enums.RECORD_TOOL_USAGE_GRID_CONTAINER;
-        this.gridGenericName = this.enums.RECORD_TOOL_USAGE_GRID_GENERIC_NAME;
+        
         this.domain.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
         this.findFormLoaded = {};
-        this.watchGtData();
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', () => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup('tip:logout');
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-        this.userData = this.dataService.getUser().getUserData();
+        //this.watchGtData();
+        
         this.setRecordToolTabAccess();
+    }
+
+    ngAfterViewInit() {
+        this.recordToolUsageGridHelper = new GridHelper(this.dataService, this.recordToolUsageGridContainer, 
+            this.recordToolUsageGridGenericName, this.getGridInstance());
         this.loadGridData();
     }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getGridInstance() {
+		return this.recordToolUsageDataGrid.getGridInstance();
+	}
 
     setRecordToolTabAccess() {
         if (this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 &&
@@ -72,13 +110,13 @@ class RecordToolUsageController extends ComponentController {
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
+        this.recordToolUsageGridConfig = this.getGridConfig();
         this.gridData = [];
     }
 
     getGridConfig() {
         let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.recordToolUsageGridContainer);
         gridConfig.columns = self.recordToolUsageService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -87,18 +125,14 @@ class RecordToolUsageController extends ComponentController {
             'allowUpdating': true,
         };
 
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
-
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            console.info('onContentReady', e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRecordTool;
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    $log.info('Selecting First Row');
-                    e.component.selectRowsByIndexes(0);
+                if (keys.length == 0 && (isObjectNullOrEmpty(lastSelectedRow))) {
+                    console.info('Selecting First Row');
+                    e.component.selectRowsByIndexes([0]);
                     self.selectedRecordTool = e.component.getSelectedRowsData()[0];
                 } else {
                     e.component.selectRows(self.selectedRecordTool, false);
@@ -123,119 +157,60 @@ class RecordToolUsageController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            console.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(self.selectedRecordTool, false);
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            console.info('onEditingStart', e);
             if (self.domain.recordToolEdited == false) {
-                self.selectedRecordToolOriginalData = angular.copy(self.selectedRecordTool);
+                self.selectedRecordToolOriginalData = { ...self.selectedRecordTool};
             }
             if (self.domain.recordToolEdited == true && self.selectedRecordTool != e.data) {
                 e.cancel = true;
             }
         };
 
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'toolNumber') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.toolNumber) {
-                            container.append(`${options.data.toolNumber} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        if (!self.recordToolIsScreenReadOnly) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
-                        }
-                    };
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":     options.data.toolNumber,
-                                "inputAttr": {
-                                    'style': "text-transform: uppercase"
-                                },
-                                "onValueChanged": (e) => {
-                                    self.updateAssetList();
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    self.domain.recordToolEdited = true;
-                                }
-                            });
-                        if (!self.recordToolIsScreenReadOnly) {
-                            let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})">`;
-                            template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
-                        }
-                    };
-                }
-            });
-        };
-
-        gridConfig.onEditorPreparing = (e) => {
-            // if (e.dataField == 'toolNumber') {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.toolNumber = args.value.toUpperCase();
-            //         self.domain.recordToolEdited = true;
-            //     };
-            // }
-        };
-
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfig, self.vari[0]);
-        };
-
         return gridConfig;
     }
 
-    openGridAssetNumberFindForm(index) {
+    onToolNumValueChanged(e: ValueChangedEvent) {
+        this.updateAssetList();
+        this.domain.recordToolEdited = true;
+    }
+
+    openGridAssetNumberFindForm(index: number) {
         if (!this.recordToolIsScreenReadOnly) {
-            let datagrid = getGridInstance(this.gridContainer);
+            let datagrid = this.getGridInstance();
             let record = datagrid.getKeyByRowIndex(index);
             if (!(this.domain.recordToolEdited && record != this.selectedRecordTool)) {
-                angular.element('#assetNumberQuery').modal('show');
-                openAssetNumberFindForm(this, false);
+                this.assetNumberFindFormComponent.showFindForm();
             }
+        }
+    }
+
+    assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
+        this.updateAssetList();
+        if (rows && rows.selectedRows[0].toolNum) {
+            this.selectedRecordTool.toolNumber = rows.selectedRows[0].toolNum;
+            this.selectedRecordTool.description = rows.selectedRows[0].toolNumDesc;
+            this.domain.recordToolEdited = true;
         }
     }
 
     openWorkOrderFindForm() {
         if (!this.recordToolIsScreenReadOnly) {
-            angular.element('#WorkOrderFind').modal('show');
-            openWorkOrderFindForm(this);
+            this.workOrderFindFormComponent.showFindForm();
             if (this.domain.workOrder != this.domain.oldWorkOrder) {
                 this.domain.workOrderChanged();
             }
         }
     }
 
-    selectWorkOrderFind(data) {
-        this.domain.workOrder = data.workOrder;
-        angular.element('#WorkOrderFind').modal('hide');
-    }
-
-    assetNumberFindFormGridClickOK(selectedRows) {
-        this.updateAssetList();
-        if (selectedRows && selectedRows[0].toolNum) {
-            this.selectedRecordTool.toolNumber = selectedRows[0].toolNum;
-            this.selectedRecordTool.description = selectedRows[0].toolNumDesc;
-            this.domain.recordToolEdited = true;
-        }
-
-        angular.element('#assetNumberQuery').modal('hide');
+    workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
+        this.domain.workOrder = rowData.workOrder;
     }
 
     updateAssetList() {
@@ -245,7 +220,6 @@ class RecordToolUsageController extends ComponentController {
     addRecordTool() {
         this.isCreatingNewRecordTool = true;
         this.domain.recordToolEdited = true;
-        let self = this;
         let newRecordTool = {
             "toolNumber":  null,
             "description": null
@@ -253,8 +227,8 @@ class RecordToolUsageController extends ComponentController {
         this.gridData.push(newRecordTool);
         this.selectedRecordTool = newRecordTool;
         let index = 0;
-        let dataGrid = getGridInstance(this.gridContainer);
-        dataGrid.selectRowsByIndexes(index);
+        let dataGrid = this.getGridInstance();
+        dataGrid.selectRowsByIndexes([index]);
         this.openGridAssetNumberFindForm(index);
     }
 
@@ -280,7 +254,7 @@ class RecordToolUsageController extends ComponentController {
                 if (this.domain.workOrder) {
                     this.dataService.addMRUEntry('workOrderMRU', this.domain.workOrder);
                 }
-                let params = {
+                let params: SaveUpdateRecordToolUsagesRequestDTO = {
                     "workOrder":     this.domain.workOrder,
                     "operationCode": this.domain.operationCode,
                     "stepOrder":     this.domain.stepOrder,
@@ -300,9 +274,9 @@ class RecordToolUsageController extends ComponentController {
     }
 
     saveRecordTool(params) {
-        this.dataService.saveOrUpdateRecordToolUsages(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+        this.recordToolUsageService.saveOrUpdateRecordToolUsages(params).subscribe(data => {
+            if (data && data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.removeFromRecordToolGrid();
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.domain.recordToolEdited = false;
@@ -344,19 +318,22 @@ class RecordToolUsageController extends ComponentController {
                 let warningMessage = this.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.openOperationFind();
+                this.openOperationFindForm();
             }
         }
     }
 
-    openOperationFind () {
-        let findFormParams = {};
-        findFormParams.unsetAll = true;
-        findFormParams.filterOpcodeFindForm = "T";
-        findFormParams.workOrder = this.domain.workOrder;
+    openOperationFindForm() {
+        this.lookupParams.unsetAll = true;
+        this.lookupParams.filterOpcodeFindForm = "T";
+        this.lookupParams.workOrder = this.domain.workOrder;
+        this.operationFindFormComponent.showFindForm(false);
+    }
 
-        openOperationFindForm( this, findFormParams);
-        angular.element( '#OperationFind' ).modal( 'show' );
+    operationFindFormGridClickOk(rowData: GOperation) {
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
+            this.domain.operationCode = rowData[0].operationCode;
+        }
     }
 
     openStepSubStepFindForm() {
@@ -370,41 +347,29 @@ class RecordToolUsageController extends ComponentController {
         }
     }
 
-    openStepOrderFindForm() {
+    openStepOrderFindForm(): void {
         if (!this.recordToolIsScreenReadOnly) {
-            this.findFormLoaded.stepOrder = true;
-            let workOrder = this.domain.workOrder;
-            let operationCode = this.domain.operationCode;
-            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                openStepOrderFindForm(this, workOrder, operationCode);
-            }, 0);
+            this.stepOrderFindFormComponent.showFindForm(this.domain.workOrder, this.domain.operationCode);
         }
     }
 
-    stepOrderFindFormGridClickOK(selectedRow) {
-        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+    stepOrderFindFormGridClickOK(selectedRow: StepOrderFindFormEventType): void {
+        if (!listNullOrEmpty(selectedRow) && selectedRow[0].workOrder) {
             this.domain.stepOrder = selectedRow[0].stepOrder;
             this.domain.operationCode = selectedRow[0].operationCode;
             this.domain.subStepOrder = selectedRow[0].stepOrderSub;
         }
     }
 
-    selectOperationFind ( rowData ) {
-        angular.element( '#OperationFind' ).modal( 'hide' );
-        if (rowData && rowData.length > 0) {
-            this.domain.operationCode = rowData[0].operationCode;
-        }
-    }
-
     validateWorkOrder() {
         if (this.domain.workOrder && this.domain.workOrder != this.domain.oldWorkOrder) {
-            let params = {
+            let params: WorkOrderRequestDTO = {
                 "workOrder":    this.domain.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getWorkOrder(params).then(data => {
-                if (data.data.message) {
-                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+            this.recordToolUsageService.getWorkOrder(params).subscribe(data => {
+                if (data && data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     let shouldUpdateWorkOrder = false;
                     this.domain.workOrderChanged(shouldUpdateWorkOrder);
@@ -417,15 +382,15 @@ class RecordToolUsageController extends ComponentController {
         }
     }
 
-    watchGtData() {
-        this.scope.$watch(() => {
-            return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
-        }, (newValue, oldValue) => {
-            if (newValue != oldValue) {
-                this.clear();
-            }
-        });
-    }
+    //watchGtData() {
+    //    this.scope.$watch(() => {
+    //        return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+    //    }, (newValue, oldValue) => {
+    //        if (newValue != oldValue) {
+    //            this.clear();
+    //        }
+    //    });
+    //}
 
     clear() {
         this.domain.clear();
@@ -433,5 +398,3 @@ class RecordToolUsageController extends ComponentController {
         this.selectedRecordTool = {};
     }
 }
-
-export default RecordToolUsageController;
