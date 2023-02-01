@@ -17,6 +17,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
 
 @Component({
 	selector: 'ip-type-parmas-list',
@@ -26,20 +27,17 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     ipTypeParamsService: IpTypeParamsService;
     ipTypeParamsListGridContainer: string;
     ipTypeParamsListGenericName: string;
-    ipTypeParamsGridData: any[];
-    ipTypeParamsGridDataSource: TipGridDataSource<any>;
+    ipTypeParamsGridData: IpType[];
+    ipTypeParamsGridDataSource: TipGridDataSource<IpType>;
     domain: IpTypeParamsDomain;
-    ipTypeParamsListCurrentGridConfig: TipGridConfig<any>;
     ipTypeParamsGridHelper: GridHelper;
     dataService: DataService;
     uiRouter: UIRouter;
-    userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ipTypeParamsList: any;
     gridCanEdit: boolean;
     qyeryButton: boolean;
-    ipTypeParamsListGridConfig: any;
+    ipTypeParamsListGridConfig: TipGridConfig<IpType>;
     firstLoad: boolean;
 
 
@@ -188,28 +186,5 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
     navigateToActivationPage() {
         this.uiRouter.stateService.go( 'app.iptypeparams.iptypeparamsactivation' );
-    }
-
-    clearGridSelection() {
-        this.domain.currentIpTypeParamsRecordIndex = -1;
-        this.domain.setSelectedListRow(null);
-        let dataGrid = this.domain.dataGrid.getGridInstance();
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
-        }
-    }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-        if (this.domain.currentIpTypeParamsRecordIndex == -1) {
-            if (this.domain.currentGridResults.length > 0) {
-                this.domain.currentIpTypeParamsRecordIndex = 0;
-                this.domain.setSelectedListRow(this.domain.currentGridResults[0]);
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
     }
 }

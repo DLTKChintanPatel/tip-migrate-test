@@ -1,4 +1,4 @@
-// LINT_TAG 97181DCE5C05B23553C06E9BAD4B38E6917B9086A2300FD6C70D8AB78BCC503B
+// LINT_TAG 3D381C44AC153BA2EA2C3BBE18E926D74216FBDBB9F4D384FB01EAD856C60221
 // 'use strict';
 // import angular from 'angular';
 // import 'angular-ui-router';
@@ -35,15 +35,15 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import specificCriteriaDetailService from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.svc';
 // merged in from .component.js
-import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.controller';
-import template from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.html-modified.js';
+// import template from '../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.html';
+import { SpecificCriteriaFormViewService } from './../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.service';
+import { SpecificCriteriaFormView } from './../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 
 let specificCriteriaDetailComponent = function() {
     return {
-        template,
-        controller,
+        "template":         '<div></div>',    // Need to add template from SpecificCriteriaFormView when migrating to angular
+        SpecificCriteriaFormView,
         "restrict":         'E',
         "controllerAs":     'vm',
         "scope":            {},
@@ -64,6 +64,6 @@ let specificCriteriaDetail = angular.module('workInstructionSpecCritDetail', [
             });
     })
     .directive('workinstructionspeccritdetail', specificCriteriaDetailComponent)
-    .factory('specificCriteriaDetailService', specificCriteriaDetailService.factory);
+    .factory('specificCriteriaDetailService', SpecificCriteriaFormViewService.factory);
 
 export default specificCriteriaDetail;

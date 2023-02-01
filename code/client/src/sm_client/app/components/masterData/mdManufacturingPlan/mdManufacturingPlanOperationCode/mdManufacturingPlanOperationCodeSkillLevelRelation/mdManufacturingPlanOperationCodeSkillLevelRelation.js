@@ -10,8 +10,8 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import 'angular-ui-sortable';
 import grid from '../../../../grid/grid';
 import inspectionSkillLevelFindForm from '../../../../common/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm';
-import operationCodeSkillLevelRelationComponent from '../../../../codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component';
-import operationCodeSkillLevelRelationService from '../../../../codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.svc';
+import operationCodeSkillLevelRelationComponent from '../../../../codeMaintenance/operationCodeOld/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component';
+import operationCodeSkillLevelRelationService from '../../../../codeMaintenance/operationCodeOld/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.svc';
 
 let mdManufacturignPlanOperationCodeSkillLevelRelation = angular.module('mdManufacturignPlanOperationCodeSkillLevelRelation', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable',
