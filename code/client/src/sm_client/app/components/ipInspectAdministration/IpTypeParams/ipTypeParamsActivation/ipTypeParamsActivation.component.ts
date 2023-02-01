@@ -7,7 +7,7 @@ import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { DropDownObjectType } from 'src/sm_client/app/types/utils';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
@@ -16,13 +16,11 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
   })
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
-    prcOptions: any[];
-    nmpOptions: any[];
     findFormField: string;
     screenIsViewOnly: boolean;
     revisionDate: string;
     messageDialogBoxService: MessageDialogBoxService;
-    displayInspMenuItemsArray: DropDownObjectType[];
+    displayInspMenuItemsArray: BasicDropdownElement[];
 
     constructor(ipTypeParamsActivationService: IpTypeParamsActivationService, ipTypeParamsDomain: IpTypeParamsDomain, 
         ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {

@@ -344,5 +344,6 @@ export default angular.module('app.components', [
     //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
+    ipLotCertificationLetter.name,
 ])
     .controller('ComponentController', ComponentController);

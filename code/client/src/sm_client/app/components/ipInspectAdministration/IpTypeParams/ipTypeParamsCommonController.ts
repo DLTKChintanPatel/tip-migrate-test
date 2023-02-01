@@ -10,6 +10,8 @@ import { IpTypeParamsService } from './ipTypeParams.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
 
 //Place any required functionality for ipTypeParams state in IpTypeParamsController, not here.
 export class IpTypeParamsCommonController extends BaseComponentController {
@@ -40,8 +42,46 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         this.domain.deleteDisable = true;
     }
 
+    activate() {
+        super.activate();
+        if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService(dataService) {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
+
     isLanguageEdited() {
         return this.domain.localizationService?.edited;
+    }
+
+    showWarningMessage(message: string) {
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     setRecord ( record ) {

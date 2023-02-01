@@ -59,7 +59,7 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
         super.onDestroy();
     }
 
-    loadIpTypeReportMemoData(elementId, modelProperty, mtsn) {
+    loadIpTypeReportMemoData(elementId: string, modelProperty: string, mtsn: number) {
         if (this.domain.selectedListRow) {
             let memoTextReqDto: MemoRequestDTO = {
                 "moduleType":   "IP",
