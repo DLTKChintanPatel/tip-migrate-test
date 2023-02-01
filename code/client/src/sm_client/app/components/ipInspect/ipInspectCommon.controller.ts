@@ -33,7 +33,6 @@ import {IpSkipLot} from "../../common/dataservice/domain/ipSkipLot.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import {uiLayoutUtils} from "../../utils/uiLayoutUtils";
 import {CustomElementGetRequestDTO} from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import {DropDownObjectType} from "../../types/utils";
 import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
 import {ProcessFindFormComponent} from "../common/findFormAngular/processFindForm/processFindForm.component";
 import {PartNumberFindFormComponent} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -52,6 +51,7 @@ import {NcWorkFlowHoldStatusPromptComponent} from "../tipCommonComponents/nc-wor
 import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import {ItemMasterControlFindFormComponent} from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
 import {TipSfeClockComponent} from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -77,7 +77,7 @@ export class IpInspectCommonController extends BaseComponentController {
     iptypeSetFlag: boolean;
     createFail: boolean;
     tpTrans: any;
-    defaultIptype: DropDownObjectType[];
+    defaultIptype: BasicDropdownElement[];
     validatingSKillLevelValueSn:any;
     allCreateAttachmentBarSettings: TipAttachmentSettings[];
     ipType: any;

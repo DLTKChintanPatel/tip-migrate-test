@@ -30,7 +30,6 @@ import {InspectionCriteriaDTO} from "../../common/dataservice/dto/inspectionCrit
 import {InspectionSaveCritDTO} from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 import { IPInspectRecord } from '../../common/dataservice/dto/iPInspectRecord.model';
-import { DropDownObjectType } from '../../types/utils';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import {IpType} from "../../common/dataservice/domain/ipType.model";
@@ -51,6 +50,7 @@ import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFin
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -65,8 +65,8 @@ export type CreateTcModalRecord = {
 
 export interface IPInspectRecordExtended extends IPInspectRecord {
     priority?: string,
-    enums?: DropDownObjectType[],
-    enumTypes?: DropDownObjectType[]
+    enums?: BasicDropdownElement[],
+    enumTypes?: BasicDropdownElement[]
 }
 
 export type IpInspectRecordExtendExcludeKeys = 'ipRec';

@@ -14,7 +14,6 @@ import { AngularDataService } from '../../common/dataservice/angularDataService.
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from '../../common/stateInfoService/stateInfoService.service';
-import { DropDownObjectType } from '../../types/utils';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { IpTypeParamsDomain } from '../ipInspectAdministration/IpTypeParams/ipTypeParams.domain';
 import { GridComponent, getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../tipBasicComponents/grid/grid.component';

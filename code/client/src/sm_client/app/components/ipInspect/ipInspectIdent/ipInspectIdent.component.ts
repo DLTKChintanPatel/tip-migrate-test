@@ -51,7 +51,7 @@ import {FactoryFindFormComponent} from "../../common/findFormAngular/factoryFind
 import {IpInspectService} from "../ipInspect.service";
 import {openNcWorkflowHoldStatusPrompt} from "../../common/ncWorkFlowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller";
 import {TipAuditTrailComponent} from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { DropDownObjectType } from 'src/sm_client/app/types/utils';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IPInspectionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model';
 
 @Component({
@@ -65,7 +65,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     standardView: TipQaUiElement[] = [];
     receiving: boolean;
     updating: boolean;
-    defaultIptype:DropDownObjectType[];
+    defaultIptype:BasicDropdownElement[];
     goingToStateWithoutSaving:string;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
