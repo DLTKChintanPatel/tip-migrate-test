@@ -411,6 +411,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
+    scheduleTypeToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.enableDisableFrequencyFields();
+    }
+
     enableDisableFrequencyFields () {
         if ( this.domain.record.periodType == "N" ) {
             this.dateExpiresDisable = true;
@@ -418,31 +423,61 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.quantityTypeDisable = true;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
+            this.domain.record.dateExpires = null;
+            this.domain.record.quantity = null;
+            this.domain.record.quantityType = "";
+            this.domain.record.frequency = null;
+            this.domain.record.frequencyType = "";
         } else if ( this.domain.record.periodType == "S" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = true;
             this.quantityTypeDisable = true;
             this.frequencyDisable = false;
             this.frequencyTypeDisable = false;
+            this.domain.record.dateExpires = null;
+            this.domain.record.quantity = null;
+            this.domain.record.quantityType = "";
+            this.domain.record.frequency = null;
+            this.domain.record.frequencyType = "";
         } else if ( this.domain.record.periodType == "Q" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = false;
             this.quantityTypeDisable = false;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
+            this.domain.record.dateExpires = null;
+            this.domain.record.quantity = null;
+            this.domain.record.quantityType = "";
+            this.domain.record.frequency = null;
+            this.domain.record.frequencyType = "";
         } else if ( this.domain.record.periodType == "E" ) {
             this.dateExpiresDisable = false;
             this.quantityDisable = false;
             this.quantityTypeDisable = false;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
+            this.domain.record.dateExpires = null;
+            this.domain.record.quantity = null;
+            this.domain.record.quantityType = "";
+            this.domain.record.frequency = null;
+            this.domain.record.frequencyType = "";
         }
+    }
+
+    measurementReqToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.enableDisableMeasurmentReq();
     }
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.domain.record.measurementType == 'A';
         this.domain.record.measurementReq = this.domain.record.measurementType == 'A' ? "F" : this.domain.record.measurementReq;
         this.defaultPreloadDataCaptureInfo();
+    }
+
+    measurementRequiredToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.changeMeasurementReq();
     }
 
     changeMeasurementReq () {
@@ -494,10 +529,20 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         } );
     }
 
+    classificationCodeToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.classCodeChanged();
+    }
+
     classCodeChanged () {
         if ( this.domain.record.planCode == "1916" ) {
             this.dependentListPopulateDefault();
         }
+    }
+
+    methodToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.methodChanged();
     }
 
     methodChanged () {
@@ -517,11 +562,6 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         let sampMethod = this.domain.ipSetup.sampMthdDflt ? this.domain.ipSetup.sampMthdDflt : "";
         $log.info( "resetMethod: ", sampMethod );
         this.domain.record.planCode = sampMethod;
-    }
-
-    inspectLevelChanged () {
-        $log.info( "inspectLevelChanged" );
-        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     dependentListPopulateDefault () {
@@ -607,6 +647,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         } else if ( this.domain.record.measurementType == "V" ) {
             this.domain.record.preloadQtyType = "M";
         }
+    }
+
+    requiredAssetToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.handleRequiredToolChanged();
     }
 
     handleRequiredToolChanged () {
@@ -769,10 +814,15 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
-    resetMachineData(rec) {
+    resetMachineData(rec: IpCriteria) {
         rec.machineDataTestName = null;
         rec.machineDataRetrievalMethod = "S";
         rec.machineDataDeviceId = null;
+    }
+
+    toleranceTypeToggle() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.handleTolearenceTypeSelection();
     }
 
     handleTolearenceTypeSelection () {
@@ -1055,7 +1105,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     showInfoDrilldownFrom (spcCritSn: string) {
-        this.tipInfoDrilldownComponent.viewInfoDrilldown(spcCritSn, this.vari[0].SPC_CRITERIA, INFO_DRILLDOWN_TYPE.SPCCRITERIA);
+        this.tipInfoDrilldownComponent.viewInfoDrilldown(spcCritSn, this.vari[0].SPC_CRITERIA_SN, INFO_DRILLDOWN_TYPE.SPCCRITERIA);
     }
 
     requiredToolsListGridConfig() {
@@ -1403,7 +1453,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 "orderNumber":   "",
                 "operationCode": ""
             };
-            this.specificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).subscribe(data=>{
+            this.specificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
