@@ -9,7 +9,6 @@ import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.m
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import CmTypeDomain from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
@@ -607,10 +606,14 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.reasonForChangeCommentAttachSettings.attachmentGrp = this.cmRecord.reasonChangeAttachGrp;
     }
 
-    getReadOnlyCmRecordOnThisScreen(): CmRecord {
+    getReadOnlyCmRecordOnThisScreenOld(): CmRecord {
         let copiedCmRecord: CmRecord = {} as CmRecord;
         copyProperties(this.cmRecord, copiedCmRecord);
         return copiedCmRecord;
+    }
+
+    getReadOnlyCmRecordOnThisScreen() {
+        return lodash.cloneDeep(this.cmRecord);
     }
 
     saveData(userAcceptedAllWarnings?: boolean): void {
@@ -619,7 +622,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
 
         let cmRecordParams: CmCreateOrUpdateRequestDTO = {
-            "cmRecord":                   this.getReadOnlyCmRecordOnThisScreen(),
+            "cmRecord":                   this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
             "isCreating":                 this.domain.isCmCreating,
             "isUpdating":                 this.domain.isCmUpdating,
             "isDeleting":                 false,

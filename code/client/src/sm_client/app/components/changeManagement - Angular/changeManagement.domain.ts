@@ -131,17 +131,15 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     }
 
     clear () {
-        this.apqPwadmin = {};
-        this.apqData = {};
-        this.processEnabled = false;
-        this.userHasEditAccess = false;
-        this.subscribedRecords = [];
-        this.showDetail = false;
-        this.apqTaskPlanGridData = [];
-        this.allAttachmentBarSettings = [];
-        this.isCmCreating = false;
-        this.isCmUpdating = false;
-        this.processingGridDataEdited = false;
+        // this.cmPwadmin = {};
+        // this.cmData = {};
+        // this.processEnabled = false;
+        // this.userHasEditAccess = false;
+        // this.subscribedRecords = [];
+        // this.showDetail = false;
+        // this.apqTaskPlanGridData = [];
+        // this.allAttachmentBarSettings = [];
+        // this.processingGridDataEdited = false;
     }
 
     getProcessEnabled () {

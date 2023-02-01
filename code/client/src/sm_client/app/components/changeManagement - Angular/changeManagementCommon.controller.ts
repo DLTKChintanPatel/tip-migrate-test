@@ -19,7 +19,6 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { copyProperties, isNullOrEmpty } from "../../utils/objectUtils";
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
@@ -34,6 +33,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../commo
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
+import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domain";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -68,7 +68,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
-        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
     }
 
     onInit(): void {

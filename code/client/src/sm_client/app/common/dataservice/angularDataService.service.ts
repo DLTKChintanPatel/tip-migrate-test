@@ -6207,7 +6207,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     getCmTypesToCreate(params: BaseRequestDTO) {
-        return this.doPut<CmTypeListResponseDTO>('apq/getApqTypesToCreate', params);
+        return this.doPut<CmTypeListResponseDTO>('cm/getCmTypesToCreate', params);
     }
 
     deleteCm(params: CmDeleteRequestDTO) {

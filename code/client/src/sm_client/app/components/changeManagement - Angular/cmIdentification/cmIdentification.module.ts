@@ -53,7 +53,6 @@ import { cmIdentificationState } from "./cmIdentification.state";
         CmIdentificationComponent
     ],
     exports: [
-        CmIdentificationComponent
     ]
 })
 export class CmIdentificationModule {}

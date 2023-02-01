@@ -20,6 +20,7 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 @Component({
     selector: 'change-management',
     templateUrl: './changeManagement.html'
@@ -50,6 +51,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
             super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
+            this.domain.setUserData(this.userData);
         }
 
     ngOnInit(): void {
@@ -57,6 +59,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         if (this.isHeaderScreen()) {
             this.getCmAuxiliaryData(this.isComingFromDifferentScreen());
         }
+        this.cmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER;
+        this.cmTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME;
     }
 
     ngOnDestroy(): void {
@@ -64,8 +68,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     ngAfterViewInit(): void {
-        // this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
-        // this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
+        this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
+        this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
     }
 
     showAuditTrail() {
@@ -132,9 +136,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     createCmRecord() {
-        this.cmTypeListGridContainer = this.enums.SELECT_CM_TYPE_LIST_GRID_CONTAINER; //TO-DO Add in the TS Enums;
-        this.cmTypeListConfigGenericName = this.enums.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME;
-        this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
         this.changeManagementService.getCmTypesToCreate(this.userData.businessUnit).subscribe( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -156,7 +157,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     getCmTypeListGridConfig () : TipGridConfig<CmType> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.cmTypeListGridContainer);
+        let gridConfig: TipGridConfig<CmType> = GridComponent.getGridDefaultConfig(this.cmTypeListGridContainer);
         gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

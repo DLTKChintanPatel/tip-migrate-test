@@ -12,7 +12,6 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
-import { ChangeManagementDomain } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmListService } from "./cmList.svc";
@@ -21,6 +20,7 @@ import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { ChangeManagementDomain } from "../changeManagement.domain";
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;

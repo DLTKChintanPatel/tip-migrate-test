@@ -8,9 +8,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
-import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmIdentificationService } from "./cmIdentification.svc";
 import $log from 'hlog';
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -35,6 +33,9 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
+import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
 interface CmIdentificationApqRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -124,6 +125,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) { // , public cmTypeDomain: TempEmptyModel This needs to be added in Contructor. TO-Do
         super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService);
+
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("cmsn")) {
             let cmsn = url.searchParams.get("cmsn");
@@ -139,9 +141,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
-            this.domain.clear();
             this.cmRecord = {};
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
