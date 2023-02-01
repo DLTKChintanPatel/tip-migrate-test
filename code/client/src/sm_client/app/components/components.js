@@ -25,7 +25,7 @@ import './dashboard/dashboard';
 import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
-import './codeMaintenance/operationCode/operationCode';
+//import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
@@ -128,8 +128,7 @@ import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
-import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
-import './gageAndTool/process/gageRR/gageRR';
+//import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 // import './accessControl/acAdministration/acGeneral/motd/motd';
@@ -188,7 +187,7 @@ export default angular.module('app.components', [
     'app.traceableelementtransactions',
     'app.auditprocess',
     // 'app.auditscheduling',
-    'app.operationcode',
+    //'app.operationcode',
     'dashboard',
     'transfer',
     "app.suppliercategory",
@@ -300,13 +299,12 @@ export default angular.module('app.components', [
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
     // 'app.internalcustserialnumrel',
-    recordToolUsage.name,
+    //recordToolUsage.name,
     temperatureControlledMaterial.name,
-    recordToolUsage.name,
+    //recordToolUsage.name,
     //issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
-    "app.gagerr",
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,

@@ -1601,6 +1601,37 @@ import { DmLoadProcessedChildDocumentsResponseDTO } from './dto/dmLoadProcessedC
 import { DmRecordGetResponseDTO } from './dto/dmRecordGetResponseDTO.model';
 import { DmValidateFilesRequestDTO } from './dto/dmValidateFilesRequestDTO.model';
 import { DmCreateAttachmentWithoutContentDTO } from './dto/dmCreateAttachmentWithoutContentDTO.model';
+import { GageRRAnalysisQueryRequestDTO } from './dto/gageRRAnalysisQueryRequestDTO.model';
+import { GageRRAnalysisQueryResponseDTO } from './dto/GageRRAnalysisQueryResonseDTO.model';
+import { GageRRDetailsRequestDTO } from './dto/gageRRDetailsRequestDTO.model';
+import { GageRRDetailsResponseDTO } from './dto/gageRRDetailsResponseDTO.model';
+import { GtRRValuesDTO } from './dto/gtRRValuesDTO.model';
+import { AddOperationCodeToPlanRequestDTO } from './dto/addOperationCodeToPlanRequestDTO.model';
+import { OperationCodeAuditTrailRequestDTO } from './dto/operationCodeAuditTrailRequestDTO.model';
+import { AddOperationCodeToPlanResponseDTO } from './dto/addOperationCodeToPlanResponseDTO.model';
+import { OperationCodeAuditTrailResponseDTO } from './dto/operationCodeAuditTrailResponseDTO.model';
+import { CopyOperationCodeRequestDTO } from './dto/copyOperationCodeRequestDTO.model';
+import { SaveOperationCodeResponseDTO } from './dto/saveOperationCodeResponseDTO.model';
+import { SaveOperationCodeDataRequestDTO } from './dto/saveOperationCodeDataRequestDTO.model';
+import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from './dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
+import { RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO } from './dto/routeCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO.model';
+import { RouteCodeTemplateListUpdateDTO } from './dto/routeCodeTemplateListUpdateDTO.model';
+import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from './dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
+import { OpCriteriaReqToolListRequestDTO } from './dto/opCriteriaReqToolListRequestDTO.model';
+import { OpCriteriaReqToolListResponseDTO } from './dto/opCriteriaReqToolListResponseDTO.model';
+import { GetOperationTimeLapseRequestDTO } from './dto/getOperationTimeLapseRequestDTO.model';
+import { CreateOperationTimeLapseResponseDTO } from './dto/createOperationTimeLapseResponseDTO.model';
+import { OperationSkillAndDefectRelationRequestDTO } from './dto/operationSkillAndDefectRelationRequestDTO.model';
+import { OperationSkillRelationListResponseDTO } from './dto/operationSkillRelationListResponseDTO.model';
+import { ParentChileBuListResponseDTO } from './dto/parentChileBuListResponseDTO.model';
+import { CreateOperationTimeLapseRequestDTO } from './dto/createOperationTimeLapseRequestDTO.model';
+import { RoutingOpRequestDTO } from './dto/routingOpRequestDTO.model';
+import { RoutingOpResponseDTO } from './dto/routingOpResponseDTO.model';
+import { CustomElementCreateRequestDTO } from './dto/customElementCreateRequestDTO.model';
+import { MfgPlanApplyRoutingStepsRequestDTO } from './dto/mfgPlanApplyRoutingStepsRequestDTO.model';
+import { SavePlanApprovalCommentsRequestDTO } from './dto/savePlanApprovalCommentsRequestDTO.model';
+import { OperationDefectRelationListResponseDTO } from './dto/operationDefectRelationListResponseDTO.model';
+import { SaveUpdateRecordToolUsagesRequestDTO } from './dto/saveUpdateRecordToolUsagesRequestDTO.model';
 import { ChTypeSaveUpdateRequestDTO } from './dto/chTypeSaveUpdateRequestDTO.model';
 import { ChTypeSaveUpdateResponseDTO } from './dto/chTypeSaveUpdateResponseDTO.model';
 import { ChTypeToCaTypeListRequestDTO } from './dto/chTypeToCaTypeListRequestDTO.model';
@@ -1620,9 +1651,11 @@ export class AngularDataService {
     gridLayoutConfigCache: any = {};
     xhr: number;
     startMs: number;
+    customElementIdCache: any;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
+        this.customElementIdCache = {};
     }
 
     getBaseApiUrl() {
@@ -6756,6 +6789,98 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     loadGTask(params: GTaskLoadRequestDTO) {
         return this.doPut<GTaskLoadResponseDTO>('loadGTask', params);
+    }
+
+    getGageRrQueryResult(params: GageRRAnalysisQueryRequestDTO) {
+        return this.doPut<GageRRAnalysisQueryResponseDTO>('gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getGageRrDetailsResults(params: GageRRDetailsRequestDTO) {
+        return this.doPut<GageRRDetailsResponseDTO>('gt/getGageRrDetailsResults', params);
+    }
+
+    deleteGtRrRecord(params: GageRRDetailsRequestDTO) {
+        return this.doPut<SuccessDTO>('gt/deleteGtRrRecord', params);
+    }
+
+    saveGtRrValues(params: GtRRValuesDTO) {
+        return this.doPut<GtRRValuesDTO>('gt/saveGtRRValues', params);
+    }
+
+
+
+
+    addOperationCodeToPlan(params : AddOperationCodeToPlanRequestDTO) {
+        return this.doPut<AddOperationCodeToPlanResponseDTO>('gd/addOperationCodeToPlan', params);
+    }
+
+    getOperationCodeAuditTrail(params: OperationCodeAuditTrailRequestDTO){
+        return this.doPut<OperationCodeAuditTrailResponseDTO>('getOperationCodeAuditTrail', params);
+    }
+
+    copyOperationCode(params : CopyOperationCodeRequestDTO) {
+        return this.doPut<SaveOperationCodeResponseDTO>('copyOperationCode', params);
+    }
+
+    saveOrUpdateOperationCodeData(params : SaveOperationCodeDataRequestDTO) {
+        return this.doPut<SaveOperationCodeResponseDTO>('saveOrUpdateOperationCodeData', params);
+    }
+
+    getRouteCodeRemplateAndOpenWOWaitingOperationRouting(params : OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO) {
+        return this.doPut<RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO>('sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params);
+    }
+
+    updateRouteCodeTemplateList(params : RouteCodeTemplateListUpdateDTO) {
+        return this.doPut<RouteCodeTemplateListUpdateDTO>('sf/updateRouteCodeTemplateList', params);
+    }
+
+    updateOpenWOWithOperationRoutingRecords(params : OpenWOWithWaitingOperationRoutingRecordsUpdateDTO) {
+        return this.doPut<OpenWOWithWaitingOperationRoutingRecordsUpdateDTO>('sf/updateOpenWOWithOperationRoutingRecords', params);
+    }
+
+    getOpCriteriaReqToolList(params : OpCriteriaReqToolListRequestDTO) {
+        return this.doPut<OpCriteriaReqToolListResponseDTO>('op/getOpCriteriaReqToolList', params);
+    }
+
+    getOperationTimeLapseData(params : GetOperationTimeLapseRequestDTO) {
+        return this.doPut<CreateOperationTimeLapseResponseDTO>('dataCapture/getOperationTimeLapseList', params);
+    }
+
+    getOperationSkillRelationList(params : OperationSkillAndDefectRelationRequestDTO) {
+        return this.doPut<OperationSkillRelationListResponseDTO>('getOperationSkillRelationList', params);
+    }
+
+    getParentAndChildBuList(params: BaseRequestDTO) {
+        return this.doPut<ParentChileBuListResponseDTO>('getParentAndChildBuList', params);
+    }
+
+    clearCustomElementIdCacheEntry(params) {
+        let key = JSON.stringify(params);
+        delete this.customElementIdCache[key];
+    }
+
+    saveOperationTimeLapseData(params : CreateOperationTimeLapseRequestDTO) {
+        return this.doPut<CreateOperationTimeLapseResponseDTO>('dataCapture/createOrUpdateOperationTimeLapse', params);
+    }
+
+    getRoutingOpCodes(params : RoutingOpRequestDTO) {
+        return this.doPut<RoutingOpResponseDTO>('getRoutingOpCodes', params);
+    }
+
+    validateAssetNumberOrFamily(params : CustomElementCreateRequestDTO) {
+        return this.doPut<BaseDTO>('sn/dataCapture/validateAssetNumberOrFamily', params);
+    }
+
+    getOperationCodeByPlanAndOperation(params : MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/getOperationCodeByPlanAndOperation", params);
+    }
+
+    getOperationDefectRelationList(params : OperationSkillAndDefectRelationRequestDTO) {
+        return this.doPut<OperationDefectRelationListResponseDTO>('getOperationDefectRelationList', params);
+    }
+
+    saveOrUpdateRecordToolUsages(params: SaveUpdateRecordToolUsagesRequestDTO) {
+        return this.doPut<BaseDTO>('gt/saveOrUpdateRecordToolUsages', params);
     }
 
     getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO) {
