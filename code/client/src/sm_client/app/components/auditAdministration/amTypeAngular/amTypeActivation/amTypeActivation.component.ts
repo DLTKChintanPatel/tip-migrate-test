@@ -1,0 +1,51 @@
+'use strict';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AmTypeService } from './../amType.service';
+import { AmTypeDomain } from './../amType.domain';
+import { AmTypeCommonController } from './../amTypeComon.controller';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
+
+@Component({
+    selector: 'am-type-activation',
+    templateUrl: './amTypeActivation.html' 
+})
+export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
+    frequencyTypeList: string[];
+    templateFindFormDataField: string;
+    moduleType: string;
+
+    notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
+    @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(element: NotificationTemplateFindFormComponent) {
+        this.notificationTemplateFindForm.componentSetter(element);
+    }
+
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
+        super("amTypeActivation", domain, tipSharedService, amTypeService);
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.moduleType = "AM";
+        this.frequencyTypeList = [ 'D', 'W', 'M', 'Y' ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openNotificationTemplateFindForm(dataField: string) {
+        this.templateFindFormDataField = dataField;
+        this.notificationTemplateFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent) {
+        if (template) {
+            this.domain.currentSelectedRecord.amTypeExt[this.templateFindFormDataField] = template.description;
+            this.dataChanged();
+        }
+    }
+}

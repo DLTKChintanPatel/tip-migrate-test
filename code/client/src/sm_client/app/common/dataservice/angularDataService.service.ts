@@ -1503,6 +1503,12 @@ import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from './dto/amAuditToProce
 import { AuditIdentificationResponseDTO } from './dto/auditIdentificationResponseDTO.model';
 import { AuditInitiateRequestDTO } from './dto/auditInitiateRequestDTO.model';
 import { CreateOrUpdateAuditRequestDTO } from './dto/createOrUpdateAuditRequestDTO.model';
+import { AuditTypeHistoryRequestDTO } from './dto/auditTypeHistoryRequestDTO.model';
+import { AuditTypesRequestDTO } from './dto/auditTypesRequestDTO.model';
+import { AmTypeToCaTypeListResponseDTO } from './dto/amTypeToCaTypeListResponseDTO.model';
+import { UpdateAmTypeToCaTypeRequestDTO } from './dto/updateAmTypeToCaTypeRequestDTO.model';
+import { AmTypeToCaTypeListRequestDTO } from './dto/amTypeToCaTypeListRequestDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6335,5 +6341,21 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     auditInitiate(params: AuditInitiateRequestDTO) {
         return this.doPut<CreateOrUpdateAuditRequestDTO>('audit/auditInitiate', params);
+    }
+
+    getAuditTypeList(params: AuditTypesRequestDTO) {
+        return this.doPut<AmTypeListResponseDTO>('audit/getAvailableAuditTypes', params);
+    }
+
+    getAuditTypeHistory(params: AuditTypeHistoryRequestDTO) {
+        return this.doPut<AmTypeListResponseDTO>('audit/getAuditTypeHistory', params);
+    }
+
+    getAmTypeToCaTypeList(params: AmTypeToCaTypeListRequestDTO) {
+        return this.doPut<AmTypeToCaTypeListResponseDTO>('audit/getAmTypeToCaTypeList', params);
+    }
+
+    updateAmTypeToCaType(params: UpdateAmTypeToCaTypeRequestDTO) {
+        return this.doPut<AmTypeToCaTypeListResponseDTO>('audit/updateAmTypeToCaType', params);
     }
 }
