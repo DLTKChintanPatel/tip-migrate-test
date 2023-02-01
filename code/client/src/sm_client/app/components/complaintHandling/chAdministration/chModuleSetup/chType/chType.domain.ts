@@ -184,7 +184,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
     }
 
     setCustomerTypeDetails(): void {
-        if (this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType]) {
+        if (this.customerTypesMapByType && this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType]) {
             this.currentSelectedRecord.dfltCustomerTypeDesc = this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType].customerTypeDesc;
         }
     }

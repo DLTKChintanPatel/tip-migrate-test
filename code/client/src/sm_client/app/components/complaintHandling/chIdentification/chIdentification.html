@@ -743,7 +743,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="changeState()"
-                    ="vari[0].YES">
+                    [attr.title]="vari[0].YES">
                     <div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div>
                 </button>
                 <button class="btn btn-primary" type="button" data-dismiss="modal" [attr.title]="vari[0].NO">

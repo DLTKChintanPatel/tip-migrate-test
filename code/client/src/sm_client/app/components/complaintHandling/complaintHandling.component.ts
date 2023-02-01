@@ -724,7 +724,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                     this.unlockCh(this.domain.chData.chRecord.chsn);
                 }
             } else {
-                this.domain.clear();
+                this.domain.clearRecordSpecificDomainData();
                 this.domain.isChUpdating = false;
                 this.domain.isChCreating = false;
                 this.navigateToPage('chlist');
@@ -951,6 +951,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let pass: boolean = true;
 
         if (selectedRows.length > 0) {
+            this.domain.isChCreating = true;
             if (this.domain.getChData().chRecord && this.domain.getChData().chRecord.chsn) {
                 this.unlockCh(this.domain.getChData().chRecord.chsn);
             }
@@ -959,7 +960,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             // }
             let chType: ChType = selectedRows[0];
             this.domain.setSelectedListRow(null);
-            this.domain.clear();
+            this.domain.clearRecordSpecificDomainData();
             hideModal("#ChTypeSelect");
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05

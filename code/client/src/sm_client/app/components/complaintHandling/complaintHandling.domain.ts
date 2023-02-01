@@ -141,26 +141,16 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         */
     }
 
-    clear () {
+    clear (): void {
         // this.setChList({});
         // this.setChData({});3
         this.chResults = [];
         this.headerInfo = {};
         this.currentChRecordIndex = 0;
         this.currentGridResults = [];
-        this.chType = "";
-        this.chTypeObject = {};
-        this.chData = {};
-        this.siState = null;
-        this.chRecord = {};
         this.lockedChsn = 0;
         this.allAttachmentBarSettings = [];
         this.defaultContacts = [];
-        this.chSerialMasterList = [];
-        this.isChNonTraceble = false;
-        this.isChLotControlled = false;
-        this.isChSerialized = false;
-        this.highestLetter = '';
         this.selectedListRow = null;
         this.pwAdmin = {};
         this.processEnabled = false;
@@ -168,8 +158,22 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.shouldAutoAllocateSerial = false;
         this.isStateFromChUIConfig = false;
         this.standartTextAppliesToModule = "";
-        this.clearMemoText();
+        this.clearRecordSpecificDomainData();
         this.clearFindFormObject();
+    }
+
+    clearRecordSpecificDomainData(): void {
+        this.chType = "";
+        this.chTypeObject = {};
+        this.chData = {};
+        this.siState = null;
+        this.chRecord = {};
+        this.chSerialMasterList = [];
+        this.isChNonTraceble = false;
+        this.isChLotControlled = false;
+        this.isChSerialized = false;
+        this.highestLetter = '';
+        this.clearMemoText();
     }
 
     //TODO: This method should be removed after all the dependent find form and components get migrated to angular

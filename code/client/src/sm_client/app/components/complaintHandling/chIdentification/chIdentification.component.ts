@@ -63,6 +63,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     stateParams: StateParams;
     goToApprovals: boolean;
     chPwAdmin: ChPwadmin;
+    stateName: string;
     traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     traceBySerialGridData: TraceSerialGridRecod[];
@@ -150,6 +151,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         super.onInit();
         this.domain.updateChType = this.updateChType.bind(this);
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateName =  this.tipSharedService.stateInfoService.getCurrentState();
         //if redirected from a ca-link
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("chsn")) {
@@ -170,18 +172,18 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.domain.isFromChUIConfig = false;
         if (this.currentStateName.includes('chtypeuiconfig')) {
             this.domain.isFromChUIConfig = true;
-            this.domain.clear();
+            this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.currentStateName, {"reload": this.currentStateName});
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.currentStateName, {"reload": this.currentStateName});
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.currentStateName, {"reload": this.currentStateName});
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -223,18 +225,18 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.currentStateName, {"reload": this.currentStateName});
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.currentStateName, {"reload": this.currentStateName});
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_SAVE', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.currentStateName, {"reload": this.currentStateName});
+            this.saveData();
         });
 
         
@@ -300,9 +302,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.isPaCommentsUpdating = false;
         this.paUpdatedComments = null;
 
-        if (this.domain.getChTypeObject().chType) {
+        if (this.domain.isChCreating) {
             console.log("chTypeObj: ", this.domain.getChTypeObject());
-            this.domain.isChCreating = true;
             this.isTraceByNone = true;
             this.isTraceBySerial = false;
             super.emptyHeaderInfo();
@@ -364,7 +365,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 });
         } else {
             this.chData = this.domain.getChData();
-            this.chsn = this.chData.chRecord.chsn;
+            this.chsn = lodash.get(this, "chData.chRecord.chsn", 0);
             this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
             this.initUISortingOptions();
             this.loadChIdentificationData();
@@ -499,7 +500,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             } else {
                 this.focusId = key;
                 this.warningMessage = this.getVariMessage("YES_NO_VARIABLE");
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
             }
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == MESSAGE_DIALOG_BOX.YES) {
@@ -540,9 +541,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         errorMsg = this.getVariMessage("RCVR_WO_PN_ERROR");
                         this.focusId = 'workOrder';
                     } else {
-                        this.lookUpUIElementById[key].drawRedBorder = true;
+                        this.lookUpUIElementById.get(key).drawRedBorder = true;
                         str = this.getVariMessage("ENTER_VALID_VARIABLE");
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]) + '\n';
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]) + '\n';
                         if (this.focusId == "") {
                             this.focusId = key;
                         }
@@ -784,7 +785,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         ((element.minimum == null || element.minimum == undefined) && (this.chRecord[element.bindValue] == undefined || this.chRecord[element.bindValue] <= 0)) ||
                         (typeof element.minimum === 'number' && this.chRecord[element.bindValue] < element.minimum)
                     )))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -796,7 +797,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.focusId = element.id as string;
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 
@@ -1335,16 +1336,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     /** Set element state based on CH type */
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-            this.lookUpUIElementById[element].isReadOnly = true;
+            this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessForChType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D' && !(element == "fracasIdentifier" && this.chPwAdmin.allowFracasReporting != 'T')) {
@@ -1354,12 +1355,12 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
                 }
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById[element]);
+                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
@@ -1381,7 +1382,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     enableDisableFields(): void {
-        let lotQtyReadonly = (this.chTypeObject.lockChLotQty == 'T' && !this.domain.isChCreating) || (this.chTypeObject.lockChLotQty == 'T' && this.domain.isFromChUIConfig) ? 'T' : 'F';
+        let lotQtyReadonly: string = (this.chTypeObject.lockChLotQty == 'T' && !this.domain.isChCreating) || (this.chTypeObject.lockChLotQty == 'T' && this.domain.isFromChUIConfig) ? 'T' : 'F';
         this.setElementState("chSummary", "F", "O", this.chTypeObject.forceChSummary);
         this.setElementState("chQtyCh", "F", "O", this.chTypeObject.reqComplaintQuantity);
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chTypeObject.customerValidate, "F");
@@ -1423,7 +1424,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSections(), this.updateChType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSections(), this.updateChType.bind(this));
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(criticalView: TipQaUiElement[], quantityView: TipQaUiElement[], customerIdentificationView: TipQaUiElement[], reportedByView: TipQaUiElement[], CHDrawerView: TipQaUiElement[]) {
@@ -1496,7 +1497,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isReadOnly":              false,
             "isRequired":              true,
             "drawRedBorder":           false,
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "maxlength":               255,
             "bindValue":               "chSummary",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -1516,7 +1517,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "bindValue":               "chAuthor",
             "isDrilldown":             true,
             "drilldownClickEvent":     this.drilldownAuthor.bind(this),
@@ -1534,7 +1535,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "bindValue":               "chDateCreat",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -1550,7 +1551,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "bindValue":               "chDateAware",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -1567,7 +1568,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "bindValue":               "processDateWcl",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -1583,7 +1584,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "bindValue":               "product",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -1600,7 +1601,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSourceName":          "chRecord",
+            "dataSource":              this.chRecord,
             "bindValue":               "systemic",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -1620,7 +1621,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "chQtyCh",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1642,7 +1643,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByName",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1660,7 +1661,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByOccup",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1678,7 +1679,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByAddr1",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1696,7 +1697,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByAddr2",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1714,7 +1715,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByAddr3",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1732,7 +1733,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByPhone",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1750,7 +1751,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByFax",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1768,7 +1769,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByEmail",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1786,7 +1787,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByCity",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1804,7 +1805,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByState",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1822,7 +1823,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "reportedByZip",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1840,7 +1841,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "sourceCode",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "dropdownselection":       "sourceCodeList",
@@ -1858,7 +1859,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               this.chPwAdmin.allowFracasReporting == 'T',
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "fracasIdentifier",
                 "dropdownselection":       "fracasIdentifierList",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -1879,7 +1880,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":           this.loadCustomerDetails.bind(this),
@@ -1896,7 +1897,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "displayLabelID":          "CUSTOMER_TYPE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "dropdownselection":       "customerTypeList",
                 "bindValue":               "customerType",
                 "codePropertyName":        "customerType",
@@ -1917,7 +1918,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerName",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1935,7 +1936,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerPhone",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1953,7 +1954,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerAddr1",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1971,7 +1972,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerAddr2",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1989,7 +1990,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerAddr3",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2007,7 +2008,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerAddr4",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2025,7 +2026,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerCity",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2043,7 +2044,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerFax",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2061,7 +2062,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerCountry",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2079,7 +2080,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerEmail",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2097,7 +2098,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "institution",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2115,7 +2116,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerContact",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2133,7 +2134,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerState",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2151,7 +2152,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerZip",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2169,7 +2170,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
+                "dataSource":              this.chRecord,
                 "bindValue":               "customerHostAddressId",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2530,7 +2531,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.domain.stateToReturn = null;
                     }
                     if (!transitionInfo.goingToState.includes('chidentification') && this.domain.isChCreating) {
-                        this.domain.clear();
+                        this.domain.clearRecordSpecificDomainData();
                         this.domain.isChUpdating = false;
                         this.domain.isChCreating = false;
                         super.emptyHeaderInfo();
@@ -2560,7 +2561,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     break;
             }
         }
-        return doLogout;
+        return true;
     }
 
     openCustomerFindForm() {

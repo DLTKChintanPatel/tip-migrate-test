@@ -437,7 +437,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockCh(e.currentDeselectedRowKeys[0].chsn);
             }
-            this.domain.clear();
+            this.domain.clearRecordSpecificDomainData();
             this.setPhysAcctButtons(e);
             this.domain.selectedRows = e.selectedRowsData;
             this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
