@@ -134,33 +134,3 @@
         <ui-view></ui-view>
     </div>
 </div>
-
-
-<!-- Warning Modal -->
-<div class="modal2" id="amTypeWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Modal -->
-<div class="modal" id="amTypeYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].NO" (click)="softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].YES" (click)="softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>

@@ -18,5 +18,5 @@ import { AmTypeListComponent } from './amTypeList.component';
     declarations: [AmTypeListComponent],
     entryComponents: []
 })
-class AmTypeListModule{};
+class AmTypeListModule {};
 export { AmTypeListModule };

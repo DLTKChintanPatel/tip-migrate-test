@@ -1,4 +1,4 @@
-<!-- --ignore-html-conversion
+<!-- --ignore-html-conversion -->
 <div id="amTypeActivation" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12">
@@ -8,7 +8,6 @@
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;"  [attr.title]="vari[0].AUDIT_TYPE">{{vari[0].AUDIT_TYPE }}</label>
                         <input type="text" id="auditType" capitalize="true" class="form-control"
-                            [ngClass]="{'required-field': element.drawRedBorder}"
                             [disabled]="!domain.newRecord" 
                             [(ngModel)]="domain.currentSelectedRecord.auditTypeCode" 
                             (ngModelChange)="dataChanged()"
@@ -21,17 +20,16 @@
                             [(ngModel)]="domain.currentSelectedRecord.typeDesc"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
-                            [ngClass]="{'required-field': element.drawRedBorder}" autocomplete="off" maxlength="40" 
+                            autocomplete="off" maxlength="40" 
                          name="none"
                          (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:1')" />
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DISPLAY_ORDER">{{vari[0].DISPLAY_ORDER }}</label>
-                        <input type="text" validate-number class="form-control"
+                        <input type="text" validateNumber class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.typeOrder"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
-                            [ngClass]="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:2')" 
                         />
                     </div>
@@ -41,7 +39,6 @@
                             [(ngModel)]="domain.currentSelectedRecord.typeAdmin"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
-                            [ngClass]="{'required-field': drawRedBorder}"
                          name="none" autocomplete="off" maxlength="8"
                          (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:3')" />
                     </div>
@@ -59,7 +56,6 @@
                         <input type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.revDate"
                             [disabled]="domain.isScreenReadOnly"
-                            [ngClass]="{'required-field': drawRedBorder}" 
                             readonly
                          name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:5')" />                
@@ -69,7 +65,6 @@
                         <input type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.whoModified"
                             [disabled]="domain.isScreenReadOnly"
-                            [ngClass]="{'required-field': drawRedBorder}" 
                             readonly
                          name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:6')" />                
@@ -79,7 +74,6 @@
                         <input type="text" class="form-control" 
                             [(ngModel)]="domain.currentSelectedRecord.typeRev"
                             [disabled]="domain.isScreenReadOnly"
-                            [ngClass]="{'required-field': drawRedBorder}"
                             readonly
                          name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].REVISION, 'Revision', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:7')" />                
@@ -97,8 +91,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.showTabProcessCode"
                                 (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:8')" 
@@ -110,8 +105,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.showTabCommCode"
                                 (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:9')" 
@@ -123,8 +119,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.showTabPartGroup"
                                 (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:10')" 
@@ -136,8 +133,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.showTabPartNumber"
                                 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:11')" 
@@ -156,11 +154,10 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].AUDIT_FREQUENCY">{{vari[0].AUDIT_FREQUENCY }}</label>
-                        <input type="text" validate-number class="form-control" 
+                        <input type="text" validateNumber class="form-control" 
                             [(ngModel)]="domain.currentSelectedRecord.freqNumber"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
-                            [ngClass]="{'required-field': drawRedBorder}"
                             min="0"
                             (focus)="helpModalListener(vari[0].AUDIT_FREQUENCY, 'Audit_Frequency', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:12')"
                         />                
@@ -192,8 +189,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.activateScheduleComments"
                                 (focus)="helpModalListener(vari[0].ACTIVATE_SCHEDULE_COMMENTS, 'Activate_Scheduled_Comments', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:15')" 
@@ -215,8 +213,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.clearSupplier"
                                 (focus)="helpModalListener(vari[0].SUPPLIER, 'Scheduled_Fields_GB', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:17')" 
@@ -228,8 +227,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.clearProject"
                                 (focus)="helpModalListener(vari[0].PROJECT, 'Scheduled_Fields_GB', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:18')" 
@@ -241,8 +241,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.clearSiteCode"
                                 (focus)="helpModalListener(vari[0].SITE_CODE, 'Scheduled_Fields_GB', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:19')" 
@@ -254,8 +255,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.clearLocation"
                                 (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Scheduled_Fields_GB', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:20')" 
@@ -267,8 +269,9 @@
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
-                                trueValue="'T'" 
-                                falseValue="'F'"
+                                tipTrueFalseValue
+                                trueValue="T"
+                                falseValue="F"
                                 (ngModelChange)="dataChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.clearFactory"
                                 (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Scheduled_Fields_GB', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:21')" 
@@ -285,7 +288,7 @@
             <div class="col-md-12 col-sm-12 has-feedback">
                 <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                 <input type="text" class="form-control"
-                    [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltAssigned"
                     [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                 <span (click)="openNotificationTemplateFindForm('notiTempltAssigned')"
                     [hidden]="domain.isScreenReadOnly"
@@ -296,4 +299,8 @@
     </div>
 </div>
 
-<tipnotificationtemplatefindform lang="vari[0]" pagescope="vm" ></tipnotificationtemplatefindform> -->
+<tip-notification-template-find-form [lang]="vari[0]" 
+    *ngIf="notificationTemplateFindForm.componentLoaded" 
+    [moduleType]="moduleType" 
+    (onOkClicked)="notificationTemplateGridClickOK($event)">
+</tip-notification-template-find-form>

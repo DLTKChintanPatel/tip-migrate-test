@@ -5,7 +5,7 @@ import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attach
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 
-export type AmTypeDomainEventType = "AM_TYPE_RECORD_CHANGED" | "AM_TYPE_RECORD_CHANGED_CHILD" | "SAVE_CONFIGURATION" | "AM_SHOW_HISTORY_CHANGED";
+export type AmTypeDomainEventType = "AM_TYPE_RECORD_CHANGED" | "AM_TYPE_RECORD_CHANGED_CHILD" | "SAVE_CONFIGURATION" | "AM_SHOW_HISTORY_CHANGED" | "UI_CONFIG_LANGUAGE_CHANGED";
 
 @Injectable({
     providedIn: 'root'
@@ -26,7 +26,7 @@ export class AmTypeDomain extends EventQueueService<AmTypeDomainEventType, any> 
     savedamTypeFilterValue: string;
     amTypeFilterValue: string;
     mapSource: DataSource;
-    currentSelectedRecord: AmType;
+    currentSelectedRecord: AmType = {};
     localizationService: LocalizationService;
     amTypeGridOriginalData: AmType[];
     amTypeGridData: AmType[];

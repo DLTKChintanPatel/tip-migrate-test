@@ -2,7 +2,6 @@
 import lodash from 'lodash';
 import $log from 'hlog';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeCommonController } from './amTypeComon.controller';
@@ -11,6 +10,7 @@ import { AmTypeDomain } from './amType.domain';
 import { AmTypeUpdateSaveRequestDTO } from './../../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AmType } from './../../../common/dataservice/domain/amType.model';
+import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 
 @Component({
     selector: 'am-type',
@@ -24,27 +24,17 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         public tipSharedService: TipSharedService,
         public amTypeService: AmTypeService) {
         super("amType", domain, tipSharedService, amTypeService);
-
-        this.setScreenAccess();
     }
-    
     
     ngOnInit(): void {
         super.onInit();
         this.setScreenAccess();
+        this.activate();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    // setRecord(record: AmType) {
-    //     this.domain.currentSelectedRecord = record;
-    //     this.setScreenAccess();
-    //     this.domain.isScreenReadOnly = this.isScreenReadOnly;
-    //     this.domain.dispatchEvent("AM_TYPE_RECORD_CHANGED");
-    //     this.domain.dispatchEvent("AM_TYPE_RECORD_CHANGED_CHILD");
-    // }
 
     setScreenAccess() {
         let menuItemAccess = lodash.get(this, "userData.menuAccessMap.AMfrmAmType472.accessType", "N");
@@ -123,10 +113,15 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                     if (data.message) {
                         if (data.message === 'USE_AM_TYPE_HISTORY') {
                             this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
-                            showModal('#amTypeYesNoParentWarningModal');
+                            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.softWarningMessageClickYes();
+                                } else {
+                                    this.softWarningMessageClickNo();
+                                }
+                            })
                         } else {
-                            this.warningMessage = this.vari[0][data.message] || data.message;
-                            showModal('#amTypeWarningModal');
+                            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         if (this.domain.newRecord) {
@@ -154,7 +149,13 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     openDeleteConfirmModal() {
         if ( !this.domain.newRecord && this.domain.currentSelectedRecord ) {
             this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            showModal('#amTypeYesNoParentWarningModal')
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.softWarningMessageClickYes();
+                } else {
+                    this.softWarningMessageClickNo();
+                }
+            })
         }
     }
 
@@ -165,6 +166,16 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 break;
             case this.vari[0].USE_AM_TYPE_HISTORY:
                 this.updateSaveAmTypeRecord("true");
+                break;
+        }
+    }
+
+    softWarningMessageClickNo() {
+        switch ( this.warningYesNoMessage ) {
+            case this.vari[0].USE_AM_TYPE_HISTORY:
+                this.updateSaveAmTypeRecord("false");
+                break;
+            default:
                 break;
         }
     }
@@ -182,8 +193,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             .updateSaveAmTypeRecord(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
-                    showModal('#amTypeWarningModal')
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.amTypeGridData.splice(this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord), 1);
                     this.domain.amTypeGridResults.splice(this.domain.amTypeGridResults.indexOf(this.domain.currentSelectedRecord), 1);
@@ -287,11 +297,6 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.domain.isScreenReadOnly = false;
     }
 
-    dataChanged() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-    }
-
     toggleHistory() {
         this.domain.showHistory = !this.domain.showHistory;
         this.setScreenAccess();
@@ -301,83 +306,39 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         });
     }
 
-    // loadAuditTypeListGridData() {
-    //     let dataPromise;
-    //     if (!this.domain.showHistory) {
-    //         let params: AuditTypesRequestDTO = {
-    //             "businessUnit": this.userData.businessUnit
-    //         };
-    //         dataPromise = this.amTypeService.getAmTypeCurrentList(params);
-    //     } else {
-    //         const params: AuditTypeHistoryRequestDTO = {
-    //             "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
-    //             "businessUnit":  this.domain.currentSelectedRecord.businessUnit
-    //         };
-    //         dataPromise = this.amTypeService.getAuditTypeHistory(params);
-    //     }
-
-    //     return dataPromise.subscribe(data => {
-    //         if (data.message) {
-    //             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             if (data.amTypes && data.amTypes.length > 0) {
-    //                 this.domain.amTypeGridData = data.amTypes;
-    //                 this.domain.currentRecordIndex = 0;
-    //                 this.setRecord(this.domain.amTypeGridData[0]);
-    //             } else {
-    //                 this.domain.amTypeGridData = [];
-    //                 this.domain.currentSelectedRecord = {};
-    //                 this.domain.currentRecordIndex = -1;
-    //             }
-    //             this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
-    //             this.domain.amTypeGridResults = lodash.cloneDeep(this.domain.amTypeGridData);
-    //             this.domain.firstLoad = true;
-    //         }
-    //     });
-    // }
-
-    cleanup(eventType, event) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            // case "stateChange": {
-            //     super.cleanup();
-            //     // const goingToState = super.getGoingToState();  //TODO:
-            //     $log.info( "goingtostate=", goingToState );
-            //     const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
-            //         (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
-            //     if ( shouldPreventStateChange ) {
-            //         event.preventDefault();
-            //         if (!this.domain.saveDataWarningModalActive) {
-            //             this.domain.saveDataWarningModalActive = true;
-            //             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-            //                 .then(() => this.domain.saveDataWarningModalActive = false);
-            //         }
-            //     }
-            //     doLogout = false;
-
-            //     break;
-            // }
+            case "stateChange": {
+                super.cleanup();
+                const goingToState = transitionInfo.goingToState; 
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
+                    (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
+                if ( shouldPreventStateChange ) {
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
+                    doLogout = false;
+                }
+                break;
+            }
             case "tip:download":
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");  
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                $log.info("unloadHandler");
+                super.cleanup(eventType);     
                 doLogout = false;
                 break;
         }
         return doLogout;
-    }
-
-    isLanguageEdited() {
-        return this.domain.localizationService.edited;
-    }
-
-    showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK)
     }
 
     disablePrevRecord() {
@@ -386,15 +347,5 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     disableNextRecord() {
         return this.domain.currentRecordIndex == this.domain.amTypeGridResults.length - 1 || this.domain.amTypeGridResults.length == 0;
-    }
-
-    softWarningMessageClickNo() {
-        switch ( this.warningYesNoMessage ) {
-            case this.vari[0].USE_AM_TYPE_HISTORY:
-                this.updateSaveAmTypeRecord("false");
-                break;
-            default:
-                break;
-        }
     }
 }

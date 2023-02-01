@@ -6,6 +6,10 @@ import { AmType } from './../../../common/dataservice/domain/amType.model';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeDomain } from './amType.domain';
 import { AmTypeService } from "./amType.service";
+import { AmTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeListResponseDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { LocalizationServiceType } from './../../../common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from './../../../common/localizationServiceAngular/localizationService';
 
 
 export class AmTypeCommonController extends BaseComponentController {
@@ -32,21 +36,21 @@ export class AmTypeCommonController extends BaseComponentController {
     }
 
     loadAuditTypeListGridData() {
-        let dataPromise;
+        let dataPromise: Promise<AmTypeListResponseDTO>;
         if (!this.domain.showHistory) {
             let params: AuditTypesRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            dataPromise = this.amTypeService.getAmTypeCurrentList(params);
+            dataPromise = firstValueFrom(this.amTypeService.getAmTypeCurrentList(params));
         } else {
             const params: AuditTypeHistoryRequestDTO = {
                 "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
-            dataPromise = this.amTypeService.getAuditTypeHistory(params);
+            dataPromise = firstValueFrom(this.amTypeService.getAuditTypeHistory(params));
         }
 
-        return dataPromise.subscribe(data => {
+        return dataPromise.then((data) => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -65,5 +69,52 @@ export class AmTypeCommonController extends BaseComponentController {
                 this.domain.firstLoad = true;
             }
         });
+    }
+
+    activate() {
+        super.activate();
+        if (!this.tipSharedService.uiRouter.globals.current.name.includes('app.amtype.amtypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService();
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService() {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message: string) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg: string) {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK)
+    }
+
+    dataChanged() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
     }
 }

@@ -1,4 +1,3 @@
-import { AmType } from './../../../../common/dataservice/domain/amType.model';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,6 +11,7 @@ import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import { AmTypeCommonController } from './../amTypeComon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
+import { AmType } from './../../../../common/dataservice/domain/amType.model';
 
 @Component({
 	selector: 'am-type-list',
