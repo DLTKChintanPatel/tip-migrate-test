@@ -45,7 +45,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
 
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+        if (!this.uiRouter.globals.current.name.includes('app.iptypeparams.iptypeparamsuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.dataService);
             this.domain.localizationService.initialize(true);
         }
