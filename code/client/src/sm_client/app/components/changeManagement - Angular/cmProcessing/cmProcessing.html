@@ -86,6 +86,7 @@
                             {templateName: 'dmNumberTemplate', template: dmNumberTemplate},
                             {templateName: 'changeClassificationTemplate', template: changeClassificationTemplate},
                             {templateName: 'categoryTemplate', template: categoryTemplate},
+                            {templateName: 'changeDispositionTemplate', template: changeDispositionTemplate},
                             {templateName: 'changeEffectivityTemplate', template: changeEffectivityTemplate},
                             {templateName: 'ncNumberTemplate', template: ncNumberTemplate},
                             {templateName: 'caNumberTemplate', template: caNumberTemplate},
@@ -125,6 +126,12 @@
 <ng-template #categoryTemplate let-options="options">
     <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.category) && cmType && cmType.reqCategoryCode == 'T'}">
         {{options.data.category}}
+    </div>
+</ng-template>
+
+<ng-template #changeDispositionTemplate let-options="options">
+    <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.changeDisposition) && cmType && cmType.forceChangeDisposition == 'T'}">
+        {{options.data.changeDisposition}}
     </div>
 </ng-template>
 

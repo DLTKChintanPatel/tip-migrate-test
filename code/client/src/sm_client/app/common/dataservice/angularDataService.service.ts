@@ -6282,7 +6282,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     getCmTaskPlanList(params: CmTaskPlanListRequestDTO) {
-        return this.doPut<CmTaskPlanListResponseDTO>("cm/saveOrUpdateInventory", params);
+        return this.doPut<CmTaskPlanListResponseDTO>("cm/getCmTaskPlanList", params);
     }
 
     getCmProcessingGridList(params: CmEngChngReqRelListRequestDTO) {
