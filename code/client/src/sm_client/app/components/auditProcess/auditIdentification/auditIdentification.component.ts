@@ -446,7 +446,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.domain.stateToReturn = null;
                 this.domain.lockedByOther = false;
                 // this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
-                return false;
+                // return false;
+                return true;
             case "tip:download":
                 if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
