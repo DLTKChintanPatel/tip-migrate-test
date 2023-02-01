@@ -1,0 +1,327 @@
+// LINT_TAG A69DF2BFB942AEF8B0E8A3B0974E44FE11C46DFFE120B6FC3DDA7C578F75DCBC
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { OperationCodeDefectRelationService } from './operationCodeDefectRelation.service';
+import { OperationCodeDomain } from '../operationCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { OperationCodeCommonController } from '../operationCodeCommon.controller';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
+import BaseComponentController from '../../../baseComponent.controller';
+import DataService from '../../../../common/dataservice/dataService';
+import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
+import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+
+@Component({
+	selector: 'operation-code-defect-relation',
+    templateUrl: './operationCodeDefectRelation.html'
+  })
+export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
+    operationCodeDefectRelationService: OperationCodeDefectRelationService;
+    domain: OperationCodeDomain;
+    warningMessage : string;
+    qyeryButton: boolean;
+    operationCodeDefectRelationListGridContainer: string;
+    operationCodeDefectRelationListGenericName: string;
+    operationCodeDefectRelationListData: OperationDefectRelationDTO[];
+    isDataModified: boolean;
+    angularDataService: AngularDataService;
+    operationCodeDefectRelationListGridConfig: TipGridConfig<any>;
+    @ViewChild(DefectCodeFindFormComponent) findFormComponent : DefectCodeFindFormComponent;
+    gridHelper: GridHelper;
+    screenIsViewOnly: boolean;
+    originalDefectRelationData: OperationDefectRelationDTO[];
+    @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
+    messageDialogBoxService: MessageDialogBoxService;
+    
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService ) {
+        super("operationCodeDefectRelation", dataService, uiRouter, operationcodedomain, tipSharedService);   
+        super.activate();
+        this.operationCodeDefectRelationService = operationCodeDefectRelationService;
+        this.domain = operationcodedomain;
+        this.warningMessage = "";
+        this.domain.firstLoad = false;
+        this.qyeryButton = false;
+        this.operationCodeDefectRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER;
+        this.operationCodeDefectRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME;
+        this.operationCodeDefectRelationListData = [];
+        //this.gridConfig = this.getGridConfig();
+        this.domain.saveDataDisable = true;
+        this.isDataModified = false;
+        this.domain.createNewDisable = false;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        
+        this.vari = this.angularDataService.returnLanguage();
+        let self_ = this;
+        
+        this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
+            self_.initializeVariables();
+            self_.loadDefectRelationList();
+        });
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
+            self_.saveData();
+        });
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            self_.cancelData();
+        });
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.initializeVariables();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.gridHelper = new GridHelper(this.dataService, this.operationCodeDefectRelationListGridContainer, this.operationCodeDefectRelationListGenericName, this.defectRelationSetGrid.getGridInstance());
+        this.loadData();
+    }
+
+    loadData () {
+        this.loadDefectRelationList();
+        this.operationCodeDefectRelationListGridConfig = this.defectRelationSetGridConfig( this );
+    }
+
+    initializeVariables() {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+            this.domain.deleteDisable = true;
+            if ( !this.domain.accessType ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+            } else if ( this.domain.accessType == "V" ) {
+                this.domain.createNewDisable = true;
+            }
+        } else {
+            this.domain.deleteDisable = false;
+            this.domain.createNewDisable = false;
+        }
+    }
+
+    clickAdd () {
+        $log.info( "clickAdd" );
+        this.openDefectFindForm();
+        //TODO: complete add with create/update function
+    }
+    openDefectFindForm () {
+        $log.info( 'OPEN_DEFECT_POPUP' );
+        showModal("#defectcodeQuery");
+       // angular.element( '#defectCodeQuery' ).modal( 'show' );
+        let findFormParams = { moduleType : ""};
+        findFormParams.moduleType = "SN";
+        this.findFormComponent.showFindForm();
+        //openDefectCodeFindForm( this, findFormParams );
+    }
+    clickDelete () {
+        $log.info( "clickDelete" );
+        //TODO: complete delete with create/update function
+    }
+    clickCancel () {
+        //simply refreshes the page, should remove temporary rows.
+        this.loadData();
+    }
+
+    defectRelationSetGridConfig ( self ) {
+        let gridConfig = GridComponent.getGridDefaultConfig(self.operationCodeDefectRelationListGridContainer);
+        gridConfig.columns = this.operationCodeDefectRelationService.getDefectRelationGridColumns( this.vari[0] );
+        // gridConfig['selection'] = { mode: "multiple" };
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
+    
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            let dataGrid = this.defectRelationSetGrid.getGridInstance();
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if ( selectedRows && selectedRows.length > 0 ) {
+                dataGrid.selectRows( selectedRows[0], false );
+            } else {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig['columns']);
+        
+        return gridConfig;
+    }
+
+    loadDefectRelationList () {
+        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || this.viewOnlyCheckForMfgPlan()) {
+            this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
+            this.domain.saveDataDisable = true;
+        }
+        if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
+            let params = {
+                "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+                "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
+                "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
+            };
+            this.operationCodeDefectRelationService.getOperationDefectRelationList( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    showModal("#operationCodeDefectRelationWarningModal");
+                    //angular.element( "#operationCodeDefectRelationWarningModal" ).modal( "show" );
+                } else {
+                    if ( data.defectRelationList ) {
+                        this.operationCodeDefectRelationListData = data.defectRelationList;
+                    } else {
+                        this.operationCodeDefectRelationListData = [];
+                    }
+                    this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData );
+                }
+            } );
+        }
+    }
+
+    openDefectCodeFindForm () {
+        this.findFormComponent.showFindForm(false,"");
+        //openDefectCodeFindForm( this, "" );
+    }
+
+    defectCodeFindFormGridClickOK ( selectedRows ) {
+       // angular.element( "#defectCodeFindForm" ).modal( "hide" );
+        hideModal("#defectCodeFindForm");
+        //valid
+        if ( selectedRows ) {
+            //self = this;
+            let isDefectExist = false;
+            let duplicateDefect = "";
+            parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
+                for ( let i = 0;i < this.operationCodeDefectRelationListData.length; i++ ) {
+                    if ( selectedRows[j].defectCode == this.operationCodeDefectRelationListData[i].gOperationDefect.defectCode ) {
+                        isDefectExist = true;
+                        duplicateDefect = selectedRows[j].defectCode;
+                        break parentLoop;
+                    }
+                }
+            }
+
+            if ( isDefectExist ) {
+                this.warningMessage = "A duplicate Defect Code (" + duplicateDefect + ") already exists in the database. Please re-enter.";
+                showModal("#operationCodeDefectRelationWarningModal");
+            } else {
+                //save grid data
+                for ( let i = 0;i < selectedRows.length;i++ ) {
+                    let opCodeToDefectRel = {
+                        "defectCode":             selectedRows[i].defectCode,
+                        "operationCode":          this.domain.currentSelectedOperationRecord.operationCode,
+                        "businessUnit":           this.userData.businessUnit,
+                        "GOperationToSnDefectPk": 0,
+                        "origBusinessUnit":       selectedRows[i].businessUnit
+                    };
+                    let desc = selectedRows[i].defLongDesc;
+                    let element = {
+                        "gOperationDefect": opCodeToDefectRel,
+                        "defectCodeDesc":   desc
+                    };
+                    this.operationCodeDefectRelationListData.push( element );
+                }
+                this.isDataModified = true;
+                this.domain.saveDataDisable = false;
+            }
+        }
+    }
+
+    saveData () {
+        if ( this.isDataModified ) {
+            this.domain.currentSelectedOperationRecord.operationCode = this.domain.currentSelectedOperationRecord.operationCode.toUpperCase();
+            let params = {
+                "isOperationCodeDetailUpdated":   false,
+                "isOpCodeToSkillLevelRelUpdated": false,
+                "isOpCodeToDefectCodeRelUpdated": true,
+                "operationRecord":                this.domain.currentSelectedOperationRecord,
+                "opeartionCodeToSkillLevelList":  [],
+                "operationCodeToDefectCodeList":  this.operationCodeDefectRelationListData
+            };
+            this.operationCodeDefectRelationService.saveOrUpdateOperationCodeData( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    showModal("#operationCodeDefectRelationWarningModal");
+                    //angular.element( "#operationCodeDefectRelationWarningModal" ).modal( "show" );
+                } else {
+                    if ( data.opDefectRelationList ) {
+                        this.operationCodeDefectRelationListData = data.opDefectRelationList;
+                    } else {
+                        this.operationCodeDefectRelationListData = [];
+                    }
+                    this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData );
+                    this.isDataModified = false;
+                    this.domain.saveDataDisable = true;
+                }
+            } );
+        }
+    }
+
+    deleteDefectCode () {
+        let dataGrid = this.defectRelationSetGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if (selectedRows && this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
+            $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            if ( rowKeys && rowKeys.length > 0 ) {
+                this.isDataModified = true;
+                this.domain.saveDataDisable = false;
+            }
+            let self = this;
+            lodash.forEach( rowKeys, ( row, key ) => {
+                $log.info( 'clickDelete row', row );
+                let rIndex = dataGrid.getRowIndexByKey( row);
+                dataGrid.deleteRow(rIndex);
+            } );
+        }
+    }
+
+    cancelData () {
+        this.operationCodeDefectRelationListData = this.originalDefectRelationData;
+        this.isDataModified = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                  }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                this.saveData();
+                break;
+        }
+        return true;
+    }
+
+}
+
+

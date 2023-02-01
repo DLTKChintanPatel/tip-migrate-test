@@ -80,7 +80,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public correctiveActionService: CorrectiveActionService) {
-        super('caList', dataService, uiRouter, domain, tipSharedService, notificationService, correctiveActionService);
+        super('caList', domain, tipSharedService, notificationService, correctiveActionService);
 
         if (uiRouter.globals.current.params) {
             this.passedQuery = uiRouter.globals.current.params.data.params;

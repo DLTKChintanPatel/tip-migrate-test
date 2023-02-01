@@ -1336,6 +1336,28 @@ class BaseComponentController {
         }
     }
 
+    async isValidUserForSupplierSite(supplier?: string, siteCode?: string, siteCodeEnabled?: string, whoResp?: string, businessUnit?: string, moduleName?: string, loginId?: string) {
+        if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
+            let params = {
+                "loginId":      whoResp,
+                "businessUnit": businessUnit
+            };
+            const result = await this.dataService.checkWhoRespInternal(params);
+            let data = result.data;
+            if (data) {
+                let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                if (isValid && siteCodeEnabled == 'T') {
+                    isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
+                }
+                return isValid;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
     generateRecordLockInfoMessage(recordLockInfoObj) {
         let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
@@ -1362,6 +1384,7 @@ class BaseComponentController {
             }
         }
     }
+
 }
 
 export default BaseComponentController;

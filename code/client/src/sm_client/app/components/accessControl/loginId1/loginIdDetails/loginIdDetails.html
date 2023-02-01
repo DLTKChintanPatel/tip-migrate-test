@@ -1,0 +1,493 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-7">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew">{{vm.vari[0].LOGIN_ID}}</label>    
+                    </div>
+                    <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="8" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid"
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew" tolowercase="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:0')" >
+                    </div>
+                    <div class="col-sm-2 col-md-2 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
+                    </div>
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="50" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginidAlias"
+                        name="none" autocomplete="off" tolowercase="true" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ALIAS, 'Login_Alias', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:1')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                    </div>
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="80" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.firstname" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:2')" >
+                    </div>
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIDDLE_INITIAL}}">{{vm.vari[0].MIDDLE_INITIAL}}</label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.firstInitial" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].MIDDLE_INITIAL, 'Middle_Initial', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:3')">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                    </div>
+                    <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="80" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.lastname"
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:4')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OFFICE_PHONE_NUMBER}}">{{vm.vari[0].OFFICE_PHONE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="25" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.phone" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].OFFICE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:5')" >
+                    </div>
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OFFICE_PHONE_EXTENSION}}">{{vm.vari[0].OFFICE_PHONE_EXTENSION}}</label>
+                    </div>
+                    <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].OFFICE_PHONE_EXTENSION, 'Phone_Extension', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:6')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MOBILE_PHONE_NUMBER}}">{{vm.vari[0].MOBILE_PHONE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.mobilePhone" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].MOBILE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:7')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.inspStampId" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_STAMP, 'Inspection_Stamp', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:8')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
+                    </div>
+                    <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="100" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.email" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].EMAIL, 'Email_Local_AC_TM', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:9')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="3" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.dfltBusinessUnit" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_BUSINESS_UNIT, 'Default_Business_Unit', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:10')" >
+                    </div>
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.lastLoggedInDateText" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_LOGGED_IN, 'Date_Last_Logged_In', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:11')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-5">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:12')" >{{vm.vari[0].COUNTRY_CODE}}</label>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="pull-right">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.countryCodeAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-click="vm.deleteCountryCode()" ng-disabled="(vm.domain.isScreenReadOnly || (vm.domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="equal-margin">
+                            <tipgrid
+                                gridcontainer="vm.loginIdCountryCodeListGridContainer"
+                                gridconfig="vm.loginIdCountryCodeGridConfig"
+                                results="vm.domain.loginIdCountryCodeGridData"
+                                gridcanedit="vm.loginIdCountryCodeGridCanEdit"
+                                stategenericname="vm.loginIdCountryCodeListGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdCountryCodeListGridContainer]"
+                                lang="vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-5">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ASSOCIATIONS}}" ng-focus="vm.helpModalListener(vm.vari[0].ASSOCIATIONS, 'ASSOCIATIONS', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:13')" >{{vm.vari[0].ASSOCIATIONS}}</label>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="pull-right">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.associationAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-click="vm.deleteAssociation()" ng-disabled="(vm.domain.isScreenReadOnly || (vm.domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="equal-margin">
+                            <tipgrid
+                                gridcontainer="vm.loginIdAssociationListGridContainer"
+                                gridconfig="vm.loginIdAssociationGridConfig"
+                                results="vm.domain.loginIdAssociationGridData"
+                                gridcanedit="vm.loginIdAssociationGridCanEdit"
+                                stategenericname="vm.loginIdAssociationListGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAssociationListGridContainer]"
+                                lang="vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:14')" >{{vm.vari[0].REVISION}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.loginIdAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.dateModifiedText" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:15')">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                       <span>
+                           <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.whoModified" name="none" autocomplete="off"
+                           ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:16')" >
+                            <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedLoginIdDetail.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
+                            ng-disabled="!vm.domain.currentSelectedLoginIdDetail.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE, 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:17')" >{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"
+                        ng-focus="vm.helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}" >AM</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"
+                        ng-focus="vm.helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"
+                        ng-focus="vm.helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">CH</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"
+                        ng-focus="vm.helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"
+                        ng-focus="vm.helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].NC}}">NC</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"
+                        ng-focus="vm.helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">RI</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"
+                        ng-focus="vm.helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">TM</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"
+                        ng-focus="vm.helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue"
+                        ng-focus="vm.helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRskEmailValue"
+                        ng-focus="vm.helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">RSK</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCmEmailValue"
+                        ng-focus="vm.helpModalListener('CM', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveApqEmailValue"
+                        ng-focus="vm.helpModalListener('APQ', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].ADVANCE_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue"
+                        ng-focus="vm.helpModalListener('SFE', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].SFE_MODULE}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-7">
+            <div class="row">
+                <div class="col-sm-9">
+                    <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].USER_ACCESS_CONTROL}}" ng-focus="vm.helpModalListener(vm.vari[0].USER_ACCESS_CONTROL, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" >{{vm.vari[0].USER_ACCESS_CONTROL}}</label>
+                        <div class="row equal-margin">
+                            <div class="col-sm-3 col-md-3">
+                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
+                            </div>
+                            <div class="col-sm-2 col-md-2">
+                                <input type="text" validate-number class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.failedLogins"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:27')">
+                            </div>
+                            <div class="col-sm-6 col-md-6 text-right">
+                                <button class="btn" ng-disabled="vm.isScreenReadOnly || vm.domain.isEditMode || !vm.domain.currentSelectedLoginIdDetail.failedLogins" ng-attr-title="{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}" ng-click="vm.showClearFailedLoginConfirmation()">{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-7 col-md-7">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')" ></div>
+                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <button class="btn" ng-disabled="vm.isScreenReadOnly || vm.domain.isEditMode" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}" ng-click="vm.openModifyPassword()">{{vm.vari[0].MODIFY_PASSWORD}}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].USER_SIGNATURE_IMAGE}}">{{vm.vari[0].USER_SIGNATURE_IMAGE}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 col-md-12">
+                        <attachmentbar class="dropdown"
+                            settings="vm.domain.digitalSignatureAttachmentSettings"
+                            save-parent="vm.saveDigitalSignatureAttachment(attachmentGrp)"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USER_SIGNATURE_IMAGE, 'USER_SIGNATURE_IMAGE', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:29')" >
+                        </attachmentbar>
+                        <div class="text-center">
+                            <img style="height: 200px; width: 600px;" ng-src="data:image/*;base64,{{vm.domain.digitalSignatureImageSrc}}" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].LOGIN_ID_COMMENTS}}">{{vm.vari[0].LOGIN_ID_COMMENTS}}</label>
+                <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.commentTextUpdated()" rows="15"
+                ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"
+                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID_COMMENTS, 'Comments_Global', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:30')" ></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Country Code Audit Trail Modal -->
+<div class="modal" id="loginIdCountryCodeAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].COUNTRY_CODE_AUDIT_TRAIL}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:31')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.loginIdCountryCodeAuditTrailListGridContainer"
+                            gridconfig="vm.loginIdCountryCodeAuditTrailListGridConfig"
+                            results="vm.loginIdCountryCodeAuditTrailGridData"
+                            gridcanedit="vm.loginIdCountryCodeAuditTrailGridCanEdit"
+                            stategenericname="vm.loginIdCountryCodeAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdCountryCodeAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Id Audit Trail Modal -->
+<div class="modal" id="loginIdAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ACCESS_CONTROL_MAINTENANCE_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:32')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.loginIdAuditTrailListGridContainer"
+                            gridconfig="vm.loginIdAuditTrailListGridConfig"
+                            results="vm.loginIdAuditTrailGridData"
+                            gridcanedit="vm.loginIdAuditTrailGridCanEdit"
+                            stategenericname="vm.loginIdAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Association Audit Trail Modal -->
+<div class="modal" id="loginIdAssociationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ASSOCIATION_AUDIT_TRAIL}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:33')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.loginIdAssociationAuditTrailListGridContainer"
+                            gridconfig="vm.loginIdAssociationAuditTrailListGridConfig"
+                            results="vm.loginIdAssociationAuditTrailGridData"
+                            gridcanedit="vm.loginIdAssociationAuditTrailGridCanEdit"
+                            stategenericname="vm.loginIdAssociationAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAssociationAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipcountrycodefindform lang="vm.vari[0]" pagescope="vm"></tipcountrycodefindform>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+

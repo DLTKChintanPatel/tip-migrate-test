@@ -1,4 +1,4 @@
-// LINT_TAG 1AE8DE8A19524EEAA4F90030E2908806791ABCB3788226C3341C8D651F17A7C6
+// LINT_TAG 1589B590DE6230054AC8CF4E980761D7B09EBB576A713E89A8E2AC5C2DB59171
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -25,7 +25,7 @@ import './dashboard/dashboard';
 import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
-import './codeMaintenance/operationCode/operationCode';
+//import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
@@ -67,7 +67,7 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/dmType/dmType';
+// import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
@@ -89,7 +89,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/assetInventory/assetInventory';
+//import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
@@ -111,7 +111,7 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
-import './codeMaintenance/assetInventory/assetInventory';
+//import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
@@ -127,9 +127,8 @@ import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
-import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
-import './gageAndTool/process/gageRR/gageRR';
-import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
+//import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
+//import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 // import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
@@ -187,7 +186,7 @@ export default angular.module('app.components', [
     'app.traceableelementtransactions',
     'app.auditprocess',
     // 'app.auditscheduling',
-    'app.operationcode',
+    //'app.operationcode',
     'dashboard',
     'transfer',
     "app.suppliercategory",
@@ -251,12 +250,12 @@ export default angular.module('app.components', [
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
-    'app.dmtype',
+    // 'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
-    'app.assetinventory',
+    //'app.assetinventory',
     //'app.assetrepair',
     //'app.gtpmschedule',
     //'app.gtcertificationletter',
@@ -273,7 +272,7 @@ export default angular.module('app.components', [
     // 'app.documentmanagement',
     'app.gtmaster',
     //'app.assetrepair',
-    'app.assetinventory',
+    //'app.assetinventory',
     'app.gttransaction',
     'app.gtintransaction',
     checkInTransaction.name,
@@ -298,13 +297,12 @@ export default angular.module('app.components', [
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
     // 'app.internalcustserialnumrel',
-    recordToolUsage.name,
+    //recordToolUsage.name,
     temperatureControlledMaterial.name,
-    recordToolUsage.name,
-    issuedToUpdate.name,
+    //recordToolUsage.name,
+    //issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
-    "app.gagerr",
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,

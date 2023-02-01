@@ -126,3 +126,5 @@ type FindFormDataType = {
     securityDesc?: string;
     licForViewOnlyAccess?: string;
 }
+
+export type SecurityGroupFindFormEvent = AcSecurityGroupDTO[];

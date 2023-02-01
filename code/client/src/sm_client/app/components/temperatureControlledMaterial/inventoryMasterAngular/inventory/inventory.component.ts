@@ -1301,23 +1301,20 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         });
     }
 
-    selectWorkOrderFind (selectedRows: WorkOrderFindFormEvent) {
-        if (selectedRows && selectedRows.length > 0) {
-            let selectedRow = selectedRows[0];
-            this.record.workOrder = selectedRow.workOrder;
-            this.record.priorityRating = selectedRow.priorityRating;
-            this.record.partNumber = selectedRow.partNumber;
-            this.record.customerId = selectedRow.customerId;
-            this.record.project = selectedRow.project;
-            this.domain.associatedRecordQty = selectedRow.orderQty;
-            if (selectedRow.lotCode) {
-                this.record.lotCode = selectedRow.lotCode;
-            }
-            if (this.record.partNumber) {
-                this.getAdditionalPartData();
-            }
-            this.dataChanged();
+    selectWorkOrderFind (selectedRow: WorkOrderFindFormEvent) {
+        this.record.workOrder = selectedRow.workOrder;
+        this.record.priorityRating = selectedRow.priorityRating;
+        this.record.partNumber = selectedRow.partNumber;
+        this.record.customerId = selectedRow.customerId;
+        this.record.project = selectedRow.project;
+        this.domain.associatedRecordQty = selectedRow.orderQty;
+        if (selectedRow.lotCode) {
+            this.record.lotCode = selectedRow.lotCode;
         }
+        if (this.record.partNumber) {
+            this.getAdditionalPartData();
+        }
+        this.dataChanged();
     }
 
     enableDisableWoRecFld() {
