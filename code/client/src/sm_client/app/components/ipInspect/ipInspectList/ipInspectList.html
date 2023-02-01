@@ -5,7 +5,6 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row">
                     <div class="col-md-4">
-                        <!-- <div dx-check-box='{value: null, text: vari[0].WAITING_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.waitingInspection" class="dx-check-box-font-fix"></div> -->
                         <label>{{vari[0].WAITING_INSPECTION}}</label>
                         <dx-check-box [(value)]="domain.queryCheckBoxData.waitingInspection"></dx-check-box>
                     </div>
@@ -15,7 +14,6 @@
                         <dx-check-box [(value)]="domain.queryCheckBoxData.startedInspection"></dx-check-box>
                     </div>
                     <div class="col-md-4">
-                        <!-- <div dx-check-box='{value: null, text: vari[0].COMPLETED_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.completedInspection" class="dx-check-box-font-fix"></div> -->
                         <label>{{vari[0].COMPLETED_INSPECTION}}</label>
                         <dx-check-box [(value)]="domain.queryCheckBoxData.completedInspection"></dx-check-box>
                     </div>
@@ -23,7 +21,6 @@
             </div>
         </div>
         <div id="QueryParentId" class="white-bk">
-            <!-- <tipquery lang='vari[0]' pagescope='vm'></tipquery> -->
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
                 [lang]='vari[0]' 
@@ -48,26 +45,7 @@
 </div>
 
 <!-- Pivot Grid Modal -->
-<!-- <tip-pivot-grid
-    pivotgridcontainer="pivotGridConfig.pivotgridcontainer"
-    stategenericname="pivotGridConfig.stategenericname"
-    pivotgridconfig="pivotGridConfig.gridConfig"
-    pivotchartconfig="pivotGridConfig.chartConfig"
-    pivotgridfieldchooser="pivotGridConfig.fieldChooserOptions"
-    securitygroups= "securityGroups"
-    savestate="saveGridConfigOkClick"
-    savepivotconfig="pivotGridConfig.savePivConfig"
-    deletestate="onGridConfigDeleteClick"
-    deletepivotconfig="pivotGridConfig.deletePivConfig"
-    selectedgridlayoutconfig="selectedGridLayoutConfig[pivotGridConfig.pivotgridcontainer]"
-    gridlayoutselect="pivotGridConfig.gridLayoutSelectConfig"
-    lang= "vari[0]"
-    pagescope= "vm"
-    gridcanedit="ipInspectListgridCanEdit"
-    ng-if= "findFormLoaded.pivotGrid && loadPivotGrid">
-</tip-pivot-grid> -->
-
-<!-- <div *ngIf="findFormLoaded.pivotGrid && loadPivotGrid">
+<div *ngIf="loadPivotGrid">
     <tip-pivot-grid
         [pivotGridContainer]="pivotGridContainer"
         [stateGenericName]="pivotGridGenericName"
@@ -76,6 +54,6 @@
         [pivotGridHelper]="pivotGridHelper"
         [lang]="vari[0]">
     </tip-pivot-grid>
-</div> -->
+</div>
 
 <!-- <itemmastercontrolform lang="vari[0]" pagescope="vm" style="z-index: 1070;"></itemmastercontrolform> -->

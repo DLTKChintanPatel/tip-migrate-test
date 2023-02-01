@@ -4,14 +4,11 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
-import IpInspectController from '../ipInspect.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
+import { gridDoubleClick } from '../../tipBasicComponents/grid/grid.component'
 
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -69,7 +66,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     standardAuditObjectiveAttachSettings: any;
     findFormLoaded: any;
     pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
     pivotGridDataSource: PivotGridDataSource;
+    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlForm.componentSetter(element);
     }
@@ -178,47 +177,19 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
         this.ipListGenericName = this.enums.IP_LIST_GRID_GENERIC_NAME;
 
-        // this.domain.ipMapSource = new DevExpress.data.DataSource( {
-        //     "store":    this.domain.ipInspectListGridData,
-        //     "paginate": false
-        // } );
-
-
-        // if ( this.vari ) {
-        //     this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
-        //     this.getGridData();
-        // } else {
-        // }
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
             this.getGridData();
         });
 
-        
-
         this.activate();
-
-        // $scope.$on( 'tip:logout', ( event ) => {
-        //     $log.info( "auditident tip:logout", event );
-        //     this.removeOrAddListeners( false );
-        //     var doLogout = this.cleanup( "tip:logout" );
-        //     if ( angular.isUndefined( doLogout ) ) {
-        //         doLogout = true;
-        //     }
-        //     if ( doLogout ) {
-        //         this.logout( true );
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // } );
 
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CHANGED', () => {
             this.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-            // this.tipSharedService.rootScope.$broadCast('PREP_QUERYBUILDER', this.queryArg);
             this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg);
         });
     }
@@ -238,10 +209,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         );
 
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+
         this.getGridData();
-        // setTimeout(() => {
-        //     this.setPivotGridConfig();
-        // }, 100);
     }
 
     ngOnDestroy(): void {
@@ -338,57 +308,11 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
         gridConfig.height = 510;
 
-        //TODO: find missing options (3) params below
-        // gridConfig.renderAsync = true;
         gridConfig.scrolling.mode = 'virtual';
-        // gridConfig.preloadEnabled = true;
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        // gridConfig.scrolling.rowRenderingMode = 'virtual';
-
-        // TODO: Needs generic gridhelper usage
-        // let superOnContentReady = gridConfig.onContentReady;
-        // gridConfig.onContentReady = ( e ) => {
-        //     $log.info( 'onContentReady', e );
-        //     superOnContentReady( e, true );
-        //     let dataGrid = e.component;
-
-        //     // if (this.$state.previousState.name.includes("app.dashboard") && this.domain.ipInspectListGridData.length == 1) {
-        //     //     this.domain.ipSelectRow = this.domain.ipInspectListGridData[0];
-        //     //     this.navigateToIdentTab();
-        //     // }
-
-        //     let filter = dataGrid.getCombinedFilter();
-        //     $log.info( 'filter', filter );
-        //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-        //     let lastSelectedRow = this.domain.ipSelectRow;
-        //     let keys = dataGrid.getSelectedRowKeys();
-        //     if ( keys.length == 0 && lastSelectedRow == null ) {
-        //         dataGrid.selectRowsByIndexes( 0 );
-        //         this.domain.ipSelectRow = dataGrid.getSelectedRowsData( 0 )[0];
-        //         this.domain.currentIpRecordIndex = 0;
-        //     }
-
-        //     this.domain.ipMapSource.filter( filter ? filter : null );
-        //     this.domain.ipMapSource.sort( sortOptions ? sortOptions : null );
-
-        //     this.domain.currentIpGridResults = this.domain.ipMapSource.store()._array.slice();
-
-        //     if ( filter || sortOptions ) {
-        //         this.domain.ipMapSource.load()
-        //             .done( function ( items ) {
-        //                 $log.info( 'My filtered datasource', items );
-        //                 this.domain.currentIpGridResults = items;
-        //                 this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-        //                     return this.domain.ipSelectRow && item.ipsn == this.domain.ipSelectRow.ipsn;
-        //                 });
-        //             } );
-        //     } else {
-        //         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-        //             return this.domain.ipSelectRow && item.ipsn == this.domain.ipSelectRow.ipsn;
-        //         });
-        //     }
-        // };
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.scrolling.preloadEnabled = true;
+        gridConfig.scrolling.renderAsync = true;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -420,7 +344,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     return item.ipsn == this.domain.ipSelectRow.ipsn;
                 });
                 this.changeSelectedRow();
-                //this.navigateToTab();
                 if (gridDoubleClick(e)) {
                     this.navigateToTab();
                 }
@@ -428,35 +351,13 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         };
         gridConfig.stateStoring = this.ipInspectListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.ipInspectListGridHelper.getToolBarConfig(gridConfig.columns);
-        //TODO: user gridhelper statestoring and toolbar
-        // gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );
-        // TODO: Add toolbar
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, this, this.gridContainer, this.ipListGenericName, this.gridConfigList, this.vari[0] );
-
-        //     let mr = {
-        //         "location": "after",
-        //         "widget":   "dxButton",
-        //         "options":  {
-        //             "hint":    this.vari[0].REFRESH,
-        //             "icon":    "refresh",
-        //             "onClick": () => {
-        //                 this.refreshList();
-        //             }
-        //         }
-        //     };
-        //     e.toolbarOptions.items.push(mr);
-
-        //     // TODO: Needs Pivot grid button addition
-        //     // Add pivot grid button
-        //     // activatePivotGrid(e, this.vari[0], this.findFormLoaded, this.pivotGridContainer);
-        // };
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
 
         return gridConfig;
     }
 
     getGridData ( ) {
-        var self = this;
         if ( this.domain.locus === 'SFE' ) {
             if ( this.domain.step ) {
                 let params = {
@@ -475,10 +376,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                         this.pivotGridConfig = {};
                         this.loadPivotGrid = false;
                         this.domain.ipInspectListGridData = data.records;
-                        // this.domain.ipMapSource = new DevExpress.data.DataSource( {
-                        //     "store":    this.domain.ipInspectListGridData,
-                        //     "paginate": false
-                        // } );
+                        this.domain.ipInspectListGridDataSource.refreshMapSource();
+                        this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
                         this.domain.ipSelectRow = null;
                         if ( this.domain.ipInspectListGridData.length > 0 ) {
                             this.domain.currentIpRecordIndex = 0;
@@ -487,6 +386,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                         setTimeout(() => {
                             this.loadPivotGrid = true;
                             this.setPivotGridConfig();
+                            this.updatePivotDataSource();
                         }, 100);
                     }
                 } );
@@ -534,12 +434,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     this.loadPivotGrid = false;
                     this.domain.ipInspectListGridData = data.records;
                     this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
-                    // this.domain.ipMapSource = new DevExpress.data.DataSource({
-                    //     "store":    this.domain.ipInspectListGridData,
-                    //     "paginate": false
-                    // });
+                    this.domain.ipInspectListGridDataSource.refreshMapSource();
                     if (this.domain.currentIpGridResults.length > 0) {
-                        //this.domain.ipSelectRow = null;
                         this.domain.ipSelectRow = this.domain.currentIpGridResults[0];
                         this.domain.currentIpRecordIndex = 0;
                         this.firstLoad = true;
@@ -548,6 +444,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     setTimeout(() => {
                         this.loadPivotGrid = true;
                         this.setPivotGridConfig();
+                        this.updatePivotDataSource();
                     }, 100);
                 }
             });
@@ -556,16 +453,14 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.loadPivotGrid = false;
             this.domain.ipInspectListGridData = [];
             this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
-            // this.domain.ipMapSource = new DevExpress.data.DataSource({
-            //     "store":    this.domain.ipInspectListGridData,
-            //     "paginate": false,
-            // });
+            this.domain.ipInspectListGridDataSource.refreshMapSource();
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
             this.firstLoad = true;
             setTimeout(() => {
                 this.loadPivotGrid = true;
                 this.setPivotGridConfig();
+                this.updatePivotDataSource();
             }, 100);
         }
     }
@@ -585,16 +480,20 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     setPivotGridConfig() {
-        // let columns = this.buildAdditionalGridColumns();
-        // this.pivotGridConfig = updatePivotGridConfig(this.domain.ipInspectListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
-        // this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
+        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+    }
+
+    updatePivotDataSource() {
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.currentIpInspectInspectionGridData,
+            this.buildAdditionalGridColumns());
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = getGridInstance(this.gridContainer);
+        let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.ipListService.getIpInspectListColumns(this.vari[0]);
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.ipInspectListGridData, columns, [ 'IP_TRANSACT_SN' ]);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.currentIpInspectInspectionGridData, columns, [ 'IP_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
