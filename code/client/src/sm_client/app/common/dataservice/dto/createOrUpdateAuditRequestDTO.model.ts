@@ -5,7 +5,7 @@ import { AmAuditToComm } from '../domain/amAuditToComm.model';
 import { AmAuditToPn } from '../domain/amAuditToPn.model';
 import { AmAuditToPgrp } from '../domain/amAuditToPgrp.model';
 import { AmAuditToProc } from '../domain/amAuditToProc.model';
-import { CriteriaDetailsResponseDTO } from '../dto/criteriaDetailsResponseDTO.model';
+import { CriteriaDetailsResponseDTO } from './criteriaDetailsResponseDTO.model';
 export interface CreateOrUpdateAuditRequestDTO extends BaseDTO {
     amRecord?: AmRecord;
     isAuditUpdating?: boolean;

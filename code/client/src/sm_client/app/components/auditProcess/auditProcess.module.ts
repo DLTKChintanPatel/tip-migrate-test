@@ -5,6 +5,7 @@ import { auditProcessState } from "./auditProcess.state";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { AuditProcessComponent } from "./auditProcess.component";
 import { AuditListModule } from "./auditList/auditList.module";
+import { AuditIdentificationModule } from "./auditIdentification/auditIdentification.module";
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import { AuditListModule } from "./auditList/auditList.module";
         }),
         GridModule,
         AuditListModule,
+        AuditIdentificationModule,
     ],
     declarations: [AuditProcessComponent]
 })

@@ -5,10 +5,29 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { AuditListResultDTO } from "../../common/dataservice/dto/auditListResultDTO.model";
 import { AmPwadmin } from "../../common/dataservice/domain/amPwadmin.model";
 import DataSource from "devextreme/data/data_source";
+import { AuditIdentificationResponseDTO } from "../../common/dataservice/dto/auditIdentificationResponseDTO.model";
+import { AmRecordAndDescriptionDTO } from "../../common/dataservice/dto/amRecordAndDescriptionDTO.model";
+import { AmType } from "../../common/dataservice/domain/amType.model";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
     | "AM_COMPLETE";
+
+
+type modifiedType = "amRecord";
+export interface AmRecordAndDescriptionDTOModified extends AmRecordAndDescriptionDTO {
+    locationCodeList?: string[],
+    factoryCodeList?: string[],
+    fracasIdentifierList?: string[],
+    supplierList?: string[],
+    siteCodeList?: string[],
+    isObjCommentModified?: string,
+    objCommentText?: string
+}
+
+export interface AuditIdentificationResponseDTOModified extends Omit<AuditIdentificationResponseDTO, modifiedType> {
+    amRecord?: AmRecordAndDescriptionDTOModified
+}
 
 const AP = new WeakMap();
 @Injectable({
@@ -17,7 +36,7 @@ const AP = new WeakMap();
 export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEventType, any> implements DomainInterface {
     businessUnit: string;
     isBuIndependent: boolean;
-    locationCodes: any[];
+    locationCodes: string[];
     fracasIdentifierList: string[];
     factoryCodes: string[];
     defaultContacts: string[];
@@ -32,10 +51,10 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     currentGridResults: AuditListResultDTO[];
     auditListGridState: string;
     auditTypeListGridState: string;
-    auditIdentificationTabParams: string;
+    auditIdentificationTabParams: any;
     auditResultsTabParams: string;
     selectedListRow: AuditListResultDTO;
-    amType: any;
+    amType: AmType;
     isFromUIConfiguration: boolean;
     mapSource: DataSource;
     allAttachmentBarSettings: any[];
@@ -49,6 +68,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     stateToReturn: any;
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
+    ignoreUrl: any;
+    previewCritDataList: any;
     
     constructor() {
         super();

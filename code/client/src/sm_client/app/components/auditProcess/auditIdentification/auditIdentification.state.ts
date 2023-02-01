@@ -4,5 +4,10 @@ import { AuditIdentificationComponent } from "./auditIdentification.component";
 export const auditIdentificationState: Ng2StateDeclaration = {
     name: 'app.auditprocess.auditidentification',
     url: '/auditidentification',
-    component: AuditIdentificationComponent
+    component: AuditIdentificationComponent,
+    params: {
+        "auditDTO":             {},
+        "amsn":                 null,
+        "stateToReturn":        null
+      }
 }

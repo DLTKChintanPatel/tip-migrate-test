@@ -1496,6 +1496,13 @@ import { AssetInventoryRequestDTO } from './dto/assetInventoryRequestDTO.model';
 import { AssetInventoryResponseDTO } from './dto/assetInventoryResponseDTO.model';
 import { GtMasterDeleteReactivetDTO } from './dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from './dto/assetInventoryUpdateRequestDTO.model';
+import { AmAuditToCommSaveOrDeleteRequestDTO } from './dto/amAuditToCommSaveOrDeleteRequestDTO.model';
+import { AmAuditToPartGroupSaveOrDeleteRequestDTO } from './dto/amAuditToPartGroupSaveOrDeleteRequestDTO.model';
+import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from './dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
+import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from './dto/amAuditToProcessCodeSaveOrDeleteRequestDTO.model';
+import { AuditIdentificationResponseDTO } from './dto/auditIdentificationResponseDTO.model';
+import { AuditInitiateRequestDTO } from './dto/auditInitiateRequestDTO.model';
+import { CreateOrUpdateAuditRequestDTO } from './dto/createOrUpdateAuditRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6284,5 +6291,49 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     queryAuditList(params: QueryRequestDTO) {
         return this.doPut<AuditListResponseDTO>('audit/queryAuditList', params);
+    }
+
+    createOrUpdateAudit(params: CreateOrUpdateAuditRequestDTO) {
+        return this.doPut<CreateOrUpdateAuditRequestDTO>('audit/createOrUpdateAuditRecord', params);
+    }
+
+    getAuditIdentificationData(params: AuditIdentificationRequestDTO) {
+        return this.doPut<AuditIdentificationResponseDTO>('audit/getAuditIdentification', params);
+    }
+
+    saveAmAuditToCommodity(params: AmAuditToCommSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToCommSaveOrDeleteRequestDTO>('audit/saveAmAuditToCommodity', params);
+    }
+
+    deleteAmAuditToCommodity(params: AmAuditToCommSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToCommSaveOrDeleteRequestDTO>('audit/deleteAmAuditToCommodity', params);
+    }
+
+    saveAmAuditToPartNumber(params: AmAuditToPartNumberSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartNumberSaveOrDeleteRequestDTO>('audit/saveAmAuditToPartNumber', params);
+    }
+
+    deleteAmAuditToPartNumber(params: AmAuditToPartNumberSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartNumberSaveOrDeleteRequestDTO>('audit/deleteAmAuditToPartNumber', params);
+    }
+
+    savePartGroupList(params: AmAuditToPartGroupSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartGroupSaveOrDeleteRequestDTO>('audit/saveAmAuditToPartGroup', params);
+    }
+
+    deletePartGroupList(params: AmAuditToPartGroupSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartGroupSaveOrDeleteRequestDTO>('audit/deleteAmAuditToPartGroup', params);
+    }
+
+    saveProcessCodeList(params: AmAuditToProcessCodeSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToProcessCodeSaveOrDeleteRequestDTO>('audit/saveAmAuditToProcessCode', params);
+    }
+
+    deleteProcessCodeList(params: AmAuditToProcessCodeSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToProcessCodeSaveOrDeleteRequestDTO>('audit/deleteAmAuditToProcessCode', params);
+    }
+
+    auditInitiate(params: AuditInitiateRequestDTO) {
+        return this.doPut<CreateOrUpdateAuditRequestDTO>('audit/auditInitiate', params);
     }
 }
