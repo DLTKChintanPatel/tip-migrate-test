@@ -248,7 +248,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.processFindForm.componentSetter(element);
     }
     //partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild("partNumberFindFormIdent") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(element);
     }
     //factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();

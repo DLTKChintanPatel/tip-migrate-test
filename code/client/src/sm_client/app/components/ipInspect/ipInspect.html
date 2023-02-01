@@ -302,52 +302,38 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="vari[0]" style="z-index: 1090;"></tip-part-number-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;"></tip-part-number-find-form>
 
-<tip-part-group-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partGroup" style="z-index: 1090;"></tip-part-group-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;"></tip-part-group-find-form>
 
-<tip-commodity-find-form [lang]="vari[0]" *ngIf="findFormLoaded.commodity" style="z-index: 1090;"></tip-commodity-find-form>
+<tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;"></tip-commodity-find-form>
 
-<tip-factory-find-form [lang]="vari[0]" *ngIf="findFormLoaded.factory" style="z-index: 1090;"></tip-factory-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="domain.factoryFindForm.componentLoaded" style="z-index: 1090;"></tip-factory-find-form>
 
-<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.location" style="z-index: 1090;"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" style="z-index: 1090;"></tip-location-find-form>
 
-<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoaded.project" style="z-index: 1090;"></tip-project-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" style="z-index: 1090;"></tip-project-find-form>
 
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workOrder" style="z-index: 1090;"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindForm.componentLoaded" style="z-index: 1090;"></tip-work-order-find-form>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="findFormLoaded.operation" style="z-index: 1090;"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="domain.operationFindForm.componentLoaded" *ngIf="findFormLoaded.operation" style="z-index: 1090;"></tip-operation-find-form>
 
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" style="z-index: 1090;"></tip-work-center-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindForm.componentLoaded" style="z-index: 1090;"></tip-work-center-find-form>
 
-<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoaded.program" style="z-index: 1090;"></tip-program-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="domain.programFindForm.componentLoaded" style="z-index: 1090;"></tip-program-find-form>
 
-<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoaded.contract" style="z-index: 1090;"></tip-contract-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="domain.contractFindForm.componentLoaded" style="z-index: 1090;"></tip-contract-find-form>
 
-<tip-warehouse-find-form [lang]="vari[0]" *ngIf="findFormLoaded.warehouse" style="z-index: 1090;"></tip-warehouse-find-form>
+<tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;"></tip-warehouse-find-form>
 
-<tip-two-pane-form [lang]="vari[0]" *ngIf="findFormLoaded.twoPane" style="z-index: 1090;"></tip-two-pane-form>
-
-<tip-step-order-find-form [lang]="vari[0]"  *ngIf="findFormLoaded.stepOrder"></tip-step-order-find-form>
-
-<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
+<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded"></tip-step-order-find-form>
 
 <!-- Process Code find Form -->
-<tip-process-find-form [lang]="vari[0]" *ngIf="findFormLoaded.processCode"></tip-process-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded"></tip-process-find-form>
 
-<!-- General warning modal -->
-<!-- <div class="modal2" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{getIpInspectMessage()}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
+<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;"></tip-two-pane-form>
+
+<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
 <div class="modal2" #ipInspectWarnWithGrid id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -372,35 +358,6 @@
         </div>
     </div>
 </div>
-
-<!-- Yes/No Warning Modal -->
-<!-- <div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{getIpInspectYesNoMessage()}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<!-- General warning modal -->
-<!-- <div class="modal2" id="inspectionWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{ipInspectMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
 
 <!-- Process Code for new IP modal -->
 <div class="modal2" #inspectionProcessCodeModal id="inspectionProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
