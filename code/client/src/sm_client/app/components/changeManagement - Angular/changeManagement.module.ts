@@ -20,6 +20,7 @@ import { CmProcessingModule } from "./cmProcessing/cmProcessing.module";
 // import { CmNotificationTemplateModule } from "./cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.module";
 // import { CmProcessReportTypeModule } from "./cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType.module";
 import {CmReportsModule} from "./cmReports/cmReports.module";
+import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
 
 @NgModule({
   imports: [
@@ -46,6 +47,7 @@ import {CmReportsModule} from "./cmReports/cmReports.module";
     }),
     CmReportsModule,
     CmProcessingModule,
+    CmTaskPlanModule,
   ],
   declarations: [ ChangeManagementComponent ],
   entryComponents: []

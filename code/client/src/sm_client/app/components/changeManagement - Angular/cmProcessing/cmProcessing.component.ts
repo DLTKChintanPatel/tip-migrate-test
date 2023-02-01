@@ -1122,7 +1122,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        // this.tipSharedService.uiRouter.stateService.go('app.changemanagement.cmtaskplan');
+        this.tipSharedService.uiRouter.stateService.go('app.changemanagement.cmtaskplan');
     }
 
     openPersonApprovalGroupModal(): void {

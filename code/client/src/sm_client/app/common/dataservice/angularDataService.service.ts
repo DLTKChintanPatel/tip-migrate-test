@@ -1498,6 +1498,9 @@ import { CmEngChngReqRelSaveDeleteResponseDTO } from './dto/cmEngChngReqRelSaveD
 import { CmTaskPlanListRequestDTO } from './dto/cmTaskPlanListRequestDTO.model';
 import { CmTaskPlanListResponseDTO } from './dto/cmTaskPlanListResponseDTO.model';
 import { CmCreateOrUpdateRequestDTO } from './dto/cmCreateOrUpdateRequestDTO.model';
+import { CmTaskPlanSaveRequestDTO } from './dto/cmTaskPlanSaveRequestDTO.model';
+import { CmTypeRequestDTO } from './dto/cmTypeRequestDTO.model';
+import { CmTypeTaskPlanTempRelListResponseDTO } from './dto/cmTypeTaskPlanTempRelListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6291,5 +6294,13 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveDeleteCmEngChngReqRel(params: CmEngChngReqRelSaveDeleteRequestDTO) {
         return this.doPut<CmEngChngReqRelSaveDeleteResponseDTO>("cm/saveDeleteCmEngChngReqRel", params);
+    }
+
+    saveCmTaskPlans(params: CmTaskPlanSaveRequestDTO) {
+        return this.doPut<CmTaskPlanListResponseDTO>("cm/saveDeleteCmEngChngReqRel", params);
+    }
+
+    getCmTypeTaskPlanTempRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeTaskPlanTempRelListResponseDTO>("cm/saveDeleteCmEngChngReqRel", params);
     }
 }

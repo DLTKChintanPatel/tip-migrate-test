@@ -892,6 +892,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // CM Processsing List Grid
     CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer',
     CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName',
+
+    // CM Task Plan Grid
+    CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer",
+    CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName",
+    CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer",
+    CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer",
+    CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {

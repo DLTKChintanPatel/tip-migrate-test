@@ -190,7 +190,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.domain.currentCmRecordIndex = this.domain.currentGridResults.findIndex(row => row.cmsn == record.cmsn && row.businessUnit == record.businessUnit);
         this.domain.setCmData({});
 
-        return this.getCmData(record).subscribe(data => {
+        return firstValueFrom(this.getCmData(record)).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data.cmRecord) {
