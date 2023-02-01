@@ -1477,6 +1477,8 @@ import { CaAssociatedPartsListRequestDTO } from './dto/caAssociatedPartsListRequ
 import { CaAssociatedPartsListResponseDTO } from './dto/caAssociatedPartsListResponseDTO.model';
 import { CaAssociatedPartsRequestDTO } from './dto/caAssociatedPartsRequestDTO.model';
 import { CaAssociatedPartsResponseDTO } from './dto/caAssociatedPartsResponseDTO.model';
+import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
+import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6211,5 +6213,16 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     deleteCaAssociatedPartNumber(params: CaAssociatedPartsRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaAssociatedPartNumber', params);
+    }
+
+    saveAndCleanupCa(params: CorrectiveActionCleanupRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<CaCreateOrUpdateResponseDTO>('ca/cleanup', params);
+        }
+        return this.getDummyObservable<CaCreateOrUpdateResponseDTO>();
+    }
+
+    saveCustomElementDataForCa(params: CaCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ca/dataCapture/saveData', params);
     }
 }
