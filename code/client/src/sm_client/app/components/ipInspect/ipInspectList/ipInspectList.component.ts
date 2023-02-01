@@ -181,10 +181,13 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         );
 
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        setTimeout(() => {
+            this.loadPivotGrid = true;
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.updatePivotDataSource();
+            this.setPivotGridConfig();
+        }, 100);
         
-        this.activate();
-
         if ( !this.domain.isShopFloorIP ) {
             if (this.passedQuery) {
                 this.loadIPListGrid(lodash.cloneDeep(this.passedQuery));
@@ -192,6 +195,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.getGridData();
             }
         }
+        
+        this.activate();
         //check for part hold restrictions
         if ( this.domain && this.domain.woInfo && this.domain.woInfo.partNumber ) {
             this.domain.itemMasterControlForm.loadComponent().then(element=>{
@@ -382,10 +387,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                             this.domain.currentIpRecordIndex = 0;
                             this.firstLoad = true;
                         }
-                        setTimeout(() => {
-                            this.loadPivotGrid = true;
-                            this.setPivotGridConfig();
-                        }, 100);
+                        // setTimeout(() => {
+                        //     this.loadPivotGrid = true;
+                        //     this.setPivotGridConfig();
+                        // }, 100);
                     }
                 } );
             }
@@ -440,10 +445,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                         this.firstLoad = true;
                         this.changeSelectedRow();
                     }
-                    setTimeout(() => {
-                        this.loadPivotGrid = true;
-                        this.setPivotGridConfig();
-                    }, 100);
+                    // setTimeout(() => {
+                    //     this.loadPivotGrid = true;
+                    //     this.setPivotGridConfig();
+                    // }, 100);
                 }
             });
         } else {
@@ -456,10 +461,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
             this.firstLoad = true;
-            setTimeout(() => {
-                this.loadPivotGrid = true;
-                this.setPivotGridConfig();
-            }, 100);
+            // setTimeout(() => {
+            //     this.loadPivotGrid = true;
+            //     this.setPivotGridConfig();
+            // }, 100);
         }
     }
 
