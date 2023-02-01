@@ -146,7 +146,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         }
     }
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
         $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
@@ -157,7 +157,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         return memoText;
     }
 
-    mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
+    mergeHeaderInfoToDataToBeSaved ( objToBeMerged: IpCriteria, objToBeMergedWith: IpCriteria ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
             objToBeMergedWith[key] = objToBeMerged[key];

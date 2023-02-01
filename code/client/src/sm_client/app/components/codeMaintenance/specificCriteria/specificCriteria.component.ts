@@ -26,6 +26,8 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
+import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
 
 let inputElem = null;
 @Component({
@@ -195,7 +197,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     validateDeletePermission () {
-        let validateDeleteParams = {
+        let validateDeleteParams: ValidatePermissionToDeleteRequestDTO = {
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "moduleName":         'IP',
@@ -216,7 +218,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     deleteRecord() {
-        let params = {
+        let params: IpCriteriaBaseRequestDTO = {
             "critSn":       this.domain.currentSelectedRecord.critSn,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
@@ -486,7 +488,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             inputElem.setAttribute( "ngModelChange", "uploadCriteriaFile()" );
             inputElem.setAttribute( "accept", ".qif, .xml" );
 
-            inputElem.addEventListener( 'change', (evt) => {
+            inputElem.addEventListener( 'change', (evt: { target: { files: Blob; value: any; }; }) => {
                 let selectedFiles = evt.target.files;
                 let fileRef = selectedFiles[0];
                 this.uploadCriteriaFile(fileRef);
@@ -496,7 +498,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         inputElem.click();
     }
 
-    uploadCriteriaFile(file) {
+    uploadCriteriaFile(file: Blob) {
         if ( !file ) {
             return;
         }
@@ -511,7 +513,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             this.specificCriteriaService.uploadIpCriteria(params).subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", file.name);
+                    warningMessage = warningMessage.replace("%1%", file.text());
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });

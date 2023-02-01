@@ -34,26 +34,6 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
         this.domain = specificCriteriaDomain;
         this.dataService = tipSharedService.dataService;
         this.vari = this.dataService.languageObject;
-
-        // if (this.$state.previousState.name.includes("workinstruction")) {
-        //     if ($stateParams && $stateParams.accessType) {
-        //         this.domain.accessType = $stateParams.accessType;
-        //     }
-        //     this.setReadOnlyFlags();
-        //     this.domain.fromWorkInstruction = true;
-        //     if (!this.$state.previousState.name.includes("workinstructionspecificcriteria")) {
-        //         self.domain.selectedListRow = {};
-        //         self.domain.modifiedCritRecord = null;
-        //     }
-        //     // this.domain.deleteDisable = true;
-        //     // this.domain.createNewDisable = true;
-        //     this.domain.saveDataDisable = true;
-        //     this.updateHeaderInfo();
-        //     $("#workInstructionIpSpecificCriteria").addClass("active");
-        //     this.performQueryForWorkInsSpecCrit().then(() =>{
-        //         this.loadListData();
-        //     });
-        // }
     }
     
     ngOnInit(): void {

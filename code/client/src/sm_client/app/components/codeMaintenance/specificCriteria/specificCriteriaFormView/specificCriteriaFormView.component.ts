@@ -754,7 +754,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    getFieldValue ( fieldName, value, indexField, listOfObjects ) {
+    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {
@@ -766,14 +766,6 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
         $log.info( "getFieldValue: ", val );
         return val;
-    }
-
-    populateDescriptionField ( descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects ) {
-        console.log();
-        let value = this.getFieldValue( descProperty, this.domain.record[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
-        $log.info( "populateDescriptionField: ", value );
-        this[descToBeSet] = value;
-        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     visibleAttachmentSaveEvent(event: number) {
@@ -926,6 +918,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             switch ( this.domain.record.toleranceType ) {
                 case "B":
                     if (this.domain.record.target != null) {
+                        this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
                         this.domain.record.specMin = this.domain.record.target - this.domain.record.bilateralTolerance;
                         this.domain.record.specMax = this.domain.record.target + this.domain.record.bilateralTolerance;
                         this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
@@ -936,6 +929,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     break;
                 case "U":
                     if (this.domain.record.target != null) {
+                        this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
                         this.domain.record.specMin = this.domain.record.target - this.domain.record.negativeTolerance;
                         this.domain.record.specMax = this.domain.record.target + this.domain.record.positiveTolerance;
                         this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
@@ -986,16 +980,16 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.domain.charDimProperties.dimYMin = null;
     }
 
-    convertToDecimalPlaces(fieldValue) {
+    convertToDecimalPlaces(fieldValue: number) {
         let precision = this.domain.record.minimumDecimalPrecision ? this.domain.record.minimumDecimalPrecision : 0;
         let newValue = fieldValue;
-        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && precision > 0) {
             let power = Math.pow(10, precision);
             //fieldValue = parseFloat(fieldValue).toFixed(this.domain.record.minimumDecimalPrecision);
-            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
+            newValue = parseFloat( (Math.round(newValue * power) / power).toFixed(precision) );
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && precision == 0) {
             let power = Math.pow(10, 6);
-            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
+            newValue = parseFloat( (Math.round(newValue * power) / power).toFixed(6) );
         }
         return Number(newValue);
     }
@@ -1447,7 +1441,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     testConnection() {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
-            let params = {
+            let params: any = {
                 "deviceId":      this.domain.record.machineDataDeviceId ? this.domain.record.machineDataDeviceId : "",
                 "testName":      this.domain.record.machineDataTestName ? this.domain.record.machineDataTestName : "",
                 "orderNumber":   "",

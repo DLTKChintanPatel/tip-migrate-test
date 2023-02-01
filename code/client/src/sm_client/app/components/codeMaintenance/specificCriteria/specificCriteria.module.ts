@@ -17,6 +17,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { SpecificCriteriaReviewModule } from "./specificCriteriaReview/specificCriteriaReview.module";
 import { SpecificCriteriaUsageModule } from "./specificCriteriaUsage/specificCriteriaUsage.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [
@@ -40,6 +41,7 @@ import { SpecificCriteriaUsageModule } from "./specificCriteriaUsage/specificCri
     ProcessFindFormModule,
     CustomerFindFormModule,
     PartNumberFindFormModule,
+    TipAttributeDirectivesModule,
   ],
   declarations: [ SpecificCriteria ],
   entryComponents: []

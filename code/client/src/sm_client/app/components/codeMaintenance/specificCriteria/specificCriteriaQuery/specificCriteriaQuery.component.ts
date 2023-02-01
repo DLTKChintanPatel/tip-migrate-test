@@ -21,6 +21,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import lodash from 'lodash';
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 
 @Component({
 	selector: 'specific-criteria-query',
@@ -98,7 +99,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         }
         let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
-        let params = {
+        let params: IpSpecificCriteriaRequestDTO = {
             "critCode":              queryDataCopy.critCode,
             "operationCode":         queryDataCopy.operationCode,
             "stepOrderSub":          queryDataCopy.stepOrderSub,
@@ -113,7 +114,6 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
             "partRevision":          queryDataCopy.partRevision,
             "refrenceLocation":      queryDataCopy.refrenceLocation,
             "revisionRequired":      booleanToTf(queryDataCopy.revisionRequired),
-            "criteriaStatus":        queryDataCopy.criteriaStatus,
             "approvedBy":            queryDataCopy.approvedBy,
             "completedBy":           queryDataCopy.completedBy,
             "activeDeactive":        queryDataCopy.active ? "A" : "I",
