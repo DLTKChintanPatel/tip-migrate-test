@@ -2,26 +2,26 @@
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px; max-height: 800px; overflow: auto;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].END_USE_PART_MODEL_NUM}}</h5>
+                <h5 class="modal-title text-center">{{lang.END_USE_PART_MODEL_NUM}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary btn-md" style="float: right;" data-dismiss="modal" attr.title="{{lang.OK}}">{{vari[0].OK}}</button> 
+                        <button type="button" class="btn btn-primary btn-md" style="float: right;" data-dismiss="modal" attr.title="{{lang.OK}}">{{lang.OK}}</button> 
                     </div>
                 </div>
                 <table class="table table-borderless">
                     <tr>
-                        <th scope="row">{{vari[0].END_USE_PART_MODEL_NUM}}</th>
+                        <th scope="row">{{lang.END_USE_PART_MODEL_NUM}}</th>
                         <td [textContent]="modelNumberInfo.modelNumber"></td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].DESCRIPTION}}</th>
+                        <th scope="row">{{lang.DESCRIPTION}}</th>
                         <td [textContent]="modelNumberInfo.modelDesc"></td>
                     </tr>
                 </table>
                 <div class="row">
-                    <h5 class="modal-title text-center">{{vari[0].LOGIN_ID_RELATION}}</h5>
+                    <h5 class="modal-title text-center">{{lang.LOGIN_ID_RELATION}}</h5>
                 </div>
                 <div role="tabpanel" class="tab-pane active">
                     <div class="white-bk">
@@ -29,7 +29,7 @@
                             [gridContainer]="loginIdListGridContainer"
                             [gridConfig]="loginIdListGridConfig"
                             [results]="modelNumberInfo.loginIdList"
-                            [lang]="vari[0]">
+                            [lang]="lang">
                         </tip-grid-angular>
                     </div>
                 </div>

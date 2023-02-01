@@ -1632,6 +1632,7 @@ import { MfgPlanApplyRoutingStepsRequestDTO } from './dto/mfgPlanApplyRoutingSte
 import { SavePlanApprovalCommentsRequestDTO } from './dto/savePlanApprovalCommentsRequestDTO.model';
 import { OperationDefectRelationListResponseDTO } from './dto/operationDefectRelationListResponseDTO.model';
 import { SaveUpdateRecordToolUsagesRequestDTO } from './dto/saveUpdateRecordToolUsagesRequestDTO.model';
+import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6863,6 +6864,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveOrUpdateRecordToolUsages(params: SaveUpdateRecordToolUsagesRequestDTO) {
         return this.doPut<BaseDTO>('gt/saveOrUpdateRecordToolUsages', params);
+    }
+
+    getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
+        return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
     }
 
 }

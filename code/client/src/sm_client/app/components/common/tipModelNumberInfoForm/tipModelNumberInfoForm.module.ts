@@ -1,18 +1,18 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TipModelNumberInfoAngularComponent } from './tipModelNumberInfoAngular.component';
+import { TipModelNumberInfoFormComponent } from './tipModelNumberInfoForm.component';
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
   declarations: [
-    TipModelNumberInfoAngularComponent
+    TipModelNumberInfoFormComponent
   ],
   imports: [
     CommonModule,
     GridModule
   ],
   exports: [
-    TipModelNumberInfoAngularComponent
+    TipModelNumberInfoFormComponent
   ]
 })
-export class TipModelNumberInfoAngularModule { }
+export class TipModelNumberInfoFormModule { }

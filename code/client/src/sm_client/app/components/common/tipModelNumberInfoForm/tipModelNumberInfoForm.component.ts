@@ -1,37 +1,27 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { ModelNumberInfoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/modelNumberInfoResponseDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Component({
-  selector: 'tip-model-number-info-angular',
-  templateUrl: './tipModelNumberInfoAngular.html',
+  selector: 'tip-model-number-info-form',
+  templateUrl: './tipModelNumberInfoForm.html',
 })
-export class TipModelNumberInfoAngularComponent implements OnInit, AfterViewInit {
+export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
   @Input() lang: any; 
   @ViewChild('modelNumberInfoModal', { static: false }) modelNumberInfoModal: ElementRef;
-  dataService: DataService;
-  angularDataService: AngularDataService;
-  messageDialogBoxService: MessageDialogBoxService;
-  userData: any;
-  vari: any[];
   loginIdListGridConfig: any;
   loginIdListGridContainer: string;
-  modelNumberInfo: any;
+  modelNumberInfo: ModelNumberInfoResponseDTO;
 
-  constructor(dataService: DataService) { 
-    this.dataService = dataService;
-    this.userData = dataService.getUser().getUserData();
-    this.vari = this.dataService.languageObject;
-    this.loginIdListGridConfig = this.getLoginIdListGridConfig(this.vari);
+  constructor() { 
     this.loginIdListGridContainer = "loginIdListGridContainer";
     this.modelNumberInfo = {};
   }
 
   ngOnInit(): void {
+    this.loginIdListGridConfig = this.getLoginIdListGridConfig();
   }
 
   ngAfterViewInit(): void {
@@ -47,9 +37,9 @@ export class TipModelNumberInfoAngularComponent implements OnInit, AfterViewInit
       });
   }
 
-  getLoginIdListGridConfig(vari: any[]) {
+  getLoginIdListGridConfig() {
     let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdListGridContainer);
-    gridConfig.columns = this.getLoginIdListGridColumns(vari[0]);
+    gridConfig.columns = this.getLoginIdListGridColumns();
     gridConfig.columnAutoWidth = true;
     gridConfig.editing = {
         "mode": 'row'
@@ -58,38 +48,38 @@ export class TipModelNumberInfoAngularComponent implements OnInit, AfterViewInit
     return gridConfig;
   }
 
-  getLoginIdListGridColumns(lang: Map<string, string>) {
+  getLoginIdListGridColumns() {
     let column: Array<TipGridColumn> = [
       {
           "alignment": "center",
           "dataField": 'loginid',
-          "caption":   lang['LOGIN_ID']
+          "caption": this.lang['LOGIN_ID']
       },
       {
           "alignment": "center",
           "dataField": 'firstname',
-          "caption":   lang['FIRST_NAME']
+          "caption": this.lang['FIRST_NAME']
       },
       {
           "alignment": "center",
           "dataField": 'lastname',
-          "caption":   lang['LAST_NAME']
+          "caption": this.lang['LAST_NAME']
       },
       {
           "alignment": "center",
           "dataField": 'email',
-          "caption":   lang['EMAIL_ADDRESS']
+          "caption": this.lang['EMAIL_ADDRESS']
       },
       {
           "alignment": "center",
           "dataField": 'phone',
-          "caption":   lang['PHONE_NUMBER']
+          "caption": this.lang['PHONE_NUMBER']
       }
     ];
     return column;
   }
 
-  showModelNumberInfoForm(data: any) {
+  showModelNumberInfoForm(data: ModelNumberInfoResponseDTO) {
     this.modelNumberInfo = lodash.cloneDeep(data);
     ($(this.modelNumberInfoModal.nativeElement) as any).modal('show');
   }
