@@ -2417,6 +2417,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     }
                 }
             });
+        } else {
+            return Promise.resolve([]);
         }
     }
 

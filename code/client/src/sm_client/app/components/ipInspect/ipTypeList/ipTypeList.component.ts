@@ -28,7 +28,6 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
 
         this.ipTypeListService = ipTypeListService;
 
-
     }
 
     ngOnInit(): void {

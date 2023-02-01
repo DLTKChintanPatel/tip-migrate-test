@@ -353,7 +353,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.setFlagOfIpCreationValidation(true);
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
             this.defaultIptype = [
                 { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE },

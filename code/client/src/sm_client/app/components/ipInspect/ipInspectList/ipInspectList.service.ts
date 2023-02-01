@@ -103,7 +103,8 @@ export class ipInspectListService {
                 "alignment":    "center",
                 "dataField":    'orderDate',
                 "caption":      lang.DATE_RELEASED,
-                "cellTemplate": ( container, options ) => {
+                "cellTemplate": ( cellElement, options ) => {
+                    const container = $(cellElement);
                     container[0].innerText = options.data?.orderDate;
                     if ( options.data?.orderDate == "12/30/1899" ) {
                         container[0].innerText = "";
@@ -114,7 +115,8 @@ export class ipInspectListService {
                 "alignment":    "center",
                 "dataField":    'dueDate',
                 "caption":      lang.DATE_COMPLETE_SCHED,
-                "cellTemplate": ( container, options ) => {
+                "cellTemplate": ( cellElement, options ) => {
+                    const container = $(cellElement);
                     container[0].innerText = options.data?.dueDate;
                     if ( options.data?.dueDate == "12/30/1899" ) {
                         container[0].innerText = "";

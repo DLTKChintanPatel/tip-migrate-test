@@ -2563,7 +2563,7 @@ export class IpInspectCommonController extends BaseComponentController {
         // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.ipInspectService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.ipInspectService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.getVariMessage(message);
@@ -2580,6 +2580,8 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                 }
             });
+        } else {
+            return Promise.resolve([]);
         }
     }
 

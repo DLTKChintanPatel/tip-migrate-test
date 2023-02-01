@@ -555,7 +555,7 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption"
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
                                          value="selectedCurIp"
                                         (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION, 'PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:16')" />
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION}}</label>
@@ -563,7 +563,7 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption"
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
                                         (ngModelChange)="printAll()" value="listOfAllIp"
                                         (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:17')" />
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
@@ -571,14 +571,14 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" value="allIpInCq"
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" value="allIpInCq" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:18')" />
                                     <label>{{vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" value="selectedIp"
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" value="selectedIp" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS, 'PRINT_SELECTED_IN_PROCESS_INSPECTIONS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:19')" />
                                     <label>{{vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
                                 </div>
@@ -592,7 +592,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria"
+                                        <input type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria" name="includeInspectionCriteria"
                                             [disabled]="processReport.reportOption == 'listOfAllIp' || processReport.reportLayout =='abbreviatedSummeryReport'"
                                             (ngModelChange)="criteriaCheckboxChnage()"
                                             (focus)="helpModalListener(vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:20')"/>
@@ -603,7 +603,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}</label>
-                                        <input type="checkbox"
+                                        <input type="checkbox" name="includeDetailedManagementResult"
                                             [(ngModel)]="processReport.includeDetailedManagementResult"
                                             [disabled]="processReport.includeInspectionCriteria == false || processReport.reportOption == 'listOfAllIp'"
                                             (focus)="helpModalListener(vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:21')"/>
@@ -616,7 +616,7 @@
                                         <legend class="scheduler-border">{{vari[0].MEASUREMENTS}}</legend>
                                         <div class="row" style="margin-bottom:30px">
                                             <div class="col-sm-12">
-                                                <input type="radio" [(ngModel)]="processReport.measurements"
+                                                <input type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                     (ngModelChange)="measurementOptionChange('criteria')" value="printWithCriteria"
                                                     [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:22')"/>
@@ -625,7 +625,7 @@
                                         </div>
                                         <div class="row" style="margin-bottom:30px">
                                             <div class="col-sm-12">
-                                                <input type="radio" [(ngModel)]="processReport.measurements"
+                                                <input type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                     (ngModelChange)="measurementOptionChange('completeList')" value="printAsComplete"
                                                     [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:23')"/>
@@ -644,7 +644,7 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_LAYOUT}}</legend>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportLayout"
+                                    <input type="radio" [(ngModel)]="processReport.reportLayout" name="reportLayout"
                                         (ngModelChange)="reportLayoutSet()" value="standardInspectionReport"
                                         [disabled]="processReport.reportOption == 'listOfAllIp'"
                                         (focus)="helpModalListener(vari[0].STANDARD_INSPECTION_REPORT, 'Standard_Inspection_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:24')" />
@@ -653,7 +653,7 @@
                             </div>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportLayout"
+                                    <input type="radio" [(ngModel)]="processReport.reportLayout" name="reportLayout"
                                         (ngModelChange)="reportLayoutSet()" value="abbreviatedSummeryReport"
                                         [disabled]="processReport.reportOption == 'listOfAllIp'"
                                         (focus)="helpModalListener(vari[0].ABBREVIATED_SUMMARY_FOR_REPORT, 'ABBREVIATED_SUMMARY_FOR_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:25')" />
@@ -671,7 +671,7 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                                <input type="checkbox"
+                                                <input type="checkbox" name="printRelatedAttachments"
                                                     [(ngModel)]="processReport.printRelatedAttachments"
                                                     [disabled]="processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:26')" />
@@ -680,7 +680,7 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                                <input type="checkbox"
+                                                <input type="checkbox" name="includeGraphicImageOnHeader"
                                                     [(ngModel)]="processReport.includeGraphicImageOnHeader"
                                                     (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:27')" />
                                             </div>
@@ -688,14 +688,14 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].INCLUDE_TOOL_NUMBER_LIST}}</label>
-                                                <input type="checkbox" [(ngModel)]="processReport.includeToolNumberList"
+                                                <input type="checkbox" [(ngModel)]="processReport.includeToolNumberList" name="includeToolNumberList"
                                                     [disabled]="processReport.reportOption == 'listOfAllIp'"/>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                                <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport"
+                                                <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport" name="showSqlQueryOnReport"
                                                 (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')"
                                                 [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                             </div>

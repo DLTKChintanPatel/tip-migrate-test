@@ -23,7 +23,7 @@
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
-                [lang]='vari[0]' 
+                [lang]="vari[0]" 
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryIp($event)"
                 (clearQuery)="clearIpQuery()">
@@ -45,15 +45,14 @@
 </div>
 
 <!-- Pivot Grid Modal -->
-<div *ngIf="loadPivotGrid">
-    <tip-pivot-grid
-        [pivotGridContainer]="pivotGridContainer"
-        [stateGenericName]="pivotGridGenericName"
-        [pivotGridConfig]="pivotGridConfig"
-        [results]="pivotGridDataSource"
-        [pivotGridHelper]="pivotGridHelper"
-        [lang]="vari[0]">
-    </tip-pivot-grid>
-</div>
+
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>
 
 <!-- <itemmastercontrolform lang="vari[0]" pagescope="vm" style="z-index: 1070;"></itemmastercontrolform> -->
