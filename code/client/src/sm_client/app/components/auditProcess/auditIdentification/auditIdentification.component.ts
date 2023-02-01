@@ -2010,8 +2010,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
-                    // let rIndex = gridGetRowIndexByKey(this.gridContainerForCommodityCodeList, row); TODO: previous way
-                    // gridDeleteRow(this.gridContainerForCommodityCodeList, rIndex);
                 });
             } else {
                 let params = {
@@ -2109,8 +2107,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
-                    // let rIndex = gridGetRowIndexByKey(self.gridContainerForPartNumberList, row);
-                    // gridDeleteRow(self.gridContainerForPartNumberList, rIndex);
                 });
             } else {
                 let params = {
@@ -2207,8 +2203,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
-                    // let rIndex = gridGetRowIndexByKey(self.gridContainerForPartGroupList, row);
-                    // gridDeleteRow(self.gridContainerForPartGroupList, rIndex);
                 });
             } else {
                 let params = {
@@ -2293,8 +2287,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
-                    // let rIndex = gridGetRowIndexByKey(self.gridContainerForProcessCodeList, row);
-                    // gridDeleteRow(self.gridContainerForProcessCodeList, rIndex);
                 });
             } else {
                 let params = {
@@ -2753,46 +2745,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.auditIdentificationData.amRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-
-    drilldownProcessCodeRevisedBy(index: number) {
-        let dataGrid = this.processCodeListGridComponent.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
-    }
-
-    drilldownCommodityCodeRevisedBy(index: number) {
-        let dataGrid = this.commodityCodeListGridComponent.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
-    }
-
-    drilldownPartGroupRevisedBy(index: number) {
-        let dataGrid = this.partGroupListGridComponent.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
-    }
-
-    drilldownPartNumberRevisedBy(index: number) {
-        let dataGrid = this.partNumberListGridComponent.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
     }
 
     setIsStatusViewOnly(disabled) {
