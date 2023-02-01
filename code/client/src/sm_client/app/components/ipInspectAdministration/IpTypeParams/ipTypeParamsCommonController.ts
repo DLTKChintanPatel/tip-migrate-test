@@ -28,6 +28,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.activate();
     }
 
     doFocus(focusId) {
