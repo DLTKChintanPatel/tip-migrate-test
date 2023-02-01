@@ -267,7 +267,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         let params = {
             "moduleFk":     auditType.amTypeKey,
             "moduleRev":    auditType.typeRev,
-            "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : "",
+            "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : 0,
             "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
             "moduleName":   "AM",
             "screenName":   this.name

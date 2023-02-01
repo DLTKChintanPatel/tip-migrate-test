@@ -3,7 +3,7 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
-import { AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
+import { AmRecordAndDescriptionDTOModified, AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AuditProcessService } from "../auditProcess.service";
 import { StateParams } from "@uirouter/core";
@@ -35,7 +35,27 @@ import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoText
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { AmTypeDomain } from '../../auditAdministration/amTypeAngular/amType.domain';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
+import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
+import { AmAuditToProc } from 'src/sm_client/app/common/dataservice/domain/amAuditToProc.model';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AmAuditToPgrp } from 'src/sm_client/app/common/dataservice/domain/amAuditToPgrp.model';
+import { AmAuditToComm } from 'src/sm_client/app/common/dataservice/domain/amAuditToComm.model';
+import { AmAuditToPn } from 'src/sm_client/app/common/dataservice/domain/amAuditToPn.model';
+import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaDetailsResponseDTO.model';
+import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
+import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 
+type SetParamsType = {
+    supplier?: string,
+    siteCode?: string,
+    project?: string,
+    locationCode?: string,
+    factoryCode?: string
+}
 
 @Component({
     selector: 'audit-identification',
@@ -48,53 +68,50 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     showRecordLinkData: boolean;
     auditIdentificationData: AuditIdentificationResponseDTOModified;
     parentScope: any;
-    params: any;
-    processCodeListData: any[];
-    partGroupListData: any[];
-    commodityCodeListData: any[];
-    partNumberListData: any[];
+    params: AuditListResultDTO;
+    processCodeListData: AmAuditToProc[];
+    partGroupListData: AmAuditToPgrp[];
+    commodityCodeListData: AmAuditToComm[];
+    partNumberListData: AmAuditToPn[];
     isRecordLocked: boolean;
     isFromPreview: boolean;
     isFromInitiate: boolean;
-    openCommodityFindForm: any;
     isFromAmUIConfig: boolean;
-    amTypeDomain: any;
     commCodeTabVisible: boolean;
     partGroupTabVisible: boolean;
     partNumTabVisible: boolean;
     procCodeTabVisible: boolean;
     fromAssignedTo: boolean;
     fromToBeAudited: boolean;
-    supplierMRUValues: any;
+    supplierMRUValues: string[];
     notificationService: any;
     amsn: string;
-    standardAuditObjectiveAttachSettings: any;
+    standardAuditObjectiveAttachSettings: TipAttachmentSettings;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     receiving: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[];
     sortableOptionsStandardView: TipUiSortableOptions;
     standardView: TipQaUiElement[];
-    setParams: any = {};
-    previewSiteCodeList: any;
+    setParams: SetParamsType = {};
+    previewSiteCodeList: string[];
     dataChanged: boolean;
-    goingToStateWithoutSaving: any;
-    amRecord: any;
-    amTypeData: any;
+    goingToStateWithoutSaving: string;
+    amRecord: AmRecordAndDescriptionDTOModified;
+    amTypeData: AmType;
     gridContainerForProcessCodeList: string;
     processCodeListGenericName: string;
-    gridConfigForProcessCodeList: any;
+    gridConfigForProcessCodeList: TipGridConfig<AmAuditToProc>;
     gridContainerForCommodityCodeList: string;
     commodityCodeListGenericName: string;
-    gridConfigForCommodityCodeList: any;
+    gridConfigForCommodityCodeList: TipGridConfig<AmAuditToComm>;
     gridContainerForPartGroupList: string;
     partGroupListGenericName: string;
-    gridConfigForPartGroupList: any;
+    gridConfigForPartGroupList: TipGridConfig<AmAuditToPgrp>;
     gridContainerForPartNumberList: string;
     partNumberListGenericName: string;
-    gridConfigForPartNumberList: any;
-    userAcceptedAllWarnings: any;
-    findFormLoaded: any;
+    gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
+    userAcceptedAllWarnings: boolean;
     isNcViewOnly: boolean;
     isSupplierReadOnly: boolean;
     isSiteCodeReadOnly: boolean;
@@ -106,18 +123,17 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     isFactoryCodeReq: boolean;
     isProjectReq: boolean;
     isSiteCodeReq: boolean;
-    isStatusViewOnly: any;
+    isStatusViewOnly: boolean;
     canEditWithoutReverse: boolean;
     previewCritGridContainer: string;
-    previewCritGridConfig: any;
+    previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>;
     focusId: string;
     validData: boolean;
-    savedDataWarningMsgs: any[];
+    savedDataWarningMsgs: string[];
     processCodeListGridHelper: GridHelper;
     commodityCodeListGridHelper: GridHelper;
     partGroupListGridHelper: GridHelper;
     partNumberListGridHelper: GridHelper;
-
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -208,6 +224,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     constructor(private auditIdentificationService: AuditIdentificationService, 
             public auditProcessService: AuditProcessService,
             public domain: AuditProcessDomain,
+            public amTypeDomain: AmTypeDomain,
             public tipSharedService: TipSharedService) {
         super('auditIdentification', auditProcessService, domain, tipSharedService);
 
@@ -216,7 +233,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.auditamsn = this.stateParams.amsn;
         this.showRecordLinkData = false;
         this.auditIdentificationData = {};
-        this.domain.amRecord = "";
+        this.domain.amRecord = null;
         this.auditIdentificationService = auditIdentificationService;
         this.params = this.domain.getAuditIdentificationParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
@@ -233,6 +250,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.isFromInitiate = false;
         this.assignVariables();
         this.isFromAmUIConfig = false;
+        this.amTypeDomain = amTypeDomain;
         
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         // $scope.$on('tip:logout', (event) => {
@@ -280,8 +298,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
             this.isFromAmUIConfig = true;
             this.domain.isFromUIConfiguration = true;
-            // this.amTypeDomain = amTypeDomain;
-            this.amTypeDomain = {}; // TODO: this will be set from AM Type
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
             this.auditIdentificationData = this.amTypeDomain.currentSelectedRecord;
@@ -1537,7 +1553,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.domain.amType = [];
                     this.domain.currentAuditRecordIndex = null;
                     this.amRecord = data.amRecord;
-                    this.amRecord.isAuditReadOnly = true;
                     this.amRecord.isAuditViewOnly = true;
                     this.domain.selectedListRow = this.amRecord;
                     this.domain.setAuditIdentificationParams(this.amRecord);
@@ -2127,13 +2142,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     unlockAudit(cleanup?) {
         if ( !this.domain.lockedByOther ) {
-            let params = {
+            let params: AuditIdentificationRequestDTO | SaveAuditRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
-                "amSn":         this.amsn
+                "amSn":         Number.parseInt(this.amsn)
             };
             $log.info('params: ' + params);
-            this.dataService.unlockAudit(params, cleanup);
+            this.auditProcessService.unlockAudit(params, cleanup);
             this.domain.lockedSn = 0;
         }
     }
@@ -2912,7 +2927,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let dataGrid = this.previewCritGridComponent.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if ((!selectedRows || selectedRows.length == 0) && this.domain.previewCritDataList[0]) {
-                dataGrid.selectRows(this.domain.previewCritDataList[0], false);
+                dataGrid.selectRows([this.domain.previewCritDataList[0]], false);
             }
         };
 

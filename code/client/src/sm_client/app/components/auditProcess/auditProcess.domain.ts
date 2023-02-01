@@ -8,6 +8,8 @@ import DataSource from "devextreme/data/data_source";
 import { AuditIdentificationResponseDTO } from "../../common/dataservice/dto/auditIdentificationResponseDTO.model";
 import { AmRecordAndDescriptionDTO } from "../../common/dataservice/dto/amRecordAndDescriptionDTO.model";
 import { AmType } from "../../common/dataservice/domain/amType.model";
+import { BaseInterface } from "../../common/dataservice/domain/baseInterface.model";
+import { CriteriaDetailsResponseDTO } from "../../common/dataservice/dto/criteriaDetailsResponseDTO.model";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
@@ -25,7 +27,7 @@ export interface AmRecordAndDescriptionDTOModified extends AmRecordAndDescriptio
     objCommentText?: string
 }
 
-export interface AuditIdentificationResponseDTOModified extends Omit<AuditIdentificationResponseDTO, modifiedType> {
+export interface AuditIdentificationResponseDTOModified extends Omit<AuditIdentificationResponseDTO, modifiedType>, BaseInterface {
     amRecord?: AmRecordAndDescriptionDTOModified
 }
 
@@ -62,14 +64,14 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     isAuditReadOnly: boolean;
     hasEdit: boolean;
     userHasViewAccessAmType: boolean;
-    lockedByOther: any;
+    lockedByOther: boolean;
     recordLockStatusMessage: string;
-    amRecord: any;
+    amRecord: AmRecordAndDescriptionDTOModified;
     stateToReturn: any;
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
-    ignoreUrl: any;
-    previewCritDataList: any;
+    ignoreUrl: boolean;
+    previewCritDataList: CriteriaDetailsResponseDTO[];
     
     constructor() {
         super();
