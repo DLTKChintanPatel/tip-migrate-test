@@ -64,6 +64,12 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
      
     }
 
+    ngAfterViewInit(): void {
+        this.setEditorConfigHeader();
+        this.setEditorConfigFooter();
+    }
+
+
     ngOnDestroy(): void {
         super.onDestroy();
     }

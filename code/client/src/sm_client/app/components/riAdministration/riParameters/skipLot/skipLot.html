@@ -63,10 +63,17 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label>{{vari[0].DATE_LAST_CRON_RUN}}</label>
-                        <input type="date" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()" class="form-control"
-                            [(ngModel)]="domain.currentSelectedRevision.skipLotRunDate" (ngModelChange)="valueChanged()"
-                            (focus)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:5')" />
+                            <label>{{vari[0].DATE_LAST_CRON_RUN}}</label>
+                            <tip-date-field
+                                class-name="form-control"
+                                class="margin-btn-rows"
+                                [showMessageInModal]="true"
+                                [(value)]="domain.currentSelectedRevision.skipLotRunDate"
+                                (onValueChanged)="dateValueChanged()"
+                                [elementTitle]="vari[0].DATE_LAST_CRON_RUN"
+                                [readOnly]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F' || isFieldReadOnly()"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:5')">
+                            </tip-date-field>
                     </div>
                 </div>
 

@@ -19,8 +19,9 @@
                     <div class="col-md-12">
                         <label>{{vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                         <select (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.frcDefectCodeFailCrit" class="form-control" [disabled]="isFieldReadOnly() || domain.currentSelectedRevision.allowDefectCode == 'F'"
-                            ng-options="type.id as type.name for type in frcDefectCodeFailCritOptions"
-                            (focus)="helpModalListener(vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA, 'Force_Use_Defect_Code', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:1')" ></select>
+                            (focus)="helpModalListener(vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA, 'Force_Use_Defect_Code', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:1')" >
+                            <option *ngFor="let type of frcDefectCodeFailCritOptions" [value]="type.id">{{type.name}}</option>
+                        </select>
                     </div>
                 </div>
                 <div class="row" style="">

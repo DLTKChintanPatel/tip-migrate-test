@@ -6,6 +6,7 @@ import { SkipLot } from './skipLot.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 
 @NgModule({
@@ -13,6 +14,7 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
     FormsModule,
     CommonModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     LoginIdFindFormModule,
     UIRouterModule.forChild({
       states: [

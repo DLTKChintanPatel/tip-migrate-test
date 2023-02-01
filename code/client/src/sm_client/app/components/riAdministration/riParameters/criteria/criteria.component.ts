@@ -9,6 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent, ReassignParams } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 
 
 @Component({
@@ -106,13 +107,13 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
     openPersonApprovalGroupModal () {
         this.reassignFindForm.loadComponent()
         .then(element => {
-            element.openReassignModal(false);
+            element.showPersonApprovalFindForm(false);
         })
     }
 
-    approvalGroupFindFormGridClickOK(data: ReassignParams) {
+    approvalGroupFindFormGridClickOK(data: AssigneeRecordDataDTO) {
         if (data) {
-            this.domain.currentSelectedRevision.approvalGroup = data[0].apprGrp;
+            this.domain.currentSelectedRevision.approvalGroup = data.apprGrp;
             this.valueChanged();
         }
     }

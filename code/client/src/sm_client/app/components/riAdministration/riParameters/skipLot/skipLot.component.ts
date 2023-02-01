@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 @Component({
     selector: 'ri-parameters-form-view',
     templateUrl: './skipLot.html'
@@ -61,6 +61,12 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
     loginIdFindFormGridClickOK(selectedRowsData) {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.domain.currentSelectedRevision.skipLotEmailTo = selectedRowsData[0].loginId;
+            this.valueChanged();
         }
+    }
+
+    dateValueChanged() {
+        this.domain.currentSelectedRevision.skipLotRunDate = dateToFrmtDate(this.domain.currentSelectedRevision.skipLotRunDate);
+        this.valueChanged();
     }
 }
