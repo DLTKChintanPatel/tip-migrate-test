@@ -974,6 +974,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RECORD_TOOL_USAGE_GRID_GENERIC_NAME = "recordToolUsageGridContainer",
   RECORD_TOOL_USAGE_GRID_CONTAINER = "recordToolUsageGridGenericNam",
 
+  // Specific Criteria
+  SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer",
+  SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaListGenericName",
+  SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer",
+  SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageListGenericName",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryListGridGenericName",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "specificCritCustomDataGridContainer",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "specificCritCustomDataGridGenericName",
+  SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCriteriaWizListGridContainer",
+  SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCriteriaWizListGridGenericName",
+  NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "newSpecCriteriaWizListGridContainer",
+  NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCriteriaWizListGridGenericName",
+  PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCriteriaWizListGridContainer",
+  PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCriteriaWizListGridGenericName",
   // CH Type
   COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist',
   CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer',
