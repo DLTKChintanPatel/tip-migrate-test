@@ -233,7 +233,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.auditamsn = this.stateParams.amsn;
         this.showRecordLinkData = false;
         this.auditIdentificationData = {};
-        this.domain.amRecord = null;
+        this.domain.amRecord = {};
         this.auditIdentificationService = auditIdentificationService;
         this.params = this.domain.getAuditIdentificationParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
