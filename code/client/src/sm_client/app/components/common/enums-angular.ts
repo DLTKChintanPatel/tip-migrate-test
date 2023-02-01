@@ -975,6 +975,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RECORD_TOOL_USAGE_GRID_GENERIC_NAME = "recordToolUsageGridContainer",
   RECORD_TOOL_USAGE_GRID_CONTAINER = "recordToolUsageGridGenericNam",
 
+
+    /// MD > Customer Master
+    CUSTOMER_MASTER_GRID_CONTAINER = "customerMasterListContainer",
+    CUSTOMER_MASTER_GRID_GENERIC_NAME = "customerMasterListGenericName",
+    CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer',
+    CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName',
+    CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_CONTAINER = 'customerMasterPartNumberRelationGridContainer',
+    CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_GENERIC_NAME = 'customerMasterPartNumberRelationGridGenericName',
 }
 
 
