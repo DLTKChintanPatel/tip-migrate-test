@@ -1082,7 +1082,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     loginChanged() {
         this.loginid = this.loginid.toLowerCase();
         if (this.loginid != this.userData.loginId) {
-            this.loginAuthenticated = "";
+            // this.loginAuthenticated = "";
             this.isPwDisabled = false;
         } else {
             this.loginAuthenticated = this.userData.loginId;
@@ -1797,10 +1797,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
         gridConfig.onCellPrepared = (e) => {
             $log.info('sfeClock onCellPrepared', e);
-            if (e.rowType === "data" && e.column.type === 'selection' && e.data.highlightGray) {
-                (e.cellElement as any).find('.dx-select-checkbox').dxCheckBox("instance").option("disabled", true);
-                (e.cellElement as any).off();
-            }
+            // if (e.rowType === "data" && e.column.type === 'selection' && e.data.highlightGray) {
+            //     (e.cellElement as any).find('.dx-select-checkbox').dxCheckBox("instance").option("disabled", true);
+            //     (e.cellElement as any).off();
+            // }
         };
 
         gridConfig.onSelectionChanged = (e) => {

@@ -1642,6 +1642,9 @@ import { GetIpCriteriaHistAuditTrailResponseDTO } from './dto/getIpCriteriaHistA
 import { SaveIpCriteriaRequestDTO } from './dto/saveIpCriteriaRequestDTO.model';
 import { CriteriaUsageListRequestDTO } from './dto/criteriaUsageListRequestDTO.model';
 import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO.model';
+import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
+import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
+import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
 import { ChTypeSaveUpdateRequestDTO } from './dto/chTypeSaveUpdateRequestDTO.model';
 import { ChTypeSaveUpdateResponseDTO } from './dto/chTypeSaveUpdateResponseDTO.model';
 import { ChTypeToCaTypeListRequestDTO } from './dto/chTypeToCaTypeListRequestDTO.model';
@@ -6927,6 +6930,21 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getIpCriteriaUsageList(params: CriteriaUsageListRequestDTO) {
         return this.doPut<CriteriaUsageListResponseDTO>('ipMaintenance/getIpCriteriaUsageList', params);
+    }
+
+    saveAndCleanupCa(params: CorrectiveActionCleanupRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<CaCreateOrUpdateResponseDTO>('ca/cleanup', params);
+        }
+        return this.getDummyObservable<CaCreateOrUpdateResponseDTO>();
+    }
+
+    saveCustomElementDataForCa(params: CaCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ca/dataCapture/saveData', params);
+    }
+
+   getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
+        return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
     }
 
     getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO) {
