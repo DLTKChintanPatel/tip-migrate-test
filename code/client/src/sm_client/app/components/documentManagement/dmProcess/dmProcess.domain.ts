@@ -228,7 +228,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     clearDmData(): void {
         this.dmData = {
-            "dmRecord":     null,
+            "dmRecord":     {},
             "approvals":    [],
             "childDocs":    [],
             "customers":    [],
