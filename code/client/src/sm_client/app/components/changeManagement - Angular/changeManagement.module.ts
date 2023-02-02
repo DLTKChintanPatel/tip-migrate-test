@@ -13,6 +13,7 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { ChangeManagementComponent } from "./changeManagement.component";
 import { changeManagementState } from "./changeManagement.state";
 import { CmClosureModule } from "./cmClosure/cmClosure.module";
@@ -42,6 +43,7 @@ import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
     TipInfoDrilldownModule,
     ReassigneeFindFormModule,
     TipAttachmentBarModule,
+    TipLinkedCaCreationPromptModule,
     // CmEscalationModule,
     // CmProcessReportTypeModule,
     // CmNotificationTemplateModule,

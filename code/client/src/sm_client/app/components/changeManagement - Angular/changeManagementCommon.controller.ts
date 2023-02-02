@@ -37,6 +37,7 @@ import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domai
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 
 export class ChangemanagementCommonController extends BaseComponentController {
     dataService: DataService;
@@ -1245,63 +1246,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
             return false;
         }
         return value;
-    }
-
-    createCa() {
-        let propertyMap = {
-            "modLinkSn":     "cmsn",
-            "caSummary":     "cmSummary",
-            "caSupplier":    "cmSupplier",
-            "siteCode":      "siteCode",
-            "caPn":          "cmPn",
-            "caPnRev":       "cmPnRev",
-            "caSupPn":       "cmSupPn",
-            "mfgPartNumber": "mfgPartNumber",
-            "caContract":    "cmContract",
-            "caProject":     "cmProject",
-            "caProgramCode": "cmProgramcode",
-        };
-
-        let lines = this.prepareCaLines();
-
-        let copiedRecord = this.getCmRecordToRead();
-        let params = {
-            "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":         propertyMap,      //Map which map properties of two module
-            "currentModule":       'CM',           //Module in which you are currently in
-            "letterFieldName":     'cmsn',    //Filed name of letter eg: ncLetter, chLetter
-            "allowLetterSelect":   false,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":         lines[0],     //allowLetterSelect is false than set the current line as default line
-            "moduleFk":            this.domain.getCmType().cmTypePk,
-            "moduleRev":           this.domain.getCmType().typeRev,
-            "moduleName":          "CM",
-            "moduleSn":            copiedRecord.cmsn,
-            "screenName":          "cmProcessing",
-            "skipLetterSelection": true,
-        };
-
-        this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
-            if (this.domain.lockedSnInCurrentSession == this.domain.getCmRecord().cmsn
-                && !this.domain.currentRecordLockedByOther) {
-                // this.findFormLoaded.linkedCaCreation = true;
-                // this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                //     openLinkedCaCreationPrompt(this, params);
-                // }, 0);
-                // TO-DO linkedCaCreation Implement
-            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-    }
-
-    canCreateCa (): boolean {
-        return !(this.isScreenReadOnly() ||
-                lodash.get(this.domain.getCmType(), "cmStyle", "" ) == "engineeringChangeRequest" ||
-                lodash.get(this.domain.getCmRecord(), "caNum", null) != null ||
-                lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
-                lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
-                lodash.get(this.domain.getCmRecord(), "cmStatus", "") != "WP");
     }
 
     prepareCaLines() {

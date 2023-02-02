@@ -33,6 +33,7 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { CmTypeToRptTypeRelListResponseDTO } from "../../common/dataservice/dto/cmTypeToRptTypeRelListResponseDTO.model";
 import { CmTypeRptTypeRel } from "../../common/dataservice/domain/cmTypeRptTypeRel.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
+import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -92,6 +93,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     printRelAttachDisable: boolean;
     processReport: ProcessReportOption;
     thisContext: any;
+    linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
+        this.linkedCaCreationPrompt.componentSetter(element);
+    }
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
@@ -654,6 +659,61 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     cancelReassignModal(): void {
         this.unlockCm(this.domain.getCmRecord().cmsn);
+    }
+
+    createCa() {
+        let propertyMap = {
+            "modLinkSn":     "cmsn",
+            "caSummary":     "cmSummary",
+            "caSupplier":    "cmSupplier",
+            "siteCode":      "siteCode",
+            "caPn":          "cmPn",
+            "caPnRev":       "cmPnRev",
+            "caSupPn":       "cmSupPn",
+            "mfgPartNumber": "mfgPartNumber",
+            "caContract":    "cmContract",
+            "caProject":     "cmProject",
+            "caProgramCode": "cmProgramcode",
+        };
+
+        let lines = this.prepareCaLines();
+
+        let copiedRecord = this.getCmRecordToRead() as CmRecord;
+        let params: LinkedCaCreationParams = {
+            "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
+            "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
+            "propertyMap":          new Map<string, string>(Object.entries(propertyMap)),      //Map which map properties of two module
+            "currentModule":       'CM',           //Module in which you are currently in
+            "letterFieldName":     'cmsn',    //Filed name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":   false,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":         lines[0],     //allowLetterSelect is false than set the current line as default line
+            "moduleFk":            this.domain.getCmType().cmTypePk,
+            "moduleRev":           this.domain.getCmType().typeRev,
+            "moduleName":          "CM",
+            "moduleSn":            copiedRecord.cmsn,
+            "screenName":          "cmProcessing",
+            "skipLetterSelection": true,
+        };
+
+        this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
+            if (this.domain.lockedSnInCurrentSession == this.domain.getCmRecord().cmsn
+                && !this.domain.currentRecordLockedByOther) {
+                    this.linkedCaCreationPrompt.loadComponent().then(element => {
+                        element.openLinkedCaCreationPrompt(params)
+                    });
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    canCreateCa (): boolean {
+        return !(this.isScreenReadOnly() ||
+                lodash.get(this.domain.getCmType(), "cmStyle", "" ) == "engineeringChangeRequest" ||
+                lodash.get(this.domain.getCmRecord(), "caNum", null) != null ||
+                lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
+                lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
+                lodash.get(this.domain.getCmRecord(), "cmStatus", "") != "WP");
     }
 
 

@@ -35,6 +35,7 @@ import { CaStdLinesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/c
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
 import { CaStdLines } from 'src/sm_client/app/common/dataservice/domain/caStdLines.model';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -64,7 +65,7 @@ export type LinkedCaCreationLineLetterType = NcLineItem & {
 	discrepMtsn?: number;
 	moduleType?: string
 } 
-export type LinkedCaCreationParentRecordType = Nonconform & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (RSK, FME, CA)
+export type LinkedCaCreationParentRecordType = (Nonconform | CmRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (RSK, FME, CA)
 
 export interface caTypeRelations extends BaseDTO {
     caRelation?: (CaRelationDTO & RskCaRelationDTO)[];

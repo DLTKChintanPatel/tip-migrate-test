@@ -294,3 +294,4 @@
     (onReassign)="reassignCm($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
 <tip-download-file [vari]="vari"></tip-download-file>
+<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
