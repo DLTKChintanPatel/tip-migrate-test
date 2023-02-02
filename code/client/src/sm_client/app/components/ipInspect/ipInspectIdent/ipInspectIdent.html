@@ -3,28 +3,28 @@
     <div class="white-bk" id="ipInspectIdentId">
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <tip-qa-ui-label [element]="dateRevisedLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
+                <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="dateRevisedLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
                 <input type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:0')" />
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <tip-qa-ui-label [element]="revisedByLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
+                <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="revisedByLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:1')" />
                         <!-- TODO info drilldown -->
-                        <!-- <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(domain.inspectDetails.ipRec.whoModified, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span> -->
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown()"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <tip-qa-ui-label [element]="revisionLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
+                <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="revisionLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
                 <input type="text" validate-number class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision"
                 (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()" style="margin-top:25px" (hide)="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()" style="margin-top:25px" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>
@@ -62,14 +62,14 @@
                     connectWith="#ipInspectIdentParentId .tipitem"
                     className="row tipitem margin-betn-divs"
                     [(list)]="criticalView"
-                    [options]="sortableOptionsCriticalView">
+                    [options]="sortableOptionsCriticalView"
                     *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
 <!--                     to do(arman)-->
                     <div *ngFor="let element of criticalView"
                          class="tip-ui-sortable-item"
                          [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
                          >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf ="element.isVisible"></tip-qa-ui>
+                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf ="element.isVisible && element.dataSource"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
@@ -267,6 +267,8 @@
 <tip-factory-find-form [lang] = "vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)">
 
 </tip-factory-find-form>
+
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <!-- <tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform> -->
 
 <!-- Audit trail grid model -->
@@ -317,11 +319,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <!-- TODO -->
-                        <!-- <tipgrid
-                            gridcontainer="inspectionIdentProcessCodeGridContainer"
-                            gridconfig="inspectionIdentProcessCodeGridConfig"
-                            results="inspectionIdentProcessCodeGridData">
-                        </tipgrid> -->
+                         <tip-grid-angular
+                            [gridContainer]="inspectionIdentProcessCodeGridContainer"
+                            [gridConfig]="inspectionIdentProcessCodeGridConfig"
+                            [results]="inspectionIdentProcessCodeGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -343,11 +345,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <!-- TODO -->
-                        <!-- <tipgrid
-                            gridcontainer="inspectionIdentSerialGridContainer"
-                            gridconfig="inspectionIdentSerialGridConfig"
-                            results="inspectionIdentSerialGridData">
-                        </tipgrid> -->
+                         <tip-grid-angular
+                            [gridContainer]="inspectionIdentSerialGridContainer"
+                            [gridConfig]="inspectionIdentSerialGridConfig"
+                            [results]="inspectionIdentSerialGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>

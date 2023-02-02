@@ -29,6 +29,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import {LocationFindFormModule} from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 
 
 
@@ -66,6 +67,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
         TipQaUiModule,
         TipUiSortableModule,
         TipQaUiLabelModule,
+        LocationFindFormModule,
     ],
     declarations: [IpInspectIdent]
 })

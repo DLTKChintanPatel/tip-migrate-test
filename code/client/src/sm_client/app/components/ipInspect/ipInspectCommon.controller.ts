@@ -20,7 +20,7 @@ import {
     isNullOrEmpty,
     isNullOrEmptyString,
     isNullOrEmptyZeroAsNotNull,
-    isNullOrUndefined
+    isNullOrUndefined, isObjectNullOrEmpty
 } from "../../utils/objectUtils";
 import {resolve} from "@angular/compiler-cli";
 import {hideModal, showModal} from "../../utils/htmlComponentUtils";
@@ -76,6 +76,7 @@ export class IpInspectCommonController extends BaseComponentController {
     findFormLoaded: any;
     iptypeSetFlag: boolean;
     createFail: boolean;
+
     tpTrans: any;
     defaultIptype: BasicDropdownElement[];
     validatingSKillLevelValueSn:any;
@@ -124,6 +125,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
 		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
+        this.newRec = {};
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
             // tipSharedService.rootScope.$broadCast('SFE_SPLITTER_LOAD');
             domain.dispatchEvent('SFE_SPLITTER_LOAD');
@@ -898,8 +900,8 @@ export class IpInspectCommonController extends BaseComponentController {
                         });
                 } else {
                     this.domain.inspectDetails = data;
-                    this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
-                    this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
+                    this.domain.inspectDetails.ipRec.orderDate = lodash.get( this.domain.inspectDetails.ipRec,"orderDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString(): null;
+                    this.domain.inspectDetails.ipRec.dueDate = lodash.get( this.domain.inspectDetails.ipRec,"dueDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString(): null;
                     this.domain.origDetails  = lodash.cloneDeep( this.domain.inspectDetails);
                     this.domain.ipDto = this.domain.inspectDetails;
                     this.domain.ipDtoOrig = this.domain.origDetails;

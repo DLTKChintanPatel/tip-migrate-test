@@ -325,7 +325,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     ngOnInit(): void {
         super.onInit();
-        this.newRec = {};
+        //this.newRec = {};
         this.domain.ipPwadmin = {};
         this.ipSkipLotRecord = {};
         this.incompleteOpCodeGridId = "incompOpGridContainerIpInspect";

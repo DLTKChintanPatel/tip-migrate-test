@@ -53,6 +53,8 @@ import {openNcWorkflowHoldStatusPrompt} from "../../common/ncWorkFlowHoldStatusP
 import {TipAuditTrailComponent} from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IPInspectionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model';
+import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {LocationFindFormComponent} from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -148,6 +150,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.customerFindForm.componentSetter(e);
     }
 
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    @ViewChild(LocationFindFormComponent) set LocationFindFormInit(e:LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(e);
+    }
+
     alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     @ViewChild(AlternatePartFindFormComponent) set AlternatePartFindFormInit(e:AlternatePartFindFormComponent) {
         this.alternatePartFindForm.componentSetter(e);
@@ -183,6 +190,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     revisedByLabelElement:TipQaUiElement;
     dateRevisedLabelElement:TipQaUiElement;
     viewlooker: TipQaUiElement[];
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
+        }
+    }
     constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
         this.name = "ipInspectIdent";
@@ -212,8 +224,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setLanguageFromUiConfiguration();
         }
         let displayAdminPane = false;
-        this.activate();
-        this.handleAdminUIPaneOpenClose("ipInspectIdentParentId", displayAdminPane);
+
+        //this.handleAdminUIPaneOpenClose("ipInspectIdentParentId", displayAdminPane);
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_CHILD", (event) => {
            this.getData();
         });
@@ -267,8 +279,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     activate () {
         super.activate();
-        this.initUISortingOptions();
         this.getData();
+
     }
 
 
@@ -294,15 +306,18 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             //     this.loadUiLayout(self);
             // } else {
 
-            this.getInspectionData().subscribe(data => {
+            this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
+
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                        //this.initUISortingOptions();
                         this.loadUiLayout();
                     });
                 } else {
                     this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                   // this.initUISortingOptions();
                     this.loadUiLayout();
                 }
             });
@@ -317,43 +332,43 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
         if (readOnlyValue == 'T') {
-            this.lookUpUIElementById[element].isReadOnly = true;
+            this.lookUpUIElementById.get(element).isReadOnly = true;
         }
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
         this.addDisableElementToAdminDrawer(validateValue, element);
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateIpType() {
         this.updateCustomElementValidations(this);
-        this.ipTypeParamsDomain.selectedListRow.pnValidate = this.lookUpUIElementById["partNumber"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.editPn = this.lookUpUIElementById["partNumber"].isLocked ? "T" : "F";
-        this.ipTypeParamsDomain.selectedListRow.commCodeValidate = this.lookUpUIElementById["commRefNum"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.partgroupValidate = this.lookUpUIElementById["partGroup"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.productGroupValidate = this.lookUpUIElementById["productGroup"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.productSubGroupValidate = this.lookUpUIElementById["productSubgroup"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.locationValidate = this.lookUpUIElementById["location"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.factoryValidate = this.lookUpUIElementById["factoryCode"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.warehouseValidate = this.lookUpUIElementById["warehouse"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.woValidate = this.lookUpUIElementById["workOrder"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.operationValidate = this.lookUpUIElementById["operationCode"].validationType;
-        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById["stepOrder"].validationType;
-        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById["subStepOrder"].validationType;
-        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById["stepOrder"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.wcValidate = this.lookUpUIElementById["workCenter"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.workSupervisorValidate = this.lookUpUIElementById["workSupervisor"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.lockWorkSupervisorFld = this.lookUpUIElementById["workSupervisor"].isLocked ? "T" : "F";
-        this.ipTypeParamsDomain.selectedListRow.programValidate = this.lookUpUIElementById["programCode"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.projectValidate = this.lookUpUIElementById["project"].validationType;
-        this.ipTypeParamsDomain.selectedListRow.alwDtEntOnLot = this.lookUpUIElementById["dateInsp"].isLocked ? "T" : "F";
-        this.ipTypeParamsDomain.selectedListRow.editProject = this.lookUpUIElementById["project"].isLocked ? "T" : "F";
-        this.ipTypeParamsDomain.selectedListRow.editContract = this.lookUpUIElementById["contract"].isLocked ? "T" : "F";
-        this.ipTypeParamsDomain.selectedListRow.requireStepOrder = this.lookUpUIElementById["stepOrder"].forceRequired ? "T" : "F";
-        this.ipTypeParamsDomain.selectedListRow.requireStepOrderSub = this.lookUpUIElementById["stepOrderSub"].forceRequired ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.pnValidate = this.lookUpUIElementById.get("partNumber").validationType;
+        this.ipTypeParamsDomain.selectedListRow.editPn = this.lookUpUIElementById.get("partNumber").isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.commCodeValidate = this.lookUpUIElementById.get("commRefNum").validationType;
+        this.ipTypeParamsDomain.selectedListRow.partgroupValidate = this.lookUpUIElementById.get("partGroup").validationType;
+        this.ipTypeParamsDomain.selectedListRow.productGroupValidate = this.lookUpUIElementById.get("productGroup").validationType;
+        this.ipTypeParamsDomain.selectedListRow.productSubGroupValidate = this.lookUpUIElementById.get("productSubgroup").validationType;
+        this.ipTypeParamsDomain.selectedListRow.locationValidate = this.lookUpUIElementById.get("location").validationType;
+        this.ipTypeParamsDomain.selectedListRow.factoryValidate = this.lookUpUIElementById.get("factoryCode").validationType;
+        this.ipTypeParamsDomain.selectedListRow.warehouseValidate = this.lookUpUIElementById.get("warehouse").validationType;
+        this.ipTypeParamsDomain.selectedListRow.woValidate = this.lookUpUIElementById.get("workOrder").validationType;
+        this.ipTypeParamsDomain.selectedListRow.operationValidate = this.lookUpUIElementById.get("operationCode").validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("subStepOrder"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType;
+        this.ipTypeParamsDomain.selectedListRow.wcValidate = this.lookUpUIElementById.get("workCenter").validationType;
+        this.ipTypeParamsDomain.selectedListRow.workSupervisorValidate = this.lookUpUIElementById.get("workSupervisor").validationType;
+        this.ipTypeParamsDomain.selectedListRow.lockWorkSupervisorFld = this.lookUpUIElementById.get("workSupervisor").isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.programValidate = this.lookUpUIElementById.get("programCode").validationType;
+        this.ipTypeParamsDomain.selectedListRow.projectValidate = this.lookUpUIElementById.get("project").validationType;
+        this.ipTypeParamsDomain.selectedListRow.alwDtEntOnLot = this.lookUpUIElementById.get("dateInsp").isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.editProject = this.lookUpUIElementById.get("project").isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.editContract = this.lookUpUIElementById.get("contract").isLocked ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.requireStepOrder = this.lookUpUIElementById.get("stepOrder").forceRequired ? "T" : "F";
+        this.ipTypeParamsDomain.selectedListRow.requireStepOrderSub = this.lookUpUIElementById.get("stepOrderSub").forceRequired ? "T" : "F";
 
         this.ipTypeParamsDomain.saveDataDisable = false;
         this.ipTypeParamsDomain.dataChanged = true;
@@ -507,7 +522,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "projectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -529,7 +544,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.inspectDetails.ipRec",
+               "dataSource": this.domain.inspectDetails.ipRec,
                 "bindValue":      "ipsn",
                 "helpdoc_key":    "SEQUENCE_NUMBER"
             },
@@ -541,7 +556,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "inspStatus",
                 "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "INSPECTION_STATUS"
@@ -554,7 +569,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        true,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "iptype",
                 "dropdownselection": "enumTypes",
                 "ngChangeEvent":     this.valChanged.bind(this),
@@ -568,7 +583,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "partNumber",
                 "ngClickEvent":        this.openPartFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -588,7 +603,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "partDesc",
                 "ngChangeEvent":  this.valChanged.bind(this),
                 "helpdoc_key":       "PART_DESCRIPTION"
@@ -601,7 +616,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "partRevision",
                 "maxlength":         20,
                 "ngChangeEvent": this.valChanged.bind(this),
@@ -616,7 +631,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "partCriticalityCode",
                 "ngChangeEvent": this.valChanged.bind(this),
                 "ngClickEvent":  this.openPartCriticalityFindForm.bind(this),
@@ -631,7 +646,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "commRefNum",
                 "ngClickEvent":        this.openCommodityFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -650,7 +665,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "partGroup",
                 "ngClickEvent":        this.openPartGroupFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -669,7 +684,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "productGroup",
                 "ngClickEvent":  this.openProdGroupFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -685,7 +700,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "productSubgroup",
                 "ngClickEvent":      this.openProdSubGroupFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
@@ -699,7 +714,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "location",
                 "ngClickEvent":        this.openLocationCodeFindForm.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -718,7 +733,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "factoryCode",
                 "ngClickEvent":        this.openFactoryCodeFindForm.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -737,7 +752,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "warehouse",
                 "ngClickEvent":        this.openWarehouseFindForm.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -757,7 +772,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "workOrder",
                 "ngClickEvent":        this.openWorkOrderFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -776,7 +791,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "operationCode",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
@@ -794,7 +809,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "currentOperation",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "CURRENT_OPERATION"
@@ -807,7 +822,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "currentOperDesc",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DESCRIPTION"
@@ -820,7 +835,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "stepOrder",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
@@ -840,7 +855,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "stepOrderSub",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
@@ -861,8 +876,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "workCenter",
+                "ngClickEvent":        this.openWorkCenterFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -879,7 +895,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "drawingNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DRAWING_NUMBER"
@@ -892,7 +908,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "drawingRev",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DRAWING_REVISION"
@@ -906,8 +922,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "programCode",
+                "ngClickEvent":        this.openProgramFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -924,7 +941,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "salesOrderNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "SALES_ORDER_NUMBER"
@@ -937,7 +954,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "salesOrderLineNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "SALES_ORDER_LINE_ITEM"
@@ -951,7 +968,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "customerNumber",
                 "ngClickEvent":  this.openCustomerFind.bind(this),
                 "ngChangeEvent": this.valChanged.bind(this),
@@ -965,7 +982,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "contract",
                 "ngClickEvent":  this.openContractFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -980,7 +997,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "project",
                 "ngClickEvent":        this.openProjectFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -1000,7 +1017,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "fracasIdentifier",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngClickEvent":  this.openFracasIdentifierFindForm.bind(this),
@@ -1014,7 +1031,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "lotQty",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "INSPECTION_QUANTITY"
@@ -1027,7 +1044,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "typeCode",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "INSPECTION_TYPE"
@@ -1040,7 +1057,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "hostOrderNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "HOST_ORDER_NUMBER"
@@ -1054,7 +1071,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "partPlanner",
                 "ngClickEvent":  this.findPlanner.bind(this),
                 "ngChangeEvent": this.valChanged.bind(this),
@@ -1069,7 +1086,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "orderDate",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DATE_RELEASED"
@@ -1082,7 +1099,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "dueDate",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DATE_COMPLETION_SCHEDULED"
@@ -1095,7 +1112,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "dateInsp",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -1113,7 +1130,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "startedBy",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isDrilldown":             true,
@@ -1129,7 +1146,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+               "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "workSupervisor",
                 "ngClickEvent":        this.findSuper.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -1150,7 +1167,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "mfgProcessRef",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "MANUFACTURING_PROCESS_REF"
@@ -1164,7 +1181,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "mfgPartNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngClickEvent":  this.openMfgPartFindForm.bind(this),
@@ -1179,7 +1196,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngClickEvent":  this.openSupPartFindForm.bind(this),
@@ -1193,7 +1210,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+               "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "reinspect",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "REINSPECTION_CB"
@@ -1208,7 +1225,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 .forEach(element => {
                     if (element) {
                         // to do(arman)
-                       // element.localizationServiceName = "ipTypeParamsDomain.localizationService";
+                        element.localizationService = this.ipTypeParamsDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -1219,13 +1236,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
-        let element =  {
-            displayLabelID
+        let localizationService:any, labelEditEnabled:any;
+        // let element =  {
+        //     "displayLabelID":displayLabelID,
+        //     "localizationService": localizationService,
+        //     "labelEditEnabled": labelEditEnabled
+        // };
+        let element: TipQaUiElement =  {
+            "displayLabelID": displayLabelID
         };
         if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
             // to do(arman)
-           // element.localizationService = this.ipTypeParamsDomain.localizationService;
-           // element.labelEditEnabled = this.userData.isWebAdmin;
+            element.localizationService = this.ipTypeParamsDomain.localizationService;
+            element.labelEditEnabled = this.userData.isWebAdmin;
         }
         return element;
     }
@@ -1255,22 +1278,36 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 });
             })
     }
+    viewInfoDrilldown() {
+        //this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
+                    businessUnit: this.userData.businessUnit
+                });
+            })
+    }
 
     enableDisableShowHideFields ( self ) {
         $log.info( "enableDisableShowHideFields", this.myType );
 
         // set default readonly and change...
         Object.keys( this.lookUpUIElementById ).forEach( function ( key ) {
-            let item = this.lookUpUIElementById[key];
+            let item = this.lookUpUIElementById.get(key);
             item.isReadOnly = false;
             item.ngChangeEventName = "valChanged";
         } );
         // special readonly
-        this.lookUpUIElementById["ipsn"].isReadOnly = true;
-        this.lookUpUIElementById["typeCode"].isReadOnly = true;
-        this.lookUpUIElementById["inspStatus"].isReadOnly = true;
-        this.lookUpUIElementById["projectDesc"].isReadOnly = true;
-
+        // this.lookUpUIElementById["ipsn"].isReadOnly = true;
+        // this.lookUpUIElementById["typeCode"].isReadOnly = true;
+        // this.lookUpUIElementById["inspStatus"].isReadOnly = true;
+        // this.lookUpUIElementById["projectDesc"].isReadOnly = true;
+        this.lookUpUIElementById.get("ipsn").isReadOnly = true;
+        this.lookUpUIElementById.get("typeCode").isReadOnly = true;
+        this.lookUpUIElementById.get("inspStatus").isReadOnly = true;
+        this.lookUpUIElementById.get("projectDesc").isReadOnly = true;
         // do conditional
         let elem;
         this.setConditionalAttributes(this.domain.inspectDetails.ipRec, this.lookUpUIElementById );
@@ -1278,7 +1315,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if ( this.myType ) {
             this.setElementState("workSupervisor", this.myType.lockWorkSupervisorFld, this.myType.workSupervisorValidate, "F");
             // partPlanner
-            elem = this.lookUpUIElementById["partPlanner"];
+            elem = this.lookUpUIElementById.get("partPlanner");
             elem.isVisible = true;
             if ( this.myType.plannerValidate == 'D' ) {
                 elem.isVisible = false;
@@ -1286,7 +1323,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.addDisableElementToAdminDrawer(this.myType.plannerValidate, "partPlanner");
 
             // manufacturing process ref
-            elem = this.lookUpUIElementById["mfgProcessRef"];
+            elem = this.lookUpUIElementById.get("mfgProcessRef");
             elem.isVisible = true;
             if ( this.myType.manProcessRefValidate == 'D' ) {
                 elem.isVisible = false;
@@ -1335,20 +1372,20 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             // disable if sfe
             if ( this.domain.locus === 'SFE' ) {
-                this.lookUpUIElementById["ipsn"].isReadOnly = true;
-                this.lookUpUIElementById["partDesc"].isReadOnly = true;
-                this.lookUpUIElementById["partRevision"].isReadOnly = true;
-                this.lookUpUIElementById["operationCode"].isReadOnly = true;
-                this.lookUpUIElementById["currentOperDesc"].isReadOnly = true;
-                this.lookUpUIElementById["customerNumber"].isReadOnly = true;
-                this.lookUpUIElementById["lotQty"].isReadOnly = true;
-                this.lookUpUIElementById["startedBy"].isReadOnly = true;
-                this.lookUpUIElementById["dueDate"].isReadOnly = true;
-                this.lookUpUIElementById["orderDate"].isReadOnly = true;
-                this.lookUpUIElementById["iptype"].isReadOnly = true;
-                this.lookUpUIElementById["inspStatus"].isReadOnly = true;
-                this.lookUpUIElementById["stepOrder"].isReadOnly = true;
-                this.lookUpUIElementById["stepOrderSub"].isReadOnly = true;
+                this.lookUpUIElementById.get("ipsn").isReadOnly = true;
+                this.lookUpUIElementById.get("partDesc").isReadOnly = true;
+                this.lookUpUIElementById.get("partRevision").isReadOnly = true;
+                this.lookUpUIElementById.get("operationCode").isReadOnly = true;
+                this.lookUpUIElementById.get("currentOperDesc").isReadOnly = true;
+                this.lookUpUIElementById.get("customerNumber").isReadOnly = true;
+                this.lookUpUIElementById.get("lotQty").isReadOnly = true;
+                this.lookUpUIElementById.get("startedBy").isReadOnly = true;
+                this.lookUpUIElementById.get("dueDate").isReadOnly = true;
+                this.lookUpUIElementById.get("orderDate").isReadOnly = true;
+                this.lookUpUIElementById.get("iptype").isReadOnly = true;
+                this.lookUpUIElementById.get("inspStatus").isReadOnly = true;
+                this.lookUpUIElementById.get("stepOrder").isReadOnly = true;
+                this.lookUpUIElementById.get("stepOrderSub").isReadOnly = true;
             }
 
             //
@@ -1368,12 +1405,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
                 }
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById[element]);
+                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
@@ -1705,8 +1742,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     partCriticalityFindFormGridClickOK(rowData) {
-        if (rowData && rowData.partCriticalityCode) {
-            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData.partCriticalityCode;
+        if (rowData && rowData[0].partCriticalityCode) {
+            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
             // this.domain.inspectDetails.ipRec.partCriticalityDesc = rowData.description;
             this.valChanged();
         }
@@ -1923,7 +1960,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     workCenterFindFormGridClickOK ( rowData ) {
         if (rowData) {
-            this.domain.inspectDetails.ipRec.workCenter = rowData.workCenter;
+            this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
             this.valChanged();
         }
     }
@@ -2007,7 +2044,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openLocationCodeFindForm() {
         let findFormParams: any = {};
         findFormParams.moduleType = "IP";
-        openLocationFindForm(this, findFormParams, false);
+        //openLocationFindForm(this, findFormParams, false);
+        this.locationFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(findFormParams, false);
+            });
     }
 
     locationFindFormGridClickOK(selectedRows) {
@@ -2043,7 +2084,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     warehouseFindFormGridClickOK (rowData) {
-        if (rowData && rowData.warehouse) {
+        if (rowData && rowData[0].warehouse) {
             this.domain.inspectDetails.ipRec.warehouse = rowData[0].warehouse;
             this.valChanged();
         }
@@ -2279,7 +2320,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if ( selectedElements ) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -2320,7 +2361,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //to do(arman)
-                // this.updateAmType(this);
+                //this.updateAmType(this);
             };
         }
 
@@ -2427,6 +2468,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     ngAfterViewInit(): void {
+        this.activate();
     }
 }
 

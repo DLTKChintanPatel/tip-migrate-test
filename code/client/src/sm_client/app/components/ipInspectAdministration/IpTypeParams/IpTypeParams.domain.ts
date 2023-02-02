@@ -12,10 +12,10 @@ import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
-export type IpTypeDomainEventTypes = 
+export type IpTypeDomainEventTypes =
     'RECORD_CHANGED' |
     'CANCEL_DATA' |
-    'NC_SHOW_HISTORY_CHANGED' | 
+    'NC_SHOW_HISTORY_CHANGED' |
     'UI_CONFIG_LANGUAGE_CHANGED' |
     'SAVE_CONFIGURATION' |
     'PREVENT_ADDING_EMPTY_INSPECTION_TYPE' |
@@ -26,7 +26,7 @@ export type IpTypeDomainEventTypes =
     providedIn: 'root',
   })
 export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes, any> implements DomainInterface {
-    
+
     businessUnit: string;
     useHistory: boolean | null;
 
@@ -40,7 +40,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     dataChanged: boolean;
     showIpTypeHistory: boolean;
     allowIpTypeValidation: boolean;
-    
+    localizationService: LocalizationService;
     currentIpTypeParamsRecordIndex: number;
     criteriaStatusList: string[];
     currentRecordReportMemoFetched: boolean;
@@ -48,10 +48,9 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBars: TipAttachmentBarComponent[];
 
-    localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
     ipType : IpTypeSaveDeleteRequestDTO;
-    
+
 
     gridSettings: any;
     dataGrid: GridComponent;
