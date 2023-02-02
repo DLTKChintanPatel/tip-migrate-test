@@ -323,7 +323,7 @@ public class TcmInventoryDAO extends BaseDAO{
                 inventory.setLocationCode((String) item[59]);
             }
             if(item[60] != null) {
-                inventory.setInitialContainerQty(((BigDecimal) item[60]).longValue());
+                inventory.setInitialContainerQty(((BigDecimal) item[60]));
             }
             inventory.setItemMasterUom((String) item[61]);
             inventory.setPurchasingUom((String) item[62]);
