@@ -1644,6 +1644,7 @@ import { CriteriaUsageListRequestDTO } from './dto/criteriaUsageListRequestDTO.m
 import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO.model';
 import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
 import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
+import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6923,6 +6924,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveCustomElementDataForCa(params: CaCustomDataSaveRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>('ca/dataCapture/saveData', params);
+    }
+
+   getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
+        return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
     }
 }
 
