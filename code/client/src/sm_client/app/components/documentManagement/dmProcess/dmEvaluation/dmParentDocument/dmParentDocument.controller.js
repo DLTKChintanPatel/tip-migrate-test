@@ -1904,16 +1904,6 @@ class DmParentDocumentController extends dmEvaluationController {
         return columns;
     }
 
-    dataUpdated() {
-        this.domain.saveDataDisable = false;
-        this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById["docTitle"].dataSource.docTitle;
-        this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById["detailTaskPlanReq"].dataSource.detailTaskPlanReq;
-        //Lock the record
-        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
-        }
-    }
-
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         let self = this;
