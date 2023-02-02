@@ -15,6 +15,7 @@ import { CaSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/caS
 import { CaSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/caSubscriptionSaveRequestDTO.model";
 import { CaSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/caSubscriptionUpdateRequestDTO.model";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { CaCustomDataSaveRequestDTO } from "../../common/dataservice/dto/caCustomDataSaveRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -75,6 +76,10 @@ export class CorrectiveActionService {
 
     getLoginIdList(params: FindFormLoginIdRequestDTO) {
         return this.angularDataService.getLoginIdList(params).pipe(map(result => result.body));
+    }
+
+    saveCustomElementDataForCa(request: CaCustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForCa(request).pipe(map(result => result.body));
     }
 
     getCaTypeListGridColumns ( lang ) {

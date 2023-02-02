@@ -5,13 +5,11 @@ import { FormsModule } from '@angular/forms';
 
 import { ipTypeParamsDefaultState } from './ipTypeParamsDefault.state';
 import { IpTypeParamsDefault } from './ipTypeParamsDefault.component';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
         ipTypeParamsDefaultState

@@ -1,4 +1,4 @@
-// LINT_TAG 1589B590DE6230054AC8CF4E980761D7B09EBB576A713E89A8E2AC5C2DB59171
+// LINT_TAG 63C2AA52BB255BFF2492E4B0B7C93A91C4F5EA32CBB6CFFB8F0CE1ABA6D2E05D
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -27,7 +27,6 @@ import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
-import './codeMaintenance/specificCriteria/specificCriteria';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
@@ -54,7 +53,7 @@ import './masterData/masterData';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './workInstruction/workInstruction';
+// import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
@@ -173,6 +172,7 @@ import consumableTransaction from './gageAndTool/process/transactions/consumable
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -204,10 +204,10 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.sfedashboard',
     'app.ipinspect',
+    stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
     serialAssign.name,
     'app.documentviewer',
-    'app.specificcriteria',
     // 'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
@@ -219,7 +219,7 @@ export default angular.module('app.components', [
     //'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
-    'app.workinstruction',
+    // 'app.workinstruction',   // need to migrate and then integrate SpecificInstruction modules
     'app.itemmaster',
     // error.name,
     'angularjs-dropdown-multiselect',
@@ -346,5 +346,6 @@ export default angular.module('app.components', [
     //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
+    ipLotCertificationLetter.name,
 ])
     .controller('ComponentController', ComponentController);

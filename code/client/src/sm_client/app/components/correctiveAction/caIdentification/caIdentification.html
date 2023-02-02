@@ -99,27 +99,31 @@
 
             <div *ngIf="!isFromCaUIConfig" class="margin-betn-divs row">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vari[0].ASSOCIATED_DOCUMENTS}}">{{vari[0].ASSOCIATED_DOCUMENTS}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].ASSOCIATED_DOCUMENTS}}">{{vari[0].ASSOCIATED_DOCUMENTS}}</legend>
                     <div class="col-md-4">
                         <div class="row">
                             <div class="col-md-9">
-                                <!-- <div class="pull-right">
+                                <div class="pull-right">
                                     <button class="btn" title="New" [disabled]="!canCreateCaLinkedDocument()" (click)="createCaLinkedDocument()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                     <button class="btn" title="Delete" [disabled]="!canDeleteCaLinkedDocument()" (click)="deleteCaLinkedDocument()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                     <button class="btn" title="Save" [disabled]="!canSaveCaLinkedDocument()" (click)="saveCaLinkedDocument()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                    <button id="cancelEditedAssociatedDocumentBtn" class="btn" title="Cancel" [disabled]="!canCancelCaLinkedDocument()" ng-mousedown="cancelCaLinkedDocumentChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                                </div> -->
+                                    <button id="cancelEditedAssociatedDocumentBtn" class="btn" title="Cancel" [disabled]="!canCancelCaLinkedDocument()" (click)="cancelCaLinkedDocumentChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <tip-grid-angular #caLinkedDocumentGrid
-                            [gridContainer]="caLinkedDocumentGridContainer"
-                            [gridConfig]="caLinkedDocumentGridConfig"
-                            [results]="caLinkedDocumentGridData"
-                            [stateGenericName]="caLinkedDocumentGridGenericName" 
-                            [gridHelper]="caLinkedDocumenttGridHelper"
-                            [lang]="vari[0]">
-                        </tip-grid-angular>
+                                [gridContainer]="caLinkedDocumentGridContainer"
+                                [gridConfig]="caLinkedDocumentGridConfig"
+                                [results]="caLinkedDocumentGridData"
+                                [stateGenericName]="caLinkedDocumentGridGenericName" 
+                                [gridHelper]="caLinkedDocumentGridHelper"
+                                [lang]="vari[0]"
+                                [templates]="[
+                                {templateName: 'linkedDocumentViewTemplate', template: linkedDocumentViewTemplate},
+                                {templateName: 'linkedDocumentEditTemplate', template: linkedDocumentEditTemplate},
+                                ]">
+                            </tip-grid-angular>
                         </div>
                     </div>
                 </fieldset>
@@ -165,13 +169,15 @@
                     <label>{{ vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED }}</label>
                     <div class="col-sm-12 ">
                         <textarea id="commentsTextArea" [(ngModel)]="dateExtendedComments" class="form-control"
-                        ng-focus="helpModalListener(vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED, 'Comments_Global', 'ac64685a11974af48394ca8541b7e9adce9569d271050c21388c90d35017c2f4:0')"></textarea>
+                        (focus)="helpModalListener(vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED, 'Comments_Global', 'ac64685a11974af48394ca8541b7e9adce9569d271050c21388c90d35017c2f4:0')"></textarea>
                     </div>
                 </div>
             </div>
-            <!-- <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vari[0].OK }}" [disabled]="!extendedCommentsOk()" (click)="extendedCommentsOkClick()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
-            </div> -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" [disabled]="!extendedCommentsOk()" (click)="extendedCommentsOkClick()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -209,7 +215,7 @@
     </div>
 
 <!-- NC Letter Grid-->
-<!-- <div class="modal" id="associatedNcLetterSelect" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="associatedNcLetterSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -221,11 +227,12 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tip-grid-angular 
-                                    #ncLetterListGrid
+                                    #associatedNcLetterListGrid
                                     [gridContainer]="associatedNcLetterListGridContainer"
                                     [gridConfig]="associatedNcLetterListGridConfig"
                                     [lang]="vari[0]"
                                     [stateGenericName]="associatedNcLetterListConfigGenericName" 
+                                    [gridHelper]="associatedNcLetterListGridHelper"
                                     [results]="associatedNcLetterListGridData">
                                 </tip-grid-angular>
                             </div>
@@ -239,7 +246,7 @@
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <!-- Associated Part Numbers Modal -->
 <div class="modal" id="associatedPartNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -301,6 +308,24 @@
     </div>
 </div>
 
+<ng-template #linkedDocumentViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #linkedDocumentEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.modLinkNum" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" >
+        </dx-text-box>
+        <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
 <ng-template #associatedPartNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
@@ -311,7 +336,7 @@
 
 <ng-template #associatedPartNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="lookupPartNumber($event, options)">
+        <dx-text-box [value]="selectedAssociatedPN.caAssociatedParts.partNumber" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validatePartNumber($event, options)">
         </dx-text-box>
         <i *ngIf="isAssociatedPartFindFormEnable()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>
@@ -335,14 +360,10 @@
 <tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormclickOK($event)"></tip-corrective-action-find-form>
+<tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+<tip-complaint-find-form [lang]="vari[0]" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
+<tip-audit-find-form [lang]="vari[0]" *ngIf="auditFindForm.componentLoaded" (onOkClicked)="auditFindFormGridClickOK($event)"></tip-audit-find-form>
+<tip-change-management-find-form [lang]="vari[0]" *ngIf="changeManagementFindForm.componentLoaded" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
+
 <!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.reassign"></tipreassigneefindform> -->
-<!-- 
-<tipcorrectiveactionfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.correctiveAction"></tipcorrectiveactionfindform>
-
-<tipnonconformancefindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.nonconformance"></tipnonconformancefindform>
-
-<tipcomplaintfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.complaint"></tipcomplaintfindform>
-
-<tipauditfindform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.audit"></tipauditfindform>
-
-<tipchangemanagementfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.changeManagement"></tipchangemanagementfindform> -->
