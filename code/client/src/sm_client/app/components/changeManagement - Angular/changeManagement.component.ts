@@ -21,6 +21,9 @@ import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
+import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 @Component({
     selector: 'change-management',
     templateUrl: './changeManagement.html'
@@ -48,6 +51,21 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
+    requireGroupForProcess: boolean;
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: any,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {};
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
+
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
             super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
@@ -348,5 +366,77 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 });
             })
     }
+
+    approvalGroupFindFormGridClickOK(approvalOrLoginId: string): void {
+        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
+            this.processToNextStatus(approvalOrLoginId);
+            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
+        }
+    }
+
+    processToNextStatus(approvalOrLoginId: string): void {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.requireGroupForProcess = false;
+            let cmsn = this.domain.getCmRecord().cmsn;
+            this.lockCm(cmsn);
+            let reassignInfoForProcess = this.getReassignInfoForProcess();
+            let params: CmProcessStatusRequestDTO = {
+                "cmsn":              cmsn,
+                "businessUnit":      this.userData.businessUnit,
+                "conditions":        this.getListQueryConditions(),
+                "approvalOrLoginId": approvalOrLoginId,
+                ...reassignInfoForProcess
+            };
+            this.changeManagementService.processToNextStatus(params).subscribe(data => {
+                if (data.validationFailed) {
+                    this.handleProcessValidationErrors(data.message);
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getCmRecord().cmSupplier, this.domain.getCmRecord().siteCode, true, true, true);
+                    this.reassignFindFormSettings = {
+                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+                        approvalOnly: false,
+                        supplierRestObj
+                    }
+                    this.reassignFindForm
+                        .loadComponent()
+                        .then(element => {
+                            element.showPersonApprovalFindForm(false);
+                        })
+                } else if (data.message) {
+                    let message = data.message;
+                    if (data.message == "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD") {
+                        message = this.getVariMessage(message).replace("%1%", this.domain.getCmRecord().caNum);
+                    }
+                    this.showWarningMessage(message);
+                } else {
+                    this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                    this.domain.dispatchEvent( "CM_RECORD_CHANGED" );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockCm(cmsn);
+            });
+        });
+    }
+
+    saveChanges() {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent( "SAVE_CM" );
+        });
+    }
+
+    cancelChanges() {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.setIsCmCreating(false);
+            this.domain.setIsCmUpdating(false);
+            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+            } else {
+                this.setCmDataInScreen(this.getEmptyCmData());
+                this.uiRouter.stateService.go('app.changemanagement.cmlist');
+            }
+        });
+    }
+
 
 }

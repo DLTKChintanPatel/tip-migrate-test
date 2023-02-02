@@ -34,6 +34,9 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
 import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domain";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
+import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -132,25 +135,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
     setOriginalCurrentCmRecord() {
         let currentSelectedRow = lodash.cloneDeep(this.domain.selectedCmListRow);
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
-    }
-
-    saveChanges() {
-        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.dispatchEvent( "SAVE_CM" );
-        //}); To-Do Uncomment
-    }
-
-    cancelChanges() {
-        //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.setIsCmCreating(false);
-            this.domain.setIsCmUpdating(false);
-            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
-                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-            } else {
-                this.setCmDataInScreen(this.getEmptyCmData());
-                this.uiRouter.stateService.go('app.changemanagement.cmlist');
-            }
-        //}); To-do uncomment
     }
 
     navigateCmRecord(indexMove) {
@@ -1043,7 +1027,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
 
-    getReassignInfoForProcess(): void {
+    getReassignInfoForProcess() {
         let cmRecord = this.domain.getCmRecord();
         let cmType = lodash.cloneDeep(this.domain.cmData.cmType);
         let reassignInfo : any = { // TO-DO Add proper Type
@@ -1085,51 +1069,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 break;
         }
         return reassignInfo;
-    }
-
-    processToNextStatus(approvalOrLoginId) {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-        //     this.requireGroupForProcess = false;
-        //     let cmsn = this.domain.getCmRecord().cmsn;
-        //     this.lockCm(cmsn);
-        //     let reassignInfoForProcess = this.getReassignInfoForProcess();
-        //     let params = {
-        //         "cmsn":              cmsn,
-        //         "businessUnit":      this.userData.businessUnit,
-        //         "conditions":        this.getListQueryConditions(),
-        //         "approvalOrLoginId": approvalOrLoginId,
-        //         ...reassignInfoForProcess
-        //     };
-        //     this.changeManagementService.processToNextStatus(params).then(data => {
-        //         if (data.validationFailed) {
-        //             this.handleProcessValidationErrors(data.message);
-        //         } else if (data.approvalOrLoginIdRequired) {
-        //             this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-        //             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getCmRecord().cmSupplier, this.domain.getCmRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-        //             openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
-        //         } else if (data.message) {
-        //             let message = data.message;
-        //             if (data.message == "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD") {
-        //                 message = this.getVariMessage(message).replace("%1%", this.domain.getCmRecord().caNum);
-        //             }
-        //             this.showWarningMessage(message);
-        //         } else {
-        //             this.saveDataCompleted(data.cmData, data.cmListRow, false);
-        //             this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-        //             this.navigateToTabBasedOnStatus();
-        //         }
-        //         this.unlockCm(cmsn);
-        //     });
-        // });
-        // To-do Implement
-    }
-
-    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
-        // if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
-        //     this.processToNextStatus(approvalOrLoginId);
-        //     this.nextTaskAfterApprovalGroupFindFormClickOk = "";
-        // }
-        // TO-Do Implement
     }
 
     navigateToTabBasedOnStatus(): void {

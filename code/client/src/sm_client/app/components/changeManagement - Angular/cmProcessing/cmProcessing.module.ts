@@ -7,6 +7,7 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
@@ -25,6 +26,7 @@ import { cmProcessingState } from "./cmProcessing.state";
         TipValidationTypeInfoModule,
         TipAdminUiDrawerModule,
         ReassigneeFindFormModule,
+        TipAttachmentBarModule,
         UIRouterModule.forChild({
           states: [
             cmProcessingState

@@ -1501,6 +1501,7 @@ import { CmCreateOrUpdateRequestDTO } from './dto/cmCreateOrUpdateRequestDTO.mod
 import { CmTaskPlanSaveRequestDTO } from './dto/cmTaskPlanSaveRequestDTO.model';
 import { CmTypeRequestDTO } from './dto/cmTypeRequestDTO.model';
 import { CmTypeTaskPlanTempRelListResponseDTO } from './dto/cmTypeTaskPlanTempRelListResponseDTO.model';
+import { CmProcessStatusRequestDTO } from './dto/cmProcessStatusRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6243,6 +6244,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
         return this.doPut<CmCreateOrUpdateResponseDTO>("cm/createOrUpdate", params);
+    }
+
+    processToNextCMStatus(params: CmProcessStatusRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>("cm/processToNextStatus", params);
     }
 
     getGtType(params: GtTypeGetRequestDTO) {

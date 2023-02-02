@@ -17,7 +17,7 @@ import { ChangemanagementCommonController } from "../changeManagementCommon.cont
 import { CmProcessingService } from "./cmProcessing.svc";
 import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -149,7 +149,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
-    // @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
     // constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain, 
     constructor(public cmProcessingService: CmProcessingService, domain: ChangeManagementDomain, 
@@ -254,6 +254,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     this.setScreenViewOnly();
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = [];//ignoring Attachment for now. //uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }
@@ -604,12 +605,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.processingCommentAttachSettings.attachmentGrp = this.cmRecord.processingAttachGrp;
         this.changeDescCommentAttachSettings.attachmentGrp = this.cmRecord.changeDescAttachGrp;
         this.reasonForChangeCommentAttachSettings.attachmentGrp = this.cmRecord.reasonChangeAttachGrp;
-    }
-
-    getReadOnlyCmRecordOnThisScreenOld(): CmRecord {
-        let copiedCmRecord: CmRecord = {} as CmRecord;
-        copyProperties(this.cmRecord, copiedCmRecord);
-        return copiedCmRecord;
     }
 
     getReadOnlyCmRecordOnThisScreen() {

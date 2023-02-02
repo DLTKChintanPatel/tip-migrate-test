@@ -13,6 +13,7 @@ import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/change
 import { CmAdditionalInfoDTO } from "../../common/dataservice/dto/cmAdditionalInfoDTO.model";
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
 
@@ -67,8 +68,8 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     subscribedRecords: number[];
     showDetail: boolean;
     apqTaskPlanGridData: TempEmptyModel[];
-    allAttachmentBarSettings: any[];
-    allAttachmentBarComponents: TempEmptyModel[] = []
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: any;
     supplierRestrictionObj: any;
     defaultContacts: any[];
@@ -131,15 +132,15 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     }
 
     clear () {
-        // this.cmPwadmin = {};
-        // this.cmData = {};
-        // this.processEnabled = false;
-        // this.userHasEditAccess = false;
-        // this.subscribedRecords = [];
-        // this.showDetail = false;
-        // this.apqTaskPlanGridData = [];
-        // this.allAttachmentBarSettings = [];
-        // this.processingGridDataEdited = false;
+        this.cmPwadmin = {};
+        this.cmData = {};
+        this.processEnabled = false;
+        this.userHasEditAccess = false;
+        this.subscribedRecords = [];
+        this.showDetail = false;
+        this.apqTaskPlanGridData = [];
+        this.allAttachmentBarSettings = [];
+        this.processingGridDataEdited = false;
     }
 
     getProcessEnabled () {

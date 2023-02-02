@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
@@ -36,6 +36,8 @@ import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 interface CmIdentificationApqRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -119,6 +121,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             element.handleAdminUIPaneOpenClose('CMIdentificationParentId', false);
         }
     }
+    @ViewChild("attachmentGrpForCm") attachmentGrpForCm: TipAttachmentBarComponent;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+
+    
     isOwnerValid: boolean;
     cmTypeDomain: TempEmptyModel; // TO-do remove
 
@@ -236,6 +242,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.cmSupplier.isReadOnly", false));
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 
