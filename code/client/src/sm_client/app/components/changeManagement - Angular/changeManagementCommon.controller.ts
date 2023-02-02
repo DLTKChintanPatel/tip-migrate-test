@@ -1493,60 +1493,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    reassignCmPrompt() {
-        let cmRecord = this.domain.getCmRecord();
-        let cmType = lodash.cloneDeep(this.domain.cmData.cmType);
-        // if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-        //     this.lockCm(cmRecord.cmsn).then(() => {
-        //         if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-        //             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
-        //             this.timeout(() => {
-        //                 angular.element('#reassignModel').modal('show');
-        //                 openReassignModal(cmType, this, "CM", false, supplierRestObj);
-        //             }, 0);
-        //         }
-        //     });
-        // } To-DO Implement.
-    }
-
-    reassignCm(newWhoResp, reassignComntText, ccLoginId) {
-        let cmRecord = this.domain.getCmRecord();
-        if (!isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
-            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
-            showModal("#warningMessCm")
-            this.cancelReassignModal();
-        } else if (!isNullOrEmpty(cmRecord.cmsn)) {
-            let params: ReassignCmRequestDTO = {
-                "cmsn":                cmRecord.cmsn,
-                "businessUnit":        cmRecord.businessUnit,
-                "newCmWhoResp":        newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
-            };
-            this.changeManagementService.reassignCmRecord(params).subscribe(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.cmData) {
-                    let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setCmData(data.cmData);
-                    this.domain.setSelectedListRow(data.cmData.cmRecord);
-                    this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
-                    this.domain.setHeaderInfo(data.cmData.cmRecord);
-                    this.domain.dispatchEvent("CM_RECORD_CHANGED");
-                }
-                this.cancelReassignModal();
-            });
-        } else {
-            this.cancelReassignModal();
-        }
-    }
-
-    cancelReassignModal(): void {
-        this.unlockCm(this.domain.getCmRecord().cmsn);
-    }
-
     allowPrintReport(): boolean {
         return this.domain.allSelectedCmListRows && this.domain.allSelectedCmListRows.length > 0;
     }

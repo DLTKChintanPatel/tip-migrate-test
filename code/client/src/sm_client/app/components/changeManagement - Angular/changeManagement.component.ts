@@ -23,7 +23,7 @@ import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequest
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
-import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { CmReportRequestDTO } from "../../common/dataservice/dto/cmReportRequestDTO.model";
@@ -32,6 +32,7 @@ import { CmProcessReport } from "../../common/dataservice/domain/cmProcessReport
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CmTypeToRptTypeRelListResponseDTO } from "../../common/dataservice/dto/cmTypeToRptTypeRelListResponseDTO.model";
 import { CmTypeRptTypeRel } from "../../common/dataservice/domain/cmTypeRptTypeRel.model";
+import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -90,11 +91,13 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     reportTypeDisable: boolean;
     printRelAttachDisable: boolean;
     processReport: ProcessReportOption;
+    thisContext: any;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
             super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
             this.domain.setUserData(this.userData);
+            this.thisContext = this;
         }
 
     ngOnInit(): void {
@@ -590,6 +593,67 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         };
         this.cmReportOptionChanged();
         showModal("#processReport")
+    }
+
+    reassignCmPrompt() {
+        let cmRecord = this.domain.getCmRecord();
+        let cmType = lodash.cloneDeep(this.domain.cmData.cmType);
+        if (!isNullOrEmpty(cmRecord.cmsn)) {
+            this.lockCm(cmRecord.cmsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
+                    this.reassignFindFormSettings = {
+                        fromModule: "CM",
+                        parentType: cmType,
+                        showCCLoginFld: false
+                    }
+
+                    this.reassignFindForm.loadComponent()
+                        .then(element => {
+                            element.openReassignModal(false, supplierRestObj);
+                        })
+                }
+            });
+        }
+    }
+
+    reassignCm(event: ReassignFindFormReassignEvent) {
+        const {newWhoResp, reassignComntText, ccLoginId} = event;
+        let cmRecord = this.domain.getCmRecord();
+        if (!isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            showModal("#warningMessCm")
+            this.cancelReassignModal();
+        } else if (!isNullOrEmpty(cmRecord.cmsn)) {
+            let params: ReassignCmRequestDTO = {
+                "cmsn":                cmRecord.cmsn,
+                "businessUnit":        cmRecord.businessUnit,
+                "newCmWhoResp":        newWhoResp,
+                "ccLoginId":           ccLoginId ? ccLoginId : "",
+                "reassignCommentText": reassignComntText ? reassignComntText : null,
+                "conditions":          this.getListQueryConditions()
+            };
+            this.changeManagementService.reassignCmRecord(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.cmData) {
+                    let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.setCmData(data.cmData);
+                    this.domain.setSelectedListRow(data.cmData.cmRecord);
+                    this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
+                    this.domain.setHeaderInfo(data.cmData.cmRecord);
+                    this.domain.dispatchEvent("CM_RECORD_CHANGED");
+                }
+                this.cancelReassignModal();
+            });
+        } else {
+            this.cancelReassignModal();
+        }
+    }
+
+    cancelReassignModal(): void {
+        this.unlockCm(this.domain.getCmRecord().cmsn);
     }
 
 
