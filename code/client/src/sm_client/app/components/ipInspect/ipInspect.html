@@ -302,34 +302,34 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;"></tip-part-number-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
-<tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;"></tip-part-group-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
 
-<tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;"></tip-commodity-find-form>
+<tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
 
-<tip-factory-find-form [lang]="vari[0]" *ngIf="domain.factoryFindForm.componentLoaded" style="z-index: 1090;"></tip-factory-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="domain.factoryFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 
-<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" style="z-index: 1090;"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 
-<tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" style="z-index: 1090;"></tip-project-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" style="z-index: 1090;" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
 
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindForm.componentLoaded" style="z-index: 1090;"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="domain.operationFindForm.componentLoaded" *ngIf="findFormLoaded.operation" style="z-index: 1090;"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="domain.operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindForm.componentLoaded" style="z-index: 1090;"></tip-work-center-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 
-<tip-program-find-form [lang]="vari[0]" *ngIf="domain.programFindForm.componentLoaded" style="z-index: 1090;"></tip-program-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="domain.programFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
 
-<tip-contract-find-form [lang]="vari[0]" *ngIf="domain.contractFindForm.componentLoaded" style="z-index: 1090;"></tip-contract-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="domain.contractFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
 
-<tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;"></tip-warehouse-find-form>
+<tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
 
-<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded"></tip-step-order-find-form>
+<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded" ></tip-step-order-find-form>
 
 <!-- Process Code find Form -->
-<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded"></tip-process-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-process-find-form>
 
 <tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;"></tip-two-pane-form>
 

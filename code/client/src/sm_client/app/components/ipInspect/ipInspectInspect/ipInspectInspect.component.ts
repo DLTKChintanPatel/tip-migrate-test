@@ -176,6 +176,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild('ipFaiDetail', { static: false }) ipFaiDetail: ElementRef;
     @ViewChild('ipMachineModal', { static: false }) ipMachineModal: ElementRef;
     @ViewChild('ipCustomModal', { static: false }) ipCustomModal: ElementRef;
+    @ViewChild('ipInspectionImageDiv', { static: false }) ipInspectionImageDiv: ElementRef;
+    @ViewChild('instructionsMemoContainer', { static: false }) instructionsMemoContainer: DxHtmlEditorComponent;
 
 
     constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
@@ -322,6 +324,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         // $( "#ipInspectionImageDiv" ).draggable( {
         //     "handle": 'img',
         // } );
+        //($(this.ipInspectionImageDiv) as any).draggable({ "handle": 'img' });
 
         this.restrictCriteriaOpForNotWaitingInsp = this.domain.inspectDetails.ipRec.inspStatus != 'W' && this.domain.inspectDetails.ipPwadmin.insertCriteria == 'F';
 
@@ -1789,6 +1792,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 // if (quill.getLines().length > 13) {
                 //     this.expandInstructions();
                 // }
+            // let quill:any = ($(this.ipInspectionImageDiv.nativeElement) as any).dxHtmlEditor('instance').getQuillInstance();
+            // if (quill.getLines().length > 13) {
+            //     this.expandInstructions();
+            // }
+
+            let instance : any = this.instructionsMemoContainer.instance;;
 
         }
     }
@@ -1851,12 +1860,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
  //  to do(arman) doesnot use anywhere.
-    // addRemainingMeasurement () {
-    //     //get critlist to tell amount of current rows;
-    //     this.domain.ipInspectInspectionGridData.filter( c =>{
-    //         return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
-    //     } );
-    // }
+    addRemainingMeasurement () {
+        //get critlist to tell amount of current rows;
+        // this.domain.ipInspectInspectionGridData.filter( c =>{
+        //     return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        // } );
+    }
 
     addMeasurement () {
         //Find current row
@@ -3519,10 +3528,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             $log.info('onContentReady');
         };
         // editorConfig.bindingOptions = {
-        //     "value":    'vm.domain.selectedCriteria.instructions',
+        //     "value":    'domain.selectedCriteria.instructions',
         //     "readOnly": 'true',
         //     "disabled": 'false',
-        //     "height":   'vm.instructionEditorHeight'
+        //     "height":   'instructionEditorHeight'
         // };
         setHtmlConfigToComponent(this.instructionsCommentsTextEditor, editorConfig);
     }

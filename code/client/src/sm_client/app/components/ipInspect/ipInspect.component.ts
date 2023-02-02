@@ -5371,31 +5371,31 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     //     }
     // }
 
-    getProjectData() {
-        if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
-            let params = {
-                "project":      this.domain.inspectDetails.ipRec.project,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.ipInspectService.getProjectList(params).subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let projectList = data.projectList;
-                    if (projectList && projectList.length > 0) {
-                        if (projectList[0].contract) {
-                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
-                        }
-                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
-                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
-                    } else {
-                        this.domain.inspectDetails.ipRec.priority = '';
-                        this.domain.inspectDetails.ipRec.projectDesc = '';
-                        this.domain.inspectDetails.ipRec.contract = '';
-                    }
-                }
-            });
-        }
-    }
-
-}
+//     getProjectData() {
+//         if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+//             let params = {
+//                 "project":      this.domain.inspectDetails.ipRec.project,
+//                 "businessUnit": this.userData.businessUnit
+//             };
+//             this.ipInspectService.getProjectList(params).subscribe(data => {
+//                 if (data.message) {
+//                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+//                 } else {
+//                     let projectList = data.projectList;
+//                     if (projectList && projectList.length > 0) {
+//                         if (projectList[0].contract) {
+//                             this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+//                         }
+//                         this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
+//                         this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+//                     } else {
+//                         this.domain.inspectDetails.ipRec.priority = '';
+//                         this.domain.inspectDetails.ipRec.projectDesc = '';
+//                         this.domain.inspectDetails.ipRec.contract = '';
+//                     }
+//                 }
+//             });
+//         }
+//     }
+//
+ }

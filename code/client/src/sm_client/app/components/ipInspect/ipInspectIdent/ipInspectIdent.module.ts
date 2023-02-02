@@ -30,6 +30,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
+import {IpInspectIdentService} from "./ipInspectIdent.service";
 
 
 
@@ -69,6 +70,7 @@ import {LocationFindFormModule} from "../../common/findFormAngular/locationFindF
         TipQaUiLabelModule,
         LocationFindFormModule,
     ],
+    providers: [IpInspectIdentService],
     declarations: [IpInspectIdent]
 })
 class IpInspectIdentModule { }

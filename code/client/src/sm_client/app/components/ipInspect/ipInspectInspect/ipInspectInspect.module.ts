@@ -13,6 +13,8 @@ import {MemoTextFindFormModule} from "../../common/findFormAngular/memoTextFindF
 import {CommonCriteriaFindFormModule} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import {DxHtmlEditorModule} from "devextreme-angular";
+import {IpInspectInspectService} from "./ipInspectInspect.service";
 
 
 
@@ -34,9 +36,11 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
         CommonCriteriaFindFormModule,
         TipAttachmentBarModule,
         GridModule,
+        DxHtmlEditorModule,
 
 
     ],
+    providers: [IpInspectInspectService],
     declarations: [IpInspectInspect]
 })
 class IpInspectInspectModule { }

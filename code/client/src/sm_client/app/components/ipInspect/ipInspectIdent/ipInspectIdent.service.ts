@@ -8,9 +8,10 @@ import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRe
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
-@Injectable({
-    providedIn: 'root',
-})
+// @Injectable({
+//     //providedIn: 'root',
+// })
+@Injectable()
 export class IpInspectIdentService {
     locus: string;
     constructor ( public angularDataService: AngularDataService) {}

@@ -1,22 +1,22 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
     <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
-        <div class="row" (hide)="instructionsExpanded || resultRemarksExpanded">
+        <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div style='display:inline-block; margin-left:15px;'>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || domain.selectedCriteria.measurementType == 'A' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || inspectionData.ipPwadmin.inspectionData == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') || restrictCriteriaOpForNotWaitingInsp" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" (hide)="ipType.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
-                <button class="btn btn-md btn-sm btn-primary" (hide)="domain.ipSetup.enableIpCriteriaImport === 'F' || inspectionData.ipPwadmin.allowIpResultsImport === 'F'" [disabled]="!ipInspectInspectiongridCanEdit || restrictCriteriaOpForNotWaitingInsp || domain.inspectDetails.ipRec.inspStatus === 'W'" (click)="importIpCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="ipType.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.ipSetup.enableIpCriteriaImport === 'F' || inspectionData.ipPwadmin.allowIpResultsImport === 'F'" [disabled]="!ipInspectInspectiongridCanEdit || restrictCriteriaOpForNotWaitingInsp || domain.inspectDetails.ipRec.inspStatus === 'W'" (click)="importIpCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableCustomButton()" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
-               <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" (hide) = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
-               <button class="btn btn-md btn-sm btn-primary" (hide) = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+               <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
+               <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
                <button class="btn btn-md btn-sm btn-primary" attr.title="{{vari[0].VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
-        <div class="row" (hide)="instructionsExpanded || resultRemarksExpanded">
+        <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div class="col-xs-12">
                 <tip-grid-angular
                     [gridContainer]= "ipInspectInspectionGridContainer"
@@ -35,13 +35,13 @@
                 </tip-grid-angular>
             </div>
         </div>
-        <div style="display: flex; justify-content: center;" (hide)="instructionsExpanded || resultRemarksExpanded">
+        <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div>
                 <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
                 <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
-        <div class="row" (hide)="!showInspectionText">
+        <div class="row" [hidden]="!showInspectionText">
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria.attachment">
                 <div style="height:400px;">
@@ -49,21 +49,21 @@
                     <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
                     <!-- TODO -->
-                    <!-- <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
-                        <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' >
-                            <img [src]="data:image/*;base64,{{inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
-                        </div>
-                    </div> -->
+<!--                     <div id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">-->
+<!--                        <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >-->
+<!--                            <img [src]="data:image/*;base64,{{inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />-->
+<!--                        </div>-->
+<!--                    </div>-->
                 </div>
             </div>
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria.attachment }">
-                <div class="row pull-right" (hide)="resultRemarksExpanded">
-                    <button type="button" class="btn btn-default" (hide)="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
-                    <button type="button" class="btn btn-primary" (hide)="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                <div class="row pull-right" [hidden]="resultRemarksExpanded">
+                    <button type="button" class="btn btn-default" [hidden]="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Result/Traceability No. -->
-                <div (hide)="ipType.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
+                <div [hidden]="ipType.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
                     <div class="row">
                         <div *ngIf = "criteriaAccountabilityType == 'P'" class="col-sm-12">
                             <label>{{vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
@@ -81,25 +81,25 @@
                     </div>
                 </div>
                 <!-- Instructions -->
-                <div class="row" (hide)="resultRemarksExpanded">
+                <div class="row" [hidden]="resultRemarksExpanded">
                     <div class="col-sm-12">
                         <label>{{vari[0].INSTRUCTIONS}}</label>
                     </div>
                 </div>
-                <div class="row" (hide)="resultRemarksExpanded">
+                <div class="row" [hidden]="resultRemarksExpanded">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                         <div id="instructionsMemoContainer"
+                         <div #instructionsMemoContainer
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" >
                             <!-- TODO     -->
-                         <!-- <dx-html-editor #InstructionsCommentsTextEditor
+                             <dx-html-editor #InstructionsCommentsTextEditor
                                              [(value)]="domain.selectedCriteria.instructions"
                                              [readOnly]="true"
                                              [disabled]="false">
-                             </dx-html-editor> -->
+                             </dx-html-editor>
                          </div>
                     </div>
                 </div>
-                <div class="row" (hide)="resultRemarksExpanded">
+                <div class="row" [hidden]="resultRemarksExpanded">
                     <div class="col-sm-12">
 <!--                        <attachmentbar  settings="instructionAttachSettings"-->
 <!--                        (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:1')" ></attachmentbar>-->
@@ -112,14 +112,14 @@
                     </div>
                 </div>
                 <!-- Result Remarks -->
-                <div class="row" (hide)="instructionsExpanded">
+                <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12">
                         <div class="row pull-right">
-                            <button type="button" class="btn btn-default" (hide)="resultRemarksExpanded"
+                            <button type="button" class="btn btn-default" [hidden]="resultRemarksExpanded"
                                 (click)="expandResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
-                            <button type="button" class="btn btn-primary" (hide)="!resultRemarksExpanded"
+                            <button type="button" class="btn btn-primary" [hidden]="!resultRemarksExpanded"
                                 (click)="contractResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
@@ -127,20 +127,20 @@
                         <label>{{vari[0].RESULT_REMARKS}}</label>
                     </div>
                 </div>
-                <div class="row" (hide)="instructionsExpanded">
+                <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div id="resultRemarks"
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" >
                         <!-- TODO     -->
-                        <!-- <dx-html-editor #ResultsCommentsTextEditor
+                           <dx-html-editor #ResultsCommentsTextEditor
                                             [(value)]="domain.selectedCriteria.result"
                                             [readOnly]="getResultTextEditingState()"
                                             [disabled]="false">
-                            </dx-html-editor> -->
+                            </dx-html-editor>
                         </div>
                     </div>
                 </div>
-                <div class="row" (hide)="instructionsExpanded">
+                <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12">
 <!--                        <attachmentbar  settings="resultRemarksAttachSettings" save-parent="saveResultRemarksAttachments(attachmentGrp)"-->
 <!--                        (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')" ></attachmentbar>-->
@@ -166,13 +166,13 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <!-- TODO -->
-                    <!-- <tipgrid
+                     <tip-grid-angular
                         [gridContainer]= "ipFaiDetailGridContainer"
                         [gridConfig]= "ipFaiDetailGridConfig"
                         [results]= "ipFaiDetailGridData"
                         [lang]= "vari[0]"
                         >
-                    </tipgrid> -->
+                    </tip-grid-angular>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
@@ -204,13 +204,13 @@
                 <div class="row margin-btn-rows" style="text-align: center">
                     <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" (hide)="domain.selectedCriteria.critType != 'X' && domain.selectedCriteria.critType != 'I'" attr.title="{{vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="domain.selectedCriteria.critType != 'X' && domain.selectedCriteria.critType != 'I'" attr.title="{{vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" (hide)="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" (hide)="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
-                <div (hide)="insertCriteriaObj.insertCommon != true">
+                <div [hidden]="insertCriteriaObj.insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
@@ -220,7 +220,7 @@
                         </div>
                     </div>
                 </div>
-                <div (hide)="insertCriteriaObj.insertBlank != true">
+                <div [hidden]="insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
@@ -230,7 +230,7 @@
                     </div>
                 </div>
                 <!-- Blank Criteria -->
-                <div (hide)="insertCriteriaObj.editBlank != true">
+                <div [hidden]="insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
@@ -239,7 +239,7 @@
                         </div>
                     </div>
                 </div>
-                <div (hide)="insertCriteriaObj.editInstructions != true">
+                <div [hidden]="insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].INSTRUCTIONS}}</label>
@@ -332,8 +332,8 @@
                         </div>
                     </div>
                     <div class = "col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" (hide) = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
-                        <button class="btn btn-md btn-sm btn-primary" (hide) = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
                     </div>
                     <div class = "col-mid-5">
                         <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom()" (click)="goFirstCustom()">
@@ -358,12 +358,12 @@
             </div>
             <div class="modal-body">
                 <!-- TODO -->
-                <!-- <tipgrid gridcontainer="customDataCalcGridContainer"
-                gridconfig="customDataCalcGridConfig"
-                results="customDataCalcGridData"
-                lang= "vari[0]"
-                gridcanedit="ipInspectInspectiongridCanEdit"
-                pagescope= "vm"></tipgrid> -->
+                 <tip-grid-angular
+                     [gridContainer]="customDataCalcGridContainer"
+                     [gridConfig]="customDataCalcGridConfig"
+                     [results]="customDataCalcGridData"
+                     [lang]= "vari[0]"
+                 ></tip-grid-angular>
             </div>
             <div class="modal-footer">
             </div>

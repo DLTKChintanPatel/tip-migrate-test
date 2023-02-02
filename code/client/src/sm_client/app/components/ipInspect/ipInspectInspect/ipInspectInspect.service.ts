@@ -22,9 +22,10 @@ import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/d
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
-@Injectable({
-    providedIn: 'root',
-})
+// @Injectable({
+//     providedIn: 'root',
+// })
+@Injectable()
 export  class IpInspectInspectService {
     constructor ( public angularDataService: AngularDataService) {}
 
