@@ -57,7 +57,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     @ViewChild('dmTypeListGrid') dmTypeListGrid: GridComponent;
     @ViewChild('dmAttachGrid') dmAttachGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
-    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    // @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentObsoletedCommentsContainer') documentObsoletedCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentReverseCommentsContainer') documentReverseCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentReassignCommentContainer') documentReassignCommentContainer: DxHtmlEditorComponent;
@@ -140,6 +140,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.dmProcessService = dmProcessService;
         this.dataService = tipSharedService.dataService;
         this.thisContext = this;
+        this.createDm = {};
+        this.createDm.type = {};
     }
     
     ngOnInit(): void {
@@ -148,9 +150,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.userData = this.dataService.getUser().getUserData();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.allAttachmentBarComponents = [];
-        this.createDm = {};
-        this.createDm.type = {};
         this.reassign = {};
+        this.pwAdmin = {};
+        this.domain.dmData.dmRecord = {};
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
         if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
@@ -174,10 +176,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     ngAfterViewInit(): void {
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
-        this.setEditorConfigToComponent(this.documentReversalCommentsContainer);
+        // this.setEditorConfigToComponent(this.documentReversalCommentsContainer);
         this.setEditorConfigToComponent(this.documentObsoletedCommentsContainer);
         this.setEditorConfigToComponent(this.documentReverseCommentsContainer);
-        this.setEditorConfigToComponent(this.documentReassignCommentContainer);
     }
 
     getPwadmin(): void {
@@ -454,7 +455,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.createDm = {
             "dmTypeCode":       "",
             "docRev":           "",
-            "documentRevision": ""
+            "documentRevision": "",
+            "type":             {}
         };
         this.useSession = false;
         let sessionVar = this.domain.getSessionVariables();
@@ -1591,6 +1593,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.errorMessageShow = false;
                 this.reassign = {};
                 this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
+                if(this.promptForCommentsReassign) {
+                    setTimeout(() => {
+                        this.setEditorConfigToComponent(this.documentReassignCommentContainer);
+                    }, 0);
+                }
                 showModal("#reassignCommentsModal");
             } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

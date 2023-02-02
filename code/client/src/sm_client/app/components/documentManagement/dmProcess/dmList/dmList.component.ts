@@ -1,12 +1,5 @@
-// LINT_TAG ADD71062C5B77F68CF30421D4495236C7F11EE78D9DCDA92078B76424214DF72
-'use strict';
 import $log from 'hlog';
-import dmProcessController from '../dmProcess.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../grid/grid.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import angular from 'angular';
-import DevExpress from 'devextreme';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -91,7 +84,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
 
         this.dmListGridData = this.domain.dmResults;
-        this.gridDataSource.refreshMapSource();
+        this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
         if (!this.vari) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
@@ -181,10 +174,10 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRowAndDoOtherTask.bind(this),
             })
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRowAndDoOtherTask.bind(this),
             });
             if (this.repaintGrid) { // grid isn't always loading showing all data
                 this.repaintGrid = false;
@@ -296,13 +289,14 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                         if (data.message) {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
-                        this.dmListGridData = data.resultList ? copyProperties(data.resultList, this.dmListGridData) : [];
+                        this.dmListGridData = data.resultList ? data.resultList as unknown as DmDocument[] : [];
                         this.domain.gridSettings = {};
                         this.updatePivotDataSource();
                         this.clearGridSelection();
-                        this.gridDataSource.refreshMapSource();
                         this.domain.dmResults = this.dmListGridData;
+                        this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
                         this.repaintGrid = true;
+                        this.gridDataSource.refreshMapSource();
                         if (data.resultList && data.resultList.length == 1) {
                             //this.listGridSelect(data.resultList[0]);
                         }
@@ -321,8 +315,13 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.selectedListRow], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentDmRecordIndex, this.domain.selectedListRow);
+    }
+
+    changeSelectedRowAndDoOtherTask() {
+        this.changeSelectedRow();
         this.listGridSelect(this.domain.selectedListRow, false, true);
         this.domain.obsoleteDis = (this.domain.selectedListRow.dmStatus == 'OBS' ? true : false || this.domain.selectedListRow.dmStatus == 'VD' ? true : false);
+
     }
     
     queryDm($event: QueryParamsType): void {
@@ -362,7 +361,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                 if (!transitionInfo.goingToState.includes("dmprocess")) {
                     this.unlockDocument(false);
                 }
-                doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
@@ -371,7 +369,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);
-                doLogout = false;
                 break;
         }
         return doLogout;
