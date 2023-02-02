@@ -17,7 +17,7 @@ import { ChangemanagementCommonController } from "../changeManagementCommon.cont
 import { CmProcessingService } from "./cmProcessing.svc";
 import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -684,7 +684,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         });
     }
 
-    saveProcessingCommentAttachments(attachmentGrp: number): void {
+    saveProcessingCommentAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.cmRecord.processingAttachGrp = attachmentGrp;
         this.cmRecord.isProcessingAttachRevised = 'T';
         this.dataModified();
@@ -695,7 +695,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.dataModified();
     }
 
-    saveChangeDescCommentAttachments(attachmentGrp: number): void {
+    saveChangeDescCommentAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.cmRecord.changeDescAttachGrp = attachmentGrp;
         this.cmRecord.isChangeDescAttachRevised = 'T';
         this.dataModified();
@@ -706,7 +706,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.dataModified();
     }
 
-    saveReasonForChangeCommentAttachments(attachmentGrp: number): void {
+    saveReasonForChangeCommentAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.cmRecord.reasonChangeAttachGrp = attachmentGrp;
         this.cmRecord.isReasonChangeAttachRevised = 'T';
         this.dataModified();

@@ -62,7 +62,6 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     cmRecord: CmIdentificationApqRecord;
     receiving: boolean;
     updating: boolean;
-    cmsn: number;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -131,16 +130,6 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) { // , public cmTypeDomain: TempEmptyModel This needs to be added in Contructor. TO-Do
         super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService);
-
-        let url = new URL(window.location.href);
-        if (url && url.searchParams && url.searchParams.get("cmsn")) {
-            let cmsn = url.searchParams.get("cmsn");
-            if (cmsn) {
-                this.cmsn = Number.parseInt(cmsn);
-            }
-        } else {
-            this.cmsn = this.uiRouter.globals.params.cmsn;
-        }
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

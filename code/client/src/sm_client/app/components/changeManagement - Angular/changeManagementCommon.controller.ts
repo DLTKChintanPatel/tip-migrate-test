@@ -12,7 +12,7 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { showModal } from "../../utils/htmlComponentUtils";
+import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
@@ -38,14 +38,6 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
-type ProcessReportOption = {
-    reportType?: any;
-    reportOption?: string;
-    printRelatedAttachments?: boolean;
-    headerImage?: boolean;
-    includeTaskPlanning?: boolean;
-    businessUnit?: string;
-}
 export class ChangemanagementCommonController extends BaseComponentController {
     dataService: DataService;
     uiRouter: UIRouter;
@@ -60,9 +52,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
     isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     goingToStateWithoutSaving: string;
-    processReport: ProcessReportOption;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    cmsn: number;
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
@@ -76,6 +68,15 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("cmsn")) {
+            let cmsn = url.searchParams.get("cmsn");
+            if (cmsn) {
+                this.cmsn = Number.parseInt(cmsn);
+            }
+        } else {
+            this.cmsn = this.uiRouter.globals.params.cmsn;
+        }
     }
     
     isComingFromDifferentScreen(): boolean {
@@ -1548,140 +1549,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     allowPrintReport(): boolean {
         return this.domain.allSelectedCmListRows && this.domain.allSelectedCmListRows.length > 0;
-    }
-
-    openReportModal(): void {
-        this.processReport = {
-            'reportOption':            'selectedCurCm',
-            'printRelatedAttachments': false,
-            'headerImage':             true
-        };
-        this.cmReportOptionChanged();
-        showModal("#processReport")
-    }
-
-    cmReportOptionChanged() {
-        // this.reportTypeList = [];
-        // if (this.processReport.reportOption == "listOfAllCm") {
-        //     this.reportTypeDisable = true;
-        //     this.processReport.printRelatedAttachments = false;
-        //     this.printRelAttachDisable = true;
-        //     this.processReport.reportType = null;
-        // } else {
-        //     this.reportTypeDisable = false;
-        //     this.printRelAttachDisable = false;
-        //     this.setCmTypeToCmProcessReportType();
-        // }
-        // TO-DO
-    }
-
-    setCmTypeToCmProcessReportType() {
-        // this.getCmReportTypeByBU().then(()=> {
-        //     if (this.objectIsEmpty(this.cmTypeToCmProcessReportList)) {
-        //         let params = {
-        //             "businessUnit": this.userData.businessUnit
-        //         };
-        //         this.changeManagementService.getCmTypeToRptTypeRelList(params).then(data => {
-        //             if (data.message) {
-        //                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //             } else {
-        //                 this.cmTypeToCmProcessReportList = data.cmTypeToCmProcessReportList;
-        //                 this.filterReportSetup();
-        //             }
-        //         });
-        //     } else {
-        //         this.filterReportSetup();
-        //     }
-        // });TO-DO
-    }
-
-    filterReportSetup() {
-        // this.reportTypeList = this.cmProcessReportTypeList.map(item => item.cmRptType);
-        // if (this.processReport.reportOption == "selectedCurCm") {
-        //     let reportTypeRelList = this.getReportTypeRelListForCurrentlySelectedCm();
-        //     if (reportTypeRelList != null && reportTypeRelList.length > 0) {
-        //         this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
-        //     }
-        // }
-
-        // if (this.reportTypeList != null && this.reportTypeList.length > 0
-        //     && (!this.processReport.reportType
-        //          || (this.processReport.reportType
-        //             && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
-        //     )) {
-        //     this.processReport.reportType = this.reportTypeList[0];
-        // } TO-DO
-        this.cmProcessReportTypeChanged();
-    }
-
-    cmProcessReportTypeChanged() {
-        // let processReportSetup = this.cmProcessReportTypeList.find(item => item.cmRptType == this.processReport.reportType);
-        // this.cmProcessReport = processReportSetup ? processReportSetup : {};
-        // TO-DO
-    }
-
-    downloadReport () {
-        // angular.element('#processReport').modal('hide');
-        // downloadFileFromServer('PUT', 'cm/cmProcessReport', this.prepParamsForReport());
-        // TO-DO
-    }
-
-    prepParamsForReport() {
-        // let params = {
-        //     ...this.processReport,
-        //     'businessUnit': this.userData.businessUnit
-        // };
-        // if (this.processReport.reportOption == "selectedCurCm") {
-        //     params.cmsnList = [];
-        //     if (this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn) {
-        //         params.cmsnList.push(this.domain.selectedCmListRow.cmsn);
-        //     }
-        // } else if (this.processReport.reportOption == "selectedCm") {
-        //     let selectedRows = this.domain.allSelectedCmListRows;
-        //     params.cmsnList = selectedRows.map(item => item.cmsn);
-        // } else if (!this.processReport || !this.processReport.reportOption) {
-        //     params.cmsn = this.cmsn;
-        // } else {
-        //     params.cmsnList = this.domain.originalCmGridData.map(item => item.cmsn);
-        // }
-        // params.cmsn = this.cmsn;
-        // return params; TO-DO
-    }
-
-    getCmReportTypeByBU() {
-        // let deferred = this.$q.defer();
-        // if (this.objectIsEmpty(this.cmProcessReportTypeList)) {
-        //     let params = {
-        //         "businessUnit": this.userData.businessUnit
-        //     };
-        //     this.changeManagementService.getCmProcessReportTypeList(params).then(data => {
-        //         if (data.message) {
-        //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //             deferred.reject();
-        //         } else {
-        //             let tempCmProcessTypeList = [];
-        //             if (data.cmProcessReportList) {
-        //                 tempCmProcessTypeList = data.cmProcessReportList.sort((a, b) => a.cmRptTypeOrder - b.cmRptTypeOrder);
-        //             }
-        //             this.cmProcessReportTypeList = tempCmProcessTypeList;
-        //             this.cmProcessReportTypeList.sort((a, b) => (a.cmRptType > b.cmRptType) ? 1 : -1);
-        //             deferred.resolve();
-        //         }
-        //     });
-        // } else {
-        //     deferred.resolve();
-        // }
-
-        // return deferred.promise; TO-DO
-    }
-
-    getReportTypeRelListForCurrentlySelectedCm() {
-        // let selectedCmType = [];
-        // selectedCmType.push(this.domain.cmData.cmType.type);
-        // let reportTypeRelListForCurCm = this.cmTypeToCmProcessReportList
-        //     .filter(item => selectedCmType.includes(item.cmType))
-        //     .map(item => item.cmRptType);
-        // return reportTypeRelListForCurCm; TO-DO
     }
 
     scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number) {

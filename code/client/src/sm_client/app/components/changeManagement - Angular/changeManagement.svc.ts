@@ -99,4 +99,12 @@ export class ChangeManagementService {
     processToNextStatus(params: CmProcessStatusRequestDTO) {
         return this.angularDataService.processToNextCMStatus(params).pipe(map(result => result.body));
     }
+
+    getCmProcessReportList(params: BaseRequestDTO) {
+        return this.angularDataService.getCmProcessReportList(params).pipe(map(result => result.body));
+    }
+
+    getCmTypeToRptTypeRelList(params: BaseRequestDTO) {
+        return this.angularDataService.getCmTypeToRptTypeRelList(params).pipe(map(result => result.body));
+    }
 }

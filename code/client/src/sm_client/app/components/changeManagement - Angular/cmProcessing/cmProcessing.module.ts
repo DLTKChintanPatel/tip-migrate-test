@@ -1,5 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -18,6 +19,7 @@ import { cmProcessingState } from "./cmProcessing.state";
     imports: [
         CommonModule,
         GridModule,
+        FormsModule,
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,
         DataSegmentFindFormModule,
