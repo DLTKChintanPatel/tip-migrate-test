@@ -15,6 +15,11 @@ import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { DmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataSaveRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -62,6 +67,10 @@ export class DmProcessService {
     lockRecord(request: RecordLockingRequestDTO) {
         return this.angularDataService.lockRecord(request).pipe(map(result => result.body));
     }
+
+    recordLockStatus(request: RecordLockingRequestDTO) {
+        return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
+    }
     
     updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
         return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
@@ -85,5 +94,25 @@ export class DmProcessService {
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: DocumentStoredAsType, businessUnit: string) {
         return this.angularDataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit).pipe(map(result => result.body));
+    }
+
+    getSavedCustomElementDataForDM(request: DmCustomDataGetRequestDTO) {
+        return this.angularDataService.getSavedCustomElementDataForDM(request).pipe(map(result => result.body));
+    }
+
+    getAllCustomElements(request: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(request).pipe(map(result => result.body));
+    }
+
+    updateRecordsToElementsRelation(request: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(request).pipe(map(result => result.body));
+    }
+
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(request).pipe(map(result => result.body));
+    }
+
+    saveCustomElementDataForDM(request: DmCustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForDM(request).pipe(map(result => result.body));
     }
 }

@@ -6712,9 +6712,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DocumentFamilyViewResponseDTO>('dm/getDocumentFamilyViewAll', params);
     }
 
-    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean) {
+    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean = false) {
         if (hideLoadPanel) {
-            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+            return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params, hideLoadPanel);
         } else {
             return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params);
         }

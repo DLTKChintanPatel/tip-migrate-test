@@ -5,10 +5,10 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import lodash from "lodash";
 import $log from 'hlog';
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { AuditFindFormComponent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
-import { ReceiverFindFormComponent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
-import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -20,8 +20,7 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "LANGUAGE_READY"
-                            | "SEND_QB_PREP" | "PREP_QUERYBUILDER";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "RECORD_CHANGED" | "PROCESS_DM";
 
 
 @Injectable({
@@ -66,6 +65,24 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     recordLockStatusMessage: string;
     startMs: number;
     qfQuery: QueryBuilderQueryType;
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: SupplierRestrictionObj,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+        context?: any;
+    } = {}
+    updateDmType: () => void;
+    openZoomMemoForm: () => void;
+    loginIdFindFormOkMethod: ($event: LoginIdFindFormEvent) => void;
+    auditFindFormOkMethod: ($event: AuditFindFormEvent) => void;
+    receiverFindFormOkMethod: ($event: ReceiverFindFormEvent) => void;
+    poNumberFindFormOkMethod: ($event: PoNumberFindFormEvent) => void;
+    isFromUIConfiguration: boolean;
+    ignoreUrl: boolean;
+    doNotWarnOnCheckout: boolean;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -74,7 +91,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    isFromUIConfiguration: any;
+    relationDataEdited: boolean;
     
     constructor() {
         super();

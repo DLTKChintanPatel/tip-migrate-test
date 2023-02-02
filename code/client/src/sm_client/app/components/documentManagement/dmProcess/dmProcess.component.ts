@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { AttachmentUploadDTO, DmProcessCommonController, DocumentStoredAsType, ExtendedDmData } from "./dmProcessCommon.controller";
+import { AttachmentUploadDTO, DmProcessCommonController} from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
@@ -14,7 +14,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/f
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { copyProperties, isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
@@ -27,7 +27,6 @@ import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { upload } from "src/sm_client/app/utils/fileReadUtils";
 import { DmValidateFilesRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmValidateFilesRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
 import { DmCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateRequestDTO.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
@@ -35,12 +34,9 @@ import { DmAttachmentToRiLinkRequestDTO } from "src/sm_client/app/common/dataser
 import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
-import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
 import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
@@ -48,6 +44,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_cli
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
+import { getRestrictSupplierParamInfoObj } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -119,14 +116,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     errorMessageShow: boolean;
     documentReassignCommentModel: string;
     promptForCommentsReassign: boolean;
-    reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictionObj,
-        showCCLoginFld?: boolean,
-        parentType?: any;
-    } = {}
     thisContext: any;
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
@@ -134,12 +123,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     errorShow: boolean;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        public dmProcessService: DmProcessService, private notificationService: NotificationService) {
+        public dmProcessService: DmProcessService, notificationService: NotificationService) {
         super("dmProcess", domain, tipSharedService, dmProcessService);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
-        this.dataService = tipSharedService.dataService;
         this.thisContext = this;
+        this.notificationService = notificationService;
         this.createDm = {};
         this.createDm.type = {};
     }
@@ -167,6 +156,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.userHasViewAccessDmType = this.getUserHasViewAccess();
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+        this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
         super.activate();
     }
 
@@ -287,7 +277,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     setDmObsolete(comments: string): void {
-        let params: DmDocumentManagementRequestDTO;
+        let params: DmDocumentManagementRequestDTO = {};
         copyProperties(this.domain.dmData.dmRecord, params);
         params.comments = comments;
         params.dmStatus = 'OBS';
@@ -371,6 +361,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     openAuditFindForm(): void {
+        this.domain.auditFindFormOkMethod = this.auditFindFormGridClickOK.bind(this);
         this.domain.auditFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -387,6 +378,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     openReceiverFindForm(): void {
+        this.domain.receiverFindFormOkMethod = this.receiverFindFormGridClickOK.bind(this);
         this.domain.receiverFindForm.loadComponent().then(element => element.showFindForm(this));
     }
 
@@ -405,6 +397,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     openPoNumberFindForm(): void {
+        this.domain.poNumberFindFormOkMethod = this.poNumberFindFormGridClickOK.bind(this);
         this.domain.poNumberFindForm.loadComponent().then(element => element.showFindForm(this));
     }
 
@@ -582,11 +575,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         });
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: DocumentStoredAsType = 'P'): Promise<DmCreateAttachmentWithoutContentDTO> {
-        let businessUnit = this.domain.dmData.dmRecord.businessUnit;
-        return firstValueFrom(this.dmProcessService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit)).then(res => res);
-    }
-
     validateDocument(): void {
         let params: DmValidateFilesRequestDTO = {
             "attachedDocuments": this.documentNames,
@@ -659,36 +647,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.createUpdated = false;
     }
 
-    uploadMultipleFilesAndGetAttachObjectWithDmrsn(attachedDocuments: AttachmentUploadDTO[]): Promise<{"uploadedAttachmentList": AttachmentUploadDTO[], "errorUploadingFiles": string[]}> {
-        return new Promise((resolve) => {
-            let uploadedAttachmentList: AttachmentUploadDTO[] = [];
-            let errorUploadingFiles: string[] = [];
-            let promiseList = [];
-            if (attachedDocuments && attachedDocuments.length) {
-                attachedDocuments.forEach(attachment => {
-                    let promise;
-                    if (!attachment.dmrsn) {
-                        promise = this.uploadDmDocumentFileAndGetUploadedFileInfo(attachment.file).then(data => {
-                            if (data.message) {
-                                errorUploadingFiles.push(attachment.filename);
-                            } else {
-                                attachment.dmrsn = data.dmrsn;
-                                uploadedAttachmentList.push(attachment);
-                            }
-                        });
-                    } else {
-                        uploadedAttachmentList.push(attachment);
-                        promise = Promise.resolve(attachment);
-                    }
-                    promiseList.push(promise);
-                });
-            }
-            Promise.all(promiseList).then(() => {
-                resolve({ uploadedAttachmentList, errorUploadingFiles });
-            });
-        });
-    }
-
     linkDmAttachmentsToRI(attachedDocuments: DmDocument[], index: number): void {
         if (index < attachedDocuments.length) {
             let params: DmAttachmentToRiLinkRequestDTO = {
@@ -726,7 +684,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     removeContentsFromRecord(uploadedAttachmentList: AttachmentUploadDTO[]): {"attachmentListWithoutContent": DmCreateAttachmentWithoutContentDTO[], "uploadedAttachmentList": AttachmentUploadDTO[]} {
         let attachmentListWithoutContent: DmCreateAttachmentWithoutContentDTO[] = [];
         uploadedAttachmentList.forEach(attachment => {
-            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO;
+            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO = {};
             copyProperties(attachment, attachmentWithoutContent, ["file"]);
             delete attachment.file;
             attachmentListWithoutContent.push(attachmentWithoutContent);
@@ -792,7 +750,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
         this.domain.saveDataDisable = false;
         if (this.createDm.type.autoSaveDoc === "T") {
-            let params: DmDocumentManagementRequestDTO;
+            let params: DmDocumentManagementRequestDTO = {};
             copyProperties(lodash.cloneDeep(this.domain.dmData.dmRecord), params);
             let uploadPromise = Promise.resolve(true);
             if (this.attachedDocuments && this.attachedDocuments.length > 0) {
@@ -938,17 +896,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         } else if (this.loginIdFindFormField == "email") {
             this.reassign.emailId = rows[0].loginId;
         } 
-        // else if (this.loginIdFindFormField == "sub") {
-        //     this.dmSubscriptionGridData[this.subIndex].loginId = rows[0].loginId;
-        //     this.dmSubscriptionGridData[this.subIndex].departmentNumber = rows[0].deptNum;
-        //     this.dmSubscriptionGridData[this.subIndex].firstName = rows[0].firstName;
-        //     this.dmSubscriptionGridData[this.subIndex].lastName = rows[0].lastName;
-        //     this.dmSubscriptionGridData[this.subIndex].phone = rows[0].phone;
-        //     this.dmSubscriptionGridData[this.subIndex].email = rows[0].email;
-        //     let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
-        //     dataGrid.selectRowsByIndexes(this.subIndex);
-        //     this.subEdited = true;
-        // }
     }
 
     openAutoFillOwnerFindForm(): void {
@@ -1294,10 +1241,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
-    hasTypeEditAccess(): boolean {
-        return this.domain.dmData.dmType && this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode);
-    }
-
     // isEditingRecord () {
     //     return (this.domain.dmResults && (this.domain.dmCreating));
     // }
@@ -1364,16 +1307,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
-        }
-    }
-
-    subscribeRecordLockUpdate(record: DmDocument): void {
-        if (this.notificationService) {
-            if (record && record.dmsn > 0) {
-                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
-                this.notificationService.unsubscribe("DM" + record.dmsn + this.userData.businessUnit, this);
-            }
-            this.notificationService.subscribe("DM" + record.dmsn + this.userData.businessUnit, this);
         }
     }
 
@@ -1612,36 +1545,20 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         showModal("#reassignCommentsModal");
     }
 
-    getDefaultContacts(dmData: ExtendedDmData): void {
-        if (dmData && dmData.suppliers && dmData.suppliers.length > 0) {
-            let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     dmData.suppliers[0].supplier,
-                "siteCode":     isNullOrEmpty(dmData.suppliers[0].siteCode) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
-                "businessUnit": dmData.suppliers[0].businessUnit
-            };
-            this.dmProcessService.getSupplierDefaultContacts(params).subscribe(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
-                        if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
-                        }
-                    }
-                }
-            });
-        }
-    }
-
     assigneeLoginIdFindForm(): void {
-        let supplierRestObj = this.getSupplierRestrictionInformation();
-        this.reassignFindFormSettings = {
+        let supplier = null;
+        let siteCode = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+        }
+        let supplierRestObj = getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+        this.domain.reassignFindFormSettings = {
             fromModule: "DM",
             parentType: "DM",
             showCCLoginFld: false,
-            supplierRestObj: supplierRestObj
+            supplierRestObj: supplierRestObj,
+            context: this.thisContext
         }
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
@@ -2110,11 +2027,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     isRecordObsolete(): boolean {
         return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
-    }
-
-    showUploadErrorMessage(): void {
-        let message = this.getVariMessage("ERROR_UPLOADING_FILES");
-        this.showWarningMessage(message);
     }
 
     validateAssignee(isFromEmail: boolean) {
