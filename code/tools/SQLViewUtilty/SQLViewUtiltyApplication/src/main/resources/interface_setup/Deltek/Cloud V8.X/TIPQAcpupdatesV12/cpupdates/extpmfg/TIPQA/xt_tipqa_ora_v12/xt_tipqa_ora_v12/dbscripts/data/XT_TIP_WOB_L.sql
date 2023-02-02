@@ -62,3 +62,5 @@ from
 	join MO_HDR MO on MO.MO_ID = MR.MO_ID
 	join PART LP on LP.PART_ID = MR.COMP_PART_ID
 		and LP.PART_RVSN_ID = MR.COMP_PART_RVSN_ID;
+
+/
