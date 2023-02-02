@@ -727,7 +727,7 @@ export class DmProcessCommonController extends BaseComponentController {
         this.showWarningMessage(message);
     }
 
-    unlockDocument(cleanup: boolean): void {
+    unlockDocument(cleanup: boolean = false): void {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
             let params: DmRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,

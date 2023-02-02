@@ -19,11 +19,11 @@ export class DmEvaluationComponent extends DmProcessCommonController implements 
         super("dmEvaluation", domain, tipSharedService, dmProcessService);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
-        this.domain.sName = tipSharedService.stateInfoService.getCurrentState();
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
         this.disObsoleteBtn(false);
         this.domain.setProcessEnabled(false);
         if (this.userData.restrictSupplier) {

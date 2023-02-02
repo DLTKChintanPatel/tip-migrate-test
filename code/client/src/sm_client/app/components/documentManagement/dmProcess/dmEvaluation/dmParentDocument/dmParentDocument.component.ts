@@ -192,14 +192,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService);
         this.domain = domain;
-		this.stateName = tipSharedService.stateInfoService.getCurrentState();
-        this.domain = domain;
-        var self = this;
-
     }
 
 	ngOnInit(): void {
 		super.onInit();
+		this.stateName = tipSharedService.stateInfoService.getCurrentState();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
         this.initAttachmentBars();
         this.domain.updateDmType = this.updateDMType.bind(this);
