@@ -38,7 +38,9 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "alignment": 'center',
                 "dataField": 'supplier',
                 "dataType":  'string',
-                "caption":   lang["SUPPLIER"]
+                "caption":   lang["SUPPLIER"],
+                "cellTemplate": "supplierViewTemplate",
+                "editCellTemplate": "supplierEditTemplate",
             },
             {
                 "alignment":    'center',

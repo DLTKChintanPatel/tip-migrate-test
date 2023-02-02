@@ -35,7 +35,10 @@
                 [gridConfig]="gridConfig"
                 [results]="gridData" 
                 [lang]="vari[0]" 
-                [templates]="[]">
+                [templates]="[
+                    {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
+                    {templateName: 'supplierEditTemplate', template: supplierEditTemplate},
+                ]">
             </tip-grid-angular>
         </div>
     </div>
