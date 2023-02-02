@@ -13,16 +13,16 @@ import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { RiParametersService } from '../riParameters.service';
 
 
 @Component({
-	selector: 'ri-parameters-query',
+	selector: 'ri-parameters-comments',
 	templateUrl: './comments.html'
   })
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {
     commentsService: CommentsService;
     dataService: DataService;
-    vari: any[];
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -37,23 +37,25 @@ export class Comments extends RiParametersCommonController implements OnInit, On
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     constructor(commentsService: CommentsService, 
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("comments", commentsService, riParametersDomain,tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("comments", riParametersService, riParametersDomain,tipSharedService);
         
         this.commentsService = commentsService;
         this.dataService = tipSharedService.dataService;
         this.domain = riParametersDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.suppressSave = false;
         this.hasSavedAttachmentBars = false;
-        let self = this;
+    }
 
+    ngAfterViewInit(): void {
+        this.setEditorConfig();
         this.getAttachmentSettings();
         this.memoLoading = false;
         this.loadMemoFields();
@@ -72,10 +74,6 @@ export class Comments extends RiParametersCommonController implements OnInit, On
             this.loadMemoFields();
             this.getAttachmentSettings();
         });
-    }
-
-    ngAfterViewInit(): void {
-        this.setEditorConfig();
     }
 
     ngOnDestroy(): void {
@@ -110,7 +108,6 @@ export class Comments extends RiParametersCommonController implements OnInit, On
             this.domain.currentSelectedRevision.commentsText = this.unusedHeaderModel;
             this.domain.recordIsEdited = true;
         }
-       // this.scope.$apply();
     }
 
     getAttachmentSettings() {
@@ -148,5 +145,4 @@ export class Comments extends RiParametersCommonController implements OnInit, On
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-
 }

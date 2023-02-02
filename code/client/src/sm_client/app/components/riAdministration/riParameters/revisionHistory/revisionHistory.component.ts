@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -14,18 +14,18 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
+import { RiParametersService } from '../riParameters.service';
 
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-revision-history',
     templateUrl: './revisionHistory.html'
 })
-export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy {
+export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;
     dataService: DataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    vari: any[];
     revisionHistoryGridContainer: string;
     revisionHistoryGridConfig: TipGridConfig<RiSetupHistDTO>;
     revisionHistoryGenericName: string;
@@ -34,8 +34,9 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
     receivingInspectionRowData: RiSetupHistDTO;
 
     constructor(revisionHistoryService: RevisionHistoryService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("revisionHistory", revisionHistoryService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("revisionHistory", riParametersService, riParametersDomain, tipSharedService);
 
         this.revisionHistoryService = revisionHistoryService;
         this.domain = riParametersDomain;

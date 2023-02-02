@@ -1,10 +1,7 @@
-// LINT_TAG E2BF2E66808F851D02DBC0F2609715E6C3135B7F1DF95CCBEDEDD299E6BE1B5B
+// LINT_TAG 29464A1B6FD05BB979C1E4006284CDFD5445A4C9639BC9519B1858816779D4D1
 'use strict';
 
 class Enums {
-    MESSAGE_DIALOG_BOX_OK(arg0, MESSAGE_DIALOG_BOX_OK) {
-        throw new Error('Method not implemented.');
-    }
     constructor () {
         /**Module Names*/
         this.MODULE_NAME = {};

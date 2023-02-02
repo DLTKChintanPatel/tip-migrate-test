@@ -6,14 +6,16 @@ import { UIRouter } from '@uirouter/angular';
 import { DefaultService } from './default.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
+
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import lodash from 'lodash';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { RiParametersService } from '../riParameters.service';
 
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-default',
     templateUrl: './default.html'
 })
 export class Default extends RiParametersCommonController implements OnInit, OnDestroy {
@@ -32,8 +34,9 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
     asAqlArrayList: {order: number, aql: number}[];
 
     constructor(defaultService: DefaultService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("default", defaultService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("default", riParametersService, riParametersDomain, tipSharedService);
 
         this.defaultService = defaultService;
         this.domain = riParametersDomain;
@@ -141,7 +144,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
             };
             this.defaultService.getAqlSampleList( params ).subscribe( data =>{
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     this.aqlArrayList = [];
                 } else {
                     let initAqlArrayList = [];
@@ -176,10 +179,10 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
             };
             this.defaultService.getAqlSampleList( params ).subscribe( data =>{
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     this.asAqlArrayList = [];
                 } else {
-                    let initAqlArrayList = [];
+                    let initAqlArrayList :number[]= [];
                     for (let item of data.aqlSampleList) {
                         if (initAqlArrayList.indexOf(item.aql) == -1) {
                             initAqlArrayList.push(item.aql);

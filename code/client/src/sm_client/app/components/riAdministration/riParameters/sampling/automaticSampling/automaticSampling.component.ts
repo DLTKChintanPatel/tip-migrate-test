@@ -8,13 +8,13 @@ import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
 import lodash from 'lodash';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { RiParametersService } from '../../riParameters.service';
 
 
 
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-automatic-sampling',
     templateUrl: './automaticSampling.html'
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
@@ -23,7 +23,6 @@ export class AutomaticSampling extends RiParametersCommonController implements O
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    vari: any[];
     readOnly: boolean;
     checkBoxes: string[];
     dispRiNcBthHstOptions: { option: string; label: string; }[];
@@ -34,8 +33,9 @@ export class AutomaticSampling extends RiParametersCommonController implements O
     initMajorSampLvl1916Options: { label: string; level: string; }[];
 
     constructor(automaticSamplingService: AutomaticSamplingService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("automaticSampling", automaticSamplingService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("automaticSampling", riParametersService, riParametersDomain, tipSharedService);
 
         this.automaticSamplingService = automaticSamplingService;
         this.domain = riParametersDomain;

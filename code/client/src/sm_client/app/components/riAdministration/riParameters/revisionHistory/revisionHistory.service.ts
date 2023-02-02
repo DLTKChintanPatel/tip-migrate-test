@@ -41,28 +41,5 @@ export class RevisionHistoryService {
         ]
         return columns;
     }
-
-    getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
-            .pipe(map(response => response.body));
-      }
-  
-      getRiSetup(params: BusinessUnitOnlyRequestDTO) {
-        return this.angularDataService.getRiSetup(params).pipe(
-            map(response => response.body)
-        );
-      }
-  
-      getRiSetupVersion(params: RISetupVersionRequestDTO) {
-        return this.angularDataService.getRiSetupVersion(params).pipe(
-            map(response => response.body)
-        );
-      }
-  
-      getRiPwAdmin(params: pwAdminRequestDTO) {
-        return this.angularDataService.getRiPwAdmin(params).pipe(
-            map(response => response.body)
-        );
-      }
 }
 

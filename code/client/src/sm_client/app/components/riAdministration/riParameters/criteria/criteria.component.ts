@@ -8,12 +8,13 @@ import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent, ReassignParams } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent} from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { RiParametersService } from '../riParameters.service';
 
 
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-criteria',
     templateUrl: './criteria.html'
 })
 export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {
@@ -38,8 +39,9 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
         this.reassignFindForm.componentSetter(element);
     }
     constructor(criteriaService: CriteriaService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("criteria", criteriaService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("criteria", riParametersService, riParametersDomain, tipSharedService);
 
         this.criteriaService = criteriaService;
         this.domain = riParametersDomain;

@@ -8,10 +8,11 @@ import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { RiParametersService } from '../riParameters.service';
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-skip-lot',
     templateUrl: './skipLot.html'
 })
 export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {
@@ -28,8 +29,9 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
     }
 
     constructor(skipLotService: SkipLotService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("skipLot", skipLotService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("skipLot", riParametersService, riParametersDomain, tipSharedService);
 
         this.skipLotService = skipLotService;
         this.domain = riParametersDomain;
@@ -58,7 +60,7 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
         });
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) {
+    loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent) {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.domain.currentSelectedRevision.skipLotEmailTo = selectedRowsData[0].loginId;
             this.valueChanged();

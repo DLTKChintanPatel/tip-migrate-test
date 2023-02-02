@@ -9,21 +9,22 @@ import {RiParametersDomain} from '../riParameters.domain';
 
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
+import { RiParametersService } from '../riParameters.service';
 
 @Component({
-	selector: 'ri-parameters-list',
+	selector: 'ri-parameters-code-usage',
 	templateUrl: './codeusage.html'
   })
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
     codeusageService: CodeusageService;
     domain: RiParametersDomain;
     dataService: DataService;
-    vari: any[];
     frcDefectCodeFailCritOptions: { id: string; name: string; }[];
    
     constructor(codeusageService: CodeusageService, 
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("codeusage", codeusageService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("codeusage", riParametersService, riParametersDomain, tipSharedService);
 
         this.codeusageService = codeusageService;
 

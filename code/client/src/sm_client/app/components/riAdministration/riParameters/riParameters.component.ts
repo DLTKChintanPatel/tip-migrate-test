@@ -12,6 +12,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import lodash from 'lodash';
 import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
 	selector: 'ri-parameters',
@@ -20,7 +21,6 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
     riParametersService: RiParametersService;
     dataService: DataService;
-    vari: any[];
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,7 +35,6 @@ export class RiParameters extends RiParametersCommonController implements OnInit
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.riParametersService = riParametersService;
-        this.vari = this.dataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain.stateController = this;
@@ -186,8 +185,8 @@ export class RiParameters extends RiParametersCommonController implements OnInit
             }
             return this.riParametersService.createRevision(params).subscribe(data => {
                 if (data.message) {
-                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     this.domain.cancelChanges();

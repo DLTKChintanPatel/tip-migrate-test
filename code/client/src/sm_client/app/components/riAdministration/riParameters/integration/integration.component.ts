@@ -4,37 +4,31 @@
 import { Component, OnInit, OnDestroy} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
-import {UIRouter} from '@uirouter/angular';
 import { IntegrationService } from './integration.service';
 import {RiParametersDomain} from '../riParameters.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
+import { RiParametersService } from '../riParameters.service';
 
 
 @Component({
-	selector: 'ri-parameters-query',
+	selector: 'ri-parameters-integration',
 	templateUrl: './integration.html'
   })
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {
     integrationService: IntegrationService;
     dataService: DataService;
-    vari: any[];
     domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     checkBoxes: string[];
     
 
     constructor(integrationService: IntegrationService, 
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("integration", integrationService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("integration", riParametersService, riParametersDomain, tipSharedService);
         
         this.integrationService = integrationService;
         this.dataService = tipSharedService.dataService;
         this.domain = riParametersDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {

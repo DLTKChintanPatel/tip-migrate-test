@@ -1,29 +1,27 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ReportSetupService } from './reportSetup.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { RiParametersService } from '../riParameters.service';
 
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-report-setup',
     templateUrl: './reportSetup.html'
 })
-export class ReportSetup extends RiParametersCommonController implements OnInit, OnDestroy {
+export class ReportSetup extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     reportSetupService: ReportSetupService;
     dataService: DataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    vari: any[];
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,8 +31,9 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
     unusedHeaderModel2: string;
     unusedHeaderModel3: string;
     constructor(reportSetupService: ReportSetupService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("reportSetup", reportSetupService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("reportSetup", riParametersService, riParametersDomain, tipSharedService);
 
         this.reportSetupService = reportSetupService;
         this.domain = riParametersDomain;

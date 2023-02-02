@@ -70,18 +70,19 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     autoInspectionList: GAutoLevel[];
     operationStati: GOperationStatus[];
     focusId: string;
+
     constructor () {
         super();
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.clear();
     }
+
     clear() {
         // General
         this.recordIsEdited = false;
         this.loadRevisions = true;
         this.loadRiSetupByRevision = false;
-        //this.localizationService = {};
         // Revision History
         this.currentSelectedRevision = {};
         this.revisionHistoryData = [];

@@ -4,22 +4,21 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from '../../../common/dataservice/dataService';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
-import {AllRiParametersServiceTypes, RiParametersDomain} from './riParameters.domain';
+import {ExtendedRiSetup, RiParametersDomain} from './riParameters.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { RISetupVersionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupVersionRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { RiParametersService } from './riParameters.service';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { RiParametersService } from './riParameters.service';
 
 export class RiParametersCommonController extends BaseComponentController {
-    riParametersService: AllRiParametersServiceTypes;
+    riParametersService: RiParametersService;
     dataService: DataService;
-    vari: any[];
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -28,7 +27,7 @@ export class RiParametersCommonController extends BaseComponentController {
     confirmMessage: string;
 	
 
-    constructor(name: string,riParametersService: AllRiParametersServiceTypes,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
+    constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
 
         this.domain = riParametersDomain;
@@ -36,14 +35,13 @@ export class RiParametersCommonController extends BaseComponentController {
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.riParametersService = riParametersService;
-        this.vari = this.dataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
         this.domain.allAttachmentBar = [];
         this.hasSavedAttachmentBars = false;
 
     }
 
-    onInit () {
+    onInit () : void{
         super.onInit();
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
@@ -56,15 +54,9 @@ export class RiParametersCommonController extends BaseComponentController {
 
         let self = this;
 
-        this.subscribeToEventQueueService(this.domain as any, 'RI_REVISION_HISTORY_RECORD_CHANGED', () => {
+        this.subscribeToEventQueueService(this.domain, 'RI_REVISION_HISTORY_RECORD_CHANGED', () => {
             if (!self.tipSharedService.stateInfoService.getCurrentState().includes('revisionhistory')) {
-                self.domain.loadRiSetupByRevision = false;
-                self.getRiSetupVersion(self.domain.currentSelectedRevision).then(()=>{
-                    self.domain.dispatchEvent('RI_SETUP_LOADED');
-                })
-                    .catch(() => {
-                        self.domain.loadRiSetupByRevision = true;
-                    });
+                this.getRiSetupRevision();
             }
         });
 
@@ -84,26 +76,30 @@ export class RiParametersCommonController extends BaseComponentController {
 
         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('revisionhistory')) {
             if (this.domain.loadRiSetupByRevision) {
-                this.domain.loadRiSetupByRevision = false;
-                this.getRiSetupVersion(this.domain.currentSelectedRevision).then(()=>{
-                    this.domain.dispatchEvent('RI_SETUP_LOADED');
-                })
-                    .catch(() => {
-                        this.domain.loadRiSetupByRevision = true;
-                    });
+                this.getRiSetupRevision();
             }
         }
     }
 
-    getRiSetup() {
+    getRiSetupRevision() : void{
+        this.domain.loadRiSetupByRevision = false;
+        this.getRiSetupVersion(this.domain.currentSelectedRevision).then(()=>{
+            this.domain.dispatchEvent('RI_SETUP_LOADED');
+        })
+            .catch(() => {
+                this.domain.loadRiSetupByRevision = true;
+            });
+    }
+
+    getRiSetup() : Promise<void> {
         let params : BusinessUnitOnlyRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.riParametersService.getRiSetup(params))
             .then(data => {
                 if (data.message) {
-                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.setRiSetup(data.riSetup);
                     this.domain.currentRevisionHistoryIndex = 0;
@@ -119,7 +115,7 @@ export class RiParametersCommonController extends BaseComponentController {
             });
     }
 
-    initializeCustomDataFields() {
+    initializeCustomDataFields() : void {
         this.domain.currentSelectedRevision.custom1Label = this.domain.currentSelectedRevision.custom1Label || 'Custom 1';
         this.domain.currentSelectedRevision.custom2Label = this.domain.currentSelectedRevision.custom2Label || 'Custom 2';
         this.domain.currentSelectedRevision.custom3Label = this.domain.currentSelectedRevision.custom3Label || 'Custom 3';
@@ -128,7 +124,7 @@ export class RiParametersCommonController extends BaseComponentController {
         this.domain.currentSelectedRevision.custom3Lock = this.domain.currentSelectedRevision.custom3Lock || 'T';
     }
 
-    getRiSetupVersion(revisionData) {
+    getRiSetupVersion(revisionData: ExtendedRiSetup) : Promise<string> {
         let params : RISetupVersionRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "risetupSn":    this.domain.recordIsEdited ? this.domain.currentRiSetupSn : revisionData.risetupSn,
@@ -136,8 +132,8 @@ export class RiParametersCommonController extends BaseComponentController {
         return new Promise<string>((resolve, reject) => {
             this.riParametersService.getRiSetupVersion(params).subscribe(data => {
                 if (data.message) {
-                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                     reject('');
                 } else {
                     this.domain.currentSelectedRevision = {
@@ -152,11 +148,11 @@ export class RiParametersCommonController extends BaseComponentController {
         });
     }
 
-    checkNavigationValidity() {
+    checkNavigationValidity() : boolean {
         return this.domain.recordIsEdited;
     }
 
-    openSaveCancelWarningModal() {
+    openSaveCancelWarningModal() : void {
         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -181,9 +177,9 @@ export class RiParametersCommonController extends BaseComponentController {
 
     showCreateConfirmModal(newRevisionNumber: number) {
         this.confirmMessage = 'SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE';
-        this.confirmMessage = this.vari[0][this.confirmMessage] ? this.vari[0][this.confirmMessage] : this.confirmMessage;
-        this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        this.confirmMessage = this.getVariMessage(this.confirmMessage);
+        this.messageDialogBoxService.show(this.confirmMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.createRevision(newRevisionNumber);
             }
         });
@@ -217,7 +213,7 @@ export class RiParametersCommonController extends BaseComponentController {
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordIsEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -393,7 +389,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.actualCommentsText = (res) as string;
         }).catch(err => {
             this.warningMessage = err;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -403,7 +399,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.actualPageHeaderText = (res) as string;
         }).catch(err => {
             this.warningMessage = err;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -413,7 +409,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.actualPageFooterText = (res) as string;
         }).catch(err => {
             this.warningMessage = err;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -434,7 +430,7 @@ export class RiParametersCommonController extends BaseComponentController {
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
                     this.riParametersService.getMemoText(riMemoTextRequestDTO).subscribe(data => {
                         if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            rej(this.getVariMessage(data.message));
                         } else {
                             res(data.memoHtml);
                         }
@@ -455,8 +451,8 @@ export class RiParametersCommonController extends BaseComponentController {
         };
         this.riParametersService.getRiPwAdmin(params).subscribe(data => {
             if (data.message) {
-                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.riPwadmin = data.riPwadmin;
             }
@@ -468,6 +464,6 @@ export class RiParametersCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
 }

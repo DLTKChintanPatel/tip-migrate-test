@@ -3,35 +3,30 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { GeneralService } from './general.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
+import { RiParametersService } from '../../riParameters.service';
 
 
 @Component({
-    selector: 'ri-parameters-form-view',
+    selector: 'ri-parameters-general',
     templateUrl: './general.html'
 })
 export class General extends RiParametersCommonController implements OnInit, OnDestroy {
     generalService: GeneralService;
-    dataService: DataService;
     domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    vari: any[];
     checkBoxes: string[];
     ncStatusRateOptions: string[];
 
 
     constructor(generalService: GeneralService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("general", generalService, riParametersDomain, tipSharedService);
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("general", riParametersService, riParametersDomain, tipSharedService);
 
         this.generalService = generalService;
         this.domain = riParametersDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
